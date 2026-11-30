@@ -16,10 +16,10 @@ jobs:
     # ====================================================
     check-pre-release:
         name: check-pre-release
-        uses: wislertt/zerv/.github/workflows/shared-check-pr-label-and-branch.yml@348c40b7e38f9ac640b85919de2d45c7077f6507 # v0.8.42
+        uses: wislertt/zerv/.github/workflows/shared-check-pr-label-and-branch.yml@32a93082c838784d62f31d843ddb1f9206506e30 # v0.8.44
         permissions:
             contents: read
-            pull-requests: read
+            pull-requests: read # required by shared-check-pr-label-and-branch.yml: read the labels of the pull request
         with:
             target_label: "pre-release"
             branch_prefixes: '["release/"]'
@@ -28,7 +28,7 @@ jobs:
     zerv-versioning:
         name: zerv-versioning
         needs: check-pre-release
-        uses: wislertt/zerv/.github/workflows/shared-zerv-versioning.yml@348c40b7e38f9ac640b85919de2d45c7077f6507 # v0.8.42
+        uses: wislertt/zerv/.github/workflows/shared-zerv-versioning.yml@32a93082c838784d62f31d843ddb1f9206506e30 # v0.8.44
         permissions:
             contents: read
         with:
@@ -40,10 +40,10 @@ jobs:
     tag-pre-release:
         name: tag-pre-release
         needs: [zerv-versioning, check-pre-release]
-        if: needs.check-pre-release.outputs.is_valid == 'true'
-        uses: wislertt/zerv/.github/workflows/shared-create-tags.yml@348c40b7e38f9ac640b85919de2d45c7077f6507 # v0.8.42
+        if: ${{ needs.check-pre-release.outputs.is_valid == 'true' }}
+        uses: wislertt/zerv/.github/workflows/shared-create-tags.yml@32a93082c838784d62f31d843ddb1f9206506e30 # v0.8.44
         permissions:
-            contents: write
+            contents: write # required by shared-create-tags.yml: push the version tags
         with:
             tags: '["${{ fromJson(needs.zerv-versioning.outputs.versions).v_semver }}"]'
 
@@ -52,22 +52,24 @@ jobs:
     # ====================================================
     test:
         name: test
-        uses: ./.github/workflows/test.yml
+        uses: $/.github/workflows/test.yml
         permissions:
             contents: read
+        # repository secrets; to use an environment, inline the called workflow in a job with one and drop the ignore
+        # jactionlint ignore=secrets-outside-env
         secrets:
             SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
             CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
     test-reproducibility:
         name: test-reproducibility
-        uses: ./.github/workflows/test-reproducibility.yml
+        uses: $/.github/workflows/test-reproducibility.yml
         permissions:
             contents: read
 
     pre-commit:
         name: pre-commit
-        uses: ./.github/workflows/pre-commit.yml
+        uses: $/.github/workflows/pre-commit.yml
         permissions:
             contents: read
 
@@ -75,14 +77,16 @@ jobs:
     # Deployment
     # ====================================================
     publish-test-pypi:
-        if: needs.check-pre-release.outputs.has_label == 'true'
+        if: ${{ needs.check-pre-release.outputs.has_label == 'true' }}
         needs: [zerv-versioning, check-pre-release]
-        uses: ./.github/workflows/publish.yml
+        uses: $/.github/workflows/publish.yml
         permissions:
             contents: read
         with:
             version: ${{ fromJson(needs.zerv-versioning.outputs.versions).pep440 }}
             registry: "test-pypi"
             python_version: "3.15"
+        # repository secrets; to use an environment, inline the called workflow in a job with one and drop the ignore
+        # jactionlint ignore=secrets-outside-env
         secrets:
             PYPI_API_TOKEN: ${{ secrets.TEST_PYPI_API_TOKEN }}

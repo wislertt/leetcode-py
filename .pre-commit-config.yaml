@@ -1,26 +1,29 @@
+# managed by bakefile; edit only the parts marked "editable"
 repos:
     - repo: https://github.com/pre-commit/pre-commit-hooks
-      rev: v6.0.0
+      rev: v6.0.0 # (editable)
       hooks:
           - id: trailing-whitespace
           - id: end-of-file-fixer
           - id: check-yaml
+            # (editable) check-yaml options
           - id: check-added-large-files
-            args: ["--maxkb=20000"]
+            args: ["--maxkb=20000"] # (editable)
     - repo: https://github.com/gitleaks/gitleaks
-      rev: v8.30.0
+      rev: v8.30.0 # (editable)
       hooks:
           - name: gitleaks
             id: gitleaks
     - repo: local
       hooks:
-          - id: nb-to-py
-            name: convert notebooks to python
-            entry: bake nb-to-py
-            language: system
-            pass_filenames: false
           - id: lint
             name: lint
             entry: bake lint
+            language: system
+            pass_filenames: false
+          # (editable) repo hooks, or more repos below
+          - id: nb-to-py
+            name: convert notebooks to python
+            entry: bake nb-to-py
             language: system
             pass_filenames: false
