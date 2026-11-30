@@ -3,8 +3,16 @@ name: pre-commit
 on:
     workflow_call:
 
+permissions:
+    contents: read
+
+defaults:
+    run:
+        shell: bash
+
 jobs:
     pre-commit:
+        name: pre-commit
         runs-on: ubuntu-latest
         timeout-minutes: 15
         steps:
@@ -16,7 +24,7 @@ jobs:
                   token: ${{ secrets.GITHUB_TOKEN }}
 
             - name: setup-mise
-              uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+              uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
 
             - name: cache-deps
               env:
@@ -41,7 +49,7 @@ jobs:
               run: uv sync --all-extras --all-groups --frozen
 
             - name: setup-path
-              run: echo "${{ github.workspace }}/.venv/bin" >> "$GITHUB_PATH"
+              run: echo "${GITHUB_WORKSPACE}/.venv/bin" >> "$GITHUB_PATH"
 
             - name: run-pre-commit
               run: SKIP=lint uv run pre-commit run --all-files

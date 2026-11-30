@@ -8,7 +8,7 @@ from typing import Annotated
 
 import typer
 from bake import command, console
-from bakelib import GitHubActionsTools, PythonLibSpace
+from bakelib import PythonLibSpace, RenovateSpace, SecurityGitHubActionsSpace
 from bakelib._params import DurationsOption, slow_option
 from rich.panel import Panel
 from rich.syntax import Syntax
@@ -20,7 +20,7 @@ problem_option = Annotated[str | None, typer.Option("-p", "--problem")]
 force_option = Annotated[bool, typer.Option("-f", "--force")]
 
 
-class MyBakebook(GitHubActionsTools, PythonLibSpace):
+class MyBakebook(SecurityGitHubActionsSpace, RenovateSpace, PythonLibSpace):
     bake_manage_content: bool = True
     ci: bool = False
     problem: str = "available_captures_for_rook"
