@@ -8,8 +8,23 @@ from typing import Annotated
 
 import typer
 from bake import command, console
-from bakelib import PythonLibSpace, RenovateSpace, SecurityGitHubActionsSpace
+from bakelib import (
+    PythonLibSpace,
+    RenovateSpace,
+    SecurityGitHubActionsSpace,
+    ZervFlowGitHubActionsSpace,
+)
 from bakelib._params import DurationsOption, slow_option
+from bakelib.spaces.github_actions import (
+    ZERV_CI_VERSIONING,
+    ZERV_FLOW_PYTHON_LIB,
+    ZERV_PRE_COMMIT,
+    ZERV_PYTHON_LIB_WORKFLOWS,
+    ZERV_TEST,
+    ZervFlowJobs,
+    ZervFlowSection,
+    ZervFlowWorkflow,
+)
 from rich.panel import Panel
 from rich.syntax import Syntax
 from rich.text import Text
@@ -20,8 +35,26 @@ from leetcode_py.tools.generator import batch_format_and_check
 problem_option = Annotated[str | None, typer.Option("-p", "--problem")]
 force_option = Annotated[bool, typer.Option("-f", "--force")]
 
+# ZERV_FLOW_PYTHON_LIB, plus a shown ci deploy section for the pre-release publish-test-pypi job
+ZERV_FLOW = ZervFlowJobs(
+    ci=ZervFlowWorkflow(
+        versioning=ZERV_CI_VERSIONING,
+        checks=[ZERV_TEST, ZERV_PRE_COMMIT],
+        deploy_without_env=ZervFlowSection(shown=True),
+    ),
+    cd=ZERV_FLOW_PYTHON_LIB.cd,
+    workflows=ZERV_PYTHON_LIB_WORKFLOWS,
+)
 
-class MyBakebook(SecurityGitHubActionsSpace, RenovateSpace, MintlifySpace, PythonLibSpace):
+
+class MyBakebook(
+    ZervFlowGitHubActionsSpace,
+    SecurityGitHubActionsSpace,
+    RenovateSpace,
+    MintlifySpace,
+    PythonLibSpace,
+):
+    zerv_flow = ZERV_FLOW
     bake_manage_content: bool = True
     ci: bool = False
     problem: str = "available_captures_for_rook"

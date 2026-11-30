@@ -1,3 +1,4 @@
+# managed by bakefile; edit only the parts marked "editable"
 name: pre-commit
 
 on:
@@ -13,23 +14,22 @@ defaults:
 jobs:
     pre-commit:
         name: pre-commit
-        runs-on: ubuntu-latest
-        timeout-minutes: 15
+        runs-on: ubuntu-latest # (editable)
+        timeout-minutes: 15 # (editable)
         steps:
             - name: checkout
+              # (editable) pin
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                  fetch-depth: 0
-                  submodules: recursive
-                  token: ${{ secrets.GITHUB_TOKEN }}
 
             - name: setup-mise
+              # (editable) pin
               uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
 
             - name: cache-deps
               env:
                   CACHE_KEY_PREFIX: deps-${{ github.workflow }}-${{ github.job }}-${{ runner.os }}
                   CACHE_KEY_DEPS: ${{ hashFiles('uv.lock', '.pre-commit-config.yaml') }}
+              # (editable) pin
               uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
                   path: |
@@ -43,16 +43,21 @@ jobs:
                   restore-keys: |
                       ${{ env.CACHE_KEY_PREFIX }}-${{ env.CACHE_KEY_DEPS }}-${{ github.run_id }}-
                       ${{ env.CACHE_KEY_PREFIX }}-${{ env.CACHE_KEY_DEPS }}-
+                      ${{ env.CACHE_KEY_PREFIX }}-${{ hashFiles('uv.lock') }}-
                       ${{ env.CACHE_KEY_PREFIX }}-
 
             - name: install-dependencies
               run: uv sync --all-extras --all-groups --frozen
 
             - name: setup-path
-              run: echo "${GITHUB_WORKSPACE}/.venv/bin" >> "$GITHUB_PATH"
+              run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
 
             - name: run-pre-commit
               run: SKIP=lint uv run pre-commit run --all-files
 
             - name: run-lint-slow
               run: bake lint --slow
+
+            # (editable) more steps below
+
+    # (editable) more jobs below

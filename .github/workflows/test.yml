@@ -1,13 +1,21 @@
+# managed by bakefile; edit only the parts marked "editable"
 name: test
 
 on:
     workflow_call:
         inputs:
-            target_python_version:
-                description: "Target Python version for SonarQube and Codecov"
-                required: false
+            python_versions:
                 type: string
-                default: "3.15"
+                default: "['3.11', '3.12', '3.13', '3.14', '3.15']" # (editable)
+                description: "JSON array of Python versions to test"
+            target_python_version:
+                type: string
+                default: "3.15" # (editable)
+                description: "Python version to use for coverage and SonarQube scans"
+            upload_coverage:
+                type: boolean
+                default: true
+                description: "Whether to upload coverage reports"
         secrets:
             SONAR_TOKEN:
                 required: false
@@ -24,32 +32,35 @@ defaults:
 jobs:
     test:
         name: test
-        # TODO: Consider adding macOS and Windows to matrix for cross-platform testing
-        runs-on: ubuntu-latest
-        timeout-minutes: 20
         strategy:
             fail-fast: false
             matrix:
-                python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+                os: [ubuntu-latest] # (editable)
+                python-version: ${{ fromJson(inputs.python_versions) }}
+        runs-on: ${{ matrix.os }} # (editable)
+        timeout-minutes: 20 # (editable)
 
         steps:
             - name: checkout
+              # (editable) pin
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   fetch-depth: 0
 
             - name: set-python-version
               env:
-                  MATRIX_PYTHON_VERSION: ${{ matrix.python-version }}
-              run: echo "${MATRIX_PYTHON_VERSION}" > .python-version
+                  PYTHON_VERSION: ${{ matrix.python-version }}
+              run: echo "$PYTHON_VERSION" > .python-version
 
             - name: setup-mise
+              # (editable) pin
               uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
 
             - name: cache-venv
               env:
                   CACHE_KEY_PREFIX: venv-${{ github.workflow }}-${{ github.job }}-${{ runner.os }}-py${{ matrix.python-version }}
                   CACHE_KEY_DEPS: ${{ hashFiles('uv.lock') }}
+              # (editable) pin
               uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
                   path: |
@@ -66,13 +77,19 @@ jobs:
               run: uv sync --all-extras --all-groups --frozen
 
             - name: setup-path
-              run: echo "${GITHUB_WORKSPACE}/.venv/bin" >> "$GITHUB_PATH"
+              run: |
+                  if [ "$RUNNER_OS" == "Windows" ]; then
+                      echo "$GITHUB_WORKSPACE/.venv/Scripts" >> "$GITHUB_PATH"
+                  else
+                      echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+                  fi
 
             - name: run-tests
               run: bake test
 
             - name: upload-coverage-reports-to-codecov
-              if: ${{ matrix.python-version == inputs.target_python_version && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
+              if: ${{ inputs.upload_coverage && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
+              # (editable) pin
               uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
               with:
                   fail_ci_if_error: true
@@ -80,7 +97,10 @@ jobs:
                   verbose: true
 
             - name: sonarqube-scan
-              if: ${{ matrix.python-version == inputs.target_python_version && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
+              if: ${{ runner.os == 'Linux' && matrix.python-version == inputs.target_python_version && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
+              # (editable) pin
               uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
               env:
                   SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+    # (editable) more jobs below

@@ -1,29 +1,32 @@
+# managed by bakefile; edit only the parts marked "editable"
 name: cd
 
 on:
+    # (editable)
     push:
         branches:
             - main
     workflow_dispatch:
 
-permissions: {}
+permissions:
+    contents: read
 
 concurrency:
-    group: ${{ github.workflow }}-caller-${{ github.ref }}
-    # queue, never cancel: a cancelled run could stop a release halfway
+    group: cd-caller-${{ github.ref }}
     cancel-in-progress: false
 
 jobs:
     # ====================================================
-    # Versioning and Release
+    # Versioning
     # ====================================================
     semantic-release:
         name: semantic-release
-        uses: wislertt/zerv/.github/workflows/shared-semantic-release.yml@32a93082c838784d62f31d843ddb1f9206506e30 # v0.8.44
         permissions:
-            contents: write # required by shared-semantic-release.yml: push the release tag and the GitHub release
-            issues: write # required by shared-semantic-release.yml: comment on the issues a release resolves
-            pull-requests: write # required by shared-semantic-release.yml: comment on the pull requests a release includes
+            contents: write # push the release tag and the GitHub release
+            issues: write # comment on the issues a release resolves
+            pull-requests: write # comment on the pull requests a release includes
+        # (editable) pin
+        uses: wislertt/zerv/.github/workflows/shared-semantic-release.yml@32a93082c838784d62f31d843ddb1f9206506e30 # v0.8.44
         with:
             allowed_workflow_dispatch_branches: '["main"]'
             fail_on_invalid_workflow_dispatch_ref: true
@@ -31,15 +34,15 @@ jobs:
     zerv-versioning:
         needs: semantic-release
         if: ${{ needs.semantic-release.outputs.is_valid_semantic_release == 'true' }}
+        # (editable) pin
         uses: wislertt/zerv/.github/workflows/shared-zerv-versioning.yml@32a93082c838784d62f31d843ddb1f9206506e30 # v0.8.44
-        permissions:
-            contents: read
 
     create-version-prefix-tags:
         needs: zerv-versioning
-        uses: wislertt/zerv/.github/workflows/shared-create-tags.yml@32a93082c838784d62f31d843ddb1f9206506e30 # v0.8.44
         permissions:
-            contents: write # required by shared-create-tags.yml: push the version tags
+            contents: write # push the version prefix tags
+        # (editable) pin
+        uses: wislertt/zerv/.github/workflows/shared-create-tags.yml@32a93082c838784d62f31d843ddb1f9206506e30 # v0.8.44
         with:
             tags: >-
                 [
@@ -47,58 +50,48 @@ jobs:
                   "${{ fromJson(needs.zerv-versioning.outputs.versions).v_major_minor }}"
                 ]
 
+    # (editable) more jobs below
+
     # ====================================================
-    # Test and Lint
+    # Checks
     # ====================================================
     test:
         uses: $/.github/workflows/test.yml
-        permissions:
-            contents: read
-        # repository secrets; to use an environment, inline the called workflow in a job with one and drop the ignore
+        # repository secrets; to use an environment, take this job over in the section's block and drop the ignore
         # jactionlint ignore=secrets-outside-env
         secrets:
             SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
             CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
-    test-reproducibility:
-        name: test-reproducibility
-        uses: $/.github/workflows/test-reproducibility.yml
-        permissions:
-            contents: read
-
     pre-commit:
-        name: pre-commit
         uses: $/.github/workflows/pre-commit.yml
-        permissions:
-            contents: read
+
+    # (editable) more jobs below
+    test-reproducibility:
+        uses: $/.github/workflows/test-reproducibility.yml
 
     # ====================================================
-    # Deployment
+    # Deployment without environment
     # ====================================================
     publish-pypi:
         needs: zerv-versioning
         uses: $/.github/workflows/publish.yml
-        permissions:
-            contents: read
         with:
             version: ${{ fromJson(needs.zerv-versioning.outputs.versions).pep440 }}
-            registry: "pypi"
-            python_version: "3.15"
-        # repository secrets; to use an environment, inline the called workflow in a job with one and drop the ignore
+            registry: pypi
+        # repository secrets; to use an environment, take this job over in the section's block and drop the ignore
         # jactionlint ignore=secrets-outside-env
         secrets:
             PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
 
+    # (editable) more jobs below
     publish-test-pypi:
         needs: zerv-versioning
         uses: $/.github/workflows/publish.yml
-        permissions:
-            contents: read
         with:
             version: ${{ fromJson(needs.zerv-versioning.outputs.versions).pep440 }}
-            registry: "test-pypi"
-            python_version: "3.15"
-        # repository secrets; to use an environment, inline the called workflow in a job with one and drop the ignore
+            registry: test-pypi
+        # repository secrets; to use an environment, take this job over in the section's block and drop the ignore
         # jactionlint ignore=secrets-outside-env
         secrets:
             PYPI_API_TOKEN: ${{ secrets.TEST_PYPI_API_TOKEN }}

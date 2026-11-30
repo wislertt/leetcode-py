@@ -1,0 +1,27 @@
+# managed by bakefile; edit only the parts marked "editable"
+name: ci
+
+on:
+    pull_request:
+        types: [opened, edited, synchronize, reopened]
+
+permissions:
+    pull-requests: read # read the pull request title
+
+concurrency:
+    group: semantic-pull-request-${{ github.event.pull_request.number || github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    semantic-pull-request:
+        name: semantic-pull-request
+        runs-on: ubuntu-latest # (editable)
+        timeout-minutes: 5 # (editable)
+        steps:
+            - name: validate-pr-title
+              # (editable) pin
+              uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+            # (editable) more steps below

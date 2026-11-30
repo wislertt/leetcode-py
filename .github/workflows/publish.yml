@@ -1,3 +1,4 @@
+# managed by bakefile; edit only the parts marked "editable"
 name: publish-python-package
 
 on:
@@ -15,7 +16,12 @@ on:
             python_version:
                 required: false
                 type: string
-                description: "Python version"
+                description: "Python version; the repository's .python-version when empty"
+            allow_fail:
+                required: false
+                type: boolean
+                description: "Allow publish to fail without failing the workflow"
+                default: false
         secrets:
             PYPI_API_TOKEN:
                 required: true
@@ -30,30 +36,37 @@ defaults:
 jobs:
     publish:
         name: publish
-        runs-on: ubuntu-latest
-        timeout-minutes: 10
-
+        runs-on: ubuntu-latest # (editable)
+        timeout-minutes: 10 # (editable)
         steps:
             - name: checkout
+              # (editable) pin
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
             - name: set-python-version
+              if: ${{ inputs.python_version != '' }}
               env:
                   PYTHON_VERSION: ${{ inputs.python_version }}
               run: echo "$PYTHON_VERSION" > .python-version
 
             - name: setup-mise
+              # (editable) pin
               uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
 
             - name: install-dependencies
               run: uv sync --all-extras --all-groups --frozen
 
             - name: setup-path
-              run: echo "${GITHUB_WORKSPACE}/.venv/bin" >> "$GITHUB_PATH"
+              run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
 
             - name: publish
+              continue-on-error: ${{ inputs.allow_fail }}
               env:
                   BAKE_PUBLISH_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
                   REGISTRY: ${{ inputs.registry }}
                   VERSION: ${{ inputs.version }}
               run: bake publish --registry "$REGISTRY" --version "$VERSION"
+
+            # (editable) more steps below
+
+    # (editable) more jobs below
