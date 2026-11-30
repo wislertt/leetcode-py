@@ -14,13 +14,14 @@ from rich.panel import Panel
 from rich.syntax import Syntax
 from rich.text import Text
 
+from bakelib_next import MintlifySpace
 from leetcode_py.tools.generator import batch_format_and_check
 
 problem_option = Annotated[str | None, typer.Option("-p", "--problem")]
 force_option = Annotated[bool, typer.Option("-f", "--force")]
 
 
-class MyBakebook(SecurityGitHubActionsSpace, RenovateSpace, PythonLibSpace):
+class MyBakebook(SecurityGitHubActionsSpace, RenovateSpace, MintlifySpace, PythonLibSpace):
     bake_manage_content: bool = True
     ci: bool = False
     problem: str = "available_captures_for_rook"
@@ -117,14 +118,6 @@ class MyBakebook(SecurityGitHubActionsSpace, RenovateSpace, PythonLibSpace):
         )
 
         console.success("Brand assets regenerated into docs/site/img/brand/")
-
-    @command("docs", help="Run Mintlify docs dev server")
-    def docs(self):
-        self.ctx.run("mintlify dev", cwd=Path("docs/site"))
-
-    @command("docs-check", help="Check docs site for broken links")
-    def docs_check(self):
-        self.ctx.run("mintlify broken-links", cwd=Path("docs/site"))
 
     @command("check-test-cases", help="Find problems with few test cases")
     def check_test_cases(
