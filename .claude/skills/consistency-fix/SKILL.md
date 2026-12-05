@@ -19,7 +19,7 @@ Renames `leetcode/` to `.cache/check-consistency/backup` (rename, not copy) → 
 
 **Interrupted-run recovery:** a run killed mid-window leaves `leetcode/` as freshly generated stubs; the real tree is still at `.cache/check-consistency/backup`. Restore with `rm -rf leetcode && mv .cache/check-consistency/backup leetcode`. The next run refuses to start while that backup exists, so it can never be silently cleaned.
 
-**Docs skip during the check:** the check calls `lint(skip_docs=True)` (also exposed as `bake lint --skip-docs`) because the tree holds stubs then; the finally block regenerates docs once from the restored tree. If stub text still reaches `docs/site/problems/` with clean git status, some other path generated docs against a stub tree — fix is a plain `uv run python scripts/gen_problems.py`, never a hand-edit (see Class 3).
+**Docs skip during the check:** the check calls `lint(exclude=DOCS_GEN_STEPS)` (by hand: `bake lint --exclude gen-catalog --exclude gen-problems`) because the tree holds stubs then; the finally block regenerates docs once from the restored tree. If stub text still reaches `docs/site/problems/` with clean git status, some other path generated docs against a stub tree — fix is a plain `uv run python scripts/gen_problems.py`, never a hand-edit (see Class 3).
 
 - `-` lines = backup (committed working tree)
 - `+` lines = fresh generated (source of truth)
@@ -125,7 +125,7 @@ grep -rl "TODO: Implement" leetcode/*/solution.py | wc -l  # leetcode/ still clo
 uv run python scripts/gen_problems.py
 ```
 
-**Prevention (already in place, do not remove):** `bakefile.py` `check_consistency` calls `lint(skip_docs=True)` mid-check and re-runs `gen_problems.py` after the restore in the `finally` block. If you touch that code path, keep both halves.
+**Prevention (already in place, do not remove):** `bakefile.py` `check_consistency` calls `lint(exclude=DOCS_GEN_STEPS)` mid-check and re-runs `gen_problems.py` after the restore in the `finally` block. If you touch that code path, keep both halves.
 
 **Interpretation rule:** stub text in ANY generated artifact with a clean git status = the artifact was written during a clobber window. Git history cannot tell you this — the file looks legitimately generated. Only the grep catches it.
 

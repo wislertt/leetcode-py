@@ -1,3 +1,4 @@
+// managed by bakefile; edit only the parts marked "editable"
 const types = ["feat", "fix", "chore", "docs", "style", "refactor", "perf", "test", "build", "ci", "revert"]
 
 const types_glob = `{${types.join(",")}}`
@@ -30,4 +31,5 @@ export default {
         "@semantic-release/release-notes-generator",
         "@semantic-release/github",
     ],
+    // (editable) more options
 }

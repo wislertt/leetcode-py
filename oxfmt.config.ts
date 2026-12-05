@@ -5,6 +5,7 @@ export default {
     trailingComma: "es5",
     printWidth: 105,
     ignorePatterns: [
-        // (editable)
+        // (editable) ignore patterns
     ],
+    // (editable) more options
 }

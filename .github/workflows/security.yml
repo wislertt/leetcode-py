@@ -1,16 +1,17 @@
 # managed by bakefile; edit only the parts marked "editable"
 name: security
 on:
-    # (editable)
+    # (editable) events
     push:
     workflow_dispatch:
     schedule:
         - cron: "0 4 * * *"
 
-# (editable)
+# (editable) permissions
 permissions:
     contents: read
 
+# (editable) concurrency
 concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: true
@@ -28,12 +29,14 @@ jobs:
             - name: run-trivy-scan
               # (editable) pin
               uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+              # (editable) trivy-action inputs
               with:
                   scan-type: fs
                   format: table
                   exit-code: "1"
                   vuln-type: "os,library"
-                  # (editable) more trivy-action inputs
+
+            # (editable) more steps below
 
     gitleaks:
         name: gitleaks
@@ -52,5 +55,7 @@ jobs:
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
                   # (editable) more gitleaks-action env
+
+            # (editable) more steps below
 
     # (editable) more jobs below

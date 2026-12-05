@@ -8,8 +8,27 @@ from typing import Annotated
 
 import typer
 from bake import command, console
-from bakelib import PythonLibSpace, RenovateSpace, SecurityGitHubActionsSpace
-from bakelib._params import DurationsOption, slow_option
+from bakelib import (
+    LintStep,
+    LintSteps,
+    MintlifySpace,
+    PreCommitSpace,
+    PythonLibSpace,
+    RenovateSpace,
+    SecurityGitHubActionsSpace,
+    ZervFlowGitHubActionsSpace,
+    params,
+)
+from bakelib.spaces.github_actions import (
+    ZERV_CI_VERSIONING,
+    ZERV_FLOW_PYTHON_LIB,
+    ZERV_LINT,
+    ZERV_PYTHON_LIB_WORKFLOWS,
+    ZERV_TEST,
+    ZervFlowJobs,
+    ZervFlowSection,
+    ZervFlowWorkflow,
+)
 from rich.panel import Panel
 from rich.syntax import Syntax
 from rich.text import Text
@@ -18,36 +37,56 @@ from leetcode_py.tools.generator import batch_format_and_check
 
 problem_option = Annotated[str | None, typer.Option("-p", "--problem")]
 force_option = Annotated[bool, typer.Option("-f", "--force")]
+DOCS_GEN_STEPS = ["gen-catalog", "gen-problems"]
+
+# ZERV_FLOW_PYTHON_LIB, plus a shown ci deploy section for the pre-release publish-test-pypi job
+ZERV_FLOW = ZervFlowJobs(
+    ci=ZervFlowWorkflow(
+        versioning=ZERV_CI_VERSIONING,
+        checks=[ZERV_TEST, ZERV_LINT],
+        deploy_without_env=ZervFlowSection(shown=True),
+    ),
+    cd=ZERV_FLOW_PYTHON_LIB.cd,
+    workflows=ZERV_PYTHON_LIB_WORKFLOWS,
+)
 
 
-class MyBakebook(SecurityGitHubActionsSpace, RenovateSpace, PythonLibSpace):
-    bake_manage_content: bool = True
+class MyBakebook(
+    ZervFlowGitHubActionsSpace,
+    SecurityGitHubActionsSpace,
+    RenovateSpace,
+    PreCommitSpace,
+    MintlifySpace,
+    PythonLibSpace,
+):
+    zerv_flow = ZERV_FLOW
+    bake_manage_content = True
     ci: bool = False
     problem: str = "available_captures_for_rook"
 
-    def lint(
-        self,
-        slow: Annotated[int, slow_option(help="Add slow steps: -s runs every check")] = 0,
-        skip_docs: Annotated[
-            bool,
-            typer.Option(
-                "--skip-docs",
-                help="Skip docs generation (check-consistency regenerates docs "
-                "from the restored tree after the run)",
-            ),
-        ] = False,
-    ) -> None:
-        self.ctx.run("uv run python scripts/sort_tags.py")
-        self.ctx.run("uv run python scripts/check_tag_problems.py")
-        if not skip_docs:
-            self.ctx.run("uv run python scripts/gen_catalog.py")
-            self.ctx.run("uv run python scripts/gen_problems.py")
-        super().lint(slow=slow)
+    def _get_lint_steps(self) -> LintSteps:
+        def script(name: str, *, at: str, parallel: bool = False) -> LintStep:
+            return self._command_lint_step(
+                f"uv run python scripts/{name}.py", tier="fast", at=at, parallel=parallel
+            )
+
+        return (
+            super()
+            ._get_lint_steps()
+            .add(
+                {
+                    "gen-catalog": script("gen_catalog", at="format"),
+                    "gen-problems": script("gen_problems", at="format"),
+                    "sort-tags": script("sort_tags", at="check", parallel=True),
+                    "check-tag-problems": script("check_tag_problems", at="check", parallel=True),
+                }
+            )
+        )
 
     def _get_required_cli_tools(self) -> dict[str, set[Path] | None]:
         return super()._get_required_cli_tools() | {"dot": None}
 
-    def test(self, durations: DurationsOption = None) -> None:
+    def test(self, durations: params.DurationsOption = None) -> None:
         tests_paths: list[str] = ["tests/", "leetcode/"]
         self._test(tests_paths=tests_paths, durations=durations)
 
@@ -117,14 +156,6 @@ class MyBakebook(SecurityGitHubActionsSpace, RenovateSpace, PythonLibSpace):
         )
 
         console.success("Brand assets regenerated into docs/site/img/brand/")
-
-    @command("docs", help="Run Mintlify docs dev server")
-    def docs(self):
-        self.ctx.run("mintlify dev", cwd=Path("docs/site"))
-
-    @command("docs-check", help="Check docs site for broken links")
-    def docs_check(self):
-        self.ctx.run("mintlify broken-links", cwd=Path("docs/site"))
 
     @command("check-test-cases", help="Find problems with few test cases")
     def check_test_cases(
@@ -223,7 +254,7 @@ class MyBakebook(SecurityGitHubActionsSpace, RenovateSpace, PythonLibSpace):
             # here because lint's own ty pass covers it (was 2 passes before).
             batch_format_and_check([leetcode_path], run_ty=False)
             console.echo("Linting generated files...")
-            self.lint(skip_docs=True)
+            self.lint(exclude=DOCS_GEN_STEPS)
             self._run_consistency_check(leetcode_path, backup_path)
         finally:
             console.echo("Restoring original leetcode/...")
