@@ -1,13 +1,16 @@
 # managed by bakefile; edit only the parts marked "editable"
-name: ci
+name: semantic-pull-request
 
 on:
+    # (editable) events
     pull_request:
         types: [opened, edited, synchronize, reopened]
 
+# (editable) permissions
 permissions:
     pull-requests: read # read the pull request title
 
+# (editable) concurrency
 concurrency:
     group: semantic-pull-request-${{ github.event.pull_request.number || github.ref }}
     cancel-in-progress: true
@@ -25,3 +28,5 @@ jobs:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
             # (editable) more steps below
+
+    # (editable) more jobs below

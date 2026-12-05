@@ -2,13 +2,15 @@
 name: ci
 
 on:
-    # (editable)
+    # (editable) events
     pull_request:
         types: [opened, synchronize, reopened]
 
+# (editable) permissions
 permissions:
     contents: read
 
+# (editable) concurrency
 concurrency:
     group: ci-caller-${{ github.event.pull_request.number || github.ref }}
     cancel-in-progress: true
@@ -61,11 +63,11 @@ jobs:
         # repository secrets; to use an environment, take this job over in the section's block and drop the ignore
         # jactionlint ignore=secrets-outside-env
         secrets:
-            SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
             CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+            SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
-    pre-commit:
-        uses: $/.github/workflows/pre-commit.yml
+    lint:
+        uses: $/.github/workflows/lint.yml
 
     # (editable) more jobs below
     test-reproducibility:

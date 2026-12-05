@@ -31,4 +31,5 @@ export default {
         "@semantic-release/release-notes-generator",
         "@semantic-release/github",
     ],
+    // (editable) more options
 }
