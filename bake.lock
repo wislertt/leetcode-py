@@ -3,22 +3,58 @@ revision = 1
 
 [managed-content.".github/renovate.json5"]
 template = "bakelib.spaces.misc:renovate.json5"
-hash = "sha256:1cc1d771707519e5a866b9286b300a48d951c4dc3d589e0e1e29aa17bb2b97d7"
+hash = "sha256:59eb99629084464ad3ac90c5e105bbcd2f0d6cf7e84f32d07e5b95a263bd97fb"
+
+[managed-content.".github/workflows/cd.yml"]
+template = "bakelib.spaces.github_actions:cd.yml"
+hash = "sha256:d3b53084e6d81ca5e96b51a8f29bc2fb21c345bc7e15ebde719a210b331c5c5b"
+editable.checks = "    test-reproducibility:\n        uses: $/.github/workflows/test-reproducibility.yml\n"
+editable.deploy_without_env = "    publish-test-pypi:\n        needs: zerv-versioning\n        uses: $/.github/workflows/publish.yml\n        with:\n            version: ${{ fromJson(needs.zerv-versioning.outputs.versions).pep440 }}\n            registry: test-pypi\n        # repository secrets; to use an environment, take this job over in the section's block and drop the ignore\n        # jactionlint ignore=secrets-outside-env\n        secrets:\n            PYPI_API_TOKEN: ${{ secrets.TEST_PYPI_API_TOKEN }}\n"
+
+[managed-content.".github/workflows/ci.yml"]
+template = "bakelib.spaces.github_actions:ci.yml"
+hash = "sha256:def6edd52265baf8c5c41042ec7c5f60a709d724da1789ce84d7bacf511f6719"
+editable.checks = "    test-reproducibility:\n        uses: $/.github/workflows/test-reproducibility.yml\n"
+editable.deploy_without_env = "    publish-test-pypi:\n        if: ${{ needs.check-pre-release.outputs.has_label == 'true' }}\n        needs: [zerv-versioning, check-pre-release]\n        uses: $/.github/workflows/publish.yml\n        with:\n            version: ${{ fromJson(needs.zerv-versioning.outputs.versions).pep440 }}\n            registry: test-pypi\n        # repository secrets; to use an environment, take this job over in the section's block and drop the ignore\n        # jactionlint ignore=secrets-outside-env\n        secrets:\n            PYPI_API_TOKEN: ${{ secrets.TEST_PYPI_API_TOKEN }}\n"
+
+[managed-content.".github/workflows/lint.yml"]
+template = "bakelib.spaces.github_actions:lint.yml"
+hash = "sha256:2fc7e99d0eb56f53b0513b9eb5f6cb01b29e16fcb09f11f03ea591efc5f0cac0"
+editable.lint_timeout = "15"
+
+[managed-content.".github/workflows/publish.yml"]
+template = "bakelib.spaces.github_actions:publish.yml"
+hash = "sha256:395e13112077b28d79244cebe8d0853553bcc561cd3a4cf0ae616b15aa95fdcb"
+editable.publish_timeout = "10"
 
 [managed-content.".github/workflows/security.yml"]
 template = "bakelib.spaces.github_actions:security.yml"
-hash = "sha256:699129075100926a2f9eee5a4cd6b19ae08cc648701c45e7920f2c1f39d2a1c2"
+hash = "sha256:f96afe2d05e14a272de58b83f2081a98c21a046804edb560307f13f2c19612d9"
+
+[managed-content.".github/workflows/semantic-pull-request.yml"]
+template = "bakelib.spaces.github_actions:semantic-pull-request.yml"
+hash = "sha256:8689c9531aa4215f0f992b5886217c8799734774e8ec1f3e4908ebc1e5ed5857"
+
+[managed-content.".github/workflows/test.yml"]
+template = "bakelib.spaces.github_actions:test.yml"
+hash = "sha256:2302df377f45a680d313d342edbb4d2b8b12340482366b5df7f78ea12f8a6f64"
+editable.test_os = "ubuntu-latest"
+editable.test_timeout = "20"
 
 [managed-content.".gitignore"]
 template = "bakelib.spaces.base:gitignore"
-hash = "sha256:42254da940e19a66013deadd76042e21edcd9379e171effd524696f67aca7099"
+hash = "sha256:183037ab9d50b453a477457416276ca78b40cbddf3fd6ae498dc483e14bf59b3"
 
 [managed-content.".pre-commit-config.yaml"]
-template = "bakelib.spaces.base:pre-commit-config.yaml"
-hash = "sha256:1afd703e25a3c6231b0545b09356084ed168dde80cae7113f252c0e18e680d62"
-editable.max_kb = "20000"
+template = "bakelib.spaces.git_hooks:pre-commit-config.yaml"
+hash = "sha256:26a53cf42029b188c00408d70e5a13aa0cbc4f5c533ada92dbf6a059716f5165"
+editable.check_added_large_files_options = "            args: [\"--maxkb=20000\"]\n"
 editable.repo = "          - id: nb-to-py\n            name: convert notebooks to python\n            entry: bake nb-to-py\n            language: system\n            pass_filenames: false\n"
+
+[managed-content.".releaserc.mjs"]
+template = "bakelib.spaces.github_actions:releaserc.mjs"
+hash = "sha256:a97b10fab399be4b3a8561a26aa437c320832aef696bccad859538ed92f72e08"
 
 [managed-content."oxfmt.config.ts"]
 template = "bakelib.spaces.base:oxfmt-config.ts"
-hash = "sha256:0d588fb50209dba05c805111bc1750eca893117307af7b7a87589d49252b35f6"
+hash = "sha256:24a3f17d2e79a08143fb5eb41eb07ab8dce4b434194e83051bdbb034f8515716"
