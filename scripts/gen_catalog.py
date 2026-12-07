@@ -202,6 +202,11 @@ def topic_url(slug: str, part: int = 1) -> str:
     return f"/catalog/topics/{slug}" if part == 1 else f"/catalog/topics/{slug}-{part}"
 
 
+def noindex_lines(part: int) -> list[str]:
+    # Parts >= 2 read as scaled boilerplate to Google; noindex also drops them from the sitemap.
+    return [] if part == 1 else ["noindex: true"]
+
+
 def topic_page_slugs(problems: dict[str, dict]) -> set[str]:
     """Slugs with enough problems to earn their own page (TOPIC_MIN_PROBLEMS).
     gen_problems links only these; other topics stay plain text."""
@@ -318,6 +323,7 @@ def render_collection_page(
             f'title: "{page_title}"',
             f"sidebarTitle: {display if i == 1 else f'{display} ({start}-{end})'}",
             f'description: "{description}"',
+            *noindex_lines(i),
             "---",
             "",
             GENERATED_HEADER,
@@ -381,6 +387,7 @@ def render_all_pages(problems: dict[str, dict]) -> dict[Path, str]:
             f'title: "{title}"',
             f"sidebarTitle: {'All Problems' if i == 1 else f'All ({start}-{end})'}",
             f'description: "{description}"',
+            *noindex_lines(i),
             "---",
             "",
             GENERATED_HEADER,
@@ -436,6 +443,7 @@ def render_difficulty_pages(problems: dict[str, dict]) -> dict[Path, str]:
                 f'title: "{title}"',
                 f"sidebarTitle: {difficulty if i == 1 else f'{difficulty} ({start}-{end})'}",
                 f'description: "{description}"',
+                *noindex_lines(i),
                 "---",
                 "",
                 GENERATED_HEADER,
@@ -457,7 +465,7 @@ def render_difficulty_pages(problems: dict[str, dict]) -> dict[Path, str]:
 def render_topic_pages(problems: dict[str, dict], topics: dict[str, dict]) -> dict[Path, str]:
     """Topic index (the only page in the nav) plus one page per topic,
     paginated in CHUNK_SIZE chunks. Per-topic pages live out of the nav on
-    purpose: docs.json sets seo.indexing "all", so they stay sitemapped and
+    purpose: docs.json sets seo.indexing "all", so part 1 stays sitemapped and
     linkable from problem pages without flooding the sidebar."""
     pages: dict[Path, str] = {}
 
@@ -520,6 +528,7 @@ def render_topic_pages(problems: dict[str, dict], topics: dict[str, dict]) -> di
                 f'title: "{title}"',
                 f"sidebarTitle: {display if i == 1 else f'{display} ({start}-{end})'}",
                 f'description: "{description}"',
+                *noindex_lines(i),
                 "---",
                 "",
                 GENERATED_HEADER,
