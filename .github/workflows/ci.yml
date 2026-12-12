@@ -1,16 +1,13 @@
-# managed by bakefile; edit only the parts marked "editable"
+# managed by bakefile; run `bake mc view <path>` to see what you may edit
 name: ci
 
 on:
-    # (editable) events
     pull_request:
         types: [opened, synchronize, reopened]
 
-# (editable) permissions
 permissions:
     contents: read
 
-# (editable) concurrency
 concurrency:
     group: ci-caller-${{ github.event.pull_request.number || github.ref }}
     cancel-in-progress: true
@@ -24,8 +21,7 @@ jobs:
         permissions:
             contents: read
             pull-requests: read # read the pre-release label of the pull request
-        # (editable) pin
-        uses: wislertt/zerv/.github/workflows/shared-check-pr-label-and-branch.yml@c6463ad31c2c92b78582c958316ccf0db5950181 # v0.8.48
+        uses: wislertt/zerv/.github/workflows/shared-check-pr-label-and-branch.yml@9ed6f1ceac790ad4eb3c5712a37b683f99f030b2 # v0.8.50
         with:
             target_label: "pre-release"
             branch_prefixes: '["release/"]'
@@ -34,8 +30,7 @@ jobs:
     zerv-versioning:
         name: zerv-versioning
         needs: check-pre-release
-        # (editable) pin
-        uses: wislertt/zerv/.github/workflows/shared-zerv-versioning.yml@c6463ad31c2c92b78582c958316ccf0db5950181 # v0.8.48
+        uses: wislertt/zerv/.github/workflows/shared-zerv-versioning.yml@9ed6f1ceac790ad4eb3c5712a37b683f99f030b2 # v0.8.50
         with:
             schema: >-
                 ${{ (needs.check-pre-release.outputs.is_valid == 'true'
@@ -48,35 +43,32 @@ jobs:
         if: ${{ needs.check-pre-release.outputs.is_valid == 'true' }}
         permissions:
             contents: write # push the pre-release tag
-        # (editable) pin
-        uses: wislertt/zerv/.github/workflows/shared-create-tags.yml@c6463ad31c2c92b78582c958316ccf0db5950181 # v0.8.48
+        uses: wislertt/zerv/.github/workflows/shared-create-tags.yml@9ed6f1ceac790ad4eb3c5712a37b683f99f030b2 # v0.8.50
         with:
             tags: '["${{ fromJson(needs.zerv-versioning.outputs.versions).v_semver }}"]'
 
-    # (editable) more jobs below
+    # additional jobs
 
     # ====================================================
     # Checks
     # ====================================================
     test:
+        permissions:
+            contents: read
+            id-token: write # upload coverage to Codecov by OIDC; SonarQube Cloud secretless analysis
         uses: $/.github/workflows/test.yml
-        # repository secrets; to use an environment, take this job over in the section's block and drop the ignore
-        # jactionlint ignore=secrets-outside-env
-        secrets:
-            CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-            SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
     lint:
         uses: $/.github/workflows/lint.yml
 
-    # (editable) more jobs below
+    # additional jobs
     test-reproducibility:
         uses: $/.github/workflows/test-reproducibility.yml
 
     # ====================================================
     # Deployment without environment
     # ====================================================
-    # (editable) more jobs below
+    # additional jobs
     publish-test-pypi:
         if: ${{ needs.check-pre-release.outputs.has_label == 'true' }}
         needs: [zerv-versioning, check-pre-release]

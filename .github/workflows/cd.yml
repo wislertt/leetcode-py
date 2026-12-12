@@ -1,18 +1,15 @@
-# managed by bakefile; edit only the parts marked "editable"
+# managed by bakefile; run `bake mc view <path>` to see what you may edit
 name: cd
 
 on:
-    # (editable) events
     push:
         branches:
             - main
     workflow_dispatch:
 
-# (editable) permissions
 permissions:
     contents: read
 
-# (editable) concurrency
 concurrency:
     group: cd-caller-${{ github.ref }}
     cancel-in-progress: false
@@ -27,8 +24,7 @@ jobs:
             contents: write # push the release tag and the GitHub release
             issues: write # comment on the issues a release resolves
             pull-requests: write # comment on the pull requests a release includes
-        # (editable) pin
-        uses: wislertt/zerv/.github/workflows/shared-semantic-release.yml@c6463ad31c2c92b78582c958316ccf0db5950181 # v0.8.48
+        uses: wislertt/zerv/.github/workflows/shared-semantic-release.yml@9ed6f1ceac790ad4eb3c5712a37b683f99f030b2 # v0.8.50
         with:
             allowed_workflow_dispatch_branches: '["main"]'
             fail_on_invalid_workflow_dispatch_ref: true
@@ -37,8 +33,7 @@ jobs:
         name: zerv-versioning
         needs: semantic-release
         if: ${{ needs.semantic-release.outputs.is_valid_semantic_release == 'true' }}
-        # (editable) pin
-        uses: wislertt/zerv/.github/workflows/shared-zerv-versioning.yml@c6463ad31c2c92b78582c958316ccf0db5950181 # v0.8.48
+        uses: wislertt/zerv/.github/workflows/shared-zerv-versioning.yml@9ed6f1ceac790ad4eb3c5712a37b683f99f030b2 # v0.8.50
 
     create-version-prefix-tags:
         name: create-version-prefix-tags
@@ -46,8 +41,7 @@ jobs:
         if: ${{ needs.semantic-release.outputs.new_release_published == 'true' }}
         permissions:
             contents: write # push the version prefix tags
-        # (editable) pin
-        uses: wislertt/zerv/.github/workflows/shared-create-tags.yml@c6463ad31c2c92b78582c958316ccf0db5950181 # v0.8.48
+        uses: wislertt/zerv/.github/workflows/shared-create-tags.yml@9ed6f1ceac790ad4eb3c5712a37b683f99f030b2 # v0.8.50
         with:
             tags: >-
                 [
@@ -55,23 +49,21 @@ jobs:
                   "${{ fromJson(needs.zerv-versioning.outputs.versions).v_major_minor }}"
                 ]
 
-    # (editable) more jobs below
+    # additional jobs
 
     # ====================================================
     # Checks
     # ====================================================
     test:
+        permissions:
+            contents: read
+            id-token: write # upload coverage to Codecov by OIDC; SonarQube Cloud secretless analysis
         uses: $/.github/workflows/test.yml
-        # repository secrets; to use an environment, take this job over in the section's block and drop the ignore
-        # jactionlint ignore=secrets-outside-env
-        secrets:
-            CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-            SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
     lint:
         uses: $/.github/workflows/lint.yml
 
-    # (editable) more jobs below
+    # additional jobs
     test-reproducibility:
         uses: $/.github/workflows/test-reproducibility.yml
 
@@ -89,7 +81,7 @@ jobs:
         secrets:
             PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
 
-    # (editable) more jobs below
+    # additional jobs
     publish-test-pypi:
         needs: zerv-versioning
         uses: $/.github/workflows/publish.yml

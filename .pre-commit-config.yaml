@@ -1,26 +1,18 @@
-# managed by bakefile; edit only the parts marked "editable"
-# (editable) files no hook checks
+# managed by bakefile; run `bake mc view <path>` to see what you may edit
 repos:
     - repo: https://github.com/pre-commit/pre-commit-hooks
-      # (editable) pin
       rev: v6.0.0
       hooks:
           - id: trailing-whitespace
-            # (editable) trailing-whitespace options
           - id: end-of-file-fixer
-            # (editable) end-of-file-fixer options
           - id: check-yaml
-            # (editable) check-yaml options
           - id: check-added-large-files
-            # (editable) check-added-large-files options
             args: ["--maxkb=20000"]
     - repo: https://github.com/gitleaks/gitleaks
-      # (editable) pin
       rev: v8.30.0
       hooks:
           - name: gitleaks
             id: gitleaks
-            # (editable) gitleaks options
     - repo: local
       hooks:
           - id: lint
@@ -29,8 +21,7 @@ repos:
             language: system
             pass_filenames: false
             stages: [pre-commit]
-            # (editable) lint options
-          # (editable) repo hooks, or more repos below
+          # your own hooks, or more repos, go below
           - id: nb-to-py
             name: convert notebooks to python
             entry: bake nb-to-py

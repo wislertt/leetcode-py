@@ -3,64 +3,58 @@ revision = 1
 
 [managed-content.".github/renovate.json5"]
 template = "bakelib.spaces.misc:renovate.json5"
-hash = "sha256:59eb99629084464ad3ac90c5e105bbcd2f0d6cf7e84f32d07e5b95a263bd97fb"
+hash = "sha256:86d5f5f8e403cc7876f5d1f2229bdeb07d4db25bc549cb28badb776e1b17edf8"
 
 [managed-content.".github/workflows/cd.yml"]
 template = "bakelib.spaces.github_actions:cd.yml"
-hash = "sha256:d4035bff95610382b3a3b5f992f88744d4c60ddb2015a568ffee572a56bc8497"
+hash = "sha256:3aa1aa20cdac503098bae2caaf22f633ff13ffd2d627243499b7204e49dedbb5"
 editable.checks = "    test-reproducibility:\n        uses: $/.github/workflows/test-reproducibility.yml\n"
 editable.deploy_without_env = "    publish-test-pypi:\n        needs: zerv-versioning\n        uses: $/.github/workflows/publish.yml\n        with:\n            version: ${{ fromJson(needs.zerv-versioning.outputs.versions).pep440 }}\n            registry: test-pypi\n        # repository secrets; to use an environment, take this job over in the section's block and drop the ignore\n        # jactionlint ignore=secrets-outside-env\n        secrets:\n            PYPI_API_TOKEN: ${{ secrets.TEST_PYPI_API_TOKEN }}\n"
-editable.pin_create_version_prefix_tags_wislertt_zerv = "c6463ad31c2c92b78582c958316ccf0db5950181 # v0.8.48"
-editable.pin_semantic_release_wislertt_zerv = "c6463ad31c2c92b78582c958316ccf0db5950181 # v0.8.48"
-editable.pin_zerv_versioning_wislertt_zerv = "c6463ad31c2c92b78582c958316ccf0db5950181 # v0.8.48"
 
 [managed-content.".github/workflows/ci.yml"]
 template = "bakelib.spaces.github_actions:ci.yml"
-hash = "sha256:3774fd97aabb86293998e52b7e9cf8a7daffd08a971370f74180d793b49fa6d8"
+hash = "sha256:136cc6df7e3e980297a0d3c8dff9d4f45688cc5ac09bdbb2f28a0bb21b37a26b"
 editable.checks = "    test-reproducibility:\n        uses: $/.github/workflows/test-reproducibility.yml\n"
 editable.deploy_without_env = "    publish-test-pypi:\n        if: ${{ needs.check-pre-release.outputs.has_label == 'true' }}\n        needs: [zerv-versioning, check-pre-release]\n        uses: $/.github/workflows/publish.yml\n        with:\n            version: ${{ fromJson(needs.zerv-versioning.outputs.versions).pep440 }}\n            registry: test-pypi\n        # repository secrets; to use an environment, take this job over in the section's block and drop the ignore\n        # jactionlint ignore=secrets-outside-env\n        secrets:\n            PYPI_API_TOKEN: ${{ secrets.TEST_PYPI_API_TOKEN }}\n"
-editable.pin_check_pre_release_wislertt_zerv = "c6463ad31c2c92b78582c958316ccf0db5950181 # v0.8.48"
-editable.pin_tag_pre_release_wislertt_zerv = "c6463ad31c2c92b78582c958316ccf0db5950181 # v0.8.48"
-editable.pin_zerv_versioning_wislertt_zerv = "c6463ad31c2c92b78582c958316ccf0db5950181 # v0.8.48"
 
 [managed-content.".github/workflows/lint.yml"]
 template = "bakelib.spaces.github_actions:lint.yml"
-hash = "sha256:2fc7e99d0eb56f53b0513b9eb5f6cb01b29e16fcb09f11f03ea591efc5f0cac0"
+hash = "sha256:5a582fb08df5fb4a5fcedead079df2c766274184c516547f49089e091d602131"
 editable.lint_timeout = "15"
 
 [managed-content.".github/workflows/publish.yml"]
 template = "bakelib.spaces.github_actions:publish.yml"
-hash = "sha256:395e13112077b28d79244cebe8d0853553bcc561cd3a4cf0ae616b15aa95fdcb"
+hash = "sha256:69096a0f6345808c76f6a2072d49847cbf5b06c3f87893bddf263ea02f1f33bc"
 editable.publish_timeout = "10"
 
 [managed-content.".github/workflows/security.yml"]
 template = "bakelib.spaces.github_actions:security.yml"
-hash = "sha256:f96afe2d05e14a272de58b83f2081a98c21a046804edb560307f13f2c19612d9"
+hash = "sha256:dc2a24764a7945cd9cc34a6e022f183b5beec47725a7cb7572b529526f1cd6f8"
 
 [managed-content.".github/workflows/semantic-pull-request.yml"]
 template = "bakelib.spaces.github_actions:semantic-pull-request.yml"
-hash = "sha256:8689c9531aa4215f0f992b5886217c8799734774e8ec1f3e4908ebc1e5ed5857"
+hash = "sha256:77e096e5eb29146a6d01da24a402bfb2aa60a19a777665e7190207ffdaeef663"
 
 [managed-content.".github/workflows/test.yml"]
 template = "bakelib.spaces.github_actions:test.yml"
-hash = "sha256:2302df377f45a680d313d342edbb4d2b8b12340482366b5df7f78ea12f8a6f64"
+hash = "sha256:b156bc86522fd44abda043c3e7a15e4d629440e1f7174a9b081c0b241660b984"
 editable.test_os = "ubuntu-latest"
 editable.test_timeout = "20"
 
 [managed-content.".gitignore"]
 template = "bakelib.spaces.base:gitignore"
-hash = "sha256:183037ab9d50b453a477457416276ca78b40cbddf3fd6ae498dc483e14bf59b3"
+hash = "sha256:80c93fd43cd2f9a984be665a8c95b6b75528d34c90ab86daadcff7063af7ef8d"
 
 [managed-content.".pre-commit-config.yaml"]
 template = "bakelib.spaces.git_hooks:pre-commit-config.yaml"
-hash = "sha256:26a53cf42029b188c00408d70e5a13aa0cbc4f5c533ada92dbf6a059716f5165"
+hash = "sha256:7cb17ac5fab540be54d3f258a0ade21c4606cb1ece95e7bd1be05760d1ca7bbb"
 editable.check_added_large_files_options = "            args: [\"--maxkb=20000\"]\n"
 editable.repo = "          - id: nb-to-py\n            name: convert notebooks to python\n            entry: bake nb-to-py\n            language: system\n            pass_filenames: false\n"
 
 [managed-content.".releaserc.mjs"]
 template = "bakelib.spaces.github_actions:releaserc.mjs"
-hash = "sha256:a97b10fab399be4b3a8561a26aa437c320832aef696bccad859538ed92f72e08"
+hash = "sha256:de4828af972e58d6457ce582243c9624989d0b8b4f1fc789edf53ac16cfc75f8"
 
 [managed-content."oxfmt.config.ts"]
 template = "bakelib.spaces.base:oxfmt-config.ts"
-hash = "sha256:24a3f17d2e79a08143fb5eb41eb07ab8dce4b434194e83051bdbb034f8515716"
+hash = "sha256:c3d0dac7c08a570c3167e70186e3276b2587b6a3ced5f794c1efc33d93ffbba3"
