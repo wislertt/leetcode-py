@@ -1,4 +1,4 @@
-# managed by bakefile; edit only the parts marked "editable"
+# managed by bakefile; run `bake mc view <path>` to see what you may edit
 name: publish-python-package
 
 on:
@@ -26,11 +26,8 @@ on:
             PYPI_API_TOKEN:
                 required: true
 
-# (editable) permissions
 permissions:
     contents: read
-
-# (editable) concurrency
 
 defaults:
     run:
@@ -39,11 +36,10 @@ defaults:
 jobs:
     publish:
         name: publish
-        runs-on: ubuntu-latest # (editable)
-        timeout-minutes: 10 # (editable)
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
         steps:
             - name: checkout
-              # (editable) pin
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
             - name: set-python-version
@@ -53,8 +49,7 @@ jobs:
               run: echo "$PYTHON_VERSION" > .python-version
 
             - name: setup-mise
-              # (editable) pin
-              uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+              uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
 
             - name: install-dependencies
               run: uv sync --all-extras --all-groups --frozen
@@ -70,6 +65,4 @@ jobs:
                   VERSION: ${{ inputs.version }}
               run: bake publish --registry "$REGISTRY" --version "$VERSION"
 
-            # (editable) more steps below
-
-    # (editable) more jobs below
+    # additional jobs

@@ -1,4 +1,4 @@
-# managed by bakefile; edit only the parts marked "editable"
+# managed by bakefile; run `bake mc view <path>` to see what you may edit
 name: test
 
 on:
@@ -6,27 +6,19 @@ on:
         inputs:
             python_versions:
                 type: string
-                default: "['3.11', '3.12', '3.13', '3.14', '3.15']" # (editable)
+                default: "['3.11', '3.12', '3.13', '3.14', '3.15']"
                 description: "JSON array of Python versions to test"
             target_python_version:
                 type: string
-                default: "3.15" # (editable)
+                default: "3.15"
                 description: "Python version to use for coverage and SonarQube scans"
             upload_coverage:
                 type: boolean
                 default: true
                 description: "Whether to upload coverage reports"
-        secrets:
-            CODECOV_TOKEN:
-                required: false
-            SONAR_TOKEN:
-                required: false
 
-# (editable) permissions
 permissions:
     contents: read
-
-# (editable) concurrency
 
 defaults:
     run:
@@ -35,17 +27,19 @@ defaults:
 jobs:
     test:
         name: test
+        permissions:
+            contents: read
+            id-token: write # upload coverage to Codecov by OIDC; SonarQube Cloud secretless analysis
         strategy:
             fail-fast: false
             matrix:
-                os: [ubuntu-latest] # (editable)
+                os: [ubuntu-latest]
                 python-version: ${{ fromJson(inputs.python_versions) }}
-        runs-on: ${{ matrix.os }} # (editable)
-        timeout-minutes: 20 # (editable)
+        runs-on: ${{ matrix.os }}
+        timeout-minutes: 20
 
         steps:
             - name: checkout
-              # (editable) pin
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   fetch-depth: 0
@@ -56,14 +50,12 @@ jobs:
               run: echo "$PYTHON_VERSION" > .python-version
 
             - name: setup-mise
-              # (editable) pin
-              uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+              uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
 
             - name: cache-deps
               env:
                   CACHE_KEY_PREFIX: deps-${{ github.workflow }}-${{ github.job }}-${{ runner.os }}-${{ matrix.python-version }}
                   CACHE_KEY_DEPS: ${{ hashFiles('uv.lock') }}
-              # (editable) pin
               uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
                   path: |
@@ -93,20 +85,23 @@ jobs:
 
             - name: upload-coverage-reports-to-codecov
               if: ${{ inputs.upload_coverage && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
-              # (editable) pin
               uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
               with:
                   fail_ci_if_error: true
-                  token: ${{ secrets.CODECOV_TOKEN }}
+                  use_oidc: true
                   verbose: true
+
+            - name: sonarqube-auth
+              id: sonarqube-auth
+              if: ${{ runner.os == 'Linux' && matrix.python-version == inputs.target_python_version && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
+              uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
 
             - name: sonarqube-scan
               if: ${{ runner.os == 'Linux' && matrix.python-version == inputs.target_python_version && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
-              # (editable) pin
               uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
-              env:
-                  SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+              with:
+                  args: >-
+                      -Dsonar.organization=${{ steps.sonarqube-auth.outputs.organization }}
+                      -Dsonar.projectKey=${{ steps.sonarqube-auth.outputs.project-key }}
 
-            # (editable) more steps below
-
-    # (editable) more jobs below
+    # additional jobs

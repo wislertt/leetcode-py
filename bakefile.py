@@ -64,7 +64,7 @@ class MyBakebook(
     ci: bool = False
     problem: str = "available_captures_for_rook"
 
-    def _get_lint_steps(self) -> LintSteps:
+    def _get_lint_steps(self, **options: object) -> LintSteps:
         def script(name: str, *, at: str, parallel: bool = False) -> LintStep:
             return self._command_lint_step(
                 f"uv run python scripts/{name}.py", tier="fast", at=at, parallel=parallel
@@ -72,7 +72,7 @@ class MyBakebook(
 
         return (
             super()
-            ._get_lint_steps()
+            ._get_lint_steps(**options)
             .add(
                 {
                     "gen-catalog": script("gen_catalog", at="format"),

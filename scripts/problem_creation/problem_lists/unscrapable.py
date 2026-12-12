@@ -3,7 +3,7 @@
 # Problems that cannot be scraped due to being premium, API issues, or other
 # technical limitations.
 
-# Format: (problem_number, problem_name)
+# Each entry is a problem number and its problem name.
 
 # Already handled (created, or confirmed not applicable).
 UNSCRAPABLE_HANDLED = [
