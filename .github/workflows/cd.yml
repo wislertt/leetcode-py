@@ -24,7 +24,7 @@ jobs:
             contents: write # push the release tag and the GitHub release
             issues: write # comment on the issues a release resolves
             pull-requests: write # comment on the pull requests a release includes
-        uses: wislertt/zerv/.github/workflows/shared-semantic-release.yml@9ed6f1ceac790ad4eb3c5712a37b683f99f030b2 # v0.8.50
+        uses: wislertt/zerv/.github/workflows/shared-semantic-release.yml@e66bd5f1770ad7030c767a098da40011ac7f07f8 # v0.8.56
         with:
             allowed_workflow_dispatch_branches: '["main"]'
             fail_on_invalid_workflow_dispatch_ref: true
@@ -33,7 +33,7 @@ jobs:
         name: zerv-versioning
         needs: semantic-release
         if: ${{ needs.semantic-release.outputs.is_valid_semantic_release == 'true' }}
-        uses: wislertt/zerv/.github/workflows/shared-zerv-versioning.yml@9ed6f1ceac790ad4eb3c5712a37b683f99f030b2 # v0.8.50
+        uses: wislertt/zerv/.github/workflows/shared-zerv-versioning.yml@e66bd5f1770ad7030c767a098da40011ac7f07f8 # v0.8.56
 
     create-version-prefix-tags:
         name: create-version-prefix-tags
@@ -41,7 +41,7 @@ jobs:
         if: ${{ needs.semantic-release.outputs.new_release_published == 'true' }}
         permissions:
             contents: write # push the version prefix tags
-        uses: wislertt/zerv/.github/workflows/shared-create-tags.yml@9ed6f1ceac790ad4eb3c5712a37b683f99f030b2 # v0.8.50
+        uses: wislertt/zerv/.github/workflows/shared-create-tags.yml@e66bd5f1770ad7030c767a098da40011ac7f07f8 # v0.8.56
         with:
             tags: >-
                 [
