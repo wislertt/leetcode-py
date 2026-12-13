@@ -1,5 +1,5 @@
 # managed by bakefile; run `bake mc view <path>` to see what you may edit
-name: publish-python-package
+name: build
 
 on:
     workflow_call:
@@ -8,23 +8,18 @@ on:
                 required: true
                 type: string
                 description: "PEP440 version string"
-            registry:
+            targets:
                 required: false
                 type: string
-                description: "Publish registry (pypi or test-pypi)"
-                default: "test-pypi"
+                description: "JSON list of build legs, each with an os and an optional target"
+                default: |
+                    [
+                        {"os": "ubuntu-latest"}
+                    ]
             python_version:
                 required: false
                 type: string
                 description: "Python version; the repository's .python-version when empty"
-            allow_fail:
-                required: false
-                type: boolean
-                description: "Allow publish to fail without failing the workflow"
-                default: false
-        secrets:
-            PYPI_API_TOKEN:
-                required: true
 
 permissions:
     contents: read
@@ -34,10 +29,14 @@ defaults:
         shell: bash
 
 jobs:
-    publish:
-        name: publish
-        runs-on: ubuntu-latest
-        timeout-minutes: 10
+    build:
+        name: build
+        strategy:
+            fail-fast: false
+            matrix:
+                include: ${{ fromJSON(inputs.targets) }}
+        runs-on: ${{ matrix.os }}
+        timeout-minutes: 30
         steps:
             - name: checkout
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -55,14 +54,23 @@ jobs:
               run: uv sync --all-extras --all-groups --frozen
 
             - name: setup-path
-              run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+              run: |
+                  if [ "$RUNNER_OS" == "Windows" ]; then
+                      echo "$GITHUB_WORKSPACE/.venv/Scripts" >> "$GITHUB_PATH"
+                  else
+                      echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+                  fi
 
-            - name: publish
-              continue-on-error: ${{ inputs.allow_fail }}
+            - name: build
               env:
-                  BAKE_PUBLISH_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
-                  REGISTRY: ${{ inputs.registry }}
                   VERSION: ${{ inputs.version }}
-              run: bake publish --registry "$REGISTRY" --version "$VERSION"
+              run: bake build --version "$VERSION"
+
+            - name: upload-dist
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: dist-${{ matrix.target || 'default' }}
+                  path: dist/
+                  if-no-files-found: error
 
     # additional jobs

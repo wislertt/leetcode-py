@@ -9,6 +9,7 @@ from typing import Annotated
 import typer
 from bake import command, console
 from bakelib import (
+    DeployJob,
     LintStep,
     LintSteps,
     MintlifySpace,
@@ -16,19 +17,10 @@ from bakelib import (
     PythonLibSpace,
     RenovateSpace,
     SecurityGitHubActionsSpace,
+    TestSteps,
     ZervFlowGitHubActionsSpace,
-    params,
 )
-from bakelib.spaces.github_actions import (
-    ZERV_CI_VERSIONING,
-    ZERV_FLOW_PYTHON_LIB,
-    ZERV_LINT,
-    ZERV_PYTHON_LIB_WORKFLOWS,
-    ZERV_TEST,
-    ZervFlowJobs,
-    ZervFlowSection,
-    ZervFlowWorkflow,
-)
+from bakelib.spaces.github_actions import ZERV_FLOW_PYTHON_LIB
 from rich.panel import Panel
 from rich.syntax import Syntax
 from rich.text import Text
@@ -39,17 +31,6 @@ problem_option = Annotated[str | None, typer.Option("-p", "--problem")]
 force_option = Annotated[bool, typer.Option("-f", "--force")]
 DOCS_GEN_STEPS = ["gen-catalog", "gen-problems"]
 
-# ZERV_FLOW_PYTHON_LIB, plus a shown ci deploy section for the pre-release publish-test-pypi job
-ZERV_FLOW = ZervFlowJobs(
-    ci=ZervFlowWorkflow(
-        versioning=ZERV_CI_VERSIONING,
-        checks=[ZERV_TEST, ZERV_LINT],
-        deploy_without_env=ZervFlowSection(shown=True),
-    ),
-    cd=ZERV_FLOW_PYTHON_LIB.cd,
-    workflows=ZERV_PYTHON_LIB_WORKFLOWS,
-)
-
 
 class MyBakebook(
     ZervFlowGitHubActionsSpace,
@@ -59,7 +40,7 @@ class MyBakebook(
     MintlifySpace,
     PythonLibSpace,
 ):
-    zerv_flow = ZERV_FLOW
+    zerv_flow = ZERV_FLOW_PYTHON_LIB
     bake_manage_content = True
     ci: bool = False
     problem: str = "available_captures_for_rook"
@@ -86,9 +67,18 @@ class MyBakebook(
     def _get_required_cli_tools(self) -> dict[str, set[Path] | None]:
         return super()._get_required_cli_tools() | {"dot": None}
 
-    def test(self, durations: params.DurationsOption = None) -> None:
-        tests_paths: list[str] = ["tests/", "leetcode/"]
-        self._test(tests_paths=tests_paths, durations=durations)
+    def _get_test_steps(self, **options: object) -> TestSteps:
+        unit = self._pytest_step(
+            "tests/ leetcode/", tier="unit", durations=options.get("durations")
+        )
+        return super()._get_test_steps(**options).replace("pytest-unit", unit)
+
+    def _get_deploy_jobs(self) -> list[DeployJob]:
+        return [
+            *super()._get_deploy_jobs(),
+            DeployJob("cd", "test-pypi"),
+            DeployJob("ci", "test-pypi", when="pre-release-label"),
+        ]
 
     def is_problem_exist(self, problem: str) -> Path:
         problem_path = Path(f"leetcode/{problem}")

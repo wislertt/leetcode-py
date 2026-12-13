@@ -5,27 +5,30 @@ revision = 1
 template = "bakelib.spaces.misc:renovate.json5"
 hash = "sha256:86d5f5f8e403cc7876f5d1f2229bdeb07d4db25bc549cb28badb776e1b17edf8"
 
+[managed-content.".github/workflows/build.yml"]
+template = "bakelib.spaces.github_actions:build.yml"
+hash = "sha256:0a46364bf94c3bb013f5cbca3243d321aa8fe37ddbe6932724fd2acd922f3229"
+
 [managed-content.".github/workflows/cd.yml"]
 template = "bakelib.spaces.github_actions:cd.yml"
-hash = "sha256:3aa1aa20cdac503098bae2caaf22f633ff13ffd2d627243499b7204e49dedbb5"
+hash = "sha256:2c976c3f1b2829c4b940ce00c385ce35cdb97277eb1649b96c74fdac6c7bc611"
 editable.checks = "    test-reproducibility:\n        uses: $/.github/workflows/test-reproducibility.yml\n"
-editable.deploy_without_env = "    publish-test-pypi:\n        needs: zerv-versioning\n        uses: $/.github/workflows/publish.yml\n        with:\n            version: ${{ fromJson(needs.zerv-versioning.outputs.versions).pep440 }}\n            registry: test-pypi\n        # repository secrets; to use an environment, take this job over in the section's block and drop the ignore\n        # jactionlint ignore=secrets-outside-env\n        secrets:\n            PYPI_API_TOKEN: ${{ secrets.TEST_PYPI_API_TOKEN }}\n"
+editable.pin_create_version_prefix_tags_wislertt_zerv = "5fb404060d15d07c1b8fcfe0522af66a843d00c7 # v0.8.53"
+editable.pin_semantic_release_wislertt_zerv = "5fb404060d15d07c1b8fcfe0522af66a843d00c7 # v0.8.53"
+editable.pin_zerv_versioning_wislertt_zerv = "5fb404060d15d07c1b8fcfe0522af66a843d00c7 # v0.8.53"
 
 [managed-content.".github/workflows/ci.yml"]
 template = "bakelib.spaces.github_actions:ci.yml"
-hash = "sha256:136cc6df7e3e980297a0d3c8dff9d4f45688cc5ac09bdbb2f28a0bb21b37a26b"
+hash = "sha256:a96645d7566c5a47342a0c97413cf75f1c3d5f99b7b31de072c29873443b6be6"
 editable.checks = "    test-reproducibility:\n        uses: $/.github/workflows/test-reproducibility.yml\n"
-editable.deploy_without_env = "    publish-test-pypi:\n        if: ${{ needs.check-pre-release.outputs.has_label == 'true' }}\n        needs: [zerv-versioning, check-pre-release]\n        uses: $/.github/workflows/publish.yml\n        with:\n            version: ${{ fromJson(needs.zerv-versioning.outputs.versions).pep440 }}\n            registry: test-pypi\n        # repository secrets; to use an environment, take this job over in the section's block and drop the ignore\n        # jactionlint ignore=secrets-outside-env\n        secrets:\n            PYPI_API_TOKEN: ${{ secrets.TEST_PYPI_API_TOKEN }}\n"
+editable.pin_check_pre_release_wislertt_zerv = "5fb404060d15d07c1b8fcfe0522af66a843d00c7 # v0.8.53"
+editable.pin_tag_pre_release_wislertt_zerv = "5fb404060d15d07c1b8fcfe0522af66a843d00c7 # v0.8.53"
+editable.pin_zerv_versioning_wislertt_zerv = "5fb404060d15d07c1b8fcfe0522af66a843d00c7 # v0.8.53"
 
 [managed-content.".github/workflows/lint.yml"]
 template = "bakelib.spaces.github_actions:lint.yml"
 hash = "sha256:5a582fb08df5fb4a5fcedead079df2c766274184c516547f49089e091d602131"
 editable.lint_timeout = "15"
-
-[managed-content.".github/workflows/publish.yml"]
-template = "bakelib.spaces.github_actions:publish.yml"
-hash = "sha256:69096a0f6345808c76f6a2072d49847cbf5b06c3f87893bddf263ea02f1f33bc"
-editable.publish_timeout = "10"
 
 [managed-content.".github/workflows/security.yml"]
 template = "bakelib.spaces.github_actions:security.yml"
