@@ -21,7 +21,7 @@ jobs:
         permissions:
             contents: read
             pull-requests: read # read the pre-release label of the pull request
-        uses: wislertt/zerv/.github/workflows/shared-check-pr-label-and-branch.yml@f4464ed1aa7bdee91bf735deadae4f233a918e44 # v0.8.54
+        uses: wislertt/zerv/.github/workflows/shared-check-pr-label-and-branch.yml@5a6eb131d14e07ba8b2ee838789aeace687e3815 # v0.8.60
         with:
             target_label: "pre-release"
             branch_prefixes: '["release/"]'
@@ -30,7 +30,7 @@ jobs:
     zerv-versioning:
         name: zerv-versioning
         needs: check-pre-release
-        uses: wislertt/zerv/.github/workflows/shared-zerv-versioning.yml@f4464ed1aa7bdee91bf735deadae4f233a918e44 # v0.8.54
+        uses: wislertt/zerv/.github/workflows/shared-zerv-versioning.yml@5a6eb131d14e07ba8b2ee838789aeace687e3815 # v0.8.60
         with:
             schema: >-
                 ${{ (needs.check-pre-release.outputs.is_valid == 'true'
@@ -43,7 +43,7 @@ jobs:
         if: ${{ needs.check-pre-release.outputs.is_valid == 'true' }}
         permissions:
             contents: write # push the pre-release tag
-        uses: wislertt/zerv/.github/workflows/shared-create-tags.yml@f4464ed1aa7bdee91bf735deadae4f233a918e44 # v0.8.54
+        uses: wislertt/zerv/.github/workflows/shared-create-tags.yml@5a6eb131d14e07ba8b2ee838789aeace687e3815 # v0.8.60
         with:
             tags: '["${{ fromJson(needs.zerv-versioning.outputs.versions).v_semver }}"]'
 
