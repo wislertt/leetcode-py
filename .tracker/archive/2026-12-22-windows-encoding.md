@@ -1,7 +1,11 @@
-- **Automated checks**: ruff `PLW1514` (still preview in ruff 0.17.8) is on in `pyproject.toml` through `preview` plus `explicit-preview-rules`, and selecting it changed no other lint result. It sees `open()` and `Path(...).read_text()`, but not `read_text()` or `write_text()` on a variable, as in `scripts/gen_catalog.py`.
-- **Automated checks**: `tests/tools/test_generator.py` has a `PLW1514` per-file ignore in `pyproject.toml` because another branch was changing that file. Its two `NamedTemporaryFile` calls still lack an encoding; drop the ignore once they have one.
-- **Automated checks**: `tests/cli/test_encoding.py` reproduces the Windows failures on any system, by running `lcpy` with `PYTHONUTF8=0` and `LC_ALL=C`, or with `PYTHONIOENCODING=cp1252`.
-- **Coding standards**: `src/leetcode_py/tools/check_test_cases.py` is a second entry point with its own typer app, so a fix in the callback of `src/leetcode_py/cli/main.py` does not reach it.
-- **Automated checks**: `bake check-consistency` in `bakefile.py` ends with `docs/site/catalog/` pages unformatted in the working tree; `bake lint --all-tiers` formats them back to the committed text.
-- **Coding standards**: `self.ctx` in `bakefile.py` raises `ContextNotAvailableError` in a worker thread, so `_convert_notebooks_to_python` reads it before it starts the pool.
+- **Automated checks**: ruff `PLW1514` is on in `pyproject.toml` through `preview` plus `explicit-preview-rules`, because it is still a preview rule in ruff 0.17.8.
+- **Automated checks**: `PLW1514` misses `read_text()` and `write_text()` on a variable, as in `scripts/gen_catalog.py`.
+- **Automated checks**: `tests/tools/test_generator.py` has a temporary `PLW1514` per-file ignore in `pyproject.toml`, because another branch was changing that file.
+- **Automated checks**: `tests/tools/test_generator.py:21,44` need encodings before that ignore can go: `PLW1514` reports both.
+- **Automated checks**: `tests/tools/test_generator.py:100,139,145,173` need encodings when that ignore goes: `PLW1514` misses all four.
+- **Automated checks**: in `tests/cli/test_encoding.py`, only the `PYTHONIOENCODING=cp1252` cases fail on macOS when `replace_unencodable_output()` does nothing; the `LC_ALL=C` cases still pass.
+- **Coding standards**: `src/leetcode_py/tools/check_test_cases.py` is an entry point with its own typer app, so the callback of `src/leetcode_py/cli/main.py` does not reach it.
+- **Coding standards**: each script in `scripts/` that prints non-ASCII text calls `replace_unencodable_output()` itself.
+- **Automated checks**: `bake check-consistency` in `bakefile.py` leaves the `docs/site/catalog/` pages unformatted, until `bake lint --all-tiers` formats them.
+- **Coding standards**: `ParallelCliTaskRunner` from `bake` stops its commands on Ctrl-C, which `ctx.run` in a `ThreadPoolExecutor` thread does not.
 - **Read**: `CODING_STANDARDS.md`, `CONTRIBUTING.md`, `docs/agents/debrief.md`
