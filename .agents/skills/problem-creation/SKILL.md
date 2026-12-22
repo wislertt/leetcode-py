@@ -1,6 +1,6 @@
 ---
 name: problem-creation
-description: Guide for creating a single LeetCode problem scaffold - scrape, transform to JSON template, generate files, and verify. Use ONLY when user explicitly requests problem creation, invokes this skill by name, or provides a specific LeetCode problem number/name.
+description: Guide for creating a single LeetCode problem - scrape, transform to JSON template, generate files, solve, and verify. Use ONLY when user explicitly requests problem creation, invokes this skill by name, or provides a specific LeetCode problem number/name.
 ---
 
 # Problem Creation Guide
@@ -23,6 +23,7 @@ When user requests a problem by **number** or **name/slug**, the assistant will:
 7. **Update @bakefile.py** - Set `problem = "{problem_name}"` on the `MyBakebook` class to the newly created problem name for easier `bake` command usage
 8. **Verify** with `bake lint` - fix template issues in JSON if possible, or manually fix generated files if template limitations
 9. **Iterate** if JSON fixes: re-run `bake p-gen -p {problem_name} -f` and `bake lint` until passes to ensure reproducibility
+10. **Solve** - Write one optimal solution in the generated class in `leetcode/{problem_name}/solution.py`, then run `bake p-test -p {problem_name}` and `bake lint` until both pass. When an expected value is wrong, fix the JSON and copy `solution.py` out of the folder before `bake p-gen -p {problem_name} -f`, which overwrites it with a stub
 
 **If user does not specify a problem number or name/slug**, run:
 
@@ -30,7 +31,7 @@ When user requests a problem by **number** or **name/slug**, the assistant will:
 uv run python scripts/problem_creation/next_problem.py
 ```
 
-This will suggest the next problem to work on from the available problem lists based on completion status.
+This will suggest the next problem to work on from the available problem lists based on completion status. When it prints `No missing problems found`, every list is done: pick a free (not premium) Python problem that `uv run lcpy list` lacks.
 
 ## Scraping Commands
 
@@ -95,7 +96,7 @@ The template below uses JSON5 format with comments for documentation purposes on
     // This example demonstrates ALL template patterns using valid_anagram as base
     // with comprehensive comments showing variations for different problem types.
     //
-    // REFERENCE PROBLEMS (see .templates/leetcode/json/ for complete examples):
+    // REFERENCE PROBLEMS (see src/leetcode_py/cli/resources/leetcode/json/problems/ for complete examples):
     // 1. valid_anagram        - Basic: string parameters, boolean return
     // 2. invert_binary_tree   - Tree: TreeNode imports/parameters
     // 3. merge_two_sorted_lists - LinkedList: ListNode imports/parameters

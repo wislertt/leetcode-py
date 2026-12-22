@@ -11,7 +11,7 @@ You are the orchestrator. One subagent creates each problem in its own context; 
 The count is the number the user gives with the request, 5 when absent. For the keyword `unscrapable`, the count is the number of entries in `UNSCRAPABLE_QUEUE` (`scripts/problem_creation/problem_lists/unscrapable.py`), and the batch takes nothing from another source.
 
 1. **Manifest**: pick and scrape every problem (step 1).
-2. **Create**: run one subagent per manifest line, 8 at a time (step 2).
+2. **Create**: run one subagent per manifest line, 8 at a time, or as many as your tool allows, if fewer (step 2).
 3. **Finalize**: pass the gates in order (step 3).
 4. **Summarize**: re-test, report, write the debrief, hand over the commit (step 4).
 
@@ -87,7 +87,7 @@ When the manifest has `unscrapable` lines, read [`web-flow.md`](web-flow.md) and
 
 ### Spawn
 
-Keep 8 subagents running, or the number the user gives. On every turn, count the ones still running, from your tool's own list when it has one, and spawn the whole deficit at once. Reports arrive late and in clumps, so one spawn per report lets the count sink.
+Keep 8 subagents running, or the number the user gives, or as many as your tool allows, if fewer. On every turn, count the ones still running, from your tool's own list when it has one, and spawn the whole deficit at once. Reports arrive late and in clumps, so one spawn per report lets the count sink.
 
 Take each number from this scan, run in the same turn, and never from memory or by counting up (the manifest has gaps):
 
@@ -144,15 +144,15 @@ Report exactly this:
 
 ### Without subagents
 
-Work through the scan in "Spawn" one number at a time: run `touch /tmp/batch_spawned_{N}`, do the steps of the prompt above yourself, limits included, and write its report to `/tmp/batch_report_{N}.txt`. Then handle that report as below before you take the next number. Two things differ:
+Work through the scan in "Spawn" one number at a time: run `touch /tmp/batch_spawned_{N}`, follow the whole prompt above yourself, from its opening rules to its limits, and write its report to `/tmp/batch_report_{N}.txt`. Then handle that report as below before you take the next number. Two things differ:
 
-- "Spawn" and "a fresh agent" mean you, starting that problem again from its files. One retry, then skip it. No agent is ever still running.
+- "Spawn" and "a fresh subagent" mean you, starting that problem again from its files. That one retry is the only debugging: when it fails too, skip the problem. No subagent is ever still running.
 - When your context fills up, stop between two problems. A new session resumes from the `/tmp/batch_*` files (step 1, "Interrupted, to resume"), and the report files keep the `facts` lines for the debrief.
 
 ### On each report
 
 - PASS: note its `facts` line for the debrief.
-- FAIL: retry once with a fresh agent whose prompt includes the failure paragraph, then skip the problem and go on. Do not debug it yourself. To skip it, delete the JSON file and the folder its agents created, then its state, because step 4 tests every name file:
+- FAIL: retry once with a fresh subagent whose prompt includes the failure paragraph, then skip the problem and go on. Do not debug it yourself. To skip it, delete the JSON file and the folder its subagents created, then its state, because step 4 tests every name file:
 
     ```bash
     sed -i.bak '/^QUEUE {N} /d' /tmp/batch_manifest.txt
