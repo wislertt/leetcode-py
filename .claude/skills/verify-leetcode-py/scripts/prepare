@@ -7,9 +7,9 @@ target=${1:?usage: prepare <run-folder>}
 [[ $target == /* ]] || target=$PWD/$target
 mkdir -p "$target"
 resolve_run_folder "$target"
-echo "$run" >"$marker"
+echo "$owner" >"$marker"
 rm -f "$pointer"
-rm -rf "$run/src" "$run/venv" "$run/practice"
+rm -rf "$run/src" "$run/venv" "$run/practice" "$run/evidence"
 mkdir -p "$run/evidence" "$run/practice"
 
 git clone --quiet "$repo" "$run/src"
@@ -37,5 +37,5 @@ export MISE_TRUSTED_CONFIG_PATHS="$run/src"
 export BROWSER=/usr/bin/false NO_COLOR=1 COLUMNS=200
 unset VIRTUAL_ENV
 ENV
-ln -s "$run/env.sh" "$pointer"
+ln -sfn "$run/env.sh" "$pointer"
 echo "$run/env.sh"

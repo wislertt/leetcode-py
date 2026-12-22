@@ -15,7 +15,8 @@ Pick a run folder outside the checkout and build into it, from the root of the c
 .claude/skills/verify-leetcode-py/scripts/prepare <run-folder>
 ```
 
-- The run folder is new, empty, or one that `prepare` made. `prepare` and `cleanup` refuse any other folder before they delete anything.
+- The run folder is new, empty, or one that `prepare` made from this checkout. `prepare` and `cleanup` refuse any other folder before they delete anything.
+- Each `prepare` empties `$RUN/evidence`. Copy evidence you still need out of the run folder before you prepare it again.
 - It clones the checkout with its uncommitted changes into `$RUN/src` and builds there, since `bake build` writes the version into its own tree. Never build or run a `bake` problem command in the user's checkout.
 - The version is `99.0.0`, which PyPI does not have, so an install that falls back to PyPI fails.
 - It installs the wheel with `pip`, plus `pytest` and `jupyter`, into a new Python 3.13 environment in `$RUN/venv`.
@@ -92,7 +93,7 @@ End the run with one bullet for the PR body's Evidence section, in this form and
 ## Helpers
 
 - `scripts/prepare <run-folder>`: builds, installs and writes `env.sh`. Shown under Artifact.
-- `scripts/cleanup <run-folder>`: deletes a run folder that `prepare` made. Shown under Cleanup.
+- `scripts/cleanup <run-folder>`: deletes a run folder that `prepare` made from this checkout. Shown under Cleanup.
 
 ## Gates
 
