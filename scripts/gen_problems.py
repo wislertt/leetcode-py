@@ -17,6 +17,8 @@ from pathlib import Path
 import json5
 from gen_catalog import COLLECTION_META, topic_names, topic_page_slugs, topic_slug
 
+from leetcode_py.cli.utils.output import replace_unencodable_output
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TAGS_FILE = REPO_ROOT / "src/leetcode_py/cli/resources/leetcode/json/tags.json5"
 PROBLEMS_DIR = REPO_ROOT / "src/leetcode_py/cli/resources/leetcode/json/problems"
@@ -278,6 +280,8 @@ def render_pages(names: list[str]) -> dict[Path, str]:
 
 
 def main() -> None:
+    replace_unencodable_output()
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--only",

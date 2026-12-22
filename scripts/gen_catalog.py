@@ -13,6 +13,8 @@ from pathlib import Path
 
 import json5
 
+from leetcode_py.cli.utils.output import replace_unencodable_output
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TAGS_FILE = REPO_ROOT / "src/leetcode_py/cli/resources/leetcode/json/tags.json5"
 PROBLEMS_DIR = REPO_ROOT / "src/leetcode_py/cli/resources/leetcode/json/problems"
@@ -653,6 +655,8 @@ def render_all() -> dict[Path, str]:
 
 
 def main() -> None:
+    replace_unencodable_output()
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--check",
