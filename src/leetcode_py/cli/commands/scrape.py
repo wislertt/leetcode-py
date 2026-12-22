@@ -24,6 +24,14 @@ def fetch_and_format_problem(
         typer.echo(ERROR_EXACTLY_ONE_OPTION, err=True)
         raise typer.Exit(1)
 
+    if problem.get("content") is None:
+        number = problem.get("questionFrontendId")
+        typer.echo(
+            f"Error: Problem {number} is premium: LeetCode gives no statement",
+            err=True,
+        )
+        raise typer.Exit(1)
+
     return scraper.format_problem_info(problem)
 
 
@@ -46,6 +54,8 @@ def scrape(
         formatted = fetch_and_format_problem(scraper, problem_num, problem_slug)
         typer.echo(json.dumps(formatted, indent=2))
 
+    except typer.Exit:
+        raise
     except Exception as e:
         typer.echo(f"Error fetching problem: {e}", err=True)
         raise typer.Exit(1) from None

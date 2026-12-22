@@ -1,0 +1,4 @@
+- **Information access**: `https://leetcode.com/api/problems/algorithms/` answers 403 to a plain client. `src/leetcode_py/tools/scraper.py` now finds a number with the `questionList` search on `https://leetcode.com/graphql`.
+- **Coding standards**: `tests/tools/test_scraper.py` and `tests/cli/test_scrape.py` looked up only problem 1, which the hardcoded `COMMON_SLUGS` fallback held, so they passed while the lookup was dead. A live test needs an input no fallback covers.
+- **Stale steering**: `.claude/skills/problem-creation/SKILL.md` quoted the scraper's crash text as the sign of a premium problem, and "not found" as the sign of a SQL one. Both lines now match `src/leetcode_py/cli/commands/scrape.py`. `.claude/skills/batch-problem-creation/SKILL.md` quotes the same two old outputs and is not changed here.
+- **Read**: `CODING_STANDARDS.md`, `CONTRIBUTING.md`, `docs/agents/debrief.md`

@@ -44,7 +44,7 @@ uv run lcpy scrape -s "two-sum"
 
 ### Premium Problems (scraper cannot fetch)
 
-Premium problems fail with `Error fetching problem: 'NoneType' object is not iterable`. Fetch the statement from the web instead:
+Premium problems fail with `Error: Problem N is premium: LeetCode gives no statement`. Fetch the statement from the web instead:
 
 - **Primary source**: doocs/leetcode raw markdown mirror — covers ALL LeetCode problems (premium included), no search engine needed. URL is deterministic from the problem number + title: `https://raw.githubusercontent.com/doocs/leetcode/main/solution/0100-0199/0156.Binary%20Tree%20Upside%20Down/README_EN.md` (century folder `0100-0199`, zero-padded number, URL-encoded Title Case)
 - **Fetch with curl**: `curl -s '<url>' | head -c 4000` — raw.githubusercontent serves static text, no browser needed. Title-guess 404? List the exact folder via GitHub API: `curl -s https://api.github.com/repos/doocs/leetcode/contents/solution/0200-0299 | grep '"name"'`
@@ -472,8 +472,8 @@ Apply only when creating problems via `/batch-problem-creation`; the single-prob
 
 ### Premium/unscrapable handling
 
-- **Premium signature**: plain text `Error fetching problem: 'NoneType' object is not iterable` (not JSON) → append `(N, "kebab-name")` to the BOTTOM of `UNSCRAPABLE_QUEUE` in `scripts/problem_creation/problem_lists/unscrapable.py`, re-run `next_problem.py` — do NOT retry the scrape (queue placement rules: Unscrapable Problems Management in the batch skill)
-- **SQL/non-Python signature**: `Error: Problem number N not found` → `NON_PYTHON_PROBLEMS` in the same file, never the queue
+- **Premium signature**: plain text `Error: Problem N is premium: LeetCode gives no statement` (not JSON) → append `(N, "kebab-name")` to the BOTTOM of `UNSCRAPABLE_QUEUE` in `scripts/problem_creation/problem_lists/unscrapable.py`, re-run `next_problem.py` — do NOT retry the scrape (queue placement rules: Unscrapable Problems Management in the batch skill)
+- **SQL/non-Python signature**: the scrape succeeds with `"python_code": null` → `NON_PYTHON_PROBLEMS` in the same file, never the queue
 - When two neighbors fail premium in a row, probe the whole range with a loop before adding exclusions one-by-one; sanity-check a known-scrapable number first (every number failing = broken session, not a premium cluster)
 
 **Scrape output truncation (rtk tee)**: `raw_content` holds the image URLs and full example text — if the printed JSON is cut off, read the tee log path printed under `[full output: ...]`. Piping the scrape to `head`/`grep` kills the tee log — redirect to a file instead (`uv run lcpy scrape -n N > /tmp/scrape.json`) when full content is needed.

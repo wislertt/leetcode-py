@@ -7,21 +7,10 @@ import requests
 from .parser import HTMLParser
 
 GRAPHQL_URL = "https://leetcode.com/graphql"
-ALGORITHMS_API_URL = "https://leetcode.com/api/problems/algorithms/"
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
-
-COMMON_SLUGS = {
-    1: "two-sum",
-    2: "add-two-numbers",
-    3: "longest-substring-without-repeating-characters",
-    15: "3sum",
-    20: "valid-parentheses",
-    21: "merge-two-sorted-lists",
-    53: "maximum-subarray",
-    121: "best-time-to-buy-and-sell-stock",
-    125: "valid-palindrome",
-    226: "invert-binary-tree",
-}
+REQUEST_TIMEOUT_SECONDS = 30
+SEARCH_LIMIT = 50
+UNEXPECTED_RESPONSE = "LeetCode sent an unexpected response"
 
 
 class LeetCodeScraper:
@@ -55,40 +44,51 @@ class LeetCodeScraper:
         }
         """
 
-        variables = {"titleSlug": problem_slug}
-        response = requests.post(
-            self.base_url, json={"query": query, "variables": variables}, headers=self.headers
-        )
-
-        if response.status_code == 200:
-            data = response.json()
-            return data.get("data", {}).get("question")
-        return None
+        return self._query(query, {"titleSlug": problem_slug})["question"]
 
     def get_problem_by_number(self, problem_number: int) -> dict[str, Any] | None:
-        # First try to get slug from algorithms API
         slug = self._get_slug_by_number(problem_number)
-        if slug:
-            return self.get_problem_by_slug(slug)
-
-        return self._try_common_slugs(problem_number)
+        return self.get_problem_by_slug(slug) if slug else None
 
     def _get_slug_by_number(self, problem_number: int) -> str | None:
-        try:
-            response = requests.get(ALGORITHMS_API_URL, headers=self.headers)
-            if response.status_code == 200:
-                data = response.json()
-                for problem in data.get("stat_status_pairs", []):
-                    if problem["stat"]["frontend_question_id"] == problem_number:
-                        return problem["stat"]["question__title_slug"]
-        except Exception:
-            pass
+        query = """
+        query searchQuestions($keywords: String!, $limit: Int!) {
+            questionList(
+                categorySlug: ""
+                limit: $limit
+                skip: 0
+                filters: {searchKeywords: $keywords}
+            ) {
+                data {
+                    questionFrontendId
+                    titleSlug
+                }
+            }
+        }
+        """
+
+        variables = {"keywords": str(problem_number), "limit": SEARCH_LIMIT}
+        search = self._query(query, variables)["questionList"]
+        if search is None:
+            raise requests.RequestException(UNEXPECTED_RESPONSE)
+        for hit in search["data"]:
+            if hit["questionFrontendId"] == str(problem_number):
+                return hit["titleSlug"]
         return None
 
-    def _try_common_slugs(self, problem_number: int) -> dict[str, Any] | None:
-        if problem_number in COMMON_SLUGS:
-            return self.get_problem_by_slug(COMMON_SLUGS[problem_number])
-        return None
+    def _query(self, query: str, variables: dict[str, Any]) -> dict[str, Any]:
+        response = requests.post(
+            self.base_url,
+            json={"query": query, "variables": variables},
+            headers=self.headers,
+            timeout=REQUEST_TIMEOUT_SECONDS,
+        )
+        response.raise_for_status()
+
+        body = response.json()
+        if not isinstance(body, dict) or body.get("errors") or not body.get("data"):
+            raise requests.RequestException(UNEXPECTED_RESPONSE)
+        return body["data"]
 
     def get_python_code(self, problem_info: dict[str, Any]) -> str | None:
         if not problem_info or "codeSnippets" not in problem_info:
