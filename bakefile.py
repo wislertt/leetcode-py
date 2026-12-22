@@ -26,7 +26,7 @@ from bakelib import (
     ZervFlowFactory,
     ZervFlowGitHubSettingsSpace,
 )
-from bakelib.managed_content import ManagedFile
+from bakelib.managed_content import ManagedContentError, ManagedFile
 from bakelib.spaces.github_actions import ZERV_FLOW_PYTHON_LIB
 from rich.panel import Panel
 from rich.syntax import Syntax
@@ -37,6 +37,7 @@ from leetcode_py.tools.generator import batch_format_and_check
 problem_option = Annotated[str | None, typer.Option("-p", "--problem")]
 force_option = Annotated[bool, typer.Option("-f", "--force")]
 DOCS_GEN_STEPS = ["gen-catalog", "gen-problems"]
+CONTRIBUTING_START = "# Contributing\n\n## Read first\n"
 CONTRIBUTING_INTRO = """\
 {% editable intro %}
 Welcome a newcomer, and say which sections are for them.
@@ -44,8 +45,8 @@ Welcome a newcomer, and say which sections are for them.
 """
 CONTRIBUTING_CHECKS = """
 - On a pull request, CI also runs `test-reproducibility`. It regenerates `leetcode/` from the \
-JSON templates, compares the result with the committed files, and fails when a problem has 10 \
-test cases or fewer.
+JSON templates, compares the result with the committed files, and checks that each problem has \
+[enough test cases](#1-add-new-problems).
 - `semantic-pull-request` checks that the pull request title is a [Conventional \
 Commit](https://www.conventionalcommits.org/), such as `feat: add two sum`.
 - `regressed-in` checks the `Regressed-in: vX.Y.Z` lines of the pull request body. Only a fix \
@@ -78,6 +79,17 @@ GITHUB_LABELS = [
 ]
 
 
+def add_contributing_intro(template: ManagedFile) -> ManagedFile:
+    source = template.read_template()
+    if not source.startswith(CONTRIBUTING_START):
+        raise ManagedContentError(
+            f"template {template.key}: expected it to start with {CONTRIBUTING_START!r}; "
+            "update add_contributing_intro in bakefile.py"
+        )
+    title, body = source.split("\n", 1)
+    return ManagedFile.from_text(f"{title}\n\n{CONTRIBUTING_INTRO}{body}")
+
+
 class MyBakebook(
     ZervFlowFactory,
     ZervFlowGitHubSettingsSpace,
@@ -99,8 +111,7 @@ class MyBakebook(
     def _get_managed_files(self) -> dict[str, ManagedFile]:
         # TODO: give bakelib's template a block above "Read first", then drop this copy
         managed_files = super()._get_managed_files()
-        title, body = managed_files["CONTRIBUTING.md"].read_template().split("\n", 1)
-        contributing = ManagedFile.from_text(f"{title}\n\n{CONTRIBUTING_INTRO}{body}")
+        contributing = add_contributing_intro(managed_files["CONTRIBUTING.md"])
         return managed_files | {"CONTRIBUTING.md": contributing.take_over_hand_file(into="repo")}
 
     def _get_github_labels(self) -> list[GitHubLabel]:

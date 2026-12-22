@@ -31,7 +31,7 @@ You can skip the sections before them. They are a reference for the maintainer a
 - CI runs these checks on a pull request: `test`, `lint`.
 - CI gives each pull request a version with zerv.
 - A push to `main` runs CD: semantic-release cuts the next `vX.Y.Z` tag and a GitHub release when one is due.
-- On a pull request, CI also runs `test-reproducibility`. It regenerates `leetcode/` from the JSON templates, compares the result with the committed files, and fails when a problem has 10 test cases or fewer.
+- On a pull request, CI also runs `test-reproducibility`. It regenerates `leetcode/` from the JSON templates, compares the result with the committed files, and checks that each problem has [enough test cases](#1-add-new-problems).
 - `semantic-pull-request` checks that the pull request title is a [Conventional Commit](https://www.conventionalcommits.org/), such as `feat: add two sum`.
 - `regressed-in` checks the `Regressed-in: vX.Y.Z` lines of the pull request body. Only a fix for a released defect that users saw needs one.
 - A pull request from a branch of this repository also gets Trivy and gitleaks scans, a coverage upload and a SonarQube scan. One from a fork gets none of these.
