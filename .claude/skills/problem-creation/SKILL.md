@@ -44,7 +44,7 @@ uv run lcpy scrape -s "two-sum"
 
 ### Premium Problems (scraper cannot fetch)
 
-Premium problems fail with `Error: Problem N is premium: LeetCode gives no statement`. Fetch the statement from the web instead:
+A premium problem fails with `Error: Problem N (slug) is premium: LeetCode gives no statement`. `Error fetching problem: ...` is a failed lookup instead, so retry it. JSON with `"python_code": null` is a SQL, shell or JavaScript problem, which this repo does not take. For a premium problem, fetch the statement from the web:
 
 - **Primary source**: doocs/leetcode raw markdown mirror — covers ALL LeetCode problems (premium included), no search engine needed. URL is deterministic from the problem number + title: `https://raw.githubusercontent.com/doocs/leetcode/main/solution/0100-0199/0156.Binary%20Tree%20Upside%20Down/README_EN.md` (century folder `0100-0199`, zero-padded number, URL-encoded Title Case)
 - **Fetch with curl**: `curl -s '<url>' | head -c 4000` — raw.githubusercontent serves static text, no browser needed. Title-guess 404? List the exact folder via GitHub API: `curl -s https://api.github.com/repos/doocs/leetcode/contents/solution/0200-0299 | grep '"name"'`

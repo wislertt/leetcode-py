@@ -115,8 +115,18 @@ class TestLookupWithoutNetwork:
             fake_response("[]"),
             fake_response('{"data": null}'),
             fake_response('{"data": {"questionList": null, "question": null}, "errors": [{}]}'),
+            fake_response('{"data": {"other": 1}}'),
+            fake_response('{"data": [1]}'),
         ],
-        ids=["403", "not-json", "not-an-object", "no-data", "graphql-errors"],
+        ids=[
+            "403",
+            "not-json",
+            "not-an-object",
+            "no-data",
+            "graphql-errors",
+            "missing-field",
+            "data-not-an-object",
+        ],
     )
     def test_failed_lookup_raises(self, response):
         with patch("requests.post", return_value=response):
@@ -125,8 +135,19 @@ class TestLookupWithoutNetwork:
             with pytest.raises(requests.RequestException):
                 self.scraper.get_problem_by_slug("two-sum")
 
-    def test_number_raises_when_the_search_result_is_missing(self):
-        response = fake_response('{"data": {"questionList": null}}')
+    @pytest.mark.parametrize(
+        "search",
+        [
+            "null",
+            "{}",
+            '{"data": null}',
+            '{"data": [{"titleSlug": "two-sum"}]}',
+            '{"data": [{"questionFrontendId": "4"}]}',
+        ],
+        ids=["null", "no-rows", "null-rows", "row-without-number", "row-without-slug"],
+    )
+    def test_number_raises_when_the_search_result_is_incomplete(self, search):
+        response = fake_response(f'{{"data": {{"questionList": {search}}}}}')
         with (
             patch("requests.post", return_value=response),
             pytest.raises(requests.RequestException),

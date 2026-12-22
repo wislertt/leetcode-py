@@ -1,5 +1,6 @@
 import json
 
+import requests
 import typer
 
 from leetcode_py.tools.scraper import LeetCodeScraper
@@ -24,12 +25,11 @@ def fetch_and_format_problem(
         typer.echo(ERROR_EXACTLY_ONE_OPTION, err=True)
         raise typer.Exit(1)
 
-    if problem.get("content") is None:
-        number = problem.get("questionFrontendId")
-        typer.echo(
-            f"Error: Problem {number} is premium: LeetCode gives no statement",
-            err=True,
-        )
+    if not problem.get("content"):
+        label = f"{problem.get('questionFrontendId')} ({problem.get('titleSlug')})"
+        if not problem.get("isPaidOnly"):
+            raise requests.RequestException(f"LeetCode sent no statement for free problem {label}")
+        typer.echo(f"Error: Problem {label} is premium: LeetCode gives no statement", err=True)
         raise typer.Exit(1)
 
     return scraper.format_problem_info(problem)

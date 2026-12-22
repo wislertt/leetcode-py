@@ -89,6 +89,7 @@ PREMIUM_QUESTION = {
         "title": "Binary Tree Upside Down",
         "titleSlug": "binary-tree-upside-down",
         "content": None,
+        "isPaidOnly": True,
         "difficulty": "Medium",
         "topicTags": [{"name": "Tree"}],
         "codeSnippets": None,
@@ -114,23 +115,47 @@ def test_scrape_premium(args, payloads):
 
     assert result.exit_code == 1
     assert result.stdout == ""
-    assert result.stderr == "Error: Problem 156 is premium: LeetCode gives no statement\n"
+    assert result.stderr == (
+        "Error: Problem 156 (binary-tree-upside-down) is premium: LeetCode gives no statement\n"
+    )
+
+
+@pytest.mark.parametrize("content", [None, ""])
+def test_scrape_free_problem_without_statement(content):
+    question = {
+        "questionFrontendId": "1",
+        "titleSlug": "two-sum",
+        "content": content,
+        "isPaidOnly": False,
+    }
+    with patch("requests.post", return_value=json_response({"question": question})):
+        result = runner.invoke(app, ["scrape", "-s", "two-sum"])
+
+    assert result.exit_code == 1
+    assert result.stdout == ""
+    assert result.stderr == (
+        "Error fetching problem: LeetCode sent no statement for free problem 1 (two-sum)\n"
+    )
+
+
+def forbidden_response():
+    response = requests.Response()
+    response.status_code, response.reason = 403, "Forbidden"
+    return response
 
 
 @pytest.mark.parametrize("args", [["-n", "4"], ["-s", "two-sum"]])
-@pytest.mark.parametrize("failure", ["403 Forbidden", "timed out"])
-def test_scrape_failed_lookup(args, failure):
-    if failure == "timed out":
-        post = Mock(side_effect=requests.Timeout(failure))
-    else:
-        response = requests.Response()
-        response.status_code, response.reason = 403, "Forbidden"
-        post = Mock(return_value=response)
-
-    with patch("requests.post", post):
+@pytest.mark.parametrize(
+    "outcome, expected_error",
+    [
+        (forbidden_response(), "403 Client Error: Forbidden"),
+        (requests.Timeout("timed out"), "timed out"),
+    ],
+    ids=["403", "timeout"],
+)
+def test_scrape_failed_lookup(args, outcome, expected_error):
+    with patch("requests.post", side_effect=[outcome]):
         result = runner.invoke(app, ["scrape", *args])
 
     assert result.exit_code == 1
-    assert "Error fetching problem: " in result.stderr
-    assert failure.split()[-1] in result.stderr
-    assert "not found" not in result.stderr
+    assert result.stderr.startswith(f"Error fetching problem: {expected_error}")

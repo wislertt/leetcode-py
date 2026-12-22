@@ -30,6 +30,7 @@ class LeetCodeScraper:
                 title
                 titleSlug
                 content
+                isPaidOnly
                 difficulty
                 topicTags {
                     name
@@ -44,7 +45,7 @@ class LeetCodeScraper:
         }
         """
 
-        return self._query(query, {"titleSlug": problem_slug})["question"]
+        return self._query(query, {"titleSlug": problem_slug}, field="question")
 
     def get_problem_by_number(self, problem_number: int) -> dict[str, Any] | None:
         slug = self._get_slug_by_number(problem_number)
@@ -68,15 +69,14 @@ class LeetCodeScraper:
         """
 
         variables = {"keywords": str(problem_number), "limit": SEARCH_LIMIT}
-        search = self._query(query, variables)["questionList"]
-        if search is None:
-            raise requests.RequestException(UNEXPECTED_RESPONSE)
-        for hit in search["data"]:
-            if hit["questionFrontendId"] == str(problem_number):
-                return hit["titleSlug"]
-        return None
+        search = self._query(query, variables, field="questionList")
+        try:
+            slugs = {hit["questionFrontendId"]: hit["titleSlug"] for hit in search["data"]}
+        except (KeyError, TypeError) as e:
+            raise requests.RequestException(UNEXPECTED_RESPONSE) from e
+        return slugs.get(str(problem_number))
 
-    def _query(self, query: str, variables: dict[str, Any]) -> dict[str, Any]:
+    def _query(self, query: str, variables: dict[str, Any], field: str) -> Any:
         response = requests.post(
             self.base_url,
             json={"query": query, "variables": variables},
@@ -86,9 +86,12 @@ class LeetCodeScraper:
         response.raise_for_status()
 
         body = response.json()
-        if not isinstance(body, dict) or body.get("errors") or not body.get("data"):
+        if not isinstance(body, dict) or body.get("errors"):
             raise requests.RequestException(UNEXPECTED_RESPONSE)
-        return body["data"]
+        data = body.get("data")
+        if not isinstance(data, dict) or field not in data:
+            raise requests.RequestException(UNEXPECTED_RESPONSE)
+        return data[field]
 
     def get_python_code(self, problem_info: dict[str, Any]) -> str | None:
         if not problem_info or "codeSnippets" not in problem_info:
