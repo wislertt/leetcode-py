@@ -88,7 +88,7 @@ def _format_and_check(dir_paths: list[str], run_ty: bool) -> None:
     ruff_bin = find_ruff_bin()
     ty_bin = find_ty_bin()
 
-    # Ruff rules to enforce (same as pyproject.toml)
+    # pyproject.toml's rules without PLW1514, which ruff ignores unless preview is on
     ruff_rules = "ARG,B,C4,E,F,I,N,PGH,PIE,PYI,RUF,SIM,UP"
 
     max_retries = 2

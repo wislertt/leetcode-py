@@ -15,11 +15,11 @@ Resolve drift between committed `leetcode/` files and their JSON template source
 
 ## How check-consistency Works
 
-Renames `leetcode/` to `.cache/check-consistency/backup` (rename, not copy) → parallel-generates ALL problems into `.cache/check-consistency/generated` and renames it in as `leetcode/` → runs notebook-to-py conversion **+ lint** → diffs fresh generation against backup → finally restores the original by rename, removes the workdir, and regenerates `docs/site/problems/` once from the restored tree.
+Renames `leetcode/` to `.cache/check-consistency/backup` (rename, not copy) → parallel-generates ALL problems into `.cache/check-consistency/generated` and renames it in as `leetcode/` → runs notebook-to-py conversion **+ lint** → diffs fresh generation against backup → finally restores the original by rename, removes the workdir, and regenerates `docs/site/problems/` and `docs/site/catalog/` once from the restored tree.
 
 **Interrupted-run recovery:** a run killed mid-window leaves `leetcode/` as freshly generated stubs; the real tree is still at `.cache/check-consistency/backup`. Restore with `rm -rf leetcode && mv .cache/check-consistency/backup leetcode`. The next run refuses to start while that backup exists, so it can never be silently cleaned.
 
-**Docs skip during the check:** the check calls `lint(exclude=DOCS_GEN_STEPS)` (by hand: `bake lint --exclude gen-catalog --exclude gen-problems`) because the tree holds stubs then; the finally block regenerates docs once from the restored tree. If stub text still reaches `docs/site/problems/` with clean git status, some other path generated docs against a stub tree — fix is a plain `uv run python scripts/gen_problems.py`, never a hand-edit (see Class 3).
+**Docs skip during the check:** the check calls `lint(exclude=DOCS_GEN_STEPS)` (by hand: `bake lint --exclude gen-catalog --exclude gen-problems`) because the tree holds stubs then; the finally block reruns `gen_problems.py` and `gen_catalog.py` once from the restored tree. If stub text still reaches `docs/site/problems/` with clean git status, some other path generated docs against a stub tree — fix is a plain `uv run python scripts/gen_problems.py`, never a hand-edit (see Class 3).
 
 - `-` lines = backup (committed working tree)
 - `+` lines = fresh generated (source of truth)
@@ -51,9 +51,9 @@ Read the diff. Three drift classes need different fixes. They can **coexist** on
 **Fix:** regenerate — tag comes from tags.json5 at gen time. It overwrites `solution.py` with a stub, so copy that back.
 
 ```bash
-cp leetcode/{problem_name}/solution.py /tmp/solution_backup_{problem_name}.py
-bake p-gen -p {problem_name} -f
-mv /tmp/solution_backup_{problem_name}.py leetcode/{problem_name}/solution.py
+cp leetcode/{problem}/solution.py /tmp/solution_backup_{problem}.py
+bake p-gen -p {problem} -f
+mv /tmp/solution_backup_{problem}.py leetcode/{problem}/solution.py
 ```
 
 On a rerun, skip the first `cp` when the backup exists: `solution.py` may already be the stub. The same holds for the regen route in Class 2.
@@ -77,9 +77,9 @@ oxfmt "leetcode/{problem}/README.md"
 **GOTCHA: oxfmt changes nothing inside code fences.** If the drift lives inside a ``` block (e.g. the generated example pads/aligns inline comments: `mapSum.sum("ap");           // ...` vs committed unpadded, as in map_sum_pairs), oxfmt reports "unchanged" and cannot fix it. The sign is that drift lines look byte-identical in the Drift box (the difference is fence-internal whitespace/alignment). Fall through to the regen route:
 
 ```bash
-cp leetcode/{problem}/solution.py /tmp/solution_backup_{problem_name}.py
-bake p-gen -p {problem_name} -f            # emits the fence content as generated
-mv /tmp/solution_backup_{problem_name}.py leetcode/{problem}/solution.py
+cp leetcode/{problem}/solution.py /tmp/solution_backup_{problem}.py
+bake p-gen -p {problem} -f            # emits the fence content as generated
+mv /tmp/solution_backup_{problem}.py leetcode/{problem}/solution.py
 oxfmt "leetcode/{problem}/README.md"   # normalize the non-fence markdown
 rm -f leetcode/{problem}/playground.ipynb  # legacy trees: see Post-Regen Cleanup
 ```
@@ -129,7 +129,7 @@ grep -rl "TODO: Implement" leetcode/*/solution.py | wc -l  # leetcode/ still clo
 uv run python scripts/gen_problems.py
 ```
 
-**Prevention (already in place, do not remove):** `bakefile.py` `check_consistency` calls `lint(exclude=DOCS_GEN_STEPS)` mid-check and re-runs `gen_problems.py` after the restore in the `finally` block. If you touch that code path, keep both halves.
+**Prevention (already in place, do not remove):** `bakefile.py` `check_consistency` calls `lint(exclude=DOCS_GEN_STEPS)` mid-check and re-runs `gen_problems.py` and `gen_catalog.py` after the restore in the `finally` block. If you touch that code path, keep both halves.
 
 **Interpretation rule:** stub text in ANY generated artifact with a clean git status = the artifact was written during a clobber window. Git history cannot tell you this — the file looks legitimately generated. Only the grep catches it.
 

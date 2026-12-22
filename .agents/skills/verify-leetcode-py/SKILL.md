@@ -45,7 +45,7 @@ Pass only when `lcpy` is `$RUN/venv/bin/lcpy`, the version is `99.0.0`, `leetcod
 
 ## E2E first
 
-The repo has no end-to-end tests. Run `features/package-tests.md`, which points the repo's tests at the installed wheel, then drive the sub-features marked `drive` in `features/README.md`. When a check you drive proves stable, move it into the repo's tests and mark it `tests`.
+The repo's end-to-end test, `tests/e2e/test_wheel.py`, builds the wheel, installs it on the oldest supported Python, then lists, generates and solves a problem. Run it first, in the checkout, with `uv run --frozen bake test-e2e`. Then run `features/package-tests.md`, which points the repo's tests at the installed wheel, then drive the sub-features marked `drive` in `features/README.md`. When a check you drive proves stable, move it into the repo's tests and mark it `tests`.
 
 ## Drive
 
@@ -98,7 +98,10 @@ End the run with one bullet for the PR body, in this form and nothing more; a re
 ## Gates
 
 - Touched features, before a PR is called ready: those that "Source paths" in `features/README.md` lists for the paths in `git diff --name-only main...HEAD`.
-- The repo's tests, in CI on every PR (`test.yml` and `test-reproducibility.yml`), against the checkout.
+- The repo's tests, in CI on every PR (`ci.yml`):
+    - Against the checkout: `test.yml` on Linux, `test-reproducibility.yml` on Linux, macOS and Windows, and the unit tests on macOS and Windows (`test-cross-platform`).
+    - Against a built wheel: the end-to-end test on Linux, macOS and Windows (`test-cross-platform`).
+    - Against LeetCode: `live-scrape`, the one check that is not required to pass.
 - Every feature, before each merge to `main`: `cd.yml` runs semantic-release there and publishes to PyPI.
 - A feature's map entry is updated inside the PR that changes the feature.
 

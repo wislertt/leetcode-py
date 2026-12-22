@@ -93,6 +93,7 @@ I'm also open to feedback and suggestions for improving the project!
 - [mise](https://mise.jdx.dev/getting-started.html), activated in your shell. It installs the other tools in `.mise.toml`, Graphviz included.
 - [Bake](https://bakefile.wisl.dev/), the task runner: `uv tool install "bakefile[locked]"`.
 - For a sandboxed coding agent: network access, and write access to the uv cache (`uv cache dir`) and `~/.cookiecutter_replay`.
+- For Claude Code on Windows: Developer Mode on, and a clone made with `git clone -c core.symlinks=true <URL>`. The folders in `.claude/skills/` are symbolic links to `.agents/skills/`. Without [symbolic link support](https://gitforwindows.org/symbolic-links.html), git checks them out as small text files and Claude Code does not find the skills.
 
 ## Development Workflow
 
