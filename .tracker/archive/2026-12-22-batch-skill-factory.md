@@ -7,4 +7,5 @@
 - **Stale steering**: `/tmp/batch_*` in `.claude/skills/batch-problem-creation/SKILL.md` had no owner, so a new batch deleted the state of a running one, and a skipped problem's name file made the final pytest run collect nothing. The first block now claims the files, and the skip step deletes the name file.
 - **Repeated work**: a rerun of the tag insert wrote each tag twice, because `scripts/problem_creation/insert_tag.py` never looked for the name. `scripts/sort_tags.py` passes an array with duplicates, so `bake lint` did not catch it.
 - **Stale steering**: "Lint batching" in `.claude/skills/problem-creation/SKILL.md` told batch agents to run `bake lint`, which their prompt forbids. A prompt that sends an agent to a whole skill file needs a check against that file.
+- **Stale steering**: resuming a batch in `.claude/skills/batch-problem-creation/SKILL.md` spawned every unfinished line at once, with no cap and no `batch_spawned_` marker. It now deletes the lost agents' markers and goes back through the "Spawn" scan.
 - **Read**: `CODING_STANDARDS.md`, `docs/agents/debrief.md`, `docs/agents/steering.md`, `docs/agents/issue-tracker.md`
