@@ -60,3 +60,10 @@ def test_check_test_cases_reads_every_problem(settings: dict[str, str]) -> None:
 
     assert result.returncode == 0, result.stdout + result.stderr
     assert "0 test cases (0 total)" in result.stdout
+
+
+def test_a_script_prints_to_cp1252_output() -> None:
+    result = run([sys.executable, "scripts/sort_tags.py"], CP1252_OUTPUT)
+
+    assert result.returncode == 0, result.stderr
+    assert "? All problem lists are sorted!" in result.stdout

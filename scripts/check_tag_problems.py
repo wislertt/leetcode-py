@@ -4,8 +4,12 @@ from pathlib import Path
 
 import json5
 
+from leetcode_py.cli.utils.output import replace_unencodable_output
+
 
 def main():
+    replace_unencodable_output()
+
     # Load tags file
     tags_file = Path("src/leetcode_py/cli/resources/leetcode/json/tags.json5")
     problems_dir = Path("src/leetcode_py/cli/resources/leetcode/json/problems")
