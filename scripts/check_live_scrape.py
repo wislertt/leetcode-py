@@ -27,7 +27,10 @@ REQUIRED_FIELDS = (
     "constraints",
     "python_code",
 )
-UNREACHABLE = re.compile(r"Failed to resolve|Failed to establish a new connection")
+UNREACHABLE = re.compile(
+    r"Failed to resolve|Failed to establish a new connection"
+    r"|Connection aborted|Connection broken|SSLError|\[SSL: |ProxyError"
+)
 BLOCKED = re.compile(
     r"\b(403|429|5\d\d) (Client|Server) Error"
     r"|timed out"

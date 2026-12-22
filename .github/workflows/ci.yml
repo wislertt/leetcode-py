@@ -106,9 +106,9 @@ jobs:
                   COMMAND: ${{ matrix.command }}
               run: uv run bake "$COMMAND"
 
-    # never a required check: it fails whenever LeetCode refuses the runner
     live-scrape:
         name: live-scrape
+        if: ${{ github.event_name == 'pull_request' }}
         runs-on: ubuntu-latest
         timeout-minutes: 10
         permissions:
