@@ -37,7 +37,24 @@ from leetcode_py.tools.generator import batch_format_and_check
 problem_option = Annotated[str | None, typer.Option("-p", "--problem")]
 force_option = Annotated[bool, typer.Option("-f", "--force")]
 DOCS_GEN_STEPS = ["gen-catalog", "gen-problems"]
-CONTRIBUTING_TEMPLATE = Path(__file__).parent / "scripts/managed/contributing.md.tmpl"
+CONTRIBUTING_INTRO = """\
+{% editable intro %}
+Welcome a newcomer, and say which sections are for them.
+{% endeditable %}
+"""
+CONTRIBUTING_CHECKS = """
+- On a pull request, CI also runs `test-reproducibility`. It regenerates `leetcode/` from the \
+JSON templates, compares the result with the committed files, and fails when a problem has 10 \
+test cases or fewer.
+- `semantic-pull-request` checks that the pull request title is a [Conventional \
+Commit](https://www.conventionalcommits.org/), such as `feat: add two sum`.
+- `regressed-in` checks the `Regressed-in: vX.Y.Z` lines of the pull request body. Only a fix \
+for a released defect that users saw needs one.
+- A pull request from a branch of this repository also gets Trivy and gitleaks scans, a \
+coverage upload and a SonarQube scan. One from a fork gets none of these.
+- The maintainer adds the `pre-release` label to publish a pull request to TestPyPI, which \
+works only for a branch of this repository.
+"""
 CONTRIBUTING_TICKETS = """\
 Report a bug, ask a question or propose a larger change in a [GitHub issue](https://github.com/wislertt/leetcode-py/issues).
 
@@ -78,16 +95,16 @@ class MyBakebook(
 
     def _get_managed_files(self) -> dict[str, ManagedFile]:
         # TODO: give bakelib's template a block above "Read first", then drop this copy
-        contributing = (
-            ManagedFile.from_text(CONTRIBUTING_TEMPLATE.read_text(encoding="utf-8"))
-            .take_over_hand_file(into="repo")
-            .insert("workflow", self._get_contributing_workflow() or "")
-            .insert("tickets", self._get_contributing_tickets())
-        )
-        return super()._get_managed_files() | {"CONTRIBUTING.md": contributing}
+        managed_files = super()._get_managed_files()
+        title, body = managed_files["CONTRIBUTING.md"].read_template().split("\n", 1)
+        contributing = ManagedFile.from_text(f"{title}\n\n{CONTRIBUTING_INTRO}{body}")
+        return managed_files | {"CONTRIBUTING.md": contributing.take_over_hand_file(into="repo")}
 
     def _get_github_labels(self) -> list[GitHubLabel]:
         return [*super()._get_github_labels(), *GITHUB_LABELS]
+
+    def _get_contributing_workflow(self) -> str:
+        return (super()._get_contributing_workflow() or "") + CONTRIBUTING_CHECKS
 
     def _get_contributing_tickets(self) -> str:
         return CONTRIBUTING_TICKETS

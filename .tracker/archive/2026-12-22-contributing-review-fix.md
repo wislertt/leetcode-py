@@ -1,0 +1,6 @@
+- **Navigation**: `bakefile.py` builds the staged copy of bakelib's `contributing.md` template from the installed one and adds only the `intro` block, so `scripts/managed/contributing.md.tmpl` is gone. Drop the copy when bakelib has a block above "Read first".
+- **Stale steering**: bakelib's `Workflow` text in `CONTRIBUTING.md` names only the `ci` jobs the bakebook declares, `test` and `lint`. `_get_contributing_workflow` in `bakefile.py` adds the rest by hand, so a change to the checks in `.github/workflows/` needs a change there too.
+- **Automated checks**: `bake check-test-cases` fails a problem with 10 test cases or fewer, so the minimum is 11. `CONTRIBUTING.md` said 10.
+- **Navigation**: a fresh clone needs `mise trust` before `bake setup-dev`. On macOS, `bake setup-dev` without `--fast` upgrades every Homebrew package.
+- **Automated checks**: `@semantic-release/github` puts the label `semantic-release` on its failed release issue, and bakelib 0.0.135 declares only `released`. `GITHUB_LABELS` in `bakefile.py` declares it.
+- **Read**: `CODING_STANDARDS.md`, `docs/agents/debrief.md`, `docs/agents/steering.md`, `docs/agents/pstack/unslop.md`, `CONTRIBUTING.md`

@@ -4,9 +4,9 @@
 
 Thank you for your interest in contributing! This repository welcomes contributions from the community.
 
-New here? Pick something in [Ways to Contribute](#ways-to-contribute), then follow [Development Setup](#development-setup) and [Development Workflow](#development-workflow). Those three sections take you from a fork to a pull request.
+New here? Go to [Ways to Contribute](#ways-to-contribute), then [Development Setup](#development-setup) and [Development Workflow](#development-workflow). They take you from a clone to a pull request.
 
-The sections before them are a reference for the maintainer and for coding agents. From them, a contributor needs only [Setup and checks](#setup-and-checks), a summary of the commands, and [CODING_STANDARDS.md](CODING_STANDARDS.md), which says how code and tests are written here.
+You can skip the sections before them. They are a reference for the maintainer and for the coding agents used on this repository, so they name files a contribution does not need. The [Workflow](#workflow) section lists the checks your pull request gets, and [CODING_STANDARDS.md](CODING_STANDARDS.md) says how code and tests are written here.
 
 ## Read first
 
@@ -31,6 +31,11 @@ The sections before them are a reference for the maintainer and for coding agent
 - CI runs these checks on a pull request: `test`, `lint`.
 - CI gives each pull request a version with zerv.
 - A push to `main` runs CD: semantic-release cuts the next `vX.Y.Z` tag and a GitHub release when one is due.
+- On a pull request, CI also runs `test-reproducibility`. It regenerates `leetcode/` from the JSON templates, compares the result with the committed files, and fails when a problem has 10 test cases or fewer.
+- `semantic-pull-request` checks that the pull request title is a [Conventional Commit](https://www.conventionalcommits.org/), such as `feat: add two sum`.
+- `regressed-in` checks the `Regressed-in: vX.Y.Z` lines of the pull request body. Only a fix for a released defect that users saw needs one.
+- A pull request from a branch of this repository also gets Trivy and gitleaks scans, a coverage upload and a SonarQube scan. One from a fork gets none of these.
+- The maintainer adds the `pre-release` label to publish a pull request to TestPyPI, which works only for a branch of this repository.
 
 ## Tickets
 
@@ -55,7 +60,8 @@ This document provides detailed instructions for using LLM assistants to generat
 
 **Acceptance Criteria:**
 
-- All GitHub Actions CI checks must pass (includes linting, testing, security scanning, reproducibility verification, and minimum 10 test cases per problem)
+- Every check your pull request gets passes ([Workflow](#workflow) lists them)
+- At least 11 test cases per problem
 - Proper type hints and code formatting
 - Complete the solution (documentation is auto-generated)
 
@@ -80,11 +86,10 @@ I'm also open to feedback and suggestions for improving the project!
 
 ### Prerequisites
 
-- **Python 3.11+** - Modern Python runtime
-- **uv** - Fast Python package manager ([install guide](https://docs.astral.sh/uv/getting-started/installation/))
-- **Bake** - Modern task runner, installed once with `uv tool install "bakefile[locked]"` ([docs](https://bakefile.wisl.dev/))
-- **Git** - Version control
-- **Graphviz** - Graph visualization, installed by `mise install` from `.mise.toml` ([manual install guide](https://graphviz.org/download/))
+- Git.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/), which also downloads the Python version this repository uses.
+- [mise](https://mise.jdx.dev/getting-started.html), activated in your shell. It installs the other tools in `.mise.toml`, Graphviz included.
+- [Bake](https://bakefile.wisl.dev/), the task runner: `uv tool install "bakefile[locked]"`.
 
 ## Development Workflow
 
@@ -94,15 +99,21 @@ I'm also open to feedback and suggestions for improving the project!
 # Fork the repository on GitHub, then clone your fork
 git clone https://github.com/YOUR_USERNAME/leetcode-py.git
 cd leetcode-py
-uv sync
 
 # Add upstream remote
 git remote add upstream https://github.com/wislertt/leetcode-py.git
 
+# Let mise read this repository's .mise.toml
+mise trust
+
+# Install the tools, the Python packages and the git hooks
+bake setup-dev --fast
+
 # Verify setup
 bake test
-bake lint
 ```
+
+On macOS, `bake setup-dev` without `--fast` also upgrades every Homebrew package on your machine.
 
 ### 2. Create Feature Branch
 
@@ -113,22 +124,23 @@ git checkout -b your-feature-name
 ### 3. Make Changes and Test
 
 ```bash
+# Generate/regenerate a problem (if needed)
+bake p-gen -p problem_name
+
 # Test specific problem
 bake p-test -p problem_name
 
-# Test all
-bake test
-
 # Lint your changes
 bake lint
-
-# Generate/regenerate problems (if needed)
-bake p-gen -p problem_name
 ```
 
 ### 4. Submit Pull Request
 
 ```bash
+# Run the full checks
+bake lint --all-tiers
+bake test
+
 # Commit and push to your fork
 git add .
 git commit -m "feat: your descriptive commit message"
@@ -137,7 +149,9 @@ git push origin your-feature-name
 # Then create a pull request on GitHub from your fork to the main repository
 ```
 
-**Ensure all GitHub Actions CI checks pass before requesting review.**
+The git hooks run `bake lint` on each commit and convert `.ipynb` notebooks to `.py`. When a hook changes a file, the commit stops: run `git add .` and commit again.
+
+**Ensure every check passes before requesting review.**
 
 ## Questions?
 
