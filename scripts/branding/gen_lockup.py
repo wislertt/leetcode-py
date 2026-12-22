@@ -81,7 +81,7 @@ def build(font, mark_src, ink, accent):
 
 def main():
     font = load(*FONT)
-    mark_src = Path(MARK).read_text()
+    mark_src = Path(MARK).read_text(encoding="utf-8")
     CACHE.mkdir(exist_ok=True)
     for suffix, src, ink, accent in (
         ("", mark_src, INK, PY_BLUE),
@@ -89,7 +89,7 @@ def main():
     ):
         svg = build(font, src, ink, accent)
         out = CACHE / f"leetcode-py-lockup{suffix}.svg"
-        out.write_text(svg + "\n")
+        out.write_text(svg + "\n", encoding="utf-8")
         print(f"wrote {out} ({len(svg)} bytes)")
 
 

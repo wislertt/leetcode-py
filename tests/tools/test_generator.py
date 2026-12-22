@@ -1,5 +1,6 @@
 import json
 import shutil
+import subprocess
 import tempfile
 from pathlib import Path
 
@@ -17,14 +18,12 @@ from leetcode_py.tools.generator import (
 
 
 class TestGenerator:
-    def test_load_json_data_success(self):
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=True) as f:
-            json.dump({"problem_name": "test"}, f)
-            f.flush()
-            json_path = Path(f.name)
+    def test_load_json_data_success(self, tmp_path: Path):
+        json_path = tmp_path / "data.json"
+        json_path.write_text(json.dumps({"problem_name": "test"}), encoding="utf-8")
 
-            data = load_json_data(json_path)
-            assert data == {"problem_name": "test"}
+        data = load_json_data(json_path)
+        assert data == {"problem_name": "test"}
 
     def test_load_json_data_real_file(self):
         real_json_path = get_problems_json_path() / "two_sum.json"
@@ -40,14 +39,12 @@ class TestGenerator:
         with pytest.raises(typer.Exit):
             load_json_data(Path("/nonexistent/file.json"))
 
-    def test_load_json_data_invalid_json(self):
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=True) as f:
-            f.write("invalid json")
-            f.flush()
-            json_path = Path(f.name)
+    def test_load_json_data_invalid_json(self, tmp_path: Path):
+        json_path = tmp_path / "invalid.json"
+        json_path.write_text("invalid json", encoding="utf-8")
 
-            with pytest.raises(typer.Exit):
-                load_json_data(json_path)
+        with pytest.raises(typer.Exit):
+            load_json_data(json_path)
 
     def test_check_problem_exists_force_true(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -179,3 +176,29 @@ class TestGenerator:
         assert "All checks passed!" in output
         assert "warning[" not in output
         assert "error[" not in output
+
+    def test_batch_format_and_check_fits_the_windows_command_limit(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ):
+        directories = [tmp_path / f"problem_{number:04}_{'x' * 60}" for number in range(600)]
+        for directory in directories:
+            directory.mkdir()
+        commands: list[list[str]] = []
+
+        def record(command: list[str], **_: object) -> subprocess.CompletedProcess[str]:
+            commands.append(command)
+            return subprocess.CompletedProcess(command, 0)
+
+        monkeypatch.setattr(subprocess, "run", record)
+        batch_format_and_check(directories)
+
+        assert max(len(subprocess.list2cmdline(command)) for command in commands) < 32_767
+        for tool in (["ruff", "format"], ["ruff", "check"], ["ty", "check"]):
+            checked = [
+                argument
+                for command in commands
+                if [Path(command[0]).stem, command[1]] == tool
+                for argument in command
+                if argument.startswith(str(tmp_path))
+            ]
+            assert checked == [str(directory) for directory in directories]

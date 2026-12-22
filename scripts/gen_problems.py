@@ -17,6 +17,8 @@ from pathlib import Path
 import json5
 from gen_catalog import COLLECTION_META, topic_names, topic_page_slugs, topic_slug
 
+from leetcode_py.cli.utils.output import replace_unencodable_output
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TAGS_FILE = REPO_ROOT / "src/leetcode_py/cli/resources/leetcode/json/tags.json5"
 PROBLEMS_DIR = REPO_ROOT / "src/leetcode_py/cli/resources/leetcode/json/problems"
@@ -55,7 +57,7 @@ def mdx_escape(text: str) -> str:
 
 
 def load_tags() -> dict[str, list]:
-    with open(TAGS_FILE) as f:
+    with open(TAGS_FILE, encoding="utf-8") as f:
         return json5.load(f)
 
 
@@ -74,7 +76,7 @@ def resolve_tag(tags: dict[str, list], tag: str) -> list[str]:
 def load_problems() -> dict[str, dict]:
     problems: dict[str, dict] = {}
     for json_file in sorted(PROBLEMS_DIR.glob("*.json")):
-        with open(json_file) as f:
+        with open(json_file, encoding="utf-8") as f:
             data = json.load(f)
         problems[data["problem_name"]] = data
     return problems
@@ -268,7 +270,7 @@ def render_pages(names: list[str]) -> dict[Path, str]:
     topic_links = topic_page_slugs(problems)
     for name in names:
         data = problems[name]
-        solution_src = (REPO_ROOT / "leetcode" / name / "solution.py").read_text()
+        solution_src = (REPO_ROOT / "leetcode" / name / "solution.py").read_text(encoding="utf-8")
         pages[PROBLEMS_DOCS_DIR / f"{kebab(name)}.mdx"] = render_problem_page(
             name, data, tags, solution_src, titles[name], topic_links
         )
@@ -278,6 +280,8 @@ def render_pages(names: list[str]) -> dict[Path, str]:
 
 
 def main() -> None:
+    replace_unencodable_output()
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--only",
@@ -305,7 +309,7 @@ def main() -> None:
         drift = [
             path
             for path, content in sorted(pages.items())
-            if not path.exists() or path.read_text() != content
+            if not path.exists() or path.read_text(encoding="utf-8") != content
         ]
         if drift:
             print("❌ docs/site/problems/ is out of date, run: bake lint")
@@ -317,7 +321,7 @@ def main() -> None:
 
     PROBLEMS_DOCS_DIR.mkdir(parents=True, exist_ok=True)
     for path, content in sorted(pages.items()):
-        path.write_text(content)
+        path.write_text(content, encoding="utf-8")
     print(f"✅ Generated {len(pages)} page(s) into docs/site/problems/")
 
 

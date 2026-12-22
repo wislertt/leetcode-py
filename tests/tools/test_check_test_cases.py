@@ -103,7 +103,7 @@ class TestCheckTestCases:
         decode_string_file = problems_dir / "decode_string.json"
 
         if decode_string_file.exists():
-            with open(decode_string_file) as f:
+            with open(decode_string_file, encoding="utf-8") as f:
                 data = json.load(f)
 
             # Should not raise an error when counting test cases
@@ -123,7 +123,7 @@ class TestCheckTestCases:
 
         for json_file in problems_dir.glob("*.json"):
             try:
-                with open(json_file) as f:
+                with open(json_file, encoding="utf-8") as f:
                     data = json.load(f)
                 count_test_cases_for_problem(data)
             except Exception as e:

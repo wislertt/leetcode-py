@@ -20,6 +20,8 @@ from problem_lists.unscrapable import (
 )
 from problem_lists.utils import get_existing_problems
 
+from leetcode_py.cli.utils.output import replace_unencodable_output
+
 # Upper bound of LeetCode problem numbers for the fallback scan. Bump manually as
 # LeetCode adds problems (check leetcode.com/problemset total when the fallback
 # starts returning nothing).
@@ -170,6 +172,8 @@ def _next_pick(queue, missing_by_list, fallback):
 
 
 def main():
+    replace_unencodable_output()
+
     parser = argparse.ArgumentParser(description="Get the next missing problem(s) to work on.")
     parser.add_argument(
         "--take",

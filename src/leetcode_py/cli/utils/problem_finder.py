@@ -11,7 +11,7 @@ def find_problems_by_tag(tag: str) -> list[str]:
     tags_file = get_tags_path()
 
     try:
-        with open(tags_file) as f:
+        with open(tags_file, encoding="utf-8") as f:
             tags_data = json5.load(f)
 
         problems = []
@@ -42,7 +42,7 @@ def _build_problem_number_cache() -> dict[int, str]:
 
     for json_file in json_path.glob("*.json"):
         try:
-            with open(json_file) as f:
+            with open(json_file, encoding="utf-8") as f:
                 data = json.load(f)
                 problem_number = data.get("problem_number")
                 if problem_number and problem_number.isdigit():
@@ -93,7 +93,7 @@ def _process_tag_item(
 @lru_cache(maxsize=1)
 def _build_problem_tags_cache() -> dict[str, list[str]]:
     try:
-        with open(get_tags_path()) as f:
+        with open(get_tags_path(), encoding="utf-8") as f:
             tags_data = json5.load(f)
 
         problem_tags_map: dict[str, list[str]] = {}

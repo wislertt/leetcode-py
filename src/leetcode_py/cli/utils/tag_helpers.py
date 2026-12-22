@@ -9,7 +9,7 @@ def get_available_tags_help() -> str:
         import json5
 
         tags_file = get_tags_path()
-        with open(tags_file) as f:
+        with open(tags_file, encoding="utf-8") as f:
             tags_data = json5.load(f)
         available_tags = list(tags_data.keys())
         return ", ".join(available_tags)

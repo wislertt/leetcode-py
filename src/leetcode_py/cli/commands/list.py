@@ -90,7 +90,7 @@ def _get_problem_data(problem_name: str) -> dict:
         return {"title": problem_name, "tags": get_tags_for_problem(problem_name)}
 
     try:
-        with open(json_path) as f:
+        with open(json_path, encoding="utf-8") as f:
             data = json.load(f)
 
         return {

@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
-from bake import command, console
+from bake import CliTask, ParallelCliTaskRunner, command, console
 from bakelib import (
     BaseFactory,
     DeployJob,
@@ -22,6 +22,7 @@ from bakelib import (
     RootDeployEventsSpace,
     SecurityGitHubActionsSpace,
     TestSteps,
+    TestTier,
     UnitDeployEventsSpace,
     ZervFlowFactory,
     ZervFlowGitHubSettingsSpace,
@@ -44,9 +45,17 @@ Welcome a newcomer, and say which sections are for them.
 {% endeditable %}
 """
 CONTRIBUTING_CHECKS = """
-- On a pull request, CI also runs `test-reproducibility`. It regenerates `leetcode/` from the \
-JSON templates, compares the result with the committed files, and checks that each problem has \
-[enough test cases](#1-add-new-problems).
+- On a pull request, CI also runs `test-reproducibility` on Linux, macOS and Windows. It \
+regenerates `leetcode/` from the JSON templates, compares the result with the committed files, \
+and checks that each problem has [enough test cases](#1-add-new-problems).
+- On a pull request, CI also runs the unit tests on macOS and Windows, and the end-to-end test \
+on Linux, macOS and Windows, all on Python 3.11. The end-to-end test builds the wheel, installs it \
+in a clean environment and solves a generated problem with it. Run it with `bake test-e2e`.
+- On a pull request, CI also runs `live-scrape`, which runs `lcpy scrape` against LeetCode. It is \
+the one check that is not required to pass. When it fails, its message says `LeetCode blocked us` \
+or `LeetCode could not be reached`, which are not your fault and which the maintainer judges at \
+merge, or `our code broke`, which needs a fix. A unit test that connects to another host fails, \
+so run it against a saved response.
 - `semantic-pull-request` checks that the pull request title is a [Conventional \
 Commit](https://www.conventionalcommits.org/), such as `feat: add two sum`.
 - `regressed-in` checks the `Regressed-in: vX.Y.Z` lines of the pull request body. Only a fix \
@@ -145,11 +154,26 @@ class MyBakebook(
     def _get_required_cli_tools(self) -> dict[str, set[Path] | None]:
         return super()._get_required_cli_tools() | {"dot": None}
 
+    def _get_test_folders(self) -> dict[TestTier, str]:
+        return {"unit": "tests/", "e2e": "tests/e2e/"}
+
     def _get_test_steps(self, **options: object) -> TestSteps:
+        durations = options.get("durations")
         unit = self._pytest_step(
-            "tests/ leetcode/", tier="unit", durations=options.get("durations")
+            "tests/ leetcode/",
+            tier="unit",
+            durations=durations,
+            extra_args="--ignore=tests/e2e",
         )
-        return super()._get_test_steps(**options).replace("pytest-unit", unit)
+        e2e = self._pytest_step(
+            "tests/e2e/", tier="e2e", durations=durations, coverage_report=False
+        )
+        return (
+            super()
+            ._get_test_steps(**options)
+            .replace("pytest-unit", unit)
+            .replace("pytest-e2e", e2e)
+        )
 
     def _get_deploy_jobs(self) -> list[DeployJob]:
         return [
@@ -192,20 +216,28 @@ class MyBakebook(
         notebooks = list(base_dir.rglob("*.ipynb"))
         if not notebooks:
             return
-        # Batched xargs: one jupytext process per 20 notebooks, 8 at a time
-        # (a single invocation converts thousands of notebooks serially).
-        self.ctx.run(
-            f"find {base_dir} -name '*.ipynb' -print0 | "
-            "xargs -0 -n 20 -P 8 uv run jupytext --to py:percent"
-        )
-        for notebook in base_dir.rglob("*.ipynb"):
+        batches = [notebooks[i : i + 20] for i in range(0, len(notebooks), 20)]
+        tasks = [
+            CliTask(
+                name=f"notebooks {number}/{len(batches)}",
+                command=["uv", "run", "jupytext", "--to", "py:percent", *map(str, batch)],
+            )
+            for number, batch in enumerate(batches, start=1)
+        ]
+        dry_run = self.ctx.dry_run
+        ParallelCliTaskRunner(tasks, max_workers=8, fail_fast=True, dry_run=dry_run).run()
+        if dry_run:
+            return
+
+        for notebook in notebooks:
             notebook.unlink()
 
     @command("nb-to-py", help="Convert all .ipynb to .py and delete .ipynb")
     def notebook_to_python(self):
         console.echo("Converting all .ipynb files in leetcode/ to .py files...")
         self._convert_notebooks_to_python()
-        console.success("Conversion complete. All .ipynb files converted to .py and deleted.")
+        if not self.ctx.dry_run:
+            console.success("Conversion complete. All .ipynb files converted to .py and deleted.")
 
     @command("brand", help="Regenerate brand assets into docs/site/img/brand/")
     def brand(self):
@@ -329,10 +361,9 @@ class MyBakebook(
             shutil.rmtree(leetcode_path)
             backup_path.rename(leetcode_path)
             shutil.rmtree(workdir)
-            # lint() skipped docs gen mid-check (LCPY_CONSISTENCY): the tree held
-            # stubs, so regenerating docs then would bake the stubs in. Generate
-            # once here, from the restored real tree.
+            # the lint above formatted the docs, but its generators would have read stub solutions
             self.ctx.run("uv run python scripts/gen_problems.py")
+            self.ctx.run("uv run python scripts/gen_catalog.py")
 
     def _parallel_gen(self, problems: list[str], output_dir: Path, workers: int = 8) -> None:
         """Generate problems in concurrent `lcpy gen` chunks. cookiecutter is not
@@ -396,8 +427,8 @@ class MyBakebook(
                     console.error(f"  Drift: {relative} ({status})")
                     continue
 
-                current_text = current_file.read_text()
-                backup_text = backup_file.read_text()
+                current_text = current_file.read_text(encoding="utf-8")
+                backup_text = backup_file.read_text(encoding="utf-8")
 
                 if filename == "playground.py":
                     current_text = self._strip_jupytext_metadata(current_text)

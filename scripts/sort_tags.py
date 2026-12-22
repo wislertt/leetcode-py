@@ -3,11 +3,15 @@ import sys
 
 import json5
 
+from leetcode_py.cli.utils.output import replace_unencodable_output
+
 
 def main():
+    replace_unencodable_output()
+
     tags_file = "src/leetcode_py/cli/resources/leetcode/json/tags.json5"
 
-    with open(tags_file) as f:
+    with open(tags_file, encoding="utf-8") as f:
         data = json5.load(f)
 
     unsorted_tags = []

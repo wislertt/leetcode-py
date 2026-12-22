@@ -20,7 +20,7 @@ def get_existing_problems():
 
     for json_file in json_dir.glob("*.json"):
         try:
-            with open(json_file) as f:
+            with open(json_file, encoding="utf-8") as f:
                 data = json.load(f)
                 problem_number = int(data.get("problem_number", 0))
                 if problem_number > 0:
@@ -86,7 +86,7 @@ def update_tags(tag_names=None):
     # Generate update_tags.json content with only missing problems
     output_file = Path(__file__).parent.parent.parent / ".cache/update_tags.json"
     output_file.parent.mkdir(exist_ok=True)
-    with open(output_file, "w") as f:
+    with open(output_file, "w", encoding="utf-8") as f:
         json.dump(update_tags, f, indent=4)
 
     tags_file = (
