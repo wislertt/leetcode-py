@@ -71,6 +71,9 @@ GITHUB_LABELS = [
     GitHubLabel("invalid", "e4e669", "This doesn't seem right"),
     GitHubLabel("problem-request", "c5def5", "Request for a new LeetCode problem"),
     GitHubLabel("question", "d876e3", "Further information is requested"),
+    GitHubLabel(
+        "semantic-release", "ededed", "Added by semantic-release to its failed release issue"
+    ),
     GitHubLabel("wontfix", "ffffff", "This will not be worked on"),
 ]
 

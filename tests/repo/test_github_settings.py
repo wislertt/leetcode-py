@@ -30,6 +30,7 @@ class TestGitHubSettings:
             "problem-request": "c5def5",
             "question": "d876e3",
             "released": "ededed",
+            "semantic-release": "ededed",
             "wontfix": "ffffff",
         }
 
