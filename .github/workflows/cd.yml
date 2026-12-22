@@ -84,8 +84,9 @@ jobs:
         runs-on: ubuntu-26.04
         timeout-minutes: 15
         permissions:
-            contents: read
+            contents: write # deploy and check-deploy push their deploy events to the storage branch
             id-token: write # upload by trusted publishing
+            pull-requests: read # deploy links each shipped commit to its pull request for lead time
         env:
             REGISTRY: pypi
             VERSION: ${{ fromJson(needs.zerv-versioning.outputs.versions).pep440 }}
@@ -95,6 +96,9 @@ jobs:
         steps: &deploy-steps
             - name: checkout
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  fetch-depth: 0
+                  filter: blob:none
 
             - name: setup-mise
               uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
@@ -115,7 +119,9 @@ jobs:
                   merge-multiple: true
 
             - name: deploy
-              run: bake deploy --registry "$REGISTRY"
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: bake deploy --registry "$REGISTRY" --version "$VERSION"
 
             - name: check-deploy
               run: bake check-deploy --registry "$REGISTRY" --version "$VERSION"
@@ -127,8 +133,9 @@ jobs:
         runs-on: ubuntu-26.04
         timeout-minutes: 15
         permissions:
-            contents: read
+            contents: write # deploy and check-deploy push their deploy events to the storage branch
             id-token: write # upload by trusted publishing
+            pull-requests: read # deploy links each shipped commit to its pull request for lead time
         env:
             REGISTRY: test-pypi
             VERSION: ${{ fromJson(needs.zerv-versioning.outputs.versions).pep440 }}

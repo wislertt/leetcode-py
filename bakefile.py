@@ -18,8 +18,10 @@ from bakelib import (
     PreCommitSpace,
     PythonLibSpace,
     RenovateSpace,
+    RootDeployEventsSpace,
     SecurityGitHubActionsSpace,
     TestSteps,
+    UnitDeployEventsSpace,
     ZervFlowFactory,
 )
 from bakelib.managed_content import ManagedFile
@@ -46,6 +48,8 @@ class MyBakebook(
     ZervFlowFactory,
     SecurityGitHubActionsSpace,
     RenovateSpace,
+    RootDeployEventsSpace,
+    UnitDeployEventsSpace,
     PreCommitSpace,
     MintlifySpace,
     PythonLibSpace,

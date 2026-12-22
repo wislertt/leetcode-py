@@ -1,0 +1,45 @@
+# managed by bakefile; run `bake mc view <path>` to see what you may edit
+name: regressed-in
+
+on:
+    pull_request:
+        types: [opened, edited, synchronize, reopened]
+
+permissions:
+    contents: read
+
+concurrency:
+    group: regressed-in-${{ github.event.pull_request.number || github.ref }}
+    cancel-in-progress: true
+
+defaults:
+    run:
+        shell: bash
+
+jobs:
+    regressed-in:
+        name: regressed-in
+        runs-on: ubuntu-26.04
+        timeout-minutes: 10
+        steps:
+            - name: checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+            - name: setup-mise
+              uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+
+            - name: install-dependencies
+              run: uv sync --all-extras --all-groups --frozen
+
+            - name: setup-path
+              run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+
+            # https://bakefile.wisl.dev/bakelib/spaces#deploy-events
+            - name: check-regressed-in
+              env:
+                  PR_TITLE: ${{ github.event.pull_request.title }}
+                  PR_NUMBER: ${{ github.event.pull_request.number }}
+                  PR_BODY: ${{ github.event.pull_request.body }}
+              run: bake check-regressed-in
+
+    # additional jobs
