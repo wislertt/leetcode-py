@@ -16,14 +16,12 @@ from leetcode_py.tools.generator import (
 
 
 class TestGenerator:
-    def test_load_json_data_success(self):
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=True) as f:
-            json.dump({"problem_name": "test"}, f)
-            f.flush()
-            json_path = Path(f.name)
+    def test_load_json_data_success(self, tmp_path: Path):
+        json_path = tmp_path / "data.json"
+        json_path.write_text(json.dumps({"problem_name": "test"}), encoding="utf-8")
 
-            data = load_json_data(json_path)
-            assert data == {"problem_name": "test"}
+        data = load_json_data(json_path)
+        assert data == {"problem_name": "test"}
 
     def test_load_json_data_real_file(self):
         real_json_path = get_problems_json_path() / "two_sum.json"
@@ -39,14 +37,12 @@ class TestGenerator:
         with pytest.raises(typer.Exit):
             load_json_data(Path("/nonexistent/file.json"))
 
-    def test_load_json_data_invalid_json(self):
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=True) as f:
-            f.write("invalid json")
-            f.flush()
-            json_path = Path(f.name)
+    def test_load_json_data_invalid_json(self, tmp_path: Path):
+        json_path = tmp_path / "invalid.json"
+        json_path.write_text("invalid json", encoding="utf-8")
 
-            with pytest.raises(typer.Exit):
-                load_json_data(json_path)
+        with pytest.raises(typer.Exit):
+            load_json_data(json_path)
 
     def test_check_problem_exists_force_true(self):
         with tempfile.TemporaryDirectory() as temp_dir:
