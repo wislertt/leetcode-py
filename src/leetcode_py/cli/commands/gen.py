@@ -6,6 +6,7 @@ import typer
 
 from leetcode_py.tools.generator import batch_format_and_check, generate_problem
 
+from ..utils.difficulty import validate_difficulty
 from ..utils.problem_finder import (
     find_problem_by_number,
     find_problems_by_tag,
@@ -22,7 +23,7 @@ def _get_problem_difficulty(problem_name: str) -> str | None:
         return None
 
     try:
-        with open(json_path) as f:
+        with open(json_path, encoding="utf-8") as f:
             data = json.load(f)
         return data.get("difficulty")
     except Exception:
@@ -127,7 +128,12 @@ def generate(
     ] = None,
     difficulty: Annotated[
         str | None,
-        typer.Option("-d", "--difficulty", help="Filter by difficulty (Easy/Medium/Hard)"),
+        typer.Option(
+            "-d",
+            "--difficulty",
+            help="Filter by difficulty (Easy/Medium/Hard)",
+            callback=validate_difficulty,
+        ),
     ] = None,
     all_problems: Annotated[bool, typer.Option("--all", help="Generate all problems")] = False,
     output: Annotated[str, typer.Option(".", "-o", "--output", help="Output directory")] = ".",

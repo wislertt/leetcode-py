@@ -14,7 +14,7 @@ TAGS_PATH = "src/leetcode_py/cli/resources/leetcode/json/tags.json5"
 
 
 def insert_tag(tag: str, name: str) -> None:
-    with open(TAGS_PATH) as f:
+    with open(TAGS_PATH, encoding="utf-8") as f:
         lines = f.read().splitlines()
     start = next(
         (i for i, line in enumerate(lines) if line.strip() == f"{tag}: ["),
@@ -35,7 +35,7 @@ def insert_tag(tag: str, name: str) -> None:
     target = after[0]
 
     lines.insert(target, f'        "{name}",')
-    with open(TAGS_PATH, "w") as f:
+    with open(TAGS_PATH, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     print(f"inserted {name} into {tag} at line {target + 1}")
 

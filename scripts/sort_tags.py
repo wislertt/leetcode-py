@@ -7,7 +7,7 @@ import json5
 def main():
     tags_file = "src/leetcode_py/cli/resources/leetcode/json/tags.json5"
 
-    with open(tags_file) as f:
+    with open(tags_file, encoding="utf-8") as f:
         data = json5.load(f)
 
     unsorted_tags = []

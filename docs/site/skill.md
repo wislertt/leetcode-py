@@ -1,6 +1,6 @@
 ---
 name: leetcode-py
-description: Generates Python LeetCode practice environments and manages a 307-problem catalog with the lcpy CLI. Use when a repository needs coding interview practice scaffolding: generating problem directories (README, solution stub, parametrized pytest suite, helpers, notebook); setting up collections like Blind 75, Grind 75, Grind 169, NeetCode 150, NeetCode 250, or Algo Master 75; testing LeetCode solutions with loguru-logged, parametrized suites; visualizing TreeNode, ListNode, or GraphNode structures; or scraping LeetCode problem data as JSON. Use even if leetcode-py is not named: "set up interview prep repo", "add leetcode problem", "practice grind 75 in python". Do NOT use for submitting to leetcode.com, fetching judge results or contest rankings, or non-LeetCode competitive programming.
+description: Generates Python LeetCode practice environments and manages a problem catalog with the lcpy CLI. Use when a repository needs coding interview practice scaffolding: generating problem directories (README, solution stub, parametrized pytest suite, helpers, notebook); setting up collections like Blind 75, Grind 75, Grind 169, NeetCode 150, NeetCode 250, or Algo Master 75; testing LeetCode solutions with loguru-logged, parametrized suites; visualizing TreeNode, ListNode, or GraphNode structures; or scraping LeetCode problem data as JSON. Use even if leetcode-py is not named: "set up interview prep repo", "add leetcode problem", "practice grind 75 in python". Do NOT use for submitting to leetcode.com, fetching judge results or contest rankings, or non-LeetCode competitive programming.
 license: Apache-2.0
 compatibility: Requires Python 3.11+. The lcpy CLI runs in any repo; bake tasks need this repo cloned.
 metadata:
@@ -19,7 +19,7 @@ leetcode-py is a Python LeetCode practice environment generator. `lcpy` generate
 | ------------------------ | ------------------------------------------------------------------------ |
 | `lcpy gen -n 1`          | Generate the Two Sum directory (README, stub, tests, helpers, notebook). |
 | `lcpy gen -t grind-75`   | Generate every problem in a collection.                                  |
-| `lcpy list`              | List the 307 bundled problems in a formatted table.                      |
+| `lcpy list`              | List the bundled problems in a formatted table.                          |
 | `lcpy scrape -n 198`     | Fetch a problem's data from LeetCode as JSON.                            |
 | `bake p-test -p two_sum` | Run one problem's test suite (this repo only).                           |
 | `bake test`              | Run every suite (this repo only).                                        |
@@ -29,9 +29,7 @@ One CLI: `lcpy` generates and lists. `bake` tasks exist only inside a clone of t
 ## Generating problems
 
 ```bash
-pip install leetcode-py-sdk
-# or
-uv tool install leetcode-py-sdk
+pip install leetcode-py-sdk pytest   # pytest runs the generated suites
 ```
 
 ```bash
@@ -43,7 +41,7 @@ lcpy gen -t grind-75    # a full practice env, no repo checkout needed
 
 ## Problem anatomy
 
-Each problem lands as `leetcode/<problem_name>/` with six files:
+Each problem lands as `<problem_name>/` in the output directory, with six files:
 
 - `README.md` - the problem statement
 - `solution.py` - implementation with a TODO stub
@@ -99,7 +97,7 @@ def test_method(self, solution_class, input_params, expected):
 
 ## Collections
 
-Six tags ship in the catalog: `grind-75` (75), `grind` (169), `blind-75` (75), `neetcode-150` (154), `neetcode-250` (253), `algo-master-75` (75). Overlap is allowed. `lcpy list -t <tag>` filters, `lcpy gen -t <tag>` generates the whole set.
+These tags ship in the catalog: `grind-75`, `grind`, `blind-75`, `neetcode-150`, `neetcode-250`, `neetcode`, `algo-master-75`. Overlap is allowed. `lcpy list -t <tag>` filters, `lcpy gen -t <tag>` generates the whole set.
 
 ## Common gotchas
 

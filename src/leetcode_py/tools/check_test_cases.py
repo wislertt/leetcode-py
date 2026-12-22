@@ -5,6 +5,7 @@ from typing import Any
 
 import typer
 
+from leetcode_py.cli.utils.output import replace_unencodable_output
 from leetcode_py.cli.utils.resources import get_problems_json_path
 
 
@@ -40,7 +41,7 @@ def check_test_cases(
 
     for problem_file in problems_dir.glob("*.json"):
         try:
-            with open(problem_file) as f:
+            with open(problem_file, encoding="utf-8") as f:
                 data = json.load(f)
 
             test_count = count_test_cases_for_problem(data)
@@ -83,4 +84,5 @@ app = typer.Typer()
 app.command()(check_test_cases)
 
 if __name__ == "__main__":
+    replace_unencodable_output()
     app()

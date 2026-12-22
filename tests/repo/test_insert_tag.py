@@ -9,12 +9,15 @@ TAGS_PATH = "src/leetcode_py/cli/resources/leetcode/json/tags.json5"
 def test_a_second_insert_leaves_the_tag_unchanged(tmp_path: Path) -> None:
     tags = tmp_path / TAGS_PATH
     tags.parent.mkdir(parents=True)
-    tags.write_text('{\n    demo: [\n        "add_binary",\n        "word_break",\n    ],\n}\n')
+    tags.write_text(
+        '{\n    demo: [\n        "add_binary",\n        "word_break",\n    ],\n}\n',
+        encoding="utf-8",
+    )
     command = [sys.executable, str(SCRIPT), "demo", "two_sum"]
 
     subprocess.run(command, cwd=tmp_path, check=True)
-    first = tags.read_text()
+    first = tags.read_text(encoding="utf-8")
     subprocess.run(command, cwd=tmp_path, check=True)
 
     assert first.count('"two_sum"') == 1
-    assert tags.read_text() == first
+    assert tags.read_text(encoding="utf-8") == first

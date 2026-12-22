@@ -4,6 +4,7 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
+from ..utils.difficulty import validate_difficulty
 from ..utils.problem_finder import find_problems_by_tag, get_all_problems, get_tags_for_problem
 from ..utils.tag_helpers import get_available_tags_help
 
@@ -15,7 +16,11 @@ def list_problems(
         None, "-t", "--tag", help="Filter by tag. Available tags: " + get_available_tags_help()
     ),
     difficulty: str | None = typer.Option(
-        None, "-d", "--difficulty", help="Filter by difficulty (Easy/Medium/Hard)"
+        None,
+        "-d",
+        "--difficulty",
+        help="Filter by difficulty (Easy/Medium/Hard)",
+        callback=validate_difficulty,
     ),
 ) -> None:
     # Get problems based on filters
@@ -85,7 +90,7 @@ def _get_problem_data(problem_name: str) -> dict:
         return {"title": problem_name, "tags": get_tags_for_problem(problem_name)}
 
     try:
-        with open(json_path) as f:
+        with open(json_path, encoding="utf-8") as f:
             data = json.load(f)
 
         return {

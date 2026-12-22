@@ -10,7 +10,7 @@ def main():
     tags_file = Path("src/leetcode_py/cli/resources/leetcode/json/tags.json5")
     problems_dir = Path("src/leetcode_py/cli/resources/leetcode/json/problems")
 
-    with open(tags_file) as f:
+    with open(tags_file, encoding="utf-8") as f:
         tags_data = json5.load(f)
 
     # Get all existing problem JSON files

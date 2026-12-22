@@ -215,12 +215,16 @@ class MyBakebook(
         notebooks = list(base_dir.rglob("*.ipynb"))
         if not notebooks:
             return
-        # Batched xargs: one jupytext process per 20 notebooks, 8 at a time
-        # (a single invocation converts thousands of notebooks serially).
-        self.ctx.run(
-            f"find {base_dir} -name '*.ipynb' -print0 | "
-            "xargs -0 -n 20 -P 8 uv run jupytext --to py:percent"
-        )
+        ctx = self.ctx
+        batches = [notebooks[i : i + 20] for i in range(0, len(notebooks), 20)]
+
+        def convert(batch: list[Path]) -> None:
+            command = ["uv", "run", "jupytext", "--to", "py:percent", *map(str, batch)]
+            ctx.run(command, echo=False)
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            list(pool.map(convert, batches))
+
         for notebook in base_dir.rglob("*.ipynb"):
             notebook.unlink()
 
@@ -419,8 +423,8 @@ class MyBakebook(
                     console.error(f"  Drift: {relative} ({status})")
                     continue
 
-                current_text = current_file.read_text()
-                backup_text = backup_file.read_text()
+                current_text = current_file.read_text(encoding="utf-8")
+                backup_text = backup_file.read_text(encoding="utf-8")
 
                 if filename == "playground.py":
                     current_text = self._strip_jupytext_metadata(current_text)

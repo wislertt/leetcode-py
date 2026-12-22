@@ -8,6 +8,7 @@ import typer
 
 from leetcode_py.cli.utils.resources import get_problems_json_path, get_template_path
 from leetcode_py.tools.generator import (
+    batch_format_and_check,
     check_problem_exists,
     generate_problem,
     load_json_data,
@@ -140,3 +141,37 @@ class TestGenerator:
             readme_content = (problem_dir / "README.md").read_text()
             assert "# Two Sum" in readme_content
             assert "Given an array of integers" in readme_content
+
+    def test_generate_problem_leaves_out_template_bytecode(self, tmp_path: Path):
+        template_dir = tmp_path / "leetcode"
+        shutil.copytree(
+            get_template_path(), template_dir, ignore=shutil.ignore_patterns("json", "__pycache__")
+        )
+        pycache = template_dir / "{{cookiecutter.problem_name}}" / "__pycache__"
+        pycache.mkdir()
+        (pycache / "__init__.cpython-313.pyc").write_bytes(b"\x00")
+
+        output_dir = tmp_path / "output"
+        generate_problem(get_problems_json_path() / "two_sum.json", template_dir, output_dir)
+
+        assert {path.name for path in (output_dir / "two_sum").iterdir()} == {
+            "README.md",
+            "__init__.py",
+            "helpers.py",
+            "playground.ipynb",
+            "solution.py",
+            "test_solution.py",
+        }
+
+    def test_batch_format_and_check_ignores_missing_imports_quietly(
+        self, tmp_path: Path, capfd: pytest.CaptureFixture[str]
+    ):
+        (tmp_path / "solution.py").write_text("import not_installed\n\nnot_installed.run()\n")
+
+        batch_format_and_check([tmp_path])
+
+        captured = capfd.readouterr()
+        output = captured.out + captured.err
+        assert "All checks passed!" in output
+        assert "warning[" not in output
+        assert "error[" not in output
