@@ -14,6 +14,8 @@ from ty.__main__ import find_ty_bin
 from leetcode_py.cli.utils.problem_finder import get_tags_for_problem
 
 _PROBLEM_NAME_RE = re.compile(r"[a-z][a-z0-9_]*")
+# Windows refuses a command line over 32,767 characters; the rest is room for the tool and flags.
+_MAX_PATHS_LENGTH = 24_000
 
 
 def load_json_data(json_path: Path) -> dict:
@@ -56,6 +58,19 @@ def _missing_import_rule() -> str:
     return "import-not-found" if ty_version >= (0, 0, 98) else "unresolved-import"
 
 
+def _split_by_length(paths: list[str]) -> list[list[str]]:
+    batches: list[list[str]] = []
+    length = 0
+    for path in paths:
+        added = len(path) + len('"" ')
+        if not batches or length + added > _MAX_PATHS_LENGTH:
+            batches.append([])
+            length = 0
+        batches[-1].append(path)
+        length += added
+    return batches
+
+
 def batch_format_and_check(directories: list[Path], run_ty: bool = True) -> None:
     if not directories:
         return
@@ -65,11 +80,13 @@ def batch_format_and_check(directories: list[Path], run_ty: bool = True) -> None
     if not existing_dirs:
         return
 
+    for dir_paths in _split_by_length([str(d) for d in existing_dirs]):
+        _format_and_check(dir_paths, run_ty)
+
+
+def _format_and_check(dir_paths: list[str], run_ty: bool) -> None:
     ruff_bin = find_ruff_bin()
     ty_bin = find_ty_bin()
-
-    # Convert paths to strings for subprocess
-    dir_paths = [str(d) for d in existing_dirs]
 
     # Ruff rules to enforce (same as pyproject.toml)
     ruff_rules = "ARG,B,C4,E,F,I,N,PGH,PIE,PYI,RUF,SIM,UP"
@@ -77,7 +94,7 @@ def batch_format_and_check(directories: list[Path], run_ty: bool = True) -> None
     max_retries = 2
 
     for _ in range(max_retries):
-        # 1. ruff format (all directories in one call)
+        # 1. ruff format (all of the batch's directories in one call)
         result_format = subprocess.run(
             [ruff_bin, "format", "--exit-non-zero-on-format", *dir_paths],
             check=False,

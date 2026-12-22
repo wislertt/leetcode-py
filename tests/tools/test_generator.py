@@ -1,5 +1,6 @@
 import json
 import shutil
+import subprocess
 import tempfile
 from pathlib import Path
 
@@ -175,3 +176,29 @@ class TestGenerator:
         assert "All checks passed!" in output
         assert "warning[" not in output
         assert "error[" not in output
+
+    def test_batch_format_and_check_fits_the_windows_command_limit(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ):
+        directories = [tmp_path / f"problem_{number:04}_{'x' * 60}" for number in range(600)]
+        for directory in directories:
+            directory.mkdir()
+        commands: list[list[str]] = []
+
+        def record(command: list[str], **_: object) -> subprocess.CompletedProcess[str]:
+            commands.append(command)
+            return subprocess.CompletedProcess(command, 0)
+
+        monkeypatch.setattr(subprocess, "run", record)
+        batch_format_and_check(directories)
+
+        assert max(len(subprocess.list2cmdline(command)) for command in commands) < 32_767
+        for tool in (["ruff", "format"], ["ruff", "check"], ["ty", "check"]):
+            checked = [
+                argument
+                for command in commands
+                if [Path(command[0]).stem, command[1]] == tool
+                for argument in command
+                if argument.startswith(str(tmp_path))
+            ]
+            assert checked == [str(directory) for directory in directories]
