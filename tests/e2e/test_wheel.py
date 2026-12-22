@@ -10,7 +10,6 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[2]
-# every case of this starter fails: it returns [], and each case expects two numbers
 PROBLEM = "two_sum"
 ASSERTION_FAILURES = ("AssertionError", "assert ")
 
@@ -82,8 +81,7 @@ def clean_environment(tmp_path_factory: pytest.TempPathFactory) -> CleanEnvironm
     venv = root / "venv"
     _run_ok(["uv", "venv", "--python", _oldest_supported_python(), venv], root)
     bin_folder = venv / ("Scripts" if sys.platform == "win32" else "bin")
-    python = bin_folder / "python"
-    _run_ok(["uv", "pip", "install", "--python", python, wheel, "pytest"], root)
+    _run_ok(["uv", "pip", "install", "--python", venv, wheel, "pytest"], root)
     return CleanEnvironment(bin=bin_folder, folder=folder)
 
 

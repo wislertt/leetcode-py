@@ -64,7 +64,6 @@ class TestLeetCodeScraper:
 
     @pytest.mark.usefixtures("saved_leetcode")
     def test_format_problem_info(self):
-        """Test problem info formatting with a saved response."""
         problem_info = self.scraper.get_problem_by_slug("two-sum")
         assert problem_info is not None
 

@@ -89,6 +89,35 @@ def test_an_unreachable_leetcode_is_named(
     assert (failure or "").startswith("LeetCode could not be reached: ")
 
 
+RETRIES = (
+    "HTTPSConnectionPool(host='leetcode.com', port=443): Max retries exceeded with url: /graphql"
+)
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        requests.ConnectionError(
+            "Connection aborted.", ConnectionResetError(54, "Connection reset by peer")
+        ),
+        requests.exceptions.ChunkedEncodingError(
+            "Connection broken: IncompleteRead(3 bytes read, 97 more expected)"
+        ),
+        requests.exceptions.SSLError(
+            f"{RETRIES} (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation')))"
+        ),
+        requests.exceptions.SSLError("[SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] bad record mac"),
+        requests.exceptions.ProxyError(
+            f"{RETRIES} (Caused by ProxyError('Unable to connect to proxy', "
+            "OSError('Tunnel connection failed: 403 Forbidden')))"
+        ),
+    ],
+    ids=["reset", "cut-short", "tls-handshake", "tls-read", "proxy"],
+)
+def test_a_broken_connection_is_not_ours(error: Exception) -> None:
+    assert (_scrape(error) or "").startswith("LeetCode could not be reached: ")
+
+
 @pytest.mark.parametrize(
     "answer",
     [
