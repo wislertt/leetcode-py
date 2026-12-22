@@ -1,9 +1,10 @@
+import json
 from unittest.mock import Mock, patch
 
 import pytest
 import requests
 
-from leetcode_py.tools.scraper import LeetCodeScraper
+from leetcode_py.tools.scraper import LeetCodeScraper, PremiumProblemError
 
 
 class TestLeetCodeScraper:
@@ -95,6 +96,23 @@ def search_hits(*hits):
     return fake_response(f'{{"data": {{"questionList": {{"data": [{rows}]}}}}}}')
 
 
+QUESTION = {
+    "questionFrontendId": "1",
+    "title": "Two Sum",
+    "titleSlug": "two-sum",
+    "content": "<p>Add two numbers.</p>",
+    "isPaidOnly": False,
+    "difficulty": "Easy",
+    "topicTags": [{"name": "Array"}],
+    "codeSnippets": [{"langSlug": "python3", "code": "class Solution:"}],
+    "exampleTestcases": "[2,7]\n9",
+}
+
+
+def question_response(question):
+    return fake_response(json.dumps({"data": {"question": question}}))
+
+
 class TestLookupWithoutNetwork:
     def setup_method(self):
         self.scraper = LeetCodeScraper()
@@ -143,8 +161,18 @@ class TestLookupWithoutNetwork:
             '{"data": null}',
             '{"data": [{"titleSlug": "two-sum"}]}',
             '{"data": [{"questionFrontendId": "4"}]}',
+            '{"data": [{"questionFrontendId": "4", "titleSlug": null}]}',
+            '{"data": [{"questionFrontendId": 4, "titleSlug": "two-sum"}]}',
         ],
-        ids=["null", "no-rows", "null-rows", "row-without-number", "row-without-slug"],
+        ids=[
+            "null",
+            "no-rows",
+            "null-rows",
+            "row-without-number",
+            "row-without-slug",
+            "row-with-null-slug",
+            "row-with-integer-number",
+        ],
     )
     def test_number_raises_when_the_search_result_is_incomplete(self, search):
         response = fake_response(f'{{"data": {{"questionList": {search}}}}}')
@@ -153,6 +181,58 @@ class TestLookupWithoutNetwork:
             pytest.raises(requests.RequestException),
         ):
             self.scraper.get_problem_by_number(4)
+
+    @pytest.mark.parametrize("field", QUESTION)
+    @pytest.mark.parametrize("break_field", ["absent", None, 1])
+    def test_slug_raises_when_a_question_field_is_unusable(self, field, break_field):
+        question = {k: v for k, v in QUESTION.items() if k != field}
+        if break_field != "absent":
+            question[field] = break_field
+        with (
+            patch("requests.post", return_value=question_response(question)),
+            pytest.raises(requests.RequestException),
+        ):
+            self.scraper.get_problem_by_slug("two-sum")
+
+    @pytest.mark.parametrize(
+        "question",
+        [
+            {},
+            [],
+            QUESTION | {"topicTags": [{}]},
+            QUESTION | {"topicTags": [None]},
+            QUESTION | {"codeSnippets": [None]},
+            QUESTION | {"codeSnippets": [{"code": "class Solution:"}]},
+            QUESTION | {"codeSnippets": [{"langSlug": "python3", "code": None}]},
+        ],
+        ids=[
+            "empty",
+            "not-an-object",
+            "tag-without-name",
+            "null-tag",
+            "null-snippet",
+            "snippet-without-language",
+            "snippet-with-null-code",
+        ],
+    )
+    def test_slug_raises_when_the_question_is_malformed(self, question):
+        with (
+            patch("requests.post", return_value=question_response(question)),
+            pytest.raises(requests.RequestException),
+        ):
+            self.scraper.get_problem_by_slug("two-sum")
+
+    def test_premium_question_is_returned_but_not_formatted(self):
+        withheld = {"content": None, "codeSnippets": None, "exampleTestcases": None}
+        question = QUESTION | {"isPaidOnly": True} | withheld
+        with patch("requests.post", return_value=question_response(question)):
+            result = self.scraper.get_problem_by_slug("two-sum")
+
+        assert result == question
+        with pytest.raises(PremiumProblemError):
+            self.scraper.format_problem_info(result)
+        with pytest.raises(PremiumProblemError):
+            self.scraper.get_python_code(result)
 
     def test_number_raises_when_the_problem_request_fails(self):
         responses = [search_hits((205, "isomorphic-strings")), fake_response("", status=403)]

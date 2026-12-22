@@ -120,22 +120,61 @@ def test_scrape_premium(args, payloads):
     )
 
 
-@pytest.mark.parametrize("content", [None, ""])
-def test_scrape_free_problem_without_statement(content):
-    question = {
-        "questionFrontendId": "1",
-        "titleSlug": "two-sum",
-        "content": content,
-        "isPaidOnly": False,
-    }
+FREE_QUESTION = {
+    "questionFrontendId": "1",
+    "title": "Two Sum",
+    "titleSlug": "two-sum",
+    "content": "<p>Add two numbers.</p>",
+    "isPaidOnly": False,
+    "difficulty": "Easy",
+    "topicTags": [],
+    "codeSnippets": [{"langSlug": "python3", "code": "class Solution:"}],
+    "exampleTestcases": "[2,7]\n9",
+}
+
+
+def scrape_question(question):
     with patch("requests.post", return_value=json_response({"question": question})):
-        result = runner.invoke(app, ["scrape", "-s", "two-sum"])
+        return runner.invoke(app, ["scrape", "-s", "two-sum"])
+
+
+@pytest.mark.parametrize(
+    "missing", [{"content": None}, {"content": ""}, {"codeSnippets": None}, {"codeSnippets": []}]
+)
+@pytest.mark.parametrize(
+    "paid, expected_error",
+    [
+        (True, "Error: Problem 1 (two-sum) is premium: LeetCode gives no statement\n"),
+        (
+            False,
+            "Error fetching problem: LeetCode's response was incomplete: "
+            "no statement or no code list for free problem 1 (two-sum)\n",
+        ),
+    ],
+    ids=["premium", "free"],
+)
+def test_scrape_statement_or_code_list_missing(missing, paid, expected_error):
+    result = scrape_question(FREE_QUESTION | {"isPaidOnly": paid} | missing)
 
     assert result.exit_code == 1
     assert result.stdout == ""
-    assert result.stderr == (
-        "Error fetching problem: LeetCode sent no statement for free problem 1 (two-sum)\n"
-    )
+    assert result.stderr == expected_error
+
+
+@pytest.mark.parametrize("field", ["content", "codeSnippets"])
+def test_scrape_free_problem_with_absent_field(field):
+    result = scrape_question({k: v for k, v in FREE_QUESTION.items() if k != field})
+
+    assert result.exit_code == 1
+    assert "LeetCode's response was incomplete" in result.stderr
+
+
+def test_scrape_non_python_problem_has_null_python_code():
+    snippets = [{"langSlug": "mysql", "code": "# Write your MySQL query"}]
+    result = scrape_question(FREE_QUESTION | {"codeSnippets": snippets})
+
+    assert result.exit_code == 0
+    assert json.loads(result.stdout)["python_code"] is None
 
 
 def forbidden_response():

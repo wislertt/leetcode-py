@@ -1,6 +1,6 @@
 """LeetCode GraphQL API scraper to fetch problem information."""
 
-from typing import Any
+from typing import Any, TypeGuard
 
 import requests
 
@@ -11,6 +11,59 @@ USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
 REQUEST_TIMEOUT_SECONDS = 30
 SEARCH_LIMIT = 50
 UNEXPECTED_RESPONSE = "LeetCode sent an unexpected response"
+
+
+class PremiumProblemError(requests.RequestException):
+    pass
+
+
+def _has_text(row: Any, *fields: str) -> bool:
+    return isinstance(row, dict) and all(
+        isinstance(row.get(field), str) and row[field] for field in fields
+    )
+
+
+def _are_rows_with_text(rows: Any, *fields: str) -> TypeGuard[list[dict[str, Any]]]:
+    return isinstance(rows, list) and all(_has_text(row, *fields) for row in rows)
+
+
+def _is_missing_content(question: dict[str, Any]) -> bool:
+    return not question.get("content") or not question.get("codeSnippets")
+
+
+def _label(question: dict[str, Any]) -> str:
+    return f"{question.get('questionFrontendId')} ({question.get('titleSlug')})"
+
+
+def _check_question(question: Any) -> None:
+    if not (
+        _has_text(question, "questionFrontendId", "title", "titleSlug", "difficulty")
+        and isinstance(question.get("isPaidOnly"), bool)
+        and _are_rows_with_text(question.get("topicTags"), "name")
+    ):
+        raise requests.RequestException(UNEXPECTED_RESPONSE)
+
+    if _is_missing_content(question):
+        if question["isPaidOnly"]:
+            return
+        raise requests.RequestException(
+            "LeetCode's response was incomplete: "
+            f"no statement or no code list for free problem {_label(question)}"
+        )
+
+    if not (
+        isinstance(question["content"], str)
+        and _are_rows_with_text(question["codeSnippets"], "langSlug", "code")
+        and isinstance(question.get("exampleTestcases"), str)
+    ):
+        raise requests.RequestException(UNEXPECTED_RESPONSE)
+
+
+def _refuse_withheld(question: dict[str, Any]) -> None:
+    if question.get("isPaidOnly") and _is_missing_content(question):
+        raise PremiumProblemError(
+            f"Problem {_label(question)} is premium: LeetCode gives no statement"
+        )
 
 
 class LeetCodeScraper:
@@ -45,7 +98,10 @@ class LeetCodeScraper:
         }
         """
 
-        return self._query(query, {"titleSlug": problem_slug}, field="question")
+        question = self._query(query, {"titleSlug": problem_slug}, field="question")
+        if question is not None:
+            _check_question(question)
+        return question
 
     def get_problem_by_number(self, problem_number: int) -> dict[str, Any] | None:
         slug = self._get_slug_by_number(problem_number)
@@ -70,10 +126,10 @@ class LeetCodeScraper:
 
         variables = {"keywords": str(problem_number), "limit": SEARCH_LIMIT}
         search = self._query(query, variables, field="questionList")
-        try:
-            slugs = {hit["questionFrontendId"]: hit["titleSlug"] for hit in search["data"]}
-        except (KeyError, TypeError) as e:
-            raise requests.RequestException(UNEXPECTED_RESPONSE) from e
+        hits = search.get("data") if isinstance(search, dict) else None
+        if not _are_rows_with_text(hits, "questionFrontendId", "titleSlug"):
+            raise requests.RequestException(UNEXPECTED_RESPONSE)
+        slugs = {hit["questionFrontendId"]: hit["titleSlug"] for hit in hits}
         return slugs.get(str(problem_number))
 
     def _query(self, query: str, variables: dict[str, Any], field: str) -> Any:
@@ -96,6 +152,7 @@ class LeetCodeScraper:
     def get_python_code(self, problem_info: dict[str, Any]) -> str | None:
         if not problem_info or "codeSnippets" not in problem_info:
             return None
+        _refuse_withheld(problem_info)
 
         for snippet in problem_info["codeSnippets"]:
             if snippet.get("langSlug") == "python3":
@@ -105,6 +162,7 @@ class LeetCodeScraper:
     def format_problem_info(self, problem_info: dict[str, Any]) -> dict[str, Any]:
         if not problem_info:
             return {}
+        _refuse_withheld(problem_info)
 
         topics = [tag["name"] for tag in problem_info.get("topicTags", [])]
         python_code = self.get_python_code(problem_info)
