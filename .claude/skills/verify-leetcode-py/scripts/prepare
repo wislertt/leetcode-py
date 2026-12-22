@@ -1,0 +1,37 @@
+#!/bin/bash
+# usage: prepare <run-folder>, run from any folder of the checkout
+set -euo pipefail
+version=99.0.0
+repo=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
+mkdir -p "$1"
+run=$(cd "$1" && pwd -P)
+case $run/ in "$repo"/*) echo "prepare: the run folder must be outside the checkout" >&2; exit 1 ;; esac
+rm -rf "$run/src" "$run/venv" "$run/practice"
+mkdir -p "$run/evidence" "$run/practice"
+
+git clone --quiet "$repo" "$run/src"
+git -C "$run/src" remote remove origin
+git -C "$repo" diff --binary HEAD | git -C "$run/src" apply --allow-empty
+(cd "$repo" && git ls-files --others --exclude-standard -z) |
+    rsync -a --from0 --files-from=- "$repo/" "$run/src/"
+
+unset VIRTUAL_ENV
+export MISE_TRUSTED_CONFIG_PATHS="$run/src"
+cd "$run/src"
+uv run --frozen bake build --version "$version"
+wheel=$(ls "$run"/src/dist/*.whl)
+sdist=$(ls "$run"/src/dist/*.tar.gz)
+# the mise shim for dot fails outside a mise folder
+dot=$(mise which dot)
+
+uv venv --quiet --seed --python 3.13 "$run/venv"
+"$run/venv/bin/python" -m pip install --quiet "$wheel" pytest jupyter
+
+cat >"$run/env.sh" <<ENV
+export RUN="$run" WHEEL="$wheel" SDIST="$sdist"
+export PATH="$run/venv/bin:$(dirname "$dot"):\$PATH"
+export MISE_TRUSTED_CONFIG_PATHS="$run/src"
+export BROWSER=/usr/bin/false NO_COLOR=1 COLUMNS=200
+unset VIRTUAL_ENV
+ENV
+echo "$run/env.sh"

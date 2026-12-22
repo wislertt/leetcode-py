@@ -1,0 +1,53 @@
+# bake problem commands
+
+## Sub-features
+
+- `p-gen`, `p-test`, `p-del`, `nb-to-py`, `check-test-cases`.
+- `gen-all-problems`, declined at its prompt.
+- `check-consistency` without `--backup`.
+
+## How to get to it (user POV)
+
+`bake <command>` in a clone of the repo, as a contributor who adds or fixes a problem.
+
+## Driving it with a shell
+
+These commands rewrite `leetcode/`, so run them only in `$RUN/src`.
+
+```bash
+. "$RUN/env.sh" && cd "$RUN/src"
+b() { uv run --frozen bake "$@"; }
+git status --short leetcode
+b p-test -p two_sum
+b p-del -p two_sum
+test ! -e leetcode/two_sum
+b p-gen -p two_sum
+test -f leetcode/two_sum/playground.ipynb
+if b p-gen -p two_sum; then echo "overwrote without --force" >&2; exit 1; fi
+b p-gen -p two_sum --force
+if b p-test -p two_sum; then echo "the stub passes" >&2; exit 1; fi
+b nb-to-py
+git status --short leetcode
+git checkout -- leetcode
+b p-test -p two_sum
+if b p-test -p no_such_problem; then echo "accepted a bad name" >&2; exit 1; fi
+```
+
+```bash
+. "$RUN/env.sh" && cd "$RUN/src"
+uv run --frozen bake check-test-cases
+echo n | uv run --frozen bake gen-all-problems
+git diff --exit-code --stat leetcode
+```
+
+```bash
+. "$RUN/env.sh" && cd "$RUN/src"
+uv run --frozen bake check-consistency
+git status --short leetcode
+```
+
+Pass: every block exits 0. In the first, `git status` prints nothing before the drive and only `leetcode/two_sum/solution.py` after `nb-to-py`. The last block finds no drift and leaves `leetcode/` unchanged.
+
+## Gotchas
+
+- Inside `$RUN/src`, `lcpy` runs from the checkout's code, not the wheel. `lcpy-gen.md` covers the wheel.
