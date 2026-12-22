@@ -1,0 +1,3 @@
+- **Stale steering**: `.claude/skills/verify-leetcode-py/scripts/run-folder.sh` accepted a run folder another checkout had prepared, so two checkouts could delete each other's build. The marker now records the checkout too.
+- **Stale steering**: `.claude/skills/verify-leetcode-py/scripts/prepare` kept `evidence/` from an earlier build, and failed at its last `ln -s` when two runs overlapped. It now empties `evidence/` and replaces the link.
+- **Read**: `CODING_STANDARDS.md`, `docs/agents/debrief.md`, `docs/agents/steering.md`, `docs/agents/pstack/unslop.md`, `docs/agents/pstack/comment-sicko.md`
