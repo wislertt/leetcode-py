@@ -1,14 +1,14 @@
 ---
 name: batch-problem-creation
 argument-hint: "[count]"
-description: Batch creation workflow for multiple LeetCode problems - loops through problem creation, solution implementation, and quality assurance for a specified count. Accepts optional count argument (e.g., /batch-problem-creation 10) or the keyword "unscrapable" to drain the not-yet-done queue in unscrapable.py via web-sourced data (/batch-problem-creation unscrapable). Defaults to 5 if no argument. Use ONLY when user explicitly requests batch creation via /batch-problem-creation command.
+description: Batch creation workflow for multiple LeetCode problems - loops through problem creation, solution implementation, and quality assurance for a specified count. Accepts an optional count (e.g., 10) or the keyword "unscrapable" to drain the not-yet-done queue in unscrapable.py via web-sourced data. Defaults to 5 with neither. Use ONLY when the user explicitly requests batch creation or invokes this skill by name.
 ---
 
 # Batch Problem Creation
 
-You are the orchestrator. One subagent creates each problem in its own context; you keep the manifest, spawn, run the gates and report. Keep scrape JSON, generation logs and test output out of your context. Send them to files and print a count or a `tail -3`.
+You are the orchestrator. One subagent creates each problem in its own context; you keep the manifest, spawn, run the gates and report. Keep scrape JSON, generation logs and test output out of your context. Send them to files and print a count or a `tail -3`. If you cannot start subagents, create the problems yourself by "Without subagents" in step 2; every other step stays the same.
 
-`$ARGUMENTS` is the count, 5 when absent. For the keyword `unscrapable`, the count is the number of entries in `UNSCRAPABLE_QUEUE` (`scripts/problem_creation/problem_lists/unscrapable.py`), and the batch takes nothing from another source.
+The count is the number the user gives with the request, 5 when absent. For the keyword `unscrapable`, the count is the number of entries in `UNSCRAPABLE_QUEUE` (`scripts/problem_creation/problem_lists/unscrapable.py`), and the batch takes nothing from another source.
 
 1. **Manifest**: pick and scrape every problem (step 1).
 2. **Create**: run one subagent per manifest line, 8 at a time (step 2).
@@ -87,7 +87,7 @@ When the manifest has `unscrapable` lines, read [`web-flow.md`](web-flow.md) and
 
 ### Spawn
 
-Keep 8 subagents running, or the number the user gives. On every turn, count the running ones with ListAgents and spawn the whole deficit at once. Reports arrive late and in clumps, so one spawn per report lets the count sink.
+Keep 8 subagents running, or the number the user gives. On every turn, count the ones still running, from your tool's own list when it has one, and spawn the whole deficit at once. Reports arrive late and in clumps, so one spawn per report lets the count sink.
 
 Take each number from this scan, run in the same turn, and never from memory or by counting up (the manifest has gaps):
 
@@ -96,7 +96,7 @@ comm -23 <(awk '{print $2}' /tmp/batch_manifest.txt | sort) \
          <(ls /tmp/ | sed -n 's/^batch_spawned_//p' | sort) | sort -n
 ```
 
-For each number you spawn, run `touch /tmp/batch_spawned_{N}`, then start one `general-purpose` agent (fresh context, not a fork) with this prompt. Fill `{N}`, `{TAG}` and `{SCRAPE_PATH}` from the manifest line: `/tmp/batch_scrape_{N}.json`, or `/tmp/batch_scrape_{N}.md` for an `unscrapable` line.
+For each number you spawn, run `touch /tmp/batch_spawned_{N}`, then start one subagent with this prompt. It needs file edits and shell commands, and a fresh context that holds none of this conversation. Fill `{N}`, `{TAG}` and `{SCRAPE_PATH}` from the manifest line: `/tmp/batch_scrape_{N}.json`, or `/tmp/batch_scrape_{N}.md` for an `unscrapable` line.
 
 ```text
 Create LeetCode problem #{N} in this repo. Work autonomously.
@@ -141,6 +141,13 @@ Report exactly this:
 - facts: anything in the skills or the repo that was wrong or missing and cost you a retry, with
   the file it is in, or "none"
 ```
+
+### Without subagents
+
+Work through the scan in "Spawn" one number at a time: run `touch /tmp/batch_spawned_{N}`, do the steps of the prompt above yourself, limits included, and write its report to `/tmp/batch_report_{N}.txt`. Then handle that report as below before you take the next number. Two things differ:
+
+- "Spawn" and "a fresh agent" mean you, starting that problem again from its files. One retry, then skip it. No agent is ever still running.
+- When your context fills up, stop between two problems. A new session resumes from the `/tmp/batch_*` files (step 1, "Interrupted, to resume"), and the report files keep the `facts` lines for the debrief.
 
 ### On each report
 
@@ -258,7 +265,7 @@ grep -rl "TODO: Implement" docs/site/problems/ leetcode/*/solution.py | wc -l   
     ```
 
 2. Write what the run learned, by `docs/agents/debrief.md`, to `.tracker/archive/<YYYY-MM-DD>-batch-<first>-<last>.md`, the first and last problem numbers. Its facts are the agents' `facts` lines and your own, such as a step that failed and what it cost, or a wrong or unused line in a skill. Merge repeats into one line with a count. Write no file when there is no fact.
-3. Record the metrics. Wall time per problem is the time from the first `batch_spawned_` file to `/tmp/batch_end`, divided by the problems created. When `/tmp/batch_resumed` exists, write "resumed, not comparable" beside it everywhere, because it includes idle time. Its baseline is 26 to 30 s with 8 subagents (2026-09-01, 100 problems, few of them premium). For each experiment in `.tracker/backlog/` that this batch measured, add the date, the batch size, the number of subagents and the value of its metric under its `## Comments`.
+3. Record the metrics. Wall time per problem is the time from the first `batch_spawned_` file to `/tmp/batch_end`, divided by the problems created. When `/tmp/batch_resumed` exists, write "resumed, not comparable" beside it everywhere, because it includes idle time. Its baseline is 26 to 30 s with 8 subagents (2026-09-01, 100 problems, few of them premium). For a run without subagents, write "no subagents, not comparable" instead. For each experiment in `.tracker/backlog/` that this batch measured, add the date, the batch size, the number of subagents (0 without them) and the value of its metric under its `## Comments`.
 4. File an idea that changes how a batch runs (concurrency, step order, gates) as `.tracker/backlog/<slug>.md`, by `docs/agents/issue-tracker.md`. Give it `Hypothesis:`, `Success:` and `Metric:` lines, with this batch's value of the metric as the baseline.
 5. Report to the user: problems created, failed and skipped with reasons, the result of each gate, the re-test count, the wall time per problem, and the debrief and backlog files.
 6. Delete the state, so the next batch can start: `find /tmp/ -maxdepth 1 -type f -name 'batch_*' -delete`.

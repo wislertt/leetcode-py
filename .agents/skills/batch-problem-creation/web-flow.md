@@ -4,7 +4,7 @@ LeetCode serves no statement for a premium problem, so its text comes from the d
 
 ## Fetch the statements (orchestrator)
 
-Fetch every statement before the first spawn, with `curl`. Never use the `web_reader` MCP tool, here or for a page below.
+Fetch every statement before the first spawn, with `curl`. Use `curl` for the pages below too, never a web-reading tool.
 
 ```bash
 grep '^QUEUE' /tmp/batch_manifest.txt | while read -r _ N _ SOURCE NAME; do

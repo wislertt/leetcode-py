@@ -109,5 +109,5 @@ When a step of this skill, its feature map or the skill that made it led you wro
 - A step or map entry that was wrong or stale when run: **Stale steering**, naming the file, even when you fixed it in the same PR.
 - A wrong verdict, a pass on a broken feature or a fail on a working one, found by this session or a later one: the fact starts `wrong verdict:`, under **Stale steering** when the fix is in the skill or map and under **Automated checks** when it is in the e2e tests. A wrong verdict is a wrong result, so the retro routes it at once.
 - A drive step you did by hand that a helper or an e2e test could do: **Repeated work**.
-- A mistake traced to `create-verification-skill` or `maintain-verification-skill`: the label of the fix it needs, with the fact naming that agent-home skill, so a retro in another repo routes it to agent-home.
+- A mistake traced to `create-verification-skill` or `maintain-verification-skill`, the maintainer's skills that made this one: the label of the fix it needs, with the fact naming that skill, because its fix lands outside this repo.
 - The tokens of a subagent that ran a verify pass ride on the line about that subagent, as the debrief doc says.

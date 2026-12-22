@@ -1,6 +1,6 @@
 ---
 name: problem-creation
-description: Guide for creating a single LeetCode problem scaffold - scrape, transform to JSON template, generate files, and verify. Use ONLY when user explicitly requests problem creation via /problem-creation command or provides a specific LeetCode problem number/name.
+description: Guide for creating a single LeetCode problem scaffold - scrape, transform to JSON template, generate files, and verify. Use ONLY when user explicitly requests problem creation, invokes this skill by name, or provides a specific LeetCode problem number/name.
 ---
 
 # Problem Creation Guide
@@ -48,7 +48,7 @@ A premium problem fails with `Error: Problem N (slug) is premium: LeetCode gives
 
 - **Primary source**: doocs/leetcode raw markdown mirror — covers ALL LeetCode problems (premium included), no search engine needed. URL is deterministic from the problem number + title: `https://raw.githubusercontent.com/doocs/leetcode/main/solution/0100-0199/0156.Binary%20Tree%20Upside%20Down/README_EN.md` (century folder `0100-0199`, zero-padded number, URL-encoded Title Case)
 - **Fetch with curl**: `curl -s '<url>' | head -c 4000` — raw.githubusercontent serves static text, no browser needed. Title-guess 404? List the exact folder via GitHub API: `curl -s https://api.github.com/repos/doocs/leetcode/contents/solution/0200-0299 | grep '"name"'`
-- **Fallback**: `https://leetcode.ca/all/{N}.html` (older wording, usually no constraints) — curl first; Playwright only if a source needs JS. Playwright GOTCHA: `browser_evaluate` HANGS on raw.githubusercontent pages (plain-text doc; eval stalls past 120s) — navigate, then read the auto-saved `.playwright-mcp/page-*.yml` snapshot
+- **Fallback**: `https://leetcode.ca/all/{N}.html` (older wording, usually no constraints) — curl first; a browser tool only if a source needs JS. GOTCHA: evaluating JavaScript on a raw.githubusercontent page (plain-text doc) can HANG a browser tool — navigate, then read its page snapshot
 - Model the JSON on the fetched text, never on memory — statements get revised (e.g. 163 Missing Ranges now returns `list[list[int]]` ranges, not the old `["2", "4->49"]` strings, and is Easy)
 - Premium problems ship only 2-3 official examples, so most test cases are hand-invented — machine-verify every expectation with a reference implementation before writing the JSON (tree problems: `TreeNode[int].from_list` round-trip)
 
@@ -367,7 +367,7 @@ print(sorted(ref('1+2*3-4')))
 "
 ```
 
-**Bound the verifier itself.** A verification script that doesn't terminate burns a full 120s tool cycle before the kill: memoize exponential recursion (`@lru_cache`, 576 grid-path recursion hit 4^50), and never iterate over input magnitude (`range(1, W)` on a wall of total width 10^9, 554) — iterate candidate positions of interest (edges, indices) or use set/dict membership instead.
+**Bound the verifier itself.** A verification script that doesn't terminate burns your tool's whole command timeout before the kill: memoize exponential recursion (`@lru_cache`, 576 grid-path recursion hit 4^50), and never iterate over input magnitude (`range(1, W)` on a wall of total width 10^9, 554) — iterate candidate positions of interest (edges, indices) or use set/dict membership instead.
 
 **GOTCHA — never hand-transcribe verified values into the JSON.** Running a separate verification script and then copying its output columns into the JSON-writing script is itself the failure point: the guess column gets copied instead of the ref column (hit twice in one batch — 974 and 983 — each costing a full regen + QA cycle). Fix: put the reference implementation INSIDE the JSON-writing script and assert every expectation before `json.dump`:
 
@@ -468,9 +468,9 @@ It skips a name the tag already has. It refuses a tag block it cannot find and a
 
 ## Reading `bake lint` output
 
-A batch subagent does not run `bake lint`. Its prompt gives the checks for its own problem.
+While creating a problem in a batch, do not run `bake lint`. The batch prompt gives the checks for its own problem.
 
-`bake lint` is repo-wide (~2min), not problem-scoped. Single invocation, two greps (running it twice doubles the pipeline; the first checkpoint of a 15-problem batch blew the 120s tool timeout this way):
+`bake lint` is repo-wide (~2min), not problem-scoped. Single invocation, two greps (running it twice doubles the pipeline; the first checkpoint of a 15-problem batch blew a 120s command timeout this way):
 
 ```bash
 L=$(bake lint 2>&1); echo "$L" | grep -cE "❌|failed"; echo "$L" | grep -cE "^Found [0-9]+ error"
@@ -481,9 +481,9 @@ L=$(bake lint 2>&1); echo "$L" | grep -cE "❌|failed"; echo "$L" | grep -cE "^F
 
 ## Batch Flow Notes (batch-problem-creation only)
 
-Apply only when creating problems via `/batch-problem-creation`; the single-problem flow above stops at lint/iterate.
+Apply only when creating problems via the batch-problem-creation skill; the single-problem flow above stops at lint/iterate.
 
-**Scrape output truncation (rtk tee)**: `raw_content` holds the image URLs and full example text. If the printed JSON is cut off, read the tee log path printed under `[full output: ...]`. Piping the scrape to `head`/`grep` kills the tee log. Redirect to a file instead (`uv run lcpy scrape -n N > /tmp/scrape.json`) when full content is needed.
+**Scrape output truncation**: `raw_content` holds the image URLs and full example text, and your tool may cut off long printed output. Redirect to a file (`uv run lcpy scrape -n N > /tmp/scrape.json`) and read that when full content is needed.
 
 ### Ruff-clean solutions from the start
 
