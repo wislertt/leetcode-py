@@ -54,7 +54,7 @@ MODES = {
 
 
 def lockup_inner(name):
-    src = (CACHE / name).read_text()
+    src = (CACHE / name).read_text(encoding="utf-8")
     vb = re.search(r'viewBox="([-\d. ]+)"', src).group(1)
     vw, vh = float(vb.split()[2]), float(vb.split()[3])
     inner = src[src.index(">") + 1 : src.rindex("</svg>")].rstrip()
@@ -185,7 +185,7 @@ def build(font, mode, spread=DASH_SPREAD, seed=DASH_SEED):
 def render(svg, name):
     src = CACHE / f"{name}.svg"
     out = CACHE / name
-    src.write_text(svg)
+    src.write_text(svg, encoding="utf-8")
     subprocess.run(
         ["rsvg-convert", "-w", str(W * SS), "-h", str(H * SS), "-o", str(out), str(src)],
         check=True,

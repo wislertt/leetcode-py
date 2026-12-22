@@ -23,7 +23,7 @@ def _get_problem_difficulty(problem_name: str) -> str | None:
         return None
 
     try:
-        with open(json_path) as f:
+        with open(json_path, encoding="utf-8") as f:
             data = json.load(f)
         return data.get("difficulty")
     except Exception:

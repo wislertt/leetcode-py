@@ -172,7 +172,7 @@ def main() -> None:
     light = mark()
     for name, svg in (("leetcode-py-mark.svg", light), ("leetcode-py-mark-dark.svg", dark(light))):
         out = CACHE / name
-        out.write_text(svg + "\n")
+        out.write_text(svg + "\n", encoding="utf-8")
         print(f"wrote {out} ({len(svg)} bytes)")
 
 

@@ -22,7 +22,7 @@ def load_json_data(json_path: Path) -> dict:
         raise typer.Exit(1)
 
     try:
-        with open(json_path) as f:
+        with open(json_path, encoding="utf-8") as f:
             return json.load(f)
     except (json.JSONDecodeError, OSError) as e:
         typer.echo(f"Error reading {json_path}: {e}", err=True)

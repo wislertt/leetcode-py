@@ -145,14 +145,14 @@ COUNT_FILES: dict[str, tuple[str, str]] = {
 
 
 def load_tags() -> dict[str, list]:
-    with open(TAGS_FILE) as f:
+    with open(TAGS_FILE, encoding="utf-8") as f:
         return json5.load(f)
 
 
 def load_problems() -> dict[str, dict]:
     problems: dict[str, dict] = {}
     for json_file in sorted(PROBLEMS_DIR.glob("*.json")):
-        with open(json_file) as f:
+        with open(json_file, encoding="utf-8") as f:
             data = json.load(f)
         problems[data["problem_name"]] = {
             "number": int(data["problem_number"]),
@@ -600,7 +600,7 @@ def render_count_patches(total: int) -> dict[Path, str]:
     for rel, (start, end) in COUNT_FILES.items():
         path = REPO_ROOT / rel
         pattern = re.compile(re.escape(start) + r"(.*?)" + re.escape(end), re.DOTALL)
-        text = path.read_text()
+        text = path.read_text(encoding="utf-8")
         if not pattern.search(text):
             print(f"❌ {rel} is missing problem-count markers ({start})")
             sys.exit(1)
@@ -669,7 +669,7 @@ def main() -> None:
     if args.check:
         drift: list[Path] = sorted(stale)
         for path, content in sorted(pages.items()):
-            if not path.exists() or path.read_text() != content:
+            if not path.exists() or path.read_text(encoding="utf-8") != content:
                 drift.append(path)
         if drift:
             print("❌ docs/site/catalog/ is out of date, run: bake lint")
@@ -682,7 +682,7 @@ def main() -> None:
     CATALOG_DIR.mkdir(parents=True, exist_ok=True)
     (CATALOG_DIR / "topics").mkdir(exist_ok=True)
     for path, content in sorted(pages.items()):
-        path.write_text(content)
+        path.write_text(content, encoding="utf-8")
     for path in stale:
         path.unlink()
         print(f"Removed stale page: {path.relative_to(REPO_ROOT)}")

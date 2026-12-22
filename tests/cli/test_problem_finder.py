@@ -41,7 +41,7 @@ def test_find_problems_by_tag():
 
 
 def test_no_tag_lists_a_problem_twice():
-    tags = json5.loads(get_tags_path().read_text())
+    tags = json5.loads(get_tags_path().read_text(encoding="utf-8"))
     repeated = {
         tag: [problem for problem, count in Counter(find_problems_by_tag(tag)).items() if count > 1]
         for tag in tags
