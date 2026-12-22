@@ -7,6 +7,18 @@ from bake.cli.common.context import context
 from bakefile import bakebook
 
 EMPTY_NOTEBOOK = '{"cells": [], "metadata": {}, "nbformat": 4, "nbformat_minor": 5}'
+LOG_SQLITE_CONNECTIONS = """
+import os, sys
+from pathlib import Path
+
+def log_connection(event, args):
+    if event == "sqlite3.connect":
+        log = Path(os.environ["SQLITE_LOG_DIR"], f"{os.getpid()}.log")
+        with log.open("a", encoding="utf-8") as file:
+            file.write(f"{args[0]}\\n")
+
+sys.addaudithook(log_connection)
+"""
 
 
 @pytest.fixture
@@ -35,6 +47,29 @@ class TestConvertNotebooksToPython:
             bakebook._convert_notebooks_to_python(tmp_path)
 
         assert all(path.exists() for path in notebooks)
+
+    @pytest.mark.usefixtures("notebooks")
+    def test_batches_share_no_jupyter_state(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        user_dir, hook_dir, log_dir = (tmp_path / name for name in ("user", "hook", "log"))
+        ipython_dir = user_dir / "ipython"
+        for path in (ipython_dir, hook_dir, log_dir):
+            path.mkdir(parents=True)
+        (hook_dir / "sitecustomize.py").write_text(LOG_SQLITE_CONNECTIONS, encoding="utf-8")
+        monkeypatch.setenv("PYTHONPATH", str(hook_dir))
+        monkeypatch.setenv("SQLITE_LOG_DIR", str(log_dir))
+        monkeypatch.setenv("IPYTHONDIR", str(ipython_dir))
+        monkeypatch.setenv("JUPYTER_CONFIG_DIR", str(user_dir / "config"))
+        monkeypatch.setenv("JUPYTER_DATA_DIR", str(user_dir / "data"))
+
+        with context():
+            bakebook._convert_notebooks_to_python(tmp_path)
+
+        databases = [set(log.read_text(encoding="utf-8").splitlines()) for log in log_dir.iterdir()]
+        assert len(databases) == 2
+        assert databases[0].isdisjoint(databases[1])
+        assert list(user_dir.rglob("*")) == [ipython_dir]
 
     def test_a_dry_run_leaves_every_notebook(
         self, notebooks: list[Path], tmp_path: Path, capfd: pytest.CaptureFixture[str]
