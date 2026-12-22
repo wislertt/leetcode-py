@@ -357,10 +357,9 @@ class MyBakebook(
             shutil.rmtree(leetcode_path)
             backup_path.rename(leetcode_path)
             shutil.rmtree(workdir)
-            # lint() skipped docs gen mid-check (LCPY_CONSISTENCY): the tree held
-            # stubs, so regenerating docs then would bake the stubs in. Generate
-            # once here, from the restored real tree.
+            # the lint above formatted the docs, but its generators would have read stub solutions
             self.ctx.run("uv run python scripts/gen_problems.py")
+            self.ctx.run("uv run python scripts/gen_catalog.py")
 
     def _parallel_gen(self, problems: list[str], output_dir: Path, workers: int = 8) -> None:
         """Generate problems in concurrent `lcpy gen` chunks. cookiecutter is not
