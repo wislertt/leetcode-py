@@ -2,7 +2,7 @@ import json
 
 import typer
 
-from leetcode_py.tools.scraper import LeetCodeScraper
+from leetcode_py.tools.scraper import LeetCodeScraper, PremiumProblemError
 
 ERROR_EXACTLY_ONE_OPTION = "Error: Exactly one of --problem-num or --problem-slug is required"
 
@@ -46,6 +46,11 @@ def scrape(
         formatted = fetch_and_format_problem(scraper, problem_num, problem_slug)
         typer.echo(json.dumps(formatted, indent=2))
 
+    except typer.Exit:
+        raise
+    except PremiumProblemError as e:
+        typer.echo(f"Error: {e}", err=True)
+        raise typer.Exit(1) from None
     except Exception as e:
         typer.echo(f"Error fetching problem: {e}", err=True)
         raise typer.Exit(1) from None
