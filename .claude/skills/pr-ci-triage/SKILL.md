@@ -22,13 +22,13 @@ Diagnose contributor PR CI failures and draft the maintainer reply.
 | `❌ docs/site/catalog/ is out of date, run: bake lint` | Generated docs not committed                           | `bake lint`                                                                                                     |
 | `❌ docs/site/problems/ is out of date`                | Generated docs not committed                           | `bake lint`                                                                                                     |
 | `files were modified by this hook` (`nb-to-py` hook)   | Committed `playground.ipynb`                           | `bake lint`, then commit converted `leetcode/<problem>/playground.py`; the `.ipynb` must not stay in the commit |
-| `files were modified by this hook` (`lint` hook)       | Generated docs / prettier drift                        | `bake lint`, then commit all modified files                                                                     |
+| `files were modified by this hook` (`lint` hook)       | Generated docs / oxfmt drift                           | `bake lint`, then commit all modified files                                                                     |
 | `sort_tags` / `check_tag_problems` fails               | Tag lists out of sync                                  | `bake lint`                                                                                                     |
 | ruff format / ty / deptry failures                     | Lint violations in solution code                       | `bake lint` (auto-fixes format); hand-fix ty findings                                                           |
 | `check-consistency` drift                              | Committed `leetcode/` files diverge from JSON template | `bake check-consistency` — see consistency-fix skill. Never `p-gen -f` on a solved problem                      |
 | test case count below threshold                        | Too few test cases                                     | `bake check-test-cases -t <n>` locally to see offenders                                                         |
 
-**Most common single fix:** contributor added a new problem but skipped generated files. `bake lint` regenerates `docs/site/catalog/`, `docs/site/problems/`, runs prettier/ruff/ty, and the `nb-to-py` pre-commit hook converts `playground.ipynb` → `playground.py`. Both `pre-commit` and `test-reproducibility` jobs then pass.
+**Most common single fix:** a contributor added a new problem but skipped the generated files. `bake lint` regenerates `docs/site/catalog/`, `docs/site/problems/`, runs oxfmt/ruff/ty, and the `nb-to-py` pre-commit hook converts `playground.ipynb` to `playground.py`. Both `pre-commit` and `test-reproducibility` jobs then pass.
 
 ## Repo Conventions to Check in a New-Problem PR
 
@@ -58,4 +58,4 @@ Confirm with the user before pushing to someone else's branch.
 
 ## Clobber Warning
 
-Never run `bake p-gen -f` on an already-solved problem to "fix" drift — it clobbers `solution.py` back to stubs. See consistency-fix skill and the stub-poisoning history in the skill-suggestions log.
+Never run `bake p-gen -f` on an already-solved problem to "fix" drift, because it overwrites `solution.py` with a stub. See the consistency-fix skill.
