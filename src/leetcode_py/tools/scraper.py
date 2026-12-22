@@ -75,6 +75,11 @@ class LeetCodeScraper:
         }
 
     def get_problem_by_slug(self, problem_slug: str) -> dict[str, Any] | None:
+        """Return the problem, or None when no problem has this slug.
+
+        A premium problem comes back without its content, and raises nothing here:
+        `format_problem_info` and `get_python_code` raise PremiumProblemError for it.
+        """
         query = """
         query questionData($titleSlug: String!) {
             question(titleSlug: $titleSlug) {
@@ -104,6 +109,10 @@ class LeetCodeScraper:
         return question
 
     def get_problem_by_number(self, problem_number: int) -> dict[str, Any] | None:
+        """Return the problem, or None when no problem has this number.
+
+        A premium problem comes back without its content, as in `get_problem_by_slug`.
+        """
         slug = self._get_slug_by_number(problem_number)
         return self.get_problem_by_slug(slug) if slug else None
 
