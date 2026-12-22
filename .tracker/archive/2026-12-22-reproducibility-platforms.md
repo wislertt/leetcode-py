@@ -1,0 +1,2 @@
+- **Coding standards**: `lcpy gen --all` passed all 1,405 problem folders to ruff and ty in one command of about 50,000 characters, over Windows' limit of 32,767. `batch_format_and_check` in `src/leetcode_py/tools/generator.py` now splits them, so a new command that takes every problem folder needs the same split.
+- **Read**: `CODING_STANDARDS.md`, `docs/agents/debrief.md`
