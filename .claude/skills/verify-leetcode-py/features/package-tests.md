@@ -12,7 +12,10 @@ A user never runs these. They prove the installed wheel does what the checkout d
 ## Driving it with pytest
 
 ```bash
-. "$RUN/env.sh" && rm -rf "$RUN/suite" && mkdir "$RUN/suite"
+set -euo pipefail
+. "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
+rm -rf "$RUN/suite"
+mkdir "$RUN/suite"
 cp -R "$RUN/src/tests" "$RUN/src/leetcode" "$RUN/suite/"
 rm -rf "$RUN/suite/tests/repo"
 cd "$RUN/suite"

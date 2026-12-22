@@ -12,24 +12,36 @@
 ## Driving it with a shell
 
 ```bash
-. "$RUN/env.sh" && cd "$RUN/practice"
+set -euo pipefail
+. "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
+cd "$RUN/practice"
 lcpy list >all.txt
 head -5 all.txt
-grep -c '^│ *[0-9]' all.txt
-ls "$RUN/src/src/leetcode_py/cli/resources/leetcode/json/problems" | wc -l
+listed=$(grep -c '^│ *[0-9]' all.txt)
+packaged=$(ls "$RUN/src/src/leetcode_py/cli/resources/leetcode/json/problems" | wc -l)
+echo "all: $listed listed, $((packaged)) in the package"
+test "$listed" -gt 0
+test "$listed" -eq "$packaged"
 for t in grind-75 grind blind-75 neetcode-150 neetcode-250 neetcode algo-master-75; do
-    echo "$t $(lcpy list -t $t | grep -c '^│ *[0-9]')"
+    count=$(lcpy list -t "$t" | grep -c '^│ *[0-9]')
+    echo "$t $count"
+    test "$count" -gt 0
 done
-lcpy list -t blind-75 -d Hard
+lcpy list -t blind-75 -d Hard | tee hard.txt
+rows=$(grep -c '^│ *[0-9]' hard.txt)
+hard=$(grep -c '^│ *[0-9].*│ Hard ' hard.txt)
+test "$hard" -gt 0
+test "$hard" -eq "$rows"
 if lcpy list -t no-such-tag; then echo "accepted a bad tag" >&2; exit 1; fi
 ```
 
 ```bash
-. "$RUN/env.sh"
+set -euo pipefail
+. "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
 if lcpy list -d NoSuchDifficulty; then exit 1; fi
 ```
 
-Pass: both blocks exit 0, the first two counts are equal, `grind-75`, `blind-75` and `algo-master-75` count 75, `neetcode-150` 150 and `neetcode-250` 250, and the filtered table shows only `Hard`.
+Pass: both blocks exit 0, `grind-75`, `blind-75` and `algo-master-75` count 75, `neetcode-150` counts 150 and `neetcode-250` counts 250.
 
 ## Gotchas
 

@@ -1,0 +1,8 @@
+#!/bin/bash
+# usage: cleanup <run-folder>
+set -euo pipefail
+. "$(dirname "$0")/run-folder.sh"
+resolve_run_folder "${1:?usage: cleanup <run-folder>}"
+if [[ $(readlink "$pointer") == "$run/env.sh" ]]; then rm "$pointer"; fi
+rm -rf "$run"
+echo "removed $run"

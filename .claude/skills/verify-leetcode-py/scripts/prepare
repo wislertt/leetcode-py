@@ -1,11 +1,14 @@
 #!/bin/bash
-# usage: prepare <run-folder>, run from any folder of the checkout
+# usage: prepare <run-folder>
 set -euo pipefail
 version=99.0.0
-repo=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
-mkdir -p "$1"
-run=$(cd "$1" && pwd -P)
-case $run/ in "$repo"/*) echo "prepare: the run folder must be outside the checkout" >&2; exit 1 ;; esac
+. "$(dirname "$0")/run-folder.sh"
+target=${1:?usage: prepare <run-folder>}
+[[ $target == /* ]] || target=$PWD/$target
+mkdir -p "$target"
+resolve_run_folder "$target"
+echo "$run" >"$marker"
+rm -f "$pointer"
 rm -rf "$run/src" "$run/venv" "$run/practice"
 mkdir -p "$run/evidence" "$run/practice"
 
@@ -34,4 +37,5 @@ export MISE_TRUSTED_CONFIG_PATHS="$run/src"
 export BROWSER=/usr/bin/false NO_COLOR=1 COLUMNS=200
 unset VIRTUAL_ENV
 ENV
+ln -s "$run/env.sh" "$pointer"
 echo "$run/env.sh"

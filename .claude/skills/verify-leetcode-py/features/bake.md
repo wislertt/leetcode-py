@@ -15,7 +15,9 @@
 These commands rewrite `leetcode/`, so run them only in `$RUN/src`.
 
 ```bash
-. "$RUN/env.sh" && cd "$RUN/src"
+set -euo pipefail
+. "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
+cd "$RUN/src"
 b() { uv run --frozen bake "$@"; }
 git status --short leetcode
 b p-test -p two_sum
@@ -35,14 +37,18 @@ if b p-test -p no_such_problem; then echo "accepted a bad name" >&2; exit 1; fi
 ```
 
 ```bash
-. "$RUN/env.sh" && cd "$RUN/src"
+set -euo pipefail
+. "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
+cd "$RUN/src"
 uv run --frozen bake check-test-cases
 echo n | uv run --frozen bake gen-all-problems
 git diff --exit-code --stat leetcode
 ```
 
 ```bash
-. "$RUN/env.sh" && cd "$RUN/src"
+set -euo pipefail
+. "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
+cd "$RUN/src"
 uv run --frozen bake check-consistency
 git status --short leetcode
 ```

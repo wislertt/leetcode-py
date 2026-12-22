@@ -13,7 +13,9 @@ In a solution, a test or a notebook: `from leetcode_py import TreeNode`.
 ## Driving it with Python
 
 ```bash
-. "$RUN/env.sh" && cd "$RUN/practice"
+set -euo pipefail
+. "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
+cd "$RUN/practice"
 cat >show.py <<'PY'
 import sys
 

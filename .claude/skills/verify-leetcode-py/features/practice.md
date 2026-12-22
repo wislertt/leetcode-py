@@ -14,7 +14,11 @@
 The solutions come from the repo's solved problems, so this also checks them against the templates in the wheel.
 
 ```bash
-. "$RUN/env.sh" && rm -rf "$RUN/practice/solve" && mkdir "$RUN/practice/solve" && cd "$RUN/practice/solve"
+set -euo pipefail
+. "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
+rm -rf "$RUN/practice/solve"
+mkdir "$RUN/practice/solve"
+cd "$RUN/practice/solve"
 lcpy gen -s two_sum -s invert_binary_tree -s linked_list_cycle -s clone_graph
 for p in two_sum invert_binary_tree linked_list_cycle clone_graph; do
     if (cd $p && python -m pytest -q test_solution.py); then echo "$p: the stub passes" >&2; exit 1; fi

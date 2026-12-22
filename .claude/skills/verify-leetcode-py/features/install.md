@@ -15,7 +15,9 @@
 `prepare` has already installed the wheel with `pip`.
 
 ```bash
-. "$RUN/env.sh" && cd "$RUN/practice"
+set -euo pipefail
+. "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
+cd "$RUN/practice"
 export UV_TOOL_DIR="$RUN/tools" UV_TOOL_BIN_DIR="$RUN/tools-bin"
 uv tool install --force "$WHEEL"
 "$RUN/tools-bin/lcpy" --version

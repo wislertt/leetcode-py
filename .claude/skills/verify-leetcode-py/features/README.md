@@ -22,3 +22,24 @@ One file per feature. `drive` means run the file's recipe, `tests` means `packag
 |                                       | `check-consistency` without `--backup`                        | drive                                                                       |
 |                                       | `gen-all-problems` accepted, `check-consistency --backup`     | not covered here: `test-reproducibility.yml` runs both in CI                |
 |                                       | Repo upkeep (`lint`, `build`, `docs`, `brand`, deploys)       | not covered: maintainer commands; `prepare` runs `build` and CI runs `lint` |
+
+## Source paths
+
+The features to drive for a changed path. A path under several rows drives all of them, and a path in no row drives none.
+
+| Changed path                                                                                                                                                                     | Features                                                       |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `pyproject.toml`, `uv.lock`                                                                                                                                                      | every feature                                                  |
+| `src/leetcode_py/__init__.py`, `src/leetcode_py/cli/main.py`, `src/leetcode_py/cli/__init__.py`, `src/leetcode_py/cli/commands/__init__.py`, `src/leetcode_py/tools/__init__.py` | every feature                                                  |
+| `src/`                                                                                                                                                                           | Package tests                                                  |
+| `src/leetcode_py/cli/commands/gen.py`, `src/leetcode_py/tools/generator.py`                                                                                                      | lcpy gen, Install, Practice a problem, bake problem commands   |
+| `src/leetcode_py/cli/commands/list.py`                                                                                                                                           | lcpy list                                                      |
+| `src/leetcode_py/cli/commands/scrape.py`, `src/leetcode_py/tools/scraper.py`, `src/leetcode_py/tools/parser.py`                                                                  | lcpy scrape                                                    |
+| `src/leetcode_py/cli/utils/`                                                                                                                                                     | lcpy gen, lcpy list, lcpy scrape, bake problem commands        |
+| `src/leetcode_py/cli/resources/`                                                                                                                                                 | lcpy gen, lcpy list, Practice a problem, bake problem commands |
+| `src/leetcode_py/data_structures/`                                                                                                                                               | Data structures, Practice a problem                            |
+| `src/leetcode_py/tools/logged_test.py`                                                                                                                                           | Practice a problem                                             |
+| `src/leetcode_py/tools/check_test_cases.py`, `bakefile.py`                                                                                                                       | bake problem commands                                          |
+| `.mise.toml`                                                                                                                                                                     | Data structures, Practice a problem                            |
+| `leetcode/`                                                                                                                                                                      | Package tests, Practice a problem, bake problem commands       |
+| `tests/` apart from `tests/repo/`                                                                                                                                                | Package tests                                                  |

@@ -9,12 +9,13 @@ The unit is the `leetcode-py-sdk` wheel: the `lcpy` command, the `leetcode_py` l
 
 ## Artifact
 
-Pick a run folder outside the checkout (`RUN`) and run, from the checkout:
+Pick a run folder outside the checkout and build into it, from the root of the checkout:
 
 ```sh
-.claude/skills/verify-leetcode-py/scripts/prepare "$RUN"
+.claude/skills/verify-leetcode-py/scripts/prepare <run-folder>
 ```
 
+- The run folder is new, empty, or one that `prepare` made. `prepare` and `cleanup` refuse any other folder before they delete anything.
 - It clones the checkout with its uncommitted changes into `$RUN/src` and builds there, since `bake build` writes the version into its own tree. Never build or run a `bake` problem command in the user's checkout.
 - The version is `99.0.0`, which PyPI does not have, so an install that falls back to PyPI fails.
 - It installs the wheel with `pip`, plus `pytest` and `jupyter`, into a new Python 3.13 environment in `$RUN/venv`.
@@ -22,15 +23,21 @@ Pick a run folder outside the checkout (`RUN`) and run, from the checkout:
 
 ## Launch
 
-Start each drive in a fresh `bash` with `. "$RUN/env.sh"`. It sets `RUN`, `WHEEL` and `SDIST`, and puts `$RUN/venv/bin` and Graphviz first on `PATH`. Practice in `$RUN/practice`. Nothing keeps running between drives. Each run has its own folder, so two runs can share the machine.
+Start each drive in a fresh `bash` in the checkout. Every block loads the environment of the checkout's latest `prepare` through `verify-leetcode-py.sh`, a link in the checkout's git folder, so it needs no variable from an earlier call. The environment sets `RUN`, `WHEEL` and `SDIST`, and puts `$RUN/venv/bin` and Graphviz first on `PATH`. Practice in `$RUN/practice`. Nothing keeps running between drives. Two checkouts can each have a run at the same time. In one checkout, a new `prepare` replaces the run the blocks use.
 
 ## Doctor
 
 Run before the first drive and after any failed one:
 
-```sh
-. "$RUN/env.sh" && cd "$RUN/practice" && command -v lcpy && lcpy --version && dot -V &&
-    python -c 'import leetcode_py; print(leetcode_py.__file__)' && git -C "$RUN/src" remote
+```bash
+set -euo pipefail
+. "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
+cd "$RUN/practice"
+command -v lcpy
+lcpy --version
+dot -V
+python -c 'import leetcode_py; print(leetcode_py.__file__)'
+git -C "$RUN/src" remote
 ```
 
 Pass only when `lcpy` is `$RUN/venv/bin/lcpy`, the version is `99.0.0`, `leetcode_py` loads from `$RUN/venv`, `dot` prints its version and no remote is listed. `0.0.0` means the checkout is being driven: stop.
@@ -41,18 +48,40 @@ The repo has no end-to-end tests. Run `features/package-tests.md`, which points 
 
 ## Drive
 
-Each feature file holds its recipe. Run its blocks in order, each in a fresh `bash -euo pipefail`. A block passes when it exits 0 and the output matches what the file says.
+Each feature file holds its recipe. Run its blocks in order, each in a fresh `bash` in the checkout, with the capture command under Evidence. A block passes when it exits 0 and the output matches what the file says.
 
 ## Evidence
 
-- Keep each drive's command, output and exit code in `$RUN/evidence/<feature>.log`.
+Run each block with this capture command, with the feature's name in `feature`:
+
+```bash
+set -euo pipefail
+. "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
+feature=lcpy-list
+cat >"$RUN/evidence/block.sh" <<'BLOCK'
+<the block>
+BLOCK
+code=0
+bash -v "$RUN/evidence/block.sh" </dev/null >>"$RUN/evidence/$feature.log" 2>&1 || code=$?
+echo "exit $code" >>"$RUN/evidence/$feature.log"
+cat "$RUN/evidence/$feature.log"
+exit "$code"
+```
+
+- `$RUN/evidence/<feature>.log` then holds the commands, their output and the exit code of each block.
 - Judge by the files written as well as the exit code and the output.
-- Copy `$RUN/evidence/` to the session's scratch folder before cleanup.
+- Before cleanup, copy `$RUN/evidence/` to a folder of your own outside the checkout and the run folder. Keep it until the PR is merged, and commit none of it.
 - Never run `env`, `printenv` or `set -x` in a sweep: they print token values.
 
 ## Cleanup
 
-`rm -rf "$RUN"`, then check that the evidence copy still exists.
+Check that the evidence copy exists, then remove the run folder:
+
+```bash
+set -euo pipefail
+. "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
+.claude/skills/verify-leetcode-py/scripts/cleanup "$RUN"
+```
 
 ## PR evidence
 
@@ -63,10 +92,11 @@ End the run with one bullet for the PR body's Evidence section, in this form and
 ## Helpers
 
 - `scripts/prepare <run-folder>`: builds, installs and writes `env.sh`. Shown under Artifact.
+- `scripts/cleanup <run-folder>`: deletes a run folder that `prepare` made. Shown under Cleanup.
 
 ## Gates
 
-- Touched features, before a PR is called ready: those whose code the branch changes (`git diff main...HEAD`).
+- Touched features, before a PR is called ready: those that "Source paths" in `features/README.md` lists for the paths in `git diff --name-only main...HEAD`.
 - The repo's tests, in CI on every PR (`test.yml` and `test-reproducibility.yml`), against the checkout.
 - Every feature, before each merge to `main`: `cd.yml` runs semantic-release there and publishes to PyPI.
 - A feature's map entry is updated inside the PR that changes the feature.

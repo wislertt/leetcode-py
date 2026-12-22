@@ -12,7 +12,9 @@
 ## Driving it with a shell
 
 ```bash
-. "$RUN/env.sh" && cd "$RUN/practice"
+set -euo pipefail
+. "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
+cd "$RUN/practice"
 lcpy scrape -s house-robber >house_robber.json
 python -c 'import json; p = json.load(open("house_robber.json")); print(p["number"], p["title"], p["difficulty"])'
 if lcpy scrape -s no-such-problem-slug; then echo "accepted a bad slug" >&2; exit 1; fi
@@ -20,7 +22,9 @@ if lcpy scrape; then echo "accepted no option" >&2; exit 1; fi
 ```
 
 ```bash
-. "$RUN/env.sh" && lcpy scrape -n 198
+set -euo pipefail
+. "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
+lcpy scrape -n 198
 ```
 
 Pass: the first block exits 0 and prints `198 House Robber Medium`. The second block prints the same problem.
