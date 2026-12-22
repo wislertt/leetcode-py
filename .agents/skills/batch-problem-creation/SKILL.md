@@ -152,7 +152,7 @@ Work through the scan in "Spawn" one number at a time: run `touch /tmp/batch_spa
 ### On each report
 
 - PASS: note its `facts` line for the debrief.
-- FAIL: retry once with a fresh subagent whose prompt includes the failure paragraph, then skip the problem and go on. Do not debug it yourself. To skip it, delete the JSON file and the folder its subagents created, then its state, because step 4 tests every name file:
+- FAIL: retry once with a fresh subagent whose prompt includes the failure paragraph, then skip the problem and go on. Do not debug it yourself. To skip it, delete the JSON file, the folder its subagents created and its `_backup`, then its state, because step 4 tests every name file:
 
     ```bash
     sed -i.bak '/^QUEUE {N} /d' /tmp/batch_manifest.txt

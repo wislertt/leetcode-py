@@ -23,7 +23,7 @@ Check each printed line before you spawn it:
 
 - The queue name differs from the real title: correct the hand-entered name in `unscrapable.py` and in the manifest.
 - `1 non-python`: move the entry to `NON_PYTHON_PROBLEMS`, delete its manifest line, and run the step 1 block again.
-- No file: use `https://leetcode.ca/all/{N}.html`, which has older wording and often no constraints.
+- No file: save `https://leetcode.ca/all/{N}.html` as `/tmp/batch_scrape_{N}.md`, which has older wording and often no constraints.
 
 ## Build from a web statement (subagent)
 

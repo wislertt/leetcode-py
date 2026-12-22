@@ -10,7 +10,7 @@ description: Test quality assurance workflow for LeetCode problems - verifies re
 ### 1. Problem Resolution
 
 - Use active file context or user-provided problem name
-- If unclear, run: `uv run python -m leetcode_py.tools.check_test_cases --threshold=10 --max=1`
+- If unclear, run: `uv run python -m leetcode_py.tools.check_test_cases --threshold=10 --max=1`. When it lists none, ask the user
 
 ### 2. Test Reproducibility Verification Process
 
@@ -118,7 +118,7 @@ bake p-gen -p {problem_name} -f
 
 ### Issue: \`assert_assert_missing_number\` Error
 
-**Cause**: JSON template has \`helpers*assert_name: "assert_missing_number"\` but template adds \`assert*\` prefix
+**Cause**: JSON template has `helpers_assert_name: "assert_missing_number"` but template adds `assert_` prefix
 **Solution**: Change JSON to \`helpers_assert_name: "missing_number"\` so template generates \`assert_missing_number\`
 
 ### Issue: ty Import Errors
@@ -131,7 +131,7 @@ bake p-gen -p {problem_name} -f
 **Expected**: Tests may fail if solution is incomplete (returns 0 or placeholder)
 **Action**: This is normal - focus on ty passing, not test results
 **Exception**: if the solution is already implemented (batch flow), failures are real
-defects — fix the JSON test cases or the solution, then re-run the 6 steps
+defects — fix the JSON test cases or the solution, then run Step 6 and re-run the 6 steps
 
 ### Issue: pre-commit flags solution.py (B905 / E741 / RUF012 / N806 / ty list invariance)
 
@@ -171,7 +171,7 @@ defects — fix the JSON test cases or the solution, then re-run the 6 steps
 - **ty passes** with no errors (CRITICAL for CI)
 - **Test structure matches JSON template** exactly
 - **Original solution preserved** (user's code intact)
-- **helpers.py generated correctly** (no \`assert*assert*\` bugs)
+- **helpers.py generated correctly** (no `assert_assert_` bugs)
 - **Reproducibility verified** (can regenerate consistently)
 
 ## When to Use This Workflow
