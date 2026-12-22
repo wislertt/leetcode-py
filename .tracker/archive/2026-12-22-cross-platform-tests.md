@@ -1,0 +1,8 @@
+- **Automated checks**: `test-cross-platform` in `.github/workflows/ci.yml` runs `bake test` on macOS and Windows, and `bake test-e2e` on Linux, macOS and Windows, on Python 3.11. It installs only `uv` through mise, so the Graphviz tests there take the text fallback. `test.yml` renders with the real `dot` on Linux.
+- **Automated checks**: `tests/e2e/test_wheel.py` failed both its tests when `wheel-exclude` in `pyproject.toml` dropped `json/problems/` from the wheel. `bake test` still reads those files from `src/`, so it cannot see that defect.
+- **Automated checks**: no ruleset in `.github/settings.yml` has a `required_status_checks` rule, and `ci.yml` has no summary job. `tests/repo/test_github_settings.py` fails if a ruleset names `live-scrape` or a `ci.yml` job needs it.
+- **Automated checks**: `tests/cli/test_scrape.py` and `tests/tools/test_scraper.py` also call LeetCode, inside `bake test`. A refusal by LeetCode therefore turns every unit test job red, without the plain message `scripts/check_live_scrape.py` gives.
+- **Coding standards**: `number_of_ways_to_arrive_at_destination.json` is the one problem file cp1252 cannot decode, so `open()` without an encoding in `tests/tools/test_check_test_cases.py` would have failed on Windows. A test that reads a repo file needs `encoding="utf-8"`.
+- **Coding standards**: `tests/tools/test_generator.py` reopened an open `NamedTemporaryFile`, which Windows refuses. Use `tmp_path`.
+- **Tool economy**: `PYTHONWARNDEFAULTENCODING=1` with `-W default::EncodingWarning` lists each `open()` without an encoding, without a Windows machine.
+- **Read**: `CODING_STANDARDS.md`, `CONTRIBUTING.md`, `docs/agents/debrief.md`
