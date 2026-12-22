@@ -4,5 +4,5 @@ export default {
     tabWidth: 4,
     trailingComma: "es5",
     printWidth: 105,
-    ignorePatterns: [],
+    ignorePatterns: ["docs/site/problems/", "docs/site/catalog/"],
 }

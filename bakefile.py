@@ -368,7 +368,7 @@ class MyBakebook(
             shutil.rmtree(leetcode_path)
             backup_path.rename(leetcode_path)
             shutil.rmtree(workdir)
-            # the lint above formatted the docs, but its generators would have read stub solutions
+            # the lint above skips the docs generators, which would have read stub solutions
             self.ctx.run("uv run python scripts/gen_problems.py")
             self.ctx.run("uv run python scripts/gen_catalog.py")
 
