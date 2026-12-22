@@ -52,11 +52,12 @@ and checks that each problem has [enough test cases](#1-add-new-problems).
 - On a pull request, CI also runs the unit tests on macOS and Windows, and the end-to-end test \
 on Linux, macOS and Windows, all on Python 3.11. The end-to-end test builds the wheel, installs it \
 in a clean environment and solves a generated problem with it. Run it with `bake test-e2e`.
-- On a pull request, CI also runs `live-scrape`, which runs `lcpy scrape` against LeetCode. It is \
-the one check that is not required to pass. When it fails, its message says `LeetCode blocked us` \
-or `LeetCode could not be reached`, which are not your fault and which the maintainer judges at \
-merge, or `our code broke`, which needs a fix. A unit test that connects to another host fails, \
-so run it against a saved response.
+- On a pull request, CI also runs `live-scrape`, which runs `lcpy scrape` against LeetCode. \
+When it fails, read its message. `LeetCode blocked us` and `LeetCode could not be reached` are not \
+your fault, and the maintainer may merge despite them. `our code broke` needs a fix. A unit test \
+that connects to another host fails, so run it against a saved response.
+- GitHub does not block a merge on any check. The maintainer waits for every check to finish, and \
+merges only when all of them pass, apart from a `live-scrape` failure that is not your fault.
 - `semantic-pull-request` checks that the pull request title is a [Conventional \
 Commit](https://www.conventionalcommits.org/), such as `feat: add two sum`.
 - `regressed-in` checks the `Regressed-in: vX.Y.Z` lines of the pull request body. Only a fix \
