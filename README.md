@@ -39,8 +39,8 @@ A Python package to generate professional LeetCode practice environments: a prob
 Requires **Python 3.11+** and **Graphviz** for visualizations ([install guide](https://graphviz.org/download/)).
 
 ```bash
-# Install the package
-pip install leetcode-py-sdk
+# Install the package, and pytest to run the tests
+pip install leetcode-py-sdk pytest
 
 # Generate problems anywhere
 lcpy gen -n 1                    # Generate Two Sum
@@ -48,7 +48,7 @@ lcpy gen -t grind-75             # Generate all Grind 75 problems
 lcpy list -t blind-75            # List Blind 75 problems
 
 # Start practicing
-cd leetcode/two_sum
+cd two_sum
 python -m pytest test_solution.py  # Run tests
 # Edit solution.py, then rerun tests
 ```

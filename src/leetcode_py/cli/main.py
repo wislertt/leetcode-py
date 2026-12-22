@@ -5,6 +5,7 @@ import typer
 from .commands.gen import generate
 from .commands.list import list_problems
 from .commands.scrape import scrape
+from .utils.output import replace_unencodable_output
 
 DOCS_URL = "https://leetcode-py.wisl.dev"
 _INSTALL_SKILL_CMD = f"npx skills add {DOCS_URL}"
@@ -31,6 +32,8 @@ def main_callback(
     ctx: typer.Context,
     version: bool = typer.Option(False, "--version", "-V", help="Show version and exit"),
 ):
+    replace_unencodable_output()
+
     if version:
         show_version()
 

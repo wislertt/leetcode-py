@@ -2,6 +2,11 @@ name: test-reproducibility
 
 on:
     workflow_call:
+        inputs:
+            os:
+                type: string
+                default: "['ubuntu-latest', 'macos-latest', 'windows-latest']"
+                description: "JSON array of runners to test on"
 
 permissions:
     contents: read
@@ -12,18 +17,28 @@ defaults:
 
 jobs:
     test-reproducibility:
-        name: test-reproducibility
-        runs-on: ubuntu-latest
-        timeout-minutes: 20
+        name: test-reproducibility (${{ matrix.os }})
+        strategy:
+            fail-fast: false
+            matrix:
+                os: ${{ fromJson(inputs.os) }}
+        runs-on: ${{ matrix.os }}
+        timeout-minutes: ${{ matrix.os == 'ubuntu-latest' && 20 || 60 }}
 
         steps:
             - name: checkout
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+            - name: set-python-version
+              # the oldest supported version: 3.15 defaults to UTF-8, which hides Windows encoding bugs
+              if: ${{ runner.os != 'Linux' }}
+              run: echo "3.11" > .python-version
+
             - name: setup-mise
-              uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+              uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
 
             - name: cache-venv
+              if: ${{ runner.os == 'Linux' }}
               env:
                   CACHE_KEY_PREFIX: venv-${{ github.workflow }}-${{ github.job }}-${{ runner.os }}
                   CACHE_KEY_DEPS: ${{ hashFiles('uv.lock') }}
@@ -43,7 +58,12 @@ jobs:
               run: uv sync --all-extras --all-groups --frozen
 
             - name: setup-path
-              run: echo "${GITHUB_WORKSPACE}/.venv/bin" >> "$GITHUB_PATH"
+              run: |
+                  if [ "$RUNNER_OS" == "Windows" ]; then
+                      echo "$GITHUB_WORKSPACE/.venv/Scripts" >> "$GITHUB_PATH"
+                  else
+                      echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+                  fi
 
             - name: check-test-case-count
               run: bake check-test-cases

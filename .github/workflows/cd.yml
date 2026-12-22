@@ -20,11 +20,12 @@ jobs:
     # ====================================================
     semantic-release:
         name: semantic-release
+        if: ${{ (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
         permissions:
             contents: write # push the release tag and the GitHub release
             issues: write # comment on the issues a release resolves
             pull-requests: write # comment on the pull requests a release includes
-        uses: wislertt/zerv/.github/workflows/shared-semantic-release.yml@f4464ed1aa7bdee91bf735deadae4f233a918e44 # v0.8.54
+        uses: wislertt/zerv/.github/workflows/shared-semantic-release.yml@0b418ccb61ce9fdf61e6f7fb27fd918b895fff14 # v1.0.0
         with:
             allowed_workflow_dispatch_branches: '["main"]'
             fail_on_invalid_workflow_dispatch_ref: true
@@ -33,15 +34,15 @@ jobs:
         name: zerv-versioning
         needs: semantic-release
         if: ${{ needs.semantic-release.outputs.is_valid_semantic_release == 'true' }}
-        uses: wislertt/zerv/.github/workflows/shared-zerv-versioning.yml@f4464ed1aa7bdee91bf735deadae4f233a918e44 # v0.8.54
+        uses: wislertt/zerv/.github/workflows/shared-zerv-versioning.yml@0b418ccb61ce9fdf61e6f7fb27fd918b895fff14 # v1.0.0
 
     create-version-prefix-tags:
         name: create-version-prefix-tags
         needs: [semantic-release, zerv-versioning]
-        if: ${{ needs.semantic-release.outputs.new_release_published == 'true' }}
+        if: ${{ needs.semantic-release.outputs.new_release_published == 'true' && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
         permissions:
             contents: write # push the version prefix tags
-        uses: wislertt/zerv/.github/workflows/shared-create-tags.yml@f4464ed1aa7bdee91bf735deadae4f233a918e44 # v0.8.54
+        uses: wislertt/zerv/.github/workflows/shared-create-tags.yml@0b418ccb61ce9fdf61e6f7fb27fd918b895fff14 # v1.0.0
         with:
             tags: >-
                 [
@@ -66,6 +67,8 @@ jobs:
     # additional jobs
     test-reproducibility:
         uses: $/.github/workflows/test-reproducibility.yml
+        with:
+            os: "['ubuntu-latest']" # the pull request already ran macOS and Windows
 
     # ====================================================
     # Deployment without environment
@@ -79,11 +82,13 @@ jobs:
     deploy-pypi:
         name: deploy-pypi
         needs: [build, zerv-versioning]
-        runs-on: ubuntu-latest
+        if: ${{ (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
+        runs-on: ubuntu-26.04
         timeout-minutes: 15
         permissions:
-            contents: read
+            contents: write # deploy and check-deploy push their deploy events to the storage branch
             id-token: write # upload by trusted publishing
+            pull-requests: read # deploy links each shipped commit to its pull request for lead time
         env:
             REGISTRY: pypi
             VERSION: ${{ fromJson(needs.zerv-versioning.outputs.versions).pep440 }}
@@ -93,9 +98,12 @@ jobs:
         steps: &deploy-steps
             - name: checkout
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  fetch-depth: 0
+                  filter: blob:none
 
             - name: setup-mise
-              uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+              uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
               with:
                   cache: false # a publishing job restores no cache
 
@@ -113,7 +121,9 @@ jobs:
                   merge-multiple: true
 
             - name: deploy
-              run: bake deploy --registry "$REGISTRY"
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: bake deploy --registry "$REGISTRY" --version "$VERSION"
 
             - name: check-deploy
               run: bake check-deploy --registry "$REGISTRY" --version "$VERSION"
@@ -121,11 +131,13 @@ jobs:
     deploy-test-pypi:
         name: deploy-test-pypi
         needs: [build, zerv-versioning]
-        runs-on: ubuntu-latest
+        if: ${{ (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
+        runs-on: ubuntu-26.04
         timeout-minutes: 15
         permissions:
-            contents: read
+            contents: write # deploy and check-deploy push their deploy events to the storage branch
             id-token: write # upload by trusted publishing
+            pull-requests: read # deploy links each shipped commit to its pull request for lead time
         env:
             REGISTRY: test-pypi
             VERSION: ${{ fromJson(needs.zerv-versioning.outputs.versions).pep440 }}

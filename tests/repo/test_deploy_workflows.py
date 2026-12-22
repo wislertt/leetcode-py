@@ -1,0 +1,34 @@
+from pathlib import Path
+from typing import Any
+
+import pytest
+import yaml
+
+WORKFLOWS = Path(__file__).resolve().parents[2] / ".github" / "workflows"
+
+
+def _jobs(workflow: str) -> dict[str, Any]:
+    return yaml.safe_load((WORKFLOWS / f"{workflow}.yml").read_text(encoding="utf-8"))["jobs"]
+
+
+class TestDeployJobPermissions:
+    @pytest.mark.parametrize(
+        "workflow, job",
+        [("cd", "deploy-pypi"), ("cd", "deploy-test-pypi"), ("ci", "deploy-test-pypi")],
+    )
+    def test_grants_only_trusted_publishing_and_deploy_events(
+        self, workflow: str, job: str
+    ) -> None:
+        assert _jobs(workflow)[job]["permissions"] == {
+            "contents": "write",
+            "id-token": "write",
+            "pull-requests": "read",
+        }
+
+    def test_a_pull_request_writes_the_repository_only_to_tag_or_deploy(self) -> None:
+        writers = {
+            name
+            for name, job in _jobs("ci").items()
+            if job.get("permissions", {}).get("contents") == "write"
+        }
+        assert writers == {"tag-pre-release", "deploy-test-pypi"}

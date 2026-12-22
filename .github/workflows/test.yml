@@ -50,7 +50,7 @@ jobs:
               run: echo "$PYTHON_VERSION" > .python-version
 
             - name: setup-mise
-              uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+              uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
 
             - name: cache-deps
               env:
@@ -84,7 +84,7 @@ jobs:
               run: bake test
 
             - name: upload-coverage-reports-to-codecov
-              if: ${{ inputs.upload_coverage && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
+              if: ${{ inputs.upload_coverage && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
               uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
               with:
                   fail_ci_if_error: true
@@ -93,12 +93,12 @@ jobs:
 
             - name: sonarqube-auth
               id: sonarqube-auth
-              if: ${{ runner.os == 'Linux' && matrix.python-version == inputs.target_python_version && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
+              if: ${{ runner.os == 'Linux' && matrix.python-version == inputs.target_python_version && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
               uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
 
             - name: sonarqube-scan
-              if: ${{ runner.os == 'Linux' && matrix.python-version == inputs.target_python_version && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
-              uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+              if: ${{ runner.os == 'Linux' && matrix.python-version == inputs.target_python_version && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
+              uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
               with:
                   args: >-
                       -Dsonar.organization=${{ steps.sonarqube-auth.outputs.organization }}

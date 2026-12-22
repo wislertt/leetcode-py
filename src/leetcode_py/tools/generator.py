@@ -1,6 +1,9 @@
 import json
 import re
+import shutil
 import subprocess
+import tempfile
+from importlib.metadata import version
 from pathlib import Path
 
 import typer
@@ -11,6 +14,8 @@ from ty.__main__ import find_ty_bin
 from leetcode_py.cli.utils.problem_finder import get_tags_for_problem
 
 _PROBLEM_NAME_RE = re.compile(r"[a-z][a-z0-9_]*")
+# Windows refuses a command line over 32,767 characters; the rest is room for the tool and flags.
+_MAX_PATHS_LENGTH = 24_000
 
 
 def load_json_data(json_path: Path) -> dict:
@@ -19,7 +24,7 @@ def load_json_data(json_path: Path) -> dict:
         raise typer.Exit(1)
 
     try:
-        with open(json_path) as f:
+        with open(json_path, encoding="utf-8") as f:
             return json.load(f)
     except (json.JSONDecodeError, OSError) as e:
         typer.echo(f"Error reading {json_path}: {e}", err=True)
@@ -47,6 +52,25 @@ def check_problem_exists(problem_name: str, output_dir: Path, force: bool) -> No
             raise typer.Exit(1)
 
 
+def _missing_import_rule() -> str:
+    # ty 0.0.98 warns about the old name, and ty before 0.0.97 does not know the new one.
+    ty_version = tuple(int(part) for part in re.findall(r"\d+", version("ty"))[:3])
+    return "import-not-found" if ty_version >= (0, 0, 98) else "unresolved-import"
+
+
+def _split_by_length(paths: list[str]) -> list[list[str]]:
+    batches: list[list[str]] = []
+    length = 0
+    for path in paths:
+        added = len(path) + len('"" ')
+        if not batches or length + added > _MAX_PATHS_LENGTH:
+            batches.append([])
+            length = 0
+        batches[-1].append(path)
+        length += added
+    return batches
+
+
 def batch_format_and_check(directories: list[Path], run_ty: bool = True) -> None:
     if not directories:
         return
@@ -56,19 +80,21 @@ def batch_format_and_check(directories: list[Path], run_ty: bool = True) -> None
     if not existing_dirs:
         return
 
+    for dir_paths in _split_by_length([str(d) for d in existing_dirs]):
+        _format_and_check(dir_paths, run_ty)
+
+
+def _format_and_check(dir_paths: list[str], run_ty: bool) -> None:
     ruff_bin = find_ruff_bin()
     ty_bin = find_ty_bin()
 
-    # Convert paths to strings for subprocess
-    dir_paths = [str(d) for d in existing_dirs]
-
-    # Ruff rules to enforce (same as pyproject.toml)
+    # pyproject.toml's rules without PLW1514, which ruff ignores unless preview is on
     ruff_rules = "ARG,B,C4,E,F,I,N,PGH,PIE,PYI,RUF,SIM,UP"
 
     max_retries = 2
 
     for _ in range(max_retries):
-        # 1. ruff format (all directories in one call)
+        # 1. ruff format (all of the batch's directories in one call)
         result_format = subprocess.run(
             [ruff_bin, "format", "--exit-non-zero-on-format", *dir_paths],
             check=False,
@@ -96,7 +122,7 @@ def batch_format_and_check(directories: list[Path], run_ty: bool = True) -> None
             check=False,
         )
 
-        # 3. ty check (ignore unresolved-import)
+        # 3. ty check (ignore missing imports)
         result_ty = (
             subprocess.run(
                 [
@@ -105,7 +131,7 @@ def batch_format_and_check(directories: list[Path], run_ty: bool = True) -> None
                     "--error-on-warning",
                     "--no-progress",
                     "--ignore",
-                    "unresolved-import",
+                    _missing_import_rule(),
                     *dir_paths,
                 ],
                 check=False,
@@ -152,13 +178,21 @@ def generate_from_template(data: dict, template_dir: Path, output_dir: Path) -> 
         # Merge tags before generating
         data = merge_tags(data)
 
-        cookiecutter(
-            str(template_dir),
-            extra_context=data,
-            no_input=True,
-            overwrite_if_exists=True,
-            output_dir=str(output_dir),
-        )
+        with tempfile.TemporaryDirectory() as temp_dir:
+            # pip compiles the installed template, and cookiecutter would copy its __pycache__.
+            clean_template = Path(temp_dir) / template_dir.name
+            shutil.copytree(
+                template_dir,
+                clean_template,
+                ignore=shutil.ignore_patterns("json", "__pycache__"),
+            )
+            cookiecutter(
+                str(clean_template),
+                extra_context=data,
+                no_input=True,
+                overwrite_if_exists=True,
+                output_dir=str(output_dir),
+            )
         problem_name = data.get("problem_name", "unknown")
         typer.echo(f"✅ Generated problem: {problem_name}")
     except Exception as e:

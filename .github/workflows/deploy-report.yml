@@ -1,0 +1,54 @@
+# managed by bakefile; run `bake mc view <path>` to see what you may edit
+name: deploy-report
+
+on:
+    schedule:
+        - cron: "0 6 1,15 * *"
+    workflow_dispatch:
+        inputs:
+            month:
+                description: The month to report, as YYYY-MM (empty for the previous month)
+                type: string
+                required: false
+                default: ""
+
+permissions: {}
+
+concurrency:
+    group: deploy-report
+    cancel-in-progress: false
+
+defaults:
+    run:
+        shell: bash
+
+jobs:
+    deploy-report:
+        name: deploy-report
+        # the job runs the checked-out code with a write token, so a manual run only from the release branch
+        if: ${{ (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main') && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
+        permissions:
+            contents: write # --prune deletes from deploys/ on the storage branch
+        runs-on: ubuntu-26.04
+        timeout-minutes: 15
+        steps:
+            - name: checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+            - name: setup-mise
+              uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+              with:
+                  cache: false # a job holding a write token restores no cache
+
+            - name: install-dependencies
+              run: uv sync --all-extras --all-groups --frozen
+
+            - name: setup-path
+              run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+
+            - name: deploy-report
+              env:
+                  MONTH: ${{ inputs.month }}
+              run: bake deploy-report --prune ${MONTH:+--month "$MONTH"}
+
+    # additional jobs

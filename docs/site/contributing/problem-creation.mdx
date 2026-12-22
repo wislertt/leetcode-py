@@ -15,12 +15,14 @@ prompt, and a review of the result.
 
 For best results, have these files in the assistant's context:
 
-- [`.claude/skills/problem-creation/SKILL.md`](https://github.com/wislertt/leetcode-py/blob/main/.claude/skills/problem-creation/SKILL.md):
+- [`.agents/skills/problem-creation/SKILL.md`](https://github.com/wislertt/leetcode-py/blob/main/.agents/skills/problem-creation/SKILL.md):
   the complete creation workflow
-- [`.claude/skills/test-quality-assurance/SKILL.md`](https://github.com/wislertt/leetcode-py/blob/main/.claude/skills/test-quality-assurance/SKILL.md):
+- [`.agents/skills/test-quality-assurance/SKILL.md`](https://github.com/wislertt/leetcode-py/blob/main/.agents/skills/test-quality-assurance/SKILL.md):
   test enhancement and reproducibility checks
-- [`.claude/CLAUDE.md`](https://github.com/wislertt/leetcode-py/blob/main/.claude/CLAUDE.md):
-  code standards and testing patterns
+- [`AGENTS.md`](https://github.com/wislertt/leetcode-py/blob/main/AGENTS.md):
+  repository rules
+- [`CODING_STANDARDS.md`](https://github.com/wislertt/leetcode-py/blob/main/CODING_STANDARDS.md):
+  code standards, problem files and testing patterns
 
 ## Ask for a problem
 
@@ -86,8 +88,16 @@ bake check-test-cases -t 12
 
 ## Batch creation
 
-`/batch-problem-creation [count]` (default 5) loops the whole workflow over
-the next problems in the roadmap lists:
+The `batch-problem-creation` skill
+([`.agents/skills/batch-problem-creation/SKILL.md`](https://github.com/wislertt/leetcode-py/blob/main/.agents/skills/batch-problem-creation/SKILL.md))
+loops the whole workflow over the next problems in the roadmap lists. Name
+the skill and a count (default 5) in your prompt:
+
+```text
+Use the batch-problem-creation skill to add 10 problems
+```
+
+It takes its problems from this script:
 
 ```bash
 uv run python scripts/problem_creation/next_problem.py   # picks the next problem
@@ -134,7 +144,7 @@ bake p-gen -p two_sum --force
 To rebuild everything from scratch, `bake gen-all-problems` deletes
 `leetcode/` and regenerates all problems (it asks first outside CI). Two
 more skills automate the common fixes:
-[`consistency-fix`](https://github.com/wislertt/leetcode-py/blob/main/.claude/skills/consistency-fix/SKILL.md)
+[`consistency-fix`](https://github.com/wislertt/leetcode-py/blob/main/.agents/skills/consistency-fix/SKILL.md)
 (drift repair) and
-[`update-tags`](https://github.com/wislertt/leetcode-py/blob/main/.claude/skills/update-tags/SKILL.md)
+[`update-tags`](https://github.com/wislertt/leetcode-py/blob/main/.agents/skills/update-tags/SKILL.md)
 (collection membership changes).

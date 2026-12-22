@@ -4,6 +4,7 @@ name: ci
 on:
     pull_request:
         types: [opened, synchronize, reopened]
+    workflow_dispatch:
 
 permissions:
     contents: read
@@ -21,16 +22,18 @@ jobs:
         permissions:
             contents: read
             pull-requests: read # read the pre-release label of the pull request
-        uses: wislertt/zerv/.github/workflows/shared-check-pr-label-and-branch.yml@f4464ed1aa7bdee91bf735deadae4f233a918e44 # v0.8.54
+        uses: wislertt/zerv/.github/workflows/shared-check-pr-label-and-branch.yml@0b418ccb61ce9fdf61e6f7fb27fd918b895fff14 # v1.0.0
         with:
             target_label: "pre-release"
-            branch_prefixes: '["release/"]'
+            # a run without a pull request, such as a manual one, has no labels
+            labels: ${{ !github.event.pull_request && '[]' || '' }}
+            branch_prefixes: '["release/", "beta/"]'
             branch_names: '["develop"]'
 
     zerv-versioning:
         name: zerv-versioning
         needs: check-pre-release
-        uses: wislertt/zerv/.github/workflows/shared-zerv-versioning.yml@f4464ed1aa7bdee91bf735deadae4f233a918e44 # v0.8.54
+        uses: wislertt/zerv/.github/workflows/shared-zerv-versioning.yml@0b418ccb61ce9fdf61e6f7fb27fd918b895fff14 # v1.0.0
         with:
             schema: >-
                 ${{ (needs.check-pre-release.outputs.is_valid == 'true'
@@ -40,10 +43,10 @@ jobs:
     tag-pre-release:
         name: tag-pre-release
         needs: [zerv-versioning, check-pre-release]
-        if: ${{ needs.check-pre-release.outputs.is_valid == 'true' }}
+        if: ${{ github.event_name != 'workflow_dispatch' && needs.check-pre-release.outputs.is_valid == 'true' && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
         permissions:
             contents: write # push the pre-release tag
-        uses: wislertt/zerv/.github/workflows/shared-create-tags.yml@f4464ed1aa7bdee91bf735deadae4f233a918e44 # v0.8.54
+        uses: wislertt/zerv/.github/workflows/shared-create-tags.yml@0b418ccb61ce9fdf61e6f7fb27fd918b895fff14 # v1.0.0
         with:
             tags: '["${{ fromJson(needs.zerv-versioning.outputs.versions).v_semver }}"]'
 
@@ -65,6 +68,69 @@ jobs:
     test-reproducibility:
         uses: $/.github/workflows/test-reproducibility.yml
 
+    test-cross-platform:
+        name: ${{ matrix.command }} (${{ matrix.os }})
+        strategy:
+            fail-fast: false
+            matrix:
+                os: [ubuntu-latest, macos-latest, windows-latest]
+                command: [test, test-e2e]
+                exclude:
+                    - os: ubuntu-latest # test.yml runs the unit tests on Linux
+                      command: test
+        runs-on: ${{ matrix.os }}
+        timeout-minutes: 30
+        permissions:
+            contents: read
+        defaults:
+            run:
+                shell: bash
+        steps:
+            - name: checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+            - name: set-python-version
+              # the oldest supported version: 3.15 defaults to UTF-8, which hides Windows encoding bugs
+              run: echo "3.11" > .python-version
+
+            - name: setup-mise
+              uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+              with:
+                  install_args: uv
+
+            - name: install-dependencies
+              run: uv sync --all-extras --all-groups --frozen
+
+            - name: run-tests
+              env:
+                  COMMAND: ${{ matrix.command }}
+              run: uv run bake "$COMMAND"
+
+    live-scrape:
+        name: live-scrape
+        if: ${{ github.event_name == 'pull_request' }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: read
+        defaults:
+            run:
+                shell: bash
+        steps:
+            - name: checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+            - name: setup-mise
+              uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+              with:
+                  install_args: uv
+
+            - name: install-dependencies
+              run: uv sync --all-extras --all-groups --frozen
+
+            - name: check-live-scrape
+              run: uv run python scripts/check_live_scrape.py
+
     # ====================================================
     # Deployment without environment
     # ====================================================
@@ -78,12 +144,13 @@ jobs:
     deploy-test-pypi:
         name: deploy-test-pypi
         needs: [build, zerv-versioning, check-pre-release]
-        if: ${{ needs.check-pre-release.outputs.has_label == 'true' }}
-        runs-on: ubuntu-latest
+        if: ${{ github.event_name != 'workflow_dispatch' && needs.check-pre-release.outputs.has_label == 'true' && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
+        runs-on: ubuntu-26.04
         timeout-minutes: 15
         permissions:
-            contents: read
+            contents: write # deploy and check-deploy push their deploy events to the storage branch
             id-token: write # upload by trusted publishing
+            pull-requests: read # deploy links each shipped commit to its pull request for lead time
         env:
             REGISTRY: test-pypi
             VERSION: ${{ fromJson(needs.zerv-versioning.outputs.versions).pep440 }}
@@ -93,9 +160,12 @@ jobs:
         steps:
             - name: checkout
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  fetch-depth: 0
+                  filter: blob:none
 
             - name: setup-mise
-              uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+              uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
               with:
                   cache: false # a publishing job restores no cache
 
@@ -113,7 +183,9 @@ jobs:
                   merge-multiple: true
 
             - name: deploy
-              run: bake deploy --registry "$REGISTRY"
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: bake deploy --registry "$REGISTRY" --version "$VERSION"
 
             - name: check-deploy
               run: bake check-deploy --registry "$REGISTRY" --version "$VERSION"

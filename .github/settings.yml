@@ -1,0 +1,96 @@
+# managed by bakefile; run `bake mc view <path>` to see what you may edit
+repository:
+    allow_merge_commit: false
+    allow_rebase_merge: false
+    allow_squash_merge: true
+    delete_branch_on_merge: true
+    squash_merge_commit_message: "PR_BODY"
+    squash_merge_commit_title: "PR_TITLE"
+    # your own repository settings go below
+
+labels:
+    - name: "bug"
+      color: "d73a4a"
+      description: "Something isn't working"
+    - name: "documentation"
+      color: "0075ca"
+      description: "Improvements or additions to documentation"
+    - name: "duplicate"
+      color: "cfd3d7"
+      description: "This issue or pull request already exists"
+    - name: "enhancement"
+      color: "a2eeef"
+      description: "New feature or request"
+    - name: "good first issue"
+      color: "7057ff"
+      description: "Good for newcomers"
+    - name: "help wanted"
+      color: "008672"
+      description: "Extra attention is needed"
+    - name: "invalid"
+      color: "e4e669"
+      description: "This doesn't seem right"
+    - name: "pre-release"
+      color: "fbca04"
+      description: "Version this pull request as a pre-release and run its pre-release deploy jobs"
+    - name: "problem-request"
+      color: "c5def5"
+      description: "Request for a new LeetCode problem"
+    - name: "question"
+      color: "d876e3"
+      description: "Further information is requested"
+    - name: "released"
+      color: "ededed"
+      description: "Added by semantic-release to each issue and pull request in a release"
+    - name: "semantic-release"
+      color: "ededed"
+      description: "Added by semantic-release to its failed release issue"
+    - name: "wontfix"
+      color: "ffffff"
+      description: "This will not be worked on"
+    # your own labels go below
+
+rulesets:
+    - name: "bake-default-branch"
+      target: branch
+      enforcement: active
+      bypass_actors:
+          - actor_id: 5
+            actor_type: RepositoryRole
+            bypass_mode: always
+      conditions:
+          ref_name:
+              include:
+                  - "~DEFAULT_BRANCH"
+              exclude: []
+      rules:
+          - type: deletion
+          - type: non_fast_forward
+          - type: pull_request
+            parameters:
+                dismiss_stale_reviews_on_push: false
+                require_code_owner_review: false
+                require_last_push_approval: false
+                required_approving_review_count: 0
+                required_review_thread_resolution: false
+    - name: "bake-release-tags"
+      target: tag
+      enforcement: active
+      bypass_actors:
+          - actor_id: 5
+            actor_type: RepositoryRole
+            bypass_mode: always
+      conditions:
+          ref_name:
+              include:
+                  - "refs/tags/v*.*.*"
+                  - "refs/tags/*@v*.*.*"
+              exclude:
+                  - "refs/tags/v*.*.*-*"
+                  - "refs/tags/*@v*.*.*-*"
+      rules:
+          - type: deletion
+          - type: update
+    # your own rulesets go below
+
+# your own settings go below, such as branches:

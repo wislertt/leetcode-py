@@ -5,48 +5,60 @@ revision = 1
 template = "bakelib.spaces.misc:renovate.json5"
 hash = "sha256:86d5f5f8e403cc7876f5d1f2229bdeb07d4db25bc549cb28badb776e1b17edf8"
 
+[managed-content.".github/settings.yml"]
+template = "bakelib.spaces.github_settings:github-settings.yml"
+hash = "sha256:633df527d75cae13e104fb85ef61a8b00f134177e79ee116208fe5b054855b33"
+
 [managed-content.".github/workflows/build.yml"]
 template = "bakelib.spaces.github_actions:build.yml"
-hash = "sha256:0a46364bf94c3bb013f5cbca3243d321aa8fe37ddbe6932724fd2acd922f3229"
+hash = "sha256:fa8584b778c98771f34e1e76e10439dccb8d9d4ff4a3a5669cc914ca43545289"
 
 [managed-content.".github/workflows/cd.yml"]
 template = "bakelib.spaces.github_actions:cd.yml"
-hash = "sha256:c34924579a1c66d23d6a935e585b8775742aa8949646572a5ccc0c9b5d97d549"
-editable.checks = "    test-reproducibility:\n        uses: $/.github/workflows/test-reproducibility.yml\n"
-editable.pin_create_version_prefix_tags_wislertt_zerv = "f4464ed1aa7bdee91bf735deadae4f233a918e44 # v0.8.54"
-editable.pin_semantic_release_wislertt_zerv = "f4464ed1aa7bdee91bf735deadae4f233a918e44 # v0.8.54"
-editable.pin_zerv_versioning_wislertt_zerv = "f4464ed1aa7bdee91bf735deadae4f233a918e44 # v0.8.54"
+hash = "sha256:e2d88c7ea04ae365a55849b9d073b498203c843db43660fb9ac518259d9d05cf"
+editable.checks = "    test-reproducibility:\n        uses: $/.github/workflows/test-reproducibility.yml\n        with:\n            os: \"['ubuntu-latest']\" # the pull request already ran macOS and Windows\n"
+editable.pin_create_version_prefix_tags_wislertt_zerv = "0b418ccb61ce9fdf61e6f7fb27fd918b895fff14 # v1.0.0"
+editable.pin_semantic_release_wislertt_zerv = "0b418ccb61ce9fdf61e6f7fb27fd918b895fff14 # v1.0.0"
+editable.pin_zerv_versioning_wislertt_zerv = "0b418ccb61ce9fdf61e6f7fb27fd918b895fff14 # v1.0.0"
 
 [managed-content.".github/workflows/ci.yml"]
 template = "bakelib.spaces.github_actions:ci.yml"
-hash = "sha256:b483a2c89fae649a30f79c5278172e9c1159a4665ba96893cef31a7b49828fff"
-editable.checks = "    test-reproducibility:\n        uses: $/.github/workflows/test-reproducibility.yml\n"
-editable.pin_check_pre_release_wislertt_zerv = "f4464ed1aa7bdee91bf735deadae4f233a918e44 # v0.8.54"
-editable.pin_tag_pre_release_wislertt_zerv = "f4464ed1aa7bdee91bf735deadae4f233a918e44 # v0.8.54"
-editable.pin_zerv_versioning_wislertt_zerv = "f4464ed1aa7bdee91bf735deadae4f233a918e44 # v0.8.54"
+hash = "sha256:7ed0d61736aee9269d481076089b12239b698b49c3df7a266bc39bfb6dedeac9"
+editable.checks = "    test-reproducibility:\n        uses: $/.github/workflows/test-reproducibility.yml\n\n    test-cross-platform:\n        name: ${{ matrix.command }} (${{ matrix.os }})\n        strategy:\n            fail-fast: false\n            matrix:\n                os: [ubuntu-latest, macos-latest, windows-latest]\n                command: [test, test-e2e]\n                exclude:\n                    - os: ubuntu-latest # test.yml runs the unit tests on Linux\n                      command: test\n        runs-on: ${{ matrix.os }}\n        timeout-minutes: 30\n        permissions:\n            contents: read\n        defaults:\n            run:\n                shell: bash\n        steps:\n            - name: checkout\n              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n\n            - name: set-python-version\n              # the oldest supported version: 3.15 defaults to UTF-8, which hides Windows encoding bugs\n              run: echo \"3.11\" > .python-version\n\n            - name: setup-mise\n              uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2\n              with:\n                  install_args: uv\n\n            - name: install-dependencies\n              run: uv sync --all-extras --all-groups --frozen\n\n            - name: run-tests\n              env:\n                  COMMAND: ${{ matrix.command }}\n              run: uv run bake \"$COMMAND\"\n\n    live-scrape:\n        name: live-scrape\n        if: ${{ github.event_name == 'pull_request' }}\n        runs-on: ubuntu-latest\n        timeout-minutes: 10\n        permissions:\n            contents: read\n        defaults:\n            run:\n                shell: bash\n        steps:\n            - name: checkout\n              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n\n            - name: setup-mise\n              uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2\n              with:\n                  install_args: uv\n\n            - name: install-dependencies\n              run: uv sync --all-extras --all-groups --frozen\n\n            - name: check-live-scrape\n              run: uv run python scripts/check_live_scrape.py\n"
+editable.pin_check_pre_release_wislertt_zerv = "0b418ccb61ce9fdf61e6f7fb27fd918b895fff14 # v1.0.0"
+editable.pin_tag_pre_release_wislertt_zerv = "0b418ccb61ce9fdf61e6f7fb27fd918b895fff14 # v1.0.0"
+editable.pin_zerv_versioning_wislertt_zerv = "0b418ccb61ce9fdf61e6f7fb27fd918b895fff14 # v1.0.0"
+
+[managed-content.".github/workflows/deploy-report.yml"]
+template = "bakelib.spaces.github_actions:deploy-report.yml"
+hash = "sha256:f94142875da117f232ca8d84e1b1cb728901c0d46b8f2aee5eedc1815a745b67"
 
 [managed-content.".github/workflows/lint.yml"]
 template = "bakelib.spaces.github_actions:lint.yml"
-hash = "sha256:5a582fb08df5fb4a5fcedead079df2c766274184c516547f49089e091d602131"
+hash = "sha256:947a1f1b9c7435437525b38e80b68cd7c0a1c6dfe8de593ef71c822af9c2d50c"
 editable.lint_timeout = "15"
+
+[managed-content.".github/workflows/regressed-in.yml"]
+template = "bakelib.spaces.github_actions:regressed-in.yml"
+hash = "sha256:891fa68005f44c1e481ff00633290d7ef621f72d1b54dda041745cf3ad187543"
 
 [managed-content.".github/workflows/security.yml"]
 template = "bakelib.spaces.github_actions:security.yml"
-hash = "sha256:dc2a24764a7945cd9cc34a6e022f183b5beec47725a7cb7572b529526f1cd6f8"
+hash = "sha256:2aef1ab86135f51bb96eaa82314230bf2f93f8eec3272329a96cf5ae073bd65c"
 
 [managed-content.".github/workflows/semantic-pull-request.yml"]
 template = "bakelib.spaces.github_actions:semantic-pull-request.yml"
-hash = "sha256:77e096e5eb29146a6d01da24a402bfb2aa60a19a777665e7190207ffdaeef663"
+hash = "sha256:33e903e4609bfc0e84bc5fbf610c0c655e434a7b68c1c66a08c8541dc8d8ed19"
 
 [managed-content.".github/workflows/test.yml"]
 template = "bakelib.spaces.github_actions:test.yml"
-hash = "sha256:b156bc86522fd44abda043c3e7a15e4d629440e1f7174a9b081c0b241660b984"
+hash = "sha256:183e3759a68ff79c9eec269bf92230f9fbdc8ad7bf5ee97f13708539c5c7c9ca"
 editable.test_os = "ubuntu-latest"
 editable.test_timeout = "20"
 
 [managed-content.".gitignore"]
 template = "bakelib.spaces.base:gitignore"
-hash = "sha256:80c93fd43cd2f9a984be665a8c95b6b75528d34c90ab86daadcff7063af7ef8d"
+hash = "sha256:e861d18e37f70f203c27fa40af045014df823a97e272e57858d28eaf4383d1f8"
 
 [managed-content.".pre-commit-config.yaml"]
 template = "bakelib.spaces.git_hooks:pre-commit-config.yaml"
@@ -56,8 +68,89 @@ editable.repo = "          - id: nb-to-py\n            name: convert notebooks t
 
 [managed-content.".releaserc.mjs"]
 template = "bakelib.spaces.github_actions:releaserc.mjs"
-hash = "sha256:de4828af972e58d6457ce582243c9624989d0b8b4f1fc789edf53ac16cfc75f8"
+hash = "sha256:9a4643861d23438d8a496bb800a588ff58a277cd3f39a8d4af34febf978f8607"
+
+[managed-content.".tracker/active/.gitkeep"]
+template = "bakelib.factories:gitkeep"
+hash = "sha256:7f3c74ca250ec46efbe027be47329fbe020db13957b4553ae29e7ef090598b46"
+
+[managed-content.".tracker/archive/.gitkeep"]
+template = "bakelib.factories:gitkeep"
+hash = "sha256:7f3c74ca250ec46efbe027be47329fbe020db13957b4553ae29e7ef090598b46"
+
+[managed-content.".tracker/backlog/.gitkeep"]
+template = "bakelib.factories:gitkeep"
+hash = "sha256:7f3c74ca250ec46efbe027be47329fbe020db13957b4553ae29e7ef090598b46"
+
+[managed-content.".tracker/state/retro/.gitkeep"]
+template = "bakelib.factories:gitkeep"
+hash = "sha256:7f3c74ca250ec46efbe027be47329fbe020db13957b4553ae29e7ef090598b46"
+
+[managed-content."AGENTS.md"]
+template = "bakelib.factories:agents.md"
+hash = "sha256:d8a63635d1428e5cc32b5b98b468ff4a4c6192a21ac971bfcab6f79cb57d4349"
+editable.intro = "leetcode-py is a public LeetCode practice environment: a Python package (`leetcode-py-sdk` on PyPI, with the `lcpy` CLI) that generates problem folders, plus a collection of solved problems. Every file in `leetcode/<problem>/` except the solution must match its JSON template in `src/leetcode_py/cli/resources/leetcode/json/problems/`, so fix drift in the JSON, not in the generated file.\n"
+editable.pointers = "- Read \"Problem folders\" and \"Tests\" in `CODING_STANDARDS.md` before adding or changing a problem.\n"
+editable.rules = "- Enter discussion mode when a message starts with `D:`, and leave it only on `XD:`. In discussion mode, analyse and suggest, and change no code.\n- Test one problem with `bake p-test -p <problem_name>`, and everything with `bake test`.\n"
+
+[managed-content."CODING_STANDARDS.md"]
+template = "bakelib.factories:coding-standards.md"
+hash = "sha256:58c86713929a077900854030cbe9ebfe00db83d9f9338da444cf9573c0b919f4"
+editable.body = "## Python\n\n- Name methods in snake_case.\n- Write type hints in the built-in form: `list[str]`, `dict[str, int]`, `Type | None`.\n- Follow the linters `bake lint` runs: ruff formats, sorts imports and lints, and ty checks types.\n- Write no noise docstrings: a docstring that restates the function name adds nothing, such as `\"\"\"Test CLI help command.\"\"\"` on `test_cli_help()`. Add one only for context the code does not convey.\n\n## Problem folders\n\nEach `leetcode/<problem_name>/` folder has:\n\n- `README.md`: the problem description\n- `solution.py`: the implementation, generated with a TODO placeholder\n- `test_solution.py`: parametrized pytest tests\n- `helpers.py`: the test helper functions\n- `playground.py`: the interactive notebook. `bake p-gen` writes it as `playground.ipynb`, and the `nb-to-py` git hook converts it before the commit.\n- `__init__.py`: an empty package file\n\n## Tests\n\n- Log with loguru, so test output stays readable.\n- Test every approach to a problem with the same cases. When a solution file has several classes (such as `Solution` and `SolutionMath`), parametrize the class, so all of them stay consistent:\n\n```python\n@pytest.mark.parametrize(\"solution_class\", [Solution, SolutionMath])\n@pytest.mark.parametrize(\"input_params, expected\", test_cases)\ndef test_method(self, solution_class, input_params, expected):\n    result = run_helper(solution_class, *input_params)\n    assert_helper(result, expected)\n```\n"
+
+[managed-content."CONTRIBUTING.md"]
+template = "repo:CONTRIBUTING.md"
+hash = "sha256:4fe8764f293ddd021a550056fb339decc469c1121c01fdd0aa9aa0b0089c2d2e"
+editable.intro = "Thank you for your interest in contributing! This repository welcomes contributions from the community.\n\nNew here? Go to [Ways to Contribute](#ways-to-contribute), then [Development Setup](#development-setup) and [Development Workflow](#development-workflow). They take you from a clone to a pull request.\n\nYou can skip the sections before them. They are a reference for the maintainer and for the coding agents used on this repository, so they name files a contribution does not need. The [Workflow](#workflow) section lists the checks your pull request gets, and [CODING_STANDARDS.md](CODING_STANDARDS.md) says how code and tests are written here.\n"
+editable.repo = "- Documentation site: [leetcode-py.wisl.dev](https://leetcode-py.wisl.dev/).\n- The `bake` commands of this repo: [Contributor Reference](https://leetcode-py.wisl.dev/contributing/bakefile/).\n\n## Ways to Contribute\n\n### 1. Add New Problems\n\nFor adding new LeetCode problems, please refer to the comprehensive guide:\n\n📖 **[LLM-Assisted Problem Creation Guide](https://leetcode-py.wisl.dev/contributing/problem-creation/)**\n\nThis document provides detailed instructions for using LLM assistants to generate new problems with proper templates, test cases, and documentation.\n\n**Acceptance Criteria:**\n\n- Every check your pull request gets passes ([Workflow](#workflow) lists them)\n- At least 11 test cases per problem\n- Proper type hints and code formatting\n- Complete the solution (documentation is auto-generated)\n\n### 2. Other Contributions\n\nAll other contributions are welcome! This includes:\n\n- Bug fixes and improvements\n- Documentation enhancements\n- Helper class improvements\n- CI/CD workflow enhancements\n- Test case enhancements\n- New data structure visualizations\n\n**For small changes:** Feel free to open a pull request directly.\n\n**For larger changes:** Please open an issue for discussion first.\n\nI'm also open to feedback and suggestions for improving the project!\n\n## Development Setup\n\n### Prerequisites\n\n- Git.\n- [uv](https://docs.astral.sh/uv/getting-started/installation/), which also downloads the Python version this repository uses.\n- [mise](https://mise.jdx.dev/getting-started.html), activated in your shell. It installs the other tools in `.mise.toml`, Graphviz included.\n- [Bake](https://bakefile.wisl.dev/), the task runner: `uv tool install \"bakefile[locked]\"`.\n- For a sandboxed coding agent: network access, and write access to the uv cache (`uv cache dir`) and `~/.cookiecutter_replay`.\n- For Claude Code on Windows: Developer Mode on, and a clone made with `git clone -c core.symlinks=true <URL>`. The folders in `.claude/skills/` are symbolic links to `.agents/skills/`. Without [symbolic link support](https://gitforwindows.org/symbolic-links.html), git checks them out as small text files and Claude Code does not find the skills.\n\n## Development Workflow\n\n### 1. Fork and Setup\n\n```bash\n# Fork the repository on GitHub, then clone your fork\ngit clone https://github.com/YOUR_USERNAME/leetcode-py.git\ncd leetcode-py\n\n# Add upstream remote\ngit remote add upstream https://github.com/wislertt/leetcode-py.git\n\n# Let mise read this repository's .mise.toml\nmise trust\n\n# Install the tools, the Python packages and the git hooks\nbake setup-dev --fast\n\n# Verify setup\nbake test\n```\n\nOn macOS, `bake setup-dev` without `--fast` also upgrades every Homebrew package on your machine.\n\n### 2. Create Feature Branch\n\n```bash\ngit checkout -b your-feature-name\n```\n\n### 3. Make Changes and Test\n\n```bash\n# Generate/regenerate a problem (if needed)\nbake p-gen -p problem_name\n\n# Test specific problem\nbake p-test -p problem_name\n\n# Lint your changes\nbake lint\n```\n\n### 4. Submit Pull Request\n\n```bash\n# Run the full checks\nbake lint --all-tiers\nbake test\n\n# Commit and push to your fork\ngit add .\ngit commit -m \"feat: your descriptive commit message\"\ngit push origin your-feature-name\n\n# Then create a pull request on GitHub from your fork to the main repository\n```\n\nThe git hooks run `bake lint` on each commit and convert `.ipynb` notebooks to `.py`. When a hook changes a file, the commit stops: run `git add .` and commit again.\n\n**Ensure every check passes before requesting review.**\n\n## Questions?\n\nOpen an issue for questions or discussions about contributions.\n"
+
+[managed-content."GLOSSARY-MAP.md"]
+template = "bakelib.factories:glossary-map.md"
+hash = "sha256:29d46fa7470704a601bf832c9ea003ddf15158f143904c40a43227ad28b58471"
+editable.repo = "- `GLOSSARY.md` (not written yet): this repo's own terms\n"
+
+[managed-content."docs/adr/.gitkeep"]
+template = "bakelib.factories:gitkeep"
+hash = "sha256:7f3c74ca250ec46efbe027be47329fbe020db13957b4553ae29e7ef090598b46"
+
+[managed-content."docs/agents/debrief.md"]
+template = "bakelib.factories:debrief.md"
+hash = "sha256:3bbfb70e09509c248aaad55cb614b43424318b90ec499163a67657f5fe412d4a"
+
+[managed-content."docs/agents/domain.md"]
+template = "bakelib.factories:domain.md"
+hash = "sha256:1744129badaab7f2373e7c33fa7da2689dfbad57b74c27dbe4e545e96908b3f2"
+
+[managed-content."docs/agents/issue-tracker.md"]
+template = "bakelib.factories.tracker:local-markdown-issue-tracker.md"
+hash = "sha256:dde6fc333766c697c7ef5ad7d5f100d6743796ff81cbbd90bbbe61428679ae08"
+
+[managed-content."docs/agents/pstack/LICENSE.md"]
+template = "bakelib.factories:pstack-license.md"
+hash = "sha256:66286273b197099858f560104bb365e0c6e1ce989115f8a01832feace035b70e"
+
+[managed-content."docs/agents/pstack/comment-sicko.md"]
+template = "bakelib.factories:comment-sicko.md"
+hash = "sha256:f39849de0a2f20c482e56c17f46ee17ba94bd831ce42da214a2bbfe524cb1edb"
+
+[managed-content."docs/agents/pstack/unslop.md"]
+template = "bakelib.factories:unslop.md"
+hash = "sha256:1d7cb7ab244a1f73bd4d8a1478e85658d87ae7d6ea8bb2517994c17711684b1f"
+
+[managed-content."docs/agents/steering.md"]
+template = "bakelib.factories:steering.md"
+hash = "sha256:f42b4101bb2e2e609403f4cd9c4550157ae5f8d1ecac148f8c92fc4565adc96c"
+editable.repo = "| File                                                  | Load    | Read by   | Edit when                                           |\n| ----------------------------------------------------- | ------- | --------- | --------------------------------------------------- |\n| `README.md`                                           | pointed | Explore   | Navigation, Stale steering                          |\n| `.agents/skills/*/SKILL.md` and the files beside them | skill   | Implement | Repeated work, Stale steering, Tool economy, No-ops |\n| `.tracker/backlog/`                                   | pointed | Retro     | An experiment there has results                     |\n\nAn experiment is a backlog item with a `Hypothesis:` line. In a retro, the Read step also reads each one. When its `## Comments` hold the numbers of at least one full batch, the Route step proposes a verdict against its `Success:` line. A confirmed experiment changes the skill and any baseline the skill states. Close deletes an experiment with an approved verdict, and the commit message gives the verdict and its numbers. An experiment with no results stays.\n"
+
+[managed-content."docs/agents/triage-labels.md"]
+template = "bakelib.factories.tracker:local-markdown-triage-labels.md"
+hash = "sha256:f3f19cb3adcfd8c31c24b0372b4ce9d5da92cee289b7ed8b9164000c02fcd554"
+
+[managed-content."docs/reference/.gitkeep"]
+template = "bakelib.factories:gitkeep"
+hash = "sha256:7f3c74ca250ec46efbe027be47329fbe020db13957b4553ae29e7ef090598b46"
 
 [managed-content."oxfmt.config.ts"]
 template = "bakelib.spaces.base:oxfmt-config.ts"
-hash = "sha256:c3d0dac7c08a570c3167e70186e3276b2587b6a3ced5f794c1efc33d93ffbba3"
+hash = "sha256:95c9457900de829ca038c653d3201015f924eb1eb2dd534235136665c58f54df"
+editable.repo = "    ignorePatterns: [\"docs/site/problems/\", \"docs/site/catalog/\"],\n"

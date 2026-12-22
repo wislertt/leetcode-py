@@ -101,7 +101,7 @@ def main():
     for suffix, ink, accent in (("", INK, PY_BLUE), ("-dark", INK_DARK, PY_BLUE_DARK)):
         svg = build(font, ink, accent)
         out = CACHE / f"leetcode-py-wordmark{suffix}.svg"
-        out.write_text(svg + "\n")
+        out.write_text(svg + "\n", encoding="utf-8")
         print(f"wrote {out} ({len(svg)} bytes)")
 
 

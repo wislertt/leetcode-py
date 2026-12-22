@@ -2,24 +2,33 @@ import difflib
 import re
 import shutil
 import subprocess
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Annotated
 
 import typer
-from bake import command, console
+from bake import CliTask, ParallelCliTaskRunner, command, console
 from bakelib import (
+    BaseFactory,
     DeployJob,
+    GitHubLabel,
     LintStep,
     LintSteps,
+    LocalMarkdownTrackerFactory,
     MintlifySpace,
     PreCommitSpace,
     PythonLibSpace,
     RenovateSpace,
+    RootDeployEventsSpace,
     SecurityGitHubActionsSpace,
     TestSteps,
-    ZervFlowGitHubActionsSpace,
+    TestTier,
+    UnitDeployEventsSpace,
+    ZervFlowFactory,
+    ZervFlowGitHubSettingsSpace,
 )
+from bakelib.managed_content import ManagedContentError, ManagedFile
 from bakelib.spaces.github_actions import ZERV_FLOW_PYTHON_LIB
 from rich.panel import Panel
 from rich.syntax import Syntax
@@ -30,20 +39,100 @@ from leetcode_py.tools.generator import batch_format_and_check
 problem_option = Annotated[str | None, typer.Option("-p", "--problem")]
 force_option = Annotated[bool, typer.Option("-f", "--force")]
 DOCS_GEN_STEPS = ["gen-catalog", "gen-problems"]
+CONTRIBUTING_START = "# Contributing\n\n## Read first\n"
+CONTRIBUTING_INTRO = """\
+{% editable intro %}
+Welcome a newcomer, and say which sections are for them.
+{% endeditable %}
+"""
+CONTRIBUTING_CHECKS = """
+- On a pull request, CI also runs `test-reproducibility` on Linux, macOS and Windows. It \
+regenerates `leetcode/` from the JSON templates, compares the result with the committed files, \
+and checks that each problem has [enough test cases](#1-add-new-problems).
+- On a pull request, CI also runs the unit tests on macOS and Windows, and the end-to-end test \
+on Linux, macOS and Windows, all on Python 3.11. The end-to-end test builds the wheel, installs it \
+in a clean environment and solves a generated problem with it. Run it with `bake test-e2e`.
+- On a pull request, CI also runs `live-scrape`, which runs `lcpy scrape` against LeetCode. \
+When it fails, read its message. `LeetCode blocked us` and `LeetCode could not be reached` are not \
+your fault, and the maintainer may merge despite them. `our code broke` needs a fix. A unit test \
+that connects to another host fails, so run it against a saved response.
+- GitHub does not block a merge on any check. The maintainer waits for every check to finish, and \
+merges only when all of them pass, apart from a `live-scrape` failure that is not your fault.
+- `semantic-pull-request` checks that the pull request title is a [Conventional \
+Commit](https://www.conventionalcommits.org/), such as `feat: add two sum`.
+- `regressed-in` checks the `Regressed-in: vX.Y.Z` lines of the pull request body. Only a fix \
+for a released defect that users saw needs one.
+- A pull request from a branch of this repository also gets Trivy and gitleaks scans, a \
+coverage upload and a SonarQube scan. One from a fork gets none of these.
+- The maintainer adds the `pre-release` label to publish a pull request to TestPyPI, which \
+works only for a branch of this repository.
+"""
+CONTRIBUTING_TICKETS = """\
+Report a bug, ask a question or propose a larger change in a [GitHub issue](https://github.com/wislertt/leetcode-py/issues).
+
+The maintainer's own work is tracked as markdown files under `.tracker/`, committed to git. \
+Read `docs/agents/issue-tracker.md` before reading or writing one; a contribution needs none.
+"""
+GITHUB_LABELS = [
+    GitHubLabel("bug", "d73a4a", "Something isn't working"),
+    GitHubLabel("documentation", "0075ca", "Improvements or additions to documentation"),
+    GitHubLabel("duplicate", "cfd3d7", "This issue or pull request already exists"),
+    GitHubLabel("enhancement", "a2eeef", "New feature or request"),
+    GitHubLabel("good first issue", "7057ff", "Good for newcomers"),
+    GitHubLabel("help wanted", "008672", "Extra attention is needed"),
+    GitHubLabel("invalid", "e4e669", "This doesn't seem right"),
+    GitHubLabel("problem-request", "c5def5", "Request for a new LeetCode problem"),
+    GitHubLabel("question", "d876e3", "Further information is requested"),
+    GitHubLabel(
+        "semantic-release", "ededed", "Added by semantic-release to its failed release issue"
+    ),
+    GitHubLabel("wontfix", "ffffff", "This will not be worked on"),
+]
+
+
+def add_contributing_intro(template: ManagedFile) -> ManagedFile:
+    source = template.read_template()
+    if not source.startswith(CONTRIBUTING_START):
+        raise ManagedContentError(
+            f"template {template.key}: expected it to start with {CONTRIBUTING_START!r}; "
+            "update add_contributing_intro in bakefile.py"
+        )
+    title, body = source.split("\n", 1)
+    return ManagedFile.from_text(f"{title}\n\n{CONTRIBUTING_INTRO}{body}")
 
 
 class MyBakebook(
-    ZervFlowGitHubActionsSpace,
+    ZervFlowFactory,
+    ZervFlowGitHubSettingsSpace,
     SecurityGitHubActionsSpace,
     RenovateSpace,
+    RootDeployEventsSpace,
+    UnitDeployEventsSpace,
     PreCommitSpace,
     MintlifySpace,
     PythonLibSpace,
+    LocalMarkdownTrackerFactory,
+    BaseFactory,
 ):
     zerv_flow = ZERV_FLOW_PYTHON_LIB
     bake_manage_content = True
     ci: bool = False
     problem: str = "available_captures_for_rook"
+
+    def _get_managed_files(self) -> dict[str, ManagedFile]:
+        # TODO: give bakelib's template a block above "Read first", then drop this copy
+        managed_files = super()._get_managed_files()
+        contributing = add_contributing_intro(managed_files["CONTRIBUTING.md"])
+        return managed_files | {"CONTRIBUTING.md": contributing.take_over_hand_file(into="repo")}
+
+    def _get_github_labels(self) -> list[GitHubLabel]:
+        return [*super()._get_github_labels(), *GITHUB_LABELS]
+
+    def _get_contributing_workflow(self) -> str:
+        return (super()._get_contributing_workflow() or "") + CONTRIBUTING_CHECKS
+
+    def _get_contributing_tickets(self) -> str:
+        return CONTRIBUTING_TICKETS
 
     def _get_lint_steps(self, **options: object) -> LintSteps:
         def script(name: str, *, at: str, parallel: bool = False) -> LintStep:
@@ -67,11 +156,26 @@ class MyBakebook(
     def _get_required_cli_tools(self) -> dict[str, set[Path] | None]:
         return super()._get_required_cli_tools() | {"dot": None}
 
+    def _get_test_folders(self) -> dict[TestTier, str]:
+        return {"unit": "tests/", "e2e": "tests/e2e/"}
+
     def _get_test_steps(self, **options: object) -> TestSteps:
+        durations = options.get("durations")
         unit = self._pytest_step(
-            "tests/ leetcode/", tier="unit", durations=options.get("durations")
+            "tests/ leetcode/",
+            tier="unit",
+            durations=durations,
+            extra_args="--ignore=tests/e2e",
         )
-        return super()._get_test_steps(**options).replace("pytest-unit", unit)
+        e2e = self._pytest_step(
+            "tests/e2e/", tier="e2e", durations=durations, coverage_report=False
+        )
+        return (
+            super()
+            ._get_test_steps(**options)
+            .replace("pytest-unit", unit)
+            .replace("pytest-e2e", e2e)
+        )
 
     def _get_deploy_jobs(self) -> list[DeployJob]:
         return [
@@ -114,20 +218,34 @@ class MyBakebook(
         notebooks = list(base_dir.rglob("*.ipynb"))
         if not notebooks:
             return
-        # Batched xargs: one jupytext process per 20 notebooks, 8 at a time
-        # (a single invocation converts thousands of notebooks serially).
-        self.ctx.run(
-            f"find {base_dir} -name '*.ipynb' -print0 | "
-            "xargs -0 -n 20 -P 8 uv run jupytext --to py:percent"
-        )
-        for notebook in base_dir.rglob("*.ipynb"):
+        batches = [notebooks[i : i + 20] for i in range(0, len(notebooks), 20)]
+        dry_run = self.ctx.dry_run
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as jupyter_dir:
+            tasks = [
+                CliTask(
+                    name=f"notebooks {number}/{len(batches)}",
+                    command=["uv", "run", "jupytext", "--to", "py:percent", *map(str, batch)],
+                    # jupytext signs notebooks in a SQLite file here, which parallel batches lock
+                    env={
+                        "JUPYTER_DATA_DIR": str(Path(jupyter_dir, str(number), "data")),
+                        "IPYTHONDIR": str(Path(jupyter_dir, str(number), "ipython")),
+                    },
+                )
+                for number, batch in enumerate(batches, start=1)
+            ]
+            ParallelCliTaskRunner(tasks, max_workers=8, fail_fast=True, dry_run=dry_run).run()
+        if dry_run:
+            return
+
+        for notebook in notebooks:
             notebook.unlink()
 
     @command("nb-to-py", help="Convert all .ipynb to .py and delete .ipynb")
     def notebook_to_python(self):
         console.echo("Converting all .ipynb files in leetcode/ to .py files...")
         self._convert_notebooks_to_python()
-        console.success("Conversion complete. All .ipynb files converted to .py and deleted.")
+        if not self.ctx.dry_run:
+            console.success("Conversion complete. All .ipynb files converted to .py and deleted.")
 
     @command("brand", help="Regenerate brand assets into docs/site/img/brand/")
     def brand(self):
@@ -251,10 +369,9 @@ class MyBakebook(
             shutil.rmtree(leetcode_path)
             backup_path.rename(leetcode_path)
             shutil.rmtree(workdir)
-            # lint() skipped docs gen mid-check (LCPY_CONSISTENCY): the tree held
-            # stubs, so regenerating docs then would bake the stubs in. Generate
-            # once here, from the restored real tree.
+            # the lint above skips the docs generators, which would have read stub solutions
             self.ctx.run("uv run python scripts/gen_problems.py")
+            self.ctx.run("uv run python scripts/gen_catalog.py")
 
     def _parallel_gen(self, problems: list[str], output_dir: Path, workers: int = 8) -> None:
         """Generate problems in concurrent `lcpy gen` chunks. cookiecutter is not
@@ -318,8 +435,8 @@ class MyBakebook(
                     console.error(f"  Drift: {relative} ({status})")
                     continue
 
-                current_text = current_file.read_text()
-                backup_text = backup_file.read_text()
+                current_text = current_file.read_text(encoding="utf-8")
+                backup_text = backup_file.read_text(encoding="utf-8")
 
                 if filename == "playground.py":
                     current_text = self._strip_jupytext_metadata(current_text)
