@@ -4,7 +4,8 @@ from typing import Any
 import pytest
 import yaml
 
-SETTINGS = Path(__file__).resolve().parents[2] / ".github" / "settings.yml"
+GITHUB = Path(__file__).resolve().parents[2] / ".github"
+SETTINGS = GITHUB / "settings.yml"
 
 
 @pytest.fixture
@@ -39,3 +40,12 @@ class TestGitHubSettings:
             "bake-default-branch",
             "bake-release-tags",
         ]
+
+    def test_nothing_requires_the_live_scrape(self, settings: dict[str, Any]) -> None:
+        rules = [rule for ruleset in settings["rulesets"] for rule in ruleset["rules"]]
+        assert "live-scrape" not in str(rules)
+        assert "branches" not in settings
+
+        jobs = yaml.safe_load((GITHUB / "workflows" / "ci.yml").read_text(encoding="utf-8"))["jobs"]
+        assert "live-scrape" in jobs
+        assert [name for name, job in jobs.items() if "live-scrape" in str(job.get("needs"))] == []

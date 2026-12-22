@@ -22,6 +22,7 @@ from bakelib import (
     RootDeployEventsSpace,
     SecurityGitHubActionsSpace,
     TestSteps,
+    TestTier,
     UnitDeployEventsSpace,
     ZervFlowFactory,
     ZervFlowGitHubSettingsSpace,
@@ -47,6 +48,11 @@ CONTRIBUTING_CHECKS = """
 - On a pull request, CI also runs `test-reproducibility`. It regenerates `leetcode/` from the \
 JSON templates, compares the result with the committed files, and checks that each problem has \
 [enough test cases](#1-add-new-problems).
+- On a pull request, CI also runs the unit tests on macOS and Windows, and the end-to-end test \
+on Linux, macOS and Windows, all on Python 3.11. The end-to-end test builds the wheel, installs it \
+in a clean environment and solves a generated problem with it. Run it with `bake test-e2e`.
+- `live-scrape` runs `lcpy scrape` against LeetCode. When it fails, its message says either \
+`LeetCode blocked us`, which is not your fault, or `our code broke`.
 - `semantic-pull-request` checks that the pull request title is a [Conventional \
 Commit](https://www.conventionalcommits.org/), such as `feat: add two sum`.
 - `regressed-in` checks the `Regressed-in: vX.Y.Z` lines of the pull request body. Only a fix \
@@ -145,11 +151,26 @@ class MyBakebook(
     def _get_required_cli_tools(self) -> dict[str, set[Path] | None]:
         return super()._get_required_cli_tools() | {"dot": None}
 
+    def _get_test_folders(self) -> dict[TestTier, str]:
+        return {"unit": "tests/", "e2e": "tests/e2e/"}
+
     def _get_test_steps(self, **options: object) -> TestSteps:
+        durations = options.get("durations")
         unit = self._pytest_step(
-            "tests/ leetcode/", tier="unit", durations=options.get("durations")
+            "tests/ leetcode/",
+            tier="unit",
+            durations=durations,
+            extra_args="--ignore=tests/e2e",
         )
-        return super()._get_test_steps(**options).replace("pytest-unit", unit)
+        e2e = self._pytest_step(
+            "tests/e2e/", tier="e2e", durations=durations, coverage_report=False
+        )
+        return (
+            super()
+            ._get_test_steps(**options)
+            .replace("pytest-unit", unit)
+            .replace("pytest-e2e", e2e)
+        )
 
     def _get_deploy_jobs(self) -> list[DeployJob]:
         return [
