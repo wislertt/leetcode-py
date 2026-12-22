@@ -46,39 +46,38 @@ uv run python scripts/problem_creation/next_problem.py --take {count} | grep -E 
   if [ "$SOURCE" = unscrapable ]; then
     echo "QUEUE $N $TAG unscrapable ${REST% *}" | tee -a "$M"; continue
   fi
-  D=$(printf '%04d-%04d' $((N / 100 * 100)) $((N / 100 * 100 + 99)))
-  L=/tmp/batch_doocs_$D.txt
-  [ -s "$L" ] || gh api "repos/doocs/leetcode/contents/solution/$D" --jq '.[].name' > "$L" < /dev/null
-  SLUG=$(sed -n "s/^0*$N\.//p" "$L" | tr 'A-Z' 'a-z' | sed "s/'//g; s/[^a-z0-9]\{1,\}/-/g; s/^-//; s/-\$//")
   F=/tmp/batch_scrape_$N.json
-  uv run lcpy scrape -s "$SLUG" > "$F" 2>&1 < /dev/null
+  uv run lcpy scrape -n "$N" > "$F" 2>&1 < /dev/null
   RESULT=$(python3 -c '
-import json, sys
+import json, re, sys
 text = open(sys.argv[1]).read()
 try:
     data = json.loads(text)
 except ValueError:
-    print("PREMIUM" if "NoneType" in text else "UNRESOLVED")
+    premium = re.search(r"^Error: Problem \d+ \((\S+)\) is premium", text, re.M)
+    missing = re.search(r"^Error: Problem number \d+ not found", text, re.M)
+    if premium:
+        print("PREMIUM", premium[1])
+    else:
+        print("NOT_FOUND" if missing else "FAILED", " ".join(text.split())[:200])
 else:
-    ok = data["number"] == sys.argv[2]
-    print("UNRESOLVED" if not ok else "QUEUE" if data["python_code"] else "NON_PYTHON")
-' "$F" "$N")
-  if [ "$RESULT" = QUEUE ]; then
-    echo "QUEUE $N $TAG $SOURCE $SLUG" | tee -a "$M"
+    print("QUEUE" if data["python_code"] else "NON_PYTHON", data["slug"])
+' "$F")
+  if [ "${RESULT%% *}" = QUEUE ]; then
+    echo "QUEUE $N $TAG $SOURCE ${RESULT#* }" | tee -a "$M"
   else
-    echo "$RESULT $N $SLUG"
+    echo "${RESULT%% *} $N ${RESULT#* }"
   fi
 done
 grep -c '^QUEUE' "$M"
 ```
 
-It scrapes by slug on purpose. `lcpy scrape -n` answers `Problem number N not found` both for a SQL problem and when LeetCode blocks its number lookup, so that message says nothing about the problem.
+Only a `QUEUE` line gets built. File each `NON_PYTHON` and `PREMIUM` number in `unscrapable.py` as `(number, "kebab-name")`, with the name from its line:
 
-File each unusable number in `unscrapable.py` as `(number, "kebab-name")`:
-
-- `NON_PYTHON` (SQL, shell, JavaScript): add to `NON_PYTHON_PROBLEMS`.
-- `PREMIUM`: add at the bottom of `UNSCRAPABLE_QUEUE`, which is in discovery order. The next run of the block returns it as an `unscrapable` line.
-- `UNRESOLVED`: file nothing. Find the slug, or retry once. When every number is `UNRESOLVED`, the network or LeetCode is blocking you, so stop and tell the user.
+- `NON_PYTHON`: a SQL, shell or JavaScript problem, which scrapes with `"python_code": null`. Add it to `NON_PYTHON_PROBLEMS`.
+- `PREMIUM`: `lcpy scrape` cannot fetch its statement. Add it at the bottom of `UNSCRAPABLE_QUEUE`, which is in discovery order. The next run of the block returns it as an `unscrapable` line.
+- `FAILED`: the lookup failed, which says nothing about the problem. File nothing and retry once. When every number is `FAILED`, the network or LeetCode is blocking you, so stop and tell the user.
+- `NOT_FOUND`: LeetCode has no problem with that number. File nothing and tell the user.
 
 Then run the same block with the same count, until the manifest holds `{count}` lines or a run adds none. In the second case the pool is empty, so go on with a smaller batch and tell the user where each lost number went. Finish the manifest before the first spawn, because each created problem changes what `--take` returns.
 
