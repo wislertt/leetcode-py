@@ -6,6 +6,5 @@
 - **Automated checks**: in `tests/cli/test_encoding.py`, only the `PYTHONIOENCODING=cp1252` cases fail on macOS when `replace_unencodable_output()` does nothing; the `LC_ALL=C` cases still pass.
 - **Coding standards**: `src/leetcode_py/tools/check_test_cases.py` is an entry point with its own typer app, so the callback of `src/leetcode_py/cli/main.py` does not reach it.
 - **Coding standards**: each script in `scripts/` that prints non-ASCII text calls `replace_unencodable_output()` itself.
-- **Automated checks**: `bake check-consistency` in `bakefile.py` leaves the `docs/site/catalog/` pages unformatted, until `bake lint --all-tiers` formats them.
 - **Coding standards**: `ParallelCliTaskRunner` from `bake` stops its commands on Ctrl-C, which `ctx.run` in a `ThreadPoolExecutor` thread does not.
 - **Read**: `CODING_STANDARDS.md`, `CONTRIBUTING.md`, `docs/agents/debrief.md`
