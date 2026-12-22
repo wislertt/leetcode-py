@@ -1,0 +1,3 @@
+- **Stale steering**: `docs/site/contributing/bakefile.mdx` lists `bake docs-catalog`, which does not exist, and says `bake brand` writes to `docs/img/brand/`; it writes to `docs/site/img/brand/`.
+- **Navigation**: `CONTRIBUTING.md` needs a block above "Read first" to greet outside contributors, which bakelib 0.0.135 does not have. `scripts/managed/contributing.md.tmpl` copies the template to add one.
+- **Read**: `docs/agents/debrief.md`, `docs/agents/steering.md`, `CONTRIBUTING.md`

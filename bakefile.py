@@ -9,17 +9,20 @@ from typing import Annotated
 import typer
 from bake import command, console
 from bakelib import (
+    BaseFactory,
     DeployJob,
     LintStep,
     LintSteps,
+    LocalMarkdownTrackerFactory,
     MintlifySpace,
     PreCommitSpace,
     PythonLibSpace,
     RenovateSpace,
     SecurityGitHubActionsSpace,
     TestSteps,
-    ZervFlowGitHubActionsSpace,
+    ZervFlowFactory,
 )
+from bakelib.managed_content import ManagedFile
 from bakelib.spaces.github_actions import ZERV_FLOW_PYTHON_LIB
 from rich.panel import Panel
 from rich.syntax import Syntax
@@ -30,20 +33,42 @@ from leetcode_py.tools.generator import batch_format_and_check
 problem_option = Annotated[str | None, typer.Option("-p", "--problem")]
 force_option = Annotated[bool, typer.Option("-f", "--force")]
 DOCS_GEN_STEPS = ["gen-catalog", "gen-problems"]
+CONTRIBUTING_TEMPLATE = Path(__file__).parent / "scripts/managed/contributing.md.tmpl"
+CONTRIBUTING_TICKETS = """\
+Report a bug, ask a question or propose a larger change in a [GitHub issue](https://github.com/wislertt/leetcode-py/issues).
+
+The maintainer's own work is tracked as markdown files under `.tracker/`, committed to git. \
+Read `docs/agents/issue-tracker.md` before reading or writing one; a contribution needs none.
+"""
 
 
 class MyBakebook(
-    ZervFlowGitHubActionsSpace,
+    ZervFlowFactory,
     SecurityGitHubActionsSpace,
     RenovateSpace,
     PreCommitSpace,
     MintlifySpace,
     PythonLibSpace,
+    LocalMarkdownTrackerFactory,
+    BaseFactory,
 ):
     zerv_flow = ZERV_FLOW_PYTHON_LIB
     bake_manage_content = True
     ci: bool = False
     problem: str = "available_captures_for_rook"
+
+    def _get_managed_files(self) -> dict[str, ManagedFile]:
+        # TODO: give bakelib's template a block above "Read first", then drop this copy
+        contributing = (
+            ManagedFile.from_text(CONTRIBUTING_TEMPLATE.read_text(encoding="utf-8"))
+            .take_over_hand_file(into="repo")
+            .insert("workflow", self._get_contributing_workflow() or "")
+            .insert("tickets", self._get_contributing_tickets())
+        )
+        return super()._get_managed_files() | {"CONTRIBUTING.md": contributing}
+
+    def _get_contributing_tickets(self) -> str:
+        return CONTRIBUTING_TICKETS
 
     def _get_lint_steps(self, **options: object) -> LintSteps:
         def script(name: str, *, at: str, parallel: bool = False) -> LintStep:

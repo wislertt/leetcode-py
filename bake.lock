@@ -58,6 +58,85 @@ editable.repo = "          - id: nb-to-py\n            name: convert notebooks t
 template = "bakelib.spaces.github_actions:releaserc.mjs"
 hash = "sha256:9a4643861d23438d8a496bb800a588ff58a277cd3f39a8d4af34febf978f8607"
 
+[managed-content.".tracker/active/.gitkeep"]
+template = "bakelib.factories:gitkeep"
+hash = "sha256:7f3c74ca250ec46efbe027be47329fbe020db13957b4553ae29e7ef090598b46"
+
+[managed-content.".tracker/archive/.gitkeep"]
+template = "bakelib.factories:gitkeep"
+hash = "sha256:7f3c74ca250ec46efbe027be47329fbe020db13957b4553ae29e7ef090598b46"
+
+[managed-content.".tracker/backlog/.gitkeep"]
+template = "bakelib.factories:gitkeep"
+hash = "sha256:7f3c74ca250ec46efbe027be47329fbe020db13957b4553ae29e7ef090598b46"
+
+[managed-content.".tracker/state/retro/.gitkeep"]
+template = "bakelib.factories:gitkeep"
+hash = "sha256:7f3c74ca250ec46efbe027be47329fbe020db13957b4553ae29e7ef090598b46"
+
+[managed-content."AGENTS.md"]
+template = "bakelib.factories:agents.md"
+hash = "sha256:d8a63635d1428e5cc32b5b98b468ff4a4c6192a21ac971bfcab6f79cb57d4349"
+editable.intro = "leetcode-py is a public LeetCode practice environment: a Python package (`leetcode-py-sdk` on PyPI, with the `lcpy` CLI) that generates problem folders, plus a collection of solved problems. Every file in `leetcode/<problem>/` except the solution must match its JSON template in `src/leetcode_py/cli/resources/leetcode/json/problems/`, so fix drift in the JSON, not in the generated file.\n"
+editable.pointers = "- Read \"Problem folders\" and \"Tests\" in `CODING_STANDARDS.md` before adding or changing a problem.\n"
+editable.rules = "- Enter discussion mode when a message starts with `D:`, and leave it only on `XD:`. In discussion mode, analyse and suggest, and change no code.\n- Test one problem with `bake p-test -p <problem_name>`, and everything with `bake test`.\n"
+
+[managed-content."CODING_STANDARDS.md"]
+template = "bakelib.factories:coding-standards.md"
+hash = "sha256:58c86713929a077900854030cbe9ebfe00db83d9f9338da444cf9573c0b919f4"
+editable.body = "## Python\n\n- Name methods in snake_case.\n- Write type hints in the built-in form: `list[str]`, `dict[str, int]`, `Type | None`.\n- Follow the linters `bake lint` runs: ruff formats, sorts imports and lints, and ty checks types.\n- Write no noise docstrings: a docstring that restates the function name adds nothing, such as `\"\"\"Test CLI help command.\"\"\"` on `test_cli_help()`. Add one only for context the code does not convey.\n\n## Problem folders\n\nEach `leetcode/<problem_name>/` folder has:\n\n- `README.md`: the problem description\n- `solution.py`: the implementation, generated with a TODO placeholder\n- `test_solution.py`: parametrized pytest tests\n- `helpers.py`: the test helper functions\n- `playground.py`: the interactive notebook. `bake p-gen` writes it as `playground.ipynb`, and the `nb-to-py` git hook converts it before the commit.\n- `__init__.py`: an empty package file\n\n## Tests\n\n- Log with loguru, so test output stays readable.\n- Test every approach to a problem with the same cases. When a solution file has several classes (such as `Solution` and `SolutionMath`), parametrize the class, so all of them stay consistent:\n\n```python\n@pytest.mark.parametrize(\"solution_class\", [Solution, SolutionMath])\n@pytest.mark.parametrize(\"input_params, expected\", test_cases)\ndef test_method(self, solution_class, input_params, expected):\n    result = run_helper(solution_class, *input_params)\n    assert_helper(result, expected)\n```\n"
+
+[managed-content."CONTRIBUTING.md"]
+template = "repo:CONTRIBUTING.md"
+hash = "sha256:8f695f024c2b10a627a5dfa5cf00d8da843deb8ff64541ce38c66a314215d72f"
+editable.intro = "Thank you for your interest in contributing! This repository welcomes contributions from the community.\n\nNew here? Pick something in [Ways to Contribute](#ways-to-contribute), then follow [Development Setup](#development-setup) and [Development Workflow](#development-workflow). Those three sections take you from a fork to a pull request.\n\nThe sections before them are a reference for the maintainer and for coding agents. From them, a contributor needs only [Setup and checks](#setup-and-checks), a summary of the commands, and [CODING_STANDARDS.md](CODING_STANDARDS.md), which says how code and tests are written here.\n"
+editable.repo = "- Documentation site: [leetcode-py.wisl.dev](https://leetcode-py.wisl.dev/).\n- The `bake` commands of this repo: [Contributor Reference](https://leetcode-py.wisl.dev/contributing/bakefile/).\n\n## Ways to Contribute\n\n### 1. Add New Problems\n\nFor adding new LeetCode problems, please refer to the comprehensive guide:\n\n📖 **[LLM-Assisted Problem Creation Guide](https://leetcode-py.wisl.dev/contributing/problem-creation/)**\n\nThis document provides detailed instructions for using LLM assistants to generate new problems with proper templates, test cases, and documentation.\n\n**Acceptance Criteria:**\n\n- All GitHub Actions CI checks must pass (includes linting, testing, security scanning, reproducibility verification, and minimum 10 test cases per problem)\n- Proper type hints and code formatting\n- Complete the solution (documentation is auto-generated)\n\n### 2. Other Contributions\n\nAll other contributions are welcome! This includes:\n\n- Bug fixes and improvements\n- Documentation enhancements\n- Helper class improvements\n- CI/CD workflow enhancements\n- Test case enhancements\n- New data structure visualizations\n\n**For small changes:** Feel free to open a pull request directly.\n\n**For larger changes:** Please open an issue for discussion first.\n\nI'm also open to feedback and suggestions for improving the project!\n\n## Development Setup\n\n### Prerequisites\n\n- **Python 3.11+** - Modern Python runtime\n- **uv** - Fast Python package manager ([install guide](https://docs.astral.sh/uv/getting-started/installation/))\n- **Bake** - Modern task runner, installed once with `uv tool install \"bakefile[locked]\"` ([docs](https://bakefile.wisl.dev/))\n- **Git** - Version control\n- **Graphviz** - Graph visualization, installed by `mise install` from `.mise.toml` ([manual install guide](https://graphviz.org/download/))\n\n## Development Workflow\n\n### 1. Fork and Setup\n\n```bash\n# Fork the repository on GitHub, then clone your fork\ngit clone https://github.com/YOUR_USERNAME/leetcode-py.git\ncd leetcode-py\nuv sync\n\n# Add upstream remote\ngit remote add upstream https://github.com/wislertt/leetcode-py.git\n\n# Verify setup\nbake test\nbake lint\n```\n\n### 2. Create Feature Branch\n\n```bash\ngit checkout -b your-feature-name\n```\n\n### 3. Make Changes and Test\n\n```bash\n# Test specific problem\nbake p-test -p problem_name\n\n# Test all\nbake test\n\n# Lint your changes\nbake lint\n\n# Generate/regenerate problems (if needed)\nbake p-gen -p problem_name\n```\n\n### 4. Submit Pull Request\n\n```bash\n# Commit and push to your fork\ngit add .\ngit commit -m \"feat: your descriptive commit message\"\ngit push origin your-feature-name\n\n# Then create a pull request on GitHub from your fork to the main repository\n```\n\n**Ensure all GitHub Actions CI checks pass before requesting review.**\n\n## Questions?\n\nOpen an issue for questions or discussions about contributions.\n"
+
+[managed-content."GLOSSARY-MAP.md"]
+template = "bakelib.factories:glossary-map.md"
+hash = "sha256:29d46fa7470704a601bf832c9ea003ddf15158f143904c40a43227ad28b58471"
+editable.repo = "- `GLOSSARY.md` (not written yet): this repo's own terms\n"
+
+[managed-content."docs/adr/.gitkeep"]
+template = "bakelib.factories:gitkeep"
+hash = "sha256:7f3c74ca250ec46efbe027be47329fbe020db13957b4553ae29e7ef090598b46"
+
+[managed-content."docs/agents/debrief.md"]
+template = "bakelib.factories:debrief.md"
+hash = "sha256:3bbfb70e09509c248aaad55cb614b43424318b90ec499163a67657f5fe412d4a"
+
+[managed-content."docs/agents/domain.md"]
+template = "bakelib.factories:domain.md"
+hash = "sha256:1744129badaab7f2373e7c33fa7da2689dfbad57b74c27dbe4e545e96908b3f2"
+
+[managed-content."docs/agents/issue-tracker.md"]
+template = "bakelib.factories.tracker:local-markdown-issue-tracker.md"
+hash = "sha256:dde6fc333766c697c7ef5ad7d5f100d6743796ff81cbbd90bbbe61428679ae08"
+
+[managed-content."docs/agents/pstack/LICENSE.md"]
+template = "bakelib.factories:pstack-license.md"
+hash = "sha256:66286273b197099858f560104bb365e0c6e1ce989115f8a01832feace035b70e"
+
+[managed-content."docs/agents/pstack/comment-sicko.md"]
+template = "bakelib.factories:comment-sicko.md"
+hash = "sha256:f39849de0a2f20c482e56c17f46ee17ba94bd831ce42da214a2bbfe524cb1edb"
+
+[managed-content."docs/agents/pstack/unslop.md"]
+template = "bakelib.factories:unslop.md"
+hash = "sha256:1d7cb7ab244a1f73bd4d8a1478e85658d87ae7d6ea8bb2517994c17711684b1f"
+
+[managed-content."docs/agents/steering.md"]
+template = "bakelib.factories:steering.md"
+hash = "sha256:27bbecd57a4e8345a0c38ec4351e5e694b47be5236da9a8b6e109229f3992d23"
+
+[managed-content."docs/agents/triage-labels.md"]
+template = "bakelib.factories.tracker:local-markdown-triage-labels.md"
+hash = "sha256:f3f19cb3adcfd8c31c24b0372b4ce9d5da92cee289b7ed8b9164000c02fcd554"
+
+[managed-content."docs/reference/.gitkeep"]
+template = "bakelib.factories:gitkeep"
+hash = "sha256:7f3c74ca250ec46efbe027be47329fbe020db13957b4553ae29e7ef090598b46"
+
 [managed-content."oxfmt.config.ts"]
 template = "bakelib.spaces.base:oxfmt-config.ts"
 hash = "sha256:c3d0dac7c08a570c3167e70186e3276b2587b6a3ced5f794c1efc33d93ffbba3"
