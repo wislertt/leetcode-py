@@ -1,23 +1,28 @@
 import json
+import socket
 from typing import Any
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import pytest
 import requests
 from typer.testing import CliRunner
 
 from leetcode_py.cli.main import app
-from scripts.check_live_scrape import find_failure
+from scripts.check_live_scrape import find_failure, find_not_found_failure
 
 SLUG = "two-sum"
 QUESTION = {
     "questionFrontendId": "1",
     "title": "Two Sum",
     "titleSlug": SLUG,
-    "content": "<p>Add two numbers.</p>",
+    "content": (
+        "<p>Add two numbers.</p>"
+        "<p><strong>Example 1:</strong></p><pre><strong>Input:</strong> nums = [2,7]</pre>"
+        "<p><strong>Constraints:</strong></p><ul><li>2 numbers</li></ul>"
+    ),
     "isPaidOnly": False,
     "difficulty": "Easy",
-    "topicTags": [],
+    "topicTags": [{"name": "Array"}],
     "codeSnippets": [{"langSlug": "python3", "code": "class Solution:"}],
     "exampleTestcases": "[2,7]\n9",
 }
@@ -64,6 +69,27 @@ def test_a_refusal_by_leetcode_is_named(answer: requests.Response | Exception) -
 
 
 @pytest.mark.parametrize(
+    "broken",
+    [
+        {"getaddrinfo": Mock(side_effect=socket.gaierror(8, "nodename nor servname provided"))},
+        {
+            "getaddrinfo": Mock(return_value=[(socket.AF_INET, socket.SOCK_STREAM, 6, "", ())]),
+            "socket.connect": Mock(side_effect=ConnectionRefusedError(61, "Connection refused")),
+        },
+    ],
+    ids=["dns", "refused"],
+)
+def test_an_unreachable_leetcode_is_named(
+    broken: dict[str, Mock], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for name, replacement in broken.items():
+        monkeypatch.setattr(f"socket.{name}", replacement)
+    result = CliRunner().invoke(app, ["scrape", "-s", SLUG])
+    failure = find_failure(result.exit_code, result.stdout, result.stderr, SLUG)
+    assert (failure or "").startswith("LeetCode could not be reached: ")
+
+
+@pytest.mark.parametrize(
     "answer",
     [
         _response(400, ""),
@@ -73,9 +99,22 @@ def test_a_refusal_by_leetcode_is_named(answer: requests.Response | Exception) -
         _question(title=None),
         _question(titleSlug="add-two-numbers"),
         _question(codeSnippets=[{"langSlug": "java", "code": "class Solution"}]),
+        _question(topicTags=[]),
+        _question(content="<p>Add two numbers.</p>"),
         KeyError("data"),
     ],
-    ids=["400", "404", "graphql", "not-found", "no-title", "wrong-slug", "no-python", "crash"],
+    ids=[
+        "400",
+        "404",
+        "graphql",
+        "not-found",
+        "no-title",
+        "wrong-slug",
+        "no-python",
+        "no-topics",
+        "no-examples",
+        "crash",
+    ],
 )
 def test_any_other_failure_is_ours(answer: requests.Response | Exception) -> None:
     assert (_scrape(answer) or "").startswith("our code broke: ")
@@ -83,3 +122,21 @@ def test_any_other_failure_is_ours(answer: requests.Response | Exception) -> Non
 
 def test_output_that_is_not_json_is_ours() -> None:
     assert (find_failure(0, "Two Sum", "", SLUG) or "").startswith("our code broke: ")
+
+
+NOT_FOUND = "Error: Problem slug 'two-sum' not found"
+
+
+@pytest.mark.parametrize(
+    "exit_code, stderr, expected",
+    [
+        (1, f"{NOT_FOUND}\n", None),
+        (0, "", "our code broke: "),
+        (1, "Error fetching problem: 403 Client Error: Forbidden\n", "LeetCode blocked us: "),
+        (1, "Error fetching problem: LeetCode sent an unexpected response\n", "our code broke: "),
+    ],
+    ids=["not-found", "found", "403", "unexpected"],
+)
+def test_a_problem_that_does_not_exist(exit_code: int, stderr: str, expected: str | None) -> None:
+    failure = find_not_found_failure(exit_code, stderr, NOT_FOUND)
+    assert failure is None if expected is None else (failure or "").startswith(expected)

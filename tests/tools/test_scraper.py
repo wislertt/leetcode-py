@@ -8,8 +8,6 @@ from leetcode_py.tools.scraper import LeetCodeScraper, PremiumProblemError
 
 
 class TestLeetCodeScraper:
-    """Test cases for LeetCodeScraper with real API calls."""
-
     def setup_method(self):
         """Set up test fixtures."""
         self.scraper = LeetCodeScraper()
@@ -39,6 +37,7 @@ class TestLeetCodeScraper:
         result = self.scraper.get_python_code(problem_info)
         assert result is None
 
+    @pytest.mark.usefixtures("saved_leetcode")
     def test_get_problem_by_slug_success(self):
         """Test successful problem retrieval by slug."""
         result = self.scraper.get_problem_by_slug("two-sum")
@@ -48,11 +47,13 @@ class TestLeetCodeScraper:
         assert result["difficulty"] == "Easy"
         assert result["questionFrontendId"] == "1"
 
+    @pytest.mark.usefixtures("saved_leetcode")
     def test_get_problem_by_slug_failure(self):
         """Test failed problem retrieval by slug."""
-        result = self.scraper.get_problem_by_slug("non-existent-problem-12345")
+        result = self.scraper.get_problem_by_slug("nonexistent-problem")
         assert result is None
 
+    @pytest.mark.usefixtures("saved_leetcode")
     def test_get_problem_by_number_success(self):
         """Test successful problem retrieval by number."""
         result = self.scraper.get_problem_by_number(4)
@@ -61,9 +62,9 @@ class TestLeetCodeScraper:
         assert result["title"] == "Median of Two Sorted Arrays"
         assert result["questionFrontendId"] == "4"
 
-    def test_format_problem_info_real_data(self):
-        """Test problem info formatting with real data."""
-        # Get real problem data
+    @pytest.mark.usefixtures("saved_leetcode")
+    def test_format_problem_info(self):
+        """Test problem info formatting with a saved response."""
         problem_info = self.scraper.get_problem_by_slug("two-sum")
         assert problem_info is not None
 

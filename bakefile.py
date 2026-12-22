@@ -51,8 +51,10 @@ JSON templates, compares the result with the committed files, and checks that ea
 - On a pull request, CI also runs the unit tests on macOS and Windows, and the end-to-end test \
 on Linux, macOS and Windows, all on Python 3.11. The end-to-end test builds the wheel, installs it \
 in a clean environment and solves a generated problem with it. Run it with `bake test-e2e`.
-- `live-scrape` runs `lcpy scrape` against LeetCode. When it fails, its message says either \
-`LeetCode blocked us`, which is not your fault, or `our code broke`.
+- `live-scrape` runs `lcpy scrape` against LeetCode. When it fails, its message says \
+`LeetCode blocked us` or `LeetCode could not be reached`, which are not your fault, or \
+`our code broke`. A unit test that connects to another host fails, so run it against a saved \
+response.
 - `semantic-pull-request` checks that the pull request title is a [Conventional \
 Commit](https://www.conventionalcommits.org/), such as `feat: add two sum`.
 - `regressed-in` checks the `Regressed-in: vX.Y.Z` lines of the pull request body. Only a fix \

@@ -8,8 +8,26 @@ import sys
 from pathlib import Path
 
 LCPY = Path(sys.executable).with_name("lcpy")
-CALLS = [("-n", "205", "isomorphic-strings"), ("-s", "valid-anagram", "valid-anagram")]
-REQUIRED_FIELDS = ("number", "title", "difficulty", "description", "python_code")
+# LeetCode's search for 4 also returns problem 651, "4 Keys Keyboard"
+FOUND_CALLS = [
+    ("-n", "4", "median-of-two-sorted-arrays"),
+    ("-s", "valid-anagram", "valid-anagram"),
+]
+NOT_FOUND_CALLS = [
+    ("-n", "999999", "Error: Problem number 999999 not found"),
+    ("-s", "nonexistent-problem", "Error: Problem slug 'nonexistent-problem' not found"),
+]
+REQUIRED_FIELDS = (
+    "number",
+    "title",
+    "difficulty",
+    "topics",
+    "description",
+    "examples",
+    "constraints",
+    "python_code",
+)
+UNREACHABLE = re.compile(r"Failed to resolve|Failed to establish a new connection")
 BLOCKED = re.compile(
     r"\b(403|429|5\d\d) (Client|Server) Error"
     r"|timed out"
@@ -18,11 +36,18 @@ BLOCKED = re.compile(
 )
 
 
+def _explain_error(exit_code: int, stderr: str) -> str:
+    detail = " ".join(stderr.split()) or f"exit code {exit_code} with no message"
+    if UNREACHABLE.search(detail):
+        return f"LeetCode could not be reached: {detail}"
+    if BLOCKED.search(detail):
+        return f"LeetCode blocked us: {detail}"
+    return f"our code broke: {detail}"
+
+
 def find_failure(exit_code: int, stdout: str, stderr: str, slug: str) -> str | None:
     if exit_code != 0:
-        detail = " ".join(stderr.split()) or f"exit code {exit_code} with no message"
-        verdict = "LeetCode blocked us" if BLOCKED.search(detail) else "our code broke"
-        return f"{verdict}: {detail}"
+        return _explain_error(exit_code, stderr)
 
     try:
         problem = json.loads(stdout)
@@ -34,21 +59,37 @@ def find_failure(exit_code: int, stdout: str, stderr: str, slug: str) -> str | N
     return f"our code broke: no {', '.join(missing)}" if missing else None
 
 
+def find_not_found_failure(exit_code: int, stderr: str, message: str) -> str | None:
+    if exit_code == 0:
+        return f"our code broke: expected {message!r}, got a problem"
+    return None if stderr.strip() == message else _explain_error(exit_code, stderr)
+
+
+def _scrape(option: str, value: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run([LCPY, "scrape", option, value], capture_output=True, encoding="utf-8")
+
+
+def _report(option: str, value: str, failure: str | None) -> bool:
+    command = f"lcpy scrape {option} {value}"
+    if failure is None:
+        print(f"{command}: ok")
+        return True
+    annotation = "::error::" if os.environ.get("GITHUB_ACTIONS") == "true" else ""
+    print(f"{annotation}{failure} ({command})")
+    return False
+
+
 def main() -> int:
-    failures = 0
-    for option, value, slug in CALLS:
-        command = f"lcpy scrape {option} {value}"
-        result = subprocess.run(
-            [LCPY, "scrape", option, value], capture_output=True, encoding="utf-8"
-        )
+    passed = []
+    for option, value, slug in FOUND_CALLS:
+        result = _scrape(option, value)
         failure = find_failure(result.returncode, result.stdout, result.stderr, slug)
-        if failure is None:
-            print(f"{command}: ok")
-            continue
-        failures += 1
-        annotation = "::error::" if os.environ.get("GITHUB_ACTIONS") == "true" else ""
-        print(f"{annotation}{failure} ({command})")
-    return 1 if failures else 0
+        passed.append(_report(option, value, failure))
+    for option, value, message in NOT_FOUND_CALLS:
+        result = _scrape(option, value)
+        failure = find_not_found_failure(result.returncode, result.stderr, message)
+        passed.append(_report(option, value, failure))
+    return 0 if all(passed) else 1
 
 
 if __name__ == "__main__":
