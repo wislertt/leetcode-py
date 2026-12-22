@@ -12,7 +12,7 @@ The unit is the `leetcode-py-sdk` wheel: the `lcpy` command, the `leetcode_py` l
 Pick a run folder outside the checkout and build into it, from the root of the checkout:
 
 ```sh
-.claude/skills/verify-leetcode-py/scripts/prepare <run-folder>
+.agents/skills/verify-leetcode-py/scripts/prepare <run-folder>
 ```
 
 - The run folder is new, empty, or one that `prepare` made from this checkout. `prepare` and `cleanup` refuse any other folder before they delete anything.
@@ -81,7 +81,7 @@ Check that the evidence copy exists, then remove the run folder:
 ```bash
 set -euo pipefail
 . "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
-.claude/skills/verify-leetcode-py/scripts/cleanup "$RUN"
+.agents/skills/verify-leetcode-py/scripts/cleanup "$RUN"
 ```
 
 ## PR evidence

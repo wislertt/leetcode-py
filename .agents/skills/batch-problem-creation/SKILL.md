@@ -102,10 +102,10 @@ For each number you spawn, run `touch /tmp/batch_spawned_{N}`, then start one `g
 Create LeetCode problem #{N} in this repo. Work autonomously.
 
 First read these files completely, and follow them except where this prompt differs:
-- .claude/skills/problem-creation/SKILL.md
-- .claude/skills/test-quality-assurance/SKILL.md
+- .agents/skills/problem-creation/SKILL.md
+- .agents/skills/test-quality-assurance/SKILL.md
 If {SCRAPE_PATH} ends in .md, also read "Build from a web statement" in
-.claude/skills/batch-problem-creation/web-flow.md.
+.agents/skills/batch-problem-creation/web-flow.md.
 
 The statement is in {SCRAPE_PATH}. Do not scrape again. Tag: {TAG}.
 
@@ -211,7 +211,7 @@ Fix and run again until clean. The consistency check compares `playground.py`, s
 uv run python scripts/problem_creation/update_tags.py
 ```
 
-Pass: `No changes found in any of the specified tags.` For a `Missing` line, follow `.claude/skills/update-tags/SKILL.md`. Show a `Removed` line to the user and change nothing, because only the user decides on a curated list.
+Pass: `No changes found in any of the specified tags.` For a `Missing` line, follow `.agents/skills/update-tags/SKILL.md`. Show a `Removed` line to the user and change nothing, because only the user decides on a curated list.
 
 ### 3.4 Test case count
 
@@ -235,7 +235,7 @@ Run 3.2 again after any regeneration.
 bake check-consistency > /tmp/batch_consistency.log 2>&1; grep -E 'PASSED|FAILED|Drift:' /tmp/batch_consistency.log
 ```
 
-This regenerates every problem and takes minutes, so fix all the drift in one pass, by `.claude/skills/consistency-fix/SKILL.md`, before you run it again. No output means it stopped before the comparison, so read the end of the log. If the run was killed, `leetcode/` holds stubs; that skill's "Interrupted-run recovery" restores it.
+This regenerates every problem and takes minutes, so fix all the drift in one pass, by `.agents/skills/consistency-fix/SKILL.md`, before you run it again. No output means it stopped before the comparison, so read the end of the log. If the run was killed, `leetcode/` holds stubs; that skill's "Interrupted-run recovery" restores it.
 
 ### 3.6 Stubs
 

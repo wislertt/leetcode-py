@@ -462,7 +462,7 @@ uv run python scripts/problem_creation/update_tags.py   # re-run until "Total ta
 uv run python scripts/problem_creation/insert_tag.py <tag_name> <problem_name>
 ```
 
-It skips a name the tag already has. It refuses a tag block it cannot find and a name that sorts after every entry, which you append by hand. Quote the problem name argument in zsh (`"$name"`), because zsh does not word-split unquoted variables, so a `"tag name"` pair passed as one word prints the usage doc instead of inserting. Verify with `git diff` + `bake lint` (sort_tags) after every insert. Full decision rules for `Missing`/`Removed` lines: `.claude/skills/update-tags/SKILL.md`.
+It skips a name the tag already has. It refuses a tag block it cannot find and a name that sorts after every entry, which you append by hand. Quote the problem name argument in zsh (`"$name"`), because zsh does not word-split unquoted variables, so a `"tag name"` pair passed as one word prints the usage doc instead of inserting. Verify with `git diff` + `bake lint` (sort_tags) after every insert. Full decision rules for `Missing`/`Removed` lines: `.agents/skills/update-tags/SKILL.md`.
 
 **GOTCHA — alphabetical order surprises.** Sorting is by full string: `partition_list` < `pascals_triangle` (par < pasc), `plus_one` < `populating_next...` (pl < po), `populating_next...` < `power_of_two` (pop < pow), `ugly_number` < `unique_binary_search_trees` (ug < un). `bake lint` runs `scripts/sort_tags.py`, which FAILS the lint on unsorted arrays (it reports, never fixes) — re-run `bake lint` after every tags.json5 edit.
 
