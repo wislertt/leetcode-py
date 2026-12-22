@@ -45,9 +45,9 @@ Welcome a newcomer, and say which sections are for them.
 {% endeditable %}
 """
 CONTRIBUTING_CHECKS = """
-- On a pull request, CI also runs `test-reproducibility`. It regenerates `leetcode/` from the \
-JSON templates, compares the result with the committed files, and checks that each problem has \
-[enough test cases](#1-add-new-problems).
+- On a pull request, CI also runs `test-reproducibility` on Linux, macOS and Windows. It \
+regenerates `leetcode/` from the JSON templates, compares the result with the committed files, \
+and checks that each problem has [enough test cases](#1-add-new-problems).
 - On a pull request, CI also runs the unit tests on macOS and Windows, and the end-to-end test \
 on Linux, macOS and Windows, all on Python 3.11. The end-to-end test builds the wheel, installs it \
 in a clean environment and solves a generated problem with it. Run it with `bake test-e2e`.

@@ -31,7 +31,7 @@ You can skip the sections before them. They are a reference for the maintainer a
 - CI runs these checks on a pull request: `test`, `lint`.
 - CI gives each pull request a version with zerv.
 - A push to `main` runs CD: semantic-release cuts the next `vX.Y.Z` tag and a GitHub release when one is due.
-- On a pull request, CI also runs `test-reproducibility`. It regenerates `leetcode/` from the JSON templates, compares the result with the committed files, and checks that each problem has [enough test cases](#1-add-new-problems).
+- On a pull request, CI also runs `test-reproducibility` on Linux, macOS and Windows. It regenerates `leetcode/` from the JSON templates, compares the result with the committed files, and checks that each problem has [enough test cases](#1-add-new-problems).
 - On a pull request, CI also runs the unit tests on macOS and Windows, and the end-to-end test on Linux, macOS and Windows, all on Python 3.11. The end-to-end test builds the wheel, installs it in a clean environment and solves a generated problem with it. Run it with `bake test-e2e`.
 - `live-scrape` runs `lcpy scrape` against LeetCode. When it fails, its message says `LeetCode blocked us` or `LeetCode could not be reached`, which are not your fault, or `our code broke`. A unit test that connects to another host fails, so run it against a saved response.
 - `semantic-pull-request` checks that the pull request title is a [Conventional Commit](https://www.conventionalcommits.org/), such as `feat: add two sum`.
