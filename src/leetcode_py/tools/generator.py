@@ -51,7 +51,7 @@ def check_problem_exists(problem_name: str, output_dir: Path, force: bool) -> No
 
 
 def _missing_import_rule() -> str:
-    # ty 0.0.98 renamed the rule, and every ty version warns about the name it does not use.
+    # ty 0.0.98 warns about the old name, and ty before 0.0.97 does not know the new one.
     ty_version = tuple(int(part) for part in re.findall(r"\d+", version("ty"))[:3])
     return "import-not-found" if ty_version >= (0, 0, 98) else "unresolved-import"
 

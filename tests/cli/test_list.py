@@ -53,6 +53,16 @@ def test_list_unknown_difficulty():
     assert "Unknown difficulty 'Nope'. Valid values: Easy, Medium, Hard" in result.stderr
 
 
+def test_list_completion_skips_difficulty_check():
+    result = runner.invoke(
+        app,
+        prog_name="lcpy",
+        env={"_LCPY_COMPLETE": "complete_zsh", "_TYPER_COMPLETE_ARGS": "lcpy list -d x -"},
+    )
+    assert "--tag" in result.stdout
+    assert result.stderr == ""
+
+
 @pytest.mark.parametrize("difficulty", ["Easy", "easy", "EASY", ""])
 def test_list_accepted_difficulty_spellings(difficulty):
     result = runner.invoke(app, ["list", "-t", "grind-75", "-d", difficulty])
