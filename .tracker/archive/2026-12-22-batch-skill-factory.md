@@ -1,6 +1,10 @@
 - **Stale steering**: the manifest block in `.claude/skills/batch-problem-creation/SKILL.md` never wrote `/tmp/batch_manifest.txt`, which later steps read, and wrote `none` as the tag of every problem. Fixed.
 - **Stale steering**: `lcpy scrape -n` printed `Problem number N not found` for Python problems too, because LeetCode answered 403 to the number lookup in `src/leetcode_py/tools/scraper.py`. The skills read that message as "SQL problem". The batch skill now scrapes by slug.
 - **Stale steering**: `.claude/skills/consistency-fix/SKILL.md` and `.claude/skills/pr-ci-triage/SKILL.md` named prettier, but `bake lint` formats with oxfmt. Fixed.
-- **Stale steering**: a `.claude/skills/<name>.md` path in a skill points at nothing: skills live at `.claude/skills/<name>/SKILL.md`. Fixed in the batch, problem-creation and test-quality-assurance skills.
+- **Stale steering**: a `.claude/skills/<name>.md` path in a skill points at nothing, because skills live at `.claude/skills/<name>/SKILL.md`. Fixed in the batch, problem-creation and test-quality-assurance skills.
 - **Navigation**: the Steering map in `docs/agents/steering.md` had no row for the skills, so a retro had no route to them. Added one in its editable block.
+- **Navigation**: no step of "Running a retro" in `docs/agents/steering.md` reads `.tracker/backlog/`, so an experiment filed there never got a verdict. Its editable block now says to. The managed Read step in bakelib still does not.
+- **Stale steering**: `/tmp/batch_*` in `.claude/skills/batch-problem-creation/SKILL.md` had no owner, so a new batch deleted the state of a running one, and a skipped problem's name file made the final pytest run collect nothing. The first block now claims the files, and the skip step deletes the name file.
+- **Repeated work**: a rerun of the tag insert wrote each tag twice, because `scripts/problem_creation/insert_tag.py` never looked for the name. `scripts/sort_tags.py` passes an array with duplicates, so `bake lint` did not catch it.
+- **Stale steering**: "Lint batching" in `.claude/skills/problem-creation/SKILL.md` told batch agents to run `bake lint`, which their prompt forbids. A prompt that sends an agent to a whole skill file needs a check against that file.
 - **Read**: `CODING_STANDARDS.md`, `docs/agents/debrief.md`, `docs/agents/steering.md`, `docs/agents/issue-tracker.md`

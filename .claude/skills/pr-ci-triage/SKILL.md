@@ -28,7 +28,7 @@ Diagnose contributor PR CI failures and draft the maintainer reply.
 | `check-consistency` drift                              | Committed `leetcode/` files diverge from JSON template | `bake check-consistency` — see consistency-fix skill. Never `p-gen -f` on a solved problem                      |
 | test case count below threshold                        | Too few test cases                                     | `bake check-test-cases -t <n>` locally to see offenders                                                         |
 
-**Most common single fix:** contributor added a new problem but skipped generated files. `bake lint` regenerates `docs/site/catalog/`, `docs/site/problems/`, runs oxfmt/ruff/ty, and the `nb-to-py` pre-commit hook converts `playground.ipynb` → `playground.py`. Both `pre-commit` and `test-reproducibility` jobs then pass.
+**Most common single fix:** a contributor added a new problem but skipped the generated files. `bake lint` regenerates `docs/site/catalog/`, `docs/site/problems/`, runs oxfmt/ruff/ty, and the `nb-to-py` pre-commit hook converts `playground.ipynb` to `playground.py`. Both `pre-commit` and `test-reproducibility` jobs then pass.
 
 ## Repo Conventions to Check in a New-Problem PR
 
@@ -58,4 +58,4 @@ Confirm with the user before pushing to someone else's branch.
 
 ## Clobber Warning
 
-Never run `bake p-gen -f` on an already-solved problem to "fix" drift — it clobbers `solution.py` back to stubs. See the consistency-fix skill.
+Never run `bake p-gen -f` on an already-solved problem to "fix" drift, because it overwrites `solution.py` with a stub. See the consistency-fix skill.

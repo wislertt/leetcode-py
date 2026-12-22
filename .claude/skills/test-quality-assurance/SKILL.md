@@ -33,7 +33,7 @@ bake lint
 bake p-test -p {problem_name}
 # NOTE: in the batch-problem-creation flow the solution is implemented BEFORE this
 # step, so tests MUST pass here. A failure = real defect: wrong expected values in
-# the JSON test_cases (most common — see problem-creation/SKILL.md tree gotchas) or a
+# the JSON test_cases (most common, see problem-creation/SKILL.md tree gotchas) or a
 # wrong solution. Debug it; do not dismiss it as "incomplete solution".
 # SPIN GUARD: 12-20 tiny cases finish in well under a minute. If a pytest run
 # exceeds ~1 min wall, it is an INFINITE LOOP in the solution or helper, not

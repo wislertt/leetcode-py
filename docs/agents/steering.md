@@ -77,3 +77,6 @@ Load: pushed (in every context), pointed (reached through a pointer), skill (loa
 | ----------------------------------------------------- | ------- | --------- | --------------------------------------------------- |
 | `README.md`                                           | pointed | Explore   | Navigation, Stale steering                          |
 | `.claude/skills/*/SKILL.md` and the files beside them | skill   | Implement | Repeated work, Stale steering, Tool economy, No-ops |
+| `.tracker/backlog/`                                   | pointed | Retro     | An experiment there has results                     |
+
+An experiment is a backlog item with a `Hypothesis:` line. In a retro, the Read step also reads each one. When its `## Comments` hold the numbers of at least one full batch, the Route step proposes a verdict against its `Success:` line. A confirmed experiment changes the skill and any baseline the skill states. Close deletes an experiment with an approved verdict, and the commit message gives the verdict and its numbers. An experiment with no results stays.

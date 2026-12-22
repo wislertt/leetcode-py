@@ -27,12 +27,12 @@ Renames `leetcode/` to `.cache/check-consistency/backup` (rename, not copy) → 
 
 The lint step is what makes generated diverge from a plain `lcpy gen`. It runs (confirm with `bake check-consistency 2>&1 | grep -E '^❯'`):
 
-- `oxfmt` over JS, JSON, YAML and Markdown ← formats README/markdown
+- `oxfmt` over JS, JSON, YAML and Markdown, which formats each README
 - `toml-sort` (.mise.toml, pyproject.toml)
 - `ruff format` / `ruff check` (.py only)
 - `ty check`, `deptry`, `actionlint`
 
-**Key:** `bake p-gen -f` does NOT run this lint pipeline. It regenerates from the template and runs ruff only. So p-gen output keeps template-raw formatting; check-consistency output is oxfmt-formatted. That gap IS the drift.
+**Key:** `bake p-gen -f` does NOT run this lint pipeline. It regenerates from the template and runs ruff only. So p-gen output keeps the template's raw formatting, and check-consistency output is formatted by oxfmt. That gap is the drift.
 
 ## Diagnose
 
@@ -56,11 +56,11 @@ bake p-gen -p {problem_name} -f
 
 Tag drift is the ONLY class that regen alone fixes. After regen, re-check — formatting drift may still remain (see Class 2).
 
-## Class 2: Formatting Drift (oxfmt)
+## Class 2: Formatting drift (oxfmt)
 
 **Symptom:** diff shows blank lines added/removed, list-indent changes (e.g. nested bullet `  -` → `    -`), blank lines inserted around `**Explanation:**`, or trailing whitespace/blank-line changes.
 
-**Cause:** README template emits raw markdown (double-blanks, 2-space nested indent, no blanks around emphasis). check-consistency runs `oxfmt` over `.md`, which normalizes: collapses double-blanks, reindents nested lists to 4 spaces, pads block-level emphasis, trims trailing blanks. p-gen skips oxfmt → committed keeps raw form → mismatch.
+**Cause:** README template emits raw markdown (double-blanks, 2-space nested indent, no blanks around emphasis). check-consistency runs `oxfmt` over `.md`, which collapses double-blanks, reindents nested lists to 4 spaces, pads block-level emphasis and trims trailing blanks. p-gen skips oxfmt, so the committed file keeps the raw form and differs.
 
 **GOTCHA — regen alone CANNOT fix this.** `bake p-gen -f` will report `N files left unchanged` / `All checks passed` — false success. Regen reproduces the same raw formatting.
 
@@ -70,7 +70,7 @@ Tag drift is the ONLY class that regen alone fixes. After regen, re-check — fo
 oxfmt "leetcode/{problem}/README.md"
 ```
 
-**GOTCHA — oxfmt is a NO-OP inside code fences.** oxfmt never normalizes fenced content, so if the drift lives inside a ``` block (e.g. the generated example pads/aligns inline comments: `mapSum.sum("ap");           // ...` vs committed unpadded — batch 19b: map_sum_pairs, recurred after a batch-19 oxfmt "fix"), oxfmt reports "unchanged" and cannot fix it no matter how many times it runs. Signal: drift lines look byte-identical in the Drift box (the difference is fence-internal whitespace/alignment). Fall through to the regen route:
+**GOTCHA: oxfmt changes nothing inside code fences.** If the drift lives inside a ``` block (e.g. the generated example pads/aligns inline comments: `mapSum.sum("ap");           // ...` vs committed unpadded, as in map_sum_pairs), oxfmt reports "unchanged" and cannot fix it. The sign is that drift lines look byte-identical in the Drift box (the difference is fence-internal whitespace/alignment). Fall through to the regen route:
 
 ```bash
 cp leetcode/{problem}/solution.py /tmp/solution_backup.py
@@ -99,7 +99,7 @@ done
 oxfmt "leetcode/{problem}/README.md"
 ```
 
-**Fix (fallback, no oxfmt):** apply the diff hunks by hand — collapse double-blanks to single, reindent nested list items to 4 spaces, pad blank lines around block emphasis, strip trailing blanks (keep one newline at EOF).
+**Fix (fallback, no oxfmt):** apply the diff hunks by hand. Collapse double-blanks to single, reindent nested list items to 4 spaces, pad blank lines around block emphasis, strip trailing blanks (keep one newline at EOF).
 
 ```bash
 # strip trailing blank lines, keep single trailing newline
@@ -133,7 +133,7 @@ uv run python scripts/gen_problems.py
 
 If you regenerate a problem after pre-commit has already run (e.g. fixing drift found at finalization), the fresh generation adds two artifacts the committed tree may not have:
 
-1. **README oxfmt drift re-appears** — p-gen emits template-raw markdown. Re-run `oxfmt "leetcode/{problem}/README.md"` right after the regen, before the next check-consistency (batch 4, 7, 19: recurring).
+1. **README oxfmt drift reappears.** p-gen emits the template's raw markdown. Re-run `oxfmt "leetcode/{problem}/README.md"` right after the regen, before the next check-consistency.
 2. **A stray `playground.ipynb`** appears for legacy problems whose committed tree only has `playground.py` (batch 19: map_sum_pairs). Delete it unless you intend to migrate the tree to notebook layout:
 
 ```bash
@@ -143,18 +143,18 @@ rm -f leetcode/{problem}/playground.ipynb   # legacy trees: p-gen -f regenerates
 
 ## Common Mistakes
 
-| Mistake                                                    | Reality                                                                                                                        |
-| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Edit JSON `_tags` to fix tag drift                         | Tags line comes from `tags.json5` arrays, not `_tags`. Won't help.                                                             |
-| Run `bake p-gen -f` to fix formatting drift                | p-gen skips oxfmt → reproduces same raw formatting → no change. Run `oxfmt` on the drifted file.                               |
-| Strip blanks manually when oxfmt available                 | oxfmt also reindents lists and pads emphasis — manual blank-strip misses hunks. Use `oxfmt`.                                   |
-| Assume only blank lines drift                              | oxfmt reformats indent + spacing too. Read every hunk, don't stop at the first blank-line hunk.                                |
-| Edit generated file for content drift                      | Content drift = JSON/template wrong. Fix the JSON, regenerate. Only formatting drift is fixed in the generated file directly.  |
-| Run oxfmt on fence-internal drift and expect a fix         | oxfmt never normalizes inside code fences — reports "unchanged". Fence drift (comment alignment) needs the regen route above.  |
-| Assume "All checks passed" from p-gen means drift resolved | p-gen success ≠ check-consistency success. Only `bake check-consistency` passing is real.                                      |
-| Fix one drift class, stop                                  | Tag + formatting drift coexist. After any fix, re-run check-consistency until PASSED.                                          |
-| Trust clean git status = clean generated files             | Stub poisoning looks like a normal generated file. Grep for `TODO: Implement` in docs/site/problems/ when anything smells off. |
-| Hand-strip `# TODO: Implement` out of docs pages           | The page is stale, not wrong. Regen from the real tree (`uv run python scripts/gen_problems.py`); hand edits get overwritten.  |
+| Mistake                                                    | Reality                                                                                                                                |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Edit JSON `_tags` to fix tag drift                         | Tags line comes from `tags.json5` arrays, not `_tags`. Won't help.                                                                     |
+| Run `bake p-gen -f` to fix formatting drift                | p-gen skips oxfmt, so it writes the same raw formatting again. Run `oxfmt` on the drifted file.                                        |
+| Strip blanks manually when oxfmt available                 | oxfmt also reindents lists and pads emphasis, so a manual blank-strip misses hunks. Use `oxfmt`.                                       |
+| Assume only blank lines drift                              | oxfmt reformats indent + spacing too. Read every hunk, don't stop at the first blank-line hunk.                                        |
+| Edit generated file for content drift                      | Content drift = JSON/template wrong. Fix the JSON, regenerate. Only formatting drift is fixed in the generated file directly.          |
+| Run oxfmt on fence-internal drift and expect a fix         | oxfmt never normalizes inside code fences and reports "unchanged". Fence drift (comment alignment) needs the regen route above.        |
+| Assume "All checks passed" from p-gen means drift resolved | p-gen success ≠ check-consistency success. Only `bake check-consistency` passing is real.                                              |
+| Fix one drift class, stop                                  | Tag + formatting drift coexist. After any fix, re-run check-consistency until PASSED.                                                  |
+| Trust clean git status = clean generated files             | Stub poisoning looks like a normal generated file. Grep for `TODO: Implement` in docs/site/problems/ when anything smells off.         |
+| Hand-strip `# TODO: Implement` out of docs pages           | The page is stale, not wrong. Regenerate it from the real tree (`uv run python scripts/gen_problems.py`), which overwrites hand edits. |
 
 ## Verify
 
