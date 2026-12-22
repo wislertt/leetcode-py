@@ -1,0 +1,2 @@
+- **Navigation**: a merge conflict on a managed file's hash in `bake.lock` is resolved by removing the markers and running `bake mc lock`, which rebuilds the hash from the merged file.
+- **Read**: `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md`, `docs/agents/debrief.md`
