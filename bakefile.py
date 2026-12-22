@@ -11,6 +11,7 @@ from bake import command, console
 from bakelib import (
     BaseFactory,
     DeployJob,
+    GitHubLabel,
     LintStep,
     LintSteps,
     LocalMarkdownTrackerFactory,
@@ -23,6 +24,7 @@ from bakelib import (
     TestSteps,
     UnitDeployEventsSpace,
     ZervFlowFactory,
+    ZervFlowGitHubSettingsSpace,
 )
 from bakelib.managed_content import ManagedFile
 from bakelib.spaces.github_actions import ZERV_FLOW_PYTHON_LIB
@@ -42,10 +44,23 @@ Report a bug, ask a question or propose a larger change in a [GitHub issue](http
 The maintainer's own work is tracked as markdown files under `.tracker/`, committed to git. \
 Read `docs/agents/issue-tracker.md` before reading or writing one; a contribution needs none.
 """
+GITHUB_LABELS = [
+    GitHubLabel("bug", "d73a4a", "Something isn't working"),
+    GitHubLabel("documentation", "0075ca", "Improvements or additions to documentation"),
+    GitHubLabel("duplicate", "cfd3d7", "This issue or pull request already exists"),
+    GitHubLabel("enhancement", "a2eeef", "New feature or request"),
+    GitHubLabel("good first issue", "7057ff", "Good for newcomers"),
+    GitHubLabel("help wanted", "008672", "Extra attention is needed"),
+    GitHubLabel("invalid", "e4e669", "This doesn't seem right"),
+    GitHubLabel("problem-request", "c5def5", "Request for a new LeetCode problem"),
+    GitHubLabel("question", "d876e3", "Further information is requested"),
+    GitHubLabel("wontfix", "ffffff", "This will not be worked on"),
+]
 
 
 class MyBakebook(
     ZervFlowFactory,
+    ZervFlowGitHubSettingsSpace,
     SecurityGitHubActionsSpace,
     RenovateSpace,
     RootDeployEventsSpace,
@@ -70,6 +85,9 @@ class MyBakebook(
             .insert("tickets", self._get_contributing_tickets())
         )
         return super()._get_managed_files() | {"CONTRIBUTING.md": contributing}
+
+    def _get_github_labels(self) -> list[GitHubLabel]:
+        return [*super()._get_github_labels(), *GITHUB_LABELS]
 
     def _get_contributing_tickets(self) -> str:
         return CONTRIBUTING_TICKETS
