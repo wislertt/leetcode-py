@@ -3,8 +3,8 @@
 Usage: uv run python scripts/problem_creation/insert_tag.py <tag_name> <problem_name>
 
 Inserts by line index with an alphabetical scan (quoted-string entries only,
-so leading metadata objects are skipped), then verifies nothing shifted out of
-order. Re-run `bake lint` afterwards: scripts/sort_tags.py is the real gate.
+so leading metadata objects are skipped). A name the tag already has is skipped.
+Re-run `bake lint` afterwards: scripts/sort_tags.py checks the order.
 """
 
 import re
@@ -25,7 +25,11 @@ def insert_tag(tag: str, name: str) -> None:
     end = next(i for i in range(start, len(lines)) if lines[i].strip() == "],")
 
     entries = [i for i in range(start + 1, end) if re.match(r'^"[a-z0-9_]+",?$', lines[i].strip())]
-    after = [i for i in entries if lines[i].strip().strip('"').rstrip(",") > name]
+    names = {i: lines[i].strip().rstrip(",").strip('"') for i in entries}
+    if name in names.values():
+        print(f"{name} is already in {tag}")
+        return
+    after = [i for i in entries if names[i] > name]
     if not after:
         sys.exit(f"{name} sorts after every entry in {tag}; append manually")
     target = after[0]
