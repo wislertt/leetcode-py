@@ -1,5 +1,0 @@
-- **Stale steering**: `docs/site/contributing/bakefile.mdx` lists `bake docs-catalog`, which does not exist, and says `bake brand` writes to `docs/img/brand/`; it writes to `docs/site/img/brand/`. Fixed the same day.
-- **Navigation**: `CONTRIBUTING.md` needs a block above "Read first" to greet outside contributors, which bakelib 0.0.135 does not have. `scripts/managed/contributing.md.tmpl` copies the template to add one.
-- **Information access**: `.github/settings.yml` differs from the live repo: GitHub allows merge commits and has a ruleset named `main` that targets no branch, while the file turns merge commits off and does not list that ruleset.
-- **Navigation**: `tests/repo/` holds the tests of the generated `.github/` files. `tests/repo/test_github_settings.py` lists every label, because the Settings app deletes a label missing from `.github/settings.yml`.
-- **Read**: `CODING_STANDARDS.md`, `docs/agents/debrief.md`, `docs/agents/steering.md`, `CONTRIBUTING.md`

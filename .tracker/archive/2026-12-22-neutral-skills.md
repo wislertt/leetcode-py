@@ -1,7 +1,0 @@
-- **Stale steering**: the skills named one coding agent's tools, slash commands and a private output filter (`problem-creation`, `batch-problem-creation`, `update-tags`, `test-quality-assurance`), so other agents could not follow every step. They now live in `.agents/skills/`, with a symlink for each in `.claude/skills/`.
-- **Stale steering**: the managed "Read" line of `docs/agents/steering.md` finds session logs for Claude Code only. Its fix goes in bakelib.
-- **Stale steering**: the last line of `.agents/skills/verify-leetcode-py/SKILL.md` sends the token count of a subagent to the debrief "as the debrief doc says", and `docs/agents/debrief.md` says nothing about tokens.
-- **Automated checks**: nothing checks that each folder in `.agents/skills/` has its symlink in `.claude/skills/`, so a new skill without one is missing from Claude Code with no error.
-- **Stale steering**: `scripts/problem_creation/next_problem.py` prints "No missing problems found" now that every list is done, while its `--take N` still returns the lowest numbers the repo lacks. `problem-creation` runs it without `--take`.
-- **Repeated work**: two review rounds of the skills in `.agents/skills/` found gaps one at a time; a cold read of all of them as an outside reader then found about a dozen of the same kind (dead file and field names, a regenerate step that leaves `solution.py` a stub, a check waiting for a line that is never printed).
-- **Read**: `docs/agents/steering.md`, `docs/agents/debrief.md`

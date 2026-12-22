@@ -312,12 +312,6 @@ The template below uses JSON5 format with comments for documentation purposes on
 }
 ````
 
-**IMPORTANT: When creating the actual .json file, convert the above JSON5 to valid JSON by:**
-
-1. **Remove all comments** (lines starting with `//`)
-2. **Keep all quoted property names** (already done above)
-3. **Save as `.json` file** (not `.json5`)
-
 ## Naming Conventions
 
 - **problem_name**: snake_case (e.g., "two_sum", "valid_palindrome")
@@ -439,8 +433,6 @@ bake p-test -p {problem_name}
 bake lint
 ```
 
-**Note:** After creating a new problem, update the `problem` field in the `MyBakebook` class in @bakefile.py to use `bake` commands without specifying the problem name each time.
-
 ## Tags (Optional)
 
 Common tags: `["grind-75", "grind", "blind-75", "neetcode-150", "algo-master-75"]`
@@ -488,7 +480,7 @@ Apply only when creating problems via the batch-problem-creation skill; the sing
 
 ### Ruff-clean solutions from the start
 
-`bake lint` during QA runs a narrower ruff config than the pre-commit hook, so write solutions clean up front or `pre-commit run -a` at finalization forces a late fix cycle:
+The usual ruff and ty failures in a solution. Avoid them as you write it:
 
 - `zip(..., strict=True)` (B905); no `l`/`I`/`O` names (E741 — hit with 673, caught only at pre-commit)
 - Class-level constant lists as tuples or `typing.ClassVar` (RUF012, e.g. `BELOW_20: tuple[str, ...] = (...)`)

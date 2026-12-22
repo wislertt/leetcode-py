@@ -1,3 +1,0 @@
-- **Automated checks**: `pre-commit autoupdate` keeps gitleaks at v8.30.0 in `.pre-commit-config.yaml` although v8.30.1 exists, because it picks the newest tag reachable from upstream's default branch and v8.30.1 is not on it.
-- **Stale steering**: the backup and restore commands in `.agents/skills/consistency-fix/SKILL.md` mixed `{problem}` and `{problem_name}`; they now use `{problem}` throughout.
-- **Read**: `docs/agents/debrief.md`, `CODING_STANDARDS.md`, `CONTRIBUTING.md`

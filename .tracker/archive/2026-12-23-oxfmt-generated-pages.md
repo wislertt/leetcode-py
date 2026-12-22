@@ -1,3 +1,0 @@
-- **Automated checks**: `ignorePatterns` in `oxfmt.config.ts` now skips `docs/site/problems/` and `docs/site/catalog/`, so `bake lint` no longer rewrites their 1491 generated pages with oxfmt before `gen-problems` and `gen-catalog` write them back. Hand-written pages in `docs/site/` are still formatted.
-- **Stale steering**: `.agents/skills/verify-leetcode-py/features/bake.md` described that rewrite, and `CONTRIBUTING_CHECKS` in `bakefile.py` called `live-scrape` the one check that is not required, though GitHub requires none. Fixed both.
-- **Read**: `docs/agents/debrief.md`, `CODING_STANDARDS.md`

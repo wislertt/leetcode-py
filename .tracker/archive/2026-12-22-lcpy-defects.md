@@ -1,4 +1,0 @@
-- **Automated checks**: nothing compares the hand-written docs with the CLI, so `docs/site/cli/lcpy.mdx`, `docs/site/skill.md`, `docs/site/getting-started/installation.mdx` and `docs/site/index.mdx` kept an old problem count, tag list and Python range.
-- **Automated checks**: tests run against the checkout, where the template holds no `__pycache__`, so `lcpy gen` copying the one `pip` compiles showed only with an installed wheel.
-- **Stale steering**: `docs/site/getting-started/quickstart.mdx`, `docs/site/practice/problem-anatomy.mdx` and `CODING_STANDARDS.md` list `playground.py` in a problem folder, while `lcpy gen` writes `playground.ipynb`.
-- **Read**: `CODING_STANDARDS.md`, `docs/agents/debrief.md`

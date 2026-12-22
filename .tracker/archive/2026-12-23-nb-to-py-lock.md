@@ -1,2 +1,0 @@
-- **Navigation**: jupytext signs every notebook it converts in `nbsignatures.db` under the Jupyter data folder (`JUPYTER_DATA_DIR`), so parallel conversions need one data folder each: `_convert_notebooks_to_python` in `bakefile.py` sets it per batch.
-- **Read**: `CODING_STANDARDS.md`, `docs/agents/debrief.md`
