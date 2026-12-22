@@ -10,11 +10,12 @@ from leetcode_py.tools import check_test_cases
 
 LCPY = shutil.which("lcpy", path=str(Path(sys.executable).parent)) or "lcpy"
 SYSTEM_ENCODING = {"PYTHONUTF8": "0", "PYTHONCOERCECLOCALE": "0", "LC_ALL": "C"}
+CALLER_SETTINGS = {"FORCE_COLOR", "PYTHONIOENCODING", "PYTHONUTF8"}
 CP1252_OUTPUT = {"PYTHONIOENCODING": "cp1252"}
 
 
 def run(command: list[str], settings: dict[str, str]) -> subprocess.CompletedProcess[str]:
-    env = {k: v for k, v in os.environ.items() if k not in {"PYTHONIOENCODING", "PYTHONUTF8"}}
+    env = {k: v for k, v in os.environ.items() if k not in CALLER_SETTINGS}
     return subprocess.run(
         command,
         env={**env, "COLUMNS": "300", **settings},
