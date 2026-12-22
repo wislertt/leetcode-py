@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
-from bake import command, console
+from bake import CliTask, ParallelCliTaskRunner, command, console
 from bakelib import (
     BaseFactory,
     DeployJob,
@@ -216,24 +216,28 @@ class MyBakebook(
         notebooks = list(base_dir.rglob("*.ipynb"))
         if not notebooks:
             return
-        ctx = self.ctx
         batches = [notebooks[i : i + 20] for i in range(0, len(notebooks), 20)]
+        tasks = [
+            CliTask(
+                name=f"notebooks {number}/{len(batches)}",
+                command=["uv", "run", "jupytext", "--to", "py:percent", *map(str, batch)],
+            )
+            for number, batch in enumerate(batches, start=1)
+        ]
+        dry_run = self.ctx.dry_run
+        ParallelCliTaskRunner(tasks, max_workers=8, fail_fast=True, dry_run=dry_run).run()
+        if dry_run:
+            return
 
-        def convert(batch: list[Path]) -> None:
-            command = ["uv", "run", "jupytext", "--to", "py:percent", *map(str, batch)]
-            ctx.run(command, echo=False)
-
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            list(pool.map(convert, batches))
-
-        for notebook in base_dir.rglob("*.ipynb"):
+        for notebook in notebooks:
             notebook.unlink()
 
     @command("nb-to-py", help="Convert all .ipynb to .py and delete .ipynb")
     def notebook_to_python(self):
         console.echo("Converting all .ipynb files in leetcode/ to .py files...")
         self._convert_notebooks_to_python()
-        console.success("Conversion complete. All .ipynb files converted to .py and deleted.")
+        if not self.ctx.dry_run:
+            console.success("Conversion complete. All .ipynb files converted to .py and deleted.")
 
     @command("brand", help="Regenerate brand assets into docs/site/img/brand/")
     def brand(self):
