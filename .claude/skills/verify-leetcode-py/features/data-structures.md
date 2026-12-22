@@ -2,7 +2,7 @@
 
 ## Sub-features
 
-- `TreeNode`, `ListNode` and `GraphNode` from `leetcode_py`, `DoublyListNode` and `DictTree` from `leetcode_py.data_structures`.
+- `TreeNode`, `ListNode` and `GraphNode` from `leetcode_py`, `DictTree` from `leetcode_py.data_structures`, and `DoublyListNode` from its `doubly_list_node` module.
 - `print()` as text, and the diagram Jupyter shows.
 - The text fallback when Graphviz is missing.
 
@@ -18,7 +18,8 @@ cat >show.py <<'PY'
 import sys
 
 from leetcode_py import GraphNode, ListNode, TreeNode
-from leetcode_py.data_structures import DictTree, DoublyListNode
+from leetcode_py.data_structures import DictTree
+from leetcode_py.data_structures.doubly_list_node import DoublyListNode
 
 root = TreeNode.from_list([3, 9, 20, None, None, 15, 7])
 assert root.to_list() == [3, 9, 20, None, None, 15, 7]

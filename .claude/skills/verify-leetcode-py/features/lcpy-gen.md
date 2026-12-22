@@ -35,7 +35,21 @@ for bad in "-n 999999" "-s no_such_problem" "-t no-such-tag" "-n 1 -s two_sum" "
 done
 ```
 
-Pass: both blocks exit 0.
+```bash
+. "$RUN/env.sh" && cd "$RUN/practice/gen"
+lcpy gen -t neetcode-250 --no-check -o nc250
+```
+
+```bash
+. "$RUN/env.sh" && cd "$RUN/practice/gen"
+if lcpy gen -t grind-75 -d NoSuchDifficulty -o bad; then exit 1; fi
+```
+
+```bash
+. "$RUN/env.sh" && test ! -e "$RUN/practice/gen/two_sum/__pycache__"
+```
+
+Pass: every block exits 0.
 
 - `two_sum` holds `README.md`, `__init__.py`, `helpers.py`, `playground.ipynb`, `solution.py` and `test_solution.py`.
 - The tag run ends with `0 failed`, and the folder count equals its count of successes.
@@ -43,4 +57,8 @@ Pass: both blocks exit 0.
 
 ## Gotchas
 
+- Known defects: the last three blocks fail. Report each as failed until its fix lands, then drop its line here.
+    - `-t neetcode-250` ends with `250 successful, 1 failed` and exit 1: `tags.json5` lists `remove_duplicates_from_sorted_array` twice under that tag.
+    - An unknown difficulty generates nothing and exits 0.
+    - After a `pip install`, a new problem folder holds a `__pycache__`: `pip` compiles the template's `__init__.py`, and `lcpy gen` copies the result. `uv` does not compile, so it does not show there.
 - Without `--no-check`, each run ends with a ruff and ty pass. ty may report imports it cannot resolve; the exit code stays 0.

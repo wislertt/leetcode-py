@@ -30,4 +30,5 @@ Pass: exit 0, each problem goes from failed tests to only passed tests, and both
 
 ## Gotchas
 
+- `pytest` and `jupyter` are not dependencies of the package, so `prepare` installs them.
 - `nbconvert` stops with the traceback when a cell fails, such as the last cell's check on a stub.

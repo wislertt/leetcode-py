@@ -27,7 +27,8 @@ if b p-gen -p two_sum; then echo "overwrote without --force" >&2; exit 1; fi
 b p-gen -p two_sum --force
 if b p-test -p two_sum; then echo "the stub passes" >&2; exit 1; fi
 b nb-to-py
-git status --short leetcode
+b lint --no-tiers --include oxfmt --include ruff-format --include ruff-check
+git diff --stat leetcode
 git checkout -- leetcode
 b p-test -p two_sum
 if b p-test -p no_such_problem; then echo "accepted a bad name" >&2; exit 1; fi
@@ -46,8 +47,10 @@ uv run --frozen bake check-consistency
 git status --short leetcode
 ```
 
-Pass: every block exits 0. In the first, `git status` prints nothing before the drive and only `leetcode/two_sum/solution.py` after `nb-to-py`. The last block finds no drift and leaves `leetcode/` unchanged.
+Pass: every block exits 0. In the first, `git status` prints nothing before the drive and `git diff` lists only `leetcode/two_sum/solution.py` after the format step, plus the `jupytext_version` line of `playground.py` when the installed jupytext is newer. The last block finds no drift and leaves `leetcode/` unchanged.
 
 ## Gotchas
 
+- `p-gen` leaves `README.md` with other blank lines than the committed file. The formatters of `bake lint` remove the difference, as the commit hook does.
+- The last block takes several minutes, since it generates and lints every problem.
 - Inside `$RUN/src`, `lcpy` runs from the checkout's code, not the wheel. `lcpy-gen.md` covers the wheel.
