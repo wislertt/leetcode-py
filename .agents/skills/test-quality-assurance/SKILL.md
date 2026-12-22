@@ -1,6 +1,6 @@
 ---
 name: test-quality-assurance
-description: Test quality assurance workflow for LeetCode problems - verifies reproducibility, fixes linting issues, and ensures test structure matches JSON templates. Use ONLY when user explicitly requests test quality assurance via /test-quality-assurance command.
+description: Test quality assurance workflow for LeetCode problems - verifies reproducibility, fixes linting issues, and ensures test structure matches JSON templates. Use ONLY when user explicitly requests test quality assurance or invokes this skill by name.
 ---
 
 # Test Quality Assurance Rules
@@ -10,7 +10,7 @@ description: Test quality assurance workflow for LeetCode problems - verifies re
 ### 1. Problem Resolution
 
 - Use active file context or user-provided problem name
-- If unclear, run: `uv run python -m leetcode_py.tools.check_test_cases --threshold=10 --max=1`
+- If unclear, run: `uv run python -m leetcode_py.tools.check_test_cases --threshold=10 --max=1`. When it lists none, ask the user
 
 ### 2. Test Reproducibility Verification Process
 
@@ -118,7 +118,7 @@ bake p-gen -p {problem_name} -f
 
 ### Issue: \`assert_assert_missing_number\` Error
 
-**Cause**: JSON template has \`helpers*assert_name: "assert_missing_number"\` but template adds \`assert*\` prefix
+**Cause**: JSON template has `helpers_assert_name: "assert_missing_number"` but template adds `assert_` prefix
 **Solution**: Change JSON to \`helpers_assert_name: "missing_number"\` so template generates \`assert_missing_number\`
 
 ### Issue: ty Import Errors
@@ -131,7 +131,7 @@ bake p-gen -p {problem_name} -f
 **Expected**: Tests may fail if solution is incomplete (returns 0 or placeholder)
 **Action**: This is normal - focus on ty passing, not test results
 **Exception**: if the solution is already implemented (batch flow), failures are real
-defects — fix the JSON test cases or the solution, then re-run the 6 steps
+defects — fix the JSON test cases or the solution, then run Step 6 and re-run the 6 steps
 
 ### Issue: pre-commit flags solution.py (B905 / E741 / RUF012 / N806 / ty list invariance)
 
@@ -143,7 +143,7 @@ defects — fix the JSON test cases or the solution, then re-run the 6 steps
 - E501 also fires on COMMENTS: a complexity comment listing per-method costs (`# Time: get O(index), add_at_index O(index), ...`) overflows col 100 — compress or split it (hit with 707 Design Linked List)
 - Solution-defined doubly-linked `Node` classes (custom linked-list/design problems, e.g. 708 circular list, 716 MaxStack DLL) whose pointer fields are `Node | None` pass `bake p-gen` QA and `bake lint` but fail pre-commit ty with one `unresolved-attribute`/`invalid-assignment` error per pointer access — ty cannot narrow attribute fields, and the dead-node marker `node.prev = None` assignment also fails (`invalid-assignment`). Fix at the solution level with self-linking non-Optional fields: `self.next: Node = next if next is not None else self` in `__init__`, dead marker `node.prev = node.next = node` plus `node.prev is not node` liveness checks (hit with 708/716, 12 errors at once). Recurs on linked-list/design problems in the unscrapable queue (919, 428, 431, 510, 369)
 - Prevention: write solutions ruff-clean from the start (see problem-creation/SKILL.md, Batch Flow Notes section)
-- Prevention (batch flow, where `bake lint` is orchestrator-owned and skipped in the QA chain): scoped lint is STILL REQUIRED before reporting PASS, and it must read the repo config — from the repo root run `uv run ruff check leetcode/{problem_name}`, `uv run ruff format --check leetcode/{problem_name}`, and `uv run ty check leetcode/{problem_name}` (uv resolves the pyproject ruff/ty settings, so these mirror what pre-commit's repo-wide run enforces). A bare `ruff check` outside `uv run`, or skipping the scoped lint entirely because the step was "not yours", lets SIM110/E501-class issues surface first at batch pre-commit and cost a fix + full pre-commit rerun (hit with 1849, whose agent skipped scoped lint and shipped a SIM110 `for`-loop-return that pre-commit caught)
+- Prevention (batch flow, where `bake lint` runs once at the end and is skipped in the QA chain): scoped lint is STILL REQUIRED before reporting PASS, and it must read the repo config — from the repo root run `uv run ruff check leetcode/{problem_name}`, `uv run ruff format --check leetcode/{problem_name}`, and `uv run ty check leetcode/{problem_name}` (uv resolves the pyproject ruff/ty settings, so these mirror what pre-commit's repo-wide run enforces). A bare `ruff check` outside `uv run`, or skipping the scoped lint entirely because the step was "not yours", lets SIM110/E501-class issues surface first at batch pre-commit and cost a fix + full pre-commit rerun (hit with 1849, whose agent skipped scoped lint and shipped a SIM110 `for`-loop-return that pre-commit caught)
 
 ### Issue: \`null\` vs \`None\` in JSON Templates
 
@@ -171,7 +171,7 @@ defects — fix the JSON test cases or the solution, then re-run the 6 steps
 - **ty passes** with no errors (CRITICAL for CI)
 - **Test structure matches JSON template** exactly
 - **Original solution preserved** (user's code intact)
-- **helpers.py generated correctly** (no \`assert*assert*\` bugs)
+- **helpers.py generated correctly** (no `assert_assert_` bugs)
 - **Reproducibility verified** (can regenerate consistently)
 
 ## When to Use This Workflow
