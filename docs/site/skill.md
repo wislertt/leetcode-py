@@ -47,7 +47,7 @@ Each problem lands as `<problem_name>/` in the output directory, with six files:
 - `solution.py` - implementation with a TODO stub
 - `test_solution.py` - parametrized pytest suite, 10+ cases
 - `helpers.py` - `run_*` / `assert_*` functions
-- `playground.ipynb` - percent-format notebook
+- `playground.ipynb` - scratchpad notebook
 - `__init__.py` - empty package file
 
 ## Testing

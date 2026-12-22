@@ -92,6 +92,7 @@ I'm also open to feedback and suggestions for improving the project!
 - [uv](https://docs.astral.sh/uv/getting-started/installation/), which also downloads the Python version this repository uses.
 - [mise](https://mise.jdx.dev/getting-started.html), activated in your shell. It installs the other tools in `.mise.toml`, Graphviz included.
 - [Bake](https://bakefile.wisl.dev/), the task runner: `uv tool install "bakefile[locked]"`.
+- For a sandboxed coding agent: network access, and write access to the uv cache (`uv cache dir`) and `~/.cookiecutter_replay`.
 
 ## Development Workflow
 

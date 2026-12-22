@@ -12,7 +12,7 @@ The unit is the `leetcode-py-sdk` wheel: the `lcpy` command, the `leetcode_py` l
 Pick a run folder outside the checkout and build into it, from the root of the checkout:
 
 ```sh
-.claude/skills/verify-leetcode-py/scripts/prepare <run-folder>
+.agents/skills/verify-leetcode-py/scripts/prepare <run-folder>
 ```
 
 - The run folder is new, empty, or one that `prepare` made from this checkout. `prepare` and `cleanup` refuse any other folder before they delete anything.
@@ -81,12 +81,12 @@ Check that the evidence copy exists, then remove the run folder:
 ```bash
 set -euo pipefail
 . "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
-.claude/skills/verify-leetcode-py/scripts/cleanup "$RUN"
+.agents/skills/verify-leetcode-py/scripts/cleanup "$RUN"
 ```
 
 ## PR evidence
 
-End the run with one bullet for the PR body's Evidence section, in this form and nothing more; a rerun replaces it, and it names no local path and no token count:
+End the run with one bullet for the PR body, in this form and nothing more; a rerun replaces it, and it names no local path and no token count:
 
 `- **Verification sweep** (verify-leetcode-py, <model>, at <short sha>): <N of M areas pass>. <Defects found, and where each was fixed, or "none">. <Environment limits, or nothing>.`
 
@@ -104,10 +104,8 @@ End the run with one bullet for the PR body's Evidence section, in this form and
 
 ## Wrong turns
 
-When a step of this skill, its feature map or the skill that made it led you wrong, write each case as a line in the session's debrief, as the repo's debrief doc says:
+When a step of this skill or its feature map led you wrong, write each case as a line in the session's debrief, as the repo's debrief doc says:
 
 - A step or map entry that was wrong or stale when run: **Stale steering**, naming the file, even when you fixed it in the same PR.
 - A wrong verdict, a pass on a broken feature or a fail on a working one, found by this session or a later one: the fact starts `wrong verdict:`, under **Stale steering** when the fix is in the skill or map and under **Automated checks** when it is in the e2e tests. A wrong verdict is a wrong result, so the retro routes it at once.
 - A drive step you did by hand that a helper or an e2e test could do: **Repeated work**.
-- A mistake traced to `create-verification-skill` or `maintain-verification-skill`: the label of the fix it needs, with the fact naming that agent-home skill, so a retro in another repo routes it to agent-home.
-- The tokens of a subagent that ran a verify pass ride on the line about that subagent, as the debrief doc says.
