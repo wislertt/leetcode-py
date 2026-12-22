@@ -1,6 +1,6 @@
 ---
 name: consistency-fix
-description: Use when `bake check-consistency` fails with README/file drift, when generated leetcode/ files diverge from JSON templates, when `bake p-gen -f` reports success but drift persists, or when generated files contain stub text (`TODO: Implement` / `O(?)`) despite solved solutions. Covers tag drift, prettier formatting drift, and clobber-window stub poisoning.
+description: Use when `bake check-consistency` fails with README/file drift, when generated leetcode/ files diverge from JSON templates, when `bake p-gen -f` reports success but drift persists, or when generated files contain stub text (`TODO: Implement` / `O(?)`) despite solved solutions. Covers tag drift, oxfmt formatting drift, and clobber-window stub poisoning.
 ---
 
 # Consistency Fix
@@ -27,12 +27,12 @@ Renames `leetcode/` to `.cache/check-consistency/backup` (rename, not copy) → 
 
 The lint step is what makes generated diverge from a plain `lcpy gen`. It runs (confirm with `bake check-consistency 2>&1 | grep -E '^❯'`):
 
-- `bunx prettier@latest --write "**/*.{js,jsx,ts,tsx,css,json,json5,yaml,yml,md}"` ← formats README/markdown
+- `oxfmt` over JS, JSON, YAML and Markdown ← formats README/markdown
 - `toml-sort` (.mise.toml, pyproject.toml)
 - `ruff format` / `ruff check` (.py only)
 - `ty check`, `deptry`, `actionlint`
 
-**Key:** `bake p-gen -f` does NOT run this lint pipeline. It regenerates from the template and runs ruff only. So p-gen output keeps template-raw formatting; check-consistency output is prettier-formatted. That gap IS the drift.
+**Key:** `bake p-gen -f` does NOT run this lint pipeline. It regenerates from the template and runs ruff only. So p-gen output keeps template-raw formatting; check-consistency output is oxfmt-formatted. That gap IS the drift.
 
 ## Diagnose
 
@@ -56,27 +56,27 @@ bake p-gen -p {problem_name} -f
 
 Tag drift is the ONLY class that regen alone fixes. After regen, re-check — formatting drift may still remain (see Class 2).
 
-## Class 2: Formatting Drift (prettier)
+## Class 2: Formatting Drift (oxfmt)
 
 **Symptom:** diff shows blank lines added/removed, list-indent changes (e.g. nested bullet `  -` → `    -`), blank lines inserted around `**Explanation:**`, or trailing whitespace/blank-line changes.
 
-**Cause:** README template emits raw markdown (double-blanks, 2-space nested indent, no blanks around emphasis). check-consistency runs `prettier --write` over `.md`, which normalizes: collapses double-blanks, reindents nested lists to 4 spaces, pads block-level emphasis, trims trailing blanks. p-gen skips prettier → committed keeps raw form → mismatch.
+**Cause:** README template emits raw markdown (double-blanks, 2-space nested indent, no blanks around emphasis). check-consistency runs `oxfmt` over `.md`, which normalizes: collapses double-blanks, reindents nested lists to 4 spaces, pads block-level emphasis, trims trailing blanks. p-gen skips oxfmt → committed keeps raw form → mismatch.
 
 **GOTCHA — regen alone CANNOT fix this.** `bake p-gen -f` will report `N files left unchanged` / `All checks passed` — false success. Regen reproduces the same raw formatting.
 
-**Fix (preferred):** run the same prettier over the drifted file directly. Matches generated exactly, no manual guessing.
+**Fix (preferred):** run the same oxfmt over the drifted file directly. Matches generated exactly, no manual guessing.
 
 ```bash
-bunx prettier@latest --write "leetcode/{problem}/README.md"
+oxfmt "leetcode/{problem}/README.md"
 ```
 
-**GOTCHA — prettier is a NO-OP inside code fences.** Prettier never normalizes fenced content, so if the drift lives inside a ``` block (e.g. the generated example pads/aligns inline comments: `mapSum.sum("ap");           // ...` vs committed unpadded — batch 19b: map_sum_pairs, recurred after a batch-19 prettier "fix"), prettier --write reports "unchanged" and cannot fix it no matter how many times it runs. Signal: drift lines look byte-identical in the Drift box (the difference is fence-internal whitespace/alignment). Fall through to the regen route:
+**GOTCHA — oxfmt is a NO-OP inside code fences.** oxfmt never normalizes fenced content, so if the drift lives inside a ``` block (e.g. the generated example pads/aligns inline comments: `mapSum.sum("ap");           // ...` vs committed unpadded — batch 19b: map_sum_pairs, recurred after a batch-19 oxfmt "fix"), oxfmt reports "unchanged" and cannot fix it no matter how many times it runs. Signal: drift lines look byte-identical in the Drift box (the difference is fence-internal whitespace/alignment). Fall through to the regen route:
 
 ```bash
 cp leetcode/{problem}/solution.py /tmp/solution_backup.py
 bake p-gen -p {problem_name} -f            # emits the fence content as generated
 cp /tmp/solution_backup.py leetcode/{problem}/solution.py
-bunx prettier@latest --write "leetcode/{problem}/README.md"   # normalize the non-fence markdown
+oxfmt "leetcode/{problem}/README.md"   # normalize the non-fence markdown
 rm -f leetcode/{problem}/playground.ipynb  # legacy trees: see Post-Regen Cleanup
 ```
 
@@ -96,10 +96,10 @@ for f in leetcode/{problem}/*; do
   base=$(basename "$f")
   if [ ! -e "/tmp/lcpy_bak_{problem}/$base" ] && [ "$base" != "README.md" ]; then rm "$f"; fi
 done
-bunx prettier@latest --write "leetcode/{problem}/README.md"
+oxfmt "leetcode/{problem}/README.md"
 ```
 
-**Fix (fallback, no bun):** apply the diff hunks by hand — collapse double-blanks to single, reindent nested list items to 4 spaces, pad blank lines around block emphasis, strip trailing blanks (keep one newline at EOF).
+**Fix (fallback, no oxfmt):** apply the diff hunks by hand — collapse double-blanks to single, reindent nested list items to 4 spaces, pad blank lines around block emphasis, strip trailing blanks (keep one newline at EOF).
 
 ```bash
 # strip trailing blank lines, keep single trailing newline
@@ -133,28 +133,28 @@ uv run python scripts/gen_problems.py
 
 If you regenerate a problem after pre-commit has already run (e.g. fixing drift found at finalization), the fresh generation adds two artifacts the committed tree may not have:
 
-1. **README prettier drift re-appears** — p-gen emits template-raw markdown. Re-run `bunx prettier@latest --write "leetcode/{problem}/README.md"` right after the regen, before the next check-consistency (batch 4, 7, 19: recurring).
+1. **README oxfmt drift re-appears** — p-gen emits template-raw markdown. Re-run `oxfmt "leetcode/{problem}/README.md"` right after the regen, before the next check-consistency (batch 4, 7, 19: recurring).
 2. **A stray `playground.ipynb`** appears for legacy problems whose committed tree only has `playground.py` (batch 19: map_sum_pairs). Delete it unless you intend to migrate the tree to notebook layout:
 
 ```bash
-bunx prettier@latest --write "leetcode/{problem}/README.md"
+oxfmt "leetcode/{problem}/README.md"
 rm -f leetcode/{problem}/playground.ipynb   # legacy trees: p-gen -f regenerates the notebook
 ```
 
 ## Common Mistakes
 
-| Mistake                                                    | Reality                                                                                                                          |
-| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Edit JSON `_tags` to fix tag drift                         | Tags line comes from `tags.json5` arrays, not `_tags`. Won't help.                                                               |
-| Run `bake p-gen -f` to fix formatting drift                | p-gen skips prettier → reproduces same raw formatting → no change. Run `prettier --write` on the drifted file.                   |
-| Strip blanks manually when prettier available              | Prettier also reindents lists and pads emphasis — manual blank-strip misses hunks. Use `bunx prettier --write`.                  |
-| Assume only blank lines drift                              | Prettier reformats indent + spacing too. Read every hunk, don't stop at the first blank-line hunk.                               |
-| Edit generated file for content drift                      | Content drift = JSON/template wrong. Fix the JSON, regenerate. Only formatting drift is fixed in the generated file directly.    |
-| Run prettier on fence-internal drift and expect a fix      | Prettier never normalizes inside code fences — reports "unchanged". Fence drift (comment alignment) needs the regen route above. |
-| Assume "All checks passed" from p-gen means drift resolved | p-gen success ≠ check-consistency success. Only `bake check-consistency` passing is real.                                        |
-| Fix one drift class, stop                                  | Tag + formatting drift coexist. After any fix, re-run check-consistency until PASSED.                                            |
-| Trust clean git status = clean generated files             | Stub poisoning looks like a normal generated file. Grep for `TODO: Implement` in docs/site/problems/ when anything smells off.   |
-| Hand-strip `# TODO: Implement` out of docs pages           | The page is stale, not wrong. Regen from the real tree (`uv run python scripts/gen_problems.py`); hand edits get overwritten.    |
+| Mistake                                                    | Reality                                                                                                                        |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Edit JSON `_tags` to fix tag drift                         | Tags line comes from `tags.json5` arrays, not `_tags`. Won't help.                                                             |
+| Run `bake p-gen -f` to fix formatting drift                | p-gen skips oxfmt → reproduces same raw formatting → no change. Run `oxfmt` on the drifted file.                               |
+| Strip blanks manually when oxfmt available                 | oxfmt also reindents lists and pads emphasis — manual blank-strip misses hunks. Use `oxfmt`.                                   |
+| Assume only blank lines drift                              | oxfmt reformats indent + spacing too. Read every hunk, don't stop at the first blank-line hunk.                                |
+| Edit generated file for content drift                      | Content drift = JSON/template wrong. Fix the JSON, regenerate. Only formatting drift is fixed in the generated file directly.  |
+| Run oxfmt on fence-internal drift and expect a fix         | oxfmt never normalizes inside code fences — reports "unchanged". Fence drift (comment alignment) needs the regen route above.  |
+| Assume "All checks passed" from p-gen means drift resolved | p-gen success ≠ check-consistency success. Only `bake check-consistency` passing is real.                                      |
+| Fix one drift class, stop                                  | Tag + formatting drift coexist. After any fix, re-run check-consistency until PASSED.                                          |
+| Trust clean git status = clean generated files             | Stub poisoning looks like a normal generated file. Grep for `TODO: Implement` in docs/site/problems/ when anything smells off. |
+| Hand-strip `# TODO: Implement` out of docs pages           | The page is stale, not wrong. Regen from the real tree (`uv run python scripts/gen_problems.py`); hand edits get overwritten.  |
 
 ## Verify
 

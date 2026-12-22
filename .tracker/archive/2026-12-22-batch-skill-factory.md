@@ -1,0 +1,6 @@
+- **Stale steering**: the manifest block in `.claude/skills/batch-problem-creation/SKILL.md` never wrote `/tmp/batch_manifest.txt`, which later steps read, and wrote `none` as the tag of every problem. Fixed.
+- **Stale steering**: `lcpy scrape -n` printed `Problem number N not found` for Python problems too, because LeetCode answered 403 to the number lookup in `src/leetcode_py/tools/scraper.py`. The skills read that message as "SQL problem". The batch skill now scrapes by slug.
+- **Stale steering**: `.claude/skills/consistency-fix/SKILL.md` and `.claude/skills/pr-ci-triage/SKILL.md` named prettier, but `bake lint` formats with oxfmt. Fixed.
+- **Stale steering**: a `.claude/skills/<name>.md` path in a skill points at nothing: skills live at `.claude/skills/<name>/SKILL.md`. Fixed in the batch, problem-creation and test-quality-assurance skills.
+- **Navigation**: the Steering map in `docs/agents/steering.md` had no row for the skills, so a retro had no route to them. Added one in its editable block.
+- **Read**: `CODING_STANDARDS.md`, `docs/agents/debrief.md`, `docs/agents/steering.md`, `docs/agents/issue-tracker.md`

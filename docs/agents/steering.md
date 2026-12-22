@@ -73,6 +73,7 @@ Load: pushed (in every context), pointed (reached through a pointer), skill (loa
 | `docs/agents/issue-tracker.md`                | pointed | Explore, Implement, Retro                   | Navigation, Stale steering                                         |
 | `docs/agents/triage-labels.md`                | pointed | Explore                                     | Stale steering                                                     |
 
-| File        | Load    | Read by | Edit when                  |
-| ----------- | ------- | ------- | -------------------------- |
-| `README.md` | pointed | Explore | Navigation, Stale steering |
+| File                                                  | Load    | Read by   | Edit when                                           |
+| ----------------------------------------------------- | ------- | --------- | --------------------------------------------------- |
+| `README.md`                                           | pointed | Explore   | Navigation, Stale steering                          |
+| `.claude/skills/*/SKILL.md` and the files beside them | skill   | Implement | Repeated work, Stale steering, Tool economy, No-ops |

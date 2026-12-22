@@ -462,19 +462,13 @@ uv run python scripts/problem_creation/update_tags.py   # re-run until "Total ta
 uv run python scripts/problem_creation/insert_tag.py <tag_name> <problem_name>
 ```
 
-It refuses a tag block it cannot find and a name that sorts after every entry (append those manually). Quote the problem name argument in zsh (`"$name"` — zsh does not word-split unquoted variables, so a `"tag name"` pair passed as one word prints the usage doc instead of inserting). Verify with `git diff` + `bake lint` (sort_tags) after every insert. Full decision rules for `Missing`/`Removed` lines: @.claude/skills/update-tags.md.
+It refuses a tag block it cannot find and a name that sorts after every entry (append those manually). Quote the problem name argument in zsh (`"$name"` — zsh does not word-split unquoted variables, so a `"tag name"` pair passed as one word prints the usage doc instead of inserting). Verify with `git diff` + `bake lint` (sort_tags) after every insert. Full decision rules for `Missing`/`Removed` lines: `.claude/skills/update-tags/SKILL.md`.
 
 **GOTCHA — alphabetical order surprises.** Sorting is by full string: `partition_list` < `pascals_triangle` (par < pasc), `plus_one` < `populating_next...` (pl < po), `populating_next...` < `power_of_two` (pop < pow), `ugly_number` < `unique_binary_search_trees` (ug < un). `bake lint` runs `scripts/sort_tags.py`, which FAILS the lint on unsorted arrays (it reports, never fixes) — re-run `bake lint` after every tags.json5 edit.
 
 ## Batch Flow Notes (batch-problem-creation only)
 
 Apply only when creating problems via `/batch-problem-creation`; the single-problem flow above stops at lint/iterate.
-
-### Premium/unscrapable handling
-
-- **Premium signature**: plain text `Error fetching problem: 'NoneType' object is not iterable` (not JSON) → append `(N, "kebab-name")` to the BOTTOM of `UNSCRAPABLE_QUEUE` in `scripts/problem_creation/problem_lists/unscrapable.py`, re-run `next_problem.py` — do NOT retry the scrape (queue placement rules: Unscrapable Problems Management in the batch skill)
-- **SQL/non-Python signature**: `Error: Problem number N not found` → `NON_PYTHON_PROBLEMS` in the same file, never the queue
-- When two neighbors fail premium in a row, probe the whole range with a loop before adding exclusions one-by-one; sanity-check a known-scrapable number first (every number failing = broken session, not a premium cluster)
 
 **Scrape output truncation (rtk tee)**: `raw_content` holds the image URLs and full example text — if the printed JSON is cut off, read the tee log path printed under `[full output: ...]`. Piping the scrape to `head`/`grep` kills the tee log — redirect to a file instead (`uv run lcpy scrape -n N > /tmp/scrape.json`) when full content is needed.
 
