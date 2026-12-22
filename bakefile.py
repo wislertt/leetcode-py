@@ -2,6 +2,7 @@ import difflib
 import re
 import shutil
 import subprocess
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Annotated
@@ -217,15 +218,21 @@ class MyBakebook(
         if not notebooks:
             return
         batches = [notebooks[i : i + 20] for i in range(0, len(notebooks), 20)]
-        tasks = [
-            CliTask(
-                name=f"notebooks {number}/{len(batches)}",
-                command=["uv", "run", "jupytext", "--to", "py:percent", *map(str, batch)],
-            )
-            for number, batch in enumerate(batches, start=1)
-        ]
         dry_run = self.ctx.dry_run
-        ParallelCliTaskRunner(tasks, max_workers=8, fail_fast=True, dry_run=dry_run).run()
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as jupyter_dir:
+            tasks = [
+                CliTask(
+                    name=f"notebooks {number}/{len(batches)}",
+                    command=["uv", "run", "jupytext", "--to", "py:percent", *map(str, batch)],
+                    # jupytext signs notebooks in a SQLite file here, which parallel batches lock
+                    env={
+                        "JUPYTER_DATA_DIR": str(Path(jupyter_dir, str(number), "data")),
+                        "IPYTHONDIR": str(Path(jupyter_dir, str(number), "ipython")),
+                    },
+                )
+                for number, batch in enumerate(batches, start=1)
+            ]
+            ParallelCliTaskRunner(tasks, max_workers=8, fail_fast=True, dry_run=dry_run).run()
         if dry_run:
             return
 
