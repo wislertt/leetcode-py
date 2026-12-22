@@ -51,9 +51,9 @@ Read the diff. Three drift classes need different fixes. They can **coexist** on
 **Fix:** regenerate — tag comes from tags.json5 at gen time. It overwrites `solution.py` with a stub, so copy that back.
 
 ```bash
-cp leetcode/{problem_name}/solution.py /tmp/solution_backup_{problem_name}.py
-bake p-gen -p {problem_name} -f
-mv /tmp/solution_backup_{problem_name}.py leetcode/{problem_name}/solution.py
+cp leetcode/{problem}/solution.py /tmp/solution_backup_{problem}.py
+bake p-gen -p {problem} -f
+mv /tmp/solution_backup_{problem}.py leetcode/{problem}/solution.py
 ```
 
 On a rerun, skip the first `cp` when the backup exists: `solution.py` may already be the stub. The same holds for the regen route in Class 2.
@@ -77,9 +77,9 @@ oxfmt "leetcode/{problem}/README.md"
 **GOTCHA: oxfmt changes nothing inside code fences.** If the drift lives inside a ``` block (e.g. the generated example pads/aligns inline comments: `mapSum.sum("ap");           // ...` vs committed unpadded, as in map_sum_pairs), oxfmt reports "unchanged" and cannot fix it. The sign is that drift lines look byte-identical in the Drift box (the difference is fence-internal whitespace/alignment). Fall through to the regen route:
 
 ```bash
-cp leetcode/{problem}/solution.py /tmp/solution_backup_{problem_name}.py
-bake p-gen -p {problem_name} -f            # emits the fence content as generated
-mv /tmp/solution_backup_{problem_name}.py leetcode/{problem}/solution.py
+cp leetcode/{problem}/solution.py /tmp/solution_backup_{problem}.py
+bake p-gen -p {problem} -f            # emits the fence content as generated
+mv /tmp/solution_backup_{problem}.py leetcode/{problem}/solution.py
 oxfmt "leetcode/{problem}/README.md"   # normalize the non-fence markdown
 rm -f leetcode/{problem}/playground.ipynb  # legacy trees: see Post-Regen Cleanup
 ```
