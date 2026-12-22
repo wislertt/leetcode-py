@@ -25,7 +25,12 @@ test "$listed" -eq "$packaged"
 for t in grind-75 grind blind-75 neetcode-150 neetcode-250 neetcode algo-master-75; do
     count=$(lcpy list -t "$t" | grep -c '^│ *[0-9]')
     echo "$t $count"
-    test "$count" -gt 0
+    case $t in
+        grind-75 | blind-75 | algo-master-75) test "$count" -eq 75 ;;
+        neetcode-150) test "$count" -eq 150 ;;
+        neetcode-250) test "$count" -eq 250 ;;
+        *) test "$count" -gt 0 ;;
+    esac
 done
 lcpy list -t blind-75 -d Hard | tee hard.txt
 rows=$(grep -c '^│ *[0-9]' hard.txt)
@@ -38,12 +43,13 @@ if lcpy list -t no-such-tag; then echo "accepted a bad tag" >&2; exit 1; fi
 ```bash
 set -euo pipefail
 . "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
-if lcpy list -d NoSuchDifficulty; then exit 1; fi
+cd "$RUN/practice"
+if lcpy list -d NoSuchDifficulty 2>error.txt; then echo "accepted a bad difficulty" >&2; exit 1; fi
+grep "^Error: Unknown difficulty 'NoSuchDifficulty'" error.txt
 ```
 
-Pass: both blocks exit 0, `grind-75`, `blind-75` and `algo-master-75` count 75, `neetcode-150` counts 150 and `neetcode-250` counts 250.
+Pass: both blocks exit 0.
 
 ## Gotchas
 
-- Known defects, to report as failed until their fix lands: `neetcode-250` counts 251, since `tags.json5` lists `remove_duplicates_from_sorted_array` twice under it, and an unknown difficulty prints an empty table and exits 0, so the second block fails.
 - A narrow terminal wraps a row over several lines, so count rows by the number column. `env.sh` sets `COLUMNS=200`.

@@ -24,13 +24,15 @@ if lcpy scrape; then echo "accepted no option" >&2; exit 1; fi
 ```bash
 set -euo pipefail
 . "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
-lcpy scrape -n 198
+cd "$RUN/practice"
+lcpy scrape -n 198 >by_number.json
+python -c 'import json; p = json.load(open("by_number.json")); print(p["number"], p["title"], p["difficulty"])' | tee by_number.txt
+grep -qx "198 House Robber Medium" by_number.txt
 ```
 
-Pass: the first block exits 0 and prints `198 House Robber Medium`. The second block prints the same problem.
+Pass: both blocks exit 0 and print `198 House Robber Medium`.
 
 ## Gotchas
 
-- Known defect: `lcpy scrape -n <number>` prints `Error: Problem number <number> not found` for nearly every number, since LeetCode answers its lookup with 403. Report the second block as failed until a fix lands, then drop this line.
 - This drive calls leetcode.com, so run it once per sweep. When the lookup by slug fails too, LeetCode may be refusing the client: say so in the report, and retry once later.
 - Slugs here use hyphens (`two-sum`), as on LeetCode. `lcpy gen -s` takes underscores (`two_sum`).

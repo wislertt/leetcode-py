@@ -9,10 +9,10 @@ One file per feature. `drive` means run the file's recipe, `tests` means `packag
 |                                       | The lowest supported Python                                   | drive                                                                       |
 |                                       | Linux and Windows                                             | not covered: needs those hosts; CI runs the tests on Linux                  |
 | [lcpy gen](lcpy-gen.md)               | By number, slug and tag, with `-d`, `-o` and `--force`        | drive                                                                       |
-|                                       | Unknown number, slug and tag                                  | drive                                                                       |
+|                                       | Unknown number, slug, tag and difficulty                      | drive                                                                       |
 |                                       | `--all`                                                       | not covered here: `test-reproducibility.yml` generates every problem in CI  |
 | [lcpy list](lcpy-list.md)             | All problems, by tag, by difficulty                           | drive                                                                       |
-| [lcpy scrape](lcpy-scrape.md)         | By slug and by number                                         | drive (by number is a known defect)                                         |
+| [lcpy scrape](lcpy-scrape.md)         | By slug and by number                                         | drive                                                                       |
 | [Practice a problem](practice.md)     | Red tests, a solution, green tests                            | drive                                                                       |
 |                                       | The notebook, run from top to bottom                          | drive                                                                       |
 | [Data structures](data-structures.md) | Conversion, equality and cycles                               | tests                                                                       |

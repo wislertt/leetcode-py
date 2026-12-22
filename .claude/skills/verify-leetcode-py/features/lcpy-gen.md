@@ -3,7 +3,7 @@
 ## Sub-features
 
 - `-n` and `-s`, each once or repeated; `-t`, with or without `-d`; `-o`; `--force`; `--no-check`.
-- An existing problem, and an unknown number, slug or tag.
+- An existing problem, and an unknown number, slug, tag or difficulty.
 
 ## How to get to it (user POV)
 
@@ -17,7 +17,8 @@ set -euo pipefail
 rm -rf "$RUN/practice/gen"
 mkdir "$RUN/practice/gen"
 cd "$RUN/practice/gen"
-lcpy gen -n 1
+lcpy gen -n 1 2>&1 | tee gen.txt
+if grep -i warning gen.txt; then echo "the ruff and ty pass warns" >&2; exit 1; fi
 ls -A two_sum
 lcpy gen -n 125 -n 206 -o many
 lcpy gen -s invert_binary_tree -s clone_graph -o many
@@ -51,7 +52,9 @@ set -euo pipefail
 mkdir -p "$RUN/practice/gen"
 cd "$RUN/practice/gen"
 rm -rf nc250
-lcpy gen -t neetcode-250 --no-check -o nc250
+lcpy gen -t neetcode-250 --no-check -o nc250 >nc250.txt
+tail -1 nc250.txt
+grep -q "^Completed: 250 successful, 0 failed" nc250.txt
 ```
 
 ```bash
@@ -59,7 +62,9 @@ set -euo pipefail
 . "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
 mkdir -p "$RUN/practice/gen"
 cd "$RUN/practice/gen"
-if lcpy gen -t grind-75 -d NoSuchDifficulty -o bad; then exit 1; fi
+if lcpy gen -t grind-75 -d NoSuchDifficulty -o bad 2>error.txt; then echo "accepted a bad difficulty" >&2; exit 1; fi
+grep "^Error: Unknown difficulty 'NoSuchDifficulty'" error.txt
+test ! -e bad
 ```
 
 ```bash
@@ -78,8 +83,5 @@ Pass: every block exits 0.
 
 ## Gotchas
 
-- Known defects: the last three blocks fail. Report each as failed until its fix lands, then drop its line here.
-    - `-t neetcode-250` ends with `250 successful, 1 failed` and exit 1: `tags.json5` lists `remove_duplicates_from_sorted_array` twice under that tag.
-    - An unknown difficulty generates nothing and exits 0.
-    - After a `pip install`, a new problem folder holds a `__pycache__`: `pip` compiles the template's `__init__.py`, and `lcpy gen` copies the result. `uv` does not compile, so it does not show there.
-- Without `--no-check`, each run ends with a ruff and ty pass. ty may report imports it cannot resolve; the exit code stays 0.
+- The `__pycache__` check needs the `pip` install that `prepare` makes: `pip` compiles the template's `__init__.py`, and `uv` does not.
+- Without `--no-check`, each run ends with a ruff and ty pass. The exit code stays 0 when that pass finds something, so read its output.
