@@ -1,5 +1,6 @@
 import re
 
+import pytest
 from typer.testing import CliRunner
 
 from leetcode_py.cli.main import app
@@ -44,6 +45,29 @@ def test_list_invalid_tag():
     result = runner.invoke(app, ["list", "-t", "nonexistent-tag"])
     assert result.exit_code == 1
     assert "No problems found with tag 'nonexistent-tag'" in result.stderr
+
+
+def test_list_unknown_difficulty():
+    result = runner.invoke(app, ["list", "-d", "Nope"])
+    assert result.exit_code == 1
+    assert "Unknown difficulty 'Nope'. Valid values: Easy, Medium, Hard" in result.stderr
+
+
+def test_list_completion_skips_difficulty_check():
+    result = runner.invoke(
+        app,
+        prog_name="lcpy",
+        env={"_LCPY_COMPLETE": "complete_zsh", "_TYPER_COMPLETE_ARGS": "lcpy list -d x -"},
+    )
+    assert "--tag" in result.stdout
+    assert result.stderr == ""
+
+
+@pytest.mark.parametrize("difficulty", ["Easy", "easy", "EASY", ""])
+def test_list_accepted_difficulty_spellings(difficulty):
+    result = runner.invoke(app, ["list", "-t", "grind-75", "-d", difficulty])
+    assert result.exit_code == 0
+    assert "Two Sum" in result.stdout
 
 
 def test_list_combined_filters():

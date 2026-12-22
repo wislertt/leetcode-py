@@ -1,3 +1,6 @@
+from collections import Counter
+
+import json5
 import pytest
 
 from leetcode_py.cli.utils.problem_finder import (
@@ -7,6 +10,7 @@ from leetcode_py.cli.utils.problem_finder import (
     get_all_problems,
     get_tags_for_problem,
 )
+from leetcode_py.cli.utils.resources import get_tags_path
 
 
 def test_find_problem_by_number():
@@ -34,6 +38,15 @@ def test_find_problems_by_tag():
     result = find_problems_by_tag("grind-75")
     assert isinstance(result, list)
     assert len(result) > 10  # Should have many problems
+
+
+def test_no_tag_lists_a_problem_twice():
+    tags = json5.loads(get_tags_path().read_text())
+    repeated = {
+        tag: [problem for problem, count in Counter(find_problems_by_tag(tag)).items() if count > 1]
+        for tag in tags
+    }
+    assert {tag: problems for tag, problems in repeated.items() if problems} == {}
 
 
 def test_find_problems_by_tag_not_found():

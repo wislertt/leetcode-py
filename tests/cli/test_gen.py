@@ -129,6 +129,22 @@ def test_gen_invalid_inputs(args, expected_error):
     assert expected_error in result.stderr
 
 
+def test_gen_unknown_difficulty(tmp_path):
+    result = runner.invoke(app, ["gen", "-t", "grind-75", "-d", "Nope", "-o", str(tmp_path)])
+    assert result.exit_code == 1
+    assert "Unknown difficulty 'Nope'. Valid values: Easy, Medium, Hard" in result.stderr
+    assert list(tmp_path.iterdir()) == []
+
+
+@pytest.mark.parametrize("difficulty", ["Easy", "easy", "EASY", ""])
+def test_gen_accepted_difficulty_spellings(difficulty, tmp_path):
+    result = runner.invoke(
+        app, ["gen", "-n", "1", "-d", difficulty, "-o", str(tmp_path), "--no-check"]
+    )
+    assert result.exit_code == 0
+    assert (tmp_path / "two_sum").is_dir()
+
+
 def test_gen_existing_problem_without_force():
     with tempfile.TemporaryDirectory() as temp_dir:
         # First generation should succeed
