@@ -31,7 +31,7 @@ if b p-test -p two_sum; then echo "the stub passes" >&2; exit 1; fi
 b nb-to-py
 b lint --no-tiers --include oxfmt --include ruff-format --include ruff-check
 git diff --stat leetcode
-git checkout -- leetcode
+git checkout -- leetcode docs/site
 b p-test -p two_sum
 if b p-test -p no_such_problem; then echo "accepted a bad name" >&2; exit 1; fi
 ```
@@ -57,6 +57,7 @@ Pass: every block exits 0. In the first, `git status` prints nothing before the 
 
 ## Gotchas
 
+- The format step of the first block also rewrites about 1,500 generated pages in `docs/site/`: oxfmt does not ignore them. A full `bake lint` generates them again after oxfmt, but this step leaves the generators out, since they would copy the `two_sum` stub into the docs. The block's `git checkout` restores the pages.
 - `p-gen` leaves `README.md` with other blank lines than the committed file. The formatters of `bake lint` remove the difference, as the commit hook does.
 - The last block takes several minutes, since it generates and lints every problem.
 - Inside `$RUN/src`, `lcpy` runs from the checkout's code, not the wheel. `lcpy-gen.md` covers the wheel.

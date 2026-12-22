@@ -59,13 +59,14 @@ Run each block with this capture command, with the feature's name in `feature`:
 set -euo pipefail
 . "$(git rev-parse --git-dir)/verify-leetcode-py.sh"
 feature=lcpy-list
-cat >"$RUN/evidence/block.sh" <<'BLOCK'
+evidence=$RUN/evidence
+cat >"$evidence/block.sh" <<'BLOCK'
 <the block>
 BLOCK
 code=0
-bash -v "$RUN/evidence/block.sh" </dev/null >>"$RUN/evidence/$feature.log" 2>&1 || code=$?
-echo "exit $code" >>"$RUN/evidence/$feature.log"
-cat "$RUN/evidence/$feature.log"
+bash -v "$evidence/block.sh" </dev/null >>"$evidence/$feature.log" 2>&1 || code=$?
+echo "exit $code" >>"$evidence/$feature.log"
+cat "$evidence/$feature.log"
 exit "$code"
 ```
 
@@ -76,7 +77,7 @@ exit "$code"
 
 ## Cleanup
 
-Check that the evidence copy exists, then remove the run folder:
+Check that the evidence copy exists, then remove the run folder. This block deletes `$RUN/evidence`, so in the capture command set `evidence` to the absolute path of the copy:
 
 ```bash
 set -euo pipefail
@@ -101,7 +102,8 @@ End the run with one bullet for the PR body, in this form and nothing more; a re
 - The repo's tests, in CI on every PR (`ci.yml`):
     - Against the checkout: `test.yml` on Linux, `test-reproducibility.yml` on Linux, macOS and Windows, and the unit tests on macOS and Windows (`test-cross-platform`).
     - Against a built wheel: the end-to-end test on Linux, macOS and Windows (`test-cross-platform`).
-    - Against LeetCode: `live-scrape`, the one check that is not required to pass.
+    - Against LeetCode: `live-scrape`.
+- GitHub makes no check pass before a merge to `main`: `gh api repos/wislertt/leetcode-py/rules/branches/main` lists no `required_status_checks` rule, and neither does `.github/settings.yml`. The maintainer waits for every check anyway, `semantic-pull-request` included, except that a `live-scrape` failure is judged by its message, as `CONTRIBUTING.md` says.
 - Every feature, before each merge to `main`: `cd.yml` runs semantic-release there and publishes to PyPI.
 - A feature's map entry is updated inside the PR that changes the feature.
 
