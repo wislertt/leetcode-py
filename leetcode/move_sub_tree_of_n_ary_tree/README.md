@@ -78,3 +78,5 @@ Explanation: This example follows case 1 because node q is in the sub-tree of no
 - `p != null`
 - `q != null`
 - `p` and `q` are two different nodes (i.e. `p != q`).
+
+**Note:** In this repository, when `q` is in the sub-tree of `p`, the expected result puts `q` in the former position of `p` among the children of its parent.

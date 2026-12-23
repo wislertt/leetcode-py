@@ -1,0 +1,2 @@
+- **Automated checks**: a review of batch 2 (1487 to 1575) found wrong complexity comments in `leetcode/get_the_maximum_score/solution.py` (space) and `leetcode/number_of_ways_to_reorder_array_to_get_same_bst/solution.py` (time); nothing checks them.
+- **Read**: `AGENTS.md`, `CODING_STANDARDS.md`, `CONTRIBUTING.md`, `docs/agents/debrief.md`

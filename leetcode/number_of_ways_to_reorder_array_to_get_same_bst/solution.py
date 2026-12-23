@@ -1,5 +1,5 @@
 class Solution:
-    # Time: O(n * alpha(n) + log m), m is the modulus
+    # Time: O(n log n + log m), m is the modulus
     # Space: O(n)
     def num_of_ways(self, nums: list[int]) -> int:
         mod = 1_000_000_007

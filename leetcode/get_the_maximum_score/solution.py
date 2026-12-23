@@ -1,3 +1,6 @@
+from itertools import islice
+
+
 class Solution:
     # Time: O(n + m)
     # Space: O(1)
@@ -16,6 +19,6 @@ class Solution:
                 i += 1
                 j += 1
         # at most one of the two tails is non-empty
-        sum1 += sum(nums1[i:])
-        sum2 += sum(nums2[j:])
+        sum1 += sum(islice(nums1, i, None))
+        sum2 += sum(islice(nums2, j, None))
         return max(sum1, sum2) % 1_000_000_007

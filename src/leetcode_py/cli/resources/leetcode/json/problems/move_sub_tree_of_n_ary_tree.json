@@ -26,7 +26,7 @@
         ]
     },
     "readme_constraints": "- The total number of nodes is between `[2, 1000]`.\n- Each node has a **unique** value.\n- `p != null`\n- `q != null`\n- `p` and `q` are two different nodes (i.e. `p != q`).",
-    "readme_additional": "",
+    "readme_additional": "**Note:** In this repository, when `q` is in the sub-tree of `p`, the expected result puts `q` in the former position of `p` among the children of its parent.",
     "helpers_imports": "from collections import deque\nfrom .solution import NaryNode",
     "helpers_content": "def _nary_from_list(vals: list[int | None]) -> dict[int, NaryNode]:\n    \"\"\"Build an n-ary tree from level-order form and return its nodes by value, root first.\"\"\"\n    root_val = vals[0]\n    assert root_val is not None\n    root = NaryNode(root_val)\n    nodes = {root_val: root}\n    queue = deque([root])\n    node = root\n    for val in vals[1:]:\n        if val is None:\n            node = queue.popleft()\n        else:\n            child = NaryNode(val)\n            nodes[val] = child\n            node.children.append(child)\n            queue.append(child)\n    return nodes\n\n\ndef _nary_to_list(root: NaryNode) -> list[int | None]:\n    out: list[int | None] = [root.val, None]\n    queue = deque([root])\n    seen = {root.val}\n    while queue:\n        node = queue.popleft()\n        for child in node.children:\n            assert child.val not in seen, \"the result is not a tree\"\n            seen.add(child.val)\n            out.append(child.val)\n            queue.append(child)\n        out.append(None)\n    while out[-1] is None:\n        out.pop()\n    return out",
     "helpers_run_name": "move_sub_tree",
