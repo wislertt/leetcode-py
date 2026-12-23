@@ -24,7 +24,7 @@ Read each file in a call of its own, because the output of one call can be cut o
 1. Write `src/leetcode_py/cli/resources/leetcode/json/problems/<name>.json` with a Python script, by "Test Cases Format" and "Verified expected values" in problem-creation. Include the statement's official examples among the test cases, unless you report why not. `_tags` is `{ "list": $tags }`. Leave `tags.json5` alone, because the orchestrator inserts the tag.
 2. Run `bake p-gen -p <name>`. Fix the JSON, not the generated files, until it is clean. When the folder already exists, skip this: step 4 regenerates it and keeps its solution, while `-f` here would replace that solution with a stub.
 3. Implement one optimal solution in the generated class in `solution.py`.
-4. Run the QA chain in step 2 of test-quality-assurance, with two changes. Everything must pass, tests included.
+4. Run the QA chain in step 2 of test-quality-assurance, with three changes. Everything must pass, tests included.
     - In place of `bake lint`, run these:
 
         ```bash
@@ -35,6 +35,15 @@ Read each file in a call of its own, because the output of one call can be cut o
         ```
 
         When the first one refuses a type name, reword the text. If no other word fits, leave the script as it is, report FAIL and name the type under `facts`.
+
+    - Send the output of `bake p-test` to a file, because it prints several lines for each case. This prints the totals of a pass, or the end of a failure, and the file holds the rest:
+
+        ```bash
+        if bake p-test -p <name> > .scratch/batch/<name>_test.log 2>&1
+        then grep -E '[0-9]+ passed' .scratch/batch/<name>_test.log
+        else tail -60 .scratch/batch/<name>_test.log
+        fi
+        ```
 
     - Leave the `_backup` folder of its last step where it is, because step 6 here clears it. Remove it yourself only to run the chain again, once `solution.py` holds your solution.
 
