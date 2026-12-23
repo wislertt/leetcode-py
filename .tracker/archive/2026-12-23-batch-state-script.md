@@ -1,0 +1,4 @@
+- **Repeated work**: `scripts/problem_creation/batch.py` now does the state steps of a batch that `.agents/skills/batch-problem-creation/SKILL.md` had as shell blocks: claim, manifest, spawn, finish, skip, stage, summary and abandon. `tests/repo/test_batch.py` covers them.
+- **Navigation**: `scripts/gen_catalog.py` also writes the problem count into `README.md`, `docs/site/index.mdx` and `docs/site/getting-started/why-leetcode-py.mdx`. `COUNT_FILES` in `batch.py` repeats that list, because scripts in `scripts/problem_creation/` cannot import from `scripts/`.
+- **Automated checks**: nothing fails when `COUNT_FILES` in `batch.py` and in `scripts/gen_catalog.py` differ.
+- **Read**: `CODING_STANDARDS.md`, `docs/agents/debrief.md`, `docs/agents/pstack/comment-sicko.md`
