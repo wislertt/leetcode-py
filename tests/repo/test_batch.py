@@ -2,6 +2,7 @@ import io
 import json
 import multiprocessing
 import os
+import runpy
 import shutil
 import subprocess
 from collections.abc import Callable
@@ -59,7 +60,23 @@ def _start(run: Run, count: int = 1, existing: tuple[int, ...] = ()) -> None:
 
 
 def _spawn(run: Run, number: int) -> str:
-    return run("spawn", number).split("attempt=")[1].split()[0]
+    return _tokens(run("spawn", number))[0]
+
+
+def _tokens(pointers: str) -> list[str]:
+    return [pointer.split()[-1] for pointer in pointers.splitlines()]
+
+
+def _finish(run: Run, token: str, result: str, facts: str = "none") -> str:
+    if result != "LOST":
+        _write_report(token, result, facts)
+    return run("finish", token, result)
+
+
+def _write_report(token: str, result: str, facts: str = "none") -> Path:
+    report = Path(f".scratch/batch/reports/{token}.md")
+    report.write_text(f"- status: {result}\n- facts: {facts}\n", encoding="utf-8")
+    return report
 
 
 def _write(number: int, solution: str = "new", folder: str | None = None) -> Path:
@@ -103,7 +120,7 @@ def test_a_resume_accepts_the_uncommitted_files_of_its_batch(run: Run) -> None:
     _start(run, 2)
     token = _spawn(run, 7)
     _write(7)
-    run("finish", token, "PASS")
+    _finish(run, token, "PASS")
 
     run("claim", "--resume")
 
@@ -169,7 +186,7 @@ def test_a_passed_problem_leaves_the_queue(run: Run) -> None:
     token = _spawn(run, 7)
     _write(7)
 
-    run("finish", token, "PASS")
+    _finish(run, token, "PASS")
 
     assert _states(run) == {7: "done", 8: "waiting"}
 
@@ -183,10 +200,10 @@ def test_a_late_worker_neither_ends_nor_counts_as_the_newer_attempt(run: Run) ->
 
     for result in ("FAIL", "PASS"):
         with pytest.raises(SystemExit, match="newer attempt"):
-            run("finish", late, result)
+            _finish(run, late, result)
         assert _states(run) == {7: "running"}
 
-    run("finish", retry, "PASS")
+    _finish(run, retry, "PASS")
     assert _states(run) == {7: "done"}
 
 
@@ -202,7 +219,9 @@ def test_a_retry_clears_the_backup_and_keeps_the_newest_solution(
     backup = _write(7, "old", folder="problem_7_backup")
     run("finish", token, "LOST")
 
-    assert "left=problem_7" in run("spawn", 7)
+    retry = _spawn(run, 7)
+
+    assert "Left by an earlier attempt: problem_7." in run("start", retry)
 
     assert not backup.exists()
     assert (folder / "solution.py").read_text(encoding="utf-8") == kept
@@ -216,7 +235,7 @@ def test_a_pass_clears_the_backup_of_its_own_worker(run: Run) -> None:
     folder = _write(7, STUB)
     backup = _write(7, "solved", folder="problem_7_backup")
 
-    run("finish", token, "PASS")
+    _finish(run, token, "PASS")
 
     assert not backup.exists()
     assert (folder / "solution.py").read_text(encoding="utf-8") == "solved"
@@ -231,7 +250,7 @@ def test_a_late_worker_leaves_the_backup_of_the_newer_attempt(run: Run) -> None:
     backup = _write(7, "solved", folder="problem_7_backup")
 
     with pytest.raises(SystemExit):
-        run("finish", late, "PASS")
+        _finish(run, late, "PASS")
 
     assert backup.exists()
 
@@ -239,7 +258,7 @@ def test_a_late_worker_leaves_the_backup_of_the_newer_attempt(run: Run) -> None:
 def test_a_number_given_twice_starts_one_attempt(run: Run) -> None:
     _start(run, 2)
 
-    assert run("spawn", 7, 7, 8).count("attempt=") == 2
+    assert len(_tokens(run("spawn", 7, 7, 8))) == 2
 
 
 def test_a_lost_worker_is_no_failure(run: Run) -> None:
@@ -247,7 +266,7 @@ def test_a_lost_worker_is_no_failure(run: Run) -> None:
     run("finish", _spawn(run, 7), "LOST")
     assert "failed 0 times: 7" in run("status")
 
-    run("finish", _spawn(run, 7), "FAIL")
+    _finish(run, _spawn(run, 7), "FAIL")
     assert "failed 1 times: 7" in run("status")
 
 
@@ -269,7 +288,7 @@ def test_a_pass_needs_a_finished_problem(run: Run, missing: str) -> None:
     (PROBLEMS / "problem_7.json" if missing == "json" else folder / missing).unlink()
 
     with pytest.raises(SystemExit):
-        run("finish", token, "PASS")
+        _finish(run, token, "PASS")
 
     assert _states(run) == {7: "running"}
 
@@ -284,7 +303,7 @@ def test_a_pass_records_the_folder_name_when_it_differs_from_the_slug(
     token = _spawn(run, 7)
     _write(7)
 
-    run("finish", token, "PASS")
+    _finish(run, token, "PASS")
 
     assert run("status", "--list").split() == ["7", "none", "new", "done", "problem_7"]
 
@@ -319,7 +338,7 @@ def test_a_skip_removes_only_what_the_batch_made_for_that_problem(run: Run) -> N
     with pytest.raises(SystemExit, match="LOST"):
         run("skip", 7)
     for token in tokens:
-        run("finish", token, "FAIL")
+        _finish(run, token, "FAIL")
 
     run("skip", 7)
 
@@ -337,7 +356,7 @@ def test_a_skip_removes_only_what_the_batch_made_for_that_problem(run: Run) -> N
 def test_a_skip_keeps_a_problem_that_predates_the_batch(run: Run, spawned: bool) -> None:
     _start(run, existing=(7,))
     if spawned:
-        run("finish", _spawn(run, 7), "FAIL")
+        _finish(run, _spawn(run, 7), "FAIL")
 
     run("skip", 7)
 
@@ -351,7 +370,7 @@ def _start_mixed_batch(run: Run, monkeypatch: pytest.MonkeyPatch) -> None:
     for number, result in ((7, "FAIL"), (7, "PASS"), (8, "FAIL"), (9, "FAIL"), (10, "FAIL")):
         token = _spawn(run, number)
         _write(number)
-        run("finish", token, result)
+        _finish(run, token, result)
     _track(Path("leetcode/problem_9"), PROBLEMS / "problem_9.json")
 
 
@@ -435,7 +454,7 @@ def test_a_stage_leaves_the_edits_of_a_contributor_alone(run: Run) -> None:
     token = _spawn(run, 7)
     _write(7)
     _write_page(7)
-    run("finish", token, "PASS")
+    _finish(run, token, "PASS")
     run("skip", 8)
     _write(99)
     _write_page(99)
@@ -469,7 +488,7 @@ def test_a_stage_needs_every_problem_finished_and_solved(run: Run) -> None:
             run("stage")
         token = _spawn(run, number)
         _write(number)
-        run("finish", token, "PASS")
+        _finish(run, token, "PASS")
     _write(7, STUB)
 
     with pytest.raises(SystemExit, match="stub"):
@@ -490,9 +509,11 @@ def _run_timed_batch(run: Run, monkeypatch: pytest.MonkeyPatch) -> None:
     for start, number, result in timeline:
         monkeypatch.setattr("time.time", lambda start=start: 1_000_000 + start)
         token = _spawn(run, number)
+        monkeypatch.setattr("time.time", lambda start=start: 1_000_060 + start)
+        run("start", token)
         _write(number)
         monkeypatch.setattr("time.time", lambda start=start: 1_000_600 + start)
-        run("finish", token, result)
+        _finish(run, token, result)
     run("skip", 9)
 
 
@@ -522,11 +543,11 @@ def test_a_summary_lists_the_attempts_as_tsv(run: Run, monkeypatch: pytest.Monke
     _run_timed_batch(run, monkeypatch)
 
     assert run("summary", "--tsv").splitlines() == [
-        "number\tattempt\tstart\tend\tresult",
-        "7\t1\t1000000\t1000600\tPASS",
-        "8\t1\t1000000\t1000600\tLOST",
-        "8\t2\t1000600\t1001200\tPASS",
-        "9\t1\t1001200\t1001800\tFAIL",
+        "number\tattempt\tspawned\tstart\tend\tresult",
+        "7\t1\t1000000\t1000060\t1000600\tPASS",
+        "8\t1\t1000000\t1000060\t1000600\tLOST",
+        "8\t2\t1000600\t1000660\t1001200\tPASS",
+        "9\t1\t1001200\t1001260\t1001800\tFAIL",
     ]
 
 
@@ -547,6 +568,7 @@ def test_workers_that_finish_at_the_same_moment_all_count(
     for number in numbers:
         token = _spawn(run, number)
         _write(number)
+        _write_report(token, "PASS")
         workers.append(context.Process(target=_finish_at_once, args=(barrier, token)))
     for worker in workers:
         worker.start()
@@ -563,7 +585,7 @@ def test_a_batch_ends_with_its_passed_problems_staged_and_no_state(run: Run) -> 
     run("skip", 8)
     token = _spawn(run, 7)
     _write(7)
-    run("finish", token, "PASS")
+    _finish(run, token, "PASS")
     assert "passed: 1, skipped: 1" in run("summary")
 
     run("stage")
@@ -583,7 +605,7 @@ def test_an_abandon_keeps_passed_problems_that_were_never_staged(run: Run) -> No
     _start(run)
     token = _spawn(run, 7)
     _write(7)
-    run("finish", token, "PASS")
+    _finish(run, token, "PASS")
 
     run("abandon", "--yes")
 
@@ -594,11 +616,179 @@ def test_an_abandon_keeps_a_passed_problem_that_another_worker_wrote_into(run: R
     _start(run, 2)
     passed, failed = _spawn(run, 7), _spawn(run, 8)
     _write(7)
-    run("finish", passed, "PASS")
+    _finish(run, passed, "PASS")
     statement = PROBLEMS / "problem_7.json"
     statement.write_text(json.dumps({"problem_number": "8"}), encoding="utf-8")
-    run("finish", failed, "FAIL")
+    _finish(run, failed, "FAIL")
 
     run("abandon", "--yes")
 
     assert _files() == {"problem_7", "problem_7.json"}
+
+
+def test_a_pointer_leads_to_a_prompt_with_nothing_left_to_fill(
+    run: Run, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    picks = [
+        {"problem_number": 7, "problem_name": None, "tag_name": "none", "source": "new"},
+        {"problem_number": 8, "problem_name": None, "tag_name": "blind-75", "source": "tag"},
+    ]
+    monkeypatch.setattr(batch, "get_next_problems", lambda _count: picks)
+    _start(run, 2)
+    worktree = Path.cwd().as_posix()
+
+    pointers = run("spawn", 7, 8).splitlines()
+
+    assert all(f'--directory "{worktree}"' in pointer for pointer in pointers)
+    untagged, tagged = (run("start", token) for token in _tokens("\n".join(pointers)))
+    assert '`_tags` is `{ "list": [] }`' in untagged
+    assert '`_tags` is `{ "list": ["blind-75"] }`' in tagged
+    for prompt in (untagged, tagged):
+        assert worktree in prompt
+        assert "$" not in prompt
+
+
+def test_a_retry_gets_the_newest_report_of_the_attempts_before(run: Run) -> None:
+    _start(run)
+    first = _spawn(run, 7)
+    assert "the sum overflows" not in run("start", first)
+    _finish(run, first, "FAIL", facts="the sum overflows, $5 and {x}")
+    run("finish", _spawn(run, 7), "LOST")
+
+    assert "the sum overflows, $5 and {x}" in run("start", _spawn(run, 7))
+
+
+def test_the_clock_starts_once_when_the_agent_does(
+    run: Run, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _start(run)
+    monkeypatch.setattr("time.time", lambda: 1000)
+    token = _spawn(run, 7)
+    assert "not started" in run("status")
+
+    for now in (1060, 1120):
+        monkeypatch.setattr("time.time", lambda now=now: now)
+        assert token in run("start", token)
+
+    assert "not started" not in run("status")
+    assert run("summary", "--tsv").splitlines()[1] == "7\t1\t1000\t1060\t\tRUNNING"
+
+
+def test_a_lost_attempt_cannot_start(run: Run) -> None:
+    _start(run)
+    late = _spawn(run, 7)
+    run("claim", "--resume")
+
+    with pytest.raises(SystemExit, match="already LOST"):
+        run("start", late)
+    _spawn(run, 7)
+    with pytest.raises(SystemExit, match="newer attempt"):
+        run("start", late)
+
+
+@pytest.mark.parametrize("result", ["PASS", "FAIL"])
+@pytest.mark.parametrize("report", [None, "", "- facts: none", "- status: {}", "- status: LOST"])
+def test_a_result_needs_a_report_that_agrees_with_it(
+    run: Run, result: str, report: str | None
+) -> None:
+    _start(run)
+    token = _spawn(run, 7)
+    _write(7)
+    path = _write_report(token, result)
+    if report is None:
+        path.unlink()
+    else:
+        path.write_text(report.format(result), encoding="utf-8")
+
+    with pytest.raises(SystemExit, match=path.name):
+        run("finish", token, result)
+
+    assert _states(run) == {7: "running"}
+
+
+def test_the_facts_of_every_attempt_survive_a_resume(run: Run) -> None:
+    _start(run, 3)
+    _finish(run, _spawn(run, 7), "FAIL", facts="a.md is wrong,\n  on two lines")
+    for number, facts in ((7, "b.md is missing"), (8, '"none"')):
+        token = _spawn(run, number)
+        _write(number)
+        _finish(run, token, "PASS", facts=facts)
+    stopped = _spawn(run, 9)
+    _write_report(stopped, "PASS", facts="c.md is old")
+    assert f"{stopped} not started, spawned 0 min ago, report written" in run("status")
+    run("claim", "--resume")
+
+    assert run("facts").splitlines() == [
+        "#7 attempt 1: a.md is wrong,",
+        "  on two lines",
+        "#7 attempt 2: b.md is missing",
+        "#9 attempt 1: c.md is old",
+    ]
+
+
+def test_a_resume_names_the_command_for_an_attempt_that_only_lacked_its_finish(run: Run) -> None:
+    _start(run, 2)
+    token = _spawn(run, 7)
+    _spawn(run, 8)
+    _write(7)
+    _write_report(token, "PASS")
+
+    shown = run("claim", "--resume")
+
+    assert [line for line in shown.splitlines() if "finish" in line] == [
+        f"{token} left a finished report: run `finish {token} PASS` before you spawn #7 again"
+    ]
+    run("finish", token, "PASS")
+    assert _states(run) == {7: "done", 8: "waiting"}
+
+
+def _leave_a_backup_in_an_existing_problem(run: Run) -> tuple[str, Path, Path]:
+    """Stop where a worker has put a stub over the old solution and not yet restored it."""
+    _start(run, existing=(7,))
+    token = _spawn(run, 7)
+    backup = _write(7, "old", folder="problem_7_backup")
+    return token, _write(7, STUB) / "solution.py", backup
+
+
+@pytest.mark.parametrize("ending", ["PASS", "FAIL", "retry", "skip", "abandon"])
+def test_an_existing_problem_gets_its_solution_back_from_the_backup(run: Run, ending: str) -> None:
+    token, solution, backup = _leave_a_backup_in_an_existing_problem(run)
+
+    if ending in ("PASS", "FAIL"):
+        _finish(run, token, ending)
+    else:
+        run("finish", token, "LOST")
+        run(*{"retry": ("spawn", 7), "skip": ("skip", 7)}.get(ending, ("abandon", "--yes")))
+
+    assert not backup.exists()
+    assert solution.read_text(encoding="utf-8") == "old"
+
+
+def test_a_stage_clears_the_backup_a_lost_worker_left_after_the_pass(run: Run) -> None:
+    token, solution, backup = _leave_a_backup_in_an_existing_problem(run)
+    _finish(run, token, "PASS")
+    _write(7, "old", folder="problem_7_backup")
+    _write(7, STUB)
+
+    run("stage")
+
+    assert not backup.exists()
+    assert solution.read_text(encoding="utf-8") == "old"
+
+
+def test_a_backup_older_than_the_batch_stays(run: Run) -> None:
+    run("claim")
+    _write(7)
+    backup = _write(7, "mine", folder="problem_7_backup")
+    run("manifest", 1)
+
+    _finish(run, _spawn(run, 7), "PASS")
+    run("stage")
+
+    assert (backup / "solution.py").read_text(encoding="utf-8") == "mine"
+
+
+def test_the_batch_and_the_catalog_count_problems_in_the_same_files() -> None:
+    script = Path(batch.__file__).parents[1] / "gen_catalog.py"
+
+    assert set(batch.COUNT_FILES) == set(runpy.run_path(str(script))["COUNT_FILES"])

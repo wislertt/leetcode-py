@@ -17,8 +17,10 @@ import subprocess
 import sys
 import time
 from collections import Counter, defaultdict
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
+from string import Template
 
 from next_problem import FALLBACK_MAX_PROBLEM, get_next_problems
 
@@ -30,6 +32,9 @@ TARGET = BATCH / "target.json"
 ATTEMPTS = BATCH / "attempts"
 RESUMED = BATCH / "resumed"
 BACKUPS = BATCH / "backups"
+PROMPTS = BATCH / "prompts"
+REPORTS = BATCH / "reports"
+PROMPT = Path(__file__).parents[2] / ".agents/skills/batch-problem-creation/agent-prompt.md"
 
 PROBLEMS = Path("src/leetcode_py/cli/resources/leetcode/json/problems")
 FOLDERS = Path("leetcode")
@@ -38,6 +43,8 @@ CATALOG = Path("docs/site/catalog")
 COUNT_FILES = ("README.md", "docs/site/index.mdx", "docs/site/getting-started/why-leetcode-py.mdx")
 COUNT = re.compile(r"(?<=problem-count:start).*?(?=problem-count:end)", re.DOTALL)
 STUB = "# TODO: Implement"
+STATUS_LINE = re.compile(r"^\W*status\W+(PASS|FAIL)\b", re.MULTILINE)
+FACTS = re.compile(r"^\W*facts\b\W*?:[ *]*(.*)", re.MULTILINE | re.DOTALL)
 
 
 @dataclass
@@ -54,7 +61,8 @@ class Attempt:
     number: int
     index: int
     token: str
-    start: float
+    spawned: float
+    start: float | None = None
     end: float | None = None
     result: str = "RUNNING"
     name: str = ""
@@ -63,6 +71,23 @@ class Attempt:
     @property
     def path(self) -> Path:
         return _attempt_path(self.number, self.index)
+
+    @property
+    def prompt(self) -> Path:
+        return PROMPTS / f"{self.token}.md"
+
+    @property
+    def report(self) -> Path:
+        return REPORTS / f"{self.token}.md"
+
+    def read_report(self) -> str:
+        return self.report.read_text(encoding="utf-8") if self.report.exists() else ""
+
+    def reported_result(self) -> str | None:
+        """Return the result of a complete report, and None without one."""
+        text = self.read_report()
+        logged = STATUS_LINE.search(text)
+        return logged[1] if logged and FACTS.search(text) else None
 
 
 def _attempt_path(number: int, index: int) -> Path:
@@ -178,6 +203,13 @@ def _settle_backup(name: str) -> None:
     shutil.move(backup, BACKUPS / f"{name}-{time.time_ns()}")
 
 
+def _settle_backups(names: Iterable[str], existed: list[str]) -> None:
+    """Leave a backup that is older than the batch, because no worker made it."""
+    for name in names:
+        if _backup_of(name).name not in existed:
+            _settle_backup(name)
+
+
 def _defect(name: str) -> str | None:
     folder = FOLDERS / name
     if not re.fullmatch(r"[a-z][a-z0-9_]*", name):
@@ -243,10 +275,16 @@ def claim(resume: bool) -> None:
             status(full=False)
             sys.exit(f"BATCH EXISTS in {BATCH.resolve()}")
         RESUMED.touch()
-        for tries in _read_attempts().values():
-            if tries[-1].result == "RUNNING":
-                _write_result(tries[-1], "LOST")
+        stopped = [t[-1] for t in _read_attempts().values() if t[-1].result == "RUNNING"]
+        for attempt in stopped:
+            _write_result(attempt, "LOST")
         status(full=False)
+        for attempt in stopped:
+            if result := attempt.reported_result():
+                print(
+                    f"{attempt.token} left a finished report: run `finish {attempt.token} "
+                    f"{result}` before you spawn #{attempt.number} again"
+                )
         return
     if resume:
         BATCH.rmdir()
@@ -326,24 +364,64 @@ def spawn(numbers: list[int]) -> None:
         )
         if state != "waiting":
             sys.exit(f"#{number} is {state}, so nothing was spawned")
-    ATTEMPTS.mkdir(exist_ok=True)
+    for folder in (ATTEMPTS, PROMPTS, REPORTS):
+        folder.mkdir(exist_ok=True)
     by_number = _names_by_number()
     for number in numbers:
         problem, tries = problems[number], attempts[number]
         names = _names_of(problem, by_number)
-        existed = tries[0].existed if tries else sorted(names)
-        left = sorted(names - set(existed))
-        for name in left:
-            _settle_backup(name)
+        backups = {_backup_of(name).name for name in names if _backup_of(name).exists()}
+        existed = tries[0].existed if tries else sorted(names | backups)
+        _settle_backups(names, existed)
         index = len(tries) + 1
         token = f"{number}-{index}-{secrets.token_hex(3)}"
-        _write_attempt(Attempt(number, index, token, time.time(), existed=existed), new=True)
-        kind = "md" if problem.source == "unscrapable" else "json"
-        statement = (BATCH / f"scrape_{number}.{kind}").resolve()
+        attempt = Attempt(number, index, token, time.time(), existed=existed)
+        attempt.prompt.write_text(_fill_prompt(attempt, problem, names, tries), encoding="utf-8")
+        _write_attempt(attempt, new=True)
         print(
-            f"{number} attempt={token} tag={problem.tag} statement={statement} "
-            f"left={','.join(left) or 'none'}"
+            "Run this command and follow the prompt it prints: "
+            f'uv run --directory "{Path.cwd().as_posix()}" '
+            f"python scripts/problem_creation/batch.py start {token}"
         )
+
+
+def _fill_prompt(attempt: Attempt, problem: Problem, names: set[str], tries: list[Attempt]) -> str:
+    kind = "md" if problem.source == "unscrapable" else "json"
+    existed = names & set(attempt.existed)
+    reports = [text for tried in reversed(tries) if (text := tried.read_report().strip())]
+    return Template(PROMPT.read_text(encoding="utf-8")).substitute(
+        number=attempt.number,
+        token=attempt.token,
+        worktree=Path.cwd().as_posix(),
+        statement=(BATCH / f"scrape_{attempt.number}.{kind}").as_posix(),
+        tags=json.dumps([] if problem.tag == "none" else [problem.tag]),
+        existed=", ".join(sorted(existed)) or "none",
+        left=", ".join(sorted(names - existed)) or "none",
+        report=attempt.report.as_posix(),
+        earlier_report=reports[0] if reports else "none",
+    )
+
+
+def _newest_attempt(token: str) -> Attempt:
+    number, _, rest = token.partition("-")
+    path = ATTEMPTS / f"{number}-{rest.partition('-')[0]}.json"
+    attempt = Attempt(**json.loads(path.read_text(encoding="utf-8"))) if path.exists() else None
+    if attempt is None or attempt.token != token:
+        sys.exit(f"{token} is not an attempt of this batch, so nothing was logged")
+    if _attempt_path(attempt.number, attempt.index + 1).exists():
+        sys.exit(f"a newer attempt at #{number} replaced {token}: nothing was logged")
+    return attempt
+
+
+def start(token: str) -> None:
+    """Start the clock on the first call only, so an agent can print its prompt again."""
+    attempt = _newest_attempt(token)
+    if attempt.result != "RUNNING":
+        sys.exit(f"{token} is already {attempt.result}: stop here and change nothing")
+    if attempt.start is None:
+        attempt.start = time.time()
+        _write_attempt(attempt)
+    print(attempt.prompt.read_text(encoding="utf-8"))
 
 
 def _write_result(attempt: Attempt, result: str) -> None:
@@ -351,15 +429,16 @@ def _write_result(attempt: Attempt, result: str) -> None:
     _write_attempt(attempt)
 
 
+def _check_report(attempt: Attempt, result: str) -> None:
+    if attempt.reported_result() != result:
+        sys.exit(
+            f"{attempt.report.as_posix()} needs the lines `- status: {result}` and `- facts: ...`: "
+            f"write it, then log {result} again"
+        )
+
+
 def finish(token: str, result: str) -> None:
-    number, _, rest = token.partition("-")
-    index = rest.partition("-")[0]
-    path = ATTEMPTS / f"{number}-{index}.json"
-    attempt = Attempt(**json.loads(path.read_text(encoding="utf-8"))) if path.exists() else None
-    if attempt is None or attempt.token != token:
-        sys.exit(f"{token} is not an attempt of this batch, so nothing was logged")
-    if _attempt_path(attempt.number, attempt.index + 1).exists():
-        sys.exit(f"a newer attempt at #{number} replaced {token}: nothing was logged")
+    attempt = _newest_attempt(token)
     if attempt.result == result:
         print(f"{token} is already {result}")
         return
@@ -367,22 +446,30 @@ def finish(token: str, result: str) -> None:
         sys.exit(f"{token} is already {attempt.result}, so {result} was not logged")
     problem = _read_manifest()[0][attempt.number]
     if problem.skipped:
-        sys.exit(f"#{number} was skipped, so nothing was logged")
+        sys.exit(f"#{attempt.number} was skipped, so nothing was logged")
+    if result != "LOST":
+        _check_report(attempt, result)
     names = _names_of(problem, _names_by_number())
     if result == "PASS":
         # a problem the repo already had passes under its own name
         candidates = sorted(names - set(attempt.existed) or names)
         if len(candidates) != 1:
             found = ", ".join(candidates) or "nothing"
-            sys.exit(f"#{number} needs one JSON file and folder, found {found}: not logged")
+            sys.exit(f"#{attempt.number} needs one JSON file and folder, found {found}: not logged")
         attempt.name = candidates[0]
     if result != "LOST":
-        for name in names - set(attempt.existed):
-            _settle_backup(name)
+        _settle_backups(names, attempt.existed)
     if result == "PASS" and (defect := _defect(attempt.name)):
         sys.exit(f"{defect}: fix it, then log PASS again")
     _write_result(attempt, result)
     print(f"{token} {result}")
+
+
+def _restore_existing(chosen: list[Problem], attempts: dict[int, list[Attempt]]) -> None:
+    """Give a problem that is older than the batch its solution back from a worker's backup."""
+    for problem in chosen:
+        if tries := attempts[problem.number]:
+            _settle_backups(tries[0].existed, tries[0].existed)
 
 
 def skip(number: int) -> None:
@@ -392,6 +479,7 @@ def skip(number: int) -> None:
         sys.exit(f"#{number} is not in the manifest")
     problem = problems[number]
     _refuse_running([problem], attempts)
+    _restore_existing([problem], attempts)
     _remove(_made_by_batch([problem], attempts))
     if not problem.skipped:
         _record(f"SKIP {number}")
@@ -408,6 +496,7 @@ def abandon(confirmed: bool) -> None:
         print(*(f"would remove {path.as_posix()}" for path in [*paths, BATCH]), sep="\n")
         print("nothing was removed: run `abandon --yes` to do it")
         return
+    _restore_existing(unfinished, attempts)
     _remove(paths)
     # without its manifest, a half-removed state cannot make a passed problem look unfinished
     MANIFEST.unlink(missing_ok=True)
@@ -428,6 +517,7 @@ def stage() -> None:
     problems, _ = _read_manifest()
     attempts = _read_attempts()
     paths = [CATALOG]
+    _restore_existing(list(problems.values()), attempts)
     for number, problem in problems.items():
         state = _state(problem, attempts[number])
         if state == "skipped":
@@ -435,6 +525,7 @@ def stage() -> None:
         if state != "done":
             sys.exit(f"#{number} is {state}, so nothing was staged")
         name = attempts[number][-1].name
+        _settle_backups([name], attempts[number][-1].existed)
         if defect := _defect(name):
             sys.exit(f"{defect}, so nothing was staged")
         paths += [FOLDERS / name, PROBLEMS / f"{name}.json", _page_of(name)]
@@ -464,7 +555,10 @@ def status(full: bool) -> None:
     print(*(f"{state}: {count}" for state, count in counts.items()), sep=", ")
     for problem in by_state.get("running", []):
         attempt = attempts[problem.number][-1]
-        print(f"  {attempt.token} for {(time.time() - attempt.start) / 60:.0f} min")
+        since = attempt.start or attempt.spawned
+        minutes = f"{(time.time() - since) / 60:.0f} min"
+        line = f"for {minutes}" if attempt.start else f"not started, spawned {minutes} ago"
+        print(f"  {attempt.token} {line}{', report written' if attempt.reported_result() else ''}")
     waiting: dict[int, list[int]] = {}
     for problem in by_state.get("waiting", []):
         fails = sum(attempt.result == "FAIL" for attempt in attempts[problem.number])
@@ -478,10 +572,10 @@ def summary(tsv: bool) -> None:
     attempts = _read_attempts()
     rows = [attempt for _, tries in sorted(attempts.items()) for attempt in tries]
     if tsv:
-        print("number", "attempt", "start", "end", "result", sep="\t")
+        print("number", "attempt", "spawned", "start", "end", "result", sep="\t")
         for row in rows:
-            end = "" if row.end is None else round(row.end)
-            print(row.number, row.index, round(row.start), end, row.result, sep="\t")
+            times = ["" if at is None else round(at) for at in (row.spawned, row.start, row.end)]
+            print(row.number, row.index, *times, row.result, sep="\t")
         return
     states = Counter(_state(problem, attempts[number]) for number, problem in problems.items())
     results = Counter(row.result for row in rows)
@@ -490,7 +584,7 @@ def summary(tsv: bool) -> None:
     # a LOST attempt ends when somebody noticed, so its end says nothing about the speed
     judged = [row for row in rows if row.result in ("PASS", "FAIL")]
     end = max((row.end or 0 for row in judged), default=0)
-    hours = (end - min((row.start for row in rows), default=0)) / 3600
+    hours = (end - min((row.spawned for row in rows), default=0)) / 3600
     speed = f"{states['done'] / hours:.1f}" if judged and hours > 0 else "n/a"
     note = " (resumed, not comparable: idle time counts)" if RESUMED.exists() else ""
     print(f"problems per hour: {speed}{note}")
@@ -498,6 +592,15 @@ def summary(tsv: bool) -> None:
     passed = list(first.values()).count("PASS")
     rate = f"{passed / len(first):.0%} ({passed} of {len(first)})" if first else "n/a"
     print(f"first-pass rate: {rate}")
+
+
+def facts() -> None:
+    """Print what the reports say was wrong or missing, a lost attempt's report included."""
+    for _, tries in sorted(_read_attempts().items()):
+        for tried in tries:
+            found = FACTS.search(tried.read_report())
+            if found and found[1].strip(' \n.`"').lower() not in ("", "none"):
+                print(f"#{tried.number} attempt {tried.index}: {found[1].rstrip()}")
 
 
 def _parse_args(argv: list[str] | None) -> argparse.Namespace:
@@ -519,8 +622,10 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     sub.add_argument(
         "--list", action="store_true", help="print 'NUMBER TAG SOURCE STATE NAME' per problem"
     )
-    sub = command("spawn", "Start an attempt at each number and print its token.")
+    sub = command("spawn", "Open an attempt at each number and print the line for its agent.")
     sub.add_argument("numbers", type=int, nargs="+")
+    sub = command("start", "Start the clock of an attempt and print its prompt.")
+    sub.add_argument("token")
     sub = command("finish", "Log how an attempt ended. LOST means its worker died.")
     sub.add_argument("token")
     sub.add_argument("result", choices=["PASS", "FAIL", "LOST"])
@@ -533,6 +638,7 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     command("stage", "Stage the batch's problems, their pages, the catalog and the counts.")
     sub = command("summary", "Show the speed and the results of the batch.")
     sub.add_argument("--tsv", action="store_true", help="print one row per attempt instead")
+    command("facts", "Print the facts of every report.")
     return parser.parse_args(argv)
 
 
@@ -553,6 +659,8 @@ def main(argv: list[str] | None = None) -> None:
             status(args.list)
         case "spawn":
             spawn(args.numbers)
+        case "start":
+            start(args.token)
         case "finish":
             finish(args.token, args.result)
         case "skip":
@@ -563,6 +671,8 @@ def main(argv: list[str] | None = None) -> None:
             stage()
         case "summary":
             summary(args.tsv)
+        case "facts":
+            facts()
 
 
 if __name__ == "__main__":
