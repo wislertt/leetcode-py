@@ -1,5 +1,5 @@
 class Solution:
-    # Time: O(m log m + n) for m boxes and n rooms
+    # Time: O(m log m) for m boxes
     # Space: O(m) for the sorted boxes
     def max_boxes_in_warehouse(self, boxes: list[int], warehouse: list[int]) -> int:
         # Tallest box first, each takes the outermost free room of a side that admits it.

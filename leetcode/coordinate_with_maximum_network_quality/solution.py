@@ -3,7 +3,7 @@ import math
 
 
 class Solution:
-    # Time: O(n + X * Y * n * Q), X, Y = largest tower coordinates, Q = largest quality
+    # Time: O((X + 1) * (Y + 1) * n * Q), X, Y = largest tower coordinates, Q = largest quality
     # Space: O(1)
     def best_coordinate(self, towers: list[list[int]], radius: int) -> list[int]:
         max_x = max(x for x, _, _ in towers)

@@ -1,6 +1,6 @@
 class Solution:
     # Time: O(m * n * 2^n) for m = len(cost) and n = len(cost[0])
-    # Space: O(2^n)
+    # Space: O(2^n + m)
     def connect_two_groups(self, cost: list[list[int]]) -> int:
         n = len(cost[0])
         size = 1 << n

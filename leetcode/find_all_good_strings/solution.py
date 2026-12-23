@@ -5,6 +5,7 @@ class Solution:
     # Time: O(26 * m * n)
     # Space: O(26 * m), where m = len(evil)
     def find_good_strings(self, n: int, s1: str, s2: str, evil: str) -> int:
+        del n
         mod = 1_000_000_007
         m = len(evil)
 

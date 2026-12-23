@@ -3,7 +3,7 @@ from graphlib import CycleError, TopologicalSorter
 
 class Solution:
     # Time: O(C * m * n) for C colors: one pass for the boxes, one box scan per color
-    # Space: O(C^2) for the graph of which color covers which
+    # Space: O(C^2 + m + n) for the color cover graph and the row slices
     def is_printable(self, target_grid: list[list[int]]) -> bool:
         boxes: dict[int, tuple[int, int, int, int]] = {}
         for r, row in enumerate(target_grid):
