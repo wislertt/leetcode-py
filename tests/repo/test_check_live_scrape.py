@@ -9,7 +9,13 @@ import requests
 from typer.testing import CliRunner
 
 from leetcode_py.cli.main import app
-from scripts.check_live_scrape import find_failure, find_not_found_failure, main
+from scripts.check_live_scrape import (
+    HOW_TO_TELL,
+    Failure,
+    find_failure,
+    find_not_found_failure,
+    main,
+)
 
 SLUG = "two-sum"
 QUESTION = {
@@ -41,7 +47,7 @@ def _question(**changes: Any) -> requests.Response:
     return _response(200, json.dumps({"data": {"question": QUESTION | changes}}))
 
 
-def _scrape(answer: requests.Response | Exception) -> str | None:
+def _scrape(answer: requests.Response | Exception) -> Failure | None:
     with patch("requests.post", side_effect=[answer]):
         result = CliRunner().invoke(app, ["scrape", "-s", SLUG])
     return find_failure(result.exit_code, result.stdout, result.stderr, SLUG)
@@ -66,7 +72,7 @@ def test_a_complete_problem_is_no_failure() -> None:
     ids=["403", "429", "500", "503", "html", "empty", "read-timeout", "connect-timeout"],
 )
 def test_a_refusal_by_leetcode_is_named(answer: requests.Response | Exception) -> None:
-    assert (_scrape(answer) or "").startswith("LeetCode blocked us: ")
+    assert str(_scrape(answer)).startswith("LeetCode blocked us: ")
 
 
 @pytest.mark.parametrize(
@@ -87,7 +93,7 @@ def test_an_unreachable_leetcode_is_named(
         monkeypatch.setattr(f"socket.{name}", replacement)
     result = CliRunner().invoke(app, ["scrape", "-s", SLUG])
     failure = find_failure(result.exit_code, result.stdout, result.stderr, SLUG)
-    assert (failure or "").startswith("LeetCode could not be reached: ")
+    assert str(failure).startswith("LeetCode could not be reached: ")
 
 
 RETRIES = (
@@ -116,7 +122,7 @@ RETRIES = (
     ids=["reset", "cut-short", "tls-handshake", "tls-read", "proxy"],
 )
 def test_a_broken_connection_is_not_ours(error: Exception) -> None:
-    assert (_scrape(error) or "").startswith("LeetCode could not be reached: ")
+    assert str(_scrape(error)).startswith("LeetCode could not be reached: ")
 
 
 @pytest.mark.parametrize(
@@ -147,11 +153,11 @@ def test_a_broken_connection_is_not_ours(error: Exception) -> None:
     ],
 )
 def test_any_other_failure_is_ours(answer: requests.Response | Exception) -> None:
-    assert (_scrape(answer) or "").startswith("our code broke: ")
+    assert str(_scrape(answer)).startswith("our code broke: ")
 
 
 def test_output_that_is_not_json_is_ours() -> None:
-    assert (find_failure(0, "Two Sum", "", SLUG) or "").startswith("our code broke: ")
+    assert str(find_failure(0, "Two Sum", "", SLUG)).startswith("our code broke: ")
 
 
 NOT_FOUND = "Error: Problem slug 'two-sum' not found"
@@ -169,7 +175,7 @@ NOT_FOUND = "Error: Problem slug 'two-sum' not found"
 )
 def test_a_problem_that_does_not_exist(exit_code: int, stderr: str, expected: str | None) -> None:
     failure = find_not_found_failure(exit_code, stderr, NOT_FOUND)
-    assert failure is None if expected is None else (failure or "").startswith(expected)
+    assert failure is None if expected is None else str(failure).startswith(expected)
 
 
 @pytest.mark.parametrize(
@@ -196,4 +202,6 @@ def test_only_our_own_failure_fails_the_check(
     monkeypatch.setattr("subprocess.run", run_lcpy)
     with patch("requests.post", side_effect=answers):
         assert main() == exit_code
-    assert annotation in capsys.readouterr().out
+    output = capsys.readouterr().out
+    assert annotation in output
+    assert output.count(HOW_TO_TELL) == output.count("::warning::")

@@ -5,6 +5,7 @@ import os
 import re
 import subprocess
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 LCPY = Path(sys.executable).with_name("lcpy")
@@ -28,6 +29,11 @@ REQUIRED_FIELDS = (
     "python_code",
 )
 OUR_FAULT = "our code broke"
+HOW_TO_TELL = (
+    "A change of ours to the request can cause this too. To tell, run "
+    "`uv run python scripts/check_live_scrape.py` locally on this commit and on the last one "
+    "without this warning. Our change broke it when only this commit warns."
+)
 UNREACHABLE = re.compile(
     r"Failed to resolve|Failed to establish a new connection"
     r"|Connection aborted|Connection broken|SSLError|\[SSL: |ProxyError"
@@ -40,32 +46,41 @@ BLOCKED = re.compile(
 )
 
 
-def _explain_error(exit_code: int, stderr: str) -> str:
+@dataclass(frozen=True)
+class Failure:
+    cause: str
+    detail: str
+
+    def __str__(self) -> str:
+        return f"{self.cause}: {self.detail}"
+
+
+def _explain_error(exit_code: int, stderr: str) -> Failure:
     detail = " ".join(stderr.split()) or f"exit code {exit_code} with no message"
     if UNREACHABLE.search(detail):
-        return f"LeetCode could not be reached: {detail}"
+        return Failure("LeetCode could not be reached", detail)
     if BLOCKED.search(detail):
-        return f"LeetCode blocked us: {detail}"
-    return f"{OUR_FAULT}: {detail}"
+        return Failure("LeetCode blocked us", detail)
+    return Failure(OUR_FAULT, detail)
 
 
-def find_failure(exit_code: int, stdout: str, stderr: str, slug: str) -> str | None:
+def find_failure(exit_code: int, stdout: str, stderr: str, slug: str) -> Failure | None:
     if exit_code != 0:
         return _explain_error(exit_code, stderr)
 
     try:
         problem = json.loads(stdout)
     except ValueError:
-        return f"{OUR_FAULT}: the output is not JSON"
+        return Failure(OUR_FAULT, "the output is not JSON")
     if problem.get("slug") != slug:
-        return f"{OUR_FAULT}: expected {slug}, got {problem.get('slug')}"
+        return Failure(OUR_FAULT, f"expected {slug}, got {problem.get('slug')}")
     missing = [field for field in REQUIRED_FIELDS if not problem.get(field)]
-    return f"{OUR_FAULT}: no {', '.join(missing)}" if missing else None
+    return Failure(OUR_FAULT, f"no {', '.join(missing)}") if missing else None
 
 
-def find_not_found_failure(exit_code: int, stderr: str, message: str) -> str | None:
+def find_not_found_failure(exit_code: int, stderr: str, message: str) -> Failure | None:
     if exit_code == 0:
-        return f"{OUR_FAULT}: expected {message!r}, got a problem"
+        return Failure(OUR_FAULT, f"expected {message!r}, got a problem")
     return None if stderr.strip() == message else _explain_error(exit_code, stderr)
 
 
@@ -73,15 +88,16 @@ def _scrape(option: str, value: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run([LCPY, "scrape", option, value], capture_output=True, encoding="utf-8")
 
 
-def _report(option: str, value: str, failure: str | None) -> bool:
+def _report(option: str, value: str, failure: Failure | None) -> bool:
     command = f"lcpy scrape {option} {value}"
     if failure is None:
         print(f"{command}: ok")
         return True
-    is_ours = failure.startswith(OUR_FAULT)
+    is_ours = failure.cause == OUR_FAULT
     level = "error" if is_ours else "warning"
     annotation = f"::{level}::" if os.environ.get("GITHUB_ACTIONS") == "true" else ""
-    print(f"{annotation}{failure} ({command})")
+    hint = "" if is_ours else f". {HOW_TO_TELL}"
+    print(f"{annotation}{failure} ({command}){hint}")
     return not is_ours
 
 
