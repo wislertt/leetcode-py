@@ -7,8 +7,12 @@ import yaml
 WORKFLOWS = Path(__file__).resolve().parents[2] / ".github" / "workflows"
 
 
+def load_workflow(name: str) -> dict[Any, Any]:
+    return yaml.safe_load((WORKFLOWS / f"{name}.yml").read_text(encoding="utf-8"))
+
+
 def _jobs(workflow: str) -> dict[str, Any]:
-    return yaml.safe_load((WORKFLOWS / f"{workflow}.yml").read_text(encoding="utf-8"))["jobs"]
+    return load_workflow(workflow)["jobs"]
 
 
 class TestDeployJobPermissions:
