@@ -18,40 +18,38 @@ When user requests a problem by **number** or **name/slug**, the assistant will:
     - Images provide crucial visual context, especially for tree and graph problems
     - Always verify images are included in `_readme_examples` and accessible
 4. **Create** JSON file in `src/leetcode_py/cli/resources/leetcode/json/problems/{problem_name}.json` (note the `src/` prefix — the non-`src` path silently fails `bake p-gen` with `Warning: JSON file not found`)
-5. **Update tags.json5** - If user specifies tags, manually add problem name to corresponding tag arrays in `src/leetcode_py/cli/resources/leetcode/json/tags.json5`
+5. **Update tags.json5** - If user specifies tags, insert the problem name by [`tags.md`](tags.md)
 6. **Generate** problem structure using `bake p-gen`
 7. **Update @bakefile.py** - Set `problem = "{problem_name}"` on the `MyBakebook` class to the newly created problem name for easier `bake` command usage
 8. **Verify** with `bake lint` - fix template issues in JSON if possible, or manually fix generated files if template limitations
 9. **Iterate** if JSON fixes: re-run `bake p-gen -p {problem_name} -f` and `bake lint` until passes to ensure reproducibility
 10. **Solve** - Write one optimal solution in the generated class in `leetcode/{problem_name}/solution.py`, then run `bake p-test -p {problem_name}` and `bake lint` until both pass. When an expected value is wrong, fix the JSON and copy `solution.py` out of the folder before `bake p-gen -p {problem_name} -f`, which overwrites it with a stub, then copy it back and rerun both checks
 
-**If user does not specify a problem number or name/slug**, run:
+**If the user gives no problem number or name**, run:
 
 ```bash
-uv run python scripts/problem_creation/next_problem.py
+uv run python scripts/problem_creation/next_problem.py --take 1
 ```
 
-This will suggest the next problem to work on from the available problem lists based on completion status. When it prints `No missing problems found`, every list is done: pick a free (not premium) Python problem that `uv run lcpy list` lacks.
+It prints the next problem as `NUMBER TAG NAME SOURCE`. The source `unscrapable` means a premium problem.
 
-## Scraping Commands
+Read the page beside this file that your problem needs:
+
+- [`special-types.md`](special-types.md): the problem has a tree, a linked list, a trie or its own node class, or it is a design or interactive problem.
+- [`premium.md`](premium.md): the scrape says that the problem is premium.
+- [`tags.md`](tags.md): you set `_tags` or edit `tags.json5`.
+
+## Scraping
 
 ```bash
-# Fetch by number
-uv run lcpy scrape -n 1
-
-# Fetch by slug
-uv run lcpy scrape -s "two-sum"
+mkdir -p .scratch
+uv run lcpy scrape -n 1 > .scratch/scrape_1.json   # by number
+uv run lcpy scrape -s "two-sum" > .scratch/scrape_two-sum.json   # by slug
 ```
 
-### Premium Problems (scraper cannot fetch)
+Read the saved file, because your tool may cut off long printed output, and `raw_content` holds the image URLs and the full examples.
 
-A premium problem fails with `Error: Problem N (slug) is premium: LeetCode gives no statement`. `Error fetching problem: ...` is a failed lookup instead, so retry it. JSON with `"python_code": null` is a SQL, shell or JavaScript problem, which this repo does not take. For a premium problem, fetch the statement from the web:
-
-- **Primary source**: doocs/leetcode raw markdown mirror — covers ALL LeetCode problems (premium included), no search engine needed. URL is deterministic from the problem number + title: `https://raw.githubusercontent.com/doocs/leetcode/main/solution/0100-0199/0156.Binary%20Tree%20Upside%20Down/README_EN.md` (century folder `0100-0199`, zero-padded number, URL-encoded Title Case)
-- **Fetch with curl**: `curl -s '<url>' | head -c 4000` — raw.githubusercontent serves static text, no browser needed. Title-guess 404? List the exact folder via GitHub API: `curl -s https://api.github.com/repos/doocs/leetcode/contents/solution/0200-0299 | grep '"name"'`
-- **Fallback**: `https://leetcode.ca/all/{N}.html` (older wording, usually no constraints) — curl first; a browser tool only if a source needs JS. GOTCHA: evaluating JavaScript on a raw.githubusercontent page (plain-text doc) can HANG a browser tool — navigate, then read its page snapshot
-- Model the JSON on the fetched text, never on memory — statements get revised (e.g. 163 Missing Ranges now returns `list[list[int]]` ranges, not the old `["2", "4->49"]` strings, and is Easy)
-- Premium problems ship only 2-3 official examples, so most test cases are hand-invented — machine-verify every expectation with a reference implementation before writing the JSON (tree problems: `TreeNode[int].from_list` round-trip)
+`Error fetching problem: ...` is a failed lookup, so retry it. JSON with `"python_code": null` is a SQL, shell or JavaScript problem, which this repo does not take.
 
 ## JSON Template Format
 
@@ -72,11 +70,16 @@ Required fields for `src/leetcode_py/cli/resources/leetcode/json/problems/{probl
 - Each test case should be a string representation of the tuple/parameters
 - Example: `{"list": ["('input1', 'input2', expected)", "('input3', 'input4', expected)"]}`
 
-**GOTCHA — long string cases hit E501 in generated tests.** Ruff line-length is 100 and the generator emits each parametrize case on its own line (16-space indent + quotes + comma). A case whose full line passes col 100 breaks `p-gen`/lint — BUT only when the overflow contains whitespace: ruff/pycodestyle silently exempt no-whitespace overflow (why a 120-char single-word line elsewhere in the repo passes). Hit with 273 Integer to English Words: cases like `(1234567891, 'One Billion Two Hundred Thirty Four Million ...')` produced 121-char lines. Fix at the JSON level: keep each test_cases entry's string payload under ~80 chars. For long-output problems, pick short-output cases at the same scale instead (`(1000000001, 'One Billion One')` covers the Billion path; drop the 99-char mega cases). Ops-sequence (design) cases that still overflow after trimming the op list: drop ALL spaces after commas (`[[[1,2]],[],[]]` instead of `[[[1, 2]], [], []]`) — still valid Python and buys room. **DO NOT rely on a no-whitespace E501 exemption**: the exemption is inconsistent (batch 11, 3 of 20 agents independently re-tested it: a 102-char no-whitespace parametrize line FAILS `ruff check --select E501`; it holds only when the whole generated line is a single token, and agent reports across runs conflict on the boundary). Worse, `p-gen` runs `ruff format`, which reflows long list literals element-per-line, so compactness does not even survive generation. **Default rule: hard-cap every generated parametrize line at <=100 chars with a write-time assert in the JSON-writing script** — if a case cannot fit, use shorter cases at the same coverage instead of compact tricks; 1258 dropped an official example from `test_cases` by trusting the exemption. Compact form is still useful to fit borderline cases, but treat it as unverified until the assert passes. **CAUTION — build compact strings quote-aware**: `repr(x).replace(" ", "")` also strips spaces INSIDE string literals, silently corrupting expectations (`' '` becomes `''`, `'i love you'` becomes `'iloveyou'`; hit twice in one batch, 604 and 642, costing 3 QA cycles). Strip whitespace only OUTSIDE quoted segments (`re.split` on `'...'` spans, strip in non-string parts) or escape literal spaces as `\x20` before stripping.
+**Every `test_cases` entry is one complete Python tuple literal.** The generator parses it with `ast.literal_eval`, and splits an entry without its own parentheses (`'(H)', 'H'`) into loose values. pytest then stops with `the number of names (2) must be equal to the number of values (3)`.
 
-**GOTCHA — every `test_cases` entry must be a COMPLETE Python tuple literal.** The generator parses each entry with `ast.literal_eval`; a bare two-expression string like `'(H)', 'H'` (no enclosing parens) fails to eval and the generator splits it on commas into orphan parametrize values, producing a confusing collection error: `in "parametrize" the number of names (2) must be equal to the number of values (3)`. Parens INSIDE a quoted value are fine — `('Mg(OH)2', 'H2MgO2')` parses correctly; the entry just needs its own enclosing `('...', '...')`. Hit with 726 Number of Atoms: five hand-written paren-formula cases broke collection and cost a full regen cycle. Sanity-check before generating: `python3 -c "import ast; [ast.literal_eval(c) for c in cases]"`.
+**Every generated test line fits in 100 characters.** The generator puts each case on its own line, with 16 spaces, quotes and a comma around it, so keep an entry under about 80 characters and assert that in the script that writes the JSON. When a case does not fit, use a shorter one that covers the same thing: `(1000000001, 'One Billion One')` covers the billions. Dropping the spaces after commas can fit a borderline case, but keep the spaces inside string literals, or the expected value changes.
 
-**GOTCHA — the generator does NOT warn when `test_cases` has fewer than 12 entries** (the repo's stated minimum, enforced only at the QA/review level). Count the case list BEFORE running `p-gen` — the JSON-writing script should assert `len(tc) >= 12` alongside its other write-time checks. Hit twice in one batch (723 with 11 cases, 1086 with 6); each needed a post-QA JSON edit + `p-gen -f` regen + solution restore, ~2 extra cycles. When hand-invented cases fall short, top up programmatically: generate random small inputs, run the same reference implementation over them, and assert the outputs into the case list.
+**The list has at least 12 cases.** The generator does not warn about fewer, so assert `len(test_cases) >= 12` in the script. To reach 12, generate small random inputs and run the reference over them.
+
+**Examples and constraints have one format:**
+
+- An explanation goes inside the code block of its example, on the line after `Output:`, as plain `Explanation: ...`.
+- Code in a constraint has backticks, as on LeetCode: ``- `1 <= s.length <= 5 * 10^4` ``.
 
 **IMPORTANT: Create actual JSON files, not JSON5**
 
@@ -136,7 +139,7 @@ The template below uses JSON5 format with comments for documentation purposes on
         ],
     },
 
-    readme_constraints: "- 1 <= s.length, t.length <= 5 * 10^4\n- s and t consist of lowercase English letters.",
+    readme_constraints: "- `1 <= s.length, t.length <= 5 * 10^4`\n- `s` and `t` consist of lowercase English letters.",
     readme_additional: "**Follow up:** What if the inputs contain Unicode characters? How would you adapt your solution to such a case?",
 
     // === HELPER FUNCTIONS ===
@@ -258,57 +261,6 @@ The template below uses JSON5 format with comments for documentation purposes on
     playground_assert: "assert_is_anagram(result, expected)",
     // For tree: "assert_invert_tree(result, expected_list)"
     // For design: "assert_lru_cache(result, expected)"
-
-    // ============================================================================
-    // PROBLEM TYPE VARIATIONS SUMMARY:
-    // ============================================================================
-    //
-    // BASIC PROBLEMS (valid_anagram):
-    // - solution_class_name: "Solution"
-    // - solution_imports: ""
-    // - Simple method signatures: "(self, s: str, t: str) -> bool"
-    // - Basic test cases: structured format with {"list": ["..."]}
-    // - Playground: single quotes for strings
-    //
-    // TREE PROBLEMS (invert_binary_tree):
-    // - solution_class_name: "Solution"
-    // - solution_imports: "from leetcode_py import TreeNode"
-    // - Tree method signatures: "(self, root: TreeNode[int] | None) -> TreeNode[int] | None"
-    // - Helper functions use TreeNode.from_list()
-    // - Test cases: structured format with list representations of trees
-    // - Playground: TreeNode imports and list conversions
-    //
-    // LINKED LIST PROBLEMS (merge_two_sorted_lists):
-    // - solution_class_name: "Solution"
-    // - solution_imports: "from leetcode_py import ListNode"
-    // - List method signatures: "(self, list1: ListNode[int] | None, list2: ListNode[int] | None) -> ListNode[int] | None"
-    // - Helper functions use ListNode.from_list()
-    // - Test cases: structured format with list representations of linked lists
-    // - Playground: ListNode imports and list conversions
-    //
-    // DESIGN PROBLEMS (lru_cache):
-    // - solution_class_name: "LRUCache" (custom class name)
-    // - Multiple methods including __init__
-    // - Operations-based testing: structured format with operations, inputs, expected arrays
-    // - Complex test body with operation loops
-    // - Helper functions return (results, instance) for debugging
-    // - Playground: print results, return instance
-    // - test_class_content: "" (no setup_method)
-    //
-    // INHERITANCE PROBLEMS (implement_trie_prefix_tree):
-    // - solution_class_name: "Trie(DictTree[str])" (with inheritance)
-    // - solution_imports: "from leetcode_py.data_structures import DictTree, RecursiveDict"
-    // - Custom class with inheritance from DictTree
-    // - Operations-based testing with structured format like design problems
-    // - Helper functions return (results, instance) for debugging
-    //
-    // MULTIPLE SOLUTIONS (invert_binary_tree, lru_cache):
-    // - Add parametrize for solution classes in test files:
-    //   @pytest.mark.parametrize("solution_class", [Solution, SolutionDFS, SolutionBFS])
-    //   @pytest.mark.parametrize("solution_class", [LRUCache, LRUCacheWithDoublyList])
-    // - Update test method signature to include solution_class parameter
-    // - Import all solution classes in test file
-    // ============================================================================
 }
 ````
 
@@ -337,83 +289,21 @@ When creating JSON properties that use PascalCase (solution_class_name, test_cla
 - **Roman numerals**: Keep all caps (e.g., "ReverseLinkedListII" not "ReverseLinkedListIi")
 - **Common patterns**: "BST", "DFS", "BFS", "API", "URL", "HTML", "JSON", "XML"
 
-## Special Problem Types
+## Verified expected values
 
-### Tree Problems
+A wrong expected value is the most common cause of a failed QA run, and it costs a full regeneration. Compute each one by running a reference implementation, never by hand.
 
-- Add `"solution_imports": "from leetcode_py import TreeNode"`
-- Use `TreeNode | None` for nullable tree parameters
-- Test imports: Include TreeNode in test_imports
-- Test setup: `root = TreeNode.from_list(root_list)`
-
-**GOTCHA — `from_list` uses COMPACT level-order semantics.** `None` entries are skipped in the build queue: they occupy no children slots and do NOT enqueue. Padding under a null parent (e.g. trailing entries after `[3, None, 2, None, 1]`) is silently DROPPED — those nodes never appear in the built tree. Rules:
-
-- Write test-case arrays in compact LeetCode form: never include children-of-null padding
-- Derive each `expected_list` from the tree `from_list` actually builds, not from the array you typed — when in doubt, run `TreeNode[int].from_list(...)` and print the structure before finalizing the JSON
-- Hand-derived inorder/postorder/expectations for construction problems (#105, #106 style) are the top source of bad test cases — verify by running the generated tests before QA; a failure there means the test data is wrong, not the solution
-
-**GOTCHA — computed expectations must be machine-verified.** For any non-trivial expected output (any-order result lists, arithmetic results, big-number cases), derive expectations by RUNNING a quick reference implementation, not by hand:
-
-```bash
-python3 -c "
-def ref(expr):  # reference implementation of the expected output
-    ...
-print(sorted(ref('1+2*3-4')))
-"
-```
-
-**Bound the verifier itself.** A verification script that doesn't terminate burns your tool's whole command timeout before the kill: memoize exponential recursion (`@lru_cache`, 576 grid-path recursion hit 4^50), and never iterate over input magnitude (`range(1, W)` on a wall of total width 10^9, 554) — iterate candidate positions of interest (edges, indices) or use set/dict membership instead.
-
-**GOTCHA — never hand-transcribe verified values into the JSON.** Running a separate verification script and then copying its output columns into the JSON-writing script is itself the failure point: the guess column gets copied instead of the ref column (hit twice in one batch — 974 and 983 — each costing a full regen + QA cycle). Fix: put the reference implementation INSIDE the JSON-writing script and assert every expectation before `json.dump`:
+- Put the reference inside the script that writes the JSON, and assert every value before `json.dump`. Values copied over from a separate script are where the mistakes come in.
 
 ```python
-for tc, (inputs, expected) in zip(test_cases, cases):
+for inputs, expected in cases:
     assert ref(*inputs) == expected, ("BAD", inputs, expected)
 ```
 
-The assert fires at write time, before any p-gen/QA cycle is spent. It also catches bad hand-invented inputs the reference crashes on (988).
-
-**GOTCHA — construction-problem input pairs: generate, don't hand-invent, and make the verifier self-check.** For "reconstruct from two traversals" problems (889 pre+post), hand-writing traversal PAIRS is error-prone (2 of 12 invented pairs were not valid traversals of any tree, and the failures surfaced as verifier crashes, not clean rejections). Generate pairs programmatically from random trees (build tree → emit both traversals → assert reference reconstruction round-trips), and have every verifier FIRST assert its own reference output matches the inputs (`preorder_traverse(ref_result) == preorder_input`) — a reference with an internal bug (local/global index mix-up) silently "verifies" garbage or crashes confusingly. Same discipline for any verifier computing expectations via index arithmetic.
-
-**GOTCHA — any-of-them TREE output needs traversal validation, not equality.** When a problem returns a tree with multiple valid answers (889 Construct from Pre+Post: single-child nodes can lean left or right), exact-equality against one serialized tree fails valid solutions. Pattern: expected = `[preorder_list, postorder_list]`; the assert helper re-traverses the returned tree and asserts both traversals match. For exponential LISTS of trees (894 All Possible Full Binary Trees), combine with the dual-method pattern: multiset compare of `to_list()` serializations for small n (sort with a None-safe key like `(len, str)` — plain `sorted` crashes on `None`), count-only for large n.
-
-Hand-derived values are the top source of QA test failures; each bad one costs a full regen + QA cycle to discover and fix. Also validate hand-invented INPUTS against the constraints — value ranges AND structural invariants: an input the constraints forbid (e.g. `[2]` where `nums[i] <= n = 1`) crashes the solution and reads as a solution bug, not a test-data bug, and shape guarantees bite too (827 Making A Large Island requires a square `n x n` grid; `[[1], [1]]` is 2x1 and passes all value checks — see `.agents/skills/test-quality-assurance/SKILL.md`). For problems whose statement guarantees a unique answer (e.g. 272 "guaranteed to have only one unique set of k values"), hand-invented inputs can violate the guarantee itself — ties at the k-boundary make the expected answer ill-posed even when it matches one valid answer. Guard in the verification script: assert the k-th and (k+1)-th candidates differ (values sorted by distance, `abs(srt[k - 1] - target) != abs(srt[k] - target)`).
-
-For "return any of them" problems, the assert helper must check validity + result length, never exact equality (see `largest_divisible_subset.json`, `course_schedule_ii.json`).
-
-**GOTCHA — self-referential node classes need `from __future__ import annotations`.** A custom `Node` class in `solution_contents` (N-ary tree, parent-pointer problems) whose own `__init__` annotations reference the class (`children: list[Node] | None = None`) is evaluated at class-body time and fails p-gen lint with F821 `Undefined name 'Node'`. Set `solution_imports: "from __future__ import annotations"` (hit with 428; the remaining unscrapable queue has more parent-pointer/N-ary problems, so this recurs).
-
-**GOTCHA — ops-sequence (design) cases must honor the statement's BEHAVIORAL guarantees, not just the value constraints.** Hand-crafted operation sequences routinely break rules plain-input cases can't: continuing after a win (348 Tic-Tac-Toe: "once a winning condition is reached, no more moves are allowed"), breaking turn alternation, or misaligning `len(operations)` vs `len(inputs)`. Build the reference to ASSERT those guarantees while computing outputs (alternation, bounds, cell occupancy, no-post-win moves, length match) and construct sequences programmatically (small `game(n, moves)` helper) rather than hand-listing — each bad sequence costs a verification iteration and can slip through as a "valid-looking" test that the real solution would never face.
-
-### Linked List Problems
-
-- Add `"solution_imports": "from leetcode_py import ListNode"`
-- Use `ListNode | None` for nullable list parameters
-- Test imports: Include ListNode in test_imports
-- Test setup: `head = ListNode.from_list(head_list)`
-
-### Design Problems
-
-- Set `"solution_class_name"` to custom class name (e.g., "LRUCache")
-- Multiple methods including `__init__`
-- Complex test setup with operation sequences
-- Import custom class in test_imports
-- **NEVER include custom solution classes** in test_imports - only import the main solution class specified in solution_class_name
-- **GOTCHA — no class-name annotations in `helpers_run_body`.** `helpers.py` never imports the solution class, so `codec: Codec | None = None` generates F821 (undefined name) — surfaced only at `pre-commit run -a`, after the whole batch. Use untyped locals: `codec = None` (see `lru_cache.json`)
-- **GOTCHA — gen-time ruff strips `solution_imports` the TODO stub doesn't use.** The generator runs ruff `--fix` on the fresh stub; `from collections import deque` with nothing referencing it yet gets F401-removed (hit with 346 MovingAverage). Expected, NOT a JSON bug — the implemented `solution.py` carries its own imports, and `bake check-consistency` excludes solution.py from the diff. Do not debug the generator over this
-
-### Interactive Problems (API-backed, e.g. 277 Find the Celebrity)
-
-- Statement exposes a helper API (`bool knows(a, b)`) backed by hidden data instead of taking it as a parameter; the run helper's test case is just the backing data + expected label
-- Model the API as a class method reading a class-level store: `graph: ClassVar[list[list[int]]] = []` in `solution_class_content` (ClassVar annotation avoids RUF012) + `from typing import ClassVar` in `solution_imports`
-- `helpers_run_body` injects the data before calling the main method: `implementation.graph = graph` then `return implementation.find_celebrity(len(graph))`
-
-### Dict-based Tree Problems (Trie, etc.)
-
-- Add `"solution_imports": "from leetcode_py.data_structures import DictTree"`
-- Inherit from `DictTree[str]` for string-based trees like Trie
-- Provides automatic visualization capabilities
-- Use `dict[str, Any]` for internal tree structure
+- Bound the reference: memoize exponential recursion, and iterate over the positions that matter, never over the size of a value (a wall 10^9 wide).
+- Check hand-made inputs against the constraints: value ranges, and structure such as a square grid. A forbidden input crashes the solution and looks like a solution bug.
+- When the statement promises one unique answer, assert that the input has only one. For "the k closest values" (272), the k-th and the next candidate must differ in distance.
+- For "return any of them", the assert helper checks that the answer is valid and has the right length, never equality (see `largest_divisible_subset.json` and `course_schedule_ii.json`).
 
 ## Generation Commands
 
@@ -433,37 +323,11 @@ bake p-test -p {problem_name}
 bake lint
 ```
 
-## Tags (Optional)
-
-Common tags: `["grind-75", "grind", "blind-75", "neetcode-150", "algo-master-75"]`
-
-**GOTCHA — `_tags` must match the queue tag, not a roadmap guess.** When the problem comes from `next_problem.py`, the JSON `_tags.list` must be exactly the tag the script reported (e.g. `Tag: neetcode` → `_tags: { "list": ["neetcode"] }`). NEVER assign roadmap tags (`neetcode-150`, `neetcode-250`, `blind-75`, `grind-75`, `algo-master-75`) unless that roadmap's source file in `scripts/problem_creation/problem_lists/` actually contains the problem number. A wrong stamp cascades: `update_tags.py` fires Missing on the roadmap → the name gets added to tags.json5 → the source list never had it → permanent Removed noise, and "fixing" it by adding source tuples pollutes the curated lists.
-
-### Adding a problem to tags.json5
-
-`tags.json5` (`src/leetcode_py/cli/resources/leetcode/json/tags.json5`) is synced from the source lists in `scripts/problem_creation/problem_lists/`. Workflow:
-
-```bash
-uv run python scripts/problem_creation/update_tags.py   # reports Missing/Removed per tag
-# add the problem name to the flagged tag's array (alphabetical order)
-uv run python scripts/problem_creation/update_tags.py   # re-run until no "Missing" line is left
-```
-
-**GOTCHA — wrong-block insertion.** Many tag arrays share identical entries, and blocks span 60+ lines; a `grep -n` hit does not prove the line lives in the block you think. Even 2–3 consecutive anchor lines can appear in multiple blocks (e.g. `design_in_memory_file_system` + `employee_free_time` sits in two blocks), and a hardcoded neighbor may simply be absent from the target block (StopIteration). **Use the committed helper script** (inserts by line index with an alphabetical scan, quoted-string entries only so metadata objects are skipped):
-
-```bash
-uv run python scripts/problem_creation/insert_tag.py <tag_name> <problem_name>
-```
-
-Give a tag with a hyphen its quotes, as in the file: `'"neetcode-150"'`. It skips a name the tag already has. It refuses a tag block it cannot find and a name that sorts after every entry, which you append by hand. Quote the problem name argument in zsh (`"$name"`), because zsh does not word-split unquoted variables, so a `"tag name"` pair passed as one word prints the usage doc instead of inserting. Verify with `git diff` + `bake lint` (sort_tags) after every insert. Full decision rules for `Missing`/`Removed` lines: `.agents/skills/update-tags/SKILL.md`.
-
-**GOTCHA — alphabetical order surprises.** Sorting is by full string: `partition_list` < `pascals_triangle` (par < pasc), `plus_one` < `populating_next...` (pl < po), `populating_next...` < `power_of_two` (pop < pow), `ugly_number` < `unique_binary_search_trees` (ug < un). `bake lint` runs `scripts/sort_tags.py`, which FAILS the lint on unsorted arrays (it reports, never fixes) — re-run `bake lint` after every tags.json5 edit.
-
 ## Reading `bake lint` output
 
 While creating a problem in a batch, do not run `bake lint`. The batch prompt gives the checks for its own problem.
 
-`bake lint` is repo-wide (~2min), not problem-scoped. Single invocation, two greps (running it twice doubles the pipeline; the first checkpoint of a 15-problem batch blew a 120s command timeout this way):
+`bake lint` is repo-wide (~2min), not problem-scoped. Run it once and read the saved output twice:
 
 ```bash
 L=$(bake lint 2>&1); echo "$L" | grep -cE "❌|failed"; echo "$L" | grep -cE "^Found [0-9]+ error"
@@ -472,20 +336,12 @@ L=$(bake lint 2>&1); echo "$L" | grep -cE "❌|failed"; echo "$L" | grep -cE "^F
 # `Found N errors.` summary line, which the first grep misses.
 ```
 
-## Batch Flow Notes (batch-problem-creation only)
+## Solutions that pass the lint the first time
 
-Apply only when creating problems via the batch-problem-creation skill; the single-problem flow above stops at lint/iterate.
-
-**Scrape output truncation**: `raw_content` holds the image URLs and full example text, and your tool may cut off long printed output. Redirect to a file (`uv run lcpy scrape -n N > /tmp/scrape.json`) and read that when full content is needed.
-
-### Ruff-clean solutions from the start
-
-The usual ruff and ty failures in a solution. Avoid them as you write it:
-
-- `zip(..., strict=True)` (B905); no `l`/`I`/`O` names (E741 — hit with 673, caught only at pre-commit)
-- Class-level constant lists as tuples or `typing.ClassVar` (RUF012, e.g. `BELOW_20: tuple[str, ...] = (...)`)
-- No ambiguous unicode in comments (RUF003 — write `alpha`, not `α`, even in complexity comments; union-find invites it)
-- Combine nested `if A: if B:` into one condition (SIM102); lowercase `mod = 1_000_000_007` inside methods (N806 — `MOD` fails pre-commit; recurs on every modulo problem)
-- ty: a local accumulator annotated `list[TreeNode[int]]` returned against `-> list[TreeNode[int] | None]` fails `invalid-return-type` (list invariance) — annotate with the full return element type
-- ty: a `float('-inf')` sentinel in an int-returning DP poisons every value derived from it — `return max(dp[n-1][n-1], 0)` becomes `float` and fails `invalid-return-type`, surfacing only at `pre-commit run -a` (hit with 741 Cherry Pickup). Prefer a type-pure int sentinel when the domain allows one (`-1` for non-negative counts)
-- E501 also fires on COMMENTS: a complexity comment listing per-method costs (`# Time: get O(index), add_at_index O(index), ...`) overflows col 100 — compress or split it (hit with 707 Design Linked List, caught only at pre-commit)
+- `zip(..., strict=True)` (B905), and no variable named `l`, `I` or `O` (E741).
+- A constant list on the class is a tuple or a `typing.ClassVar` (RUF012): `BELOW_20: tuple[str, ...] = (...)`.
+- `mod = 1_000_000_007` in lowercase inside a method (N806).
+- One condition in place of nested `if`s (SIM102).
+- Comments in plain ASCII (`alpha`, not the Greek letter, RUF003) and under 100 characters (E501). Shorten a complexity comment that lists every method.
+- Annotate a local list with the full return element type, `list[TreeNode[int] | None]`, because ty rejects `list[TreeNode[int]]` in its place.
+- In a DP that returns `int`, use an int sentinel such as `-1`. `float('-inf')` turns every value derived from it into a `float`.
