@@ -9,4 +9,4 @@ Add one test in `tests/repo/` that fails when:
 - a repo path in `.agents/skills/` or the hand-written pages of `docs/site/` does not exist. A path that only a run creates needs an allowlist: `.cache/`, `playground.ipynb`, and a script path relative to its skill.
 - a `bake <command>` there is not a command of the bakebook.
 - a folder in `.agents/skills/` has no symlink in `.claude/skills/`.
-- the `is premium` and `not found` patterns in `.agents/skills/batch-problem-creation/SKILL.md` do not match the messages of `src/leetcode_py/tools/scraper.py`.
+- the `is premium` message quoted in `.agents/skills/problem-creation/SKILL.md` does not match the one in `src/leetcode_py/tools/scraper.py`.
