@@ -1,0 +1,105 @@
+{
+    "problem_name": "restore_the_array_from_adjacent_pairs",
+    "solution_class_name": "Solution",
+    "problem_number": "1743",
+    "problem_title": "Restore the Array From Adjacent Pairs",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, Depth-First Search",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is an integer array `nums` that consists of `n` **unique** elements, but you have forgotten it. However, you do remember every pair of adjacent elements in `nums`.\n\nYou are given a 2D integer array `adjacentPairs` of size `n - 1` where each <code>adjacentPairs[i] = [u<sub>i</sub>, v<sub>i</sub>]</code> indicates that the elements u<sub>i</sub> and v<sub>i</sub> are adjacent in `nums`.\n\nIt is guaranteed that every adjacent pair of elements `nums[i]` and `nums[i+1]` will exist in `adjacentPairs`, either as `[nums[i], nums[i+1]]` or `[nums[i+1], nums[i]]`. The pairs can appear **in any order**.\n\nReturn *the original array* `nums`. If there are multiple solutions, return **any of them**.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: adjacentPairs = [[2,1],[3,4],[3,2]]\nOutput: [1,2,3,4]\nExplanation: This array has all its adjacent pairs in adjacentPairs.\nNotice that adjacentPairs[i] may not be in left-to-right order.\n```"
+            },
+            {
+                "content": "```\nInput: adjacentPairs = [[4,-2],[1,4],[-3,1]]\nOutput: [-2,4,1,-3]\nExplanation: There can be negative numbers.\nAnother solution is [-3,1,4,-2], which would also be accepted.\n```"
+            },
+            {
+                "content": "```\nInput: adjacentPairs = [[100000,-100000]]\nOutput: [100000,-100000]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `nums.length == n`\n- `adjacentPairs.length == n - 1`\n- `adjacentPairs[i].length == 2`\n- `2 <= n <= 10^5`\n- <code>-10<sup>5</sup> <= nums[i], u<sub>i</sub>, v<sub>i</sub> <= 10<sup>5</sup></code>\n- There exists some `nums` that has `adjacentPairs` as its pairs.",
+    "readme_additional": "",
+    "helpers_imports": "from itertools import pairwise",
+    "helpers_content": "",
+    "helpers_run_name": "restore_array",
+    "helpers_run_signature": "(solution_class: type, adjacent_pairs: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.restore_array(adjacent_pairs)",
+    "helpers_assert_name": "restore_array",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    # Either direction is accepted: same length and same set of adjacent pairs\n    assert len(result) == len(expected)\n    result_pairs = {frozenset(pair) for pair in pairwise(result)}\n    assert result_pairs == {frozenset(pair) for pair in pairwise(expected)}\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_restore_array, run_restore_array\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "RestoreTheArrayFromAdjacentPairs",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "restore_array",
+                "signature": "(self, adjacent_pairs: list[list[int]]) -> list[int]",
+                "body": "        # TODO: Implement restore_array\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_restore_array",
+                "signature": "(self, adjacent_pairs: list[list[int]], expected: list[int])",
+                "parametrize": "adjacent_pairs, expected",
+                "test_cases": {
+                    "list": [
+                        "([[2, 1], [3, 4], [3, 2]], [1, 2, 3, 4])",
+                        "([[4, -2], [1, 4], [-3, 1]], [-2, 4, 1, -3])",
+                        "([[100000, -100000]], [100000, -100000])",
+                        "([[1, 2]], [1, 2])",
+                        "([[0, -1]], [-1, 0])",
+                        "([[1, 2], [2, 3]], [1, 2, 3])",
+                        "([[3, 2], [1, 2]], [1, 2, 3])",
+                        "([[-100000, 0], [0, 100000]], [-100000, 0, 100000])",
+                        "([[5, 4], [2, 3], [1, 2], [4, 3]], [1, 2, 3, 4, 5])",
+                        "([[-1, -2], [-3, -4], [-2, -3]], [-4, -3, -2, -1])",
+                        "([[13, -41], [-29, -37], [-37, -41], [34, -29]], [13, -41, -37, -29, 34])",
+                        "([[2, -43], [-38, -30], [-30, -14], [8, -38], [-14, -43]], [2, -43, -14, -30, -38, 8])",
+                        "([[5, -40], [40, 42], [5, 43], [29, -40], [42, -50], [29, 40]], [-50, 42, 40, 29, -40, 5, 43])",
+                        "([[8, -46], [29, 35], [-39, 40], [40, -46], [0, 34], [-39, 34], [8, 29]], [0, 34, -39, 40, -46, 8, 29, 35])"
+                    ]
+                },
+                "body": "        result = run_restore_array(Solution, adjacent_pairs)\n        assert_restore_array(result, expected)"
+            },
+            {
+                "name": "test_restore_array_near_limits",
+                "signature": "(self, adjacent_pairs: list[list[int]], expected: list[int])",
+                "parametrize": "adjacent_pairs, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([[i, i + 1] for i in range(-50000, 49999)], list(range(-50000, 50000)))",
+                        "([[i + 1, i] for i in range(49998, -50001, -1)], list(range(-50000, 50000)))"
+                    ]
+                },
+                "body": "        result = run_restore_array(Solution, adjacent_pairs)\n        assert_restore_array(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_restore_array, assert_restore_array\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nadjacent_pairs = [[2, 1], [3, 4], [3, 2]]\nexpected = [1, 2, 3, 4]",
+    "playground_run": "result = run_restore_array(Solution, adjacent_pairs)\nresult",
+    "playground_assert": "assert_restore_array(result, expected)"
+}

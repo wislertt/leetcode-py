@@ -1,0 +1,106 @@
+{
+    "problem_name": "sell_diminishing_valued_colored_balls",
+    "solution_class_name": "Solution",
+    "problem_number": "1648",
+    "problem_title": "Sell Diminishing-Valued Colored Balls",
+    "difficulty": "Medium",
+    "topics": "Array, Math, Binary Search, Greedy, Sorting, Heap (Priority Queue)",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You have an `inventory` of different colored balls, and there is a customer that wants `orders` balls of **any** color.\n\nThe customer weirdly values the colored balls. Each colored ball's value is the number of balls **of that color** you currently have in your `inventory`. For example, if you own `6` yellow balls, the customer would pay `6` for the first yellow ball. After the transaction, there are only `5` yellow balls left, so the next yellow ball is then valued at `5` (i.e., the value of the balls decreases as you sell more to the customer).\n\nYou are given an integer array, `inventory`, where `inventory[i]` represents the number of balls of the i<sup>th</sup> color that you initially own. You are also given an integer `orders`, which represents the total number of balls that the customer wants. You can sell the balls **in any order**.\n\nReturn *the **maximum** total value that you can attain after selling* `orders` *colored balls*. As the answer may be too large, return it **modulo** <code>10<sup>9</sup> + 7</code>.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/11/05/jj.gif)\n\n```\nInput: inventory = [2,5], orders = 4\nOutput: 14\nExplanation: Sell the 1st color 1 time (2) and the 2nd color 3 times (5 + 4 + 3).\nThe maximum total value is 2 + 5 + 4 + 3 = 14.\n```"
+            },
+            {
+                "content": "```\nInput: inventory = [3,5], orders = 6\nOutput: 19\nExplanation: Sell the 1st color 2 times (3 + 2) and the 2nd color 4 times (5 + 4 + 3 + 2).\nThe maximum total value is 3 + 2 + 5 + 4 + 3 + 2 = 19.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= inventory.length <= 10<sup>5</sup></code>\n- <code>1 <= inventory[i] <= 10<sup>9</sup></code>\n- <code>1 <= orders <= min(sum(inventory[i]), 10<sup>9</sup>)</code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_profit",
+    "helpers_run_signature": "(solution_class: type, inventory: list[int], orders: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_profit(inventory, orders)",
+    "helpers_assert_name": "max_profit",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_profit, run_max_profit\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SellDiminishingValuedColoredBalls",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_profit",
+                "signature": "(self, inventory: list[int], orders: int) -> int",
+                "body": "        # TODO: Implement max_profit\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_profit",
+                "signature": "(self, inventory: list[int], orders: int, expected: int)",
+                "parametrize": "inventory, orders, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 5], 4, 14)",
+                        "([3, 5], 6, 19)",
+                        "([1], 1, 1)",
+                        "([10], 1, 10)",
+                        "([10], 10, 55)",
+                        "([1, 1, 1, 1], 3, 3)",
+                        "([5, 5, 5], 4, 19)",
+                        "([1, 2, 3, 4, 5], 7, 24)",
+                        "([9, 7, 5, 3, 1], 25, 95)",
+                        "([2, 8, 4, 10, 6], 20, 110)",
+                        "([100, 1, 1], 50, 3775)",
+                        "([1000000000], 1000000000, 21)",
+                        "([1000000000], 1, 1000000000)",
+                        "([1000000000, 1000000000], 1000000000, 250000035)",
+                        "([9, 50, 20, 39, 30, 23, 21], 66, 2037)",
+                        "([39, 38, 13, 50, 10], 71, 2245)",
+                        "([25, 21, 39, 30], 107, 1789)"
+                    ]
+                },
+                "body": "        result = run_max_profit(Solution, inventory, orders)\n        assert_max_profit(result, expected)"
+            },
+            {
+                "name": "test_max_profit_near_limits",
+                "signature": "(self, inventory: list[int], orders: int, expected: int)",
+                "parametrize": "inventory, orders, expected",
+                "test_cases": {
+                    "list": [
+                        "([10**9] * 10**5, 10**9, 500035049)",
+                        "([1] * 10**5, 10**5, 100000)",
+                        "(list(range(1, 10**5 + 1)), 10**9, 759804138)"
+                    ]
+                },
+                "body": "        result = run_max_profit(Solution, inventory, orders)\n        assert_max_profit(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_profit, assert_max_profit\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ninventory = [2, 5]\norders = 4\nexpected = 14",
+    "playground_run": "result = run_max_profit(Solution, inventory, orders)\nresult",
+    "playground_assert": "assert_max_profit(result, expected)"
+}

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory
-**Tags:**
 
 **LeetCode:** [Problem 685](https://leetcode.com/problems/redundant-connection-ii/description/)
 

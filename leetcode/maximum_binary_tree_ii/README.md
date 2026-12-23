@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 998](https://leetcode.com/problems/maximum-binary-tree-ii/description/)
 

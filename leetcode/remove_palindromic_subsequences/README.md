@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Two Pointers, String
-**Tags:**
 
 **LeetCode:** [Problem 1332](https://leetcode.com/problems/remove-palindromic-subsequences/description/)
 

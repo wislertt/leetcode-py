@@ -1,0 +1,110 @@
+{
+    "problem_name": "longest_palindromic_subsequence_ii",
+    "solution_class_name": "Solution",
+    "problem_number": "1682",
+    "problem_title": "Longest Palindromic Subsequence II",
+    "difficulty": "Medium",
+    "topics": "String, Dynamic Programming",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A subsequence of a string `s` is considered a **good palindromic subsequence** if:\n\n- It is a subsequence of `s`.\n- It is a palindrome (has the same value if reversed).\n- It has an **even** length.\n- No two consecutive characters are equal, except the two middle ones.\n\nFor example, if `s = \"abcabcabb\"`, then `\"abba\"` is considered a **good palindromic subsequence**, while `\"bcb\"` (not even length) and `\"bbbb\"` (has equal consecutive characters) are not.\n\nGiven a string `s`, return *the **length** of the **longest good palindromic subsequence** in* `s`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"bbabab\"\nOutput: 4\nExplanation: The longest good palindromic subsequence of s is \"baab\".\n```"
+            },
+            {
+                "content": "```\nInput: s = \"dcbccacdb\"\nOutput: 4\nExplanation: The longest good palindromic subsequence of s is \"dccd\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 250`\n- `s` consists of lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "longest_palindrome_subseq",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.longest_palindrome_subseq(s)",
+    "helpers_assert_name": "longest_palindrome_subseq",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_longest_palindrome_subseq, run_longest_palindrome_subseq\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "LongestPalindromicSubsequenceII",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "longest_palindrome_subseq",
+                "signature": "(self, s: str) -> int",
+                "body": "        # TODO: Implement longest_palindrome_subseq\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_longest_palindrome_subseq",
+                "signature": "(self, s: str, expected: int)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('bbabab', 4)",
+                        "('dcbccacdb', 4)",
+                        "('a', 0)",
+                        "('ab', 0)",
+                        "('aa', 2)",
+                        "('aaaa', 2)",
+                        "('abba', 4)",
+                        "('abcba', 4)",
+                        "('abab', 2)",
+                        "('abcabcabb', 4)",
+                        "('aabbaa', 4)",
+                        "('abcddcba', 8)",
+                        "('abbbbbba', 4)",
+                        "('abcdefghij', 0)",
+                        "('ababababab', 8)",
+                        "('zyzzyxzyxy', 6)",
+                        "('aabbccddccbbaa', 8)",
+                        "('caaddadbbaaddcabcacababcbbacccbccaba', 18)",
+                        "('daddcdaaabbdcaccacbdcadcdaaaccacbb', 18)",
+                        "('adadddcdbbbadbabbdacbbcddbacaaadcaadcdcbb', 20)"
+                    ]
+                },
+                "body": "        result = run_longest_palindrome_subseq(Solution, s)\n        assert_longest_palindrome_subseq(result, expected)"
+            },
+            {
+                "name": "test_longest_palindrome_subseq_near_limits",
+                "test_decorator": "",
+                "signature": "(self, s: str, expected: int)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 250, 2, id='all-a')",
+                        "pytest.param('ab' * 125, 248, id='alternating-ab')",
+                        "pytest.param('abcdefghijklmnopqrstuvwxy' * 10, 18, id='cycle-25')",
+                        "pytest.param('abcdefghijklmnopqrstuvwxy' * 5 + 'yxwvutsrqponmlkjihgfedcba' * 5, 250, id='mirrored')"
+                    ]
+                },
+                "body": "        result = run_longest_palindrome_subseq(Solution, s)\n        assert_longest_palindrome_subseq(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_longest_palindrome_subseq, assert_longest_palindrome_subseq\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'bbabab'\nexpected = 4",
+    "playground_run": "result = run_longest_palindrome_subseq(Solution, s)\nresult",
+    "playground_assert": "assert_longest_palindrome_subseq(result, expected)"
+}

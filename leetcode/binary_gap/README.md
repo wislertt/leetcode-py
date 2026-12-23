@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 868](https://leetcode.com/problems/binary-gap/description/)
 

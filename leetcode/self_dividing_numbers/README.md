@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math
-**Tags:**
 
 **LeetCode:** [Problem 728](https://leetcode.com/problems/self-dividing-numbers/description/)
 

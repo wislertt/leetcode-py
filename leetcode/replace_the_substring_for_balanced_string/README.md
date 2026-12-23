@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 1234](https://leetcode.com/problems/replace-the-substring-for-balanced-string/description/)
 

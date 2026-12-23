@@ -1,0 +1,104 @@
+{
+    "problem_name": "minimum_weighted_subgraph_with_the_required_paths",
+    "solution_class_name": "Solution",
+    "problem_number": "2203",
+    "problem_title": "Minimum Weighted Subgraph With the Required Paths",
+    "difficulty": "Hard",
+    "topics": "Graph Theory, Heap (Priority Queue), Shortest Path",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer `n` denoting the number of nodes of a **weighted directed** graph. The nodes are numbered from `0` to `n - 1`.\n\nYou are also given a 2D integer array `edges` where <code>edges[i] = [from<sub>i</sub>, to<sub>i</sub>, weight<sub>i</sub>]</code> denotes that there exists a **directed** edge from <code>from<sub>i</sub></code> to <code>to<sub>i</sub></code> with weight <code>weight<sub>i</sub></code>.\n\nLastly, you are given three **distinct** integers `src1`, `src2`, and `dest` denoting three distinct nodes of the graph.\n\nReturn *the **minimum weight** of a subgraph of the graph such that it is **possible** to reach* `dest` *from both* `src1` *and* `src2` *via a set of edges of this subgraph*. In case such a subgraph does not exist, return `-1`.\n\nA **subgraph** is a graph whose vertices and edges are subsets of the original graph. The **weight** of a subgraph is the sum of weights of its constituent edges.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2022/02/17/example1drawio.png)\n\n```\nInput: n = 6, edges = [[0,2,2],[0,5,6],[1,0,3],[1,4,5],[2,1,1],[2,3,3],[2,3,4],[3,4,2],[4,5,1]], src1 = 0, src2 = 1, dest = 5\nOutput: 9\nExplanation:\nThe above figure represents the input graph.\nThe blue edges represent one of the subgraphs that yield the optimal answer.\nNote that the subgraph [[1,0,3],[0,5,6]] also yields the optimal answer. It is not possible to get a subgraph with less weight satisfying all the constraints.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2022/02/17/example2-1drawio.png)\n\n```\nInput: n = 3, edges = [[0,1,1],[2,1,1]], src1 = 0, src2 = 1, dest = 2\nOutput: -1\nExplanation:\nThe above figure represents the input graph.\nIt can be seen that there does not exist any path from node 1 to node 2, hence there are no subgraphs satisfying all the constraints.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>3 <= n <= 10<sup>5</sup></code>\n- <code>0 <= edges.length <= 10<sup>5</sup></code>\n- `edges[i].length == 3`\n- <code>0 <= from<sub>i</sub>, to<sub>i</sub>, src1, src2, dest <= n - 1</code>\n- <code>from<sub>i</sub> != to<sub>i</sub></code>\n- `src1`, `src2`, and `dest` are pairwise distinct.\n- <code>1 <= weight[i] <= 10<sup>5</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_weight",
+    "helpers_run_signature": "(solution_class: type, n: int, edges: list[list[int]], src1: int, src2: int, dest: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_weight(n, edges, src1, src2, dest)",
+    "helpers_assert_name": "minimum_weight",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_weight, run_minimum_weight\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumWeightedSubgraphWithTheRequiredPaths",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_weight",
+                "signature": "(self, n: int, edges: list[list[int]], src1: int, src2: int, dest: int) -> int",
+                "body": "        # TODO: Implement minimum_weight\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_weight",
+                "signature": "(self, n: int, edges: list[list[int]], src1: int, src2: int, dest: int, expected: int)",
+                "parametrize": "n, edges, src1, src2, dest, expected",
+                "test_cases": {
+                    "list": [
+                        "(6, [[0, 2, 2], [0, 5, 6], [1, 0, 3], [1, 4, 5], [2, 1, 1], [2, 3, 3], [2, 3, 4], [3, 4, 2], [4, 5, 1]], 0, 1, 5, 9)",
+                        "(3, [[0, 1, 1], [2, 1, 1]], 0, 1, 2, -1)",
+                        "(3, [], 0, 1, 2, -1)",
+                        "(3, [[0, 2, 4], [1, 2, 7]], 0, 1, 2, 11)",
+                        "(3, [[0, 1, 2], [1, 2, 3]], 0, 1, 2, 5)",
+                        "(4, [[0, 2, 1], [1, 2, 1], [2, 3, 10]], 0, 1, 3, 12)",
+                        "(4, [[0, 3, 5], [1, 3, 5], [0, 2, 4], [1, 2, 4], [2, 3, 4]], 0, 1, 3, 10)",
+                        "(3, [[0, 2, 100000], [1, 2, 100000]], 0, 1, 2, 200000)",
+                        "(3, [[0, 2, 5], [0, 2, 2], [1, 2, 3], [1, 2, 9]], 0, 1, 2, 5)",
+                        "(3, [[2, 0, 1], [2, 1, 1]], 0, 1, 2, -1)",
+                        "(4, [[0, 3, 1], [3, 1, 1]], 0, 1, 3, -1)",
+                        "(4, [[2, 1, 9], [2, 3, 5], [3, 0, 10], [1, 3, 14], [1, 3, 7], [2, 1, 13]], 1, 3, 0, 17)",
+                        "(5, [[3, 2, 18], [1, 4, 1], [3, 0, 5], [0, 1, 8], [2, 1, 5], [2, 1, 2], [2, 3, 7], [2, 3, 9], [3, 1, 4]], 2, 1, 4, 3)",
+                        "(6, [[2, 0, 20], [0, 1, 1], [5, 2, 14], [4, 1, 14], [1, 0, 15], [2, 5, 1], [2, 4, 11], [0, 3, 19], [3, 0, 9], [2, 5, 19], [5, 3, 8], [0, 5, 8]], 2, 4, 1, 25)",
+                        "(7, [[4, 2, 6], [0, 3, 15], [1, 4, 3], [1, 6, 12], [0, 1, 14], [6, 4, 13], [2, 3, 19], [6, 4, 1], [1, 0, 15], [0, 1, 1], [6, 0, 4], [5, 3, 18], [2, 4, 1], [5, 2, 3]], 6, 1, 0, 16)",
+                        "(8, [[4, 2, 1], [0, 4, 14], [0, 6, 1], [7, 0, 16], [0, 5, 18], [3, 5, 17], [6, 1, 17], [7, 5, 12], [5, 3, 6], [2, 1, 3], [3, 1, 19], [7, 3, 4], [0, 5, 19], [0, 2, 11], [0, 1, 9], [6, 0, 10], [7, 3, 11], [6, 0, 19], [4, 1, 18], [6, 0, 6]], 7, 6, 3, 34)"
+                    ]
+                },
+                "body": "        result = run_minimum_weight(Solution, n, edges, src1, src2, dest)\n        assert_minimum_weight(result, expected)"
+            },
+            {
+                "name": "test_minimum_weight_near_limits",
+                "signature": "(self, n: int, edges: list[list[int]], src1: int, src2: int, dest: int, expected: int)",
+                "parametrize": "n, edges, src1, src2, dest, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "(100000, [[i, i + 1, 100000] for i in range(99999)], 0, 1, 99999, 9999900000)",
+                        "(100000, [[i, 0, 1] for i in range(1, 100000)], 1, 2, 0, 2)"
+                    ]
+                },
+                "body": "        result = run_minimum_weight(Solution, n, edges, src1, src2, dest)\n        assert_minimum_weight(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_weight, assert_minimum_weight\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 6\nedges = [[0, 2, 2], [0, 5, 6], [1, 0, 3], [1, 4, 5], [2, 1, 1], [2, 3, 3], [2, 3, 4], [3, 4, 2], [4, 5, 1]]\nsrc1 = 0\nsrc2 = 1\ndest = 5\nexpected = 9",
+    "playground_run": "result = run_minimum_weight(Solution, n, edges, src1, src2, dest)\nresult",
+    "playground_assert": "assert_minimum_weight(result, expected)"
+}

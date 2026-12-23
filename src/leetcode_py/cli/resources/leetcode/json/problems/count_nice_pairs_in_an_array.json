@@ -1,0 +1,104 @@
+{
+    "problem_name": "count_nice_pairs_in_an_array",
+    "solution_class_name": "Solution",
+    "problem_number": "1814",
+    "problem_title": "Count Nice Pairs in an Array",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, Math, Counting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array `nums` that consists of non-negative integers. Let us define `rev(x)` as the reverse of the non-negative integer `x`. For example, `rev(123) = 321`, and `rev(120) = 21`. A pair of indices `(i, j)` is **nice** if it satisfies all of the following conditions:\n\n- `0 <= i < j < nums.length`\n- `nums[i] + rev(nums[j]) == nums[j] + rev(nums[i])`\n\nReturn *the number of nice pairs of indices*. Since that number can be too large, return it **modulo** <code>10<sup>9</sup> + 7</code>.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [42,11,1,97]\nOutput: 2\nExplanation: The two pairs are:\n - (0,3) : 42 + rev(97) = 42 + 79 = 121, 97 + rev(42) = 97 + 24 = 121.\n - (1,2) : 11 + rev(1) = 11 + 1 = 12, 1 + rev(11) = 1 + 11 = 12.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [13,10,35,24,76]\nOutput: 4\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= nums.length <= 10<sup>5</sup></code>\n- <code>0 <= nums[i] <= 10<sup>9</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_nice_pairs",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_nice_pairs(nums)",
+    "helpers_assert_name": "count_nice_pairs",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_nice_pairs, run_count_nice_pairs\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CountNicePairsInAnArray",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_nice_pairs",
+                "signature": "(self, nums: list[int]) -> int",
+                "body": "        # TODO: Implement count_nice_pairs\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_nice_pairs",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([42, 11, 1, 97], 2)",
+                        "([13, 10, 35, 24, 76], 4)",
+                        "([0], 0)",
+                        "([1000000000], 0)",
+                        "([0, 0], 1)",
+                        "([1, 2, 3, 4, 5], 10)",
+                        "([10, 100, 1000], 0)",
+                        "([12, 21], 0)",
+                        "([123, 123, 123], 3)",
+                        "([120, 21, 1000000000, 1], 0)",
+                        "([1, 11, 22, 101, 1001], 10)",
+                        "([1000000000, 999999999, 0], 1)",
+                        "([10, 21, 32, 43, 54], 10)",
+                        "([198, 56, 94, 171, 123, 59, 84, 3, 30, 29], 1)",
+                        "([199, 159, 142, 133, 180, 189, 176, 200, 72, 146, 100, 7, 162, 137, 76, 56, 156, 173, 29, 102, 17, 148, 183, 99, 43, 53, 5, 171, 175, 32], 22)",
+                        "([194, 184, 104, 165, 137, 143, 164, 28, 148, 46, 161, 87, 94, 7, 91, 67, 22, 17, 44, 70, 69, 108, 140, 197, 143, 130, 181, 124, 69, 62, 40, 21, 42, 176, 73, 190, 124, 152, 56, 8, 199, 108, 112, 93, 72, 130, 103, 185, 199, 130, 58, 5, 27, 124, 17, 67, 40, 113, 161, 86], 90)"
+                    ]
+                },
+                "body": "        result = run_count_nice_pairs(Solution, nums)\n        assert_count_nice_pairs(result, expected)"
+            },
+            {
+                "name": "test_count_nice_pairs_near_limits",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([0] * 100000, 999949972)",
+                        "([1000000000] + [999999999] * 99999, 999849973)"
+                    ]
+                },
+                "body": "        result = run_count_nice_pairs(Solution, nums)\n        assert_count_nice_pairs(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_nice_pairs, assert_count_nice_pairs\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [42, 11, 1, 97]\nexpected = 2",
+    "playground_run": "result = run_count_nice_pairs(Solution, nums)\nresult",
+    "playground_assert": "assert_count_nice_pairs(result, expected)"
+}

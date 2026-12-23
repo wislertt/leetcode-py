@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 1218](https://leetcode.com/problems/longest-arithmetic-subsequence-of-given-difference/description/)
 

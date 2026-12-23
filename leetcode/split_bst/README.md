@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Depth-First Search, Binary Search Tree, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 776](https://leetcode.com/problems/split-bst/description/)
 

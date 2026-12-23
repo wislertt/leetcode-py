@@ -1,0 +1,108 @@
+{
+    "problem_name": "maximum_height_by_stacking_cuboids",
+    "solution_class_name": "Solution",
+    "problem_number": "1691",
+    "problem_title": "Maximum Height by Stacking Cuboids",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given `n` `cuboids` where the dimensions of the i<sup>th</sup> cuboid is <code>cuboids[i] = [width<sub>i</sub>, length<sub>i</sub>, height<sub>i</sub>]</code> (**0-indexed**). Choose a **subset** of `cuboids` and place them on each other.\n\nYou can place cuboid `i` on cuboid `j` if <code>width<sub>i</sub> <= width<sub>j</sub></code> and <code>length<sub>i</sub> <= length<sub>j</sub></code> and <code>height<sub>i</sub> <= height<sub>j</sub></code>. You can rearrange any cuboid's dimensions by rotating it to put it on another cuboid.\n\nReturn *the **maximum height** of the stacked* `cuboids`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2019/10/21/image.jpg)\n\n```\nInput: cuboids = [[50,45,20],[95,37,53],[45,23,12]]\nOutput: 190\nExplanation: Cuboid 1 is placed on the bottom with the 53x37 side facing down with height 95.\nCuboid 0 is placed next with the 45x20 side facing down with height 50.\nCuboid 2 is placed next with the 23x12 side facing down with height 45.\nThe total height is 95 + 50 + 45 = 190.\n```"
+            },
+            {
+                "content": "```\nInput: cuboids = [[38,25,45],[76,35,3]]\nOutput: 76\nExplanation: You can't place any of the cuboids on the other.\nWe choose cuboid 1 and rotate it so that the 35x3 side is facing down and its height is 76.\n```"
+            },
+            {
+                "content": "```\nInput: cuboids = [[7,11,17],[7,17,11],[11,7,17],[11,17,7],[17,7,11],[17,11,7]]\nOutput: 102\nExplanation: After rearranging the cuboids, you can see that all cuboids have the same dimension.\nYou can place the 11x7 side down on all cuboids so their heights are 17.\nThe maximum height of stacked cuboids is 6 * 17 = 102.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == cuboids.length`\n- `1 <= n <= 100`\n- <code>1 <= width<sub>i</sub>, length<sub>i</sub>, height<sub>i</sub> <= 100</code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_height",
+    "helpers_run_signature": "(solution_class: type, cuboids: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_height(cuboids)",
+    "helpers_assert_name": "max_height",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_height, run_max_height\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumHeightByStackingCuboids",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_height",
+                "signature": "(self, cuboids: list[list[int]]) -> int",
+                "body": "        # TODO: Implement max_height\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_height",
+                "signature": "(self, cuboids: list[list[int]], expected: int)",
+                "parametrize": "cuboids, expected",
+                "test_cases": {
+                    "list": [
+                        "([[50, 45, 20], [95, 37, 53], [45, 23, 12]], 190)",
+                        "([[38, 25, 45], [76, 35, 3]], 76)",
+                        "([[7, 11, 17], [7, 17, 11], [11, 7, 17], [11, 17, 7], [17, 7, 11], [17, 11, 7]], 102)",
+                        "([[1, 1, 1]], 1)",
+                        "([[1, 100, 50]], 100)",
+                        "([[100, 100, 100], [100, 100, 100]], 200)",
+                        "([[1, 2, 3], [2, 3, 4], [3, 4, 5]], 12)",
+                        "([[10, 10, 1], [9, 9, 2]], 10)",
+                        "([[3, 3, 3], [2, 2, 4]], 4)",
+                        "([[5, 5, 5], [5, 5, 4], [5, 4, 4], [4, 4, 4]], 19)",
+                        "([[5, 8, 9], [7, 7, 7], [5, 5, 6]], 15)",
+                        "([[5, 16, 7], [16, 13, 19], [14, 2, 18], [14, 11, 15]], 37)",
+                        "([[4, 1, 3], [7, 6, 4], [9, 3, 5], [10, 5, 8], [4, 8, 3]], 31)",
+                        "([[71, 20, 37], [37, 70, 11], [10, 4, 82], [85, 75, 95], [12, 75, 50], [49, 45, 98]], 240)",
+                        "([[7, 7, 9], [11, 9, 12], [6, 8, 5], [15, 8, 3], [5, 6, 3], [4, 8, 2], [6, 10, 5]], 38)"
+                    ]
+                },
+                "body": "        result = run_max_height(Solution, cuboids)\n        assert_max_height(result, expected)"
+            },
+            {
+                "name": "test_max_height_near_limits",
+                "signature": "(self, cuboids: list[list[int]], expected: int)",
+                "parametrize": "cuboids, expected",
+                "test_cases": {
+                    "list": [
+                        "([[100, 100, 100]] * 100, 10000)",
+                        "([[1, 1, 1]] * 100, 100)",
+                        "([[i, i, i] for i in range(1, 101)], 5050)",
+                        "([[101 - i, i, 100] for i in range(1, 101)], 200)"
+                    ]
+                },
+                "body": "        result = run_max_height(Solution, cuboids)\n        assert_max_height(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_height, assert_max_height\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ncuboids = [[50, 45, 20], [95, 37, 53], [45, 23, 12]]\nexpected = 190",
+    "playground_run": "result = run_max_height(Solution, cuboids)\nresult",
+    "playground_assert": "assert_max_height(result, expected)"
+}

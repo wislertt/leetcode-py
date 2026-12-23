@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Math
-**Tags:**
 
 **LeetCode:** [Problem 598](https://leetcode.com/problems/range-addition-ii/description/)
 

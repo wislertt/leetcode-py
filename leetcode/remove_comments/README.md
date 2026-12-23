@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, String
-**Tags:**
 
 **LeetCode:** [Problem 722](https://leetcode.com/problems/remove-comments/description/)
 

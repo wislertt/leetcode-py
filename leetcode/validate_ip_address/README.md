@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 468](https://leetcode.com/problems/validate-ip-address/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Segment Tree, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 699](https://leetcode.com/problems/falling-squares/description/)
 

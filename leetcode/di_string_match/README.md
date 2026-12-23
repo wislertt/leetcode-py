@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Two Pointers, String, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 942](https://leetcode.com/problems/di-string-match/description/)
 

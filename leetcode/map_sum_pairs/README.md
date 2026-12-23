@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Design, Trie
-**Tags:**
 
 **LeetCode:** [Problem 677](https://leetcode.com/problems/map-sum-pairs/description/)
 

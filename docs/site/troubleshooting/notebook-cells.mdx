@@ -4,11 +4,15 @@ sidebarTitle: Notebook cells
 description: "Playground files in the repository use jupytext percent format, so cells need an editor that understands # %% markers: the VS Code interactive window or JupyterLab with jupytext enabled."
 ---
 
+<Note>
+    For contributors working in a clone of the repository. `lcpy gen` writes a `playground.ipynb`; to
+    open that one, see [Notebooks](/practice/notebooks).
+</Note>
+
 No error is raised. `playground.py` opens as a plain Python file with
-`# %%` markers instead of notebook cells. `lcpy gen` writes a real
-`playground.ipynb`, but the repository keeps playgrounds in jupytext
-percent format: one `.py` file that behaves as a notebook in the right
-editor.
+`# %%` markers instead of notebook cells. The repository keeps playgrounds
+in jupytext percent format: one `.py` file that behaves as a notebook in the right
+editor, with clean diffs.
 
 ## Fix
 
@@ -17,9 +21,12 @@ editor.
   `# %%` natively.
 - **JupyterLab**: enable the jupytext contents manager so percent-format
   files open as notebooks.
+- **One-off conversion**: `uv run jupytext --to ipynb leetcode/two_sum/playground.py`.
 - **Committed an `.ipynb` by accident**: the repo keeps playgrounds as
   percent-format Python. In a repository checkout, run `bake nb-to-py`
   to convert everything back and delete the `.ipynb` files.
+- **Generated with `bake p-gen`**: that also writes `.ipynb`, so run
+  `bake nb-to-py` before you commit.
 
 How the playground is meant to be used is covered in
 [Notebooks](/practice/notebooks).

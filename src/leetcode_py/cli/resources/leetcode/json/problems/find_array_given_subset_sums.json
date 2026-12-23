@@ -1,0 +1,110 @@
+{
+    "problem_name": "find_array_given_subset_sums",
+    "solution_class_name": "Solution",
+    "problem_number": "1982",
+    "problem_title": "Find Array Given Subset Sums",
+    "difficulty": "Hard",
+    "topics": "Array, Hash Table, Sorting, Counting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer `n` representing the length of an unknown array that you are trying to recover. You are also given an array `sums` containing the values of all <code>2<sup>n</sup></code> **subset sums** of the unknown array (in no particular order).\n\nReturn *the array* `ans` *of length* `n` *representing the unknown array. If **multiple** answers exist, return **any** of them*.\n\nAn array `sub` is a **subset** of an array `arr` if `sub` can be obtained from `arr` by deleting some (possibly zero or all) elements of `arr`. The sum of the elements in `sub` is one possible **subset sum** of `arr`. The sum of an empty array is considered to be `0`.\n\n**Note:** Test cases are generated such that there will **always** be at least one correct answer.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: n = 3, sums = [-3,-2,-1,0,0,1,2,3]\nOutput: [1,2,-3]\nExplanation: [1,2,-3] is able to achieve the given subset sums:\n- []: sum is 0\n- [1]: sum is 1\n- [2]: sum is 2\n- [1,2]: sum is 3\n- [-3]: sum is -3\n- [1,-3]: sum is -2\n- [2,-3]: sum is -1\n- [1,2,-3]: sum is 0\nNote that any permutation of [1,2,-3] and also any permutation of [-1,-2,3] will also be accepted.\n```"
+            },
+            {
+                "content": "```\nInput: n = 2, sums = [0,0,0,0]\nOutput: [0,0]\nExplanation: The only correct answer is [0,0].\n```"
+            },
+            {
+                "content": "```\nInput: n = 4, sums = [0,0,5,5,4,-1,4,9,9,-1,4,3,4,8,3,8]\nOutput: [0,-1,4,5]\nExplanation: [0,-1,4,5] is able to achieve the given subset sums.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n <= 15`\n- <code>sums.length == 2<sup>n</sup></code>\n- <code>-10<sup>4</sup> <= sums[i] <= 10<sup>4</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "recover_array",
+    "helpers_run_signature": "(solution_class: type, n: int, sums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.recover_array(n, sums)",
+    "helpers_assert_name": "recover_array",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert len(result) == len(expected)\n    result_sums, expected_sums = [0], [0]\n    for a, b in zip(result, expected, strict=True):\n        result_sums += [s + a for s in result_sums]\n        expected_sums += [s + b for s in expected_sums]\n    assert sorted(result_sums) == sorted(expected_sums)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_recover_array, run_recover_array\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindArrayGivenSubsetSums",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "recover_array",
+                "signature": "(self, n: int, sums: list[int]) -> list[int]",
+                "body": "        # TODO: Implement recover_array\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_recover_array",
+                "signature": "(self, n: int, sums: list[int], expected: list[int])",
+                "parametrize": "n, sums, expected",
+                "test_cases": {
+                    "list": [
+                        "(3, [-3, -2, -1, 0, 0, 1, 2, 3], [1, 2, -3])",
+                        "(2, [0, 0, 0, 0], [0, 0])",
+                        "(4, [0, 0, 5, 5, 4, -1, 4, 9, 9, -1, 4, 3, 4, 8, 3, 8], [0, -1, 4, 5])",
+                        "(1, [0, 7], [7])",
+                        "(1, [0, -7], [-7])",
+                        "(1, [0, 0], [0])",
+                        "(1, [0, 10000], [10000])",
+                        "(1, [0, -10000], [-10000])",
+                        "(2, [-5, 5, 0, 0], [5, -5])",
+                        "(3, [0, -3, -5, -2, -3, -1, -4, -6], [-1, -2, -3])",
+                        "(3, [2, 0, 4, 6, 2, 2, 4, 4], [2, 2, 2])",
+                        "(4, [10, 6, 13, 15, 5, 9, 2, 12, 11, 4, 0, 1, 7, 14, 8, 3], [1, 2, 4, 8])",
+                        "(4, [0, -4, 0, 4, 0, 0, 4, 8, 4, 0, 8, 4, 0, 4, 4, -4], [-4, 0, 4, 4])",
+                        "(5, [0, 2, 6, 5, 6, 8, 9, 5, 1, 5, 2, -1, -1, 7, 5, -1, 4, 1, 4, -2, 7, 3, 0, 8, 8, 2, 3, 8, 9, 2, -2, -1], [3, -1, -1, 6, 0])",
+                        "(5, [45, 0, 54, -24, 70, 110, -73, -28, 45, 21, 5, 16, 5, 12, 94, -89, 49, 61, -4, 61, 16, 25, -49, -40, 21, -44, -33, -24, 65, 0, 9, -40], [49, -40, -49, 45, 16])",
+                        "(4, [-243, -50, 366, 193, 173, -274, -447, -81, 162, 0, -31, -690, -254, -497, 416, 609], [193, -243, -447, 416])"
+                    ]
+                },
+                "body": "        result = run_recover_array(Solution, n, sums)\n        assert_recover_array(result, expected)"
+            },
+            {
+                "name": "test_recover_array_near_limits",
+                "signature": "(self, n: int, sums: list[int], expected: list[int])",
+                "parametrize": "n, sums, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(15, [0] * 32768, [0] * 15, id='all-zeros')",
+                        "pytest.param(15, [666 * i.bit_count() for i in range(32768)], [666] * 15, id='all-equal-positive')",
+                        "pytest.param(15, [-666 * i.bit_count() for i in range(32768)], [-666] * 15, id='all-equal-negative')",
+                        "pytest.param(14, [700 * ((i & 127).bit_count() - (i >> 7).bit_count()) for i in range(16384)], [700] * 7 + [-700] * 7, id='mixed-signs')",
+                        "pytest.param(15, [*range(-10000, -1808), *range(8192)] * 2, [-10000, *(2**k for k in range(13)), 0], id='distinct-range')"
+                    ]
+                },
+                "body": "        result = run_recover_array(Solution, n, sums)\n        assert_recover_array(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_recover_array, assert_recover_array\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 3\nsums = [-3, -2, -1, 0, 0, 1, 2, 3]\nexpected = [1, 2, -3]",
+    "playground_run": "result = run_recover_array(Solution, n, sums)\nresult",
+    "playground_assert": "assert_recover_array(result, expected)"
+}

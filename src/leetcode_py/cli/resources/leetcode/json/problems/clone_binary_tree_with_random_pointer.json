@@ -1,0 +1,107 @@
+{
+    "problem_name": "clone_binary_tree_with_random_pointer",
+    "solution_class_name": "Solution",
+    "problem_number": "1485",
+    "problem_title": "Clone Binary Tree With Random Pointer",
+    "difficulty": "Medium",
+    "topics": "Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A binary tree is given such that each node contains an additional random pointer which could point to any node in the tree or `null`.\n\nReturn a [**deep copy**](https://en.wikipedia.org/wiki/Object_copying#Deep_copy) of the tree.\n\nThe tree is represented in the same input/output way as normal binary trees where each node is represented as a pair of `[val, random_index]` where:\n\n- `val`: an integer representing `Node.val`\n- `random_index`: the index of the node (in the input) where the random pointer points to, or `null` if it does not point to any node.\n\nYou will be given the tree in class `Node` and you should return the cloned tree in class `NodeCopy`. `NodeCopy` class is just a clone of `Node` class with the same attributes and constructors.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/06/17/clone_1.png)\n\n```\nInput: root = [[1,null],null,[4,3],[7,0]]\nOutput: [[1,null],null,[4,3],[7,0]]\nExplanation: The original binary tree is [1,null,4,7].\nThe random pointer of node one is null, so it is represented as [1, null].\nThe random pointer of node 4 is node 7, so it is represented as [4, 3] where 3 is the index of node 7 in the array representing the tree.\nThe random pointer of node 7 is node 1, so it is represented as [7, 0] where 0 is the index of node 1 in the array representing the tree.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/06/17/clone_2.png)\n\n```\nInput: root = [[1,4],null,[1,0],null,[1,5],[1,5]]\nOutput: [[1,4],null,[1,0],null,[1,5],[1,5]]\nExplanation: The random pointer of a node can be the node itself.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2020/06/17/clone_3.png)\n\n```\nInput: root = [[1,6],[2,5],[3,4],[4,3],[5,2],[6,1],[7,0]]\nOutput: [[1,6],[2,5],[3,4],[4,3],[5,2],[6,1],[7,0]]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The number of nodes in the `tree` is in the range `[0, 1000]`.\n- `1 <= Node.val <= 10^6`",
+    "readme_additional": "",
+    "helpers_imports": "from .solution import Node, NodeCopy",
+    "helpers_content": "def _build_tree(nodes: list[list[int | None] | None]) -> Node | None:\n    if not nodes:\n        return None\n    created: list[Node | None] = []\n    for spec in nodes:\n        if spec is None:\n            created.append(None)\n            continue\n        val = spec[0]\n        assert val is not None\n        created.append(Node(val))\n    present = [(node, spec) for node, spec in zip(created, nodes, strict=True) if node is not None]\n    for k, (node, spec) in enumerate(present):\n        if 2 * k + 1 < len(created):\n            node.left = created[2 * k + 1]\n        if 2 * k + 2 < len(created):\n            node.right = created[2 * k + 2]\n        random_index = spec[1] if spec is not None else None\n        if random_index is not None:\n            node.random = created[random_index]\n    return created[0]\n\n\ndef _serialize_tree(root: NodeCopy | None) -> list[list[int | None] | None]:\n    order: list[NodeCopy | None] = []\n    queue: list[NodeCopy | None] = [root]\n    for node in queue:\n        order.append(node)\n        if node is not None:\n            assert isinstance(node, NodeCopy), \"the copy must be made of NodeCopy nodes\"\n            queue.extend((node.left, node.right))\n    while order and order[-1] is None:\n        order.pop()\n    index_by_id = {id(node): i for i, node in enumerate(order) if node is not None}\n    result: list[list[int | None] | None] = []\n    for node in order:\n        if node is None:\n            result.append(None)\n            continue\n        random_index = None if node.random is None else index_by_id[id(node.random)]\n        result.append([node.val, random_index])\n    return result",
+    "helpers_run_name": "copy_random_binary_tree",
+    "helpers_run_signature": "(solution_class: type, nodes: list[list[int | None] | None])",
+    "helpers_run_body": "    implementation = solution_class()\n    copied = implementation.copy_random_binary_tree(_build_tree(nodes))\n    return _serialize_tree(copied)",
+    "helpers_assert_name": "copy_random_binary_tree",
+    "helpers_assert_signature": "(result: list[list[int | None] | None], expected: list[list[int | None] | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "from __future__ import annotations",
+    "solution_contents": "class Node:\n    def __init__(\n        self,\n        val: int = 0,\n        left: Node | None = None,\n        right: Node | None = None,\n        random: Node | None = None,\n    ) -> None:\n        self.val = val\n        self.left = left\n        self.right = right\n        self.random = random\n\n\nclass NodeCopy:\n    def __init__(\n        self,\n        val: int = 0,\n        left: NodeCopy | None = None,\n        right: NodeCopy | None = None,\n        random: NodeCopy | None = None,\n    ) -> None:\n        self.val = val\n        self.left = left\n        self.right = right\n        self.random = random\n\n\n",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_copy_random_binary_tree, run_copy_random_binary_tree\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CloneBinaryTreeWithRandomPointer",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "copy_random_binary_tree",
+                "signature": "(self, root: Node | None) -> NodeCopy | None",
+                "body": "        # TODO: Implement copy_random_binary_tree\n        return None"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_copy_random_binary_tree",
+                "signature": "(self, nodes: list[list[int | None] | None], expected: list[list[int | None] | None])",
+                "parametrize": "nodes, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, None], None, [4, 3], [7, 0]], [[1, None], None, [4, 3], [7, 0]])",
+                        "([[1, 4], None, [1, 0], None, [1, 5], [1, 5]], [[1, 4], None, [1, 0], None, [1, 5], [1, 5]])",
+                        "([[1, 6], [2, 5], [3, 4], [4, 3], [5, 2], [6, 1], [7, 0]], [[1, 6], [2, 5], [3, 4], [4, 3], [5, 2], [6, 1], [7, 0]])",
+                        "([], [])",
+                        "([[1, None]], [[1, None]])",
+                        "([[1000000, 0]], [[1000000, 0]])",
+                        "([[1, 1], [2, 0]], [[1, 1], [2, 0]])",
+                        "([[1, None], [2, None], [3, None]], [[1, None], [2, None], [3, None]])",
+                        "([[5, 0], [5, 1], [5, 2]], [[5, 0], [5, 1], [5, 2]])",
+                        "([[1, 3], [2, None], None, [3, 0]], [[1, 3], [2, None], None, [3, 0]])",
+                        "([[2, 2], None, [2, 2]], [[2, 2], None, [2, 2]])",
+                        "([[9, 3], [8, 3], [7, 3], [6, 3]], [[9, 3], [8, 3], [7, 3], [6, 3]])",
+                        "([[46, 3], [87, 7], [80, 6], [12, 5], None, [15, None], [60, None], [88, 7], None, None, [18, 2]], [[46, 3], [87, 7], [80, 6], [12, 5], None, [15, None], [60, None], [88, 7], None, None, [18, 2]])",
+                        "([[34, 7], [15, 7], [88, 6], [19, 11], None, None, [33, 7], [37, 18], None, None, [33, 10], [26, 13], None, [9, 18], None, None, None, None, [58, 11], [77, 2], [25, None]], [[34, 7], [15, 7], [88, 6], [19, 11], None, None, [33, 7], [37, 18], None, None, [33, 10], [26, 13], None, [9, 18], None, None, None, None, [58, 11], [77, 2], [25, None]])",
+                        "([[71, 18], [24, 19], None, [4, None], [94, 21], None, [78, 19], None, [95, 24], None, None, [94, 26], [84, 0], [61, 19], [81, 6], None, [22, 1], [8, 23], [24, 1], [88, 18], [83, 23], [44, 16], [21, 23], [48, 14], [1, 13], None, [71, 12]], [[71, 18], [24, 19], None, [4, None], [94, 21], None, [78, 19], None, [95, 24], None, None, [94, 26], [84, 0], [61, 19], [81, 6], None, [22, 1], [8, 23], [24, 1], [88, 18], [83, 23], [44, 16], [21, 23], [48, 14], [1, 13], None, [71, 12]])"
+                    ]
+                },
+                "body": "        result = run_copy_random_binary_tree(Solution, nodes)\n        assert_copy_random_binary_tree(result, expected)"
+            },
+            {
+                "name": "test_copy_random_binary_tree_near_limits",
+                "test_decorator": "",
+                "signature": "(self, nodes: list[list[int | None] | None], expected: list[list[int | None] | None])",
+                "parametrize": "nodes, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([[i + 1, 999 - i] for i in range(1000)], [[i + 1, 999 - i] for i in range(1000)], id=\"complete-1000\")",
+                        "pytest.param([[1, 1998], *([None, [10**6, 0]] * 999)], [[1, 1998], *([None, [10**6, 0]] * 999)], id=\"right-chain-random-to-ends\")",
+                        "pytest.param([[1, 2], *(x for k in range(1, 1000) for x in (None, [k, min(2 * k + 2, 1998)]))], [[1, 2], *(x for k in range(1, 1000) for x in (None, [k, min(2 * k + 2, 1998)]))], id=\"right-chain-random-forward\")"
+                    ]
+                },
+                "body": "        result = run_copy_random_binary_tree(Solution, nodes)\n        assert_copy_random_binary_tree(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_copy_random_binary_tree, assert_copy_random_binary_tree\nfrom solution import Solution",
+    "playground_setup": "# Example test case (each node is [val, random_index])\nnodes: list[list[int | None] | None] = [[1, None], None, [4, 3], [7, 0]]\nexpected: list[list[int | None] | None] = [[1, None], None, [4, 3], [7, 0]]",
+    "playground_run": "result = run_copy_random_binary_tree(Solution, nodes)\nresult",
+    "playground_assert": "assert_copy_random_binary_tree(result, expected)"
+}

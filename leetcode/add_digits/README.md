@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, Simulation, Number Theory
-**Tags:**
 
 **LeetCode:** [Problem 258](https://leetcode.com/problems/add-digits/description/)
 

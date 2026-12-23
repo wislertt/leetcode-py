@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Two Pointers, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 969](https://leetcode.com/problems/pancake-sorting/description/)
 

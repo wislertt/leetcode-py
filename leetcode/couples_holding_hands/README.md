@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Greedy, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory
-**Tags:**
 
 **LeetCode:** [Problem 765](https://leetcode.com/problems/couples-holding-hands/description/)
 

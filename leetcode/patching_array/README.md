@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 330](https://leetcode.com/problems/patching-array/description/)
 

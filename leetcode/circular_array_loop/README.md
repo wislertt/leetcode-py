@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Two Pointers, Floyd's Cycle Finding Algorithm
-**Tags:**
 
 **LeetCode:** [Problem 457](https://leetcode.com/problems/circular-array-loop/description/)
 

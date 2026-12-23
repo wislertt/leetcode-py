@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Two Pointers, String
-**Tags:**
 
 **LeetCode:** [Problem 809](https://leetcode.com/problems/expressive-words/description/)
 

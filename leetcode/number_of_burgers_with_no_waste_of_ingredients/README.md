@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math
-**Tags:**
 
 **LeetCode:** [Problem 1276](https://leetcode.com/problems/number-of-burgers-with-no-waste-of-ingredients/description/)
 

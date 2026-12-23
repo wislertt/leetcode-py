@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Binary Search, Design
-**Tags:**
 
 **LeetCode:** [Problem 911](https://leetcode.com/problems/online-election/description/)
 

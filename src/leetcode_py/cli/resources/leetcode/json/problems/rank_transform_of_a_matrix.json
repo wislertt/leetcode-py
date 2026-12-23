@@ -1,0 +1,109 @@
+{
+    "problem_name": "rank_transform_of_a_matrix",
+    "solution_class_name": "Solution",
+    "problem_number": "1632",
+    "problem_title": "Rank Transform of a Matrix",
+    "difficulty": "Hard",
+    "topics": "Array, Union-Find, Graph Theory, Topological Sort, Sorting, Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an `m x n` `matrix`, return *a new matrix* `answer` *where* `answer[row][col]` *is the* ***rank*** *of* `matrix[row][col]`.\n\nThe **rank** is an **integer** that represents how large an element is compared to other elements. It is calculated using the following rules:\n\n- The rank is an integer starting from `1`.\n- If two elements `p` and `q` are in the **same row or column**, then:\n    - If `p < q` then `rank(p) < rank(q)`\n    - If `p == q` then `rank(p) == rank(q)`\n    - If `p > q` then `rank(p) > rank(q)`\n- The **rank** should be as **small** as possible.\n\nThe test cases are generated so that `answer` is unique under the given rules.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/10/18/rank1.jpg)\n\n```\nInput: matrix = [[1,2],[3,4]]\nOutput: [[1,2],[2,3]]\nExplanation:\nThe rank of matrix[0][0] is 1 because it is the smallest integer in its row and column.\nThe rank of matrix[0][1] is 2 because matrix[0][1] > matrix[0][0] and matrix[0][0] is rank 1.\nThe rank of matrix[1][0] is 2 because matrix[1][0] > matrix[0][0] and matrix[0][0] is rank 1.\nThe rank of matrix[1][1] is 3 because matrix[1][1] > matrix[0][1], matrix[1][1] > matrix[1][0], and both matrix[0][1] and matrix[1][0] are rank 2.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/10/18/rank2.jpg)\n\n```\nInput: matrix = [[7,7],[7,7]]\nOutput: [[1,1],[1,1]]\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2020/10/18/rank3.jpg)\n\n```\nInput: matrix = [[20,-21,14],[-19,4,19],[22,-47,24],[-19,4,19]]\nOutput: [[4,2,3],[1,3,4],[5,1,6],[1,3,4]]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `m == matrix.length`\n- `n == matrix[i].length`\n- `1 <= m, n <= 500`\n- <code>-10<sup>9</sup> <= matrix[row][col] <= 10<sup>9</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "matrix_rank_transform",
+    "helpers_run_signature": "(solution_class: type, matrix: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.matrix_rank_transform(matrix)",
+    "helpers_assert_name": "matrix_rank_transform",
+    "helpers_assert_signature": "(result: list[list[int]], expected: list[list[int]]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_matrix_rank_transform, run_matrix_rank_transform\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "RankTransformOfAMatrix",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "matrix_rank_transform",
+                "signature": "(self, matrix: list[list[int]]) -> list[list[int]]",
+                "body": "        # TODO: Implement matrix_rank_transform\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_matrix_rank_transform",
+                "signature": "(self, matrix: list[list[int]], expected: list[list[int]])",
+                "parametrize": "matrix, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 2], [3, 4]], [[1, 2], [2, 3]])",
+                        "([[7, 7], [7, 7]], [[1, 1], [1, 1]])",
+                        "([[20, -21, 14], [-19, 4, 19], [22, -47, 24], [-19, 4, 19]], [[4, 2, 3], [1, 3, 4], [5, 1, 6], [1, 3, 4]])",
+                        "([[5]], [[1]])",
+                        "([[-1000000000, 1000000000]], [[1, 2]])",
+                        "([[1000000000], [-1000000000], [0]], [[3], [1], [2]])",
+                        "([[1, 2, 3, 4, 5]], [[1, 2, 3, 4, 5]])",
+                        "([[5], [4], [4], [1]], [[3], [2], [2], [1]])",
+                        "([[1, 0], [0, 1]], [[2, 1], [1, 2]])",
+                        "([[2, 1, 1], [1, 3, 1], [1, 1, 4]], [[2, 1, 1], [1, 2, 1], [1, 1, 2]])",
+                        "([[-37, -50, -3, 44], [-37, 46, 13, -32], [47, -42, -3, -40], [-17, -22, -39, 24]], [[2, 1, 4, 6], [2, 6, 5, 4], [5, 2, 4, 3], [4, 3, 1, 5]])",
+                        "([[-1, 2, -1], [-2, -1, 1], [0, 0, 1]], [[2, 4, 2], [1, 2, 4], [3, 3, 4]])",
+                        "([[-1, 2, 0, -1, 1], [1, -2, 3, -1, 3], [2, -1, -3, 2, -3], [-2, -2, 0, 0, -3]], [[3, 6, 4, 3, 5], [4, 2, 6, 3, 6], [5, 3, 1, 5, 1], [2, 2, 4, 4, 1]])",
+                        "([[3, 10, -2, 10], [-7, -4, -9, -10], [-2, 10, 3, 10], [5, 7, 3, 6], [-8, 1, 2, -10]], [[5, 11, 3, 11], [3, 4, 2, 1], [4, 11, 7, 11], [8, 10, 7, 9], [2, 5, 6, 1]])",
+                        "([[1, -3, 0, 3, 4, 0], [-1, 0, -4, -1, -1, 3], [2, 2, -4, 2, -4, -3], [0, -1, -4, 0, -2, 4], [1, 4, -1, -2, 1, 0], [-4, 4, -1, 3, -3, -4]], [[6, 1, 4, 8, 9, 4], [4, 5, 1, 4, 4, 6], [7, 7, 1, 7, 1, 2], [5, 4, 1, 5, 3, 7], [6, 9, 3, 1, 6, 4], [1, 9, 3, 8, 2, 1]])",
+                        "([[79, -74, 9, -34, -86, 99, -22], [20, -71, -100, 10, 41, 26, 49], [-36, 57, 56, -43, -23, 68, -54], [82, -21, -89, 75, 15, -16, -56], [4, 37, -93, 23, 55, 91, -74]], [[10, 2, 9, 7, 1, 14, 8], [9, 3, 1, 8, 11, 10, 12], [7, 11, 10, 6, 8, 12, 5], [11, 5, 3, 10, 9, 6, 4], [8, 10, 2, 9, 12, 13, 3]])"
+                    ]
+                },
+                "body": "        result = run_matrix_rank_transform(Solution, matrix)\n        assert_matrix_rank_transform(result, expected)"
+            },
+            {
+                "name": "test_matrix_rank_transform_near_limits",
+                "test_decorator": "",
+                "signature": "(self, matrix: list[list[int]], expected: list[list[int]])",
+                "parametrize": "matrix, expected",
+                "test_cases": {
+                    "list": [
+                        "([[0] * 500 for _ in range(500)], [[1] * 500 for _ in range(500)])",
+                        "([[r * 500 + c for c in range(500)] for r in range(500)], [[r + c + 1 for c in range(500)] for r in range(500)])",
+                        "([[10**9 - r - c for c in range(500)] for r in range(500)], [[999 - r - c for c in range(500)] for r in range(500)])",
+                        "([[10**9 if r == c else -(10**9) for c in range(500)] for r in range(500)], [[2 if r == c else 1 for c in range(500)] for r in range(500)])"
+                    ]
+                },
+                "body": "        result = run_matrix_rank_transform(Solution, matrix)\n        assert_matrix_rank_transform(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_matrix_rank_transform, assert_matrix_rank_transform\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nmatrix = [[1, 2], [3, 4]]\nexpected = [[1, 2], [2, 3]]",
+    "playground_run": "result = run_matrix_rank_transform(Solution, matrix)\nresult",
+    "playground_assert": "assert_matrix_rank_transform(result, expected)"
+}

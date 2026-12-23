@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Design, Heap (Priority Queue), Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 855](https://leetcode.com/problems/exam-room/description/)
 

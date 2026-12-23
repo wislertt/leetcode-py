@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor, DP on Trees
-**Tags:**
 
 **LeetCode:** [Problem 865](https://leetcode.com/problems/smallest-subtree-with-all-the-deepest-nodes/description/)
 

@@ -1,0 +1,104 @@
+{
+    "problem_name": "display_table_of_food_orders_in_a_restaurant",
+    "solution_class_name": "Solution",
+    "problem_number": "1418",
+    "problem_title": "Display Table of Food Orders in a Restaurant",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, String, Sorting, Ordered Set",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given the array `orders`, which represents the orders that customers have done in a restaurant. More specifically <code>orders[i]=[customerName<sub>i</sub>,tableNumber<sub>i</sub>,foodItem<sub>i</sub>]</code> where <code>customerName<sub>i</sub></code> is the name of the customer, <code>tableNumber<sub>i</sub></code> is the table customer sit at, and <code>foodItem<sub>i</sub></code> is the item customer orders.\n\n*Return the restaurant's \u201c**display table**\u201d*. The \u201c**display table**\u201d is a table whose row entries denote how many of each food item each table ordered. The first column is the table number and the remaining columns correspond to each food item in alphabetical order. The first row should be a header whose first column is \u201cTable\u201d, followed by the names of the food items. Note that the customer names are not part of the table. Additionally, the rows should be sorted in numerically increasing order.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: orders = [[\"David\",\"3\",\"Ceviche\"],[\"Corina\",\"10\",\"Beef Burrito\"],[\"David\",\"3\",\"Fried Chicken\"],[\"Carla\",\"5\",\"Water\"],[\"Carla\",\"5\",\"Ceviche\"],[\"Rous\",\"3\",\"Ceviche\"]]\nOutput: [[\"Table\",\"Beef Burrito\",\"Ceviche\",\"Fried Chicken\",\"Water\"],[\"3\",\"0\",\"2\",\"1\",\"0\"],[\"5\",\"0\",\"1\",\"0\",\"1\"],[\"10\",\"1\",\"0\",\"0\",\"0\"]]\nExplanation:\nThe displaying table looks like:\nTable,Beef Burrito,Ceviche,Fried Chicken,Water\n3    ,0           ,2      ,1            ,0\n5    ,0           ,1      ,0            ,1\n10   ,1           ,0      ,0            ,0\nFor the table 3: David orders \"Ceviche\" and \"Fried Chicken\", and Rous orders \"Ceviche\".\nFor the table 5: Carla orders \"Water\" and \"Ceviche\".\nFor the table 10: Corina orders \"Beef Burrito\".\n```"
+            },
+            {
+                "content": "```\nInput: orders = [[\"James\",\"12\",\"Fried Chicken\"],[\"Ratesh\",\"12\",\"Fried Chicken\"],[\"Amadeus\",\"12\",\"Fried Chicken\"],[\"Adam\",\"1\",\"Canadian Waffles\"],[\"Brianna\",\"1\",\"Canadian Waffles\"]]\nOutput: [[\"Table\",\"Canadian Waffles\",\"Fried Chicken\"],[\"1\",\"2\",\"0\"],[\"12\",\"0\",\"3\"]]\nExplanation:\nFor the table 1: Adam and Brianna order \"Canadian Waffles\".\nFor the table 12: James, Ratesh and Amadeus order \"Fried Chicken\".\n```"
+            },
+            {
+                "content": "```\nInput: orders = [[\"Laura\",\"2\",\"Bean Burrito\"],[\"Jhon\",\"2\",\"Beef Burrito\"],[\"Melissa\",\"2\",\"Soda\"]]\nOutput: [[\"Table\",\"Bean Burrito\",\"Beef Burrito\",\"Soda\"],[\"2\",\"1\",\"1\",\"1\"]]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= orders.length <= 5 * 10^4`\n- `orders[i].length == 3`\n- <code>1 <= customerName<sub>i</sub>.length, foodItem<sub>i</sub>.length <= 20</code>\n- <code>customerName<sub>i</sub></code> and <code>foodItem<sub>i</sub></code> consist of lowercase and uppercase English letters and the space character.\n- <code>tableNumber<sub>i</sub></code> is a valid integer between `1` and `500`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "display_table",
+    "helpers_run_signature": "(solution_class: type, orders: list[list[str]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.display_table(orders)",
+    "helpers_assert_name": "display_table",
+    "helpers_assert_signature": "(result: list[list[str]], expected: list[list[str]]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_display_table, run_display_table\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DisplayTableOfFoodOrdersInARestaurant",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "display_table",
+                "signature": "(self, orders: list[list[str]]) -> list[list[str]]",
+                "body": "        # TODO: Implement display_table\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_display_table",
+                "signature": "(self, orders: list[list[str]], expected: list[list[str]])",
+                "parametrize": "orders, expected",
+                "test_cases": {
+                    "list": [
+                        "([['David', '3', 'Ceviche'], ['Corina', '10', 'Beef Burrito'], ['David', '3', 'Fried Chicken'], ['Carla', '5', 'Water'], ['Carla', '5', 'Ceviche'], ['Rous', '3', 'Ceviche']], [['Table', 'Beef Burrito', 'Ceviche', 'Fried Chicken', 'Water'], ['3', '0', '2', '1', '0'], ['5', '0', '1', '0', '1'], ['10', '1', '0', '0', '0']])",
+                        "([['James', '12', 'Fried Chicken'], ['Ratesh', '12', 'Fried Chicken'], ['Amadeus', '12', 'Fried Chicken'], ['Adam', '1', 'Canadian Waffles'], ['Brianna', '1', 'Canadian Waffles']], [['Table', 'Canadian Waffles', 'Fried Chicken'], ['1', '2', '0'], ['12', '0', '3']])",
+                        "([['Laura', '2', 'Bean Burrito'], ['Jhon', '2', 'Beef Burrito'], ['Melissa', '2', 'Soda']], [['Table', 'Bean Burrito', 'Beef Burrito', 'Soda'], ['2', '1', '1', '1']])",
+                        "([['A', '1', 'Tea']], [['Table', 'Tea'], ['1', '1']])",
+                        "([['A', '500', 'a']], [['Table', 'a'], ['500', '1']])",
+                        "([['A', '7', 'Tea'], ['A', '7', 'Tea'], ['A', '7', 'Tea']], [['Table', 'Tea'], ['7', '3']])",
+                        "([['A', '100', 'Pie'], ['B', '20', 'Pie'], ['C', '3', 'Pie']], [['Table', 'Pie'], ['3', '1'], ['20', '1'], ['100', '1']])",
+                        "([['A', '2', 'apple'], ['B', '2', 'Banana'], ['C', '2', 'Apple']], [['Table', 'Apple', 'Banana', 'apple'], ['2', '1', '1', '1']])",
+                        "([['A', '9', 'Soup'], ['B', '10', 'Salad'], ['C', '11', 'Soup']], [['Table', 'Salad', 'Soup'], ['9', '0', '1'], ['10', '1', '0'], ['11', '0', '1']])",
+                        "([['A B', '4', 'Iced Tea'], ['C', '4', 'Iced'], ['D', '4', 'IcedTea']], [['Table', 'Iced', 'Iced Tea', 'IcedTea'], ['4', '1', '1', '1']])",
+                        "([['Abcdefghijklmnopqrst', '1', 'Abcdefghijklmnopqrst']], [['Table', 'Abcdefghijklmnopqrst'], ['1', '1']])",
+                        "([['Ann', '12', 'Egg'], ['Cy', '50', 'Egg'], ['Bob', '12', 'Rice'], ['Ann', '50', 'Cake'], ['Bob', '50', 'Cake']], [['Table', 'Cake', 'Egg', 'Rice'], ['12', '0', '1', '1'], ['50', '2', '1', '0']])",
+                        "([['Ann', '5', 'Egg'], ['Bob', '12', 'Egg'], ['Ann', '50', 'Rice'], ['Ann', '5', 'Cake'], ['Ann', '5', 'Rice'], ['Bob', '12', 'Egg'], ['Bob', '5', 'Egg'], ['Ann', '1', 'Rice']], [['Table', 'Cake', 'Egg', 'Rice'], ['1', '0', '0', '1'], ['5', '1', '2', '1'], ['12', '0', '2', '0'], ['50', '0', '0', '1']])",
+                        "([['Bob', '5', 'Egg'], ['Ann', '50', 'Egg'], ['Ann', '5', 'Egg'], ['Ann', '5', 'Cake'], ['Ann', '1', 'Cake'], ['Cy', '12', 'Rice'], ['Ann', '5', 'Rice'], ['Bob', '5', 'Rice'], ['Ann', '1', 'Egg'], ['Cy', '50', 'Egg'], ['Ann', '50', 'Egg'], ['Cy', '5', 'Rice']], [['Table', 'Cake', 'Egg', 'Rice'], ['1', '1', '1', '0'], ['5', '1', '2', '3'], ['12', '0', '0', '1'], ['50', '0', '3', '0']])"
+                    ]
+                },
+                "body": "        result = run_display_table(Solution, orders)\n        assert_display_table(result, expected)"
+            },
+            {
+                "name": "test_display_table_near_limits",
+                "signature": "(self, orders: list[list[str]], expected: list[list[str]])",
+                "parametrize": "orders, expected",
+                "test_cases": {
+                    "list": [
+                        "([['A', str(i % 500 + 1), 'Tea'] for i in range(50000)], [['Table', 'Tea'], *[[str(t), '100'] for t in range(1, 501)]])"
+                    ]
+                },
+                "body": "        result = run_display_table(Solution, orders)\n        assert_display_table(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_display_table, assert_display_table\nfrom solution import Solution",
+    "playground_setup": "# Example test case\norders = [['David', '3', 'Ceviche'], ['Corina', '10', 'Beef Burrito'], ['David', '3', 'Fried Chicken'], ['Carla', '5', 'Water'], ['Carla', '5', 'Ceviche'], ['Rous', '3', 'Ceviche']]\nexpected = [['Table', 'Beef Burrito', 'Ceviche', 'Fried Chicken', 'Water'], ['3', '0', '2', '1', '0'], ['5', '0', '1', '0', '1'], ['10', '1', '0', '0', '0']]",
+    "playground_run": "result = run_display_table(Solution, orders)\nresult",
+    "playground_assert": "assert_display_table(result, expected)"
+}

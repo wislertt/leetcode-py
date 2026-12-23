@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 482](https://leetcode.com/problems/license-key-formatting/description/)
 

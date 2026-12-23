@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Breadth-First Search, Graph Theory
-**Tags:**
 
 **LeetCode:** [Problem 1298](https://leetcode.com/problems/maximum-candies-you-can-get-from-boxes/description/)
 

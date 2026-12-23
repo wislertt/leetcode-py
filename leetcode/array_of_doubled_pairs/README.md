@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 954](https://leetcode.com/problems/array-of-doubled-pairs/description/)
 

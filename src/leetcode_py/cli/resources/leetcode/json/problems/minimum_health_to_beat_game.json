@@ -1,0 +1,109 @@
+{
+    "problem_name": "minimum_health_to_beat_game",
+    "solution_class_name": "Solution",
+    "problem_number": "2214",
+    "problem_title": "Minimum Health to Beat Game",
+    "difficulty": "Medium",
+    "topics": "Array, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are playing a game that has `n` levels numbered from `0` to `n - 1`. You are given a **0-indexed** integer array `damage` where `damage[i]` is the amount of health you will lose to complete the <code>i<sup>th</sup></code> level.\n\nYou are also given an integer `armor`. You may use your armor ability **at most once** during the game on **any** level which will protect you from **at most** `armor` damage.\n\nYou must complete the levels in order and your health must be **greater than** `0` at all times to beat the game.\n\nReturn *the **minimum** health you need to start with to beat the game.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: damage = [2,7,4,3], armor = 4\nOutput: 13\nExplanation: One optimal way to beat the game starting at 13 health is:\nOn round 1, take 2 damage. You have 13 - 2 = 11 health.\nOn round 2, take 7 damage. You have 11 - 7 = 4 health.\nOn round 3, use your armor to protect you from 4 damage. You have 4 - 0 = 4 health.\nOn round 4, take 3 damage. You have 4 - 3 = 1 health.\nNote that 13 is the minimum health you need to start with to beat the game.\n```"
+            },
+            {
+                "content": "```\nInput: damage = [2,5,3,4], armor = 7\nOutput: 10\nExplanation: One optimal way to beat the game starting at 10 health is:\nOn round 1, take 2 damage. You have 10 - 2 = 8 health.\nOn round 2, use your armor to protect you from 5 damage. You have 8 - 0 = 8 health.\nOn round 3, take 3 damage. You have 8 - 3 = 5 health.\nOn round 4, take 4 damage. You have 5 - 4 = 1 health.\nNote that 10 is the minimum health you need to start with to beat the game.\n```"
+            },
+            {
+                "content": "```\nInput: damage = [3,3,3], armor = 0\nOutput: 10\nExplanation: One optimal way to beat the game starting at 10 health is:\nOn round 1, take 3 damage. You have 10 - 3 = 7 health.\nOn round 2, take 3 damage. You have 7 - 3 = 4 health.\nOn round 3, take 3 damage. You have 4 - 3 = 1 health.\nNote that you did not use your armor ability.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == damage.length`\n- <code>1 <= n <= 10<sup>5</sup></code>\n- <code>0 <= damage[i] <= 10<sup>5</sup></code>\n- <code>0 <= armor <= 10<sup>5</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_health",
+    "helpers_run_signature": "(solution_class: type, damage: list[int], armor: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_health(damage, armor)",
+    "helpers_assert_name": "minimum_health",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_health, run_minimum_health\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumHealthToBeatGame",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_health",
+                "signature": "(self, damage: list[int], armor: int) -> int",
+                "body": "        # TODO: Implement minimum_health\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_health",
+                "signature": "(self, damage: list[int], armor: int, expected: int)",
+                "parametrize": "damage, armor, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 7, 4, 3], 4, 13)",
+                        "([2, 5, 3, 4], 7, 10)",
+                        "([3, 3, 3], 0, 10)",
+                        "([0], 0, 1)",
+                        "([5], 0, 6)",
+                        "([5], 5, 1)",
+                        "([5], 9, 1)",
+                        "([9], 4, 6)",
+                        "([0, 0, 0], 10, 1)",
+                        "([1, 2, 3, 4, 5], 3, 13)",
+                        "([5, 4, 3, 2, 1], 100, 11)",
+                        "([8, 8, 2], 8, 11)",
+                        "([4, 7, 1, 7], 2, 18)",
+                        "([4, 7, 13, 3, 11, 8], 5, 42)",
+                        "([17, 18, 2, 30, 21, 18, 22, 25, 22], 25, 151)",
+                        "([2, 2, 36, 21, 35, 8, 19, 40, 18, 26, 0, 44], 45, 208)"
+                    ]
+                },
+                "body": "        result = run_minimum_health(Solution, damage, armor)\n        assert_minimum_health(result, expected)"
+            },
+            {
+                "name": "test_minimum_health_near_limits",
+                "signature": "(self, damage: list[int], armor: int, expected: int)",
+                "parametrize": "damage, armor, expected",
+                "test_cases": {
+                    "list": [
+                        "([100000] * 100000, 100000, 9999900001)",
+                        "([100000] * 100000, 0, 10000000001)",
+                        "([0] * 99999 + [100000], 100000, 1)",
+                        "(list(range(1, 100001)), 50000, 5000000000 + 1)"
+                    ]
+                },
+                "body": "        result = run_minimum_health(Solution, damage, armor)\n        assert_minimum_health(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_health, assert_minimum_health\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ndamage = [2, 7, 4, 3]\narmor = 4\nexpected = 13",
+    "playground_run": "result = run_minimum_health(Solution, damage, armor)\nresult",
+    "playground_assert": "assert_minimum_health(result, expected)"
+}

@@ -14,11 +14,11 @@ When user requests a problem by **number** or **name/slug**, the assistant will:
 3. **Include images**: keep each image URL in `raw_content` (`https://assets.leetcode.com/uploads/...`) and check that it loads. An example's image goes in `_readme_examples`, as `![Example N](image_url)\n\n` before the example's code block. An image the description refers to ("shown above") goes at that place in `readme_description`
 4. **Create** JSON file in `src/leetcode_py/cli/resources/leetcode/json/problems/{problem_name}.json` (note the `src/` prefix — the non-`src` path silently fails `bake p-gen` with `Warning: JSON file not found`)
 5. **Update tags.json5** - If user specifies tags, insert the problem name by [`tags.md`](tags.md)
-6. **Generate** problem structure using `bake p-gen`
-7. **Update @bakefile.py** - Set `problem = "{problem_name}"` on the `MyBakebook` class to the new problem, the one that `bake p-test` and `bake p-gen` take without `-p`
-8. **Verify** with `bake lint` - fix template issues in JSON if possible, or manually fix generated files if template limitations
-9. **Iterate** if JSON fixes: re-run `bake p-gen -p {problem_name} -f` and `bake lint` until passes to ensure reproducibility
-10. **Solve** - Write one optimal solution in the generated class in `leetcode/{problem_name}/solution.py`, then run `bake p-test -p {problem_name}` and `bake lint` until both pass. When an expected value is wrong, fix the JSON, run `uv run python scripts/problem_creation/batch.py regenerate {problem_name}`, which keeps `solution.py` where `bake p-gen -f` overwrites it with a stub, and rerun both checks
+6. **Generate** problem structure using `bake p-gen -p {problem_name}`
+7. **Verify** with `bake lint` - fix template issues in JSON if possible, or manually fix generated files if template limitations
+8. **Iterate** if JSON fixes: re-run `bake p-gen -p {problem_name} -f` and `bake lint` until passes to ensure reproducibility
+9. **Solve** - Write one optimal solution in the generated class in `leetcode/{problem_name}/solution.py`, then run `bake p-test -p {problem_name}` and `bake lint` until both pass. When an expected value is wrong, fix the JSON, rebuild the files by "Problem folders" in `CODING_STANDARDS.md`, and rerun both checks
+10. **Hand over** - Run the checks and list the files to commit, both by "Add one problem with your agent" in `CONTRIBUTING.md`. Commit, push or open a pull request only when the user asks
 
 **If the user gives no problem number or name**, run:
 
@@ -26,13 +26,13 @@ When user requests a problem by **number** or **name/slug**, the assistant will:
 uv run python scripts/problem_creation/next_problem.py --take 1
 ```
 
-It prints the next problem as `NUMBER TAG NAME SOURCE`. The source `unscrapable` means a premium problem.
+It prints the next problem as `NUMBER TAG NAME SOURCE`. The source `unscrapable` means a premium problem. The source `new` means the lowest number that no problem list and no problem here has: its tag prints as `none` and its name as `(unknown until scraped)`. No line names the topics, so scrape the problem to learn them.
 
 Read the page beside this file that your problem needs:
 
 - [`special-types.md`](special-types.md): the problem has a tree, a linked list, a trie or its own node class, it is a design or interactive problem, or the user wants several solution classes.
 - [`premium.md`](premium.md): the scrape says that the problem is premium.
-- [`tags.md`](tags.md): you set `_tags` or edit `tags.json5`.
+- [`tags.md`](tags.md): you list a tag in `_tags` or edit `tags.json5`.
 
 ## Scraping
 
@@ -63,12 +63,12 @@ Required fields for `src/leetcode_py/cli/resources/leetcode/json/problems/{probl
 
 **Every string literal with spaces is at most 75 characters, or 70 in a list of lists.** Assert that in the script that writes the JSON. `ruff format` wraps a case between its elements but never splits a string, and a generated line over 100 characters fails the lint (E501). Keep every official example whole: write a longer string as adjacent literals, `('One Billion Two Hundred ' 'Thirty Four Million', 1)`.
 
-**The list has at least 12 cases.** The generator does not warn about fewer, so assert `len(test_cases) >= 12` in the script. To reach 12, generate small random inputs and run the reference over them.
+**A problem has at least 11 cases**, over all its test methods. `bake check-test-cases` fails fewer and the generator does not warn, so assert `len(test_cases) >= 11` in the script. To reach 11, generate small random inputs and run the reference over them.
 
 **Examples and constraints have one format:**
 
 - An explanation goes inside the code block of its example, on the line after `Output:`, as plain `Explanation: ...`.
-- Code in a constraint has backticks, as on LeetCode: ``- `1 <= s.length <= 5 * 10^4` ``.
+- Code in a constraint has backticks, as on LeetCode: ``- `1 <= s.length <= 5 * 10^4` ``. Code that holds `<sup>` or `<sub>` goes in `<code>` instead: `<code>-10<sup>5</sup> <= x</code>`. Take the superscript from `raw_content`, because the scraped `constraints` list drops it (`-105`).
 
 The template below is JSON5 only so that it can hold comments. Write the real file as plain JSON, with no comments, quoted property names and the extension `.json`.
 
@@ -90,7 +90,7 @@ The template below is JSON5 only so that it can hold comments. Write the real fi
     problem_title: "Valid Anagram", // Exact title from LeetCode
     difficulty: "Easy", // Easy, Medium, Hard
     topics: "Hash Table, String, Sorting", // Comma-separated topics from LeetCode
-    _tags: { list: ["grind-75"] }, // Optional: common problem set tags
+    _tags: { list: ["grind-75"] }, // Required: common problem set tags, [] when none
     // Use _tags wrapper for cookiecutter lists
 
     // === README CONTENT ===
@@ -262,14 +262,15 @@ for inputs, expected in cases:
     assert ref(*inputs) == expected, ("BAD", inputs, expected)
 ```
 
-- Bound the reference: memoize exponential recursion, and iterate over the positions that matter, never over the size of a value (a wall 10^9 wide).
+- Bound the reference: memoize exponential recursion, and iterate over the positions that matter, never over the size of a value (a wall 10^9 wide). Run a brute force only on inputs it can finish.
 - In that script, assert that each hand-made input meets the constraints: value ranges, and structure such as a square grid or strictly increasing rows. Drop or reshape an input that does not, even when its expected value looks right: it crashes the solution and looks like a solution bug.
+- When the answer turns on a boundary (a point on a circle, three points in a line), decide it in exact numbers (`int`, `math.isqrt`, `Fraction`), in the reference and in the solution, and add cases just inside and just outside: a float tolerance passes random inputs and fails near-tangent ones.
 - When the statement promises one unique answer, assert that the input has only one. For "the k closest values" (272), the k-th and the next candidate must differ in distance.
-- For "return any of them", the assert helper checks that the answer is valid and has the right length, never equality (see `largest_divisible_subset.json` and `course_schedule_ii.json`).
+- For "return any of them", and for an order the statement leaves open (the children of a node in 1516), the assert helper checks that the answer is valid and has the right length, never equality (see `largest_divisible_subset.json` and `course_schedule_ii.json`).
 
 ## Reading `bake lint` output
 
-`bake lint` is repo-wide (~2min), not problem-scoped. Run it once and read the saved output twice:
+`bake lint` is repo-wide, not problem-scoped. Run it once and read the saved output twice:
 
 ```bash
 L=$(bake lint 2>&1); echo "$L" | grep -cE "❌|failed"; echo "$L" | grep -cE "^Found [0-9]+ error"
@@ -282,18 +283,21 @@ L=$(bake lint 2>&1); echo "$L" | grep -cE "❌|failed"; echo "$L" | grep -cE "^F
 
 In `solution.py`:
 
+- Replace the stub's `# Time: O(?)` and `# Space: O(?)` above the method: they are your complexity comments.
+- In a `re` pattern, `\d` and `\w` in place of `[0-9]` and `[A-Za-z0-9_]`: SonarCloud flags the classes. Both also match non-ASCII characters, so input not limited to ASCII needs `flags=re.ASCII`.
 - `zip(..., strict=True)` (B905), `itertools.pairwise(xs)` for successive pairs in place of `zip(xs, xs[1:])` (RUF007), and no variable named `l`, `I` or `O` (E741).
 - A constant list on the class is a tuple or a `typing.ClassVar` (RUF012): `BELOW_20: tuple[str, ...] = (...)`.
+- `del` a parameter the solution does not read, and one `extend` for consecutive `append` calls: SonarCloud flags both, and `batch.py finish` refuses them.
 - `mod = 1_000_000_007` in lowercase inside a method (N806).
 - One condition in place of nested `if`s (SIM102).
-- Comments in plain ASCII (`alpha`, not the Greek letter, RUF003) and under 100 characters (E501). A complexity comment has a term for every input and every step, sorting and building the output included, because no check reads it.
+- Comments in plain ASCII (`alpha`, not the Greek letter, RUF003) and under 100 characters (E501). A complexity comment is tight and has a term for every input and every step, sorting, building the output and each slice copy (`s[i:]` is O(n) time and space) included, because no check reads it. Union-find is alpha(n) only with both path compression and union by rank or size.
 - Annotate a local list with the full return element type, `list[TreeNode[int] | None]`, because ty rejects `list[TreeNode[int]]` in its place.
 - In a DP that returns `int`, use an int sentinel such as `-1`. `float('-inf')` turns every value derived from it into a `float`.
 - Start a nested `dfs(node: TreeNode[int] | None)` with `if node is None: return`, because ty reports each `node.val`, `node.left` and `node.right` without it.
 
 In the helper code of the JSON (`helpers_content`, `helpers_assert_body`):
 
-- Unpack in place of adding lists: `[node.val, *left, *right]` (RUF005).
+- Unpack in place of adding lists, here and in `test_cases`: `[node.val, *left, *right]`, `[0, *[1] * 5]` (RUF005).
 - A `def` with a return type in place of a lambda with a name (E731).
 - Filter `None` into a new list, `roots = [t for t in result if t is not None]`, and assert equal length. ty does not narrow the elements from `assert all(x is not None ...)`.
 - Copy an element to a local before the check, `v = vals[i]; assert v is not None`, because ty does not narrow `vals[i]`.

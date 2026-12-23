@@ -1,0 +1,105 @@
+{
+    "problem_name": "magnetic_force_between_two_balls",
+    "solution_class_name": "Solution",
+    "problem_number": "1552",
+    "problem_title": "Magnetic Force Between Two Balls",
+    "difficulty": "Medium",
+    "topics": "Array, Binary Search, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "In the universe Earth C-137, Rick discovered a special form of magnetic force between two balls if they are put in his new invented basket. Rick has `n` empty baskets, the i<sup>th</sup> basket is at `position[i]`, Morty has `m` balls and needs to distribute the balls into the baskets such that the **minimum magnetic force** between any two balls is **maximum**.\n\nRick stated that magnetic force between two different balls at positions `x` and `y` is `|x - y|`.\n\nGiven the integer array `position` and the integer `m`. Return *the required force*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/08/11/q3v1.jpg)\n\n```\nInput: position = [1,2,3,4,7], m = 3\nOutput: 3\nExplanation: Distributing the 3 balls into baskets 1, 4 and 7 will make the magnetic force between ball pairs [3, 3, 6]. The minimum magnetic force is 3. We cannot achieve a larger minimum magnetic force than 3.\n```"
+            },
+            {
+                "content": "```\nInput: position = [5,4,3,2,1,1000000000], m = 2\nOutput: 999999999\nExplanation: We can use baskets 1 and 1000000000.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == position.length`\n- `2 <= n <= 10^5`\n- `1 <= position[i] <= 10^9`\n- All integers in `position` are **distinct**.\n- `2 <= m <= position.length`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_distance",
+    "helpers_run_signature": "(solution_class: type, position: list[int], m: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_distance(position, m)",
+    "helpers_assert_name": "max_distance",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_distance, run_max_distance\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MagneticForceBetweenTwoBalls",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_distance",
+                "signature": "(self, position: list[int], m: int) -> int",
+                "body": "        # TODO: Implement max_distance\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_distance",
+                "signature": "(self, position: list[int], m: int, expected: int)",
+                "parametrize": "position, m, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3, 4, 7], 3, 3)",
+                        "([5, 4, 3, 2, 1, 1000000000], 2, 999999999)",
+                        "([1, 2], 2, 1)",
+                        "([1, 1000000000], 2, 999999999)",
+                        "([79, 74, 57, 22], 4, 5)",
+                        "([1, 2, 3, 4, 5], 5, 1)",
+                        "([10, 20, 30, 40, 50], 3, 20)",
+                        "([50, 10, 40, 20, 30], 2, 40)",
+                        "([1, 2, 8, 4, 9], 3, 3)",
+                        "([1, 100, 101, 102, 200], 3, 99)",
+                        "([1, 2, 3, 1000000000], 3, 2)",
+                        "([44, 103, 1, 67, 176, 146], 3, 73)",
+                        "([47, 63, 100, 32, 9, 179, 91, 142], 3, 82)",
+                        "([82, 183, 118, 30, 24, 2, 64, 178, 199, 101], 3, 98)",
+                        "([85, 59, 140, 16, 13, 150, 182, 44, 126, 48, 197, 22], 9, 10)"
+                    ]
+                },
+                "body": "        result = run_max_distance(Solution, position, m)\n        assert_max_distance(result, expected)"
+            },
+            {
+                "name": "test_max_distance_near_limits",
+                "signature": "(self, position: list[int], m: int, expected: int)",
+                "parametrize": "position, m, expected",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1, 100001)), 2, 99999)",
+                        "(list(range(100000, 0, -1)), 100000, 1)",
+                        "(list(range(1, 100001)), 4, 33333)",
+                        "([i * 10000 for i in range(1, 100001)], 1000, 1000000)"
+                    ]
+                },
+                "body": "        result = run_max_distance(Solution, position, m)\n        assert_max_distance(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_distance, assert_max_distance\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nposition = [1, 2, 3, 4, 7]\nm = 3\nexpected = 3",
+    "playground_run": "result = run_max_distance(Solution, position, m)\nresult",
+    "playground_assert": "assert_max_distance(result, expected)"
+}

@@ -1,0 +1,106 @@
+{
+    "problem_name": "recover_the_original_array",
+    "solution_class_name": "Solution",
+    "problem_number": "2122",
+    "problem_title": "Recover the Original Array",
+    "difficulty": "Hard",
+    "topics": "Array, Hash Table, Two Pointers, Sorting, Enumeration",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Alice had a **0-indexed** array `arr` consisting of `n` **positive** integers. She chose an arbitrary **positive integer** `k` and created two new **0-indexed** integer arrays `lower` and `higher` in the following manner:\n\n1. `lower[i] = arr[i] - k`, for every index `i` where `0 <= i < n`\n2. `higher[i] = arr[i] + k`, for every index `i` where `0 <= i < n`\n\nUnfortunately, Alice lost all three arrays. However, she remembers the integers that were present in the arrays `lower` and `higher`, but not the array each integer belonged to. Help Alice and recover the original array.\n\nGiven an array `nums` consisting of `2n` integers, where **exactly** `n` of the integers were present in `lower` and the remaining in `higher`, return *the **original** array* `arr`. In case the answer is not unique, return ***any** valid array*.\n\n**Note:** The test cases are generated such that there exists **at least one** valid array `arr`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [2,10,6,4,8,12]\nOutput: [3,7,11]\nExplanation: If arr = [3,7,11] and k = 1, we get lower = [2,6,10] and higher = [4,8,12].\nCombining lower and higher gives us [2,6,10,4,8,12], which is a permutation of nums.\nAnother valid possibility is that arr = [5,7,9] and k = 3.\nIn that case, lower = [2,4,6] and higher = [8,10,12].\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,1,3,3]\nOutput: [2,2]\nExplanation: If arr = [2,2] and k = 1, we get lower = [1,1] and higher = [3,3].\nCombining lower and higher gives us [1,1,3,3], which is equal to nums.\nNote that arr cannot be [1,3] because in that case, the only possible way to obtain [1,1,3,3]\nis with k = 0. This is invalid since k must be positive.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [5,435]\nOutput: [220]\nExplanation: The only possible combination is arr = [220] and k = 215.\nUsing them, we get lower = [5] and higher = [435].\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 * n == nums.length`\n- `1 <= n <= 1000`\n- `1 <= nums[i] <= 10^9`\n- The test cases are generated such that there exists **at least one** valid array `arr`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "recover_array",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.recover_array(nums)",
+    "helpers_assert_name": "recover_array",
+    "helpers_assert_signature": "(result: list[int], expected: list[int], nums: list[int]) -> bool",
+    "helpers_assert_body": "    # Any valid array is accepted: the smallest value of nums fixes k\n    assert len(result) == len(expected)\n    k = min(result) - min(nums)\n    assert k > 0\n    assert min(result) > 0\n    rebuilt = [*(value - k for value in result), *(value + k for value in result)]\n    assert sorted(rebuilt) == sorted(nums)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_recover_array, run_recover_array\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "RecoverTheOriginalArray",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "recover_array",
+                "signature": "(self, nums: list[int]) -> list[int]",
+                "body": "        # TODO: Implement recover_array\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_recover_array",
+                "signature": "(self, nums: list[int], expected: list[int])",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 10, 6, 4, 8, 12], [3, 7, 11])",
+                        "([1, 1, 3, 3], [2, 2])",
+                        "([5, 435], [220])",
+                        "([1, 3], [2])",
+                        "([1, 999999999], [500000000])",
+                        "([1, 2, 3, 4], [2, 3])",
+                        "([3, 1, 3, 1, 5, 7], [2, 2, 6])",
+                        "([11, 6, 1, 16], [6, 11])",
+                        "([4, 4, 4, 4, 8, 8, 8, 8], [6, 6, 6, 6])",
+                        "([1, 2, 3, 4, 5, 6, 7, 8], [2, 3, 6, 7])",
+                        "([46, 43, 35, 47, 50, 31], [33, 45, 48])",
+                        "([29, 35, 57, 41, 63, 47, 40, 35, 41, 46], [32, 38, 43, 44, 60])",
+                        "([30, 43, 44, 58, 37, 31, 19, 31, 31, 19, 42, 54, 56, 18, 25, 46], [24, 25, 25, 31, 37, 48, 50, 52])",
+                        "([17, 11, 18, 35, 69, 72, 42, 40, 37, 44, 26, 67, 40, 14, 52, 43, 14, 66, 61, 40, 68, 43, 46, 41], [24, 27, 27, 30, 31, 39, 48, 53, 54, 55, 56, 59])"
+                    ]
+                },
+                "body": "        result = run_recover_array(Solution, nums)\n        assert_recover_array(result, expected, nums)"
+            },
+            {
+                "name": "test_recover_array_near_limits",
+                "signature": "(self, nums: list[int], expected: list[int])",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([1] * 1000 + [999999999] * 1000, [500000000] * 1000)",
+                        "([*range(1, 2001)], [v for i in range(1, 2001, 4) for v in (i + 1, i + 2)])",
+                        "([10**9 - 2] * 1000 + [10**9] * 1000, [999999999] * 1000)"
+                    ]
+                },
+                "body": "        result = run_recover_array(Solution, nums)\n        assert_recover_array(result, expected, nums)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_recover_array, assert_recover_array\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [2, 10, 6, 4, 8, 12]\nexpected = [3, 7, 11]",
+    "playground_run": "result = run_recover_array(Solution, nums)\nresult",
+    "playground_assert": "assert_recover_array(result, expected, nums)"
+}

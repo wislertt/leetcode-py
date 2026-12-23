@@ -14,3 +14,8 @@ def validate_difficulty(ctx: typer.Context, difficulty: str | None) -> str | Non
         )
         raise typer.Exit(1)
     return difficulty
+
+
+def echo_no_match(difficulty: str, tag: str | None) -> None:
+    tag_filter = f"tag '{tag}' and " if tag else ""
+    typer.echo(f"No problems matched {tag_filter}difficulty '{difficulty}'", err=True)

@@ -1,0 +1,107 @@
+{
+    "problem_name": "change_the_root_of_a_binary_tree",
+    "solution_class_name": "Solution",
+    "problem_number": "1666",
+    "problem_title": "Change the Root of a Binary Tree",
+    "difficulty": "Medium",
+    "topics": "Tree, Depth-First Search, Binary Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given the `root` of a binary tree and a `leaf` node, reroot the tree so that the `leaf` is the new root.\n\nYou can reroot the tree with the following steps for each node `cur` on the path **starting from the** `leaf` up to the `root` **excluding the root**:\n\n1. If `cur` has a left child, then that child becomes `cur`'s right child.\n2. `cur`'s original parent becomes `cur`'s left child. Note that in this process the original parent's pointer to `cur` becomes `null`, making it have at most one child.\n\nReturn *the new root of the rerooted tree.*\n\n**Note:** Ensure that your solution sets the `Node.parent` pointers correctly after rerooting or you will receive \"Wrong Answer\".",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1600-1699/1666.Change%20the%20Root%20of%20a%20Binary%20Tree/images/bt_image_1.png)\n\n```\nInput: root = [3,5,1,6,2,0,8,null,null,7,4], leaf = 7\nOutput: [7,2,null,5,4,3,6,null,null,null,1,null,null,0,8]\n```"
+            },
+            {
+                "content": "```\nInput: root = [3,5,1,6,2,0,8,null,null,7,4], leaf = 0\nOutput: [0,1,null,3,8,5,null,null,null,6,2,null,null,7,4]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The number of nodes in the tree is in the range `[2, 100]`.\n- `-10^9 <= Node.val <= 10^9`\n- All `Node.val` are **unique**.\n- `leaf` exists in the tree.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "class ParentNode:\n    def __init__(self, val: int) -> None:\n        self.val = val\n        self.left: ParentNode | None = None\n        self.right: ParentNode | None = None\n        self.parent: ParentNode | None = None\n\n\ndef build_parent_tree(vals: list[int | None]) -> dict[int, ParentNode]:\n    v0 = vals[0]\n    assert v0 is not None\n    queue = [ParentNode(v0)]\n    values = iter(vals[1:])\n    for node in queue:\n        for side in (\"left\", \"right\"):\n            v = next(values, None)\n            if v is not None:\n                child = ParentNode(v)\n                child.parent = node\n                setattr(node, side, child)\n                queue.append(child)\n    return {node.val: node for node in queue}\n\n\ndef to_level_order(root: ParentNode) -> list[int | None]:\n    result: list[int | None] = []\n    queue: list[ParentNode | None] = [root]\n    seen = {id(root)}\n    for node in queue:\n        if node is None:\n            result.append(None)\n            continue\n        result.append(node.val)\n        for child in (node.left, node.right):\n            if child is not None:\n                assert id(child) not in seen, f\"node {child.val} is reachable twice\"\n                assert child.parent is node, f\"wrong parent pointer on node {child.val}\"\n                seen.add(id(child))\n            queue.append(child)\n    while result and result[-1] is None:\n        result.pop()\n    return result\n",
+    "helpers_run_name": "flip_binary_tree",
+    "helpers_run_signature": "(solution_class: type, root_list: list[int | None], leaf_val: int)",
+    "helpers_run_body": "    nodes = build_parent_tree(root_list)\n    root = next(iter(nodes.values()))\n    implementation = solution_class()\n    return implementation.flip_binary_tree(root, nodes[leaf_val])",
+    "helpers_assert_name": "flip_binary_tree",
+    "helpers_assert_signature": "(result: ParentNode, expected_list: list[int | None]) -> bool",
+    "helpers_assert_body": "    assert result.parent is None, \"the new root has a parent\"\n    assert to_level_order(result) == expected_list\n    return True",
+    "solution_imports": "from __future__ import annotations",
+    "solution_contents": "class Node:\n    def __init__(self, val: int = 0) -> None:\n        self.val = val\n        self.left: Node | None = None\n        self.right: Node | None = None\n        self.parent: Node | None = None\n\n\n",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_flip_binary_tree, run_flip_binary_tree\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ChangeTheRootOfABinaryTree",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "flip_binary_tree",
+                "signature": "(self, root: Node, leaf: Node) -> Node",
+                "body": "        # TODO: Implement flip_binary_tree\n        return leaf"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_flip_binary_tree",
+                "signature": "(self, root_list: list[int | None], leaf_val: int, expected_list: list[int | None])",
+                "parametrize": "root_list, leaf_val, expected_list",
+                "test_cases": {
+                    "list": [
+                        "([3, 5, 1, 6, 2, 0, 8, None, None, 7, 4], 7, [7, 2, None, 5, 4, 3, 6, None, None, None, 1, None, None, 0, 8])",
+                        "([3, 5, 1, 6, 2, 0, 8, None, None, 7, 4], 0, [0, 1, None, 3, 8, 5, None, None, None, 6, 2, None, None, 7, 4])",
+                        "([3, 5, 1, 6, 2, 0, 8, None, None, 7, 4], 6, [6, 5, None, 3, 2, None, 1, 7, 4, 0, 8])",
+                        "([3, 5, 1, 6, 2, 0, 8, None, None, 7, 4], 4, [4, 2, None, 5, 7, 3, 6, None, None, None, 1, None, None, 0, 8])",
+                        "([3, 5, 1, 6, 2, 0, 8, None, None, 7, 4], 8, [8, 1, None, 3, 0, 5, None, None, None, 6, 2, None, None, 7, 4])",
+                        "([1, 2], 2, [2, 1])",
+                        "([1, None, 2], 2, [2, 1])",
+                        "([1, 2, 3], 2, [2, 1, None, None, 3])",
+                        "([1, 2, 3], 3, [3, 1, None, 2])",
+                        "([1000000000, -1000000000, 0], -1000000000, [-1000000000, 1000000000, None, None, 0])",
+                        "([1, 2, None, 3, None, 4, None, 5], 5, [5, 4, None, 3, None, 2, None, 1])",
+                        "([1, None, 2, None, 3, None, 4, None, 5], 5, [5, 4, None, 3, None, 2, None, 1])",
+                        "([1, 2, 3, 4, 5, 6, 7], 4, [4, 2, None, 1, 5, None, 3, None, None, 6, 7])",
+                        "([1, 2, 3, 4, 5, 6, 7], 7, [7, 3, None, 1, 6, 2, None, None, None, 4, 5])",
+                        "([1, 2, 3, None, 4, 5, None, 6, None, None, 7], 6, [6, 4, None, 2, None, 1, None, None, 3, 5, None, None, 7])",
+                        "([42, -42, 93, None, None, None, 73, 38, None, -93], -93, [-93, 38, None, 73, None, 93, None, 42, None, -42])",
+                        "([-74, None, 38, -22, -47, 77, None, None, 14, None, 67, 69, None, None, None, 31], 67, [67, 77, None, -22, None, 38, None, -74, -47, None, None, None, 14, 69, None, 31])",
+                        "([79, -1, None, -74, 10, None, None, 23, -95, None, 8, 96, 16, None, None, -6, None, -36, 36, None, None, None, None, 14, None, None, -78, -64], -64, [-64, -78, None, 14, None, 36, None, 16, None, -95, -36, 10, 96, None, None, -1, 23, -6, None, 79, -74, None, 8])",
+                        "([55, -25, -80, 84, 51, 2, 90, 44, -49, 45, -42, -13, None, 3, 75, -45, 10, None, None, -35, None, -51, None, None, 8, None, None, None, -97, 13, None, -50, None, 63, 46, -72, None, None, None, None, None, None, None, 11, None, None, -8, -43, -48, None, None, 37], -97, [-97, 75, None, 90, None, -80, 3, 55, 2, None, None, -25, None, -13, None, 84, 51, None, 8, 44, -49, 45, -42, None, None, -45, 10, None, None, -35, None, -51, None, 13, None, -50, None, 63, 46, -72, None, None, None, 11, None, None, -8, -43, -48, None, None, 37])"
+                    ]
+                },
+                "body": "        result = run_flip_binary_tree(Solution, root_list, leaf_val)\n        assert_flip_binary_tree(result, expected_list)"
+            },
+            {
+                "name": "test_flip_binary_tree_near_limits",
+                "test_decorator": "",
+                "signature": "(self, root_list: list[int | None], leaf_val: int, expected_list: list[int | None])",
+                "parametrize": "root_list, leaf_val, expected_list",
+                "test_cases": {
+                    "list": [
+                        "([0] + [x for i in range(1, 99) for x in (i, None)] + [99], 99, [99] + [x for i in range(98, 0, -1) for x in (i, None)] + [0])",
+                        "([0] + [x for i in range(1, 100) for x in (None, i)], 99, [99] + [x for i in range(98, 0, -1) for x in (i, None)] + [0])"
+                    ]
+                },
+                "body": "        result = run_flip_binary_tree(Solution, root_list, leaf_val)\n        assert_flip_binary_tree(result, expected_list)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_flip_binary_tree, assert_flip_binary_tree\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nroot_list: list[int | None] = [3, 5, 1, 6, 2, 0, 8, None, None, 7, 4]\nleaf_val = 7\nexpected_list: list[int | None] = [7, 2, None, 5, 4, 3, 6, None, None, None, 1, None, None, 0, 8]",
+    "playground_run": "result = run_flip_binary_tree(Solution, root_list, leaf_val)\nresult",
+    "playground_assert": "assert_flip_binary_tree(result, expected_list)"
+}

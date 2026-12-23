@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Two Pointers, String
-**Tags:**
 
 **LeetCode:** [Problem 481](https://leetcode.com/problems/magical-string/description/)
 

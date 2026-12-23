@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Tree, Depth-First Search, Breadth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 404](https://leetcode.com/problems/sum-of-left-leaves/description/)
 

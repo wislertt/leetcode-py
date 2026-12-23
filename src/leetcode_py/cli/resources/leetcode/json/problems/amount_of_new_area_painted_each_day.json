@@ -1,0 +1,112 @@
+{
+    "problem_name": "amount_of_new_area_painted_each_day",
+    "solution_class_name": "Solution",
+    "problem_number": "2158",
+    "problem_title": "Amount of New Area Painted Each Day",
+    "difficulty": "Hard",
+    "topics": "Array, Segment Tree, Ordered Set",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is a long and thin painting that can be represented by a number line. You are given a **0-indexed** 2D integer array `paint` of length `n`, where <code>paint[i] = [start<sub>i</sub>, end<sub>i</sub>]</code>. This means that on the `i`<sup>th</sup> day you need to paint the area **between** <code>start<sub>i</sub></code> and <code>end<sub>i</sub></code>.\n\nPainting the same area multiple times will create an uneven painting so you only want to paint each area of the painting at most **once**.\n\nReturn *an integer array* `worklog` *of length* `n`*, where* `worklog[i]` *is the amount of **new** area that you painted on the* `i`<sup>th</sup> *day.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/2100-2199/2158.Amount%20of%20New%20Area%20Painted%20Each%20Day/images/screenshot-2022-02-01-at-17-16-16-diagram-drawio-diagrams-net.png)\n\n```\nInput: paint = [[1,4],[4,7],[5,8]]\nOutput: [3,3,1]\nExplanation: On day 0, paint everything between 1 and 4.\nThe amount of new area painted on day 0 is 4 - 1 = 3.\nOn day 1, paint everything between 4 and 7.\nThe amount of new area painted on day 1 is 7 - 4 = 3.\nOn day 2, paint everything between 7 and 8.\nEverything between 5 and 7 was already painted on day 1.\nThe amount of new area painted on day 2 is 8 - 7 = 1.\n```"
+            },
+            {
+                "content": "![Example 2](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/2100-2199/2158.Amount%20of%20New%20Area%20Painted%20Each%20Day/images/screenshot-2022-02-01-at-17-17-45-diagram-drawio-diagrams-net.png)\n\n```\nInput: paint = [[1,4],[5,8],[4,7]]\nOutput: [3,3,1]\nExplanation: On day 0, paint everything between 1 and 4.\nThe amount of new area painted on day 0 is 4 - 1 = 3.\nOn day 1, paint everything between 5 and 8.\nThe amount of new area painted on day 1 is 8 - 5 = 3.\nOn day 2, paint everything between 4 and 5.\nEverything between 5 and 7 was already painted on day 1.\nThe amount of new area painted on day 2 is 5 - 4 = 1.\n```"
+            },
+            {
+                "content": "![Example 3](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/2100-2199/2158.Amount%20of%20New%20Area%20Painted%20Each%20Day/images/screenshot-2022-02-01-at-17-19-49-diagram-drawio-diagrams-net.png)\n\n```\nInput: paint = [[1,5],[2,4]]\nOutput: [4,0]\nExplanation: On day 0, paint everything between 1 and 5.\nThe amount of new area painted on day 0 is 5 - 1 = 4.\nOn day 1, paint nothing because everything between 2 and 4 was already painted on day 0.\nThe amount of new area painted on day 1 is 0.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= paint.length <= 10^5`\n- `paint[i].length == 2`\n- <code>0 <= start<sub>i</sub> < end<sub>i</sub> <= 5 * 10<sup>4</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "amount_painted",
+    "helpers_run_signature": "(solution_class: type, paint: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.amount_painted(paint)",
+    "helpers_assert_name": "amount_painted",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_amount_painted, run_amount_painted\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "AmountOfNewAreaPaintedEachDay",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "amount_painted",
+                "signature": "(self, paint: list[list[int]]) -> list[int]",
+                "body": "        # TODO: Implement amount_painted\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_amount_painted",
+                "signature": "(self, paint: list[list[int]], expected: list[int])",
+                "parametrize": "paint, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 4], [4, 7], [5, 8]], [3, 3, 1])",
+                        "([[1, 4], [5, 8], [4, 7]], [3, 3, 1])",
+                        "([[1, 5], [2, 4]], [4, 0])",
+                        "([[0, 1]], [1])",
+                        "([[0, 50000]], [50000])",
+                        "([[49999, 50000], [0, 50000]], [1, 49999])",
+                        "([[2, 5], [2, 5], [2, 5]], [3, 0, 0])",
+                        "([[1, 2], [3, 4], [5, 6], [0, 7]], [1, 1, 1, 4])",
+                        "([[4, 6], [2, 8], [0, 10]], [2, 4, 4])",
+                        "([[0, 10], [2, 8], [4, 6]], [10, 0, 0])",
+                        "([[5, 9], [1, 6]], [4, 4])",
+                        "([[1, 6], [5, 9]], [5, 3])",
+                        "([[0, 3], [6, 9], [3, 6], [0, 9]], [3, 3, 3, 0])",
+                        "([[8, 9], [6, 7], [4, 5], [2, 3], [3, 9]], [1, 1, 1, 1, 3])",
+                        "([[14, 23], [20, 26], [26, 30], [4, 27], [17, 27], [12, 28], [19, 28], [8, 20]], [9, 3, 4, 10, 0, 0, 0, 0])",
+                        "([[8, 18], [7, 8], [21, 30], [17, 28], [23, 27]], [10, 1, 9, 3, 0])",
+                        "([[10, 13], [6, 8], [0, 11], [14, 23], [27, 28]], [3, 2, 8, 9, 1])",
+                        "([[7, 11], [4, 18], [20, 26], [12, 21], [28, 29], [0, 5], [12, 20]], [4, 10, 6, 2, 1, 4, 0])",
+                        "([[16, 20], [21, 27], [12, 25], [15, 23], [12, 22], [24, 28]], [4, 6, 5, 0, 0, 1])"
+                    ]
+                },
+                "body": "        result = run_amount_painted(Solution, paint)\n        assert_amount_painted(result, expected)"
+            },
+            {
+                "name": "test_amount_painted_near_limits",
+                "test_decorator": "",
+                "signature": "(self, paint: list[list[int]], expected: list[int])",
+                "parametrize": "paint, expected",
+                "test_cases": {
+                    "list": [
+                        "([[0, 50000]] * 100000, [50000] + [0] * 99999)",
+                        "([[i, i + 1] for i in range(50000)] * 2, [1] * 50000 + [0] * 50000)",
+                        "([[i, 50000] for i in range(49999, -1, -1)] * 2, [1] * 50000 + [0] * 50000)",
+                        "([[0, i] for i in range(1, 50001)] * 2, [1] * 50000 + [0] * 50000)"
+                    ]
+                },
+                "body": "        result = run_amount_painted(Solution, paint)\n        assert_amount_painted(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_amount_painted, assert_amount_painted\nfrom solution import Solution",
+    "playground_setup": "# Example test case\npaint = [[1, 4], [4, 7], [5, 8]]\nexpected = [3, 3, 1]",
+    "playground_run": "result = run_amount_painted(Solution, paint)\nresult",
+    "playground_assert": "assert_amount_painted(result, expected)"
+}

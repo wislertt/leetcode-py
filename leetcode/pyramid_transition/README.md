@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Backtracking, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 756](https://leetcode.com/problems/pyramid-transition/description/)
 

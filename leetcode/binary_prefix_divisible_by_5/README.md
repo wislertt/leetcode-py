@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 1018](https://leetcode.com/problems/binary-prefix-divisible-by-5/description/)
 

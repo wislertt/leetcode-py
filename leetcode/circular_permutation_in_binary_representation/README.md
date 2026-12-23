@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Backtracking, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 1238](https://leetcode.com/problems/circular-permutation-in-binary-representation/description/)
 

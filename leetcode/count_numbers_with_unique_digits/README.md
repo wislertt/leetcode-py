@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Dynamic Programming, Backtracking
-**Tags:**
 
 **LeetCode:** [Problem 357](https://leetcode.com/problems/count-numbers-with-unique-digits/description/)
 

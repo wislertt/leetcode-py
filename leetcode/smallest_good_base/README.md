@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Binary Search
-**Tags:**
 
 **LeetCode:** [Problem 483](https://leetcode.com/problems/smallest-good-base/description/)
 

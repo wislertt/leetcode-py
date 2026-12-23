@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Matrix, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 566](https://leetcode.com/problems/reshape-the-matrix/description/)
 

@@ -1,0 +1,112 @@
+{
+    "problem_name": "check_if_two_expression_trees_are_equivalent",
+    "solution_class_name": "Solution",
+    "problem_number": "1612",
+    "problem_title": "Check If Two Expression Trees are Equivalent",
+    "difficulty": "Medium",
+    "topics": "Hash Table, Tree, Depth-First Search, Binary Tree, Counting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A **[binary expression tree](https://en.wikipedia.org/wiki/Binary_expression_tree)** is a kind of binary tree used to represent arithmetic expressions. Each node of a binary expression tree has either zero or two children. Leaf nodes (nodes with 0 children) correspond to operands (variables), and internal nodes (nodes with two children) correspond to the operators. In this problem, we only consider the `'+'` operator (i.e. addition).\n\nYou are given the roots of two binary expression trees, `root1` and `root2`. Return `true` *if the two binary expression trees are equivalent*. Otherwise, return `false`.\n\nTwo binary expression trees are equivalent if they **evaluate to the same value** regardless of what the variables are set to.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: root1 = [x], root2 = [x]\nOutput: true\n```"
+            },
+            {
+                "content": "![Example 2](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1600-1699/1612.Check%20If%20Two%20Expression%20Trees%20are%20Equivalent/images/tree1.png)\n\n```\nInput: root1 = [+,a,+,null,null,b,c], root2 = [+,+,a,b,c]\nOutput: true\nExplanation: a + (b + c) == (b + c) + a\n```"
+            },
+            {
+                "content": "![Example 3](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1600-1699/1612.Check%20If%20Two%20Expression%20Trees%20are%20Equivalent/images/tree2.png)\n\n```\nInput: root1 = [+,a,+,null,null,b,c], root2 = [+,+,a,b,d]\nOutput: false\nExplanation: a + (b + c) != (b + d) + a\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The number of nodes in both trees are equal, odd and, in the range `[1, 4999]`.\n- `Node.val` is `'+'` or a lower-case English letter.\n- It's **guaranteed** that the tree given is a valid binary expression tree.",
+    "readme_additional": "**Follow up:** What will you change in your solution if the tree also supports the `'-'` operator (i.e. subtraction)?",
+    "helpers_imports": "from leetcode_py import TreeNode",
+    "helpers_content": "",
+    "helpers_run_name": "check_equivalence",
+    "helpers_run_signature": "(solution_class: type, root1_list: list[str | None], root2_list: list[str | None])",
+    "helpers_run_body": "    root1 = TreeNode[str].from_list(root1_list)\n    root2 = TreeNode[str].from_list(root2_list)\n    implementation = solution_class()\n    return implementation.check_equivalence(root1, root2)",
+    "helpers_assert_name": "check_equivalence",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "from leetcode_py import TreeNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_check_equivalence, run_check_equivalence\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CheckIfTwoExpressionTreesAreEquivalent",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "check_equivalence",
+                "signature": "(self, root1: TreeNode[str] | None, root2: TreeNode[str] | None) -> bool",
+                "body": "        # TODO: Implement check_equivalence\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_check_equivalence",
+                "signature": "(self, root1_list: list[str | None], root2_list: list[str | None], expected: bool)",
+                "parametrize": "root1_list, root2_list, expected",
+                "test_cases": {
+                    "list": [
+                        "(['x'], ['x'], True)",
+                        "(['+', 'a', '+', None, None, 'b', 'c'], ['+', '+', 'a', 'b', 'c'], True)",
+                        "(['+', 'a', '+', None, None, 'b', 'c'], ['+', '+', 'a', 'b', 'd'], False)",
+                        "(['a'], ['b'], False)",
+                        "(['+', 'a', 'b'], ['+', 'b', 'a'], True)",
+                        "(['+', 'a', 'a'], ['+', 'a', 'b'], False)",
+                        "(['+', 'z', 'z'], ['+', 'z', 'z'], True)",
+                        "(['+', 'a', '+', None, None, 'a', 'b'], ['+', 'a', '+', None, None, 'b', 'a'], True)",
+                        "(['+', 'a', '+', None, None, 'a', 'b'], ['+', '+', 'b', 'a', 'b'], False)",
+                        "(['+', '+', 'd', 'a', '+', None, None, None, None, 'b', 'c'], ['+', 'd', '+', None, None, 'c', '+', None, None, 'b', 'a'], True)",
+                        "(['+', '+', '+', 'a', 'a', '+', 'b', None, None, None, None, 'a', 'a'], ['+', '+', 'a', '+', '+', None, None, 'b', 'a', 'a', 'a'], True)",
+                        "(['+', '+', '+', 'a', '+', 'b', '+', None, None, 'a', 'b', None, None, 'c', 'c'], ['+', 'a', '+', None, None, '+', '+', '+', 'a', 'b', 'c', 'b', 'c'], True)",
+                        "(['+', 'a', '+', None, None, '+', '+', 'a', 'b', '+', 'c', None, None, None, None, 'b', 'c'], ['+', '+', '+', '+', 'b', '+', 'd', 'a', 'a', None, None, 'b', 'c'], False)",
+                        "(['+', '+', '+', 'a', '+', 'd', '+', None, None, 'b', 'c', None, None, 'e', '+', None, None, None, None, None, None, 'f', 'g'], ['+', '+', '+', '+', 'e', '+', 'a', 'g', 'f', None, None, '+', 'b', None, None, None, None, None, None, 'd', 'c'], True)",
+                        "(['+', '+', '+', 'a', 'b', '+', 'j', None, None, None, None, '+', '+', None, None, '+', '+', 'h', 'i', 'c', 'd', 'e', '+', None, None, None, None, None, None, None, None, None, None, 'f', 'g'], ['+', 'a', '+', None, None, '+', '+', 'b', '+', '+', '+', None, None, '+', '+', 'g', 'h', 'i', 'k', 'c', 'd', 'e', 'f'], False)",
+                        "(['+', '+', '+', '+', 'g', '+', '+', '+', '+', None, None, '+', '+', '+', '+', '+', 'c', '+', 'f', 'h', '+', '+', 's', 't', '+', 'y', 'z', 'a', 'b', None, None, 'd', 'e', None, None, None, None, '+', 'm', '+', 'r', None, None, None, None, '+', 'x', None, None, None, None, None, None, None, None, None, None, None, None, '+', 'l', None, None, '+', '+', None, None, '+', 'w', None, None, '+', 'k', None, None, 'n', 'o', 'p', 'q', 'u', 'v', None, None, 'i', 'j'], ['+', '+', '+', 'z', 'y', '+', '+', None, None, None, None, '+', '+', '+', '+', '+', '+', 'q', 'p', '+', '+', 'c', '+', 'x', 'w', 'v', '+', None, None, None, None, 'o', '+', '+', 'd', None, None, 'b', 'a', None, None, None, None, None, None, 'u', '+', None, None, '+', '+', '+', '+', None, None, None, None, None, None, None, None, 't', '+', 'n', 'm', 'l', '+', 'i', '+', 'f', 'e', None, None, 's', 'r', None, None, None, None, None, None, 'k', 'j', None, None, 'h', 'g'], True)",
+                        "(['+', '+', 'i', 'm', '+', None, None, None, None, '+', '+', '+', '+', 'p', 'p', '+', '+', '+', 'i', None, None, None, None, 'i', 's', 's', 'i', 's', 's'], ['+', '+', '+', '+', '+', 'i', '+', '+', '+', 'i', 'i', None, None, '+', 'p', '+', 's', 's', 'i', None, None, None, None, 'm', 'p', None, None, 's', 's'], True)",
+                        "(['+', '+', 'i', '+', '+', None, None, '+', '+', 'i', '+', 'm', '+', '+', '+', None, None, 'p', 'p', None, None, 'i', 's', 's', 'i', 's', 's'], ['+', '+', '+', '+', '+', 'p', 'p', 's', '+', 'm', 'm', None, None, None, None, None, None, '+', '+', None, None, None, None, '+', '+', 'i', 'i', 's', 's', 's', 'i'], False)"
+                    ]
+                },
+                "body": "        result = run_check_equivalence(Solution, root1_list, root2_list)\n        assert_check_equivalence(result, expected)"
+            },
+            {
+                "name": "test_check_equivalence_near_limits",
+                "signature": "(self, root1_list: list[str | None], root2_list: list[str | None], expected: bool)",
+                "parametrize": "root1_list, root2_list, expected",
+                "test_cases": {
+                    "list": [
+                        "(['+', '+', 'a'] + ['+', 'a', None, None] * 2497 + ['a', 'a'], ['+', 'a', '+'] + [None, None, 'a', '+'] * 2497 + [None, None, 'a', 'a'], True)",
+                        "(['+', '+', 'b'] + ['+', 'a', None, None] * 2497 + ['a', 'a'], ['+', 'a', '+'] + [None, None, 'a', '+'] * 2497 + [None, None, 'a', 'b'], True)",
+                        "(['+', '+', 'a'] + ['+', 'a', None, None] * 2497 + ['a', 'a'], ['+', 'a', '+'] + [None, None, 'a', '+'] * 2497 + [None, None, 'a', 'b'], False)",
+                        "(['+'] * 2499 + ['a'] * 2500, ['+', '+', 'a'] + ['+', 'a', None, None] * 2497 + ['a', 'a'], True)",
+                        "(['+'] * 2499 + ['a'] * 2499 + ['z'], ['+', 'a', '+'] + [None, None, 'a', '+'] * 2497 + [None, None, 'a', 'a'], False)"
+                    ]
+                },
+                "body": "        result = run_check_equivalence(Solution, root1_list, root2_list)\n        assert_check_equivalence(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_check_equivalence, assert_check_equivalence\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nroot1_list: list[str | None] = ['+', 'a', '+', None, None, 'b', 'c']\nroot2_list: list[str | None] = ['+', '+', 'a', 'b', 'c']\nexpected = True",
+    "playground_run": "result = run_check_equivalence(Solution, root1_list, root2_list)\nresult",
+    "playground_assert": "assert_check_equivalence(result, expected)"
+}

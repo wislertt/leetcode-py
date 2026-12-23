@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Dynamic Programming, Brainteaser, Probability and Statistics
-**Tags:**
 
 **LeetCode:** [Problem 1227](https://leetcode.com/problems/airplane-seat-assignment-probability/description/)
 

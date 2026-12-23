@@ -1,0 +1,109 @@
+{
+    "problem_name": "process_restricted_friend_requests",
+    "solution_class_name": "Solution",
+    "problem_number": "2076",
+    "problem_title": "Process Restricted Friend Requests",
+    "difficulty": "Hard",
+    "topics": "Union-Find, Graph Theory",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer `n` indicating the number of people in a network. Each person is labeled from `0` to `n - 1`.\n\nYou are also given a **0-indexed** 2D integer array `restrictions`, where <code>restrictions[i] = [x<sub>i</sub>, y<sub>i</sub>]</code> means that person <code>x<sub>i</sub></code> and person <code>y<sub>i</sub></code> **cannot** become **friends**, either **directly** or **indirectly** through other people.\n\nInitially, no one is friends with each other. You are given a list of friend requests as a **0-indexed** 2D integer array `requests`, where <code>requests[j] = [u<sub>j</sub>, v<sub>j</sub>]</code> is a friend request between person <code>u<sub>j</sub></code> and person <code>v<sub>j</sub></code>.\n\nA friend request is **successful** if <code>u<sub>j</sub></code> and <code>v<sub>j</sub></code> can be **friends**. Each friend request is processed in the given order (i.e., `requests[j]` occurs before `requests[j + 1]`), and upon a successful request, <code>u<sub>j</sub></code> and <code>v<sub>j</sub></code> **become direct friends** for all future friend requests.\n\nReturn *a **boolean array*** `result`, *where each* `result[j]` *is* `true` *if the* <code>j<sup>th</sup></code> *friend request is **successful** or* `false` *if it is not*.\n\n**Note:** If <code>u<sub>j</sub></code> and <code>v<sub>j</sub></code> are already direct friends, the request is still **successful**.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: n = 3, restrictions = [[0,1]], requests = [[0,2],[2,1]]\nOutput: [true,false]\nExplanation:\nRequest 0: Person 0 and person 2 can be friends, so they become direct friends.\nRequest 1: Person 2 and person 1 cannot be friends since person 0 and person 1 would be indirect friends (1--2--0).\n```"
+            },
+            {
+                "content": "```\nInput: n = 3, restrictions = [[0,1]], requests = [[1,2],[0,2]]\nOutput: [true,false]\nExplanation:\nRequest 0: Person 1 and person 2 can be friends, so they become direct friends.\nRequest 1: Person 0 and person 2 cannot be friends since person 0 and person 1 would be indirect friends (0--2--1).\n```"
+            },
+            {
+                "content": "```\nInput: n = 5, restrictions = [[0,1],[1,2],[2,3]], requests = [[0,4],[1,2],[3,1],[3,4]]\nOutput: [true,false,true,false]\nExplanation:\nRequest 0: Person 0 and person 4 can be friends, so they become direct friends.\nRequest 1: Person 1 and person 2 cannot be friends since they are directly restricted.\nRequest 2: Person 3 and person 1 can be friends, so they become direct friends.\nRequest 3: Person 3 and person 4 cannot be friends since person 0 and person 1 would be indirect friends (0--4--3--1).\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= n <= 1000`\n- `0 <= restrictions.length <= 1000`\n- `restrictions[i].length == 2`\n- <code>0 <= x<sub>i</sub>, y<sub>i</sub> <= n - 1</code>\n- <code>x<sub>i</sub> != y<sub>i</sub></code>\n- `1 <= requests.length <= 1000`\n- `requests[j].length == 2`\n- <code>0 <= u<sub>j</sub>, v<sub>j</sub> <= n - 1</code>\n- <code>u<sub>j</sub> != v<sub>j</sub></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "friend_requests",
+    "helpers_run_signature": "(solution_class: type, n: int, restrictions: list[list[int]], requests: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.friend_requests(n, restrictions, requests)",
+    "helpers_assert_name": "friend_requests",
+    "helpers_assert_signature": "(result: list[bool], expected: list[bool]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_friend_requests, run_friend_requests\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ProcessRestrictedFriendRequests",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "friend_requests",
+                "signature": "(self, n: int, restrictions: list[list[int]], requests: list[list[int]]) -> list[bool]",
+                "body": "        # TODO: Implement friend_requests\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_friend_requests",
+                "signature": "(self, n: int, restrictions: list[list[int]], requests: list[list[int]], expected: list[bool])",
+                "parametrize": "n, restrictions, requests, expected",
+                "test_cases": {
+                    "list": [
+                        "(3, [[0, 1]], [[0, 2], [2, 1]], [True, False])",
+                        "(3, [[0, 1]], [[1, 2], [0, 2]], [True, False])",
+                        "(5, [[0, 1], [1, 2], [2, 3]], [[0, 4], [1, 2], [3, 1], [3, 4]], [True, False, True, False])",
+                        "(2, [], [[0, 1]], [True])",
+                        "(2, [[0, 1]], [[1, 0]], [False])",
+                        "(2, [[1, 0]], [[0, 1], [0, 1]], [False, False])",
+                        "(4, [], [[0, 1], [1, 0], [2, 3], [1, 2], [0, 3]], [True, True, True, True, True])",
+                        "(4, [[0, 3], [3, 0]], [[0, 1], [2, 3], [1, 2], [0, 1]], [True, True, False, True])",
+                        "(6, [[0, 5]], [[0, 1], [4, 5], [2, 3], [1, 2], [3, 4], [2, 4]], [True, True, True, True, False, False])",
+                        "(5, [[4, 2]], [[4, 1], [3, 0], [0, 4], [3, 1], [4, 2], [4, 0], [2, 4]], [True, True, True, True, False, True, False])",
+                        "(8, [[7, 5], [3, 7]], [[3, 4], [1, 7], [4, 7], [6, 7], [5, 1], [2, 4], [2, 3]], [True, True, False, True, False, True, True])",
+                        "(5, [[2, 4], [2, 0], [4, 3]], [[2, 1], [2, 0], [1, 2], [1, 0], [1, 2], [0, 4], [1, 3]], [True, False, True, False, True, True, True])",
+                        "(5, [[0, 4]], [[2, 3], [0, 2], [4, 3], [2, 1], [4, 1], [3, 2], [4, 3]], [True, True, False, True, False, True, False])",
+                        "(7, [[4, 1], [0, 6], [2, 3]], [[3, 1], [3, 6], [0, 1], [3, 4], [3, 2]], [True, True, False, False, False])",
+                        "(7, [[0, 4], [5, 2], [4, 1]], [[0, 2], [5, 6], [2, 4], [2, 3], [5, 2], [5, 2], [5, 6]], [True, True, False, True, False, False, True])",
+                        "(6, [[2, 4]], [[2, 4], [2, 3], [1, 0], [5, 0], [1, 0], [4, 5], [1, 2], [1, 5], [5, 3]], [False, True, True, True, True, True, False, True, False])"
+                    ]
+                },
+                "body": "        result = run_friend_requests(Solution, n, restrictions, requests)\n        assert_friend_requests(result, expected)"
+            },
+            {
+                "name": "test_friend_requests_near_limits",
+                "test_decorator": "",
+                "signature": "(self, n: int, restrictions: list[list[int]], requests: list[list[int]], expected: list[bool])",
+                "parametrize": "n, restrictions, requests, expected",
+                "test_cases": {
+                    "list": [
+                        "(1000, [[0, 999]], [[i, i + 1] for i in range(999)], [True] * 998 + [False])",
+                        "(1000, [], [[0, i] for i in range(1, 1000)], [True] * 999)",
+                        "(1000, [[i, i + 1] for i in range(999)], [[i, i + 1] for i in range(999)], [False] * 999)",
+                        "(1000, [[0, i] for i in range(1, 1000)], [[i, i + 1] for i in range(999)], [False] + [True] * 998)"
+                    ]
+                },
+                "body": "        result = run_friend_requests(Solution, n, restrictions, requests)\n        assert_friend_requests(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_friend_requests, assert_friend_requests\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 3\nrestrictions = [[0, 1]]\nrequests = [[0, 2], [2, 1]]\nexpected = [True, False]",
+    "playground_run": "result = run_friend_requests(Solution, n, restrictions, requests)\nresult",
+    "playground_assert": "assert_friend_requests(result, expected)"
+}

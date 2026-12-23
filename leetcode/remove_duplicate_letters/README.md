@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Stack, Greedy, Monotonic Stack
-**Tags:**
 
 **LeetCode:** [Problem 316](https://leetcode.com/problems/remove-duplicate-letters/description/)
 

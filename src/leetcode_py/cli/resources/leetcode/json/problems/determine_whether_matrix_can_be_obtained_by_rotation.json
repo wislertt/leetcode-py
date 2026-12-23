@@ -1,0 +1,106 @@
+{
+    "problem_name": "determine_whether_matrix_can_be_obtained_by_rotation",
+    "solution_class_name": "Solution",
+    "problem_number": "1886",
+    "problem_title": "Determine Whether Matrix Can Be Obtained By Rotation",
+    "difficulty": "Easy",
+    "topics": "Array, Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given two `n x n` binary matrices `mat` and `target`, return `true` *if it is possible to make* `mat` *equal to* `target` *by **rotating** `mat` in **90-degree increments**, or* `false` *otherwise.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/05/20/grid3.png)\n\n```\nInput: mat = [[0,1],[1,0]], target = [[1,0],[0,1]]\nOutput: true\nExplanation: We can rotate mat 90 degrees clockwise to make mat equal target.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/05/20/grid4.png)\n\n```\nInput: mat = [[0,1],[1,1]], target = [[1,0],[0,1]]\nOutput: false\nExplanation: It is impossible to make mat equal to target by rotating mat.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2021/05/26/grid4.png)\n\n```\nInput: mat = [[0,0,0],[0,1,0],[1,1,1]], target = [[1,1,1],[0,1,0],[0,0,0]]\nOutput: true\nExplanation: We can rotate mat 90 degrees clockwise two times to make mat equal target.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == mat.length == target.length`\n- `n == mat[i].length == target[i].length`\n- `1 <= n <= 10`\n- `mat[i][j]` and `target[i][j]` are either `0` or `1`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "find_rotation",
+    "helpers_run_signature": "(solution_class: type, mat: list[list[int]], target: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.find_rotation(mat, target)",
+    "helpers_assert_name": "find_rotation",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_find_rotation, run_find_rotation\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DetermineWhetherMatrixCanBeObtainedByRotation",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "find_rotation",
+                "signature": "(self, mat: list[list[int]], target: list[list[int]]) -> bool",
+                "body": "        # TODO: Implement find_rotation\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_find_rotation",
+                "signature": "(self, mat: list[list[int]], target: list[list[int]], expected: bool)",
+                "parametrize": "mat, target, expected",
+                "body": "        result = run_find_rotation(Solution, mat, target)\n        assert_find_rotation(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([[0, 1], [1, 0]], [[1, 0], [0, 1]], True)",
+                        "([[0, 1], [1, 1]], [[1, 0], [0, 1]], False)",
+                        "([[0, 0, 0], [0, 1, 0], [1, 1, 1]], [[1, 1, 1], [0, 1, 0], [0, 0, 0]], True)",
+                        "([[0]], [[0]], True)",
+                        "([[1]], [[1]], True)",
+                        "([[0]], [[1]], False)",
+                        "([[1, 1], [0, 0]], [[1, 1], [0, 0]], True)",
+                        "([[1, 0, 0], [1, 0, 0], [1, 1, 0]], [[1, 1, 1], [1, 0, 0], [0, 0, 0]], True)",
+                        "([[1, 0, 0], [1, 0, 0], [1, 1, 0]], [[0, 1, 1], [0, 0, 1], [0, 0, 1]], True)",
+                        "([[1, 0, 0], [1, 0, 0], [1, 1, 0]], [[0, 0, 0], [0, 0, 1], [1, 1, 1]], True)",
+                        "([[1, 0, 0], [1, 0, 0], [1, 1, 0]], [[0, 0, 1], [0, 0, 1], [0, 1, 1]], False)",
+                        "([[1, 1], [0, 0]], [[1, 0], [0, 1]], False)",
+                        "([[0, 1, 0, 0], [1, 1, 1, 1], [1, 1, 1, 1], [1, 0, 1, 0]], [[0, 1, 1, 0], [0, 1, 1, 1], [1, 1, 1, 0], [0, 1, 1, 1]], True)",
+                        "([[0, 1, 0, 0], [1, 1, 1, 1], [1, 1, 1, 1], [1, 0, 1, 0]], [[1, 0, 1, 1], [0, 0, 0, 0], [0, 0, 0, 0], [0, 1, 0, 1]], False)"
+                    ]
+                }
+            },
+            {
+                "name": "test_find_rotation_near_limits",
+                "test_decorator": "",
+                "signature": "(self, mat: list[list[int]], target: list[list[int]], expected: bool)",
+                "parametrize": "mat, target, expected",
+                "body": "        result = run_find_rotation(Solution, mat, target)\n        assert_find_rotation(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([[1] * 10 for _ in range(10)], [[1] * 10 for _ in range(10)], True)",
+                        "([[1] * 10] + [[0] * 10 for _ in range(9)], [[1] + [0] * 9 for _ in range(10)], True)",
+                        "([[0] * 10 for _ in range(10)], [[0] * 10 for _ in range(9)] + [[0] * 9 + [1]], False)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_find_rotation, assert_find_rotation\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nmat = [[0, 1], [1, 0]]\ntarget = [[1, 0], [0, 1]]\nexpected = True",
+    "playground_run": "result = run_find_rotation(Solution, mat, target)\nresult",
+    "playground_assert": "assert_find_rotation(result, expected)"
+}

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Union-Find
-**Tags:**
 
 **LeetCode:** [Problem 1061](https://leetcode.com/problems/lexicographically-smallest-equivalent-string/description/)
 

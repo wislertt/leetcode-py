@@ -1,0 +1,107 @@
+{
+    "problem_name": "minimum_deletions_to_make_array_beautiful",
+    "solution_class_name": "Solution",
+    "problem_number": "2216",
+    "problem_title": "Minimum Deletions to Make Array Beautiful",
+    "difficulty": "Medium",
+    "topics": "Array, Stack, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** integer array `nums`. The array `nums` is **beautiful** if:\n\n- `nums.length` is even.\n- `nums[i] != nums[i + 1]` for all `i % 2 == 0`.\n\nNote that an empty array is considered beautiful.\n\nYou can delete any number of elements from `nums`. When you delete an element, all the elements to the right of the deleted element will be **shifted one unit to the left** to fill the gap created and all the elements to the left of the deleted element will remain **unchanged**.\n\nReturn *the **minimum** number of elements to delete from* `nums` *to make it beautiful.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [1,1,2,3,5]\nOutput: 1\nExplanation: You can delete either nums[0] or nums[1] to make nums = [1,2,3,5] which is beautiful. It can be proven you need at least 1 deletion to make nums beautiful.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,1,2,2,3,3]\nOutput: 2\nExplanation: You can delete nums[0] and nums[5] to make nums = [1,2,2,3] which is beautiful. It can be proven you need at least 2 deletions to make nums beautiful.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= nums.length <= 10<sup>5</sup></code>\n- <code>0 <= nums[i] <= 10<sup>5</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_deletion",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_deletion(nums)",
+    "helpers_assert_name": "min_deletion",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_deletion, run_min_deletion\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumDeletionsToMakeArrayBeautiful",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_deletion",
+                "signature": "(self, nums: list[int]) -> int",
+                "body": "        # TODO: Implement min_deletion\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_deletion",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 1, 2, 3, 5], 1)",
+                        "([1, 1, 2, 2, 3, 3], 2)",
+                        "([7], 1)",
+                        "([0, 0], 2)",
+                        "([0, 100000], 0)",
+                        "([4, 4, 4, 4, 4], 5)",
+                        "([1, 2, 3, 4, 5, 6], 0)",
+                        "([6, 5, 4, 3, 2], 1)",
+                        "([1, 2, 2, 3], 0)",
+                        "([1, 1, 1, 2, 2, 2], 4)",
+                        "([2, 1, 2, 1, 2, 1, 2], 1)",
+                        "([100000, 100000, 0, 0, 100000], 1)",
+                        "([2, 1, 0, 1, 0, 2, 0, 2], 0)",
+                        "([3, 2, 2, 1, 2, 2, 1, 3, 2, 1, 3], 1)",
+                        "([1, 2, 0, 2, 2, 2, 1, 0, 1, 2, 1, 2, 2, 0], 2)",
+                        "([3, 4, 0, 0, 2, 2, 4, 3, 3, 2, 0, 0, 4, 4, 4, 4, 1, 4, 4, 0], 6)"
+                    ]
+                },
+                "body": "        result = run_min_deletion(Solution, nums)\n        assert_min_deletion(result, expected)"
+            },
+            {
+                "name": "test_min_deletion_near_limits",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([5] * 100000, 100000)",
+                        "(list(range(100000)), 0)",
+                        "(list(range(99999)), 1)",
+                        "([0, 1] * 50000, 0)",
+                        "([v // 2 for v in range(100000)], 2)"
+                    ]
+                },
+                "body": "        result = run_min_deletion(Solution, nums)\n        assert_min_deletion(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_deletion, assert_min_deletion\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [1, 1, 2, 3, 5]\nexpected = 1",
+    "playground_run": "result = run_min_deletion(Solution, nums)\nresult",
+    "playground_assert": "assert_min_deletion(result, expected)"
+}

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 2145](https://leetcode.com/problems/count-the-hidden-sequences/description/)
 

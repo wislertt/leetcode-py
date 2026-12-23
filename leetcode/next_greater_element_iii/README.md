@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Two Pointers, String
-**Tags:**
 
 **LeetCode:** [Problem 556](https://leetcode.com/problems/next-greater-element-iii/description/)
 

@@ -1,0 +1,109 @@
+{
+    "problem_name": "sum_of_scores_of_built_strings",
+    "solution_class_name": "Solution",
+    "problem_number": "2223",
+    "problem_title": "Sum of Scores of Built Strings",
+    "difficulty": "Hard",
+    "topics": "String, Binary Search, Rolling Hash, Suffix Array, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are **building** a string `s` of length `n` **one** character at a time, **prepending** each new character to the **front** of the string. The strings are labeled from `1` to `n`, where the string with length `i` is labeled <code>s<sub>i</sub></code>.\n\n- For example, for `s = \"abaca\"`, <code>s<sub>1</sub> == \"a\"</code>, <code>s<sub>2</sub> == \"ca\"</code>, <code>s<sub>3</sub> == \"aca\"</code>, etc.\n\nThe **score** of <code>s<sub>i</sub></code> is the length of the **longest common prefix** between <code>s<sub>i</sub></code> and <code>s<sub>n</sub></code> (Note that <code>s == s<sub>n</sub></code>).\n\nGiven the final string `s`, return *the **sum** of the **score** of every* <code>s<sub>i</sub></code>.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"babab\"\nOutput: 9\nExplanation:\nFor s1 == \"b\", the longest common prefix is \"b\" which has a score of 1.\nFor s2 == \"ab\", there is no common prefix so the score is 0.\nFor s3 == \"bab\", the longest common prefix is \"bab\" which has a score of 3.\nFor s4 == \"abab\", there is no common prefix so the score is 0.\nFor s5 == \"babab\", the longest common prefix is \"babab\" which has a score of 5.\nThe sum of the scores is 1 + 0 + 3 + 0 + 5 = 9, so we return 9.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"azbazbzaz\"\nOutput: 14\nExplanation:\nFor s2 == \"az\", the longest common prefix is \"az\" which has a score of 2.\nFor s6 == \"azbzaz\", the longest common prefix is \"azb\" which has a score of 3.\nFor s9 == \"azbazbzaz\", the longest common prefix is \"azbazbzaz\" which has a score of 9.\nFor all other si, the score is 0.\nThe sum of the scores is 2 + 3 + 9 = 14, so we return 14.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= s.length <= 10<sup>5</sup></code>\n- `s` consists of lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "sum_scores",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.sum_scores(s)",
+    "helpers_assert_name": "sum_scores",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_sum_scores, run_sum_scores\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SumOfScoresOfBuiltStrings",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "sum_scores",
+                "signature": "(self, s: str) -> int",
+                "body": "        # TODO: Implement sum_scores\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_sum_scores",
+                "signature": "(self, s: str, expected: int)",
+                "parametrize": "s, expected",
+                "body": "        result = run_sum_scores(Solution, s)\n        assert_sum_scores(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "('babab', 9)",
+                        "('azbazbzaz', 14)",
+                        "('a', 1)",
+                        "('z', 1)",
+                        "('ab', 2)",
+                        "('aa', 3)",
+                        "('aaaaa', 15)",
+                        "('abcde', 5)",
+                        "('abacaba', 12)",
+                        "('aabaaab', 14)",
+                        "('abcabcabc', 18)",
+                        "('zzzzyzzzz', 25)",
+                        "('aaaaab', 16)",
+                        "('baaaaa', 6)",
+                        "('aabxaabxcaabxaabxay', 41)",
+                        "('bababbabbaab', 23)",
+                        "('babbbcbabacababccccb', 33)",
+                        "('abbbabbbbaabaabaaaabbababaaaba', 55)"
+                    ]
+                }
+            },
+            {
+                "name": "test_sum_scores_near_limits",
+                "test_decorator": "",
+                "signature": "(self, s: str, expected: int)",
+                "parametrize": "s, expected",
+                "body": "        result = run_sum_scores(Solution, s)\n        assert_sum_scores(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 100000, 5000050000, id=\"all-a\")",
+                        "pytest.param('ab' * 50000, 2500050000, id=\"alternating\")",
+                        "pytest.param('a' * 99999 + 'b', 4999950001, id=\"a-then-b\")",
+                        "pytest.param('b' + 'a' * 99999, 100000, id=\"b-then-a\")",
+                        "pytest.param('abcdefghijklmnopqrstuvwxy' * 4000, 200050000, id=\"period-25\")"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_sum_scores, assert_sum_scores\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'babab'\nexpected = 9",
+    "playground_run": "result = run_sum_scores(Solution, s)\nresult",
+    "playground_assert": "assert_sum_scores(result, expected)"
+}

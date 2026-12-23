@@ -1,0 +1,94 @@
+{
+    "problem_name": "latest_time_by_replacing_hidden_digits",
+    "solution_class_name": "Solution",
+    "problem_number": "1736",
+    "problem_title": "Latest Time by Replacing Hidden Digits",
+    "difficulty": "Easy",
+    "topics": "String, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a string `time` in the form of `hh:mm`, where some of the digits in the string are hidden (represented by `?`).\n\nThe valid times are those inclusively between `00:00` and `23:59`.\n\nReturn *the latest valid time you can get from* `time` *by replacing the hidden* *digits*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: time = \"2?:?0\"\nOutput: \"23:50\"\nExplanation: The latest hour beginning with the digit '2' is 23 and the latest minute ending with the digit '0' is 50.\n```"
+            },
+            {
+                "content": "```\nInput: time = \"0?:3?\"\nOutput: \"09:39\"\n```"
+            },
+            {
+                "content": "```\nInput: time = \"1?:22\"\nOutput: \"19:22\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `time` is in the format `hh:mm`.\n- It is guaranteed that you can produce a valid time from the given string.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "maximum_time",
+    "helpers_run_signature": "(solution_class: type, time: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.maximum_time(time)",
+    "helpers_assert_name": "maximum_time",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_maximum_time, run_maximum_time\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "LatestTimeByReplacingHiddenDigits",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "maximum_time",
+                "signature": "(self, time: str) -> str",
+                "body": "        # TODO: Implement maximum_time\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_maximum_time",
+                "signature": "(self, time: str, expected: str)",
+                "parametrize": "time, expected",
+                "test_cases": {
+                    "list": [
+                        "('2?:?0', '23:50')",
+                        "('0?:3?', '09:39')",
+                        "('1?:22', '19:22')",
+                        "('??:??', '23:59')",
+                        "('?0:00', '20:00')",
+                        "('?3:15', '23:15')",
+                        "('?4:00', '14:00')",
+                        "('?9:59', '19:59')",
+                        "('2?:??', '23:59')",
+                        "('??:00', '23:00')",
+                        "('00:00', '00:00')",
+                        "('23:59', '23:59')",
+                        "('12:?4', '12:54')",
+                        "('12:4?', '12:49')",
+                        "('0?:??', '09:59')",
+                        "('?7:??', '17:59')"
+                    ]
+                },
+                "body": "        result = run_maximum_time(Solution, time)\n        assert_maximum_time(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_maximum_time, assert_maximum_time\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntime = '2?:?0'\nexpected = '23:50'",
+    "playground_run": "result = run_maximum_time(Solution, time)\nresult",
+    "playground_assert": "assert_maximum_time(result, expected)"
+}

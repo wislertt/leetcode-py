@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1103](https://leetcode.com/problems/distribute-candies-to-people/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Math
-**Tags:**
 
 **LeetCode:** [Problem 1304](https://leetcode.com/problems/find-n-unique-integers-sum-up-to-zero/description/)
 

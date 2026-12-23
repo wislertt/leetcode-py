@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 693](https://leetcode.com/problems/binary-number-with-alternating-bits/description/)
 

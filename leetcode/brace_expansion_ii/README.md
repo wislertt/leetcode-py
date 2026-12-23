@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Hash Table, String, Backtracking, Stack, Breadth-First Search, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1096](https://leetcode.com/problems/brace-expansion-ii/description/)
 

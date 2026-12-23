@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Dynamic Programming, Probability and Statistics
-**Tags:**
 
 **LeetCode:** [Problem 808](https://leetcode.com/problems/soup-servings/description/)
 

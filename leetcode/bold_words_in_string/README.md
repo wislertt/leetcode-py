@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Trie, Array, Hash Table, String, String Matching
-**Tags:**
 
 **LeetCode:** [Problem 758](https://leetcode.com/problems/bold-words-in-string/description/)
 

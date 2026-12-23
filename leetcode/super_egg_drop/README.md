@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Binary Search, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 887](https://leetcode.com/problems/super-egg-drop/description/)
 

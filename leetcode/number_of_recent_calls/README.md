@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Design, Queue, Data Stream
-**Tags:**
 
 **LeetCode:** [Problem 933](https://leetcode.com/problems/number-of-recent-calls/description/)
 

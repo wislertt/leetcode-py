@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 413](https://leetcode.com/problems/arithmetic-slices/description/)
 

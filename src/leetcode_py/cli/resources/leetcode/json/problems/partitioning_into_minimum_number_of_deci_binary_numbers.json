@@ -1,0 +1,112 @@
+{
+    "problem_name": "partitioning_into_minimum_number_of_deci_binary_numbers",
+    "solution_class_name": "Solution",
+    "problem_number": "1689",
+    "problem_title": "Partitioning Into Minimum Number Of Deci-Binary Numbers",
+    "difficulty": "Medium",
+    "topics": "String, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A decimal number is called **deci-binary** if each of its digits is either `0` or `1` without any leading zeros. For example, `101` and `1100` are **deci-binary**, while `112` and `3001` are not.\n\nGiven a string `n` that represents a positive decimal integer, return *the **minimum** number of positive **deci-binary** numbers needed so that they sum up to* `n`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: n = \"32\"\nOutput: 3\nExplanation: 10 + 11 + 11 = 32\n```"
+            },
+            {
+                "content": "```\nInput: n = \"82734\"\nOutput: 8\n```"
+            },
+            {
+                "content": "```\nInput: n = \"27346209830709182346\"\nOutput: 9\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n.length <= 10^5`\n- `n` consists of only digits.\n- `n` does not contain any leading zeros and represents a positive integer.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_partitions",
+    "helpers_run_signature": "(solution_class: type, n: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_partitions(n)",
+    "helpers_assert_name": "min_partitions",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_partitions, run_min_partitions\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "PartitioningIntoMinimumNumberOfDeciBinaryNumbers",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_partitions",
+                "signature": "(self, n: str) -> int",
+                "body": "        # TODO: Implement min_partitions\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_partitions",
+                "signature": "(self, n: str, expected: int)",
+                "parametrize": "n, expected",
+                "test_cases": {
+                    "list": [
+                        "('32', 3)",
+                        "('82734', 8)",
+                        "('27346209830709182346', 9)",
+                        "('1', 1)",
+                        "('9', 9)",
+                        "('10', 1)",
+                        "('101101', 1)",
+                        "('1000000000', 1)",
+                        "('1111111', 1)",
+                        "('2', 2)",
+                        "('123456789', 9)",
+                        "('987654321', 9)",
+                        "('555555', 5)",
+                        "('100200300', 3)",
+                        "('4000004', 4)",
+                        "('556', 6)",
+                        "('5642423', 6)",
+                        "('465421316626134', 6)",
+                        "('560544361141044525620540426355', 6)"
+                    ]
+                },
+                "body": "        result = run_min_partitions(Solution, n)\n        assert_min_partitions(result, expected)"
+            },
+            {
+                "name": "test_min_partitions_near_limits",
+                "signature": "(self, n: str, expected: int)",
+                "parametrize": "n, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('1' * 100000, 1, id=\"all-ones\")",
+                        "pytest.param('9' * 100000, 9, id=\"all-nines\")",
+                        "pytest.param('1' + '0' * 99999, 1, id=\"one-then-zeros\")",
+                        "pytest.param('1' * 99999 + '8', 8, id=\"large-digit-last\")"
+                    ]
+                },
+                "body": "        result = run_min_partitions(Solution, n)\n        assert_min_partitions(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_partitions, assert_min_partitions\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = '32'\nexpected = 3",
+    "playground_run": "result = run_min_partitions(Solution, n)\nresult",
+    "playground_assert": "assert_min_partitions(result, expected)"
+}

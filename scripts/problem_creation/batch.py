@@ -7,6 +7,7 @@ file there, so workers that finish at the same moment never write to the same on
 """
 
 import argparse
+import ast
 import filecmp
 import io
 import json
@@ -25,6 +26,7 @@ from pathlib import Path
 from string import Template
 
 import typer
+from insert_tag import insert_tag
 from next_problem import FALLBACK_MAX_PROBLEM, get_next_problems
 from ruff.__main__ import find_ruff_bin
 
@@ -44,6 +46,8 @@ PROMPT = Path(__file__).parents[2] / ".agents/skills/batch-problem-creation/agen
 
 PROBLEMS = Path("src/leetcode_py/cli/resources/leetcode/json/problems")
 FOLDERS = Path("leetcode")
+BAKEFILE = Path("bakefile.py")
+UNSCRAPABLE = Path("scripts/problem_creation/problem_lists/unscrapable.py")
 PAGES = Path("docs/site/problems")
 CATALOG = Path("docs/site/catalog")
 COUNT_FILES = ("README.md", "docs/site/index.mdx", "docs/site/getting-started/why-leetcode-py.mdx")
@@ -51,6 +55,8 @@ COUNT = re.compile(r"(?<=problem-count:start).*?(?=problem-count:end)", re.DOTAL
 STUB = "# TODO: Implement"
 STATUS_LINE = re.compile(r"^\W*status\W+(PASS|FAIL)\b", re.MULTILINE)
 FACTS = re.compile(r"^\W*facts\b\W*?:[ *]*(.*)", re.MULTILINE | re.DOTALL)
+EXAMPLES = re.compile(r"^\W*examples\b\W*?:[ *]*(.*)", re.MULTILINE)
+ALL_INCLUDED = re.compile(r"all( \d+| two| three)?( official)?( examples)?( are)? included", re.I)
 
 
 @dataclass
@@ -235,6 +241,10 @@ def _settle_backups(names: Iterable[str], old_backups: list[str]) -> None:
             _settle_backup(name)
 
 
+def _test_command(name: str) -> str:
+    return f"bake p-test -p {name} > .scratch/batch/{name}_test.log 2>&1"
+
+
 def _defect(name: str) -> str | None:
     folder = FOLDERS / name
     if not re.fullmatch(r"[a-z][a-z0-9_]*", name):
@@ -244,7 +254,28 @@ def _defect(name: str) -> str | None:
     missing = [
         p for p in (PROBLEMS / f"{name}.json", folder / "test_solution.py") if not p.exists()
     ]
-    return f"{missing[0]} is missing" if missing else None
+    if missing:
+        return f"{missing[0]} is missing"
+    return _sonar_defect(folder / "solution.py")
+
+
+def _sonar_defect(solution: Path) -> str | None:
+    """Refuse what SonarCloud flags and `bake lint` lets through, because stubs would fail it."""
+    check = [find_ruff_bin(), "check", "--isolated", "--preview", "--select", "ARG,FURB113"]
+    found = subprocess.run(
+        [*check, "--quiet", "--output-format", "concise", solution],
+        capture_output=True,
+        encoding="utf-8",
+        check=False,
+    )
+    if not found.returncode:
+        return None
+    return (
+        f"{found.stdout}{found.stderr}{solution.as_posix()} needs a `del` for each unused "
+        "parameter and one `extend` for consecutive `append` calls. When an `append` reads what "
+        "the one before it added, do not merge them: compute its value into a name between the "
+        "two calls"
+    )
 
 
 def _refuse_running(problems: list[Problem], attempts: dict[int, list[Attempt]]) -> None:
@@ -360,6 +391,21 @@ def _target(count: int | None, unscrapable: bool) -> int | None:
     return count
 
 
+def _file_unusable(number: int, name: str, kind: str) -> None:
+    """Add the problem to its list in unscrapable.py, unless a list already has its number."""
+    data = UNSCRAPABLE.read_bytes()
+    lists = _lists(data)
+    filed = ("UNSCRAPABLE_HANDLED", "UNSCRAPABLE_QUEUE", "NON_PYTHON_PROBLEMS")
+    if missing := set(filed) - lists.keys():
+        sys.exit(f"{UNSCRAPABLE} has no list {', '.join(sorted(missing))}: #{number} was not filed")
+    if any(ast.literal_eval(entry)[0] == number for key in filed for entry in lists[key].elts):
+        return
+    target = lists["NON_PYTHON_PROBLEMS" if kind == "NON_PYTHON" else "UNSCRAPABLE_QUEUE"]
+    entry = f"({number}, {json.dumps(name)})".encode()
+    start, end, new = _append(data, target, [entry])
+    UNSCRAPABLE.write_bytes(data[:start] + new + data[end:])
+
+
 def manifest(count: int | None, unscrapable: bool) -> None:
     """Fill the manifest up to the target."""
     count = _target(count, unscrapable)
@@ -377,6 +423,8 @@ def manifest(count: int | None, unscrapable: bool) -> None:
         if number in problems or number in not_found:
             continue
         kind, name = ("QUEUE", pick["problem_name"]) if source == "unscrapable" else _scrape(number)
+        if kind in ("NON_PYTHON", "PREMIUM"):
+            _file_unusable(number, name, kind)
         if kind == "QUEUE":
             _record(f"QUEUE {number} {tag} {source} {name}")
         elif kind == "NOT_FOUND":
@@ -503,7 +551,10 @@ def finish(token: str, result: str) -> None:
     if result != "LOST":
         _settle_backups(names, attempt.old_backups)
     if result == "PASS" and (defect := _defect(attempt.name)):
-        sys.exit(f"{defect}: fix it, then log PASS again")
+        sys.exit(
+            f"{defect}. Fix the file, rerun its tests with `{_test_command(attempt.name)}`, "
+            "and once they pass, log PASS again"
+        )
     _write_result(attempt, result)
     print(f"{token} {result}")
 
@@ -689,6 +740,106 @@ def regenerate(name: str) -> None:
     print(f"regenerated {(FOLDERS / name).as_posix()} and kept its solution.py")
 
 
+def register() -> None:
+    """Record the passed problems in the tags, bakefile.py and the unscrapable lists."""
+    problems, _ = _read_manifest()
+    attempts = _read_attempts()
+    done = [
+        (problem, attempts[number][-1].name)
+        for number, problem in problems.items()
+        if _state(problem, attempts[number]) == "done"
+    ]
+    if not done:
+        sys.exit("no problem has passed, so nothing was registered")
+    premium = {problem.number for problem, _ in done if problem.source == "unscrapable"}
+    lists, moved = "", 0
+    if premium:
+        lists, moved = _move_to_handled(UNSCRAPABLE.read_text(encoding="utf-8"), premium)
+    for problem, name in done:
+        if problem.tag != "none":
+            insert_tag(problem.tag, name)
+    highest = max(done, key=lambda passed: passed[0].number)[1]
+    default = f'problem: str = "{highest}"'
+    text, found = re.subn(r'problem: str = "\w*"', default, BAKEFILE.read_text(encoding="utf-8"))
+    if found != 1:
+        sys.exit(f"{BAKEFILE} needs one `problem: str` default, found {found}")
+    BAKEFILE.write_text(text, encoding="utf-8")
+    if premium:
+        UNSCRAPABLE.write_text(lists, encoding="utf-8")
+    print(f"{BAKEFILE}: {default}")
+    print(f"moved {moved} entries to UNSCRAPABLE_HANDLED")
+
+
+def _line_starts(data: bytes) -> list[int]:
+    return [0, *(newline.end() for newline in re.finditer(b"\n", data))]
+
+
+def _lists(data: bytes) -> dict[str, ast.List]:
+    return {
+        target.id: node.value
+        for node in ast.parse(data).body
+        if isinstance(node, ast.Assign | ast.AnnAssign) and isinstance(node.value, ast.List)
+        for target in (node.targets if isinstance(node, ast.Assign) else [node.target])
+        if isinstance(target, ast.Name)
+    }
+
+
+def _append(data: bytes, node: ast.List, entries: list[bytes]) -> tuple[int, int, bytes]:
+    """Return the edit that adds these entries at the end of the list: start, end and new text."""
+    starts = _line_starts(data)
+    close = starts[(node.end_lineno or 0) - 1] + (node.end_col_offset or 0) - 1
+    if node.elts:
+        last = node.elts[-1]
+        after = starts[(last.end_lineno or 0) - 1] + (last.end_col_offset or 0)
+    else:
+        after = starts[node.lineno - 1] + node.col_offset + 1
+    tail = data[after:close].rstrip()
+    if node.elts and not tail.startswith(b","):
+        tail = b"," + tail
+    added = b"".join(b"\n    " + entry + b"," for entry in entries)
+    return after, close, tail + added + b"\n"
+
+
+def _move_to_handled(text: str, numbers: set[int]) -> tuple[str, int]:
+    """Return the file with these entries moved to UNSCRAPABLE_HANDLED, and how many moved."""
+    # bytes, because ast counts columns in them
+    data = text.encode()
+    starts = _line_starts(data)
+    lists = _lists(data)
+    if missing := {"UNSCRAPABLE_HANDLED", "UNSCRAPABLE_QUEUE"} - lists.keys():
+        sys.exit(f"{UNSCRAPABLE} has no list {', '.join(sorted(missing))}: nothing was registered")
+    handled, queue = lists["UNSCRAPABLE_HANDLED"], lists["UNSCRAPABLE_QUEUE"]
+    known = {ast.literal_eval(entry)[0] for entry in handled.elts}
+    found: set[int] = set()
+    moved: list[bytes] = []
+    edits: list[tuple[int, int, bytes]] = []
+    for entry in queue.elts:
+        number = ast.literal_eval(entry)[0]
+        if number not in numbers:
+            continue
+        start = starts[entry.lineno - 1] + entry.col_offset
+        end = starts[(entry.end_lineno or 0) - 1] + (entry.end_col_offset or 0)
+        if number not in known | found:
+            moved.append(data[start:end])
+        found.add(number)
+        end = len(data) - len(data[end:].removeprefix(b",").lstrip(b" \t"))
+        line = starts[entry.lineno - 1]
+        if not data[line:start].strip() and data[end : end + 1] == b"\n":
+            start, end = line, end + 1
+        edits.append((start, end, b""))
+    if unfiled := numbers - known - found:
+        sys.exit(
+            f"{UNSCRAPABLE} has {', '.join(f'#{n}' for n in sorted(unfiled))} in neither "
+            "UNSCRAPABLE_QUEUE nor UNSCRAPABLE_HANDLED, so nothing was registered: file each "
+            "in the queue and run register again"
+        )
+    if moved:
+        edits.append(_append(data, handled, moved))
+    for start, end, new in sorted(edits, reverse=True):
+        data = data[:start] + new + data[end:]
+    return data.decode(), len(moved)
+
+
 def _stage_count(file: str) -> None:
     """Stage the new count without the other edits in the file."""
     count = COUNT.search(Path(file).read_text(encoding="utf-8"))
@@ -712,7 +863,10 @@ def stage() -> None:
             sys.exit(f"#{number} is {state}, so nothing was staged")
         name = attempts[number][-1].name
         if defect := _defect(name):
-            sys.exit(f"{defect}, so nothing was staged")
+            sys.exit(
+                f"{defect}. Nothing was staged. Fix the file, rerun its tests with "
+                f"`{_test_command(name)}`, and once they pass, run `stage` again"
+            )
         paths += [FOLDERS / name, PROBLEMS / f"{name}.json", _page_of(name)]
     solved = len(paths) // 3
     paths += map(Path, _git("ls-files", "--modified", "--", PAGES.as_posix()).splitlines())
@@ -774,6 +928,11 @@ def summary(tsv: bool) -> None:
     speed = f"{states['done'] / hours:.1f}" if judged and hours > 0 else "n/a"
     note = " (resumed, not comparable: idle time counts)" if RESUMED.exists() else ""
     print(f"problems per hour: {speed}{note}")
+    seconds = [(row.end or 0) - row.spawned for row in judged]
+    mean = f"{sum(seconds) / len(seconds):.0f}" if seconds else "n/a"
+    print(f"mean subagent seconds: {mean}{note}")
+    in_flight = f"{sum(seconds) / (hours * 3600):.1f}" if judged and hours > 0 else "n/a"
+    print(f"mean attempts in flight: {in_flight}{note}")
     first = {row.number: row.result for row in reversed(judged)}
     passed = list(first.values()).count("PASS")
     rate = f"{passed / len(first):.0%} ({passed} of {len(first)})" if first else "n/a"
@@ -781,12 +940,18 @@ def summary(tsv: bool) -> None:
 
 
 def facts() -> None:
-    """Print what the reports say was wrong or missing, a lost attempt's report included."""
+    """Print what the reports say was wrong or missing, a lost attempt's report included.
+
+    An official example that a problem's last report leaves out of its tests is printed too.
+    """
     for _, tries in sorted(_read_attempts().items()):
         for tried in tries:
             found = FACTS.search(tried.read_report())
             if found and found[1].strip(' \n.`"').lower() not in ("", "none"):
                 print(f"#{tried.number} attempt {tried.index}: {found[1].rstrip()}")
+        left_out = EXAMPLES.search(tries[-1].read_report()) if tries else None
+        if left_out and not ALL_INCLUDED.fullmatch(left_out[1].strip(" *.`")):
+            print(f"#{tries[-1].number} example left out: {left_out[1].rstrip()}")
 
 
 def _parse_args(argv: list[str] | None) -> argparse.Namespace:
@@ -826,10 +991,11 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
         "Rebuild a problem's files from its JSON and keep its solution.py. It needs no batch.",
     )
     sub.add_argument("name", help="the problem_name in the JSON")
+    command("register", "Add the passed problems to tags, bakefile.py and unscrapable.py.")
     command("stage", "Stage the batch's problems, their pages, the catalog and the counts.")
     sub = command("summary", "Show the speed and the results of the batch.")
     sub.add_argument("--tsv", action="store_true", help="print one row per attempt instead")
-    command("facts", "Print the facts of every report.")
+    command("facts", "Print the facts of every report, and the official examples left out.")
     return parser.parse_args(argv)
 
 
@@ -860,6 +1026,8 @@ def main(argv: list[str] | None = None) -> None:
             abandon(args.yes)
         case "regenerate":
             regenerate(args.name)
+        case "register":
+            register()
         case "stage":
             stage()
         case "summary":

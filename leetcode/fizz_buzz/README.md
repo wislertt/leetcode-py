@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, String, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 412](https://leetcode.com/problems/fizz-buzz/description/)
 

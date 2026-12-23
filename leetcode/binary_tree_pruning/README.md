@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Depth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 814](https://leetcode.com/problems/binary-tree-pruning/description/)
 

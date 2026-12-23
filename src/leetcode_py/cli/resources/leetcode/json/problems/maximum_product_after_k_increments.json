@@ -1,0 +1,104 @@
+{
+    "problem_name": "maximum_product_after_k_increments",
+    "solution_class_name": "Solution",
+    "problem_number": "2233",
+    "problem_title": "Maximum Product After K Increments",
+    "difficulty": "Medium",
+    "topics": "Array, Greedy, Heap (Priority Queue)",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array of non-negative integers `nums` and an integer `k`. In one operation, you may choose **any** element from `nums` and **increment** it by `1`.\n\nReturn *the **maximum** **product** of* `nums` *after **at most*** `k` *operations.* Since the answer may be very large, return it **modulo** <code>10<sup>9</sup> + 7</code>. Note that you should maximize the product before taking the modulo.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [0,4], k = 5\nOutput: 20\nExplanation: Increment the first number 5 times.\nNow nums = [5, 4], with a product of 5 * 4 = 20.\nIt can be shown that 20 is maximum product possible, so we return 20.\nNote that there may be other ways to increment nums to have the maximum product.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [6,3,3,2], k = 2\nOutput: 216\nExplanation: Increment the second number 1 time and increment the fourth number 1 time.\nNow nums = [6, 4, 3, 3], with a product of 6 * 4 * 3 * 3 = 216.\nIt can be shown that 216 is maximum product possible, so we return 216.\nNote that there may be other ways to increment nums to have the maximum product.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= nums.length, k <= 10<sup>5</sup></code>\n- <code>0 <= nums[i] <= 10<sup>6</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "maximum_product",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.maximum_product(nums, k)",
+    "helpers_assert_name": "maximum_product",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_maximum_product, run_maximum_product\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumProductAfterKIncrements",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "maximum_product",
+                "signature": "(self, nums: list[int], k: int) -> int",
+                "body": "        # TODO: Implement maximum_product\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_maximum_product",
+                "signature": "(self, nums: list[int], k: int, expected: int)",
+                "parametrize": "nums, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([0, 4], 5, 20)",
+                        "([6, 3, 3, 2], 2, 216)",
+                        "([0], 1, 1)",
+                        "([1000000], 100000, 1100000)",
+                        "([0, 0], 1, 0)",
+                        "([0, 0, 0], 2, 0)",
+                        "([0, 0, 0], 3, 1)",
+                        "([5, 5, 5], 1, 150)",
+                        "([1, 2, 3, 4, 5], 4, 720)",
+                        "([9, 7, 5, 3, 1], 10, 15876)",
+                        "([2, 100], 3, 500)",
+                        "([1000000, 1000000], 2, 1993001)",
+                        "([1, 1, 1, 1], 100000, 15287494)",
+                        "([24, 5, 64, 53, 26, 38], 54, 180820950)"
+                    ]
+                },
+                "body": "        result = run_maximum_product(Solution, nums, k)\n        assert_maximum_product(result, expected)"
+            },
+            {
+                "name": "test_maximum_product_near_limits",
+                "signature": "(self, nums: list[int], k: int, expected: int)",
+                "parametrize": "nums, k, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([0] * 100000, 100000, 1)",
+                        "([0] * 100000, 99999, 0)",
+                        "([10**6] * 100000, 100000, 580375556)",
+                        "(list(range(100000)), 100000, 305925108)"
+                    ]
+                },
+                "body": "        result = run_maximum_product(Solution, nums, k)\n        assert_maximum_product(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_maximum_product, assert_maximum_product\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [0, 4]\nk = 5\nexpected = 20",
+    "playground_run": "result = run_maximum_product(Solution, nums, k)\nresult",
+    "playground_assert": "assert_maximum_product(result, expected)"
+}

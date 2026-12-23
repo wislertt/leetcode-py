@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Two Pointers, String
-**Tags:**
 
 **LeetCode:** [Problem 917](https://leetcode.com/problems/reverse-only-letters/description/)
 

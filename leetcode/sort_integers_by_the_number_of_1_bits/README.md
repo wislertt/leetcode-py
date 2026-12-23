@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Bit Manipulation, Sorting, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1356](https://leetcode.com/problems/sort-integers-by-the-number-of-1-bits/description/)
 

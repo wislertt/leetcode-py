@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Sorting, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1329](https://leetcode.com/problems/sort-the-matrix-diagonally/description/)
 

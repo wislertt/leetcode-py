@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Math, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 781](https://leetcode.com/problems/rabbits-in-forest/description/)
 

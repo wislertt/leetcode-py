@@ -1,0 +1,107 @@
+{
+    "problem_name": "number_of_single_divisor_triplets",
+    "solution_class_name": "Solution",
+    "problem_number": "2198",
+    "problem_title": "Number of Single Divisor Triplets",
+    "difficulty": "Medium",
+    "topics": "Array, Counting, Enumeration",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** array of positive integers `nums`. A triplet of three **distinct** indices `(i, j, k)` is called a **single divisor triplet** of `nums` if `nums[i] + nums[j] + nums[k]` is divisible by **exactly one** of `nums[i]`, `nums[j]`, or `nums[k]`.\n\nReturn *the number of **single divisor triplets** of* `nums`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [4,6,7,3,2]\nOutput: 12\nExplanation:\nThe triplets (0, 3, 4), (0, 4, 3), (3, 0, 4), (3, 4, 0), (4, 0, 3), and (4, 3, 0) have the values of [4, 3, 2] (or a permutation of [4, 3, 2]).\n4 + 3 + 2 = 9 which is only divisible by 3, so all such triplets are single divisor triplets.\nThe triplets (0, 2, 3), (0, 3, 2), (2, 0, 3), (2, 3, 0), (3, 0, 2), and (3, 2, 0) have the values of [4, 7, 3] (or a permutation of [4, 7, 3]).\n4 + 7 + 3 = 14 which is only divisible by 7, so all such triplets are single divisor triplets.\nThere are 12 single divisor triplets in total.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,2,2]\nOutput: 6\nExplanation:\nThe triplets (0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), and (2, 1, 0) have the values of [1, 2, 2] (or a permutation of [1, 2, 2]).\n1 + 2 + 2 = 5 which is only divisible by 1, so all such triplets are single divisor triplets.\nThere are 6 single divisor triplets in total.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,1,1]\nOutput: 0\nExplanation:\nThere are no single divisor triplets.\nNote that (0, 1, 2) is not a single divisor triplet because nums[0] + nums[1] + nums[2] = 3 and 3 is divisible by nums[0], nums[1], and nums[2].\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `3 <= nums.length <= 10^5`\n- `1 <= nums[i] <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "single_divisor_triplet",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.single_divisor_triplet(nums)",
+    "helpers_assert_name": "single_divisor_triplet",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_single_divisor_triplet, run_single_divisor_triplet\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfSingleDivisorTriplets",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "single_divisor_triplet",
+                "signature": "(self, nums: list[int]) -> int",
+                "body": "        # TODO: Implement single_divisor_triplet\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_single_divisor_triplet",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([4, 6, 7, 3, 2], 12)",
+                        "([1, 2, 2], 6)",
+                        "([1, 1, 1], 0)",
+                        "([2, 3, 5], 0)",
+                        "([2, 2, 4], 0)",
+                        "([3, 3, 4], 0)",
+                        "([100, 100, 99], 0)",
+                        "([1, 2, 3], 0)",
+                        "([1, 2, 3, 4, 5, 6, 7, 8], 138)",
+                        "([9, 7, 5, 3, 3, 5, 7, 9], 60)",
+                        "([1, 1, 1, 2, 2, 1, 2], 72)",
+                        "([6, 3, 9, 2, 7, 10, 10, 6, 8, 3, 4, 9], 330)",
+                        "([90, 62, 60, 58, 88, 8, 25, 42, 89, 32, 15, 29, 41, 95, 79, 96, 15, 15, 17, 49], 660)",
+                        "([11, 1, 11, 1, 11, 1, 7, 2, 11, 5, 2, 3, 7, 12, 6, 6, 11, 7, 7, 9, 3, 4, 9, 9, 6, 8, 3, 10, 8, 10], 9048)"
+                    ]
+                },
+                "body": "        result = run_single_divisor_triplet(Solution, nums)\n        assert_single_divisor_triplet(result, expected)"
+            },
+            {
+                "name": "test_single_divisor_triplet_near_limits",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([1] * 100000, 0)",
+                        "([1] * 50000 + [2] * 50000, 374992500000000)",
+                        "([2] * 33333 + [3] * 33333 + [4] * 33334, 444437777777778)",
+                        "(list(range(1, 101)) * 1000, 134137329000000)"
+                    ]
+                },
+                "body": "        result = run_single_divisor_triplet(Solution, nums)\n        assert_single_divisor_triplet(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_single_divisor_triplet, assert_single_divisor_triplet\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [4, 6, 7, 3, 2]\nexpected = 12",
+    "playground_run": "result = run_single_divisor_triplet(Solution, nums)\nresult",
+    "playground_assert": "assert_single_divisor_triplet(result, expected)"
+}

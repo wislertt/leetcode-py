@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Depth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 1145](https://leetcode.com/problems/binary-tree-coloring-game/description/)
 

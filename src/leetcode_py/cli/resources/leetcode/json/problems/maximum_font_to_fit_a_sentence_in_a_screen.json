@@ -1,0 +1,110 @@
+{
+    "problem_name": "maximum_font_to_fit_a_sentence_in_a_screen",
+    "solution_class_name": "Solution",
+    "problem_number": "1618",
+    "problem_title": "Maximum Font to Fit a Sentence in a Screen",
+    "difficulty": "Medium",
+    "topics": "Array, String, Binary Search, Interactive",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a string `text`. We want to display `text` on a screen of width `w` and height `h`. You can choose any font size from array `fonts`, which contains the available font sizes **in ascending order**.\n\nYou can use the `FontInfo` interface to get the width and height of any character at any available font size.\n\nThe `FontInfo` interface is defined as such:\n\n```\ninterface FontInfo {\n  // Returns the width of character ch on the screen using font size fontSize.\n  // O(1) per call\n  public int getWidth(int fontSize, char ch);\n\n  // Returns the height of any character on the screen using font size fontSize.\n  // O(1) per call\n  public int getHeight(int fontSize);\n}\n```\n\nThe calculated width of `text` for some `fontSize` is the **sum** of every `getWidth(fontSize, text[i])` call for each `0 <= i < text.length` (**0-indexed**). The calculated height of `text` for some `fontSize` is `getHeight(fontSize)`. Note that `text` is displayed on a **single line**.\n\nIt is guaranteed that `FontInfo` will return the same value if you call `getHeight` or `getWidth` with the same parameters.\n\nIt is also guaranteed that for any font size `fontSize` and any character `ch`:\n\n- `getHeight(fontSize) <= getHeight(fontSize+1)`\n- `getWidth(fontSize, ch) <= getWidth(fontSize+1, ch)`\n\nReturn *the maximum font size you can use to display* `text` *on the screen*. If `text` cannot fit on the display with any font size, return `-1`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: text = \"helloworld\", w = 80, h = 20, fonts = [6,8,10,12,14,16,18,24,36]\nOutput: 6\n```"
+            },
+            {
+                "content": "```\nInput: text = \"leetcode\", w = 1000, h = 50, fonts = [1,2,4]\nOutput: 4\n```"
+            },
+            {
+                "content": "```\nInput: text = \"easyquestion\", w = 100, h = 100, fonts = [10,15,20,25]\nOutput: -1\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= text.length <= 50000`\n- `text` contains only lowercase English letters.\n- `1 <= w <= 10^7`\n- `1 <= h <= 10^4`\n- `1 <= fonts.length <= 10^5`\n- `1 <= fonts[i] <= 10^5`\n- `fonts` is sorted in ascending order and does not contain duplicates.",
+    "readme_additional": "",
+    "helpers_imports": "from .solution import FontInfo",
+    "helpers_content": "",
+    "helpers_run_name": "max_font",
+    "helpers_run_signature": "(solution_class: type, text: str, w: int, h: int, fonts: list[int], extra_widths: dict[str, int], extra_height: int)",
+    "helpers_run_body": "    font_info = FontInfo(extra_widths, extra_height)\n    return solution_class().max_font(text, w, h, fonts, font_info)",
+    "helpers_assert_name": "max_font",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "class FontInfo:\n    # Test-harness API: a character is as wide as the font size plus its extra width\n    def __init__(self, extra_widths: dict[str, int], extra_height: int) -> None:\n        self.extra_widths = extra_widths\n        self.extra_height = extra_height\n\n    def get_width(self, font_size: int, ch: str) -> int:\n        return font_size + self.extra_widths.get(ch, 0)\n\n    def get_height(self, font_size: int) -> int:\n        return font_size + self.extra_height\n\n\n",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_font, run_max_font\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumFontToFitASentenceInAScreen",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_font",
+                "signature": "(self, text: str, w: int, h: int, fonts: list[int], font_info: FontInfo) -> int",
+                "body": "        # TODO: Implement max_font\n        return -1"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_font",
+                "signature": "(self, text: str, w: int, h: int, fonts: list[int], extra_widths: dict[str, int], extra_height: int, expected: int)",
+                "parametrize": "text, w, h, fonts, extra_widths, extra_height, expected",
+                "test_cases": {
+                    "list": [
+                        "('helloworld', 80, 20, [6, 8, 10, 12, 14, 16, 18, 24, 36], {'w': 1}, 0, 6)",
+                        "('leetcode', 1000, 50, [1, 2, 4], {}, 0, 4)",
+                        "('easyquestion', 100, 100, [10, 15, 20, 25], {}, 0, -1)",
+                        "('a', 1, 1, [1], {}, 0, 1)",
+                        "('a', 1, 1, [2], {}, 0, -1)",
+                        "('abc', 30, 10, [10], {}, 0, 10)",
+                        "('abc', 29, 10, [10], {}, 0, -1)",
+                        "('abc', 100, 9, [8, 9, 10, 11], {}, 0, 9)",
+                        "('abc', 100, 12, [8, 9, 10, 11], {}, 3, 9)",
+                        "('zzzz', 100, 100, [5, 10, 15, 20, 25, 30], {'z': 5}, 0, 20)",
+                        "('mimi', 60, 40, [4, 8, 12, 16], {'m': 6}, 0, 12)",
+                        "('ceda', 347, 32, [5, 23, 24, 46, 48], {'d': 5, 'b': 6}, 4, 24)",
+                        "('ddcadc', 353, 46, [11, 44, 58], {'d': 5, 'c': 5}, 4, 11)",
+                        "('dadbbccaea', 196, 52, [3, 15, 19, 24, 33, 41, 49, 51], {'c': 6, 'b': 2}, 4, 15)",
+                        "('daebaeda', 98, 34, [20, 38, 50, 53], {'b': 2, 'c': 1}, 4, -1)",
+                        "('addedb', 224, 43, [20, 25, 26, 32, 45, 46, 55], {'d': 4, 'c': 4}, 4, 32)",
+                        "('adcce', 268, 43, [8, 20, 30, 44, 46, 53], {'b': 6, 'c': 1}, 3, 30)",
+                        "('ceceb', 115, 21, [2, 5, 14, 22, 23, 37, 41, 43], {'e': 4, 'a': 5}, 3, 14)"
+                    ]
+                },
+                "body": "        result = run_max_font(Solution, text, w, h, fonts, extra_widths, extra_height)\n        assert_max_font(result, expected)"
+            },
+            {
+                "name": "test_max_font_near_limits",
+                "test_decorator": "",
+                "signature": "(self, text: str, w: int, h: int, fonts: list[int], extra_widths: dict[str, int], extra_height: int, expected: int)",
+                "parametrize": "text, w, h, fonts, extra_widths, extra_height, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(*('a' * 50000, 10**7, 10**4, list(range(1, 100001)), {}, 0, 200), id=\"widest-text\")",
+                        "pytest.param(*('a', 10**7, 10**4, list(range(1, 100001)), {}, 0, 10**4), id=\"height-bound\")",
+                        "pytest.param(*('z' * 50000, 1, 1, list(range(1, 100001)), {}, 0, -1), id=\"nothing-fits\")"
+                    ]
+                },
+                "body": "        result = run_max_font(Solution, text, w, h, fonts, extra_widths, extra_height)\n        assert_max_font(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_font, assert_max_font\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntext = 'helloworld'\nw = 80\nh = 20\nfonts = [6, 8, 10, 12, 14, 16, 18, 24, 36]\nextra_widths = {'w': 1}\nextra_height = 0\nexpected = 6",
+    "playground_run": "result = run_max_font(Solution, text, w, h, fonts, extra_widths, extra_height)\nresult",
+    "playground_assert": "assert_max_font(result, expected)"
+}

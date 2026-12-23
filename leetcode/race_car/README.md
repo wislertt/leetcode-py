@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Dynamic Programming, Heuristic Search, A* Search
-**Tags:**
 
 **LeetCode:** [Problem 818](https://leetcode.com/problems/race-car/description/)
 

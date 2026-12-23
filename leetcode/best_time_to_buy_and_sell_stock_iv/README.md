@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 188](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/description/)
 

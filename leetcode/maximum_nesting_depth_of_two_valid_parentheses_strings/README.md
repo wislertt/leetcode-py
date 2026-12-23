@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Stack, Bracket Sequences
-**Tags:**
 
 **LeetCode:** [Problem 1111](https://leetcode.com/problems/maximum-nesting-depth-of-two-valid-parentheses-strings/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1181](https://leetcode.com/problems/before-and-after-puzzle/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Stack, Monotonic Stack
-**Tags:**
 
 **LeetCode:** [Problem 1063](https://leetcode.com/problems/number-of-valid-subarrays/description/)
 

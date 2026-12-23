@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 1009](https://leetcode.com/problems/complement-of-base-10-integer/description/)
 

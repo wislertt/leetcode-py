@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Backtracking
-**Tags:**
 
 **LeetCode:** [Problem 842](https://leetcode.com/problems/split-into-fibonacci-sequence/description/)
 

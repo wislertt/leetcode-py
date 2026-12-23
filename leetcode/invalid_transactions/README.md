@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1169](https://leetcode.com/problems/invalid-transactions/description/)
 

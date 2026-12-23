@@ -1,0 +1,107 @@
+{
+    "problem_name": "maximum_population_year",
+    "solution_class_name": "Solution",
+    "problem_number": "1854",
+    "problem_title": "Maximum Population Year",
+    "difficulty": "Easy",
+    "topics": "Array, Counting, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a 2D integer array `logs` where each <code>logs[i] = [birth<sub>i</sub>, death<sub>i</sub>]</code> indicates the birth and death years of the `i`<sup>th</sup> person.\n\nThe **population** of some year `x` is the number of people alive during that year. The `i`<sup>th</sup> person is counted in year `x`'s population if `x` is in the **inclusive** range <code>[birth<sub>i</sub>, death<sub>i</sub> - 1]</code>. Note that the person is **not** counted in the year that they die.\n\nReturn *the **earliest** year with the **maximum population***.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: logs = [[1993,1999],[2000,2010]]\nOutput: 1993\nExplanation: The maximum population is 1, and 1993 is the earliest year with this population.\n```"
+            },
+            {
+                "content": "```\nInput: logs = [[1950,1961],[1960,1971],[1970,1981]]\nOutput: 1960\nExplanation:\nThe maximum population is 2, and it had happened in years 1960 and 1970.\nThe earlier year between them is 1960.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= logs.length <= 100`\n- <code>1950 <= birth<sub>i</sub> < death<sub>i</sub> <= 2050</code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "maximum_population",
+    "helpers_run_signature": "(solution_class: type, logs: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.maximum_population(logs)",
+    "helpers_assert_name": "maximum_population",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_maximum_population, run_maximum_population\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumPopulationYear",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "maximum_population",
+                "signature": "(self, logs: list[list[int]]) -> int",
+                "body": "        # TODO: Implement maximum_population\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_maximum_population",
+                "signature": "(self, logs: list[list[int]], expected: int)",
+                "parametrize": "logs, expected",
+                "body": "        result = run_maximum_population(Solution, logs)\n        assert_maximum_population(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([[1993, 1999], [2000, 2010]], 1993)",
+                        "([[1950, 1961], [1960, 1971], [1970, 1981]], 1960)",
+                        "([[1950, 1951]], 1950)",
+                        "([[2049, 2050]], 2049)",
+                        "([[1950, 2050]], 1950)",
+                        "([[1950, 1960], [1960, 1970]], 1950)",
+                        "([[1950, 1961], [1960, 1970]], 1960)",
+                        "([[2000, 2001], [1980, 1981]], 1980)",
+                        "([[1990, 2000], [1990, 2000], [1990, 2000]], 1990)",
+                        "([[1950, 2050], [2049, 2050]], 2049)",
+                        "([[1960, 2000], [1970, 1990], [1980, 1985]], 1980)",
+                        "([[1982, 1998], [2013, 2042], [2010, 2035], [2022, 2050], [2047, 2048]], 2022)",
+                        "([[2008, 2026], [2004, 2008], [2034, 2035], [1999, 2050], [2049, 2050]], 2004)",
+                        "([[1973, 2048], [2032, 2040], [2012, 2047], [1990, 2030], [2042, 2045]], 2012)",
+                        "([[1984, 2003], [1963, 1966], [2032, 2048]], 1963)",
+                        "([[2048, 2049], [2019, 2027], [2020, 2044], [1998, 2018]], 2020)",
+                        "([[2036, 2045], [1956, 2031], [1982, 2042], [2007, 2034], [2009, 2029], [1976, 2001]], 2009)"
+                    ]
+                }
+            },
+            {
+                "name": "test_maximum_population_near_limits",
+                "signature": "(self, logs: list[list[int]], expected: int)",
+                "parametrize": "logs, expected",
+                "body": "        result = run_maximum_population(Solution, logs)\n        assert_maximum_population(result, expected)",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([[1950, 2050]] * 100, 1950)",
+                        "([[2049, 2050]] * 100, 2049)",
+                        "([[1950, 1951]] * 50 + [[2049, 2050]] * 50, 1950)",
+                        "([[1950 + i, 2050] for i in range(100)], 2049)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_maximum_population, assert_maximum_population\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nlogs = [[1993, 1999], [2000, 2010]]\nexpected = 1993",
+    "playground_run": "result = run_maximum_population(Solution, logs)\nresult",
+    "playground_assert": "assert_maximum_population(result, expected)"
+}

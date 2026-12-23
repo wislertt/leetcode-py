@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String, Trie
-**Tags:**
 
 **LeetCode:** [Problem 820](https://leetcode.com/problems/short-encoding-of-words/description/)
 

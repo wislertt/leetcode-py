@@ -1,0 +1,112 @@
+{
+    "problem_name": "maximum_split_of_positive_even_integers",
+    "solution_class_name": "Solution",
+    "problem_number": "2178",
+    "problem_title": "Maximum Split of Positive Even Integers",
+    "difficulty": "Medium",
+    "topics": "Math, Backtracking, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer `finalSum`. Split it into a sum of a **maximum** number of **unique** positive even integers.\n\n- For example, given `finalSum = 12`, the following splits are **valid** (unique positive even integers summing up to `finalSum`): `(12)`, `(2 + 10)`, `(2 + 4 + 6)`, and `(4 + 8)`. Among them, `(2 + 4 + 6)` contains the maximum number of integers. Note that `finalSum` cannot be split into `(2 + 2 + 4 + 4)` as all the numbers should be unique.\n\nReturn *a list of integers that represent a valid split containing a **maximum** number of integers*. If no valid split exists for `finalSum`, return *an **empty** list*. You may return the integers in **any** order.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: finalSum = 12\nOutput: [2,4,6]\nExplanation: The following are valid splits: (12), (2 + 10), (2 + 4 + 6), and (4 + 8).\n(2 + 4 + 6) has the maximum number of integers, which is 3. Thus, we return [2,4,6].\nNote that [2,6,4], [6,2,4], etc. are also accepted.\n```"
+            },
+            {
+                "content": "```\nInput: finalSum = 7\nOutput: []\nExplanation: There are no valid splits for the given finalSum.\nThus, we return an empty array.\n```"
+            },
+            {
+                "content": "```\nInput: finalSum = 28\nOutput: [6,8,2,12]\nExplanation: The following are valid splits: (2 + 26), (6 + 8 + 2 + 12), and (4 + 24).\n(6 + 8 + 2 + 12) has the maximum number of integers, which is 4. Thus, we return [6,8,2,12].\nNote that [10,2,4,12], [6,2,4,16], etc. are also accepted.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= finalSum <= 10^10`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "maximum_even_split",
+    "helpers_run_signature": "(solution_class: type, final_sum: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.maximum_even_split(final_sum)",
+    "helpers_assert_name": "maximum_even_split",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    # Any valid split of maximum length is accepted, in any order\n    assert len(result) == len(expected)\n    assert len(set(result)) == len(result)\n    assert all(value > 0 and value % 2 == 0 for value in result)\n    assert sum(result) == sum(expected)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_maximum_even_split, run_maximum_even_split\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumSplitOfPositiveEvenIntegers",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "maximum_even_split",
+                "signature": "(self, final_sum: int) -> list[int]",
+                "body": "        # TODO: Implement maximum_even_split\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_maximum_even_split",
+                "signature": "(self, final_sum: int, expected: list[int])",
+                "parametrize": "final_sum, expected",
+                "test_cases": {
+                    "list": [
+                        "(12, [2, 4, 6])",
+                        "(7, [])",
+                        "(28, [6, 8, 2, 12])",
+                        "(1, [])",
+                        "(2, [2])",
+                        "(4, [4])",
+                        "(6, [2, 4])",
+                        "(8, [2, 6])",
+                        "(10, [2, 8])",
+                        "(14, [2, 4, 8])",
+                        "(18, [2, 4, 12])",
+                        "(20, [2, 4, 6, 8])",
+                        "(30, [2, 4, 6, 8, 10])",
+                        "(42, [2, 4, 6, 8, 10, 12])",
+                        "(99, [])",
+                        "(100, [2, 4, 6, 8, 10, 12, 14, 16, 28])",
+                        "(110, [2, 4, 6, 8, 10, 12, 14, 16, 18, 20])",
+                        "(112, [2, 4, 6, 8, 10, 12, 14, 16, 18, 22])",
+                        "(1000, [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 70])"
+                    ]
+                },
+                "body": "        result = run_maximum_even_split(Solution, final_sum)\n        assert_maximum_even_split(result, expected)"
+            },
+            {
+                "name": "test_maximum_even_split_near_limits",
+                "test_decorator": "",
+                "signature": "(self, final_sum: int, expected: list[int])",
+                "parametrize": "final_sum, expected",
+                "test_cases": {
+                    "list": [
+                        "(10000000000, [*range(2, 199998, 2), 299998])",
+                        "(9999999998, [*range(2, 199998, 2), 299996])",
+                        "(9999999999, [])",
+                        "(9999900000, [*range(2, 199999, 2)])"
+                    ]
+                },
+                "body": "        result = run_maximum_even_split(Solution, final_sum)\n        assert_maximum_even_split(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_maximum_even_split, assert_maximum_even_split\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nfinal_sum = 12\nexpected = [2, 4, 6]",
+    "playground_run": "result = run_maximum_even_split(Solution, final_sum)\nresult",
+    "playground_assert": "assert_maximum_even_split(result, expected)"
+}

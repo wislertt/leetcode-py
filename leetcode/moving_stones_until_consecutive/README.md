@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Brainteaser
-**Tags:**
 
 **LeetCode:** [Problem 1033](https://leetcode.com/problems/moving-stones-until-consecutive/description/)
 

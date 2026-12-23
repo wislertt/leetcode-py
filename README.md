@@ -19,7 +19,29 @@
 
 # leetcode-py
 
-A Python package to generate professional LeetCode practice environments: a problem README, a typed solution stub, a parametrized pytest suite with 10+ cases, helpers, and a playground notebook, all from JSON templates. Full documentation lives at [leetcode-py.wisl.dev](https://leetcode-py.wisl.dev).
+A Python package to generate professional LeetCode practice environments: a problem README, a typed solution stub, a parametrized pytest suite with 11+ cases, helpers, and a playground notebook, all from JSON templates. Full documentation lives at [leetcode-py.wisl.dev](https://leetcode-py.wisl.dev).
+
+## 🚀 Quick Start
+
+Requires **Python 3.11+**. [Graphviz](https://graphviz.org/download/) is optional: it draws diagrams in Jupyter.
+
+```bash
+mkdir my-practice && cd my-practice   # lcpy writes into the current directory
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install leetcode-py-sdk pytest   # pytest runs the tests
+
+lcpy gen -n 1                      # Two Sum, into ./two_sum
+lcpy gen -t grind-75 -o grind-75   # all of Grind 75, into ./grind-75
+lcpy list -t blind-75              # list the Blind 75 problems
+
+cd two_sum
+python -m pytest test_solution.py  # fails until you solve it
+# Edit solution.py, then rerun the tests
+```
+
+On Windows, use `py -m venv .venv`, then `.venv\Scripts\activate`. For `uv`, see [Installation](https://leetcode-py.wisl.dev/getting-started/installation). The [Quickstart](https://leetcode-py.wisl.dev/getting-started/quickstart) walks through a solution, and the [CLI guide](https://leetcode-py.wisl.dev/cli/lcpy) lists every option.
 
 <p align="center">
   <img src="https://cdn.jsdelivr.net/gh/wislertt/leetcode-py@main/docs/site/img/preview/lcpy-preview.gif" width="720" alt="lcpy gen, pytest red to green, and an ASCII tree in the terminal">
@@ -27,37 +49,14 @@ A Python package to generate professional LeetCode practice environments: a prob
 
 **What makes this different:**
 
-- 🤖 **[LLM-Assisted Workflow](https://leetcode-py.wisl.dev/contributing/problem-creation)**: Generate new problems instantly with AI assistance
 - 🎨 **[Visual Debugging](https://leetcode-py.wisl.dev/practice/visualizations)**: TreeNode, ListNode, and GraphNode render as Graphviz diagrams in Jupyter and clean ASCII in the terminal
 - 🧪 **[Production Testing](https://leetcode-py.wisl.dev/practice/testing)**: Comprehensive test suites with edge cases and reproducibility verification
 - 🚀 **Modern Python**: PEP 585/604 type hints, uv, and professional tooling
-- 📊 **Quality Assurance**: 95%+ test coverage, security scanning, automated linting
 - ⚡ **[Powerful CLI](https://leetcode-py.wisl.dev/cli/lcpy)**: Generate problems anywhere with `lcpy` command
-
-## 🚀 Quick Start
-
-Requires **Python 3.11+** and **Graphviz** for visualizations ([install guide](https://graphviz.org/download/)).
-
-```bash
-# Install the package, and pytest to run the tests
-pip install leetcode-py-sdk pytest
-
-# Generate problems anywhere
-lcpy gen -n 1                    # Generate Two Sum
-lcpy gen -t grind-75             # Generate all Grind 75 problems
-lcpy list -t blind-75            # List Blind 75 problems
-
-# Start practicing
-cd two_sum
-python -m pytest test_solution.py  # Run tests
-# Edit solution.py, then rerun tests
-```
-
-See the [Quickstart](https://leetcode-py.wisl.dev/getting-started/quickstart) for the full walkthrough and the [CLI guide](https://leetcode-py.wisl.dev/cli/lcpy) for every option.
 
 ## 🗂️ Collections
 
-<!-- problem-count:start -->1620<!-- problem-count:end --> problems, ready to generate, across seven complete collections. Browse them all in the [catalog](https://leetcode-py.wisl.dev/catalog):
+<!-- problem-count:start -->2170<!-- problem-count:end --> problems, ready to generate, across seven complete collections. Browse them all in the [catalog](https://leetcode-py.wisl.dev/catalog):
 
 | Collection                                                           | What it is                                                  |
 | -------------------------------------------------------------------- | ----------------------------------------------------------- |
@@ -71,14 +70,12 @@ See the [Quickstart](https://leetcode-py.wisl.dev/getting-started/quickstart) fo
 
 ## 🛠️ Development
 
-```bash
-git clone https://github.com/wislertt/leetcode-py.git
-cd leetcode-py
-uv sync
-bake test
-```
+For contributors. To practise, the [Quick Start](#-quick-start) is all you need.
 
-Problems in `leetcode/` are generated from JSON templates. To add one, use the [LLM-assisted workflow](https://leetcode-py.wisl.dev/contributing/problem-creation); for repo tasks see the [bakefile guide](https://leetcode-py.wisl.dev/contributing/bakefile).
+To add a problem with your coding agent, follow [Add one problem with your agent](https://github.com/wislertt/leetcode-py/blob/main/CONTRIBUTING.md#add-one-problem-with-your-agent): it goes from a fork to a pull request. Problems in `leetcode/` are generated from JSON templates. For repo tasks see the [bakefile guide](https://leetcode-py.wisl.dev/contributing/bakefile).
+
+- 🤖 **[LLM-Assisted Workflow](https://leetcode-py.wisl.dev/contributing/problem-creation)**: Generate new problems instantly with AI assistance
+- 📊 **Quality Assurance**: 95%+ test coverage, security scanning, automated linting
 
 ## 📖 Documentation
 

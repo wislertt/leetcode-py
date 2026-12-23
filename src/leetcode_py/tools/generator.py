@@ -46,7 +46,8 @@ def check_problem_exists(problem_name: str, output_dir: Path, force: bool) -> No
             raise typer.Exit(1)
         if problem_dir.exists():
             typer.echo(
-                f"Error: Problem '{problem_name}' already exists. Use --force to overwrite.",
+                f"Error: Problem '{problem_name}' already exists. "
+                "Use --force to overwrite it, including your own solution.py.",
                 err=True,
             )
             raise typer.Exit(1)

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Matrix, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1314](https://leetcode.com/problems/matrix-block-sum/description/)
 

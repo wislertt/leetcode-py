@@ -1,0 +1,106 @@
+{
+    "problem_name": "graph_connectivity_with_threshold",
+    "solution_class_name": "Solution",
+    "problem_number": "1627",
+    "problem_title": "Graph Connectivity With Threshold",
+    "difficulty": "Hard",
+    "topics": "Array, Math, Union-Find, Number Theory",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "We have `n` cities labeled from `1` to `n`. Two different cities with labels `x` and `y` are directly connected by a bidirectional road if and only if `x` and `y` share a common divisor **strictly greater** than some `threshold`. More formally, cities with labels `x` and `y` have a road between them if there exists an integer `z` such that all of the following are true:\n\n- `x % z == 0`,\n- `y % z == 0`, and\n- `z > threshold`.\n\nGiven the two integers, `n` and `threshold`, and an array of `queries`, you must determine for each <code>queries[i] = [a<sub>i</sub>, b<sub>i</sub>]</code> if cities <code>a<sub>i</sub></code> and <code>b<sub>i</sub></code> are connected directly or indirectly (i.e. there is some path between them).\n\nReturn *an array* `answer`, *where* `answer.length == queries.length` *and* `answer[i]` *is* `true` *if for the* `i`<sup>th</sup> *query, there is a path between* <code>a<sub>i</sub></code> *and* <code>b<sub>i</sub></code>, *or* `answer[i]` *is* `false` *if there is no path.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/10/09/ex1.jpg)\n\n```\nInput: n = 6, threshold = 2, queries = [[1,4],[2,5],[3,6]]\nOutput: [false,false,true]\nExplanation: The divisors for each number:\n1:   1\n2:   1, 2\n3:   1, 3\n4:   1, 2, 4\n5:   1, 5\n6:   1, 2, 3, 6\nUsing the divisors above the threshold (3, 4, 5 and 6), only cities 3 and 6 share a common divisor, so they are the\nonly ones directly connected. The result of each query:\n[1,4]   1 is not connected to 4\n[2,5]   2 is not connected to 5\n[3,6]   3 is connected to 6 through path 3--6\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/10/10/tmp.jpg)\n\n```\nInput: n = 6, threshold = 0, queries = [[4,5],[3,4],[3,2],[2,6],[1,3]]\nOutput: [true,true,true,true,true]\nExplanation: The divisors for each number are the same as the previous example. However, since the threshold is 0,\nall divisors can be used. Since all numbers share 1 as a divisor, all cities are connected.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2020/10/17/ex3.jpg)\n\n```\nInput: n = 5, threshold = 1, queries = [[4,5],[4,5],[3,2],[2,3],[3,4]]\nOutput: [false,false,false,false,false]\nExplanation: Only cities 2 and 4 share a common divisor 2 which is strictly greater than the threshold 1, so they are the only ones directly connected.\nPlease notice that there can be multiple queries for the same pair of nodes [x, y], and that the query [x, y] is equivalent to the query [y, x].\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>2 <= n <= 10<sup>4</sup></code>\n- `0 <= threshold <= n`\n- <code>1 <= queries.length <= 10<sup>5</sup></code>\n- `queries[i].length == 2`\n- <code>1 <= a<sub>i</sub>, b<sub>i</sub> <= cities</code>\n- <code>a<sub>i</sub> != b<sub>i</sub></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "are_connected",
+    "helpers_run_signature": "(solution_class: type, n: int, threshold: int, queries: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.are_connected(n, threshold, queries)",
+    "helpers_assert_name": "are_connected",
+    "helpers_assert_signature": "(result: list[bool], expected: list[bool]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_are_connected, run_are_connected\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "GraphConnectivityWithThreshold",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "are_connected",
+                "signature": "(self, n: int, threshold: int, queries: list[list[int]]) -> list[bool]",
+                "body": "        # TODO: Implement are_connected\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_are_connected",
+                "signature": "(self, n: int, threshold: int, queries: list[list[int]], expected: list[bool])",
+                "parametrize": "n, threshold, queries, expected",
+                "test_cases": {
+                    "list": [
+                        "(6, 2, [[1, 4], [2, 5], [3, 6]], [False, False, True])",
+                        "(6, 0, [[4, 5], [3, 4], [3, 2], [2, 6], [1, 3]], [True, True, True, True, True])",
+                        "(5, 1, [[4, 5], [4, 5], [3, 2], [2, 3], [3, 4]], [False, False, False, False, False])",
+                        "(2, 0, [[1, 2]], [True])",
+                        "(2, 1, [[1, 2]], [False])",
+                        "(2, 2, [[2, 1]], [False])",
+                        "(10, 1, [[1, 2], [2, 3], [6, 9], [5, 10], [7, 2], [9, 10]], [False, True, True, True, False, True])",
+                        "(12, 2, [[3, 4], [4, 6], [8, 12], [5, 10], [9, 8], [11, 1]], [True, True, True, True, True, False])",
+                        "(12, 3, [[4, 8], [4, 12], [8, 12], [5, 10], [6, 12], [3, 9]], [True, True, True, True, True, False])",
+                        "(30, 4, [[5, 30], [6, 30], [10, 12], [25, 18], [14, 21], [7, 28]], [True, True, True, True, True, True])",
+                        "(30, 9, [[10, 20], [20, 30], [10, 30], [11, 22], [9, 18], [15, 30]], [True, True, True, True, False, True])",
+                        "(20, 10, [[10, 20], [11, 12], [19, 1]], [False, False, False])",
+                        "(50, 5, [[6, 50], [14, 49], [33, 44], [1, 50], [26, 39], [45, 32]], [True, True, True, False, True, True])"
+                    ]
+                },
+                "body": "        result = run_are_connected(Solution, n, threshold, queries)\n        assert_are_connected(result, expected)"
+            },
+            {
+                "name": "test_are_connected_near_limits",
+                "test_decorator": "",
+                "signature": "(self, n: int, threshold: int, queries: list[list[int]], expected: list[bool])",
+                "parametrize": "n, threshold, queries, expected",
+                "test_cases": {
+                    "list": [
+                        "(10000, 0, [[1, 10000], [9973, 2]] * 50000, [True] * 100000)",
+                        "(10000, 1, [[2, 10000], [9973, 2]] * 50000, [True, False] * 50000)",
+                        "(10000, 4999, [[5000, 10000], [4999, 9998]] * 50000, [True, False] * 50000)",
+                        "(10000, 10000, [[5000, 10000], [1, 2]] * 50000, [False] * 100000)"
+                    ]
+                },
+                "body": "        result = run_are_connected(Solution, n, threshold, queries)\n        assert_are_connected(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_are_connected, assert_are_connected\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 6\nthreshold = 2\nqueries = [[1, 4], [2, 5], [3, 6]]\nexpected = [False, False, True]",
+    "playground_run": "result = run_are_connected(Solution, n, threshold, queries)\nresult",
+    "playground_assert": "assert_are_connected(result, expected)"
+}

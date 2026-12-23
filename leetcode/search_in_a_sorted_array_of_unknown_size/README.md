@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Search, Interactive
-**Tags:**
 
 **LeetCode:** [Problem 702](https://leetcode.com/problems/search-in-a-sorted-array-of-unknown-size/description/)
 

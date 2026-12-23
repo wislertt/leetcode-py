@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Backtracking, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 401](https://leetcode.com/problems/binary-watch/description/)
 

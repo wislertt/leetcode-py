@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Matrix, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 498](https://leetcode.com/problems/diagonal-traverse/description/)
 

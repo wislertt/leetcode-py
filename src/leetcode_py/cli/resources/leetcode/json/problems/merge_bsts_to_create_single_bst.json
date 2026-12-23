@@ -1,0 +1,120 @@
+{
+    "problem_name": "merge_bsts_to_create_single_bst",
+    "solution_class_name": "Solution",
+    "problem_number": "1932",
+    "problem_title": "Merge BSTs to Create Single BST",
+    "difficulty": "Hard",
+    "topics": "Array, Hash Table, Tree, Depth-First Search, Binary Search Tree, Binary Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given `n` **BST (binary search tree) root nodes** for `n` separate BSTs stored in an array `trees` (**0-indexed**). Each BST in `trees` has **at most 3 nodes**, and no two roots have the same value. In one operation, you can:\n\n- Select two **distinct** indices `i` and `j` such that the value stored at one of the **leaves** of `trees[i]` is equal to the **root value** of `trees[j]`.\n- Replace the leaf node in `trees[i]` with `trees[j]`.\n- Remove `trees[j]` from `trees`.\n\nReturn the **root** of the resulting BST if it is possible to form a valid BST after performing `n - 1` operations, or `null` if it is impossible to create a valid BST.\n\nA BST (binary search tree) is a binary tree where each node satisfies the following property:\n\n- Every node in the node's left subtree has a value **strictly less** than the node's value.\n- Every node in the node's right subtree has a value **strictly greater** than the node's value.\n\nA leaf is a node that has no children.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/06/08/d1.png)\n\n![Example 1](https://assets.leetcode.com/uploads/2021/06/24/diagram.png)\n\n![Example 1](https://assets.leetcode.com/uploads/2021/06/24/diagram-2.png)\n\n```\nInput: trees = [[2,1],[3,2,5],[5,4]]\nOutput: [3,2,5,1,null,4]\nExplanation:\nIn the first operation, pick i=1 and j=0, and merge trees[0] into trees[1].\nDelete trees[0], so trees = [[3,2,5,1],[5,4]].\nIn the second operation, pick i=0 and j=1, and merge trees[1] into trees[0].\nDelete trees[1], so trees = [[3,2,5,1,null,4]].\nThe resulting tree, shown above, is a valid BST, so return its root.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/06/08/d2.png)\n\n![Example 2](https://assets.leetcode.com/uploads/2021/06/24/diagram-3.png)\n\n```\nInput: trees = [[5,3,8],[3,2,6]]\nOutput: []\nExplanation:\nPick i=0 and j=1 and merge trees[1] into trees[0].\nDelete trees[1], so trees = [[5,3,8,2,6]].\nThe resulting tree is shown above. This is the only valid operation that can be\nperformed, but the resulting tree is not a valid BST, so return null.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2021/06/08/d3.png)\n\n```\nInput: trees = [[5,4],[3]]\nOutput: []\nExplanation: It is impossible to perform any operations.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == trees.length`\n- `1 <= n <= 5 * 10^4`\n- The number of nodes in each tree is in the range `[1, 3]`.\n- Each node in the input may have children but no grandchildren.\n- No two roots of `trees` have the same value.\n- All the trees in the input are **valid BSTs**.\n- `1 <= TreeNode.val <= 5 * 10^4`.",
+    "readme_additional": "",
+    "helpers_imports": "from leetcode_py import TreeNode",
+    "helpers_content": "",
+    "helpers_run_name": "can_merge",
+    "helpers_run_signature": "(solution_class: type, tree_lists: list[list[int | None]])",
+    "helpers_run_body": "    built = [TreeNode[int].from_list(values) for values in tree_lists]\n    trees = [tree for tree in built if tree is not None]\n    implementation = solution_class()\n    return implementation.can_merge(trees)",
+    "helpers_assert_name": "can_merge",
+    "helpers_assert_signature": "(result: TreeNode[int] | None, expected_list: list[int | None]) -> bool",
+    "helpers_assert_body": "    expected = TreeNode[int].from_list(expected_list)\n    assert result == expected\n    return True",
+    "solution_imports": "from leetcode_py import TreeNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_can_merge, run_can_merge\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MergeBSTsToCreateSingleBST",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "can_merge",
+                "signature": "(self, trees: list[TreeNode[int]]) -> TreeNode[int] | None",
+                "body": "        # TODO: Implement can_merge\n        return None"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_can_merge",
+                "signature": "(self, tree_lists: list[list[int | None]], expected_list: list[int | None])",
+                "parametrize": "tree_lists, expected_list",
+                "test_cases": {
+                    "list": [
+                        "([[2, 1], [3, 2, 5], [5, 4]], [3, 2, 5, 1, None, 4])",
+                        "([[5, 3, 8], [3, 2, 6]], [])",
+                        "([[5, 4], [3]], [])",
+                        "([[1]], [1])",
+                        "([[50000]], [50000])",
+                        "([[2, 1, 3]], [2, 1, 3])",
+                        "([[1], [2]], [])",
+                        "([[2, 1], [1]], [2, 1])",
+                        "([[1, None, 3], [3, 2]], [1, None, 3, 2])",
+                        "([[2, 1], [1, None, 2]], [])",
+                        "([[1, None, 2], [2, 1]], [])",
+                        "([[5, 3, 7], [3, 2, 4], [7, 6, 8]], [5, 3, 7, 2, 4, 6, 8])",
+                        "([[5, 3, 7], [3, 2, 6]], [])",
+                        "([[5, 3], [3, 1, 4], [7, 6]], [])",
+                        "([[4, 2, 6], [2, 1, 3], [6, 5, 7], [9, 8]], [])",
+                        "([[3, 1], [1, None, 2], [2]], [3, 1, None, None, 2])",
+                        "([[10, 5, 15], [5, None, 12]], [])",
+                        "([[2, 1, 3], [3, 1]], [])",
+                        "([[5, 2], [3, 1, 4], [4, 3]], [])",
+                        "([[2, None, 20], [24, None, 27], [18, 15], [20, 18, 24]], [2, None, 20, 18, 24, 15, None, None, 27])",
+                        "([[24, 15], [2, None, 11], [15, 2, 19], [11, 6], [25, 24, 27]], [25, 24, 27, 15, None, None, None, 2, 19, None, 11, None, None, 6])",
+                        "([[12, None, 14], [20, 10, 22], [28, 15], [10, 5, 12], [14, None, 18]], [])",
+                        "([[17, 16, 22], [23, None, 28], [16, 11], [11, 8], [22, 18, 23]], [17, 16, 22, 11, None, 18, 23, 8, None, None, None, None, 28])",
+                        "([[23, 9], [4, None, 18], [18, None, 23]], [])",
+                        "([[22, 19], [18, 7, 22], [26, 18, 29], [7, 1, 17]], [26, 18, 29, 7, 22, None, None, 1, 17, 19])",
+                        "([[4, 1], [6, 4, 7], [9, 6, 28], [28, 25], [7, None, 12]], [])",
+                        "([[10, 7, 24], [18, None, 19], [7, 3], [24, 5, 25], [19, None, 20]], [])"
+                    ]
+                },
+                "body": "        result = run_can_merge(Solution, tree_lists)\n        assert_can_merge(result, expected_list)"
+            },
+            {
+                "name": "test_can_merge_near_limits",
+                "signature": "(self, tree_lists: list[list[int | None]], expected_list: list[int | None])",
+                "parametrize": "tree_lists, expected_list",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([[i, None, i + 1] for i in range(1, 50000)] + [[50000]], [x for i in range(1, 50001) for x in (i, None)], id='right-chain')",
+                        "pytest.param([[i, i - 1] for i in range(50000, 1, -1)] + [[1]], [50000] + [x for i in range(49999, 0, -1) for x in (i, None)], id='left-chain')",
+                        "pytest.param([[i, None, i + 1] for i in range(1, 49999)] + [[50000, 49999]], [], id='two-roots')",
+                        "pytest.param([[i] for i in range(1, 50001)], [], id='all-single-nodes')"
+                    ]
+                },
+                "body": "        result = run_can_merge(Solution, tree_lists)\n        assert_can_merge(result, expected_list)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_can_merge, assert_can_merge\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntree_lists: list[list[int | None]] = [[2, 1], [3, 2, 5], [5, 4]]\nexpected_list: list[int | None] = [3, 2, 5, 1, None, 4]",
+    "playground_run": "result = run_can_merge(Solution, tree_lists)\nresult",
+    "playground_assert": "assert_can_merge(result, expected_list)"
+}

@@ -1,0 +1,102 @@
+{
+    "problem_name": "maximum_genetic_difference_query",
+    "solution_class_name": "Solution",
+    "problem_number": "1938",
+    "problem_title": "Maximum Genetic Difference Query",
+    "difficulty": "Hard",
+    "topics": "Array, Hash Table, Bit Manipulation, Depth-First Search, Trie",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is a rooted tree consisting of `n` nodes numbered `0` to `n - 1`. Each node's number denotes its **unique genetic value** (i.e. the genetic value of node `x` is `x`). The **genetic difference** between two genetic values is defined as the **bitwise-XOR** of their values. You are given the integer array `parents`, where `parents[i]` is the parent for node `i`. If node `x` is the **root** of the tree, then `parents[x] == -1`.\n\nYou are also given the array `queries` where <code>queries[i] = [node<sub>i</sub>, val<sub>i</sub>]</code>. For each query `i`, find the **maximum genetic difference** between <code>val<sub>i</sub></code> and <code>p<sub>i</sub></code>, where <code>p<sub>i</sub></code> is the genetic value of any node that is on the path between <code>node<sub>i</sub></code> and the root (including <code>node<sub>i</sub></code> and the root). More formally, you want to maximize <code>val<sub>i</sub> XOR p<sub>i</sub></code>.\n\nReturn *an array* `ans` *where* `ans[i]` *is the answer to the* *i<sup>th</sup>* *query*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/06/29/c1.png)\n\n```\nInput: parents = [-1,0,1,1], queries = [[0,2],[3,2],[2,5]]\nOutput: [2,3,7]\nExplanation: The queries are processed as follows:\n- [0,2]: The node with the maximum genetic difference is 0, with a difference of 2 XOR 0 = 2.\n- [3,2]: The node with the maximum genetic difference is 1, with a difference of 2 XOR 1 = 3.\n- [2,5]: The node with the maximum genetic difference is 2, with a difference of 5 XOR 2 = 7.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/06/29/c2.png)\n\n```\nInput: parents = [3,7,-1,2,0,7,0,2], queries = [[4,6],[1,15],[0,5]]\nOutput: [6,14,7]\nExplanation: The queries are processed as follows:\n- [4,6]: The node with the maximum genetic difference is 0, with a difference of 6 XOR 0 = 6.\n- [1,15]: The node with the maximum genetic difference is 1, with a difference of 15 XOR 1 = 14.\n- [0,5]: The node with the maximum genetic difference is 2, with a difference of 5 XOR 2 = 7.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>2 <= parents.length <= 10<sup>5</sup></code>\n- `0 <= parents[i] <= parents.length - 1` for every node `i` that is **not** the root.\n- `parents[root] == -1`\n- <code>1 <= queries.length <= 3 * 10<sup>4</sup></code>\n- <code>0 <= node<sub>i</sub> <= parents.length - 1</code>\n- <code>0 <= val<sub>i</sub> <= 2 * 10<sup>5</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_genetic_difference",
+    "helpers_run_signature": "(solution_class: type, parents: list[int], queries: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_genetic_difference(parents, queries)",
+    "helpers_assert_name": "max_genetic_difference",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_genetic_difference, run_max_genetic_difference\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumGeneticDifferenceQuery",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_genetic_difference",
+                "signature": "(self, parents: list[int], queries: list[list[int]]) -> list[int]",
+                "body": "        # TODO: Implement max_genetic_difference\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_genetic_difference",
+                "signature": "(self, parents: list[int], queries: list[list[int]], expected: list[int])",
+                "parametrize": "parents, queries, expected",
+                "test_cases": {
+                    "list": [
+                        "([-1, 0, 1, 1], [[0, 2], [3, 2], [2, 5]], [2, 3, 7])",
+                        "([3, 7, -1, 2, 0, 7, 0, 2], [[4, 6], [1, 15], [0, 5]], [6, 14, 7])",
+                        "([-1, 0], [[0, 0]], [0])",
+                        "([1, -1], [[0, 0], [1, 0], [0, 200000]], [1, 1, 200001])",
+                        "([-1, 0, 1, 2, 3], [[4, 0], [2, 0], [4, 7], [0, 7]], [4, 2, 7, 7])",
+                        "([-1, 0, 0, 0, 0], [[1, 4], [2, 4], [3, 4], [4, 4]], [5, 6, 7, 4])",
+                        "([4, 0, 1, 2, -1], [[4, 3], [3, 3], [0, 3]], [7, 7, 7])",
+                        "([-1, 0, 0, 1, 1, 2, 2], [[3, 5], [3, 5], [6, 5], [5, 200000]], [6, 6, 7, 200005])",
+                        "([1, 3, 3, -1, 5, 3], [[5, 8], [2, 8], [0, 5], [0, 6], [5, 3]], [13, 11, 6, 7, 6])",
+                        "([7, -1, 1, 4, 7, 2, 7, 1], [[4, 1], [0, 12], [3, 4], [1, 15], [4, 6], [1, 5]], [6, 13, 7, 14, 7, 4])",
+                        "([9, 9, -1, 2, 2, 0, 0, 2, 2, 7], [[0, 12], [0, 8], [8, 29], [9, 30], [4, 16], [9, 27]], [14, 15, 31, 28, 20, 28])",
+                        "([5, 2, 4, 4, -1, 4, 0, 3, 7, 8, 4, 10], [[10, 16646], [11, 101369], [0, 194262], [0, 2045], [8, 100580], [3, 180760], [9, 44693], [11, 35959]], [16652, 101373, 194262, 2045, 100588, 180764, 44701, 35965])",
+                        "([2, 2, 10, 10, 11, 8, 3, 10, 15, 4, 11, 15, 8, 14, 8, -1], [[0, 0], [7, 15], [5, 8], [4, 14], [2, 12], [7, 10], [7, 9], [5, 11]], [15, 8, 13, 10, 14, 13, 14, 14])"
+                    ]
+                },
+                "body": "        result = run_max_genetic_difference(Solution, parents, queries)\n        assert_max_genetic_difference(result, expected)"
+            },
+            {
+                "name": "test_max_genetic_difference_near_limits",
+                "test_decorator": "",
+                "signature": "(self, parents: list[int], queries: list[list[int]], expected: list[int])",
+                "parametrize": "parents, queries, expected",
+                "test_cases": {
+                    "list": [
+                        "([-1, *range(99999)], [[i, 0] for i in range(70000, 100000)], list(range(70000, 100000)))",
+                        "([-1, *range(99999)], [[99999, 131071]] * 30000, [131071] * 30000)",
+                        "([-1] + [0] * 99999, [[i, 200000] for i in range(1, 30001)], [max(200000, 200000 ^ i) for i in range(1, 30001)])"
+                    ]
+                },
+                "body": "        result = run_max_genetic_difference(Solution, parents, queries)\n        assert_max_genetic_difference(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_genetic_difference, assert_max_genetic_difference\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nparents = [-1, 0, 1, 1]\nqueries = [[0, 2], [3, 2], [2, 5]]\nexpected = [2, 3, 7]",
+    "playground_run": "result = run_max_genetic_difference(Solution, parents, queries)\nresult",
+    "playground_assert": "assert_max_genetic_difference(result, expected)"
+}

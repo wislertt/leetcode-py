@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Sliding Window, Heap (Priority Queue), Treap
-**Tags:**
 
 **LeetCode:** [Problem 480](https://leetcode.com/problems/sliding-window-median/description/)
 

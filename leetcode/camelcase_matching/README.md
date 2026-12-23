@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Two Pointers, String, Trie, String Matching
-**Tags:**
 
 **LeetCode:** [Problem 1023](https://leetcode.com/problems/camelcase-matching/description/)
 

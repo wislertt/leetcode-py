@@ -1,0 +1,108 @@
+{
+    "problem_name": "number_of_steps_to_reduce_a_number_in_binary_representation_to_one",
+    "solution_class_name": "Solution",
+    "problem_number": "1404",
+    "problem_title": "Number of Steps to Reduce a Number in Binary Representation to One",
+    "difficulty": "Medium",
+    "topics": "String, Bit Manipulation, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given the binary representation of an integer as a string `s`, return *the number of steps to reduce it to* `1` *under the following rules*:\n\n- If the current number is even, you have to divide it by `2`.\n- If the current number is odd, you have to add `1` to it.\n\nIt is guaranteed that you can always reach one for all test cases.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"1101\"\nOutput: 6\nExplanation: \"1101\" corresponds to number 13 in their decimal representation.\nStep 1) 13 is odd, add 1 and obtain 14.\nStep 2) 14 is even, divide by 2 and obtain 7.\nStep 3) 7 is odd, add 1 and obtain 8.\nStep 4) 8 is even, divide by 2 and obtain 4.\nStep 5) 4 is even, divide by 2 and obtain 2.\nStep 6) 2 is even, divide by 2 and obtain 1.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"10\"\nOutput: 1\nExplanation: \"10\" corresponds to number 2 in their decimal representation.\nStep 1) 2 is even, divide by 2 and obtain 1.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"1\"\nOutput: 0\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 500`\n- `s` consists of characters `'0'` or `'1'`\n- `s[0] == '1'`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "num_steps",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.num_steps(s)",
+    "helpers_assert_name": "num_steps",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_num_steps, run_num_steps\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfStepsToReduceANumberInBinaryRepresentationToOne",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "num_steps",
+                "signature": "(self, s: str) -> int",
+                "body": "        # TODO: Implement num_steps\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_num_steps",
+                "signature": "(self, s: str, expected: int)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('1101', 6)",
+                        "('10', 1)",
+                        "('1', 0)",
+                        "('11', 3)",
+                        "('100', 2)",
+                        "('101', 5)",
+                        "('110', 4)",
+                        "('111', 4)",
+                        "('1000', 3)",
+                        "('1001', 7)",
+                        "('1010', 6)",
+                        "('1111', 5)",
+                        "('10101010', 12)",
+                        "('1100110011', 15)",
+                        "('1111011110000111', 22)"
+                    ]
+                },
+                "body": "        result = run_num_steps(Solution, s)\n        assert_num_steps(result, expected)"
+            },
+            {
+                "name": "test_num_steps_near_limits",
+                "signature": "(self, s: str, expected: int)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('1' * 500, 501)",
+                        "('1' + '0' * 499, 499)",
+                        "('1' + '0' * 498 + '1', 999)",
+                        "('10' * 250, 750)"
+                    ]
+                },
+                "body": "        result = run_num_steps(Solution, s)\n        assert_num_steps(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_num_steps, assert_num_steps\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = '1101'\nexpected = 6",
+    "playground_run": "result = run_num_steps(Solution, s)\nresult",
+    "playground_assert": "assert_num_steps(result, expected)"
+}

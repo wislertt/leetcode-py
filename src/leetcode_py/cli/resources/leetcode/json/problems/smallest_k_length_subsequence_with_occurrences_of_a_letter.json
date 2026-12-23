@@ -1,0 +1,111 @@
+{
+    "problem_name": "smallest_k_length_subsequence_with_occurrences_of_a_letter",
+    "solution_class_name": "Solution",
+    "problem_number": "2030",
+    "problem_title": "Smallest K-Length Subsequence With Occurrences of a Letter",
+    "difficulty": "Hard",
+    "topics": "String, Stack, Greedy, Monotonic Stack",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a string `s`, an integer `k`, a letter `letter`, and an integer `repetition`.\n\nReturn *the **lexicographically smallest** subsequence of* `s` *of length* `k` *that has the letter* `letter` *appear **at least*** `repetition` *times*. The test cases are generated so that the `letter` appears in `s` **at least** `repetition` times.\n\nA **subsequence** is a string that can be derived from another string by deleting some or no characters without changing the order of the remaining characters.\n\nA string `a` is **lexicographically smaller** than a string `b` if in the first position where `a` and `b` differ, string `a` has a letter that appears earlier in the alphabet than the corresponding letter in `b`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"leet\", k = 3, letter = \"e\", repetition = 1\nOutput: \"eet\"\nExplanation: There are four subsequences of length 3 that have the letter 'e' appear at least 1 time:\n- \"lee\" (from \"leet\")\n- \"let\" (from \"leet\")\n- \"let\" (from \"leet\")\n- \"eet\" (from \"leet\")\nThe lexicographically smallest subsequence among them is \"eet\".\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/09/13/smallest-k-length-subsequence.png)\n\n```\nInput: s = \"leetcode\", k = 4, letter = \"e\", repetition = 2\nOutput: \"ecde\"\nExplanation: \"ecde\" is the lexicographically smallest subsequence of length 4 that has the letter \"e\" appear at least 2 times.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"bb\", k = 2, letter = \"b\", repetition = 2\nOutput: \"bb\"\nExplanation: \"bb\" is the only subsequence of length 2 that has the letter \"b\" appear at least 2 times.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= repetition <= k <= s.length <= 5 * 10^4`\n- `s` consists of lowercase English letters.\n- `letter` is a lowercase English letter, and appears in `s` at least `repetition` times.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "smallest_subsequence",
+    "helpers_run_signature": "(solution_class: type, s: str, k: int, letter: str, repetition: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.smallest_subsequence(s, k, letter, repetition)",
+    "helpers_assert_name": "smallest_subsequence",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_smallest_subsequence, run_smallest_subsequence\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SmallestKLengthSubsequenceWithOccurrencesOfALetter",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "smallest_subsequence",
+                "signature": "(self, s: str, k: int, letter: str, repetition: int) -> str",
+                "body": "        # TODO: Implement smallest_subsequence\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_smallest_subsequence",
+                "signature": "(self, s: str, k: int, letter: str, repetition: int, expected: str)",
+                "parametrize": "s, k, letter, repetition, expected",
+                "test_cases": {
+                    "list": [
+                        "('leet', 3, 'e', 1, 'eet')",
+                        "('leetcode', 4, 'e', 2, 'ecde')",
+                        "('bb', 2, 'b', 2, 'bb')",
+                        "('a', 1, 'a', 1, 'a')",
+                        "('cba', 1, 'c', 1, 'c')",
+                        "('cba', 3, 'a', 1, 'cba')",
+                        "('abcde', 3, 'e', 1, 'abe')",
+                        "('zzzaaa', 3, 'z', 2, 'zza')",
+                        "('aaabbb', 3, 'b', 3, 'bbb')",
+                        "('abababab', 4, 'b', 2, 'aabb')",
+                        "('edcbaedcba', 4, 'd', 2, 'dada')",
+                        "('mississippi', 5, 's', 3, 'isiss')",
+                        "('banana', 3, 'n', 2, 'ann')",
+                        "('yxzyxzyx', 5, 'z', 2, 'xzxzx')",
+                        "('bbceeddebbddc', 8, 'e', 3, 'bbceedde')",
+                        "('aaeebcabeeedb', 4, 'b', 2, 'aabb')",
+                        "('abdebcdcecbedde', 3, 'e', 1, 'abe')"
+                    ]
+                },
+                "body": "        result = run_smallest_subsequence(Solution, s, k, letter, repetition)\n        assert_smallest_subsequence(result, expected)"
+            },
+            {
+                "name": "test_smallest_subsequence_near_limits",
+                "signature": "(self, s: str, k: int, letter: str, repetition: int, expected: str)",
+                "parametrize": "s, k, letter, repetition, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('e' * 50000, 50000, 'e', 50000, 'e' * 50000, id='all-same')",
+                        "pytest.param('ba' * 25000, 25000, 'b', 25000, 'b' * 25000, id='alternating')",
+                        "pytest.param('b' * 25000 + 'a' * 25000, 25000, 'b', 1, 'b' + 'a' * 24999, id='descending-blocks')",
+                        "pytest.param('z' * 49999 + 'a', 1, 'a', 1, 'a', id='smallest-last')",
+                        "pytest.param('a' * 25000 + 'b' * 25000, 30000, 'b', 25000, 'a' * 5000 + 'b' * 25000, id='letter-last')"
+                    ]
+                },
+                "body": "        result = run_smallest_subsequence(Solution, s, k, letter, repetition)\n        assert_smallest_subsequence(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_smallest_subsequence, assert_smallest_subsequence\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'leet'\nk = 3\nletter = 'e'\nrepetition = 1\nexpected = 'eet'",
+    "playground_run": "result = run_smallest_subsequence(Solution, s, k, letter, repetition)\nresult",
+    "playground_assert": "assert_smallest_subsequence(result, expected)"
+}

@@ -1,0 +1,110 @@
+{
+    "problem_name": "number_of_ways_where_square_of_number_is_equal_to_product_of_two_numbers",
+    "solution_class_name": "Solution",
+    "problem_number": "1577",
+    "problem_title": "Number of Ways Where Square of Number Is Equal to Product of Two Numbers",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, Math, Two Pointers",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given two arrays of integers `nums1` and `nums2`, return the number of triplets formed (type 1 and type 2) under the following rules:\n\n- Type 1: Triplet (i, j, k) if <code>nums1[i]<sup>2</sup> == nums2[j] * nums2[k]</code> where `0 <= i < nums1.length` and `0 <= j < k < nums2.length`.\n- Type 2: Triplet (i, j, k) if <code>nums2[i]<sup>2</sup> == nums1[j] * nums1[k]</code> where `0 <= i < nums2.length` and `0 <= j < k < nums1.length`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums1 = [7,4], nums2 = [5,2,8,9]\nOutput: 1\nExplanation: Type 1: (1, 1, 2), nums1[1]^2 = nums2[1] * nums2[2]. (4^2 = 2 * 8).\n```"
+            },
+            {
+                "content": "```\nInput: nums1 = [1,1], nums2 = [1,1,1]\nOutput: 9\nExplanation: All Triplets are valid, because 1^2 = 1 * 1.\nType 1: (0,0,1), (0,0,2), (0,1,2), (1,0,1), (1,0,2), (1,1,2).  nums1[i]^2 = nums2[j] * nums2[k].\nType 2: (0,0,1), (1,0,1), (2,0,1). nums2[i]^2 = nums1[j] * nums1[k].\n```"
+            },
+            {
+                "content": "```\nInput: nums1 = [7,7,8,3], nums2 = [1,2,9,7]\nOutput: 2\nExplanation: There are 2 valid triplets.\nType 1: (3,0,2).  nums1[3]^2 = nums2[0] * nums2[2].\nType 2: (3,0,1).  nums2[3]^2 = nums1[0] * nums1[1].\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= nums1.length, nums2.length <= 1000`\n- <code>1 <= nums1[i], nums2[i] <= 10<sup>5</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "num_triplets",
+    "helpers_run_signature": "(solution_class: type, nums1: list[int], nums2: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.num_triplets(nums1, nums2)",
+    "helpers_assert_name": "num_triplets",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_num_triplets, run_num_triplets\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfWaysWhereSquareOfNumberIsEqualToProductOfTwoNumbers",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "num_triplets",
+                "signature": "(self, nums1: list[int], nums2: list[int]) -> int",
+                "body": "        # TODO: Implement num_triplets\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_num_triplets",
+                "signature": "(self, nums1: list[int], nums2: list[int], expected: int)",
+                "parametrize": "nums1, nums2, expected",
+                "test_cases": {
+                    "list": [
+                        "([7, 4], [5, 2, 8, 9], 1)",
+                        "([1, 1], [1, 1, 1], 9)",
+                        "([7, 7, 8, 3], [1, 2, 9, 7], 2)",
+                        "([1], [1], 0)",
+                        "([1], [1, 1], 1)",
+                        "([2], [1, 4], 1)",
+                        "([4], [4, 4], 1)",
+                        "([3], [5, 7], 0)",
+                        "([100000], [100000, 100000], 1)",
+                        "([100000], [99999, 100000], 0)",
+                        "([6], [2, 3, 4, 9, 12, 18, 36, 1], 4)",
+                        "([1, 2, 3, 4, 5], [1, 2, 3, 4, 5], 2)",
+                        "([2, 4, 4, 8, 8], [4, 4, 16, 2], 12)",
+                        "([3, 3, 2, 2, 4, 1], [2, 1, 4, 3, 3, 2], 12)",
+                        "([4, 6, 6, 3, 2, 7, 8, 3, 5, 8], [5, 3, 4, 7, 5, 3, 5, 8, 8, 8], 18)",
+                        "([6, 12, 6, 9, 5, 10, 8, 6, 1, 5, 8, 6, 6, 4, 4, 12, 7, 6, 2, 8], [4, 12, 5, 4, 2, 4, 8, 11, 8, 3, 4, 8, 10, 6, 1, 2, 4, 10, 1, 4], 129)",
+                        "([5, 1, 12, 19, 20, 6, 17, 3, 10, 17, 9, 20, 20, 5, 7, 13, 7, 9, 3, 15, 18, 8, 19, 10, 20, 10, 6, 1, 6, 9, 14, 20, 20, 14, 10, 16, 11, 12, 13, 10], [11, 12, 14, 9, 15, 18, 16, 14, 20, 17, 14, 4, 16, 4, 16, 16, 10, 11, 5, 8, 13, 12, 12, 7, 17, 17, 16, 3, 16, 12, 17, 3, 6, 2, 15, 15, 14, 6, 9, 3], 274)"
+                    ]
+                },
+                "body": "        result = run_num_triplets(Solution, nums1, nums2)\n        assert_num_triplets(result, expected)"
+            },
+            {
+                "name": "test_num_triplets_near_limits",
+                "test_decorator": "",
+                "signature": "(self, nums1: list[int], nums2: list[int], expected: int)",
+                "parametrize": "nums1, nums2, expected",
+                "test_cases": {
+                    "list": [
+                        "([1] * 1000, [1] * 1000, 999000000)",
+                        "([100000] * 1000, [100000] * 1000, 999000000)",
+                        "([100000] * 1000, [99999] * 1000, 0)",
+                        "(list(range(1, 1001)), [100000] * 1000, 0)"
+                    ]
+                },
+                "body": "        result = run_num_triplets(Solution, nums1, nums2)\n        assert_num_triplets(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_num_triplets, assert_num_triplets\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums1 = [7, 4]\nnums2 = [5, 2, 8, 9]\nexpected = 1",
+    "playground_run": "result = run_num_triplets(Solution, nums1, nums2)\nresult",
+    "playground_assert": "assert_num_triplets(result, expected)"
+}

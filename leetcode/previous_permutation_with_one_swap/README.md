@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1053](https://leetcode.com/problems/previous-permutation-with-one-swap/description/)
 

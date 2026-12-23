@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Depth-First Search, Breadth-First Search, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 529](https://leetcode.com/problems/minesweeper/description/)
 

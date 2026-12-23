@@ -1,0 +1,108 @@
+{
+    "problem_name": "sum_of_digits_of_string_after_convert",
+    "solution_class_name": "Solution",
+    "problem_number": "1945",
+    "problem_title": "Sum of Digits of String After Convert",
+    "difficulty": "Easy",
+    "topics": "String, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a string `s` consisting of lowercase English letters, and an integer `k`. Your task is to *convert* the string into an integer by a special process, and then *transform* it by summing its digits repeatedly `k` times. More specifically, perform the following steps:\n\n1. **Convert** `s` into an integer by replacing each letter with its position in the alphabet (i.e. replace `'a'` with `1`, `'b'` with `2`, ..., `'z'` with `26`).\n2. **Transform** the integer by replacing it with the **sum of its digits**.\n3. Repeat the **transform** operation (step 2) `k` **times** in total.\n\nFor example, if `s = \"zbax\"` and `k = 2`, then the resulting integer would be `8` by the following operations:\n\n1. **Convert**: `\"zbax\" ➝ \"(26)(2)(1)(24)\" ➝ \"262124\" ➝ 262124`\n2. **Transform #1**: `262124 ➝ 2 + 6 + 2 + 1 + 2 + 4 ➝ 17`\n3. **Transform #2**: `17 ➝ 1 + 7 ➝ 8`\n\nReturn the **resulting** **integer** after performing the **operations** described above.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"iiii\", k = 1\nOutput: 36\nExplanation: The operations are as follows:\n- Convert: \"iiii\" ➝ \"(9)(9)(9)(9)\" ➝ \"9999\" ➝ 9999\n- Transform #1: 9999 ➝ 9 + 9 + 9 + 9 ➝ 36\nThus the resulting integer is 36.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"leetcode\", k = 2\nOutput: 6\nExplanation: The operations are as follows:\n- Convert: \"leetcode\" ➝ \"(12)(5)(5)(20)(3)(15)(4)(5)\" ➝ \"12552031545\" ➝ 12552031545\n- Transform #1: 12552031545 ➝ 1 + 2 + 5 + 5 + 2 + 0 + 3 + 1 + 5 + 4 + 5 ➝ 33\n- Transform #2: 33 ➝ 3 + 3 ➝ 6\nThus the resulting integer is 6.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"zbax\", k = 2\nOutput: 8\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 100`\n- `1 <= k <= 10`\n- `s` consists of lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "get_lucky",
+    "helpers_run_signature": "(solution_class: type, s: str, k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.get_lucky(s, k)",
+    "helpers_assert_name": "get_lucky",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_get_lucky, run_get_lucky\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SumOfDigitsOfStringAfterConvert",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "get_lucky",
+                "signature": "(self, s: str, k: int) -> int",
+                "body": "        # TODO: Implement get_lucky\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_get_lucky",
+                "signature": "(self, s: str, k: int, expected: int)",
+                "parametrize": "s, k, expected",
+                "test_cases": {
+                    "list": [
+                        "('iiii', 1, 36)",
+                        "('leetcode', 2, 6)",
+                        "('zbax', 2, 8)",
+                        "('a', 1, 1)",
+                        "('a', 10, 1)",
+                        "('j', 1, 1)",
+                        "('z', 1, 8)",
+                        "('z', 2, 8)",
+                        "('abc', 1, 6)",
+                        "('hello', 2, 7)",
+                        "('aaaaaaaaaa', 1, 10)",
+                        "('aaaaaaaaaa', 2, 1)",
+                        "('ssssssssss', 1, 100)",
+                        "('abcdefghijklmnopqrstuvwxyz', 1, 135)",
+                        "('abcdefghijklmnopqrstuvwxyz', 3, 9)"
+                    ]
+                },
+                "body": "        result = run_get_lucky(Solution, s, k)\n        assert_get_lucky(result, expected)"
+            },
+            {
+                "name": "test_get_lucky_near_limits",
+                "signature": "(self, s: str, k: int, expected: int)",
+                "parametrize": "s, k, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('z' * 100, 1, 800, id='all-z-k1')",
+                        "pytest.param('z' * 100, 10, 8, id='all-z-k10')",
+                        "pytest.param('s' * 100, 1, 1000, id='max-digit-sum-k1')",
+                        "pytest.param('s' * 100, 2, 1, id='max-digit-sum-k2')"
+                    ]
+                },
+                "body": "        result = run_get_lucky(Solution, s, k)\n        assert_get_lucky(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_get_lucky, assert_get_lucky\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'iiii'\nk = 1\nexpected = 36",
+    "playground_run": "result = run_get_lucky(Solution, s, k)\nresult",
+    "playground_assert": "assert_get_lucky(result, expected)"
+}

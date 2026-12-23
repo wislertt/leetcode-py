@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, String, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 537](https://leetcode.com/problems/complex-number-multiply/description/)
 

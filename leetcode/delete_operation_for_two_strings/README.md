@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Dynamic Programming, Longest Common Subsequence
-**Tags:**
 
 **LeetCode:** [Problem 583](https://leetcode.com/problems/delete-operation-for-two-strings/description/)
 

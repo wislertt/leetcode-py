@@ -1,0 +1,113 @@
+{
+    "problem_name": "number_of_equal_count_substrings",
+    "solution_class_name": "Solution",
+    "problem_number": "2067",
+    "problem_title": "Number of Equal Count Substrings",
+    "difficulty": "Medium",
+    "topics": "Hash Table, String, Sliding Window, Counting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** string `s` consisting of only lowercase English letters, and an integer `count`. A **substring** of `s` is said to be an **equal count substring** if, for each **unique** letter in the substring, it appears exactly `count` times in the substring.\n\nReturn *the number of **equal count substrings** in* `s`.\n\nA **substring** is a contiguous non-empty sequence of characters within a string.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"aaabcbbcc\", count = 3\nOutput: 3\nExplanation: The substring that starts at index 0 and ends at index 2 is \"aaa\".\nThe letter 'a' in the substring appears exactly 3 times.\nThe substring that starts at index 3 and ends at index 8 is \"bcbbcc\".\nThe letters 'b' and 'c' in the substring appear exactly 3 times.\nThe substring that starts at index 0 and ends at index 8 is \"aaabcbbcc\".\nThe letters 'a', 'b', and 'c' in the substring appear exactly 3 times.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"abcd\", count = 2\nOutput: 0\nExplanation: The number of times each letter appears in s is less than count.\nTherefore, no substrings in s are equal count substrings, so return 0.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"a\", count = 5\nOutput: 0\nExplanation: The number of times each letter appears in s is less than count.\nTherefore, no substrings in s are equal count substrings, so return 0.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 3 * 10^4`\n- `1 <= count <= 3 * 10^4`\n- `s` consists only of lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "equal_count_substrings",
+    "helpers_run_signature": "(solution_class: type, s: str, count: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.equal_count_substrings(s, count)",
+    "helpers_assert_name": "equal_count_substrings",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_equal_count_substrings, run_equal_count_substrings\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfEqualCountSubstrings",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "equal_count_substrings",
+                "signature": "(self, s: str, count: int) -> int",
+                "body": "        # TODO: Implement equal_count_substrings\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_equal_count_substrings",
+                "signature": "(self, s: str, count: int, expected: int)",
+                "parametrize": "s, count, expected",
+                "test_cases": {
+                    "list": [
+                        "('aaabcbbcc', 3, 3)",
+                        "('abcd', 2, 0)",
+                        "('a', 5, 0)",
+                        "('a', 1, 1)",
+                        "('z', 30000, 0)",
+                        "('aaaa', 1, 4)",
+                        "('aaaa', 2, 3)",
+                        "('aaaa', 4, 1)",
+                        "('abcd', 1, 10)",
+                        "('ababab', 2, 3)",
+                        "('ababab', 3, 1)",
+                        "('aabbcc', 2, 6)",
+                        "('aabbccabc', 1, 16)",
+                        "('abbacddc', 2, 5)",
+                        "('aaabaaab', 3, 2)",
+                        "('zzyyzzyyxx', 2, 12)",
+                        "('abcabcabc', 3, 1)",
+                        "('abcdefghijklmnopqrstuvwxyz', 1, 351)"
+                    ]
+                },
+                "body": "        result = run_equal_count_substrings(Solution, s, count)\n        assert_equal_count_substrings(result, expected)"
+            },
+            {
+                "name": "test_equal_count_substrings_near_limits",
+                "test_decorator": "",
+                "signature": "(self, s: str, count: int, expected: int)",
+                "parametrize": "s, count, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 30000, 1, 30000, id='all-a-count-1')",
+                        "pytest.param('a' * 30000, 15000, 15001, id='all-a-half')",
+                        "pytest.param('a' * 30000, 30000, 1, id='all-a-whole')",
+                        "pytest.param('abcdefghijklmnopqrstuvwxyz' * 1153, 1, 779103, id='alphabet-count-1')",
+                        "pytest.param('abcdefghijklmnopqrstuvwxyz' * 1153, 1153, 1, id='alphabet-whole')",
+                        "pytest.param('ab' * 15000, 2, 29997, id='ab-count-2')"
+                    ]
+                },
+                "body": "        result = run_equal_count_substrings(Solution, s, count)\n        assert_equal_count_substrings(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_equal_count_substrings, assert_equal_count_substrings\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'aaabcbbcc'\ncount = 3\nexpected = 3",
+    "playground_run": "result = run_equal_count_substrings(Solution, s, count)\nresult",
+    "playground_assert": "assert_equal_count_substrings(result, expected)"
+}

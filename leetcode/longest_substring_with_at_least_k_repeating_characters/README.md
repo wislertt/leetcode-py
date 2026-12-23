@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Divide and Conquer, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 395](https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/description/)
 

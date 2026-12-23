@@ -1,0 +1,111 @@
+{
+    "problem_name": "number_of_pairs_of_strings_with_concatenation_equal_to_target",
+    "solution_class_name": "Solution",
+    "problem_number": "2023",
+    "problem_title": "Number of Pairs of Strings With Concatenation Equal to Target",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, String, Counting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an array of **digit** strings `nums` and a **digit** string `target`, return *the number of pairs of indices* `(i, j)` *(where* `i != j`*) such that the **concatenation** of* `nums[i] + nums[j]` *equals* `target`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [\"777\",\"7\",\"77\",\"77\"], target = \"7777\"\nOutput: 4\nExplanation: Valid pairs are:\n- (0, 1): \"777\" + \"7\"\n- (1, 0): \"7\" + \"777\"\n- (2, 3): \"77\" + \"77\"\n- (3, 2): \"77\" + \"77\"\n```"
+            },
+            {
+                "content": "```\nInput: nums = [\"123\",\"4\",\"12\",\"34\"], target = \"1234\"\nOutput: 2\nExplanation: Valid pairs are:\n- (0, 1): \"123\" + \"4\"\n- (2, 3): \"12\" + \"34\"\n```"
+            },
+            {
+                "content": "```\nInput: nums = [\"1\",\"1\",\"1\"], target = \"11\"\nOutput: 6\nExplanation: Valid pairs are:\n- (0, 1): \"1\" + \"1\"\n- (1, 0): \"1\" + \"1\"\n- (0, 2): \"1\" + \"1\"\n- (2, 0): \"1\" + \"1\"\n- (1, 2): \"1\" + \"1\"\n- (2, 1): \"1\" + \"1\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= nums.length <= 100`\n- `1 <= nums[i].length <= 100`\n- `2 <= target.length <= 100`\n- `nums[i]` and `target` consist of digits.\n- `nums[i]` and `target` do not have leading zeros.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "num_of_pairs",
+    "helpers_run_signature": "(solution_class: type, nums: list[str], target: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.num_of_pairs(nums, target)",
+    "helpers_assert_name": "num_of_pairs",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_num_of_pairs, run_num_of_pairs\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfPairsOfStringsWithConcatenationEqualToTarget",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "num_of_pairs",
+                "signature": "(self, nums: list[str], target: str) -> int",
+                "body": "        # TODO: Implement num_of_pairs\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_num_of_pairs",
+                "signature": "(self, nums: list[str], target: str, expected: int)",
+                "parametrize": "nums, target, expected",
+                "test_cases": {
+                    "list": [
+                        "(['777', '7', '77', '77'], '7777', 4)",
+                        "(['123', '4', '12', '34'], '1234', 2)",
+                        "(['1', '1', '1'], '11', 6)",
+                        "(['1', '2'], '12', 1)",
+                        "(['1', '2'], '21', 1)",
+                        "(['1', '2'], '34', 0)",
+                        "(['12', '3'], '12', 0)",
+                        "(['1212', '5'], '1212', 0)",
+                        "(['10', '1', '100', '1'], '1001', 2)",
+                        "(['12', '12'], '1212', 2)",
+                        "(['1', '11', '111'], '1111', 2)",
+                        "(['5', '55', '5', '55'], '555', 8)",
+                        "(['9', '8', '7', '98', '87'], '987', 2)",
+                        "(['21', '22', '22', '1', '22', '2', '1'], '221', 7)",
+                        "(['2', '12', '1', '11', '22'], '122', 2)",
+                        "(['12', '21', '1', '12'], '1212', 2)",
+                        "(['11', '22', '12', '12'], '2212', 2)"
+                    ]
+                },
+                "body": "        result = run_num_of_pairs(Solution, nums, target)\n        assert_num_of_pairs(result, expected)"
+            },
+            {
+                "name": "test_num_of_pairs_near_limits",
+                "signature": "(self, nums: list[str], target: str, expected: int)",
+                "parametrize": "nums, target, expected",
+                "test_cases": {
+                    "list": [
+                        "(['1'] * 100, '11', 9900)",
+                        "(['1' * 50] * 100, '1' * 100, 9900)",
+                        "(['1' * 100] * 100, '1' * 100, 0)",
+                        "(['1'] * 50 + ['2'] * 50, '12', 2500)",
+                        "(['1' * 99, '1'] * 50, '1' * 100, 5000)"
+                    ]
+                },
+                "body": "        result = run_num_of_pairs(Solution, nums, target)\n        assert_num_of_pairs(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_num_of_pairs, assert_num_of_pairs\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = ['777', '7', '77', '77']\ntarget = '7777'\nexpected = 4",
+    "playground_run": "result = run_num_of_pairs(Solution, nums, target)\nresult",
+    "playground_assert": "assert_num_of_pairs(result, expected)"
+}

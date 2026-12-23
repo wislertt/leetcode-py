@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Two Pointers, Binary Search, Sorting, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 786](https://leetcode.com/problems/k-th-smallest-prime-fraction/description/)
 

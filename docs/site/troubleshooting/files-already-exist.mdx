@@ -5,26 +5,28 @@ description: "lcpy refuses to generate into a directory that already exists. Pic
 ---
 
 ```
-Error: Problem 'two_sum' already exists. Use --force to overwrite.
+Error: Problem 'two_sum' already exists. Use --force to overwrite it, including your own solution.py.
 ```
 
-`lcpy gen` never overwrites silently. A directory named after the problem
-already exists under the output directory, so generation stops.
+A directory named after the problem already exists under the output
+directory, so `lcpy gen` leaves it as it is. In a bulk run the other problems
+are still generated, formatted and checked, and the command exits with code 1.
 
 ## Reproduce
 
 ```bash
 lcpy gen -n 1
 lcpy gen -n 1
-# Error: Problem 'two_sum' already exists. Use --force to overwrite.
+# Error: Problem 'two_sum' already exists. Use --force to overwrite it, including your own solution.py.
 ```
 
 ## Fix
 
 - **Generate somewhere else**: pass a different output directory,
   `lcpy gen -n 1 -o practice/week-1`.
-- **Regenerate on purpose**: add `--force`. The generated files replace
-  whatever is there, including your edits. If the directory holds a
+- **Regenerate on purpose**: add `--force`. It replaces the generated files
+  without asking, your `solution.py` and other edits included. In a bulk run
+  it does so for every problem selected. If the directory holds a
   solution you want, copy `solution.py` out first, regenerate, then copy
   it back.
 

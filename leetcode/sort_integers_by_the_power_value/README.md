@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Dynamic Programming, Memoization, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1387](https://leetcode.com/problems/sort-integers-by-the-power-value/description/)
 

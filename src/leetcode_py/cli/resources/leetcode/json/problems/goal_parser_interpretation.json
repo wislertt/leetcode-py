@@ -1,0 +1,94 @@
+{
+    "problem_name": "goal_parser_interpretation",
+    "solution_class_name": "Solution",
+    "problem_number": "1678",
+    "problem_title": "Goal Parser Interpretation",
+    "difficulty": "Easy",
+    "topics": "String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You own a **Goal Parser** that can interpret a string `command`. The `command` consists of an alphabet of `\"G\"`, `\"()\"` and/or `\"(al)\"` in some order. The Goal Parser will interpret `\"G\"` as the string `\"G\"`, `\"()\"` as the string `\"o\"`, and `\"(al)\"` as the string `\"al\"`. The interpreted strings are then concatenated in the original order.\n\nGiven the string `command`, return *the **Goal Parser**'s interpretation of* `command`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: command = \"G()(al)\"\nOutput: \"Goal\"\nExplanation: The Goal Parser interprets the command as follows:\nG -> G\n() -> o\n(al) -> al\nThe final concatenated result is \"Goal\".\n```"
+            },
+            {
+                "content": "```\nInput: command = \"G()()()()(al)\"\nOutput: \"Gooooal\"\n```"
+            },
+            {
+                "content": "```\nInput: command = \"(al)G(al)()()G\"\nOutput: \"alGalooG\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= command.length <= 100`\n- `command` consists of `\"G\"`, `\"()\"`, and/or `\"(al)\"` in some order.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "interpret",
+    "helpers_run_signature": "(solution_class: type, command: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.interpret(command)",
+    "helpers_assert_name": "interpret",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_interpret, run_interpret\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "GoalParserInterpretation",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "interpret",
+                "signature": "(self, command: str) -> str",
+                "body": "        # TODO: Implement interpret\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_interpret",
+                "signature": "(self, command: str, expected: str)",
+                "parametrize": "command, expected",
+                "test_cases": {
+                    "list": [
+                        "('G()(al)', 'Goal')",
+                        "('G()()()()(al)', 'Gooooal')",
+                        "('(al)G(al)()()G', 'alGalooG')",
+                        "('G', 'G')",
+                        "('()', 'o')",
+                        "('(al)', 'al')",
+                        "('GGGG', 'GGGG')",
+                        "('()()()', 'ooo')",
+                        "('(al)(al)(al)', 'alalal')",
+                        "('G(al)', 'Gal')",
+                        "('(al)G', 'alG')",
+                        "('()G()', 'oGo')",
+                        "('G()G(al)()', 'GoGalo')",
+                        "pytest.param('G' * 100, 'G' * 100, id='max-G')",
+                        "pytest.param('()' * 50, 'o' * 50, id='max-o')",
+                        "pytest.param('(al)' * 25, 'al' * 25, id='max-al')"
+                    ]
+                },
+                "body": "        result = run_interpret(Solution, command)\n        assert_interpret(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_interpret, assert_interpret\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ncommand = 'G()(al)'\nexpected = 'Goal'",
+    "playground_run": "result = run_interpret(Solution, command)\nresult",
+    "playground_assert": "assert_interpret(result, expected)"
+}

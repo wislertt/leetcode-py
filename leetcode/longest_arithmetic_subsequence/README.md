@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Binary Search, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 1027](https://leetcode.com/problems/longest-arithmetic-subsequence/description/)
 

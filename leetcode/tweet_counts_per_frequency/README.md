@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Binary Search, Design, Sorting, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 1348](https://leetcode.com/problems/tweet-counts-per-frequency/description/)
 

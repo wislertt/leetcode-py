@@ -1,0 +1,109 @@
+{
+    "problem_name": "count_all_possible_routes",
+    "solution_class_name": "Solution",
+    "problem_number": "1575",
+    "problem_title": "Count All Possible Routes",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming, Memoization",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array of **distinct** positive integers `locations` where `locations[i]` represents the position of city `i`. You are also given integers `start`, `finish` and `fuel` representing the starting city, ending city, and the initial amount of fuel you have, respectively.\n\nAt each step, if you are at city `i`, you can pick any city `j` such that `j != i` and `0 <= j < locations.length` and move to city `j`. Moving from city `i` to city `j` reduces the amount of fuel you have by `|locations[i] - locations[j]|`. Please notice that `|x|` denotes the absolute value of `x`.\n\nNotice that `fuel` **cannot** become negative at any point in time, and that you are **allowed** to visit any city more than once (including `start` and `finish`).\n\nReturn *the count of all possible routes from* `start` *to* `finish`. Since the answer may be too large, return it modulo 10<sup>9</sup> + 7.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: locations = [2,3,6,8,4], start = 1, finish = 3, fuel = 5\nOutput: 4\nExplanation: The following are all possible routes, each uses 5 units of fuel:\n1 -> 3\n1 -> 2 -> 3\n1 -> 4 -> 3\n1 -> 4 -> 2 -> 3\n```"
+            },
+            {
+                "content": "```\nInput: locations = [4,3,1], start = 1, finish = 0, fuel = 6\nOutput: 5\nExplanation: The following are all possible routes:\n1 -> 0, used fuel = 1\n1 -> 2 -> 0, used fuel = 5\n1 -> 2 -> 1 -> 0, used fuel = 5\n1 -> 0 -> 1 -> 0, used fuel = 3\n1 -> 0 -> 1 -> 0 -> 1 -> 0, used fuel = 5\n```"
+            },
+            {
+                "content": "```\nInput: locations = [5,2,1], start = 0, finish = 2, fuel = 3\nOutput: 0\nExplanation: It is impossible to get from 0 to 2 using only 3 units of fuel since the shortest route needs 4 units of fuel.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= locations.length <= 100`\n- <code>1 <= locations[i] <= 10<sup>9</sup></code>\n- All integers in `locations` are **distinct**.\n- `0 <= start, finish < locations.length`\n- `1 <= fuel <= 200`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_routes",
+    "helpers_run_signature": "(solution_class: type, locations: list[int], start: int, finish: int, fuel: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_routes(locations, start, finish, fuel)",
+    "helpers_assert_name": "count_routes",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_routes, run_count_routes\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CountAllPossibleRoutes",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_routes",
+                "signature": "(self, locations: list[int], start: int, finish: int, fuel: int) -> int",
+                "body": "        # TODO: Implement count_routes\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_routes",
+                "signature": "(self, locations: list[int], start: int, finish: int, fuel: int, expected: int)",
+                "parametrize": "locations, start, finish, fuel, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 3, 6, 8, 4], 1, 3, 5, 4)",
+                        "([4, 3, 1], 1, 0, 6, 5)",
+                        "([5, 2, 1], 0, 2, 3, 0)",
+                        "([1, 2], 0, 1, 1, 1)",
+                        "([1, 2], 0, 0, 1, 1)",
+                        "([1, 2], 0, 0, 200, 101)",
+                        "([1, 1000000000], 0, 1, 200, 0)",
+                        "([1, 1000000000], 1, 1, 200, 1)",
+                        "([1, 2, 3], 0, 2, 40, 615088286)",
+                        "([10, 20, 30, 40], 3, 0, 29, 0)",
+                        "([10, 20, 30, 40], 3, 0, 30, 4)",
+                        "([9, 7, 5, 3, 1], 2, 2, 12, 91)",
+                        "([4, 6, 21, 11, 14], 3, 1, 37, 1552)",
+                        "([22, 11, 27, 1, 20, 8, 9], 4, 5, 25, 592)",
+                        "([7, 27, 15, 13, 5, 18], 4, 2, 37, 4276)",
+                        "([22, 21, 19, 8, 25, 23, 9], 1, 3, 10, 0)"
+                    ]
+                },
+                "body": "        result = run_count_routes(Solution, locations, start, finish, fuel)\n        assert_count_routes(result, expected)"
+            },
+            {
+                "name": "test_count_routes_near_limits",
+                "signature": "(self, locations: list[int], start: int, finish: int, fuel: int, expected: int)",
+                "parametrize": "locations, start, finish, fuel, expected",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1, 101)), 0, 99, 200, 709861113)",
+                        "(list(range(100, 0, -1)), 50, 50, 200, 228073236)",
+                        "(list(range(1, 200, 2)), 0, 0, 200, 333828534)",
+                        "([10**9 - i for i in range(100)], 99, 0, 200, 709861113)"
+                    ]
+                },
+                "body": "        result = run_count_routes(Solution, locations, start, finish, fuel)\n        assert_count_routes(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_routes, assert_count_routes\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nlocations = [2, 3, 6, 8, 4]\nstart = 1\nfinish = 3\nfuel = 5\nexpected = 4",
+    "playground_run": "result = run_count_routes(Solution, locations, start, finish, fuel)\nresult",
+    "playground_assert": "assert_count_routes(result, expected)"
+}

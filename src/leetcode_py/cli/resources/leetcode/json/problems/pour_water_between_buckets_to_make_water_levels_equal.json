@@ -1,0 +1,111 @@
+{
+    "problem_name": "pour_water_between_buckets_to_make_water_levels_equal",
+    "solution_class_name": "Solution",
+    "problem_number": "2137",
+    "problem_title": "Pour Water Between Buckets to Make Water Levels Equal",
+    "difficulty": "Medium",
+    "topics": "Array, Binary Search",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You have `n` buckets each containing some gallons of water in it, represented by a **0-indexed** integer array `buckets`, where the i<sup>th</sup> bucket contains `buckets[i]` gallons of water. You are also given an integer `loss`.\n\nYou want to make the amount of water in each bucket equal. You can pour any amount of water from one bucket to another bucket (not necessarily an integer). However, every time you pour `k` gallons of water, you spill `loss` **percent** of `k`.\n\nReturn *the **maximum** amount of water in each bucket after making the amount of water equal*. Answers within 10<sup>-5</sup> of the actual answer will be accepted.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: buckets = [1,2,7], loss = 80\nOutput: 2.00000\nExplanation: Pour 5 gallons of water from buckets[2] to buckets[0].\n5 * 80% = 4 gallons are spilled and buckets[0] only receives 5 - 4 = 1 gallon of water.\nAll buckets have 2 gallons of water in them so return 2.\n```"
+            },
+            {
+                "content": "```\nInput: buckets = [2,4,6], loss = 50\nOutput: 3.50000\nExplanation: Pour 0.5 gallons of water from buckets[1] to buckets[0].\n0.5 * 50% = 0.25 gallons are spilled and buckets[0] only receives 0.5 - 0.25 = 0.25 gallons of water.\nNow, buckets = [2.25, 3.5, 6].\nPour 2.5 gallons of water from buckets[2] to buckets[0].\n2.5 * 50% = 1.25 gallons are spilled and buckets[0] only receives 2.5 - 1.25 = 1.25 gallons of water.\nAll buckets have 3.5 gallons of water in them so return 3.5.\n```"
+            },
+            {
+                "content": "```\nInput: buckets = [3,3,3,3], loss = 40\nOutput: 3.00000\nExplanation: All buckets already have the same amount of water in them.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= buckets.length <= 10<sup>5</sup></code>\n- <code>0 <= buckets[i] <= 10<sup>5</sup></code>\n- `0 <= loss <= 99`",
+    "readme_additional": "",
+    "helpers_imports": "import math",
+    "helpers_content": "",
+    "helpers_run_name": "equalize_water",
+    "helpers_run_signature": "(solution_class: type, buckets: list[int], loss: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.equalize_water(buckets, loss)",
+    "helpers_assert_name": "equalize_water",
+    "helpers_assert_signature": "(result: float, expected: float) -> bool",
+    "helpers_assert_body": "    # LeetCode accepts answers within 1e-5 of the reference\n    assert math.isclose(result, expected, rel_tol=0.0, abs_tol=1e-5)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_equalize_water, run_equalize_water\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "PourWaterBetweenBucketsToMakeWaterLevelsEqual",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "equalize_water",
+                "signature": "(self, buckets: list[int], loss: int) -> float",
+                "body": "        # TODO: Implement equalize_water\n        return 0.0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_equalize_water",
+                "signature": "(self, buckets: list[int], loss: int, expected: float)",
+                "parametrize": "buckets, loss, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 7], 80, 2.0)",
+                        "([2, 4, 6], 50, 3.5)",
+                        "([3, 3, 3, 3], 40, 3.0)",
+                        "([5], 0, 5.0)",
+                        "([0], 99, 0.0)",
+                        "([100000], 99, 100000.0)",
+                        "([0, 100000], 0, 50000.0)",
+                        "([0, 100000], 99, 990.0990099009902)",
+                        "([100000, 0], 50, 33333.333333333336)",
+                        "([0, 0, 0], 10, 0.0)",
+                        "([1, 2, 3, 4, 5], 0, 3.0)",
+                        "([5, 4, 3, 2, 1], 25, 2.823529411764706)",
+                        "([1, 1, 9, 9], 50, 3.6666666666666665)",
+                        "([0, 0, 0, 100000], 1, 24812.03007518797)",
+                        "([7, 1, 7, 1, 7], 33, 4.007481296758105)",
+                        "([18, 9, 11, 19], 39, 13.220496894409937)",
+                        "([974, 778, 9, 230, 858, 592, 411, 337], 49, 433.77814569536423)",
+                        "([21933, 9014, 28022, 83314, 20831, 31509, 76764, 33055, 36622, 25794, 7282, 80909], 79, 25038.325704225354)"
+                    ]
+                },
+                "body": "        result = run_equalize_water(Solution, buckets, loss)\n        assert_equalize_water(result, expected)"
+            },
+            {
+                "name": "test_equalize_water_near_limits",
+                "signature": "(self, buckets: list[int], loss: int, expected: float)",
+                "parametrize": "buckets, loss, expected",
+                "test_cases": {
+                    "list": [
+                        "([100000] * 100000, 99, 100000.0)",
+                        "([0, 100000] * 50000, 50, 33333.333333333336)",
+                        "(list(range(100000)), 0, 49999.5)",
+                        "([0] * 99999 + [100000], 99, 0.01000009900098011)"
+                    ]
+                },
+                "body": "        result = run_equalize_water(Solution, buckets, loss)\n        assert_equalize_water(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_equalize_water, assert_equalize_water\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nbuckets = [1, 2, 7]\nloss = 80\nexpected = 2.0",
+    "playground_run": "result = run_equalize_water(Solution, buckets, loss)\nresult",
+    "playground_assert": "assert_equalize_water(result, expected)"
+}

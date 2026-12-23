@@ -1,0 +1,108 @@
+{
+    "problem_name": "minimum_absolute_sum_difference",
+    "solution_class_name": "Solution",
+    "problem_number": "1818",
+    "problem_title": "Minimum Absolute Sum Difference",
+    "difficulty": "Medium",
+    "topics": "Array, Binary Search, Sorting, Ordered Set",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given two positive integer arrays `nums1` and `nums2`, both of length `n`.\n\nThe **absolute sum difference** of arrays `nums1` and `nums2` is defined as the **sum** of `|nums1[i] - nums2[i]|` for each `0 <= i < n` (**0-indexed**).\n\nYou can replace **at most one** element of `nums1` with **any** other element in `nums1` to **minimize** the absolute sum difference.\n\nReturn the *minimum absolute sum difference **after** replacing at most one element in the array `nums1`.* Since the answer may be large, return it **modulo** 10<sup>9</sup> + 7.\n\n`|x|` is defined as:\n\n- `x` if `x >= 0`, or\n- `-x` if `x < 0`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums1 = [1,7,5], nums2 = [2,3,5]\nOutput: 3\nExplanation: There are two possible optimal solutions:\n- Replace the second element with the first: [1,7,5] => [1,1,5], or\n- Replace the second element with the third: [1,7,5] => [1,5,5].\nBoth will yield an absolute sum difference of |1-2| + (|1-3| or |5-3|) + |5-5| = 3.\n```"
+            },
+            {
+                "content": "```\nInput: nums1 = [2,4,6,8,10], nums2 = [2,4,6,8,10]\nOutput: 0\nExplanation: nums1 is equal to nums2 so no replacement is needed. This will result in an\nabsolute sum difference of 0.\n```"
+            },
+            {
+                "content": "```\nInput: nums1 = [1,10,4,4,2,7], nums2 = [9,3,5,1,7,4]\nOutput: 20\nExplanation: Replace the first element with the second: [1,10,4,4,2,7] => [10,10,4,4,2,7].\nThis yields an absolute sum difference of |10-9| + |10-3| + |4-5| + |4-1| + |2-7| + |7-4| = 20\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == nums1.length`\n- `n == nums2.length`\n- <code>1 <= n <= 10<sup>5</sup></code>\n- <code>1 <= nums1[i], nums2[i] <= 10<sup>5</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_absolute_sum_diff",
+    "helpers_run_signature": "(solution_class: type, nums1: list[int], nums2: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_absolute_sum_diff(nums1, nums2)",
+    "helpers_assert_name": "min_absolute_sum_diff",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_absolute_sum_diff, run_min_absolute_sum_diff\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumAbsoluteSumDifference",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_absolute_sum_diff",
+                "signature": "(self, nums1: list[int], nums2: list[int]) -> int",
+                "body": "        # TODO: Implement min_absolute_sum_diff\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_absolute_sum_diff",
+                "signature": "(self, nums1: list[int], nums2: list[int], expected: int)",
+                "parametrize": "nums1, nums2, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 7, 5], [2, 3, 5], 3)",
+                        "([2, 4, 6, 8, 10], [2, 4, 6, 8, 10], 0)",
+                        "([1, 10, 4, 4, 2, 7], [9, 3, 5, 1, 7, 4], 20)",
+                        "([1], [1], 0)",
+                        "([1], [100000], 99999)",
+                        "([100000], [1], 99999)",
+                        "([1, 100000], [100000, 1], 99999)",
+                        "([5, 5, 5], [1, 9, 5], 8)",
+                        "([1, 2, 3, 4, 5], [5, 4, 3, 2, 1], 8)",
+                        "([10, 1], [1, 1], 0)",
+                        "([1, 28, 21], [9, 21, 20], 9)",
+                        "([3, 3, 8], [8, 8, 3], 10)",
+                        "([3, 6, 9, 9], [4, 3, 4, 3], 9)",
+                        "([25, 17, 19, 30, 4, 28, 12], [13, 26, 28, 22, 16, 11, 14], 53)",
+                        "([57, 43, 5, 67, 8, 25, 81, 66, 87, 19], [12, 68, 11, 4, 23, 41, 46, 48, 16, 97], 304)",
+                        "([4880, 20796, 18567, 87650, 35526, 85896, 13642, 35544, 92085, 18356, 54657, 99062], [19305, 11840, 13379, 88017, 3983, 24238, 37925, 63166, 14801, 39069, 5034, 99059], 245540)"
+                    ]
+                },
+                "body": "        result = run_min_absolute_sum_diff(Solution, nums1, nums2)\n        assert_min_absolute_sum_diff(result, expected)"
+            },
+            {
+                "name": "test_min_absolute_sum_diff_near_limits",
+                "test_decorator": "",
+                "signature": "(self, nums1: list[int], nums2: list[int], expected: int)",
+                "parametrize": "nums1, nums2, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([1] * 100000, [100000] * 100000, 999899937, id='no-useful-swap-over-mod')",
+                        "pytest.param([1] * 99999 + [100000], [100000] * 100000, 999699939, id='one-useful-value-over-mod')",
+                        "pytest.param(list(range(1, 100001)), list(range(100000, 0, -1)), 999899973, id='reversed-range')"
+                    ]
+                },
+                "body": "        result = run_min_absolute_sum_diff(Solution, nums1, nums2)\n        assert_min_absolute_sum_diff(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_absolute_sum_diff, assert_min_absolute_sum_diff\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums1 = [1, 7, 5]\nnums2 = [2, 3, 5]\nexpected = 3",
+    "playground_run": "result = run_min_absolute_sum_diff(Solution, nums1, nums2)\nresult",
+    "playground_assert": "assert_min_absolute_sum_diff(result, expected)"
+}

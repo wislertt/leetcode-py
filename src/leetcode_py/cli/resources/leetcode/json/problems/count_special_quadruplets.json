@@ -1,0 +1,111 @@
+{
+    "problem_name": "count_special_quadruplets",
+    "solution_class_name": "Solution",
+    "problem_number": "1995",
+    "problem_title": "Count Special Quadruplets",
+    "difficulty": "Easy",
+    "topics": "Array, Hash Table, Enumeration",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a **0-indexed** integer array `nums`, return *the number of **distinct** quadruplets* `(a, b, c, d)` *such that:*\n\n- `nums[a] + nums[b] + nums[c] == nums[d]`, and\n- `a < b < c < d`",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [1,2,3,6]\nOutput: 1\nExplanation: The only quadruplet that satisfies the requirement is (0, 1, 2, 3) because 1 + 2 + 3 == 6.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [3,3,6,4,5]\nOutput: 0\nExplanation: There are no such quadruplets in [3,3,6,4,5].\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,1,1,3,5]\nOutput: 4\nExplanation: The 4 quadruplets that satisfy the requirement are:\n- (0, 1, 2, 3): 1 + 1 + 1 == 3\n- (0, 1, 3, 4): 1 + 1 + 3 == 5\n- (0, 2, 3, 4): 1 + 1 + 3 == 5\n- (1, 2, 3, 4): 1 + 1 + 3 == 5\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `4 <= nums.length <= 50`\n- `1 <= nums[i] <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_quadruplets",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_quadruplets(nums)",
+    "helpers_assert_name": "count_quadruplets",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_quadruplets, run_count_quadruplets\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CountSpecialQuadruplets",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_quadruplets",
+                "signature": "(self, nums: list[int]) -> int",
+                "body": "        # TODO: Implement count_quadruplets\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_quadruplets",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "body": "        result = run_count_quadruplets(Solution, nums)\n        assert_count_quadruplets(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3, 6], 1)",
+                        "([3, 3, 6, 4, 5], 0)",
+                        "([1, 1, 1, 3, 5], 4)",
+                        "([1, 1, 1, 3], 1)",
+                        "([1, 1, 1, 4], 0)",
+                        "([3, 1, 1, 1], 0)",
+                        "([1, 2, 3, 4, 5, 6, 7, 8], 4)",
+                        "([8, 7, 6, 5, 4, 3, 2, 1], 0)",
+                        "([2, 2, 2, 6, 6], 2)",
+                        "([33, 33, 34, 100], 1)",
+                        "([100, 100, 100, 100], 0)",
+                        "([10, 20, 30, 60, 1, 2, 3, 6], 2)",
+                        "([4, 2, 1, 4, 4, 3], 0)",
+                        "([3, 3, 6, 2, 2, 4, 5, 5, 2, 4], 0)",
+                        "([4, 6, 7, 8, 4, 7, 5, 5, 5, 8, 5, 5, 3, 2, 5], 0)",
+                        "([10, 9, 7, 2, 11, 12, 3, 9, 5, 8, 5, 6, 3, 9, 8, 12, 12, 3, 4, 5], 9)"
+                    ]
+                }
+            },
+            {
+                "name": "test_count_quadruplets_near_limits",
+                "test_decorator": "",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "body": "        result = run_count_quadruplets(Solution, nums)\n        assert_count_quadruplets(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([1] * 50, 0)",
+                        "([1] * 47 + [3] * 3, 48645)",
+                        "([100] * 50, 0)",
+                        "(list(range(1, 51)), 2972)",
+                        "(list(range(100, 50, -1)), 0)",
+                        "([1] * 25 + [3] * 25, 57500)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_quadruplets, assert_count_quadruplets\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [1, 2, 3, 6]\nexpected = 1",
+    "playground_run": "result = run_count_quadruplets(Solution, nums)\nresult",
+    "playground_assert": "assert_count_quadruplets(result, expected)"
+}

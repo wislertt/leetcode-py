@@ -1,0 +1,111 @@
+{
+    "problem_name": "longest_common_subpath",
+    "solution_class_name": "Solution",
+    "problem_number": "1923",
+    "problem_title": "Longest Common Subpath",
+    "difficulty": "Hard",
+    "topics": "Array, Binary Search, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is a country of `n` cities numbered from `0` to `n - 1`. In this country, there is a road connecting **every pair** of cities.\n\nThere are `m` friends numbered from `0` to `m - 1` who are traveling through the country. Each one of them will take a path consisting of some cities. Each path is represented by an integer array that contains the visited cities in order. The path may contain a city **more than once**, but the same city will not be listed consecutively.\n\nGiven an integer `n` and a 2D integer array `paths` where `paths[i]` is an integer array representing the path of the i<sup>th</sup> friend, return *the length of the* ***longest common subpath*** *that is shared by* ***every*** *friend's path, or* `0` *if there is no common subpath at all*.\n\nA **subpath** of a path is a contiguous sequence of cities within that path.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: n = 5, paths = [[0,1,2,3,4],[2,3,4],[4,0,1,2,3]]\nOutput: 2\nExplanation: The longest common subpath is [2,3].\n```"
+            },
+            {
+                "content": "```\nInput: n = 3, paths = [[0],[1],[2]]\nOutput: 0\nExplanation: There is no common subpath shared by the three paths.\n```"
+            },
+            {
+                "content": "```\nInput: n = 5, paths = [[0,1,2,3,4],[4,3,2,1,0]]\nOutput: 1\nExplanation: The possible longest common subpaths are [0], [1], [2], [3], and [4]. All have a length of 1.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= n <= 10<sup>5</sup></code>\n- `m == paths.length`\n- <code>2 <= m <= 10<sup>5</sup></code>\n- <code>sum(paths[i].length) <= 10<sup>5</sup></code>\n- `0 <= paths[i][j] < n`\n- The same city is not listed multiple times consecutively in `paths[i]`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "longest_common_subpath",
+    "helpers_run_signature": "(solution_class: type, n: int, paths: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.longest_common_subpath(n, paths)",
+    "helpers_assert_name": "longest_common_subpath",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_longest_common_subpath, run_longest_common_subpath\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "LongestCommonSubpath",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "longest_common_subpath",
+                "signature": "(self, n: int, paths: list[list[int]]) -> int",
+                "body": "        # TODO: Implement longest_common_subpath\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_longest_common_subpath",
+                "signature": "(self, n: int, paths: list[list[int]], expected: int)",
+                "parametrize": "n, paths, expected",
+                "test_cases": {
+                    "list": [
+                        "(5, [[0, 1, 2, 3, 4], [2, 3, 4], [4, 0, 1, 2, 3]], 2)",
+                        "(3, [[0], [1], [2]], 0)",
+                        "(5, [[0, 1, 2, 3, 4], [4, 3, 2, 1, 0]], 1)",
+                        "(1, [[0], [0]], 1)",
+                        "(2, [[0, 1, 0, 1, 0], [1, 0, 1, 0, 1]], 4)",
+                        "(4, [[0, 1, 2, 3], [0, 1, 2, 3]], 4)",
+                        "(6, [[0, 1, 2, 3, 4, 5], [3, 4, 5, 0, 1, 2], [1, 2, 3, 4]], 2)",
+                        "(8, [[0, 1, 2, 3, 4, 5, 6, 7], [2, 3, 4, 5]], 4)",
+                        "(3, [[0, 1, 2], [0, 1], [1, 2]], 1)",
+                        "(4, [[0, 1, 2, 1, 2, 3], [1, 2, 1, 2], [3, 1, 2, 1, 0]], 3)",
+                        "(2, [[1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1], [0, 1, 0, 1, 0, 1, 0, 1]], 8)",
+                        "(3, [[1, 2, 0, 2, 0, 2, 1, 0, 1], [2, 0, 2, 1, 2, 0, 2, 0, 1, 0, 1, 0, 1, 0], [0, 2, 0, 2, 1, 0, 2, 0, 2, 1, 2, 1, 0, 1]], 4)",
+                        "(3, [[0, 1, 0, 2, 0, 2, 0, 2, 1, 0, 2, 0, 2, 1, 2, 1], [2, 1, 0, 1, 0, 1, 0, 1, 2, 0, 1, 2, 1, 0, 2, 0, 2], [1, 0, 2, 0, 2, 0, 1, 2, 0, 2, 1, 2, 0, 2, 1, 2, 0, 2, 1], [2, 1, 2, 1, 2, 1, 0, 1, 2, 0, 1, 2, 0, 2, 0, 1, 0]], 3)",
+                        "(5, [[3, 2, 4, 1, 4, 0, 4, 3, 0, 2, 0, 4, 2, 1, 0, 2, 4, 2, 0], [2, 4, 0, 1, 3, 2, 3, 2, 3, 1, 4, 0, 1, 4, 0, 4, 3, 0], [0, 3, 4, 0, 1, 0, 3, 2, 0, 4, 2, 0, 1, 0, 1, 0, 1, 4, 1, 4, 3]], 2)",
+                        "(4, [[2, 3, 2, 3, 0, 2, 0, 3, 0, 1, 3, 1, 0, 2, 1, 0, 3, 1, 0, 3, 0, 3, 2, 1, 2, 1, 3, 1, 3], [2, 0, 2, 3, 0, 3, 0, 3, 0, 3, 1, 2, 1, 3, 2, 1, 2, 3, 0, 2, 1]], 4)",
+                        "(10, [[9, 5, 7, 4, 5, 6, 8, 2, 6, 0, 3], [7, 3, 2, 1, 0, 2, 5, 1, 7, 3, 0, 4], [4, 8, 2, 9, 6, 3, 4, 9, 2, 1, 8, 2, 9, 6, 5, 9, 4, 0], [8, 7, 1, 4, 1, 5, 8, 9, 4, 1, 4, 6], [8, 7, 2, 4, 8, 9, 6, 5, 9, 8]], 1)"
+                    ]
+                },
+                "body": "        result = run_longest_common_subpath(Solution, n, paths)\n        assert_longest_common_subpath(result, expected)"
+            },
+            {
+                "name": "test_longest_common_subpath_near_limits",
+                "signature": "(self, n: int, paths: list[list[int]], expected: int)",
+                "parametrize": "n, paths, expected",
+                "test_cases": {
+                    "list": [
+                        "(100000, [list(range(50000)), list(range(50000))], 50000)",
+                        "(100000, [list(range(50000)), list(range(50000, 100000))], 0)",
+                        "(2, [[0, 1] * 25000, [1, 0] * 25000], 49999)",
+                        "(2, [[0, 1] for _ in range(50000)], 2)",
+                        "(100000, [list(range(99999)), [99998]], 1)",
+                        "(100000, [list(range(60000)), list(range(20000, 60000))], 40000)"
+                    ]
+                },
+                "body": "        result = run_longest_common_subpath(Solution, n, paths)\n        assert_longest_common_subpath(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_longest_common_subpath, assert_longest_common_subpath\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 5\npaths = [[0, 1, 2, 3, 4], [2, 3, 4], [4, 0, 1, 2, 3]]\nexpected = 2",
+    "playground_run": "result = run_longest_common_subpath(Solution, n, paths)\nresult",
+    "playground_assert": "assert_longest_common_subpath(result, expected)"
+}

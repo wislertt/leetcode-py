@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Dynamic Programming, Longest Common Subsequence
-**Tags:**
 
 **LeetCode:** [Problem 712](https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/description/)
 

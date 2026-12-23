@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Math, Geometry
-**Tags:**
 
 **LeetCode:** [Problem 1232](https://leetcode.com/problems/check-if-it-is-a-straight-line/description/)
 

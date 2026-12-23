@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table
-**Tags:**
 
 **LeetCode:** [Problem 1001](https://leetcode.com/problems/grid-illumination/description/)
 

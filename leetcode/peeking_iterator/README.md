@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Design, Iterator
-**Tags:**
 
 **LeetCode:** [Problem 284](https://leetcode.com/problems/peeking-iterator/description/)
 

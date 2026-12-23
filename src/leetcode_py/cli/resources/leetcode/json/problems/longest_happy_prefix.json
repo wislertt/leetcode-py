@@ -1,0 +1,108 @@
+{
+    "problem_name": "longest_happy_prefix",
+    "solution_class_name": "Solution",
+    "problem_number": "1392",
+    "problem_title": "Longest Happy Prefix",
+    "difficulty": "Hard",
+    "topics": "String, Rolling Hash, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A string is called a **happy prefix** if it is a **non-empty** prefix which is also a suffix (excluding itself).\n\nGiven a string `s`, return *the **longest happy prefix** of* `s`. Return an empty string `\"\"` if no such prefix exists.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"level\"\nOutput: \"l\"\nExplanation: s contains 4 prefix excluding itself (\"l\", \"le\", \"lev\", \"leve\"), and suffix (\"l\", \"el\", \"vel\", \"evel\"). The largest prefix which is also suffix is given by \"l\".\n```"
+            },
+            {
+                "content": "```\nInput: s = \"ababab\"\nOutput: \"abab\"\nExplanation: \"abab\" is the largest prefix which is also suffix. They can overlap in the original string.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= s.length <= 10<sup>5</sup></code>\n- `s` contains only lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "longest_prefix",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.longest_prefix(s)",
+    "helpers_assert_name": "longest_prefix",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_longest_prefix, run_longest_prefix\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "LongestHappyPrefix",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "longest_prefix",
+                "signature": "(self, s: str) -> str",
+                "body": "        # TODO: Implement longest_prefix\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_longest_prefix",
+                "signature": "(self, s: str, expected: str)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('level', 'l')",
+                        "('ababab', 'abab')",
+                        "('a', '')",
+                        "('aa', 'a')",
+                        "('ab', '')",
+                        "('aaaaa', 'aaaa')",
+                        "('abcdef', '')",
+                        "('abcab', 'ab')",
+                        "('aabaaab', 'aab')",
+                        "('abacaba', 'aba')",
+                        "('aabaacaabaa', 'aabaa')",
+                        "('abcabcabc', 'abcabc')",
+                        "('zzzzazzzz', 'zzzz')",
+                        "('abababa', 'ababa')",
+                        "('leetcodeleet', 'leet')",
+                        "('aaaaab', '')",
+                        "('baaaaa', '')"
+                    ]
+                },
+                "body": "        result = run_longest_prefix(Solution, s)\n        assert_longest_prefix(result, expected)"
+            },
+            {
+                "name": "test_longest_prefix_near_limits",
+                "test_decorator": "",
+                "signature": "(self, s: str, expected: str)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 100000, 'a' * 99999, id=\"all-a\")",
+                        "pytest.param('a' * 99999 + 'b', '', id=\"no-border\")",
+                        "pytest.param('ab' * 50000, 'ab' * 49999, id=\"alternating\")",
+                        "pytest.param('a' + 'b' * 99998 + 'a', 'a', id=\"one-char-border\")",
+                        "pytest.param('a' * 49999 + 'b' + 'a' * 50000, 'a' * 49999, id=\"almost-all-a\")"
+                    ]
+                },
+                "body": "        result = run_longest_prefix(Solution, s)\n        assert_longest_prefix(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_longest_prefix, assert_longest_prefix\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'level'\nexpected = 'l'",
+    "playground_run": "result = run_longest_prefix(Solution, s)\nresult",
+    "playground_assert": "assert_longest_prefix(result, expected)"
+}

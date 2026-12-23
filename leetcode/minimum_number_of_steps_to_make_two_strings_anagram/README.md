@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1347](https://leetcode.com/problems/minimum-number-of-steps-to-make-two-strings-anagram/description/)
 

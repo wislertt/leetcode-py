@@ -19,6 +19,10 @@ from leetcode_py.tools.scraper import LeetCodeScraper
 
 PROBLEMS = Path("src/leetcode_py/cli/resources/leetcode/json/problems")
 PAGES = Path("docs/site/problems")
+LISTS = Path("scripts/problem_creation/problem_lists/unscrapable.py")
+HANDLED = 'UNSCRAPABLE_HANDLED = [\n    (1, "a"),\n]\n\n'
+MOVED = 'UNSCRAPABLE_HANDLED = [\n    (1, "a"),\n    (7, "problem-7"),\n]\n\n'
+OTHERS = 'NON_PYTHON_PROBLEMS = [\n    (595, "c"),\n]\n'
 STUB = "class Solution:\n    # TODO: Implement run\n    pass\n"
 Run = Callable[..., str]
 
@@ -402,9 +406,48 @@ def test_a_manifest_tells_a_premium_sql_problem_from_a_python_one(
     }
     monkeypatch.setattr(batch, "LeetCodeScraper", LeetCodeScraper)
     monkeypatch.setattr(LeetCodeScraper, "get_problem_by_number", lambda _self, _number: premium)
+    _write_lists(f"{HANDLED}UNSCRAPABLE_QUEUE: list = []\n{OTHERS}")
     run("claim")
 
     assert f"{kind} 7 problem-7" in run("manifest", 1).splitlines()
+
+
+def _write_lists(text: str) -> None:
+    LISTS.parent.mkdir(parents=True)
+    LISTS.write_text(text, encoding="utf-8")
+    _commit_all()
+
+
+@pytest.mark.parametrize(
+    "topic, filed",
+    [
+        (
+            "Database",
+            'UNSCRAPABLE_QUEUE: list = []\nNON_PYTHON_PROBLEMS = [\n    (595, "c"),\n'
+            '    (7, "problem-7"),\n]\n',
+        ),
+        ("Array", f'UNSCRAPABLE_QUEUE: list = [\n    (7, "problem-7"),\n]\n{OTHERS}'),
+    ],
+)
+def test_a_manifest_files_a_problem_it_cannot_build_once(
+    run: Run, monkeypatch: pytest.MonkeyPatch, topic: str, filed: str
+) -> None:
+    premium = {
+        "questionFrontendId": "7",
+        "titleSlug": "problem-7",
+        "isPaidOnly": True,
+        "topicTags": [{"name": topic}],
+    }
+    monkeypatch.setattr(batch, "LeetCodeScraper", LeetCodeScraper)
+    monkeypatch.setattr(LeetCodeScraper, "get_problem_by_number", lambda _self, _number: premium)
+    _offer(monkeypatch, 7)
+    _write_lists(f"{HANDLED}UNSCRAPABLE_QUEUE: list = []\n{OTHERS}")
+    run("claim")
+
+    run("manifest", 1)
+    run("manifest", 2)
+
+    assert LISTS.read_text(encoding="utf-8") == f"{HANDLED}{filed}"
 
 
 def _track(*paths: Path) -> None:
@@ -665,17 +708,40 @@ def test_a_summary_leaves_lost_attempts_out_of_the_first_pass_rate(
         "problems passed: 2, skipped: 1",
         "attempts failed: 1, lost: 1",
         "problems per hour: 4.0",
+        "mean subagent seconds: 600",
+        "mean attempts in flight: 1.0",
         "first-pass rate: 67% (2 of 3)",
     ]
     run("claim", "--resume")
-    assert "4.0 (resumed, not comparable: idle time counts)" in run("summary")
+    note = "(resumed, not comparable: idle time counts)"
+    resumed = run("summary").splitlines()
+    assert f"problems per hour: 4.0 {note}" in resumed
+    assert f"mean subagent seconds: 600 {note}" in resumed
+    assert f"mean attempts in flight: 1.0 {note}" in resumed
 
 
 def test_a_summary_of_a_fresh_batch_has_no_rates(run: Run) -> None:
     _start(run)
     _spawn(run, 7)
 
-    assert run("summary").count("n/a") == 2
+    assert run("summary").count("n/a") == 4
+
+
+def test_a_summary_counts_the_attempts_that_overlap(
+    run: Run, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _start(run, 2)
+    monkeypatch.setattr("time.time", lambda: 1_000_000)
+    tokens = _tokens(run("spawn", 7, 8))
+    for number, token, end in ((7, tokens[0], 100), (8, tokens[1], 300)):
+        monkeypatch.setattr("time.time", lambda end=end: 1_000_000 + end)
+        _write(number)
+        _finish(run, token, "PASS")
+
+    printed = run("summary").splitlines()
+
+    assert "mean subagent seconds: 200" in printed
+    assert "mean attempts in flight: 1.3" in printed
 
 
 def test_a_summary_lists_the_attempts_as_tsv(run: Run, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -1228,3 +1294,129 @@ def test_the_batch_and_the_catalog_count_problems_in_the_same_files() -> None:
     script = Path(batch.__file__).parents[1] / "gen_catalog.py"
 
     assert set(batch.COUNT_FILES) == set(runpy.run_path(str(script))["COUNT_FILES"])
+
+
+@pytest.mark.parametrize(
+    "solution, code",
+    [
+        ("def run(n: int) -> int:\n    return 0\n", "unused-function-parameter"),
+        ("out: list[int] = []\nout.append(1)\nout.append(2)\n", "repeated-append"),
+    ],
+)
+def test_a_pass_refuses_what_sonar_flags(run: Run, solution: str, code: str) -> None:
+    _start(run)
+    token = _spawn(run, 7)
+    _write(7, solution)
+
+    with pytest.raises(SystemExit, match=code) as refused:
+        _finish(run, token, "PASS")
+
+    assert str(refused.value).endswith(
+        "Fix the file, rerun its tests with "
+        "`bake p-test -p problem_7 > .scratch/batch/problem_7_test.log 2>&1`, "
+        "and once they pass, log PASS again"
+    )
+
+
+def test_a_pass_leaves_regex_classes_to_sonar_cloud(run: Run) -> None:
+    _start(run)
+    token = _spawn(run, 7)
+    _write(7, 'import re\n\nre.findall("[0-9]+", "a1")\n')
+
+    assert _finish(run, token, "PASS") == f"{token} PASS\n"
+
+
+TAGS = Path("src/leetcode_py/cli/resources/leetcode/json/tags.json5")
+NO_TAGS = "{\n    demo: [\n    ],\n}\n"
+
+
+def _pass_premium(run: Run, monkeypatch: pytest.MonkeyPatch, lists: str) -> None:
+    pick = {"problem_number": 7, "problem_name": "problem-7", "tag_name": "demo"}
+    monkeypatch.setattr(
+        batch, "get_next_problems", lambda _count: [pick | {"source": "unscrapable"}]
+    )
+    TAGS.write_text(NO_TAGS, encoding="utf-8")
+    Path("bakefile.py").write_text('    problem: str = "old"\n', encoding="utf-8")
+    _write_lists(lists)
+    _start(run)
+    token = _spawn(run, 7)
+    _write(7)
+    _finish(run, token, "PASS")
+
+
+@pytest.mark.parametrize(
+    "queue, left",
+    [
+        ('[\n    (7, "problem-7"),\n    (77, "b"),\n]', '[\n    (77, "b"),\n]'),
+        ('[(7, "problem-7")]', "[]"),
+        ('[(7, "problem-7"), (77, "b")]', '[(77, "b")]'),
+    ],
+)
+def test_a_register_records_the_passed_problems(
+    run: Run, monkeypatch: pytest.MonkeyPatch, queue: str, left: str
+) -> None:
+    _pass_premium(run, monkeypatch, f"{HANDLED}UNSCRAPABLE_QUEUE: list = {queue}\n{OTHERS}")
+
+    assert "moved 1 " in run("register")
+    assert "moved 0 " in run("register")
+
+    assert '"problem_7"' in TAGS.read_text(encoding="utf-8")
+    assert Path("bakefile.py").read_text(encoding="utf-8") == '    problem: str = "problem_7"\n'
+    assert LISTS.read_text(encoding="utf-8") == f"{MOVED}UNSCRAPABLE_QUEUE: list = {left}\n{OTHERS}"
+
+
+def test_a_register_writes_nothing_when_a_premium_number_is_not_filed(
+    run: Run, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    lists = f'{HANDLED}UNSCRAPABLE_QUEUE: list = [(77, "b")]\n'
+    _pass_premium(run, monkeypatch, lists)
+
+    with pytest.raises(SystemExit, match="#7 in neither"):
+        run("register")
+
+    assert TAGS.read_text(encoding="utf-8") == NO_TAGS
+    assert Path("bakefile.py").read_text(encoding="utf-8") == '    problem: str = "old"\n'
+    assert LISTS.read_text(encoding="utf-8") == lists
+
+
+def test_a_register_makes_the_highest_number_the_default(
+    run: Run, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _offer(monkeypatch, 9, 8)
+    LISTS.parent.mkdir(parents=True)
+    LISTS.write_text(f"{HANDLED}UNSCRAPABLE_QUEUE: list = []\n", encoding="utf-8")
+    Path("bakefile.py").write_text('    problem: str = "old"\n', encoding="utf-8")
+    _commit_all()
+    _start(run, 2)
+    for number in (9, 8):
+        token = _spawn(run, number)
+        _write(number)
+        _finish(run, token, "PASS")
+
+    run("register")
+
+    assert Path("bakefile.py").read_text(encoding="utf-8") == '    problem: str = "problem_9"\n'
+
+
+@pytest.mark.parametrize(
+    "examples, printed",
+    [
+        ("all official examples included", False),
+        ("**All official examples included.**", False),
+        ("`all included`", False),
+        ("2 is not: too long", True),
+        ("all but example 3", True),
+        ("all official examples except 2", True),
+        ("all official examples included except 2", True),
+    ],
+)
+def test_the_facts_list_the_examples_left_out(run: Run, examples: str, printed: bool) -> None:
+    _start(run)
+    token = _spawn(run, 7)
+    _write(7)
+    _write_report(token, "PASS").write_text(
+        f"- status: PASS\n- examples: {examples}\n- facts: none\n", encoding="utf-8"
+    )
+    run("finish", token, "PASS")
+
+    assert run("facts").startswith("#7 example left out: ") is printed

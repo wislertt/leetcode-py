@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Sorting, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 506](https://leetcode.com/problems/relative-ranks/description/)
 

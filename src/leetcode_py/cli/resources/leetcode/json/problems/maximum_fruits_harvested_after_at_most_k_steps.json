@@ -1,0 +1,113 @@
+{
+    "problem_name": "maximum_fruits_harvested_after_at_most_k_steps",
+    "solution_class_name": "Solution",
+    "problem_number": "2106",
+    "problem_title": "Maximum Fruits Harvested After at Most K Steps",
+    "difficulty": "Hard",
+    "topics": "Array, Binary Search, Sliding Window, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Fruits are available at some positions on an infinite x-axis. You are given a 2D integer array `fruits` where <code>fruits[i] = [position<sub>i</sub>, amount<sub>i</sub>]</code> depicts <code>amount<sub>i</sub></code> fruits at the position <code>position<sub>i</sub></code>. `fruits` is already **sorted** by <code>position<sub>i</sub></code> in **ascending order**, and each <code>position<sub>i</sub></code> is **unique**.\n\nYou are also given an integer `startPos` and an integer `k`. Initially, you are at the position `startPos`. From any position, you can either walk to the **left or right**. It takes **one step** to move **one unit** on the x-axis, and you can walk **at most** `k` steps in total. For every position you reach, you harvest all the fruits at that position, and the fruits will disappear from that position.\n\nReturn *the **maximum total number** of fruits you can harvest*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/11/21/1.png)\n\n```\nInput: fruits = [[2,8],[6,3],[8,6]], startPos = 5, k = 4\nOutput: 9\nExplanation: The optimal way is to:\n- Move right to position 6 and harvest 3 fruits\n- Move right to position 8 and harvest 6 fruits\nYou moved 3 steps and harvested 3 + 6 = 9 fruits in total.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/11/21/2.png)\n\n```\nInput: fruits = [[0,9],[4,1],[5,7],[6,2],[7,4],[10,9]], startPos = 5, k = 4\nOutput: 14\nExplanation: You can move at most k = 4 steps, so you cannot reach position 0 nor 10.\nThe optimal way is to:\n- Harvest the 7 fruits at the starting position 5\n- Move left to position 4 and harvest 1 fruit\n- Move right to position 6 and harvest 2 fruits\n- Move right to position 7 and harvest 4 fruits\nYou moved 1 + 3 = 4 steps and harvested 7 + 1 + 2 + 4 = 14 fruits in total.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2021/11/21/3.png)\n\n```\nInput: fruits = [[0,3],[6,4],[8,5]], startPos = 3, k = 2\nOutput: 0\nExplanation: You can move at most k = 2 steps and cannot reach any position with fruits.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= fruits.length <= 10^5`\n- `fruits[i].length == 2`\n- <code>0 <= startPos, position<sub>i</sub> <= 2 * 10<sup>5</sup></code>\n- <code>position<sub>i-1</sub> < position<sub>i</sub></code> for any `i > 0` (**0-indexed**)\n- <code>1 <= amount<sub>i</sub> <= 10<sup>4</sup></code>\n- `0 <= k <= 2 * 10^5`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_total_fruits",
+    "helpers_run_signature": "(solution_class: type, fruits: list[list[int]], start_pos: int, k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_total_fruits(fruits, start_pos, k)",
+    "helpers_assert_name": "max_total_fruits",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_total_fruits, run_max_total_fruits\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumFruitsHarvestedAfterAtMostKSteps",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_total_fruits",
+                "signature": "(self, fruits: list[list[int]], start_pos: int, k: int) -> int",
+                "body": "        # TODO: Implement max_total_fruits\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_total_fruits",
+                "signature": "(self, fruits: list[list[int]], start_pos: int, k: int, expected: int)",
+                "parametrize": "fruits, start_pos, k, expected",
+                "body": "        result = run_max_total_fruits(Solution, fruits, start_pos, k)\n        assert_max_total_fruits(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([[2, 8], [6, 3], [8, 6]], 5, 4, 9)",
+                        "([[0, 9], [4, 1], [5, 7], [6, 2], [7, 4], [10, 9]], 5, 4, 14)",
+                        "([[0, 3], [6, 4], [8, 5]], 3, 2, 0)",
+                        "([[5, 10]], 5, 0, 10)",
+                        "([[6, 10]], 5, 0, 0)",
+                        "([[6, 10]], 5, 1, 10)",
+                        "([[0, 7]], 200000, 200000, 7)",
+                        "([[1, 5], [2, 5], [3, 5], [4, 5]], 0, 4, 20)",
+                        "([[1, 5], [2, 5], [3, 5], [4, 5]], 6, 3, 10)",
+                        "([[3, 10], [8, 1], [9, 1]], 5, 5, 10)",
+                        "([[3, 10], [8, 1], [9, 1]], 5, 7, 11)",
+                        "([[3, 10], [8, 1], [9, 1]], 5, 8, 12)",
+                        "([[2, 4], [7, 4]], 5, 6, 4)",
+                        "([[2, 4], [7, 4]], 5, 7, 8)",
+                        "([[0, 17], [6, 7], [10, 4], [17, 9], [18, 5], [21, 3], [26, 2]], 19, 18, 28)",
+                        "([[7, 2], [13, 11], [14, 2], [16, 15], [17, 15], [18, 7], [23, 1], [28, 11], [29, 7]], 29, 7, 19)",
+                        "([[5, 6], [8, 16], [13, 17], [14, 3], [22, 9], [26, 16]], 8, 5, 33)",
+                        "([[3, 14], [5, 13], [12, 19], [20, 7], [25, 3], [26, 15], [27, 16], [28, 8], [30, 3]], 1, 4, 27)",
+                        "([[8, 1], [11, 14], [12, 16], [14, 4], [15, 9], [22, 19], [27, 11], [28, 5], [30, 14]], 18, 15, 62)",
+                        "([[2, 8], [8, 13], [12, 1], [13, 4], [17, 11], [19, 18], [25, 7], [30, 14]], 13, 22, 55)"
+                    ]
+                }
+            },
+            {
+                "name": "test_max_total_fruits_near_limits",
+                "test_decorator": "",
+                "signature": "(self, fruits: list[list[int]], start_pos: int, k: int, expected: int)",
+                "parametrize": "fruits, start_pos, k, expected",
+                "body": "        result = run_max_total_fruits(Solution, fruits, start_pos, k)\n        assert_max_total_fruits(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([[i, 10000] for i in range(100000)], 0, 200000, 1000000000)",
+                        "([[2 * i, 10000] for i in range(100000)], 100000, 200000, 750010000)",
+                        "([[i, 1 + i % 10000] for i in range(100001, 200001)], 0, 200000, 500050000)",
+                        "([[2 * i, 1] for i in range(100000)], 200000, 0, 0)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_total_fruits, assert_max_total_fruits\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nfruits = [[2, 8], [6, 3], [8, 6]]\nstart_pos = 5\nk = 4\nexpected = 9",
+    "playground_run": "result = run_max_total_fruits(Solution, fruits, start_pos, k)\nresult",
+    "playground_assert": "assert_max_total_fruits(result, expected)"
+}

@@ -1,0 +1,107 @@
+{
+    "problem_name": "find_a_peak_element_ii",
+    "solution_class_name": "Solution",
+    "problem_number": "1901",
+    "problem_title": "Find a Peak Element II",
+    "difficulty": "Medium",
+    "topics": "Array, Binary Search, Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A **peak** element in a 2D grid is an element that is **strictly greater** than all of its **adjacent** neighbors to the left, right, top, and bottom.\n\nGiven a **0-indexed** `m x n` matrix `mat` where **no two adjacent cells are equal**, find **any** peak element `mat[i][j]` and return *the length 2 array* `[i,j]`.\n\nYou may assume that the entire matrix is surrounded by an **outer perimeter** with the value `-1` in each cell.\n\nYou must write an algorithm that runs in `O(m log(n))` or `O(n log(m))` time.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/06/08/1.png)\n\n```\nInput: mat = [[1,4],[3,2]]\nOutput: [0,1]\nExplanation: Both 3 and 4 are peak elements so [1,0] and [0,1] are both acceptable answers.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/06/07/3.png)\n\n```\nInput: mat = [[10,20,15],[21,30,14],[7,16,32]]\nOutput: [1,1]\nExplanation: Both 30 and 32 are peak elements so [1,1] and [2,2] are both acceptable answers.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `m == mat.length`\n- `n == mat[i].length`\n- `1 <= m, n <= 500`\n- `1 <= mat[i][j] <= 10^5`\n- No two adjacent cells are equal.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "find_peak_grid",
+    "helpers_run_signature": "(solution_class: type, mat: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.find_peak_grid(mat)",
+    "helpers_assert_name": "find_peak_grid",
+    "helpers_assert_signature": "(result: list[int], mat: list[list[int]], expected: list[int]) -> bool",
+    "helpers_assert_body": "    # Any peak is accepted, so check the neighbors rather than exact equality\n    assert len(result) == len(expected)\n    i, j = result\n    assert 0 <= i < len(mat) and 0 <= j < len(mat[0])\n    for x, y in ((i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1)):\n        if 0 <= x < len(mat) and 0 <= y < len(mat[0]):\n            assert mat[i][j] > mat[x][y]\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_find_peak_grid, run_find_peak_grid\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindAPeakElementII",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "find_peak_grid",
+                "signature": "(self, mat: list[list[int]]) -> list[int]",
+                "body": "        # TODO: Implement find_peak_grid\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_find_peak_grid",
+                "signature": "(self, mat: list[list[int]], expected: list[int])",
+                "parametrize": "mat, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 4], [3, 2]], [0, 1])",
+                        "([[10, 20, 15], [21, 30, 14], [7, 16, 32]], [1, 1])",
+                        "([[1]], [0, 0])",
+                        "([[100000]], [0, 0])",
+                        "([[1, 2]], [0, 1])",
+                        "([[2], [1]], [0, 0])",
+                        "([[1, 2, 3, 4, 5]], [0, 4])",
+                        "([[9], [7], [5], [3], [1]], [0, 0])",
+                        "([[1, 3, 2, 4, 1]], [0, 3])",
+                        "([[1, 2, 3], [6, 5, 4], [7, 8, 9]], [2, 2])",
+                        "([[5, 4, 3], [4, 3, 2], [3, 2, 1]], [0, 0])",
+                        "([[1, 2, 1], [2, 1, 2], [1, 2, 1]], [0, 1])",
+                        "([[25, 37, 23, 37, 19], [45, 19, 2, 43, 26], [18, 1, 37, 44, 50]], [2, 4])",
+                        "([[68, 91, 14], [42, 99, 82], [85, 87, 60]], [1, 1])",
+                        "([[91, 65, 48, 82, 73], [13, 39, 4, 34, 63], [20, 87, 6, 80, 24], [22, 2, 43, 77, 96]], [3, 4])",
+                        "([[91, 72], [50, 56], [2, 42], [76, 74], [38, 25], [46, 5]], [0, 0])"
+                    ]
+                },
+                "body": "        result = run_find_peak_grid(Solution, mat)\n        assert_find_peak_grid(result, mat, expected)"
+            },
+            {
+                "name": "test_find_peak_grid_near_limits",
+                "signature": "(self, mat: list[list[int]], expected: list[int])",
+                "parametrize": "mat, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([[i + j + 1 for j in range(500)] for i in range(500)], [499, 499], id=\"increasing\")",
+                        "pytest.param([[1000 - i - j for j in range(500)] for i in range(500)], [0, 0], id=\"decreasing\")",
+                        "pytest.param([[1 + (i + j) % 2 for j in range(500)] for i in range(500)], [0, 1], id=\"checkerboard\")",
+                        "pytest.param([[100000 - j % 2 for j in range(500)]], [0, 0], id=\"single-row\")",
+                        "pytest.param([[i + 1] for i in range(500)], [499, 0], id=\"single-column\")"
+                    ]
+                },
+                "body": "        result = run_find_peak_grid(Solution, mat)\n        assert_find_peak_grid(result, mat, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_find_peak_grid, assert_find_peak_grid\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nmat = [[10, 20, 15], [21, 30, 14], [7, 16, 32]]\nexpected = [1, 1]",
+    "playground_run": "result = run_find_peak_grid(Solution, mat)\nresult",
+    "playground_assert": "assert_find_peak_grid(result, mat, expected)"
+}

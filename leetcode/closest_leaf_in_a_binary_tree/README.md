@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Depth-First Search, Breadth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 742](https://leetcode.com/problems/closest-leaf-in-a-binary-tree/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Dynamic Programming, Greedy, Bit Manipulation, Memoization
-**Tags:**
 
 **LeetCode:** [Problem 397](https://leetcode.com/problems/integer-replacement/description/)
 

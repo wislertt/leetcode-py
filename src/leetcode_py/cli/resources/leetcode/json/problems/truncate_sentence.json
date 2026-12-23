@@ -1,0 +1,107 @@
+{
+    "problem_name": "truncate_sentence",
+    "solution_class_name": "Solution",
+    "problem_number": "1816",
+    "problem_title": "Truncate Sentence",
+    "difficulty": "Easy",
+    "topics": "Array, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A **sentence** is a list of words that are separated by a single space with no leading or trailing spaces. Each of the words consists of **only** uppercase and lowercase English letters (no punctuation).\n\n- For example, `\"Hello World\"`, `\"HELLO\"`, and `\"hello world hello world\"` are all sentences.\n\nYou are given a sentence `s` and an integer `k`. You want to **truncate** `s` such that it contains only the **first** `k` words. Return `s` after **truncating** it.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"Hello how are you Contestant\", k = 4\nOutput: \"Hello how are you\"\nExplanation: The words in s are [\"Hello\", \"how\", \"are\", \"you\", \"Contestant\"].\nThe first 4 words are [\"Hello\", \"how\", \"are\", \"you\"].\nHence, you should return \"Hello how are you\".\n```"
+            },
+            {
+                "content": "```\nInput: s = \"What is the solution to this problem\", k = 4\nOutput: \"What is the solution\"\nExplanation: The words in s are [\"What\", \"is\", \"the\", \"solution\", \"to\", \"this\", \"problem\"].\nThe first 4 words are [\"What\", \"is\", \"the\", \"solution\"].\nHence, you should return \"What is the solution\".\n```"
+            },
+            {
+                "content": "```\nInput: s = \"chopper is not a tanuki\", k = 5\nOutput: \"chopper is not a tanuki\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 500`\n- `k` is in the range `[1, the number of words in s]`.\n- `s` consist of only lowercase and uppercase English letters and spaces.\n- The words in `s` are separated by a single space.\n- There are no leading or trailing spaces.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "truncate_sentence",
+    "helpers_run_signature": "(solution_class: type, s: str, k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.truncate_sentence(s, k)",
+    "helpers_assert_name": "truncate_sentence",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_truncate_sentence, run_truncate_sentence\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "TruncateSentence",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "truncate_sentence",
+                "signature": "(self, s: str, k: int) -> str",
+                "body": "        # TODO: Implement truncate_sentence\n        return \"\""
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_truncate_sentence",
+                "signature": "(self, s: str, k: int, expected: str)",
+                "parametrize": "s, k, expected",
+                "body": "        result = run_truncate_sentence(Solution, s, k)\n        assert_truncate_sentence(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "('Hello how are you Contestant', 4, 'Hello how are you')",
+                        "('What is the solution to this problem', 4, 'What is the solution')",
+                        "('chopper is not a tanuki', 5, 'chopper is not a tanuki')",
+                        "('a', 1, 'a')",
+                        "('Hello', 1, 'Hello')",
+                        "('Hello World', 1, 'Hello')",
+                        "('Hello World', 2, 'Hello World')",
+                        "('HELLO hello HeLLo', 2, 'HELLO hello')",
+                        "('go go go go go', 3, 'go go go')",
+                        "('a b c d e f g', 6, 'a b c d e f')",
+                        "('alpha beta gamma delta', 1, 'alpha')",
+                        "('I am learning to code in Python', 5, 'I am learning to code')",
+                        "('short sentence with a longwordattheveryend', 4, 'short sentence with a')",
+                        "('zebra yak xerus wolf vole', 5, 'zebra yak xerus wolf vole')"
+                    ]
+                }
+            },
+            {
+                "name": "test_truncate_sentence_near_limits",
+                "test_decorator": "",
+                "signature": "(self, s: str, k: int, expected: str)",
+                "parametrize": "s, k, expected",
+                "body": "        result = run_truncate_sentence(Solution, s, k)\n        assert_truncate_sentence(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "('a ' * 249 + 'ab', 1, 'a')",
+                        "('a ' * 249 + 'ab', 249, 'a ' * 248 + 'a')",
+                        "('a ' * 249 + 'ab', 250, 'a ' * 249 + 'ab')",
+                        "('Z' * 500, 1, 'Z' * 500)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_truncate_sentence, assert_truncate_sentence\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'Hello how are you Contestant'\nk = 4\nexpected = 'Hello how are you'",
+    "playground_run": "result = run_truncate_sentence(Solution, s, k)\nresult",
+    "playground_assert": "assert_truncate_sentence(result, expected)"
+}

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph
-**Tags:**
 
 **LeetCode:** [Problem 1203](https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Linked List
-**Tags:**
 
 **LeetCode:** [Problem 237](https://leetcode.com/problems/delete-node-in-a-linked-list/description/)
 

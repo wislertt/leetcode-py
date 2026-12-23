@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array
-**Tags:**
 
 **LeetCode:** [Problem 915](https://leetcode.com/problems/partition-array-into-disjoint-intervals/description/)
 

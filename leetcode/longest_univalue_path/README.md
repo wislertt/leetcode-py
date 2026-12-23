@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Depth-First Search, Binary Tree, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 687](https://leetcode.com/problems/longest-univalue-path/description/)
 

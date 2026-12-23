@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Linked List, Stack, Monotonic Stack
-**Tags:**
 
 **LeetCode:** [Problem 1019](https://leetcode.com/problems/next-greater-node-in-linked-list/description/)
 

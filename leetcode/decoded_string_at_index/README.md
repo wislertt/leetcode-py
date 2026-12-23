@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Stack
-**Tags:**
 
 **LeetCode:** [Problem 880](https://leetcode.com/problems/decoded-string-at-index/description/)
 

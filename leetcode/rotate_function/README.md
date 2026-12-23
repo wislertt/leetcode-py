@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 396](https://leetcode.com/problems/rotate-function/description/)
 

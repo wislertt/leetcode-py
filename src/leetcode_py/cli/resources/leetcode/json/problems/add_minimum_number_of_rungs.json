@@ -1,0 +1,113 @@
+{
+    "problem_name": "add_minimum_number_of_rungs",
+    "solution_class_name": "Solution",
+    "problem_number": "1936",
+    "problem_title": "Add Minimum Number of Rungs",
+    "difficulty": "Medium",
+    "topics": "Array, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **strictly increasing** integer array `rungs` that represents the **height** of rungs on a ladder. You are currently on the **floor** at height `0`, and you want to reach the last rung.\n\nYou are also given an integer `dist`. You can only climb to the next highest rung if the distance between where you are currently at (the floor or on a rung) and the next rung is **at most** `dist`. You are able to insert rungs at any positive **integer** height if a rung is not already there.\n\nReturn *the **minimum** number of rungs that must be added to the ladder in order for you to climb to the last rung.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: rungs = [1,3,5,10], dist = 2\nOutput: 2\nExplanation: You currently cannot reach the last rung.\nAdd rungs at heights 7 and 8 to climb this ladder.\nThe ladder will now have rungs at [1,3,5,7,8,10].\n```"
+            },
+            {
+                "content": "```\nInput: rungs = [3,6,8,10], dist = 3\nOutput: 0\nExplanation: This ladder can be climbed without adding additional rungs.\n```"
+            },
+            {
+                "content": "```\nInput: rungs = [3,4,6,7], dist = 2\nOutput: 1\nExplanation: You currently cannot reach the first rung from the ground.\nAdd a rung at height 1 to climb this ladder.\nThe ladder will now have rungs at [1,3,4,6,7].\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= rungs.length <= 10^5`\n- `1 <= rungs[i] <= 10^9`\n- `1 <= dist <= 10^9`\n- `rungs` is **strictly increasing**.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "add_rungs",
+    "helpers_run_signature": "(solution_class: type, rungs: list[int], dist: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.add_rungs(rungs, dist)",
+    "helpers_assert_name": "add_rungs",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_add_rungs, run_add_rungs\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "AddMinimumNumberOfRungs",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "add_rungs",
+                "signature": "(self, rungs: list[int], dist: int) -> int",
+                "body": "        # TODO: Implement add_rungs\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_add_rungs",
+                "signature": "(self, rungs: list[int], dist: int, expected: int)",
+                "parametrize": "rungs, dist, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 3, 5, 10], 2, 2)",
+                        "([3, 6, 8, 10], 3, 0)",
+                        "([3, 4, 6, 7], 2, 1)",
+                        "([5], 10, 0)",
+                        "([5], 5, 0)",
+                        "([6], 5, 1)",
+                        "([5], 1, 4)",
+                        "([1], 1, 0)",
+                        "([4, 8, 12], 4, 0)",
+                        "([5, 10, 15], 4, 3)",
+                        "([1, 2, 3, 100], 10, 9)",
+                        "([1000000000], 1, 999999999)",
+                        "([1000000000], 1000000000, 0)",
+                        "([1, 1000000000], 1, 999999998)",
+                        "([15, 23, 34, 36], 1, 32)",
+                        "([2, 6, 7, 9, 20, 33, 48], 2, 19)",
+                        "([9, 10, 14, 24, 26, 58], 5, 8)",
+                        "([14, 17, 26, 29, 30, 37, 43, 46], 7, 2)",
+                        "([22, 57], 4, 13)",
+                        "([27, 36, 38, 47], 7, 5)"
+                    ]
+                },
+                "body": "        result = run_add_rungs(Solution, rungs, dist)\n        assert_add_rungs(result, expected)"
+            },
+            {
+                "name": "test_add_rungs_near_limits",
+                "signature": "(self, rungs: list[int], dist: int, expected: int)",
+                "parametrize": "rungs, dist, expected",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1, 100001)), 1, 0)",
+                        "(list(range(2, 200001, 2)), 1, 100000)",
+                        "(list(range(10000, 1000000001, 10000)), 1, 999900000)",
+                        "(list(range(10000, 1000000001, 10000)), 10000, 0)"
+                    ]
+                },
+                "body": "        result = run_add_rungs(Solution, rungs, dist)\n        assert_add_rungs(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_add_rungs, assert_add_rungs\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nrungs = [1, 3, 5, 10]\ndist = 2\nexpected = 2",
+    "playground_run": "result = run_add_rungs(Solution, rungs, dist)\nresult",
+    "playground_assert": "assert_add_rungs(result, expected)"
+}

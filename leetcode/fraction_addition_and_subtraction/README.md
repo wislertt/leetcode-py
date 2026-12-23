@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, String, Simulation, Euclidean Algorithm, Greatest Common Divisor
-**Tags:**
 
 **LeetCode:** [Problem 592](https://leetcode.com/problems/fraction-addition-and-subtraction/description/)
 

@@ -1,0 +1,106 @@
+{
+    "problem_name": "number_of_good_ways_to_split_a_string",
+    "solution_class_name": "Solution",
+    "problem_number": "1525",
+    "problem_title": "Number of Good Ways to Split a String",
+    "difficulty": "Medium",
+    "topics": "Hash Table, String, Dynamic Programming, Bit Manipulation, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a string `s`.\n\nA split is called **good** if you can split `s` into two non-empty strings <code>s<sub>left</sub></code> and <code>s<sub>right</sub></code> where their concatenation is equal to `s` (i.e., <code>s<sub>left</sub> + s<sub>right</sub> = s</code>) and the number of distinct letters in <code>s<sub>left</sub></code> and <code>s<sub>right</sub></code> is the same.\n\nReturn *the number of **good splits** you can make in `s`*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"aacaba\"\nOutput: 2\nExplanation: There are 5 ways to split \"aacaba\" and 2 of them are good.\n(\"a\", \"acaba\") Left string and right string contains 1 and 3 different letters respectively.\n(\"aa\", \"caba\") Left string and right string contains 1 and 3 different letters respectively.\n(\"aac\", \"aba\") Left string and right string contains 2 and 2 different letters respectively (good split).\n(\"aaca\", \"ba\") Left string and right string contains 2 and 2 different letters respectively (good split).\n(\"aacab\", \"a\") Left string and right string contains 3 and 1 different letters respectively.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"abcd\"\nOutput: 1\nExplanation: Split the string as follows (\"ab\", \"cd\").\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 10^5`\n- `s` consists of only lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "num_splits",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.num_splits(s)",
+    "helpers_assert_name": "num_splits",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_num_splits, run_num_splits\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfGoodWaysToSplitAString",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "num_splits",
+                "signature": "(self, s: str) -> int",
+                "body": "        # TODO: Implement num_splits\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_num_splits",
+                "signature": "(self, s: str, expected: int)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('aacaba', 2)",
+                        "('abcd', 1)",
+                        "('a', 0)",
+                        "('aa', 1)",
+                        "('ab', 1)",
+                        "('aaaaa', 4)",
+                        "('aaa', 2)",
+                        "('abc', 0)",
+                        "('abab', 1)",
+                        "('abba', 1)",
+                        "('aabbcc', 1)",
+                        "('abcabcabc', 4)",
+                        "('zzzzabc', 1)",
+                        "('abcdefghijklmnopqrstuvwxyz', 1)",
+                        "('acbadbaada', 2)",
+                        "('mississippi', 4)"
+                    ]
+                },
+                "body": "        result = run_num_splits(Solution, s)\n        assert_num_splits(result, expected)"
+            },
+            {
+                "name": "test_num_splits_near_limits",
+                "signature": "(self, s: str, expected: int)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 100000, 99999, id=\"all-a\")",
+                        "pytest.param('ab' * 50000, 99997, id=\"alternating\")",
+                        "pytest.param('a' * 50000 + 'b' * 50000, 1, id=\"two-blocks\")",
+                        "pytest.param('abcdefghijklmnopqrstuvwxyz' * 3846, 99945, id=\"alphabet-cycle\")"
+                    ]
+                },
+                "body": "        result = run_num_splits(Solution, s)\n        assert_num_splits(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_num_splits, assert_num_splits\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'aacaba'\nexpected = 2",
+    "playground_run": "result = run_num_splits(Solution, s)\nresult",
+    "playground_assert": "assert_num_splits(result, expected)"
+}

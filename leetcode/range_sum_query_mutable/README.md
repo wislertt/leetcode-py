@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Divide and Conquer, Design, Binary Indexed Tree, Segment Tree, Sqrt Decomposition
-**Tags:**
 
 **LeetCode:** [Problem 307](https://leetcode.com/problems/range-sum-query-mutable/description/)
 

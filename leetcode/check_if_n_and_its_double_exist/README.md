@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, Two Pointers, Binary Search, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1346](https://leetcode.com/problems/check-if-n-and-its-double-exist/description/)
 

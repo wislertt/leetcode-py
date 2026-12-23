@@ -1,0 +1,111 @@
+{
+    "problem_name": "maximum_number_of_ways_to_partition_an_array",
+    "solution_class_name": "Solution",
+    "problem_number": "2025",
+    "problem_title": "Maximum Number of Ways to Partition an Array",
+    "difficulty": "Hard",
+    "topics": "Array, Hash Table, Counting, Enumeration, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** integer array `nums` of length `n`. The number of ways to **partition** `nums` is the number of `pivot` indices that satisfy both conditions:\n\n- `1 <= pivot < n`\n- `nums[0] + nums[1] + ... + nums[pivot - 1] == nums[pivot] + nums[pivot + 1] + ... + nums[n - 1]`\n\nYou are also given an integer `k`. You can choose to change the value of **one** element of `nums` to `k`, or to leave the array **unchanged**.\n\nReturn *the **maximum** possible number of ways to **partition*** `nums` *to satisfy both conditions after changing **at most** one element*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [2,-1,2], k = 3\nOutput: 1\nExplanation: One optimal approach is to change nums[0] to k. The array becomes [3,-1,2].\nThere is one way to partition the array:\n- For pivot = 2, we have the partition [3,-1 | 2]: 3 + -1 == 2.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [0,0,0], k = 1\nOutput: 2\nExplanation: The optimal approach is to leave the array unchanged.\nThere are two ways to partition the array:\n- For pivot = 1, we have the partition [0 | 0,0]: 0 == 0 + 0.\n- For pivot = 2, we have the partition [0,0 | 0]: 0 + 0 == 0.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [22,4,-25,-20,-15,15,-16,7,19,-10,0,-13,-14], k = -33\nOutput: 4\nExplanation: One optimal approach is to change nums[2] to k. The array becomes [22,4,-33,-20,-15,15,-16,7,19,-10,0,-13,-14].\nThere are four ways to partition the array.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == nums.length`\n- <code>2 <= n <= 10<sup>5</sup></code>\n- <code>-10<sup>5</sup> <= k, nums[i] <= 10<sup>5</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "ways_to_partition",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.ways_to_partition(nums, k)",
+    "helpers_assert_name": "ways_to_partition",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_ways_to_partition, run_ways_to_partition\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumNumberOfWaysToPartitionAnArray",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "ways_to_partition",
+                "signature": "(self, nums: list[int], k: int) -> int",
+                "body": "        # TODO: Implement ways_to_partition\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_ways_to_partition",
+                "signature": "(self, nums: list[int], k: int, expected: int)",
+                "parametrize": "nums, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, -1, 2], 3, 1)",
+                        "([0, 0, 0], 1, 2)",
+                        "([22, 4, -25, -20, -15, 15, -16, 7, 19, -10, 0, -13, -14], -33, 4)",
+                        "([1, 1], 0, 1)",
+                        "([1, 2], 3, 0)",
+                        "([5, -5], 5, 1)",
+                        "([-100000, 100000], -100000, 1)",
+                        "([1, 2, 3, 4, 5], 0, 0)",
+                        "([0, 0, 0, 7, 0, 0], 0, 5)",
+                        "([3, 3, 3, 3], 3, 1)",
+                        "([1, -1, 1, -1, 1, -1], 1, 3)",
+                        "([-3, -2, -1, 1, 2, 3], 6, 0)",
+                        "([1, -1, 1, 0, -1], 1, 3)",
+                        "([-2, 0, 1, 2, -1, -2, 1, 1], -2, 2)",
+                        "([-2, -2, -1, 1, -2, 1, -2, 2, -2, 2, 2], -2, 1)",
+                        "([3, -2, 3, -2, -3, 2, -2, 3, 3, 2, 0, 0, -1, 1, -3, 1], -3, 3)"
+                    ]
+                },
+                "body": "        result = run_ways_to_partition(Solution, nums, k)\n        assert_ways_to_partition(result, expected)"
+            },
+            {
+                "name": "test_ways_to_partition_near_limits",
+                "test_decorator": "",
+                "signature": "(self, nums: list[int], k: int, expected: int)",
+                "parametrize": "nums, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([0] * 100000, 0, 99999)",
+                        "([0] * 100000, 100000, 99999)",
+                        "([100000] * 100000, -100000, 2)",
+                        "([-100000] * 100000, 100000, 2)",
+                        "([1, -1] * 50000, 0, 49999)",
+                        "([0] * 50000 + [100000] + [0] * 49999, 0, 99999)"
+                    ]
+                },
+                "body": "        result = run_ways_to_partition(Solution, nums, k)\n        assert_ways_to_partition(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_ways_to_partition, assert_ways_to_partition\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [2, -1, 2]\nk = 3\nexpected = 1",
+    "playground_run": "result = run_ways_to_partition(Solution, nums, k)\nresult",
+    "playground_assert": "assert_ways_to_partition(result, expected)"
+}

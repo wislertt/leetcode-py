@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Two Pointers, String, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 524](https://leetcode.com/problems/longest-word-in-dictionary-through-deleting/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Binary Indexed Tree, Segment Tree, Queue, Ordered Set, Sliding Window, Monotonic Queue, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 683](https://leetcode.com/problems/k-empty-slots/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 688](https://leetcode.com/problems/knight-probability-in-chessboard/description/)
 

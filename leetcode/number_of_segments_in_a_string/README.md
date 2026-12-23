@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 434](https://leetcode.com/problems/number-of-segments-in-a-string/description/)
 

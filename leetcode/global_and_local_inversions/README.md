@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math
-**Tags:**
 
 **LeetCode:** [Problem 775](https://leetcode.com/problems/global-and-local-inversions/description/)
 

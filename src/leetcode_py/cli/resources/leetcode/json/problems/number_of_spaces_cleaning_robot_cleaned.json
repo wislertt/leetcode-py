@@ -1,0 +1,109 @@
+{
+    "problem_name": "number_of_spaces_cleaning_robot_cleaned",
+    "solution_class_name": "Solution",
+    "problem_number": "2061",
+    "problem_title": "Number of Spaces Cleaning Robot Cleaned",
+    "difficulty": "Medium",
+    "topics": "Array, Matrix, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A room is represented by a **0-indexed** 2D binary matrix `room` where a `0` represents an **empty** space and a `1` represents a space with an **object**. The top left corner of the room will be empty in all test cases.\n\nA cleaning robot starts at the top left corner of the room and is facing right. The robot will continue heading straight until it reaches the edge of the room or it hits an object, after which it will turn 90 degrees **clockwise** and repeat this process. The starting space and all spaces that the robot visits are **cleaned** by it.\n\nReturn *the number of **clean** spaces in the room if the robot runs indefinitely.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/2000-2099/2061.Number%20of%20Spaces%20Cleaning%20Robot%20Cleaned/images/image-20211101204703-1.png)\n\n```\nInput: room = [[0,0,0],[1,1,0],[0,0,0]]\nOutput: 7\nExplanation:\n1. The robot cleans the spaces at (0, 0), (0, 1), and (0, 2).\n2. The robot is at the edge of the room, so it turns 90 degrees clockwise and now faces down.\n3. The robot cleans the spaces at (1, 2), and (2, 2).\n4. The robot is at the edge of the room, so it turns 90 degrees clockwise and now faces left.\n5. The robot cleans the spaces at (2, 1), and (2, 0).\n6. The robot has cleaned all 7 empty spaces, so return 7.\n```"
+            },
+            {
+                "content": "![Example 2](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/2000-2099/2061.Number%20of%20Spaces%20Cleaning%20Robot%20Cleaned/images/image-20211101204736-2.png)\n\n```\nInput: room = [[0,1,0],[1,0,0],[0,0,0]]\nOutput: 1\nExplanation:\n1. The robot cleans the space at (0, 0).\n2. The robot hits an object, so it turns 90 degrees clockwise and now faces down.\n3. The robot hits an object, so it turns 90 degrees clockwise and now faces left.\n4. The robot is at the edge of the room, so it turns 90 degrees clockwise and now faces up.\n5. The robot is at the edge of the room, so it turns 90 degrees clockwise and now faces right.\n6. The robot is back at its starting position.\n7. The robot has cleaned 1 space, so return 1.\n```"
+            },
+            {
+                "content": "```\nInput: room = [[0,0,0],[0,0,0],[0,0,0]]\nOutput: 8\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `m == room.length`\n- `n == room[r].length`\n- `1 <= m, n <= 300`\n- `room[r][c]` is either `0` or `1`.\n- `room[0][0] == 0`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "number_of_clean_rooms",
+    "helpers_run_signature": "(solution_class: type, room: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.number_of_clean_rooms(room)",
+    "helpers_assert_name": "number_of_clean_rooms",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_number_of_clean_rooms, run_number_of_clean_rooms\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfSpacesCleaningRobotCleaned",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "number_of_clean_rooms",
+                "signature": "(self, room: list[list[int]]) -> int",
+                "body": "        # TODO: Implement number_of_clean_rooms\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_number_of_clean_rooms",
+                "signature": "(self, room: list[list[int]], expected: int)",
+                "parametrize": "room, expected",
+                "test_cases": {
+                    "list": [
+                        "([[0, 0, 0], [1, 1, 0], [0, 0, 0]], 7)",
+                        "([[0, 1, 0], [1, 0, 0], [0, 0, 0]], 1)",
+                        "([[0, 0, 0], [0, 0, 0], [0, 0, 0]], 8)",
+                        "([[0]], 1)",
+                        "([[0, 0, 0, 0, 0]], 5)",
+                        "([[0], [0], [0], [0]], 4)",
+                        "([[0, 0, 1, 0, 0]], 2)",
+                        "([[0], [1], [0]], 1)",
+                        "([[0, 0], [0, 0]], 4)",
+                        "([[0, 1], [0, 0]], 2)",
+                        "([[0, 0, 1, 1], [0, 0, 0, 0], [0, 1, 0, 0]], 4)",
+                        "([[0, 0, 1, 0], [0, 0, 1, 1], [0, 0, 0, 1], [0, 0, 0, 0]], 8)",
+                        "([[0, 0, 0, 0, 1], [0, 0, 0, 0, 0], [1, 0, 0, 0, 0], [1, 0, 0, 1, 1], [1, 0, 1, 0, 0]], 9)",
+                        "([[0, 0, 0, 0, 0], [0, 0, 1, 0, 0], [1, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], 19)"
+                    ]
+                },
+                "body": "        result = run_number_of_clean_rooms(Solution, room)\n        assert_number_of_clean_rooms(result, expected)"
+            },
+            {
+                "name": "test_number_of_clean_rooms_near_limits",
+                "test_decorator": "",
+                "signature": "(self, room: list[list[int]], expected: int)",
+                "parametrize": "room, expected",
+                "test_cases": {
+                    "list": [
+                        "([[0] * 300 for _ in range(300)], 1196)",
+                        "([[0] * 300], 300)",
+                        "([[0] for _ in range(300)], 300)",
+                        "([[0] * 300] + [[1] * 300 for _ in range(299)], 300)",
+                        "([[0] + [1] * 299 for _ in range(300)], 300)",
+                        "([[int(r % 2 == 1 and c % 2 == 1) for c in range(300)] for r in range(300)], 300)"
+                    ]
+                },
+                "body": "        result = run_number_of_clean_rooms(Solution, room)\n        assert_number_of_clean_rooms(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_number_of_clean_rooms, assert_number_of_clean_rooms\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nroom = [[0, 0, 0], [1, 1, 0], [0, 0, 0]]\nexpected = 7",
+    "playground_run": "result = run_number_of_clean_rooms(Solution, room)\nresult",
+    "playground_assert": "assert_number_of_clean_rooms(result, expected)"
+}

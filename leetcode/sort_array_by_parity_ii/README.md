@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Two Pointers, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 922](https://leetcode.com/problems/sort-array-by-parity-ii/description/)
 

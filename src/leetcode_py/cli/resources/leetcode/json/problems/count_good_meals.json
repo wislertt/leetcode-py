@@ -1,0 +1,107 @@
+{
+    "problem_name": "count_good_meals",
+    "solution_class_name": "Solution",
+    "problem_number": "1711",
+    "problem_title": "Count Good Meals",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A **good meal** is a meal that contains **exactly two different food items** with a sum of deliciousness equal to a power of two.\n\nYou can pick **any** two different foods to make a good meal.\n\nGiven an array of integers `deliciousness` where `deliciousness[i]` is the deliciousness of the i<sup>th</sup> item of food, return *the number of different **good meals** you can make from this list modulo* 10<sup>9</sup> + 7.\n\nNote that items with different indices are considered different even if they have the same deliciousness value.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: deliciousness = [1,3,5,7,9]\nOutput: 4\nExplanation: The good meals are (1,3), (1,7), (3,5) and, (7,9).\nTheir respective sums are 4, 8, 8, and 16, all of which are powers of 2.\n```"
+            },
+            {
+                "content": "```\nInput: deliciousness = [1,1,1,3,3,3,7]\nOutput: 15\nExplanation: The good meals are (1,1) with 3 ways, (1,3) with 9 ways, and (1,7) with 3 ways.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= deliciousness.length <= 10<sup>5</sup></code>\n- <code>0 <= deliciousness[i] <= 2<sup>20</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_pairs",
+    "helpers_run_signature": "(solution_class: type, deliciousness: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_pairs(deliciousness)",
+    "helpers_assert_name": "count_pairs",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_pairs, run_count_pairs\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CountGoodMeals",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_pairs",
+                "signature": "(self, deliciousness: list[int]) -> int",
+                "body": "        # TODO: Implement count_pairs\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_pairs",
+                "signature": "(self, deliciousness: list[int], expected: int)",
+                "parametrize": "deliciousness, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 3, 5, 7, 9], 4)",
+                        "([1, 1, 1, 3, 3, 3, 7], 15)",
+                        "([1], 0)",
+                        "([0], 0)",
+                        "([0, 0], 0)",
+                        "([0, 1], 1)",
+                        "([1, 1], 1)",
+                        "([2, 2, 2, 2], 6)",
+                        "([3, 3, 3], 0)",
+                        "([0, 1, 2, 4, 8, 16], 5)",
+                        "([1048576, 1048576], 1)",
+                        "([0, 1048576], 1)",
+                        "([1, 1048575, 1048576, 0], 3)",
+                        "([149, 107, 1, 63, 0, 1, 6867, 1325, 5611, 2581, 39, 89, 46, 18, 12, 20, 22, 234], 12)",
+                        "([7, 4, 8, 1, 3, 4, 8, 5, 6, 8, 6, 6, 2, 7, 5, 5, 2, 6, 2, 8], 28)",
+                        "([53, 34, 63, 47, 49, 23, 61, 26, 49, 12, 32, 11, 6, 48, 28, 0, 9, 43, 21, 0, 27, 64, 35, 56, 57, 44, 4, 10, 5, 0, 27, 2, 4, 43, 62, 7, 20, 35, 55, 38, 57, 13, 6, 2, 56, 58, 20, 48, 36, 12, 31, 25, 36, 44, 32, 64, 26, 41, 49, 57], 75)"
+                    ]
+                },
+                "body": "        result = run_count_pairs(Solution, deliciousness)\n        assert_count_pairs(result, expected)"
+            },
+            {
+                "name": "test_count_pairs_near_limits",
+                "signature": "(self, deliciousness: list[int], expected: int)",
+                "parametrize": "deliciousness, expected",
+                "test_cases": {
+                    "list": [
+                        "([0] * 100000, 0)",
+                        "([1] * 100000, 999949972)",
+                        "([1048576] * 100000, 999949972)",
+                        "([0, 1048576] * 50000, 749974979)",
+                        "(list(range(100000)), 99999)"
+                    ]
+                },
+                "body": "        result = run_count_pairs(Solution, deliciousness)\n        assert_count_pairs(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_pairs, assert_count_pairs\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ndeliciousness = [1, 3, 5, 7, 9]\nexpected = 4",
+    "playground_run": "result = run_count_pairs(Solution, deliciousness)\nresult",
+    "playground_assert": "assert_count_pairs(result, expected)"
+}

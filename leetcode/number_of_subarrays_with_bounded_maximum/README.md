@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Two Pointers
-**Tags:**
 
 **LeetCode:** [Problem 795](https://leetcode.com/problems/number-of-subarrays-with-bounded-maximum/description/)
 

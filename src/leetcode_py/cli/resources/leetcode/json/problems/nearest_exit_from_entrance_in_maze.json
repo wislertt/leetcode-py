@@ -1,0 +1,109 @@
+{
+    "problem_name": "nearest_exit_from_entrance_in_maze",
+    "solution_class_name": "Solution",
+    "problem_number": "1926",
+    "problem_title": "Nearest Exit from Entrance in Maze",
+    "difficulty": "Medium",
+    "topics": "Array, Breadth-First Search, Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an `m x n` matrix `maze` (**0-indexed**) with empty cells (represented as `'.'`) and walls (represented as `'+'`). You are also given the `entrance` of the maze, where <code>entrance = [entrance<sub>row</sub>, entrance<sub>col</sub>]</code> denotes the row and column of the cell you are initially standing at.\n\nIn one step, you can move one cell **up**, **down**, **left**, or **right**. You cannot step into a cell with a wall, and you cannot step outside the maze. Your goal is to find the **nearest exit** from the `entrance`. An **exit** is defined as an **empty cell** that is at the **border** of the `maze`. The `entrance` **does not count** as an exit.\n\nReturn *the **number of steps** in the shortest path from the* `entrance` *to the nearest exit, or* `-1` *if no such path exists*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/06/04/nearest1-grid.jpg)\n\n```\nInput: maze = [[\"+\",\"+\",\".\",\"+\"],[\".\",\".\",\".\",\"+\"],[\"+\",\"+\",\"+\",\".\"]], entrance = [1,2]\nOutput: 1\nExplanation: There are 3 exits in this maze at [1,0], [0,2], and [2,3].\nInitially, you are at the entrance cell [1,2].\n- You can reach [1,0] by moving 2 steps left.\n- You can reach [0,2] by moving 1 step up.\nIt is impossible to reach [2,3] from the entrance.\nThus, the nearest exit is [0,2], which is 1 step away.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/06/04/nearesr2-grid.jpg)\n\n```\nInput: maze = [[\"+\",\"+\",\"+\"],[\".\",\".\",\".\"],[\"+\",\"+\",\"+\"]], entrance = [1,0]\nOutput: 2\nExplanation: There is 1 exit in this maze at [1,2].\n[1,0] does not count as an exit since it is the entrance cell.\nInitially, you are at the entrance cell [1,0].\n- You can reach [1,2] by moving 2 steps right.\nThus, the nearest exit is [1,2], which is 2 steps away.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2021/06/04/nearest3-grid.jpg)\n\n```\nInput: maze = [[\".\",\"+\"]], entrance = [0,0]\nOutput: -1\nExplanation: There are no exits in this maze.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `maze.length == m`\n- `maze[i].length == n`\n- `1 <= m, n <= 100`\n- `maze[i][j]` is either `'.'` or `'+'`.\n- `entrance.length == 2`\n- <code>0 <= entrance<sub>row</sub> < m</code>\n- <code>0 <= entrance<sub>col</sub> < n</code>\n- `entrance` will always be an empty cell.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "nearest_exit",
+    "helpers_run_signature": "(solution_class: type, maze: list[list[str]], entrance: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.nearest_exit(maze, entrance)",
+    "helpers_assert_name": "nearest_exit",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_nearest_exit, run_nearest_exit\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NearestExitFromEntranceInMaze",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "nearest_exit",
+                "signature": "(self, maze: list[list[str]], entrance: list[int]) -> int",
+                "body": "        # TODO: Implement nearest_exit\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_nearest_exit",
+                "signature": "(self, maze: list[list[str]], entrance: list[int], expected: int)",
+                "parametrize": "maze, entrance, expected",
+                "test_cases": {
+                    "list": [
+                        "([['+', '+', '.', '+'], ['.', '.', '.', '+'], ['+', '+', '+', '.']], [1, 2], 1)",
+                        "([['+', '+', '+'], ['.', '.', '.'], ['+', '+', '+']], [1, 0], 2)",
+                        "([['.', '+']], [0, 0], -1)",
+                        "([['.']], [0, 0], -1)",
+                        "([['.', '.']], [0, 0], 1)",
+                        "([['.'], ['.'], ['.']], [1, 0], 1)",
+                        "([['+', '+', '+'], ['+', '.', '+'], ['+', '+', '+']], [1, 1], -1)",
+                        "([['+', '.', '+'], ['+', '.', '+'], ['+', '+', '+']], [1, 1], 1)",
+                        "([['.', '.', '.'], ['.', '.', '.'], ['.', '.', '.']], [1, 1], 1)",
+                        "([['+', '+', '+', '+', '+'], ['+', '.', '.', '.', '+'], ['+', '.', '+', '.', '+'], ['+', '.', '.', '.', '+'], ['+', '+', '+', '.', '+']], [1, 1], 5)",
+                        "([['+', '+', '+', '+', '+', '+', '+'], ['+', '.', '.', '.', '.', '.', '+'], ['+', '+', '+', '+', '+', '.', '+'], ['+', '.', '.', '.', '.', '.', '+'], ['+', '.', '+', '+', '+', '+', '+']], [1, 1], 11)",
+                        "([['+', '.', '+', '+', '+'], ['+', '.', '+', '.', '+'], ['+', '.', '.', '.', '+'], ['+', '+', '+', '+', '+']], [0, 1], -1)",
+                        "([['.', '.', '.', '.', '.'], ['.', '.', '.', '.', '.'], ['.', '.', '.', '+', '+'], ['+', '+', '.', '.', '+'], ['.', '.', '.', '.', '+']], [3, 3], 1)",
+                        "([['.', '.', '.', '.', '+'], ['+', '+', '.', '.', '.'], ['.', '.', '.', '+', '+'], ['+', '+', '.', '.', '+'], ['+', '+', '.', '.', '.']], [4, 3], 1)",
+                        "([['.', '.', '+', '+'], ['+', '+', '+', '+'], ['+', '.', '.', '+'], ['.', '.', '.', '.'], ['.', '+', '.', '.']], [4, 0], 1)",
+                        "([['.', '.', '+'], ['.', '.', '.'], ['.', '.', '.']], [2, 0], 1)"
+                    ]
+                },
+                "body": "        result = run_nearest_exit(Solution, maze, entrance)\n        assert_nearest_exit(result, expected)"
+            },
+            {
+                "name": "test_nearest_exit_near_limits",
+                "signature": "(self, maze: list[list[str]], entrance: list[int], expected: int)",
+                "parametrize": "maze, entrance, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([['.'] * 100 for _ in range(100)], [50, 50], 49, id=\"all-open\")",
+                        "pytest.param([['+'] * 100] * 50 + [['.'] * 100] + [['+'] * 100] * 49, [50, 0], 99, id=\"long-corridor\")",
+                        "pytest.param([['+'] * 100] * 50 + [['.'] * 99 + ['+']] + [['+'] * 100] * 49, [50, 0], -1, id=\"blocked-corridor\")",
+                        "pytest.param([['+'] * 100] + [['+'] + ['.'] * 98 + ['+'] if r % 2 else ['+'] * (98 if r % 4 == 2 else 1) + ['.'] + ['+'] * (1 if r % 4 == 2 else 98) for r in range(1, 98)] + [['+'] + ['.'] + ['+'] * 98] * 2, [1, 1], 4754, id=\"serpentine\")"
+                    ]
+                },
+                "body": "        result = run_nearest_exit(Solution, maze, entrance)\n        assert_nearest_exit(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_nearest_exit, assert_nearest_exit\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nmaze = [['+', '+', '.', '+'], ['.', '.', '.', '+'], ['+', '+', '+', '.']]\nentrance = [1, 2]\nexpected = 1",
+    "playground_run": "result = run_nearest_exit(Solution, maze, entrance)\nresult",
+    "playground_assert": "assert_nearest_exit(result, expected)"
+}

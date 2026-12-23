@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Depth-First Search, Graph Theory, Biconnected Component, Bridge (Graph)
-**Tags:**
 
 **LeetCode:** [Problem 1192](https://leetcode.com/problems/critical-connections-in-a-network/description/)
 

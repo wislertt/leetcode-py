@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 1191](https://leetcode.com/problems/k-concatenation-maximum-sum/description/)
 

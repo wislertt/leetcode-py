@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1333](https://leetcode.com/problems/filter-restaurants-by-vegan-friendly-price-and-distance/description/)
 

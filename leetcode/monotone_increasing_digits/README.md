@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 738](https://leetcode.com/problems/monotone-increasing-digits/description/)
 

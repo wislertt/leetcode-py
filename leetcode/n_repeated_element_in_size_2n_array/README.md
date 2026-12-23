@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table
-**Tags:**
 
 **LeetCode:** [Problem 961](https://leetcode.com/problems/n-repeated-element-in-size-2n-array/description/)
 

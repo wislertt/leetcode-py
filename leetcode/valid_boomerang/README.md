@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Math, Geometry
-**Tags:**
 
 **LeetCode:** [Problem 1037](https://leetcode.com/problems/valid-boomerang/description/)
 

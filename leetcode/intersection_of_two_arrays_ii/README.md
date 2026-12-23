@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, Two Pointers, Binary Search, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 350](https://leetcode.com/problems/intersection-of-two-arrays-ii/description/)
 

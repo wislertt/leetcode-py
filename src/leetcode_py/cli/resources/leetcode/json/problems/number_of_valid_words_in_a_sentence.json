@@ -1,0 +1,111 @@
+{
+    "problem_name": "number_of_valid_words_in_a_sentence",
+    "solution_class_name": "Solution",
+    "problem_number": "2047",
+    "problem_title": "Number of Valid Words in a Sentence",
+    "difficulty": "Easy",
+    "topics": "String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A sentence consists of lowercase letters (`'a'` to `'z'`), digits (`'0'` to `'9'`), hyphens (`'-'`), punctuation marks (`'!'`, `'.'`, and `','`), and spaces (`' '`) only. Each sentence can be broken down into **one or more tokens** separated by one or more spaces `' '`.\n\nA token is a valid word if **all three** of the following are true:\n\n- It only contains lowercase letters, hyphens, and/or punctuation (**no** digits).\n- There is **at most one** hyphen `'-'`. If present, it **must** be surrounded by lowercase characters (`\"a-b\"` is valid, but `\"-ab\"` and `\"ab-\"` are not valid).\n- There is **at most one** punctuation mark. If present, it **must** be at the **end** of the token (`\"ab,\"`, `\"cd!\"`, and `\".\"` are valid, but `\"a!b\"` and `\"c.,\"` are not valid).\n\nExamples of valid words include `\"a-b.\"`, `\"afad\"`, `\"ba-c\"`, `\"a!\"`, and `\"!\"`.\n\nGiven a string `sentence`, return *the **number** of valid words in* `sentence`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: sentence = \"cat and  dog\"\nOutput: 3\nExplanation: The valid words in the sentence are \"cat\", \"and\", and \"dog\".\n```"
+            },
+            {
+                "content": "```\nInput: sentence = \"!this  1-s b8d!\"\nOutput: 0\nExplanation: There are no valid words in the sentence.\n\"!this\" is invalid because it starts with a punctuation mark.\n\"1-s\" and \"b8d\" are invalid because they contain digits.\n```"
+            },
+            {
+                "content": "```\nInput: sentence = \"alice and  bob are playing stone-game10\"\nOutput: 5\nExplanation: The valid words in the sentence are \"alice\", \"and\", \"bob\", \"are\", and \"playing\".\n\"stone-game10\" is invalid because it contains digits.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= sentence.length <= 1000`\n- `sentence` only contains lowercase English letters, digits, `' '`, `'-'`, `'!'`, `'.'`, and `','`.\n- There will be at least `1` token.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_valid_words",
+    "helpers_run_signature": "(solution_class: type, sentence: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_valid_words(sentence)",
+    "helpers_assert_name": "count_valid_words",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_valid_words, run_count_valid_words\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfValidWordsInASentence",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_valid_words",
+                "signature": "(self, sentence: str) -> int",
+                "body": "        # TODO: Implement count_valid_words\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_valid_words",
+                "signature": "(self, sentence: str, expected: int)",
+                "parametrize": "sentence, expected",
+                "test_cases": {
+                    "list": [
+                        "('cat and  dog', 3)",
+                        "('!this  1-s b8d!', 0)",
+                        "('alice and  bob are playing stone-game10', 5)",
+                        "('a', 1)",
+                        "('1', 0)",
+                        "('!', 1)",
+                        "('-', 0)",
+                        "('a-b. afad ba-c a! !', 5)",
+                        "('-ab ab- a-b-c a!b c.,', 0)",
+                        "('a-, a-! -a. ,a', 0)",
+                        "('ab, cd! . ,', 4)",
+                        "('   lead and trail   ', 3)",
+                        "('dog dog dog', 3)",
+                        "('a-b, a--b a1-b !!', 1)",
+                        "('b!b a! 11 a 1b ! a.. !', 4)",
+                        "('- .! ! !!b ! b. b!. .,', 3)",
+                        "('a! a 11! b, - .-, , .-', 4)",
+                        "('ba -., !a ,! a.a !! ! 1b', 2)"
+                    ]
+                },
+                "body": "        result = run_count_valid_words(Solution, sentence)\n        assert_count_valid_words(result, expected)"
+            },
+            {
+                "name": "test_count_valid_words_near_limits",
+                "signature": "(self, sentence: str, expected: int)",
+                "parametrize": "sentence, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a ' * 500, 500, id='many-words')",
+                        "pytest.param('a' * 1000, 1, id='one-long-word')",
+                        "pytest.param('a-' * 500, 0, id='many-hyphens')",
+                        "pytest.param(' ' * 999 + '.', 1, id='leading-spaces')"
+                    ]
+                },
+                "body": "        result = run_count_valid_words(Solution, sentence)\n        assert_count_valid_words(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_valid_words, assert_count_valid_words\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nsentence = 'cat and  dog'\nexpected = 3",
+    "playground_run": "result = run_count_valid_words(Solution, sentence)\nresult",
+    "playground_assert": "assert_count_valid_words(result, expected)"
+}

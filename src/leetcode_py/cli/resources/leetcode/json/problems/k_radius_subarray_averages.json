@@ -1,0 +1,108 @@
+{
+    "problem_name": "k_radius_subarray_averages",
+    "solution_class_name": "Solution",
+    "problem_number": "2090",
+    "problem_title": "K Radius Subarray Averages",
+    "difficulty": "Medium",
+    "topics": "Array, Sliding Window",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** array `nums` of `n` integers, and an integer `k`.\n\nThe **k-radius average** for a subarray of `nums` **centered** at some index `i` with the **radius** `k` is the average of **all** elements in `nums` between the indices `i - k` and `i + k` (**inclusive**). If there are less than `k` elements before **or** after the index `i`, then the **k-radius average** is `-1`.\n\nBuild and return *an array* `avgs` *of length* `n` *where* `avgs[i]` *is the* ***k-radius average*** *for the subarray centered at index* `i`.\n\nThe **average** of `x` elements is the sum of the `x` elements divided by `x`, using **integer division**. The integer division truncates toward zero, which means losing its fractional part.\n\n- For example, the average of four elements `2`, `3`, `1`, and `5` is `(2 + 3 + 1 + 5) / 4 = 11 / 4 = 2.75`, which truncates to `2`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/11/07/eg1.png)\n\n```\nInput: nums = [7,4,3,9,1,8,5,2,6], k = 3\nOutput: [-1,-1,-1,5,4,4,-1,-1,-1]\nExplanation:\n- avg[0], avg[1], and avg[2] are -1 because there are less than k elements before each index.\n- The sum of the subarray centered at index 3 with radius 3 is: 7 + 4 + 3 + 9 + 1 + 8 + 5 = 37.\n  Using integer division, avg[3] = 37 / 7 = 5.\n- For the subarray centered at index 4, avg[4] = (4 + 3 + 9 + 1 + 8 + 5 + 2) / 7 = 4.\n- For the subarray centered at index 5, avg[5] = (3 + 9 + 1 + 8 + 5 + 2 + 6) / 7 = 4.\n- avg[6], avg[7], and avg[8] are -1 because there are less than k elements after each index.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [100000], k = 0\nOutput: [100000]\nExplanation:\n- The sum of the subarray centered at index 0 with radius 0 is: 100000.\n  avg[0] = 100000 / 1 = 100000.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [8], k = 100000\nOutput: [-1]\nExplanation:\n- avg[0] is -1 because there are less than k elements before and after index 0.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == nums.length`\n- <code>1 <= n <= 10<sup>5</sup></code>\n- <code>0 <= nums[i], k <= 10<sup>5</sup></code>",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "get_averages",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.get_averages(nums, k)",
+    "helpers_assert_name": "get_averages",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_get_averages, run_get_averages\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "KRadiusSubarrayAverages",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "get_averages",
+                "signature": "(self, nums: list[int], k: int) -> list[int]",
+                "body": "        # TODO: Implement get_averages\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_get_averages",
+                "signature": "(self, nums: list[int], k: int, expected: list[int])",
+                "parametrize": "nums, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([7, 4, 3, 9, 1, 8, 5, 2, 6], 3, [-1, -1, -1, 5, 4, 4, -1, -1, -1])",
+                        "([100000], 0, [100000])",
+                        "([8], 100000, [-1])",
+                        "([0], 0, [0])",
+                        "([1, 2, 3, 4, 5], 0, [1, 2, 3, 4, 5])",
+                        "([1, 2, 3], 1, [-1, 2, -1])",
+                        "([1, 2], 1, [-1, -1])",
+                        "([2, 3, 4], 2, [-1, -1, -1])",
+                        "([5, 5, 5, 5, 5, 5], 2, [-1, -1, 5, 5, -1, -1])",
+                        "([0, 0, 0, 1], 1, [-1, 0, 0, -1])",
+                        "([100000, 100000, 100000, 100000, 100000], 2, [-1, -1, 100000, -1, -1])",
+                        "([9, 8, 7, 6, 5, 4, 3, 2, 1], 4, [-1, -1, -1, -1, 5, -1, -1, -1, -1])",
+                        "([1, 3, 5, 7, 9, 11, 13], 2, [-1, -1, 5, 7, 9, -1, -1])",
+                        "([79, 46, 60, 69, 1, 17, 48], 1, [-1, 61, 58, 43, 29, 22, -1])",
+                        "([25, 63, 89, 93, 69, 70, 41], 1, [-1, 59, 81, 83, 77, 60, -1])",
+                        "([98, 90, 100, 49, 95, 13, 82, 53, 44, 77, 61, 71], 2, [-1, -1, 86, 69, 67, 58, 57, 53, 63, 61, -1, -1])",
+                        "([67, 4, 80, 70, 90, 4, 9], 2, [-1, -1, 62, 49, 50, -1, -1])"
+                    ]
+                },
+                "body": "        result = run_get_averages(Solution, nums, k)\n        assert_get_averages(result, expected)"
+            },
+            {
+                "name": "test_get_averages_near_limits",
+                "signature": "(self, nums: list[int], k: int, expected: list[int])",
+                "parametrize": "nums, k, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([100000] * 100000, 100000, [-1] * 100000)",
+                        "([100000] * 100000, 49999, [-1] * 49999 + [100000] * 2 + [-1] * 49999)",
+                        "(list(range(100000)), 1000, [-1] * 1000 + list(range(1000, 99000)) + [-1] * 1000)"
+                    ]
+                },
+                "body": "        result = run_get_averages(Solution, nums, k)\n        assert_get_averages(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_get_averages, assert_get_averages\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [7, 4, 3, 9, 1, 8, 5, 2, 6]\nk = 3\nexpected = [-1, -1, -1, 5, 4, 4, -1, -1, -1]",
+    "playground_run": "result = run_get_averages(Solution, nums, k)\nresult",
+    "playground_assert": "assert_get_averages(result, expected)"
+}

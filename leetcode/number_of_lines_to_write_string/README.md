@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, String
-**Tags:**
 
 **LeetCode:** [Problem 806](https://leetcode.com/problems/number-of-lines-to-write-string/description/)
 

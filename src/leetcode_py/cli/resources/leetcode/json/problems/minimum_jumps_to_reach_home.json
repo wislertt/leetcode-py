@@ -1,0 +1,104 @@
+{
+    "problem_name": "minimum_jumps_to_reach_home",
+    "solution_class_name": "Solution",
+    "problem_number": "1654",
+    "problem_title": "Minimum Jumps to Reach Home",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, Breadth-First Search",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A certain bug's home is on the x-axis at position `x`. Help them get there from position `0`.\n\nThe bug jumps according to the following rules:\n\n- It can jump exactly `a` positions **forward** (to the right).\n- It can jump exactly `b` positions **backward** (to the left).\n- It cannot jump backward twice in a row.\n- It cannot jump to any `forbidden` positions.\n\nThe bug may jump forward **beyond** its home, but it **cannot jump** to positions numbered with **negative** integers.\n\nGiven an array of integers `forbidden`, where `forbidden[i]` means that the bug cannot jump to the position `forbidden[i]`, and integers `a`, `b`, and `x`, return *the minimum number of jumps needed for the bug to reach its home*. If there is no possible sequence of jumps that lands the bug on position `x`, return `-1`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: forbidden = [14,4,18,1,15], a = 3, b = 15, x = 9\nOutput: 3\nExplanation: 3 jumps forward (0 -> 3 -> 6 -> 9) will get the bug home.\n```"
+            },
+            {
+                "content": "```\nInput: forbidden = [8,3,16,6,12,20], a = 15, b = 13, x = 11\nOutput: -1\n```"
+            },
+            {
+                "content": "```\nInput: forbidden = [1,6,2,14,5,17,4], a = 16, b = 9, x = 7\nOutput: 2\nExplanation: One jump forward (0 -> 16) then one jump backward (16 -> 7) will get the bug home.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= forbidden.length <= 1000`\n- `1 <= a, b, forbidden[i] <= 2000`\n- `0 <= x <= 2000`\n- All the elements in `forbidden` are distinct.\n- Position `x` is not forbidden.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_jumps",
+    "helpers_run_signature": "(solution_class: type, forbidden: list[int], a: int, b: int, x: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_jumps(forbidden, a, b, x)",
+    "helpers_assert_name": "minimum_jumps",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_jumps, run_minimum_jumps\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumJumpsToReachHome",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_jumps",
+                "signature": "(self, forbidden: list[int], a: int, b: int, x: int) -> int",
+                "body": "        # TODO: Implement minimum_jumps\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_jumps",
+                "signature": "(self, forbidden: list[int], a: int, b: int, x: int, expected: int)",
+                "parametrize": "forbidden, a, b, x, expected",
+                "body": "        result = run_minimum_jumps(Solution, forbidden, a, b, x)\n        assert_minimum_jumps(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([14, 4, 18, 1, 15], 3, 15, 9, 3)",
+                        "([8, 3, 16, 6, 12, 20], 15, 13, 11, -1)",
+                        "([1, 6, 2, 14, 5, 17, 4], 16, 9, 7, 2)",
+                        "([5], 3, 2, 0, 0)",
+                        "([5], 2, 1, 1, 2)",
+                        "([3], 3, 1, 6, -1)",
+                        "([100], 5, 3, 2, 2)",
+                        "([100], 5, 3, 4, 4)",
+                        "([100], 2, 2, 3, -1)",
+                        "([4], 3, 1, 1, -1)",
+                        "([2000], 1, 1, 1999, 1999)",
+                        "([162, 118, 178, 152, 167, 100, 40, 74, 199, 186, 26, 73, 200, 127, 30, 124, 193, 84, 184, 36, 103, 149, 153, 9, 54, 154, 133, 95, 45, 198, 79, 157, 64, 122, 59, 71, 48, 177, 82, 35, 14, 176, 16, 108, 111, 6, 168, 31, 134, 164, 136, 72, 98], 29, 98, 80, 121)"
+                    ]
+                }
+            },
+            {
+                "name": "test_minimum_jumps_near_limits",
+                "signature": "(self, forbidden: list[int], a: int, b: int, x: int, expected: int)",
+                "parametrize": "forbidden, a, b, x, expected",
+                "body": "        result = run_minimum_jumps(Solution, forbidden, a, b, x)\n        assert_minimum_jumps(result, expected)",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1001, 2001)), 1, 2000, 1000, 1000)",
+                        "([1], 1999, 2000, 2000, 3998)",
+                        "(list(range(1, 1001)), 2000, 1999, 1001, -1)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_jumps, assert_minimum_jumps\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nforbidden = [14, 4, 18, 1, 15]\na = 3\nb = 15\nx = 9\nexpected = 3",
+    "playground_run": "result = run_minimum_jumps(Solution, forbidden, a, b, x)\nresult",
+    "playground_assert": "assert_minimum_jumps(result, expected)"
+}

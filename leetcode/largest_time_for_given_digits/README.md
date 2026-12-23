@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, String, Backtracking, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 949](https://leetcode.com/problems/largest-time-for-given-digits/description/)
 

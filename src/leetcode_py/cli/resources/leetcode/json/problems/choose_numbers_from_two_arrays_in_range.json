@@ -1,0 +1,106 @@
+{
+    "problem_name": "choose_numbers_from_two_arrays_in_range",
+    "solution_class_name": "Solution",
+    "problem_number": "2143",
+    "problem_title": "Choose Numbers From Two Arrays in Range",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given two **0-indexed** integer arrays `nums1` and `nums2` of length `n`.\n\nA range `[l, r]` (**inclusive**) where `0 <= l <= r < n` is **balanced** if:\n\n- For every `i` in the range `[l, r]`, you pick either `nums1[i]` or `nums2[i]`.\n- The sum of the numbers you pick from `nums1` equals to the sum of the numbers you pick from `nums2` (the sum is considered to be `0` if you pick no numbers from an array).\n\nTwo **balanced** ranges from <code>[l<sub>1</sub>, r<sub>1</sub>]</code> and <code>[l<sub>2</sub>, r<sub>2</sub>]</code> are considered to be **different** if at least one of the following is true:\n\n- <code>l<sub>1</sub> != l<sub>2</sub></code>\n- <code>r<sub>1</sub> != r<sub>2</sub></code>\n- `nums1[i]` is picked in the first range, and `nums2[i]` is picked in the second range or **vice versa** for at least one `i`.\n\nReturn *the number of **different** ranges that are balanced.* Since the answer may be very large, return it **modulo** <code>10<sup>9</sup> + 7</code>.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums1 = [1,2,5], nums2 = [2,6,3]\nOutput: 3\nExplanation: The balanced ranges are:\n- [0, 1] where we choose nums2[0], and nums1[1].\n  The sum of the numbers chosen from nums1 equals the sum of the numbers chosen from nums2: 2 = 2.\n- [0, 2] where we choose nums1[0], nums2[1], and nums1[2].\n  The sum of the numbers chosen from nums1 equals the sum of the numbers chosen from nums2: 1 + 5 = 6.\n- [0, 2] where we choose nums1[0], nums1[1], and nums2[2].\n  The sum of the numbers chosen from nums1 equals the sum of the numbers chosen from nums2: 1 + 2 = 3.\nNote that the second and third balanced ranges are different.\nIn the second balanced range, we choose nums2[1] and in the third balanced range, we choose nums1[1].\n```"
+            },
+            {
+                "content": "```\nInput: nums1 = [0,1], nums2 = [1,0]\nOutput: 4\nExplanation: The balanced ranges are:\n- [0, 0] where we choose nums1[0].\n  The sum of the numbers chosen from nums1 equals the sum of the numbers chosen from nums2: 0 = 0.\n- [1, 1] where we choose nums2[1].\n  The sum of the numbers chosen from nums1 equals the sum of the numbers chosen from nums2: 0 = 0.\n- [0, 1] where we choose nums1[0] and nums2[1].\n  The sum of the numbers chosen from nums1 equals the sum of the numbers chosen from nums2: 0 = 0.\n- [0, 1] where we choose nums2[0] and nums1[1].\n  The sum of the numbers chosen from nums1 equals the sum of the numbers chosen from nums2: 1 = 1.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == nums1.length == nums2.length`\n- `1 <= n <= 100`\n- `0 <= nums1[i], nums2[i] <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_subranges",
+    "helpers_run_signature": "(solution_class: type, nums1: list[int], nums2: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_subranges(nums1, nums2)",
+    "helpers_assert_name": "count_subranges",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_subranges, run_count_subranges\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ChooseNumbersFromTwoArraysInRange",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_subranges",
+                "signature": "(self, nums1: list[int], nums2: list[int]) -> int",
+                "body": "        # TODO: Implement count_subranges\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_subranges",
+                "signature": "(self, nums1: list[int], nums2: list[int], expected: int)",
+                "parametrize": "nums1, nums2, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 5], [2, 6, 3], 3)",
+                        "([0, 1], [1, 0], 4)",
+                        "([1], [1], 0)",
+                        "([0], [0], 2)",
+                        "([0], [5], 1)",
+                        "([100], [0], 1)",
+                        "([1, 1], [1, 1], 2)",
+                        "([1, 2, 3, 4], [1, 2, 3, 4], 4)",
+                        "([100, 100, 100], [100, 100, 100], 4)",
+                        "([0, 0, 0], [0, 0, 0], 22)",
+                        "([10, 1, 1], [1, 1, 10], 2)",
+                        "([1, 0, 2, 3, 3], [1, 1, 0, 1, 3], 15)",
+                        "([1, 0, 2, 3, 5, 0, 1], [3, 4, 4, 4, 4, 2, 1], 25)",
+                        "([1, 2, 0, 3, 4, 1, 4, 1, 4], [3, 0, 3, 4, 2, 0, 2, 2, 4], 129)",
+                        "([7, 1, 10, 5, 0, 4, 10, 5, 9, 0], [8, 4, 2, 3, 3, 8, 9, 2, 7, 9], 130)",
+                        "([0, 0, 2, 0, 2, 2, 0, 1, 2, 0, 1], [0, 1, 0, 2, 0, 1, 2, 2, 0, 1, 1], 1029)",
+                        "([26, 45, 49, 58, 3, 92, 92, 75, 24, 25, 14, 100], [27, 59, 6, 24, 83, 64, 38, 39, 22, 7, 66, 3], 38)"
+                    ]
+                },
+                "body": "        result = run_count_subranges(Solution, nums1, nums2)\n        assert_count_subranges(result, expected)"
+            },
+            {
+                "name": "test_count_subranges_near_limits",
+                "signature": "(self, nums1: list[int], nums2: list[int], expected: int)",
+                "parametrize": "nums1, nums2, expected",
+                "test_cases": {
+                    "list": [
+                        "([0] * 100, [0] * 100, 905484915)",
+                        "([100] * 100, [100] * 100, 194848022)",
+                        "([100] * 100, [0] * 100, 5050)"
+                    ]
+                },
+                "body": "        result = run_count_subranges(Solution, nums1, nums2)\n        assert_count_subranges(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_subranges, assert_count_subranges\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums1 = [1, 2, 5]\nnums2 = [2, 6, 3]\nexpected = 3",
+    "playground_run": "result = run_count_subranges(Solution, nums1, nums2)\nresult",
+    "playground_assert": "assert_count_subranges(result, expected)"
+}

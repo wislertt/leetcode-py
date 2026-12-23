@@ -1,0 +1,106 @@
+{
+    "problem_name": "minimum_time_to_finish_the_race",
+    "solution_class_name": "Solution",
+    "problem_number": "2188",
+    "problem_title": "Minimum Time to Finish the Race",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** 2D integer array `tires` where <code>tires[i] = [f<sub>i</sub>, r<sub>i</sub>]</code> indicates that the i<sup>th</sup> tire can finish its x<sup>th</sup> successive lap in <code>f<sub>i</sub> * r<sub>i</sub><sup>(x-1)</sup></code> seconds.\n\n- For example, if <code>f<sub>i</sub> = 3</code> and <code>r<sub>i</sub> = 2</code>, then the tire would finish its 1<sup>st</sup> lap in `3` seconds, its 2<sup>nd</sup> lap in `3 * 2 = 6` seconds, its 3<sup>rd</sup> lap in <code>3 * 2<sup>2</sup> = 12</code> seconds, etc.\n\nYou are also given an integer `changeTime` and an integer `numLaps`.\n\nThe race consists of `numLaps` laps and you may start the race with **any** tire. You have an **unlimited** supply of each tire and after every lap, you may **change** to any given tire (including the current tire type) if you wait `changeTime` seconds.\n\nReturn *the **minimum** time to finish the race.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: tires = [[2,3],[3,4]], changeTime = 5, numLaps = 4\nOutput: 21\nExplanation:\nLap 1: Start with tire 0 and finish the lap in 2 seconds.\nLap 2: Continue with tire 0 and finish the lap in 2 * 3 = 6 seconds.\nLap 3: Change tires to a new tire 0 for 5 seconds and then finish the lap in another 2 seconds.\nLap 4: Continue with tire 0 and finish the lap in 2 * 3 = 6 seconds.\nTotal time = 2 + 6 + 5 + 2 + 6 = 21 seconds.\nThe minimum time to complete the race is 21 seconds.\n```"
+            },
+            {
+                "content": "```\nInput: tires = [[1,10],[2,2],[3,4]], changeTime = 6, numLaps = 5\nOutput: 25\nExplanation:\nLap 1: Start with tire 1 and finish the lap in 2 seconds.\nLap 2: Continue with tire 1 and finish the lap in 2 * 2 = 4 seconds.\nLap 3: Change tires to a new tire 1 for 6 seconds and then finish the lap in another 2 seconds.\nLap 4: Continue with tire 1 and finish the lap in 2 * 2 = 4 seconds.\nLap 5: Change tires to tire 0 for 6 seconds then finish the lap in another 1 second.\nTotal time = 2 + 4 + 6 + 2 + 4 + 6 + 1 = 25 seconds.\nThe minimum time to complete the race is 25 seconds.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= tires.length <= 10<sup>5</sup></code>\n- `tires[i].length == 2`\n- <code>1 <= f<sub>i</sub>, changeTime <= 10<sup>5</sup></code>\n- <code>2 <= r<sub>i</sub> <= 10<sup>5</sup></code>\n- `1 <= numLaps <= 1000`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_finish_time",
+    "helpers_run_signature": "(solution_class: type, tires: list[list[int]], change_time: int, num_laps: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_finish_time(tires, change_time, num_laps)",
+    "helpers_assert_name": "minimum_finish_time",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_finish_time, run_minimum_finish_time\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumTimeToFinishTheRace",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_finish_time",
+                "signature": "(self, tires: list[list[int]], change_time: int, num_laps: int) -> int",
+                "body": "        # TODO: Implement minimum_finish_time\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_finish_time",
+                "signature": "(self, tires: list[list[int]], change_time: int, num_laps: int, expected: int)",
+                "parametrize": "tires, change_time, num_laps, expected",
+                "test_cases": {
+                    "list": [
+                        "([[2, 3], [3, 4]], 5, 4, 21)",
+                        "([[1, 10], [2, 2], [3, 4]], 6, 5, 25)",
+                        "([[1, 2]], 1, 1, 1)",
+                        "([[100000, 100000]], 100000, 1, 100000)",
+                        "([[5, 2]], 3, 6, 45)",
+                        "([[1, 2]], 100000, 20, 102046)",
+                        "([[3, 2], [3, 2], [3, 2]], 10, 7, 59)",
+                        "([[1, 5], [2, 4], [3, 3], [4, 2]], 8, 9, 57)",
+                        "([[10, 2], [1, 100000]], 2, 8, 22)",
+                        "([[99, 7]], 1, 12, 1199)",
+                        "([[17, 4], [20, 3], [4, 5], [13, 3]], 1, 10, 49)",
+                        "([[15, 3], [9, 5], [12, 3], [1, 3], [12, 2], [13, 3]], 38, 15, 217)",
+                        "([[17, 5], [14, 2], [11, 4], [15, 3], [8, 3]], 2, 23, 228)",
+                        "([[6, 4], [8, 2], [12, 3], [8, 5]], 48, 7, 200)",
+                        "([[9, 2], [11, 4], [20, 5]], 30, 8, 198)",
+                        "([[16, 5], [15, 3], [15, 4]], 33, 26, 1176)"
+                    ]
+                },
+                "body": "        result = run_minimum_finish_time(Solution, tires, change_time, num_laps)\n        assert_minimum_finish_time(result, expected)"
+            },
+            {
+                "name": "test_minimum_finish_time_near_limits",
+                "test_decorator": "",
+                "signature": "(self, tires: list[list[int]], change_time: int, num_laps: int, expected: int)",
+                "parametrize": "tires, change_time, num_laps, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 2]] * 100000, 100000, 1000, 8214040)",
+                        "([[100000, 100000]] * 100000, 100000, 1000, 199900000)",
+                        "([[i, 2] for i in range(1, 100001)], 100000, 1000, 8214040)",
+                        "([[100001 - i, max(2, i)] for i in range(1, 100001)], 1, 1000, 1999)"
+                    ]
+                },
+                "body": "        result = run_minimum_finish_time(Solution, tires, change_time, num_laps)\n        assert_minimum_finish_time(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_finish_time, assert_minimum_finish_time\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntires = [[2, 3], [3, 4]]\nchange_time = 5\nnum_laps = 4\nexpected = 21",
+    "playground_run": "result = run_minimum_finish_time(Solution, tires, change_time, num_laps)\nresult",
+    "playground_assert": "assert_minimum_finish_time(result, expected)"
+}

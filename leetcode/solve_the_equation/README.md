@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, String, Simulation, Linear Algebra
-**Tags:**
 
 **LeetCode:** [Problem 640](https://leetcode.com/problems/solve-the-equation/description/)
 

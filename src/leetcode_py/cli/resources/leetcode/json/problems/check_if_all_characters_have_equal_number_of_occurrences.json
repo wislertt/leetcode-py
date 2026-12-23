@@ -1,0 +1,107 @@
+{
+    "problem_name": "check_if_all_characters_have_equal_number_of_occurrences",
+    "solution_class_name": "Solution",
+    "problem_number": "1941",
+    "problem_title": "Check if All Characters Have Equal Number of Occurrences",
+    "difficulty": "Easy",
+    "topics": "Hash Table, String, Counting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a string `s`, return `true` *if* `s` *is a **good** string, or* `false` *otherwise*.\n\nA string `s` is **good** if **all** the characters that appear in `s` have the **same** number of occurrences (i.e., the same frequency).",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"abacbc\"\nOutput: true\nExplanation: The characters that appear in s are 'a', 'b', and 'c'. All characters occur 2 times in s.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"aaabb\"\nOutput: false\nExplanation: The characters that appear in s are 'a' and 'b'.\n'a' occurs 3 times while 'b' occurs 2 times, which is not the same number of times.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 1000`\n- `s` consists of lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "are_occurrences_equal",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.are_occurrences_equal(s)",
+    "helpers_assert_name": "are_occurrences_equal",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_are_occurrences_equal, run_are_occurrences_equal\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CheckIfAllCharactersHaveEqualNumberOfOccurrences",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "are_occurrences_equal",
+                "signature": "(self, s: str) -> bool",
+                "body": "        # TODO: Implement are_occurrences_equal\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_are_occurrences_equal",
+                "signature": "(self, s: str, expected: bool)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('abacbc', True)",
+                        "('aaabb', False)",
+                        "('a', True)",
+                        "('z', True)",
+                        "('aa', True)",
+                        "('ab', True)",
+                        "('aab', False)",
+                        "('abc', True)",
+                        "('aabbcc', True)",
+                        "('aabbccc', False)",
+                        "('abcabcabc', True)",
+                        "('abcabcabcd', False)",
+                        "('zzzzyyyy', True)",
+                        "('aaaaab', False)",
+                        "('abcdefghijklmnopqrstuvwxyz', True)",
+                        "('abcdefghijklmnopqrstuvwxyza', False)"
+                    ]
+                },
+                "body": "        result = run_are_occurrences_equal(Solution, s)\n        assert_are_occurrences_equal(result, expected)"
+            },
+            {
+                "name": "test_are_occurrences_equal_near_limits",
+                "signature": "(self, s: str, expected: bool)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 1000, True, id='all-a')",
+                        "pytest.param('abcdefghij' * 100, True, id='ten-letters-even')",
+                        "pytest.param('a' * 999 + 'b', False, id='one-odd-out')",
+                        "pytest.param('ab' * 499 + 'aa', False, id='off-by-two')",
+                        "pytest.param('abcdefghijklmnopqrstuvwxy' * 40, True, id='25-letters-even')"
+                    ]
+                },
+                "body": "        result = run_are_occurrences_equal(Solution, s)\n        assert_are_occurrences_equal(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_are_occurrences_equal, assert_are_occurrences_equal\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'abacbc'\nexpected = True",
+    "playground_run": "result = run_are_occurrences_equal(Solution, s)\nresult",
+    "playground_assert": "assert_are_occurrences_equal(result, expected)"
+}

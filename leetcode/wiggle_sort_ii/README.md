@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Divide and Conquer, Greedy, Sorting, Quickselect
-**Tags:**
 
 **LeetCode:** [Problem 324](https://leetcode.com/problems/wiggle-sort-ii/description/)
 

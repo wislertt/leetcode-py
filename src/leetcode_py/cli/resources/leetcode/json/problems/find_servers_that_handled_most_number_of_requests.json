@@ -1,0 +1,110 @@
+{
+    "problem_name": "find_servers_that_handled_most_number_of_requests",
+    "solution_class_name": "Solution",
+    "problem_number": "1606",
+    "problem_title": "Find Servers That Handled Most Number of Requests",
+    "difficulty": "Hard",
+    "topics": "Array, Heap (Priority Queue), Simulation, Ordered Set",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You have `k` servers numbered from `0` to `k-1` that are being used to handle multiple requests simultaneously. Each server has infinite computational capacity but **cannot handle more than one request at a time**. The requests are assigned to servers according to a specific algorithm:\n\n- The `i`<sup>th</sup> (0-indexed) request arrives.\n- If all servers are busy, the request is dropped (not handled at all).\n- If the <code>(i % k)<sup>th</sup></code> server is available, assign the request to that server.\n- Otherwise, assign the request to the next available server (wrapping around the list of servers and starting from 0 if necessary). For example, if the `i`<sup>th</sup> server is busy, try to assign the request to the <code>(i+1)<sup>th</sup></code> server, then the <code>(i+2)<sup>th</sup></code> server, and so on.\n\nYou are given a **strictly increasing** array `arrival` of positive integers, where `arrival[i]` represents the arrival time of the `i`<sup>th</sup> request, and another array `load`, where `load[i]` represents the load of the `i`<sup>th</sup> request (the time it takes to complete). Your goal is to find the **busiest server(s)**. A server is considered **busiest** if it handled the most number of requests successfully among all the servers.\n\nReturn *a list containing the IDs (0-indexed) of the **busiest server(s)***. You may return the IDs in any order.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/09/08/load-1.png)\n\n```\nInput: k = 3, arrival = [1,2,3,4,5], load = [5,2,3,3,3]\nOutput: [1]\nExplanation:\nAll of the servers start out available.\nThe first 3 requests are handled by the first 3 servers in order.\nRequest 3 comes in. Server 0 is busy, so it's assigned to the next available server, which is 1.\nRequest 4 comes in. It cannot be handled since all servers are busy, so it is dropped.\nServers 0 and 2 handled one request each, while server 1 handled two requests. Hence server 1 is the busiest server.\n```"
+            },
+            {
+                "content": "```\nInput: k = 3, arrival = [1,2,3,4], load = [1,2,1,2]\nOutput: [0]\nExplanation:\nThe first 3 requests are handled by first 3 servers.\nRequest 3 comes in. It is handled by server 0 since the server is available.\nServer 0 handled two requests, while servers 1 and 2 handled one request each. Hence server 0 is the busiest server.\n```"
+            },
+            {
+                "content": "```\nInput: k = 3, arrival = [1,2,3], load = [10,12,11]\nOutput: [0,1,2]\nExplanation: Each server handles a single request, so they are all considered the busiest.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= k <= 10<sup>5</sup></code>\n- <code>1 <= arrival.length, load.length <= 10<sup>5</sup></code>\n- `arrival.length == load.length`\n- <code>1 <= arrival[i], load[i] <= 10<sup>9</sup></code>\n- `arrival` is **strictly increasing**.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "busiest_servers",
+    "helpers_run_signature": "(solution_class: type, k: int, arrival: list[int], load: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.busiest_servers(k, arrival, load)",
+    "helpers_assert_name": "busiest_servers",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert sorted(result) == sorted(expected)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_busiest_servers, run_busiest_servers\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindServersThatHandledMostNumberOfRequests",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "busiest_servers",
+                "signature": "(self, k: int, arrival: list[int], load: list[int]) -> list[int]",
+                "body": "        # TODO: Implement busiest_servers\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_busiest_servers",
+                "signature": "(self, k: int, arrival: list[int], load: list[int], expected: list[int])",
+                "parametrize": "k, arrival, load, expected",
+                "body": "        result = run_busiest_servers(Solution, k, arrival, load)\n        assert_busiest_servers(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "(3, [1, 2, 3, 4, 5], [5, 2, 3, 3, 3], [1])",
+                        "(3, [1, 2, 3, 4], [1, 2, 1, 2], [0])",
+                        "(3, [1, 2, 3], [10, 12, 11], [0, 1, 2])",
+                        "(1, [1], [1], [0])",
+                        "(5, [7], [3], [0])",
+                        "(1, [1, 2, 3, 4], [10, 1, 1, 1], [0])",
+                        "(2, [1, 2, 3], [2, 10, 1], [0])",
+                        "(2, [1, 2, 3, 4], [100, 100, 1, 1], [0, 1])",
+                        "(3, [1, 2, 3, 4, 8], [20, 1, 20, 1, 1], [1])",
+                        "(3, [1, 2, 3, 4, 5, 6], [1, 1, 1, 1, 1, 1], [0, 1, 2])",
+                        "(4, [1, 2, 3, 4, 5], [1, 100, 100, 100, 1], [0])",
+                        "(2, [999999998, 999999999, 1000000000], [1000000000, 1, 1], [1])",
+                        "(3, [3, 7, 15, 17, 18, 25, 27, 31], [4, 1, 8, 6, 9, 6, 4, 8], [0, 1])",
+                        "(4, [6, 9, 10, 12, 18, 20, 21, 23, 26, 30, 39, 47], [11, 11, 9, 7, 5, 1, 9, 3, 3, 5, 9, 5], [0, 1, 2, 3])",
+                        "(5, [7, 11, 21, 25, 27, 30, 32, 36, 37, 39, 41, 48, 49, 51, 54, 58], [10, 1, 13, 5, 15, 13, 1, 3, 1, 13, 1, 6, 7, 5, 15, 14], [1, 2])",
+                        "(7, [1, 2, 3, 5, 8, 9, 13, 14, 18, 33, 34, 40, 48, 49, 51, 54, 55, 61, 69, 70, 80, 84, 87, 94], [13, 18, 17, 16, 1, 1, 1, 19, 6, 3, 3, 3, 17, 19, 10, 12, 18, 18, 17, 7, 2, 9, 1, 10], [0, 2, 4])"
+                    ]
+                }
+            },
+            {
+                "name": "test_busiest_servers_near_limits",
+                "test_decorator": "",
+                "signature": "(self, k: int, arrival: list[int], load: list[int], expected: list[int])",
+                "parametrize": "k, arrival, load, expected",
+                "body": "        result = run_busiest_servers(Solution, k, arrival, load)\n        assert_busiest_servers(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "(100000, list(range(1, 100001)), [10**9] * 100000, list(range(100000)))",
+                        "(1, list(range(1, 100001)), [10**9] * 100000, [0])",
+                        "(3, list(range(1, 100001)), [1] * 100000, [0])",
+                        "(100000, list(range(999900001, 1000000001)), [1] * 100000, list(range(100000)))",
+                        "(2, list(range(1, 100001)), [10**9, 1] * 50000, [1])"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_busiest_servers, assert_busiest_servers\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nk = 3\narrival = [1, 2, 3, 4, 5]\nload = [5, 2, 3, 3, 3]\nexpected = [1]",
+    "playground_run": "result = run_busiest_servers(Solution, k, arrival, load)\nresult",
+    "playground_assert": "assert_busiest_servers(result, expected)"
+}

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math
-**Tags:**
 
 **LeetCode:** [Problem 660](https://leetcode.com/problems/remove-9/description/)
 

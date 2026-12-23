@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Concurrency
-**Tags:**
 
 **LeetCode:** [Problem 1226](https://leetcode.com/problems/the-dining-philosophers/description/)
 

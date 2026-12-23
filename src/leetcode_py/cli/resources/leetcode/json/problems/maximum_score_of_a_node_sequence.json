@@ -1,0 +1,103 @@
+{
+    "problem_name": "maximum_score_of_a_node_sequence",
+    "solution_class_name": "Solution",
+    "problem_number": "2242",
+    "problem_title": "Maximum Score of a Node Sequence",
+    "difficulty": "Hard",
+    "topics": "Array, Graph Theory, Sorting, Enumeration",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is an **undirected** graph with `n` nodes, numbered from `0` to `n - 1`.\n\nYou are given a **0-indexed** integer array `scores` of length `n` where `scores[i]` denotes the score of node `i`. You are also given a 2D integer array `edges` where <code>edges[i] = [a<sub>i</sub>, b<sub>i</sub>]</code> denotes that there exists an **undirected** edge connecting nodes <code>a<sub>i</sub></code> and <code>b<sub>i</sub></code>.\n\nA node sequence is **valid** if it meets the following conditions:\n\n- There is an edge connecting every pair of **adjacent** nodes in the sequence.\n- No node appears more than once in the sequence.\n\nThe score of a node sequence is defined as the **sum** of the scores of the nodes in the sequence.\n\nReturn *the **maximum score** of a valid node sequence with a length of* `4`. If no such sequence exists, return `-1`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2022/04/15/ex1new3.png)\n\n```\nInput: scores = [5,2,9,8,4], edges = [[0,1],[1,2],[2,3],[0,2],[1,3],[2,4]]\nOutput: 24\nExplanation: The figure above shows the graph and the chosen node sequence [0,1,2,3].\nThe score of the node sequence is 5 + 2 + 9 + 8 = 24.\nIt can be shown that no other node sequence has a score of more than 24.\nNote that the sequences [3,1,2,0] and [1,0,2,3] are also valid and have a score of 24.\nThe sequence [0,3,2,4] is not valid since no edge connects nodes 0 and 3.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2022/03/17/ex2.png)\n\n```\nInput: scores = [9,20,6,4,11,12], edges = [[0,3],[5,3],[2,4],[1,3]]\nOutput: -1\nExplanation: The figure above shows the graph.\nThere are no valid node sequences of length 4, so we return -1.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == scores.length`\n- <code>4 <= n <= 5 * 10<sup>4</sup></code>\n- <code>1 <= scores[i] <= 10<sup>8</sup></code>\n- <code>0 <= edges.length <= 5 * 10<sup>4</sup></code>\n- `edges[i].length == 2`\n- <code>0 <= a<sub>i</sub>, b<sub>i</sub> <= n - 1</code>\n- <code>a<sub>i</sub> != b<sub>i</sub></code>\n- There are no duplicate edges.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "maximum_score",
+    "helpers_run_signature": "(solution_class: type, scores: list[int], edges: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.maximum_score(scores, edges)",
+    "helpers_assert_name": "maximum_score",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_maximum_score, run_maximum_score\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumScoreOfANodeSequence",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "maximum_score",
+                "signature": "(self, scores: list[int], edges: list[list[int]]) -> int",
+                "body": "        # TODO: Implement maximum_score\n        return -1"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_maximum_score",
+                "signature": "(self, scores: list[int], edges: list[list[int]], expected: int)",
+                "parametrize": "scores, edges, expected",
+                "test_cases": {
+                    "list": [
+                        "([5, 2, 9, 8, 4], [[0, 1], [1, 2], [2, 3], [0, 2], [1, 3], [2, 4]], 24)",
+                        "([9, 20, 6, 4, 11, 12], [[0, 3], [5, 3], [2, 4], [1, 3]], -1)",
+                        "([1, 2, 3, 4], [], -1)",
+                        "([1, 2, 3, 4], [[0, 1], [1, 2], [2, 3]], 10)",
+                        "([10, 1, 1, 1], [[0, 1], [0, 2], [0, 3]], -1)",
+                        "([4, 5, 6, 100], [[0, 1], [1, 2], [2, 0]], -1)",
+                        "([7, 7, 7, 7], [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]], 28)",
+                        "([100000000, 100000000, 100000000, 100000000], [[3, 2], [2, 1], [1, 0]], 400000000)",
+                        "([1, 2, 3, 4, 5, 6], [[0, 1], [1, 2], [3, 4], [4, 5]], -1)",
+                        "([50, 50, 1, 1, 90], [[0, 1], [0, 4], [1, 4], [0, 2], [1, 3]], 191)",
+                        "([33, 37, 20, 28, 18], [[0, 4], [1, 2], [1, 4], [0, 3], [1, 3]], 118)",
+                        "([43, 6, 39, 4, 4, 1], [[1, 5], [0, 3], [0, 2], [1, 3], [2, 5], [2, 4], [1, 4], [4, 5]], 92)",
+                        "([36, 21, 9, 9, 19, 38, 8], [[3, 6], [2, 4], [1, 6], [1, 4], [1, 2], [5, 6], [3, 4], [2, 5], [1, 5]], 87)",
+                        "([32, 38, 21, 3, 30, 16, 45, 16], [[3, 7], [4, 5], [4, 7], [0, 2], [3, 4], [1, 4], [0, 5], [1, 7], [1, 3], [4, 6], [5, 6], [0, 4]], 129)"
+                    ]
+                },
+                "body": "        result = run_maximum_score(Solution, scores, edges)\n        assert_maximum_score(result, expected)"
+            },
+            {
+                "name": "test_maximum_score_near_limits",
+                "test_decorator": "",
+                "signature": "(self, scores: list[int], edges: list[list[int]], expected: int)",
+                "parametrize": "scores, edges, expected",
+                "test_cases": {
+                    "list": [
+                        "([1] * 49996 + [10**8] * 4, [[i, i + 1] for i in range(49999)], 4 * 10**8)",
+                        "([10**8] * 50000, [[0, i] for i in range(1, 50000)], -1)",
+                        "(list(range(1, 50001)), [[i, i + 1] for i in range(49999)], 199994)"
+                    ]
+                },
+                "body": "        result = run_maximum_score(Solution, scores, edges)\n        assert_maximum_score(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_maximum_score, assert_maximum_score\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nscores = [5, 2, 9, 8, 4]\nedges = [[0, 1], [1, 2], [2, 3], [0, 2], [1, 3], [2, 4]]\nexpected = 24",
+    "playground_run": "result = run_maximum_score(Solution, scores, edges)\nresult",
+    "playground_assert": "assert_maximum_score(result, expected)"
+}

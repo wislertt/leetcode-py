@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Binary Search
-**Tags:**
 
 **LeetCode:** [Problem 744](https://leetcode.com/problems/find-smallest-letter-greater-than-target/description/)
 

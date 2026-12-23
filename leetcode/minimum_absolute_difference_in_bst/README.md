@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Tree, Depth-First Search, Breadth-First Search, Binary Search Tree, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 530](https://leetcode.com/problems/minimum-absolute-difference-in-bst/description/)
 

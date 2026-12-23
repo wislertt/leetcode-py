@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Memoization
-**Tags:**
 
 **LeetCode:** [Problem 546](https://leetcode.com/problems/remove-boxes/description/)
 

@@ -1,0 +1,110 @@
+{
+    "problem_name": "number_of_ways_to_split_a_string",
+    "solution_class_name": "Solution",
+    "problem_number": "1573",
+    "problem_title": "Number of Ways to Split a String",
+    "difficulty": "Medium",
+    "topics": "Math, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a binary string `s`, you can split `s` into 3 **non-empty** strings `s1`, `s2`, and `s3` where `s1 + s2 + s3 = s`.\n\nReturn the number of ways `s` can be split such that the number of ones is the same in `s1`, `s2`, and `s3`. Since the answer may be too large, return it **modulo** 10<sup>9</sup> + 7.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"10101\"\nOutput: 4\nExplanation: There are four ways to split s in 3 parts where each part contain the same number of letters '1'.\n\"1|010|1\"\n\"1|01|01\"\n\"10|10|1\"\n\"10|1|01\"\n```"
+            },
+            {
+                "content": "```\nInput: s = \"1001\"\nOutput: 0\n```"
+            },
+            {
+                "content": "```\nInput: s = \"0000\"\nOutput: 3\nExplanation: There are three ways to split s in 3 parts.\n\"0|0|00\"\n\"0|00|0\"\n\"00|0|0\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `3 <= s.length <= 10^5`\n- `s[i]` is either `'0'` or `'1'`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "num_ways",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.num_ways(s)",
+    "helpers_assert_name": "num_ways",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_num_ways, run_num_ways\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfWaysToSplitAString",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "num_ways",
+                "signature": "(self, s: str) -> int",
+                "body": "        # TODO: Implement num_ways\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_num_ways",
+                "signature": "(self, s: str, expected: int)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('10101', 4)",
+                        "('1001', 0)",
+                        "('0000', 3)",
+                        "('000', 1)",
+                        "('111', 1)",
+                        "('101', 0)",
+                        "('100', 0)",
+                        "('11111', 0)",
+                        "('111111', 1)",
+                        "('100100010100110', 12)",
+                        "('00000', 6)",
+                        "('0001110000', 1)",
+                        "('1010100000', 4)",
+                        "('0000010101', 4)",
+                        "('100100100', 9)",
+                        "('110011000011', 15)"
+                    ]
+                },
+                "body": "        result = run_num_ways(Solution, s)\n        assert_num_ways(result, expected)"
+            },
+            {
+                "name": "test_num_ways_near_limits",
+                "signature": "(self, s: str, expected: int)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('0' * 100000, 999849973)",
+                        "('1' * 99999, 1)",
+                        "('1' * 100000, 0)",
+                        "('1' + '0' * 49998 + '1' + '0' * 49999 + '1', 499949986)",
+                        "('0' * 33333 + '111' + '0' * 66664, 1)"
+                    ]
+                },
+                "body": "        result = run_num_ways(Solution, s)\n        assert_num_ways(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_num_ways, assert_num_ways\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = '10101'\nexpected = 4",
+    "playground_run": "result = run_num_ways(Solution, s)\nresult",
+    "playground_assert": "assert_num_ways(result, expected)"
+}

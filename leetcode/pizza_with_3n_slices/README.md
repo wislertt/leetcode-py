@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Greedy, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 1388](https://leetcode.com/problems/pizza-with-3n-slices/description/)
 

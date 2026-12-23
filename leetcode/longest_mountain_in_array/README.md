@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Two Pointers, Dynamic Programming, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 845](https://leetcode.com/problems/longest-mountain-in-array/description/)
 

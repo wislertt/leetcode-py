@@ -1,0 +1,101 @@
+{
+    "problem_name": "replace_all_digits_with_characters",
+    "solution_class_name": "Solution",
+    "problem_number": "1844",
+    "problem_title": "Replace All Digits with Characters",
+    "difficulty": "Easy",
+    "topics": "String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** string `s` that has lowercase English letters in its **even** indices and digits in its **odd** indices.\n\nYou must perform an operation `shift(c, x)`, where `c` is a character and `x` is a digit, that returns the <code>x<sup>th</sup></code> character after `c`.\n\n- For example, `shift('a', 5) = 'f'` and `shift('x', 0) = 'x'`.\n\nFor every **odd** index `i`, you want to replace the digit `s[i]` with the result of the `shift(s[i-1], s[i])` operation.\n\nReturn `s` after replacing all digits. It is **guaranteed** that `shift(s[i-1], s[i])` will never exceed `'z'`.\n\n**Note** that `shift(c, x)` is **not** a preloaded function, but an operation *to be implemented* as part of the solution.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"a1c1e1\"\nOutput: \"abcdef\"\nExplanation: The digits are replaced as follows:\n- s[1] -> shift('a',1) = 'b'\n- s[3] -> shift('c',1) = 'd'\n- s[5] -> shift('e',1) = 'f'\n```"
+            },
+            {
+                "content": "```\nInput: s = \"a1b2c3d4e\"\nOutput: \"abbdcfdhe\"\nExplanation: The digits are replaced as follows:\n- s[1] -> shift('a',1) = 'b'\n- s[3] -> shift('b',2) = 'd'\n- s[5] -> shift('c',3) = 'f'\n- s[7] -> shift('d',4) = 'h'\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 100`\n- `s` consists only of lowercase English letters and digits.\n- `shift(s[i-1], s[i]) <= 'z'` for all **odd** indices `i`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "replace_digits",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.replace_digits(s)",
+    "helpers_assert_name": "replace_digits",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_replace_digits, run_replace_digits\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ReplaceAllDigitsWithCharacters",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "replace_digits",
+                "signature": "(self, s: str) -> str",
+                "body": "        # TODO: Implement replace_digits\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_replace_digits",
+                "signature": "(self, s: str, expected: str)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('a1c1e1', 'abcdef')",
+                        "('a1b2c3d4e', 'abbdcfdhe')",
+                        "('a', 'a')",
+                        "('z', 'z')",
+                        "('a0', 'aa')",
+                        "('a9', 'aj')",
+                        "('z0', 'zz')",
+                        "('q9', 'qz')",
+                        "('y1x2w3', 'yzxzwz')",
+                        "('a1a1a1', 'ababab')",
+                        "('h0e0l0l0o', 'hheellllo')",
+                        "('m5n4o3p2q1r', 'mrnrorprqrr')"
+                    ]
+                },
+                "body": "        result = run_replace_digits(Solution, s)\n        assert_replace_digits(result, expected)"
+            },
+            {
+                "name": "test_replace_digits_near_limits",
+                "test_decorator": "",
+                "signature": "(self, s: str, expected: str)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('a9' * 50, 'aj' * 50)",
+                        "('z0' * 50, 'z' * 100)",
+                        "('a1' * 49 + 'a', 'ab' * 49 + 'a')"
+                    ]
+                },
+                "body": "        result = run_replace_digits(Solution, s)\n        assert_replace_digits(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_replace_digits, assert_replace_digits\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'a1c1e1'\nexpected = 'abcdef'",
+    "playground_run": "result = run_replace_digits(Solution, s)\nresult",
+    "playground_assert": "assert_replace_digits(result, expected)"
+}

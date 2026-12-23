@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1262](https://leetcode.com/problems/greatest-sum-divisible-by-three/description/)
 

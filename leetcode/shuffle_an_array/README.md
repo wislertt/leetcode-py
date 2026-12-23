@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Design, Randomized
-**Tags:**
 
 **LeetCode:** [Problem 384](https://leetcode.com/problems/shuffle-an-array/description/)
 

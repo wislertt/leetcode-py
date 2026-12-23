@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Backtracking, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 89](https://leetcode.com/problems/gray-code/description/)
 

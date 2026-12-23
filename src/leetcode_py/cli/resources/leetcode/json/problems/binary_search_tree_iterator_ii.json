@@ -1,0 +1,113 @@
+{
+    "problem_name": "binary_search_tree_iterator_ii",
+    "solution_class_name": "BSTIterator",
+    "problem_number": "1586",
+    "problem_title": "Binary Search Tree Iterator II",
+    "difficulty": "Medium",
+    "topics": "Stack, Tree, Design, Binary Search Tree, Binary Tree, Iterator",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Implement the `BSTIterator` class that represents an iterator over the **[in-order traversal](https://en.wikipedia.org/wiki/Tree_traversal#In-order_(LNR))** of a binary search tree (BST):\n\n- `BSTIterator(TreeNode root)` Initializes an object of the `BSTIterator` class. The `root` of the BST is given as part of the constructor. The pointer should be initialized to a non-existent number smaller than any element in the BST.\n- `boolean hasNext()` Returns `true` if there exists a number in the traversal to the right of the pointer, otherwise returns `false`.\n- `int next()` Moves the pointer to the right, then returns the number at the pointer.\n- `boolean hasPrev()` Returns `true` if there exists a number in the traversal to the left of the pointer, otherwise returns `false`.\n- `int prev()` Moves the pointer to the left, then returns the number at the pointer.\n\nNotice that by initializing the pointer to a non-existent smallest number, the first call to `next()` will return the smallest element in the BST.\n\nYou may assume that `next()` and `prev()` calls will always be valid. That is, there will be at least a next/previous number in the in-order traversal when `next()`/`prev()` is called.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://raw.githubusercontent.com/doocs/leetcode/main/solution/1500-1599/1586.Binary%20Search%20Tree%20Iterator%20II/images/untitled-diagram-1.png)\n\n```\nInput\n[\"BSTIterator\", \"next\", \"next\", \"prev\", \"next\", \"hasNext\", \"next\", \"next\", \"next\", \"hasNext\", \"hasPrev\", \"prev\", \"prev\"]\n[[[7, 3, 15, null, null, 9, 20]], [null], [null], [null], [null], [null], [null], [null], [null], [null], [null], [null], [null]]\nOutput\n[null, 3, 7, 3, 7, true, 9, 15, 20, false, true, 15, 9]\n\nExplanation: The underlined element (between _ marks) is where the pointer is.\nBSTIterator bSTIterator = new BSTIterator([7, 3, 15, null, null, 9, 20]); // state is _ [3, 7, 9, 15, 20]\nbSTIterator.next(); // state becomes [_3_, 7, 9, 15, 20], return 3\nbSTIterator.next(); // state becomes [3, _7_, 9, 15, 20], return 7\nbSTIterator.prev(); // state becomes [_3_, 7, 9, 15, 20], return 3\nbSTIterator.next(); // state becomes [3, _7_, 9, 15, 20], return 7\nbSTIterator.hasNext(); // return true\nbSTIterator.next(); // state becomes [3, 7, _9_, 15, 20], return 9\nbSTIterator.next(); // state becomes [3, 7, 9, _15_, 20], return 15\nbSTIterator.next(); // state becomes [3, 7, 9, 15, _20_], return 20\nbSTIterator.hasNext(); // return false\nbSTIterator.hasPrev(); // return true\nbSTIterator.prev(); // state becomes [3, 7, 9, _15_, 20], return 15\nbSTIterator.prev(); // state becomes [3, 7, _9_, 15, 20], return 9\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The number of nodes in the tree is in the range `[1, 10^5]`.\n- `0 <= Node.val <= 10^6`\n- At most `10^5` calls will be made to `hasNext`, `next`, `hasPrev`, and `prev`.",
+    "readme_additional": "**Follow up:** Could you solve the problem without precalculating the values of the tree?",
+    "helpers_imports": "from leetcode_py import TreeNode",
+    "helpers_content": "",
+    "helpers_run_name": "binary_search_tree_iterator_ii",
+    "helpers_run_signature": "(solution_class: type, root_list: list[int | None], operations: list[str])",
+    "helpers_run_body": "    root = TreeNode[int].from_list(root_list)\n    iterator = solution_class(root)\n    results: list[int | bool | None] = [None]\n    for op in operations:\n        if op == 'next':\n            results.append(iterator.next())\n        elif op == 'has_next':\n            results.append(iterator.has_next())\n        elif op == 'prev':\n            results.append(iterator.prev())\n        elif op == 'has_prev':\n            results.append(iterator.has_prev())\n    return results, iterator",
+    "helpers_assert_name": "binary_search_tree_iterator_ii",
+    "helpers_assert_signature": "(result: list[int | bool | None], expected: list[int | bool | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "from leetcode_py import TreeNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_binary_search_tree_iterator_ii, run_binary_search_tree_iterator_ii\nfrom .solution import BSTIterator",
+    "test_content": "",
+    "test_class_name": "BinarySearchTreeIteratorII",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, root: TreeNode[int] | None) -> None",
+                "body": "        # TODO: Initialize iterator\n        pass"
+            },
+            {
+                "name": "has_next",
+                "signature": "(self) -> bool",
+                "body": "        # TODO: Implement has_next\n        return False"
+            },
+            {
+                "name": "next",
+                "signature": "(self) -> int",
+                "body": "        # TODO: Implement next\n        return 0"
+            },
+            {
+                "name": "has_prev",
+                "signature": "(self) -> bool",
+                "body": "        # TODO: Implement has_prev\n        return False"
+            },
+            {
+                "name": "prev",
+                "signature": "(self) -> int",
+                "body": "        # TODO: Implement prev\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_binary_search_tree_iterator_ii",
+                "signature": "(self, root_list: list[int | None], operations: list[str], expected: list[int | bool | None])",
+                "parametrize": "root_list, operations, expected",
+                "test_cases": {
+                    "list": [
+                        "([7, 3, 15, None, None, 9, 20], ['next', 'next', 'prev', 'next', 'has_next', 'next', 'next', 'next', 'has_next', 'has_prev', 'prev', 'prev'], [None, 3, 7, 3, 7, True, 9, 15, 20, False, True, 15, 9])",
+                        "([5], ['has_prev', 'has_next', 'next', 'has_prev', 'has_next'], [None, False, True, 5, False, False])",
+                        "([0], ['next', 'has_next', 'has_prev'], [None, 0, False, False])",
+                        "([2, 1], ['next', 'has_prev', 'next', 'has_prev', 'prev', 'has_prev', 'has_next'], [None, 1, False, 2, True, 1, False, True])",
+                        "([1, None, 2], ['has_next', 'next', 'next', 'prev', 'next', 'has_next'], [None, True, 1, 2, 1, 2, False])",
+                        "([1000000, 0], ['next', 'next', 'has_next', 'prev', 'has_prev', 'next'], [None, 0, 1000000, False, 0, False, 1000000])",
+                        "([2, 1, 3], ['next', 'next', 'next', 'prev', 'prev', 'next', 'next', 'has_next'], [None, 1, 2, 3, 2, 1, 2, 3, False])",
+                        "([3, 2, None, 1], ['next', 'next', 'next', 'has_next', 'prev', 'prev', 'has_prev'], [None, 1, 2, 3, False, 2, 1, False])",
+                        "([1, None, 2, None, 3], ['next', 'next', 'prev', 'next', 'next', 'has_next'], [None, 1, 2, 1, 2, 3, False])",
+                        "([4, 2, 6, 1, 3, 5, 7], ['next', 'next', 'next', 'next', 'next', 'next', 'next', 'has_next', 'prev', 'prev', 'prev', 'prev', 'prev', 'prev', 'has_prev'], [None, 1, 2, 3, 4, 5, 6, 7, False, 6, 5, 4, 3, 2, 1, False])",
+                        "([47, 17, 49, 8, 44, None, 56], ['has_prev', 'has_next', 'next', 'next', 'next', 'prev', 'has_next', 'prev', 'next', 'next', 'has_prev', 'next'], [None, False, True, 8, 17, 44, 17, True, 8, 17, 44, True, 47])",
+                        "([27, 21, 89, 11, 26, 75, None, None, None, None, None, 31, 76, None, 47], ['next', 'next', 'prev', 'next', 'has_prev', 'prev', 'has_next', 'next', 'has_prev', 'prev', 'has_prev', 'next', 'next', 'next', 'has_next'], [None, 11, 21, 11, 21, True, 11, True, 21, True, 11, False, 21, 26, 27, True])",
+                        "([32, 3, 33, None, 15, None, 62, 10, None, 39, 76, None, None, None, 45, 72, 82, None, None, 70], ['next', 'has_prev', 'next', 'next', 'next', 'next', 'next', 'prev', 'next', 'prev', 'prev', 'prev', 'prev', 'prev', 'next', 'prev', 'next', 'next'], [None, 3, False, 10, 15, 32, 33, 39, 33, 39, 33, 32, 15, 10, 3, 10, 3, 10, 15])",
+                        "([36, 27, 47, 20, 31, 37, 97, 8, 25, None, None, None, None, 92, 99, 0, 18, None, None, 74, None, None, None, None, None, 13, None, 64, 80, 11, None, 61, None, None, None, None, None, 48], ['next', 'has_prev', 'next', 'prev', 'next', 'prev', 'has_next', 'next', 'prev', 'next', 'prev', 'next', 'prev', 'next', 'next', 'has_next', 'next', 'next', 'has_next', 'prev', 'next', 'next', 'next', 'has_next', 'has_prev', 'has_prev'], [None, 0, False, 8, 0, 8, 0, True, 8, 0, 8, 0, 8, 0, 8, 11, True, 13, 18, True, 13, 18, 20, 25, True, True, True])"
+                    ]
+                },
+                "body": "        result, _ = run_binary_search_tree_iterator_ii(BSTIterator, root_list, operations)\n        assert_binary_search_tree_iterator_ii(result, expected)"
+            },
+            {
+                "name": "test_binary_search_tree_iterator_ii_near_limits",
+                "signature": "(self, root_list: list[int | None], operations: list[str], expected: list[int | bool | None])",
+                "parametrize": "root_list, operations, expected",
+                "test_cases": {
+                    "list": [
+                        "([99999] + [x for v in range(99998, -1, -1) for x in (v, None)], ['next', 'next', 'prev', 'has_prev', 'has_next'], [None, 0, 1, 0, False, True])",
+                        "([0] + [x for v in range(1, 49999) for x in (None, v)], ['next'] * 49999 + ['has_next'] + ['prev'] * 49998 + ['has_prev'], [None, *range(49999), False, *range(49997, -1, -1), False])"
+                    ]
+                },
+                "body": "        result, _ = run_binary_search_tree_iterator_ii(BSTIterator, root_list, operations)\n        assert_binary_search_tree_iterator_ii(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_binary_search_tree_iterator_ii, assert_binary_search_tree_iterator_ii\nfrom solution import BSTIterator",
+    "playground_setup": "# Example test case\nroot_list: list[int | None] = [7, 3, 15, None, None, 9, 20]\noperations = ['next', 'next', 'prev', 'next', 'has_next', 'next', 'next', 'next', 'has_next', 'has_prev', 'prev', 'prev']\nexpected: list[int | bool | None] = [None, 3, 7, 3, 7, True, 9, 15, 20, False, True, 15, 9]",
+    "playground_run": "result, iterator = run_binary_search_tree_iterator_ii(BSTIterator, root_list, operations)\nprint(result)\niterator",
+    "playground_assert": "assert_binary_search_tree_iterator_ii(result, expected)"
+}

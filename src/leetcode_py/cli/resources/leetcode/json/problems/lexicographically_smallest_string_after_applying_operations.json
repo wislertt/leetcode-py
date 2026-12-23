@@ -1,0 +1,111 @@
+{
+    "problem_name": "lexicographically_smallest_string_after_applying_operations",
+    "solution_class_name": "Solution",
+    "problem_number": "1625",
+    "problem_title": "Lexicographically Smallest String After Applying Operations",
+    "difficulty": "Medium",
+    "topics": "String, Depth-First Search, Breadth-First Search, Enumeration",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a string `s` of **even length** consisting of digits from `0` to `9`, and two integers `a` and `b`.\n\nYou can apply either of the following two operations any number of times and in any order on `s`:\n\n- Add `a` to all odd indices of `s` **(0-indexed)**. Digits post `9` are cycled back to `0`. For example, if `s = \"3456\"` and `a = 5`, `s` becomes `\"3951\"`.\n- Rotate `s` to the right by `b` positions. For example, if `s = \"3456\"` and `b = 1`, `s` becomes `\"6345\"`.\n\nReturn *the **lexicographically smallest** string you can obtain by applying the above operations any number of times on* `s`.\n\nA string `a` is lexicographically smaller than a string `b` (of the same length) if in the first position where `a` and `b` differ, string `a` has a letter that appears earlier in the alphabet than the corresponding letter in `b`. For example, `\"0158\"` is lexicographically smaller than `\"0190\"` because the first position they differ is at the third letter, and `'5'` comes before `'9'`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"5525\", a = 9, b = 2\nOutput: \"2050\"\nExplanation: We can apply the following operations:\nStart:  \"5525\"\nRotate: \"2555\"\nAdd:    \"2454\"\nAdd:    \"2353\"\nRotate: \"5323\"\nAdd:    \"5222\"\nAdd:    \"5121\"\nRotate: \"2151\"\nAdd:    \"2050\"\nThere is no way to obtain a string that is lexicographically smaller than \"2050\".\n```"
+            },
+            {
+                "content": "```\nInput: s = \"74\", a = 5, b = 1\nOutput: \"24\"\nExplanation: We can apply the following operations:\nStart:  \"74\"\nRotate: \"47\"\nAdd:    \"42\"\nRotate: \"24\"\nThere is no way to obtain a string that is lexicographically smaller than \"24\".\n```"
+            },
+            {
+                "content": "```\nInput: s = \"0011\", a = 4, b = 2\nOutput: \"0011\"\nExplanation: There are no sequence of operations that will give us a lexicographically smaller string than \"0011\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= s.length <= 100`\n- `s.length` is even.\n- `s` consists of digits from `0` to `9` only.\n- `1 <= a <= 9`\n- `1 <= b <= s.length - 1`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "find_lex_smallest_string",
+    "helpers_run_signature": "(solution_class: type, s: str, a: int, b: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.find_lex_smallest_string(s, a, b)",
+    "helpers_assert_name": "find_lex_smallest_string",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_find_lex_smallest_string, run_find_lex_smallest_string\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "LexicographicallySmallestStringAfterApplyingOperations",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "find_lex_smallest_string",
+                "signature": "(self, s: str, a: int, b: int) -> str",
+                "body": "        # TODO: Implement find_lex_smallest_string\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_find_lex_smallest_string",
+                "signature": "(self, s: str, a: int, b: int, expected: str)",
+                "parametrize": "s, a, b, expected",
+                "test_cases": {
+                    "list": [
+                        "('5525', 9, 2, '2050')",
+                        "('74', 5, 1, '24')",
+                        "('0011', 4, 2, '0011')",
+                        "('00', 1, 1, '00')",
+                        "('99', 1, 1, '00')",
+                        "('10', 5, 1, '01')",
+                        "('43987654', 7, 3, '00553311')",
+                        "('987654', 2, 4, '509472')",
+                        "('31415926', 5, 2, '21364654')",
+                        "('1212121212', 2, 2, '1010101010')",
+                        "('9876543210', 4, 6, '1098765432')",
+                        "('5485', 5, 2, '5485')",
+                        "('325638', 9, 3, '002062')",
+                        "('40112788', 3, 3, '00117783')",
+                        "('762812634527', 6, 11, '001836514665')",
+                        "('9568684741499198', 9, 1, '0000898381333037')",
+                        "('09390850207489650078', 8, 11, '00054694580588919883')"
+                    ]
+                },
+                "body": "        result = run_find_lex_smallest_string(Solution, s, a, b)\n        assert_find_lex_smallest_string(result, expected)"
+            },
+            {
+                "name": "test_find_lex_smallest_string_near_limits",
+                "signature": "(self, s: str, a: int, b: int, expected: str)",
+                "parametrize": "s, a, b, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "('9' * 100, 1, 1, '0' * 100)",
+                        "('5' * 100, 2, 99, '11' * 50)",
+                        "('1234567890' * 10, 3, 2, '1032547698' * 10)",
+                        "('9876543210' * 10, 5, 99, '0482604826' * 10)",
+                        "('0123456789' * 10, 9, 50, '0022446688' * 10)"
+                    ]
+                },
+                "body": "        result = run_find_lex_smallest_string(Solution, s, a, b)\n        assert_find_lex_smallest_string(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_find_lex_smallest_string, assert_find_lex_smallest_string\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = '5525'\na = 9\nb = 2\nexpected = '2050'",
+    "playground_run": "result = run_find_lex_smallest_string(Solution, s, a, b)\nresult",
+    "playground_assert": "assert_find_lex_smallest_string(result, expected)"
+}

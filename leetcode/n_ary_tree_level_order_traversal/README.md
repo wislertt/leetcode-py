@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Breadth-First Search
-**Tags:**
 
 **LeetCode:** [Problem 429](https://leetcode.com/problems/n-ary-tree-level-order-traversal/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Backtracking, Depth-First Search, Breadth-First Search, Graph Theory, Directed Acyclic Graph
-**Tags:**
 
 **LeetCode:** [Problem 797](https://leetcode.com/problems/all-paths-source-target/description/)
 

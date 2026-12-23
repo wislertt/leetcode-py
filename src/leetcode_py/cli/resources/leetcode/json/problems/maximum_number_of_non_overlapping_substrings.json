@@ -1,0 +1,106 @@
+{
+    "problem_name": "maximum_number_of_non_overlapping_substrings",
+    "solution_class_name": "Solution",
+    "problem_number": "1520",
+    "problem_title": "Maximum Number of Non-Overlapping Substrings",
+    "difficulty": "Hard",
+    "topics": "Hash Table, String, Greedy, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a string `s` of lowercase letters, you need to find the maximum number of **non-empty** substrings of `s` that meet the following conditions:\n\n1. The substrings do not overlap, that is for any two substrings `s[i..j]` and `s[x..y]`, either `j < x` or `i > y` is true.\n2. A substring that contains a certain character `c` must also contain all occurrences of `c`.\n\nFind *the maximum number of substrings that meet the above conditions*. If there are multiple solutions with the same number of substrings, *return the one with minimum total length.* It can be shown that there exists a unique solution of minimum total length.\n\nNotice that you can return the substrings in **any** order.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"adefaddaccc\"\nOutput: [\"e\",\"f\",\"ccc\"]\nExplanation: The following are all the possible substrings that meet the conditions:\n[\n  \"adefaddaccc\"\n  \"adefadda\",\n  \"ef\",\n  \"e\",\n  \"f\",\n  \"ccc\",\n]\nIf we choose the first string, we cannot choose anything else and we'd get only 1. If we choose \"adefadda\", we are left with \"ccc\" which is the only one that doesn't overlap, thus obtaining 2 substrings. Notice also, that it's not optimal to choose \"ef\" since it can be split into two. Therefore, the optimal way is to choose [\"e\",\"f\",\"ccc\"] which gives us 3 substrings. No other solution of the same number of substrings exist.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"abbaccd\"\nOutput: [\"d\",\"bb\",\"cc\"]\nExplanation: Notice that while the set of substrings [\"d\",\"abba\",\"cc\"] also has length 3, it's considered incorrect since it has larger total length.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 10^5`\n- `s` contains only lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_num_of_substrings",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_num_of_substrings(s)",
+    "helpers_assert_name": "max_num_of_substrings",
+    "helpers_assert_signature": "(result: list[str], expected: list[str]) -> bool",
+    "helpers_assert_body": "    assert sorted(result) == sorted(expected)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_num_of_substrings, run_max_num_of_substrings\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumNumberOfNonOverlappingSubstrings",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_num_of_substrings",
+                "signature": "(self, s: str) -> list[str]",
+                "body": "        # TODO: Implement max_num_of_substrings\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_num_of_substrings",
+                "signature": "(self, s: str, expected: list[str])",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('adefaddaccc', ['e', 'f', 'ccc'])",
+                        "('abbaccd', ['d', 'bb', 'cc'])",
+                        "('a', ['a'])",
+                        "('ab', ['a', 'b'])",
+                        "('aaaa', ['aaaa'])",
+                        "('abab', ['abab'])",
+                        "('abcabc', ['abcabc'])",
+                        "('abccba', ['cc'])",
+                        "('aabbcc', ['aa', 'bb', 'cc'])",
+                        "('abcdefg', ['a', 'b', 'c', 'd', 'e', 'f', 'g'])",
+                        "('abacaba', ['c'])",
+                        "('cabcccbaa', ['cabcccbaa'])",
+                        "('zyxxyzq', ['xx', 'q'])",
+                        "('baaaccbc', ['aaa'])",
+                        "('acadaabdbb', ['c'])",
+                        "('bebaedcaabdd', ['c'])",
+                        "('aaababafbdfdee', ['aaababafbdfd', 'ee'])"
+                    ]
+                },
+                "body": "        result = run_max_num_of_substrings(Solution, s)\n        assert_max_num_of_substrings(result, expected)"
+            },
+            {
+                "name": "test_max_num_of_substrings_near_limits",
+                "signature": "(self, s: str, expected: list[str])",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 100000, ['a' * 100000], id='all-a')",
+                        "pytest.param(''.join(c * 3846 for c in 'abcdefghijklmnopqrstuvwxyz'), [c * 3846 for c in 'abcdefghijklmnopqrstuvwxyz'], id='blocks')",
+                        "pytest.param('ab' * 50000, ['ab' * 50000], id='alternating')"
+                    ]
+                },
+                "body": "        result = run_max_num_of_substrings(Solution, s)\n        assert_max_num_of_substrings(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_num_of_substrings, assert_max_num_of_substrings\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'adefaddaccc'\nexpected = ['e', 'f', 'ccc']",
+    "playground_run": "result = run_max_num_of_substrings(Solution, s)\nresult",
+    "playground_assert": "assert_max_num_of_substrings(result, expected)"
+}

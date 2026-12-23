@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, String, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 960](https://leetcode.com/problems/delete-columns-to-make-sorted-iii/description/)
 

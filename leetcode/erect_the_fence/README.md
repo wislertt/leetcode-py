@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Geometry
-**Tags:**
 
 **LeetCode:** [Problem 587](https://leetcode.com/problems/erect-the-fence/description/)
 

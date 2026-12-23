@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Binary Search, Sliding Window, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree, Z Algorithm, Boyer–Moore String-Search Algorithm
-**Tags:**
 
 **LeetCode:** [Problem 1044](https://leetcode.com/problems/longest-duplicate-substring/description/)
 

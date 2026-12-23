@@ -1,0 +1,105 @@
+{
+    "problem_name": "minimum_absolute_difference_queries",
+    "solution_class_name": "Solution",
+    "problem_number": "1906",
+    "problem_title": "Minimum Absolute Difference Queries",
+    "difficulty": "Medium",
+    "topics": "Array, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "The **minimum absolute difference** of an array `a` is defined as the **minimum value** of `|a[i] - a[j]|`, where `0 <= i < j < a.length` and `a[i] != a[j]`. If all elements of `a` are the **same**, the minimum absolute difference is `-1`.\n\n- For example, the minimum absolute difference of the array <code>[5,<u>2</u>,<u>3</u>,7,2]</code> is `|2 - 3| = 1`. Note that it is not `0` because `a[i]` and `a[j]` must be different.\n\nYou are given an integer array `nums` and the array `queries` where <code>queries[i] = [l<sub>i</sub>, r<sub>i</sub>]</code>. For each query `i`, compute the **minimum absolute difference** of the **subarray** <code>nums[l<sub>i</sub>...r<sub>i</sub>]</code> containing the elements of `nums` between the **0-based** indices <code>l<sub>i</sub></code> and <code>r<sub>i</sub></code> (**inclusive**).\n\nReturn *an **array*** `ans` *where* `ans[i]` *is the answer to the* `i`<sup>th</sup> *query*.\n\nA **subarray** is a contiguous sequence of elements in an array.\n\nThe value of `|x|` is defined as:\n\n- `x` if `x >= 0`.\n- `-x` if `x < 0`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [1,3,4,8], queries = [[0,1],[1,2],[2,3],[0,3]]\nOutput: [2,1,4,1]\nExplanation: The queries are processed as follows:\n- queries[0] = [0,1]: The subarray is [1,3] and the minimum absolute difference is |1-3| = 2.\n- queries[1] = [1,2]: The subarray is [3,4] and the minimum absolute difference is |3-4| = 1.\n- queries[2] = [2,3]: The subarray is [4,8] and the minimum absolute difference is |4-8| = 4.\n- queries[3] = [0,3]: The subarray is [1,3,4,8] and the minimum absolute difference is |3-4| = 1.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [4,5,2,2,7,10], queries = [[2,3],[0,2],[0,5],[3,5]]\nOutput: [-1,1,1,3]\nExplanation: The queries are processed as follows:\n- queries[0] = [2,3]: The subarray is [2,2] and the minimum absolute difference is -1 because all the\n  elements are the same.\n- queries[1] = [0,2]: The subarray is [4,5,2] and the minimum absolute difference is |4-5| = 1.\n- queries[2] = [0,5]: The subarray is [4,5,2,2,7,10] and the minimum absolute difference is |4-5| = 1.\n- queries[3] = [3,5]: The subarray is [2,7,10] and the minimum absolute difference is |7-10| = 3.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>2 <= nums.length <= 10<sup>5</sup></code>\n- `1 <= nums[i] <= 100`\n- <code>1 <= queries.length <= 2 * 10<sup>4</sup></code>\n- <code>0 <= l<sub>i</sub> < r<sub>i</sub> < nums.length</code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_difference",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], queries: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_difference(nums, queries)",
+    "helpers_assert_name": "min_difference",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_difference, run_min_difference\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumAbsoluteDifferenceQueries",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_difference",
+                "signature": "(self, nums: list[int], queries: list[list[int]]) -> list[int]",
+                "body": "        # TODO: Implement min_difference\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_difference",
+                "signature": "(self, nums: list[int], queries: list[list[int]], expected: list[int])",
+                "parametrize": "nums, queries, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 3, 4, 8], [[0, 1], [1, 2], [2, 3], [0, 3]], [2, 1, 4, 1])",
+                        "([4, 5, 2, 2, 7, 10], [[2, 3], [0, 2], [0, 5], [3, 5]], [-1, 1, 1, 3])",
+                        "([1, 1], [[0, 1]], [-1])",
+                        "([1, 100], [[0, 1]], [99])",
+                        "([100, 99], [[0, 1]], [1])",
+                        "([7, 7, 7, 7, 7], [[0, 4], [1, 3], [0, 1]], [-1, -1, -1])",
+                        "([1, 2, 3, 4, 5], [[0, 4], [0, 1], [3, 4]], [1, 1, 1])",
+                        "([10, 8, 6, 4, 2], [[0, 4], [1, 3]], [2, 2])",
+                        "([1, 50, 100, 50, 1], [[0, 2], [2, 4], [0, 4], [1, 3]], [49, 49, 49, 50])",
+                        "([5, 90, 5, 90, 6], [[0, 3], [2, 4], [0, 4]], [85, 1, 1])",
+                        "([3, 3, 10, 10, 3], [[0, 1], [1, 2], [2, 3], [0, 4], [0, 4]], [-1, 7, -1, 7, 7])",
+                        "([4, 7, 4, 6, 2, 5, 5, 10], [[2, 4], [1, 3], [2, 6], [3, 4], [0, 7]], [2, 1, 1, 4, 1])",
+                        "([38, 27, 79, 44, 12, 3, 87, 30, 41, 60, 27, 43], [[5, 8], [6, 7], [2, 9], [4, 9], [0, 1]], [11, 57, 3, 9, 11])",
+                        "([2, 2, 2, 5, 3, 5, 1, 2, 2, 4, 4, 1, 2, 2, 5], [[3, 11], [10, 11], [0, 8], [3, 12], [1, 6]], [1, 3, 1, 1, 1])",
+                        "([97, 63, 41, 25, 81, 100, 91, 100, 79, 99, 87, 34, 82, 46, 8, 92, 69, 73, 61, 51], [[8, 10], [11, 13], [9, 19], [16, 19], [1, 2]], [8, 12, 4, 4, 22])"
+                    ]
+                },
+                "body": "        result = run_min_difference(Solution, nums, queries)\n        assert_min_difference(result, expected)"
+            },
+            {
+                "name": "test_min_difference_near_limits",
+                "signature": "(self, nums: list[int], queries: list[list[int]], expected: list[int])",
+                "parametrize": "nums, queries, expected",
+                "test_cases": {
+                    "list": [
+                        "([1] * 100000, [[0, 99999]] * 20000, [-1] * 20000)",
+                        "([1, 100] * 50000, [[0, 99999]] * 20000, [99] * 20000)",
+                        "(list(range(1, 101)) * 1000, [[0, 99999]] * 20000, [1] * 20000)",
+                        "([1] * 99999 + [100], [[0, 99998], [99998, 99999]] * 10000, [-1, 99] * 10000)"
+                    ]
+                },
+                "body": "        result = run_min_difference(Solution, nums, queries)\n        assert_min_difference(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_difference, assert_min_difference\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [1, 3, 4, 8]\nqueries = [[0, 1], [1, 2], [2, 3], [0, 3]]\nexpected = [2, 1, 4, 1]",
+    "playground_run": "result = run_min_difference(Solution, nums, queries)\nresult",
+    "playground_assert": "assert_min_difference(result, expected)"
+}

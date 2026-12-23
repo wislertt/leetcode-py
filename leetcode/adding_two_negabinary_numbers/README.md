@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math
-**Tags:**
 
 **LeetCode:** [Problem 1073](https://leetcode.com/problems/adding-two-negabinary-numbers/description/)
 

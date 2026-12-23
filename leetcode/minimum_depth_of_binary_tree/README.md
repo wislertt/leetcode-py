@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Tree, Depth-First Search, Breadth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 111](https://leetcode.com/problems/minimum-depth-of-binary-tree/description/)
 

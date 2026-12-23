@@ -10,16 +10,9 @@ empty directory, and it generates a complete practice environment there.
 This repository is itself just one practice environment kept in sync by
 the same generator.
 
-```bash
-pip install leetcode-py-sdk
-# or
-uv tool install leetcode-py-sdk
-```
-
-```bash
-mkdir my-practice && cd my-practice
-lcpy gen -t grind-75    # a full practice env, no repo checkout needed
-```
+[Install the CLI](/getting-started/installation#install-the-cli) first.
+`lcpy --version` prints the installed version, and
+`lcpy --install-completion` adds shell completion.
 
 ## lcpy gen
 
@@ -34,7 +27,14 @@ package.
 | `-d, --difficulty`   | Filter by `Easy`, `Medium`, or `Hard`                |
 | `--all`              | Generate every problem in the catalog                |
 | `-o, --output`       | Output directory (default: current directory)        |
-| `--force`            | Overwrite existing files                             |
+| `--force`            | Overwrite existing files, your `solution.py` too     |
+| `--no-check`         | Skip the format and check pass after generating      |
+
+Pick problems with exactly one of `-n`, `-s`, `-t` or `--all`; `-d` only
+filters that choice. When no selected problem has that difficulty, `lcpy` prints
+`No problems matched difficulty 'Hard'`. With `-t`, the message also names the tag.
+
+Each line below is a separate example:
 
 ```bash
 lcpy gen -n 1                          # Two Sum
@@ -42,8 +42,14 @@ lcpy gen -n 1 -n 125 -n 206            # several at once
 lcpy gen -s two_sum -s valid_palindrome
 lcpy gen -t grind-75 -o leetcode       # a whole collection
 lcpy gen -t grind-75 -d Easy           # collection + difficulty filter
-lcpy gen -n 1 --force                  # regenerate over existing files
+lcpy gen -n 1 --force                  # start over: replaces your solution.py
 ```
+
+After generating, `lcpy` formats and checks the new files. Lines such as
+`Found 2 errors (2 fixed, 0 remaining).` are that pass at work, not a failure.
+If a problem fails during generation, for example because it
+[already exists](/troubleshooting/files-already-exist), the others are still
+generated, formatted and checked, and the command exits with code 1.
 
 What lands on disk is documented in
 [Problem Anatomy](/practice/problem-anatomy), and running the suites is
@@ -85,10 +91,11 @@ lcpy scrape -s house-robber > house_robber.json
 
 Exit code `0` on success, `1` on error. Common failures:
 
-- Problem number or slug not in the catalog: check `lcpy list` first
+- [Problem number or name not in the catalog](/troubleshooting/unknown-problem): check `lcpy list`
 - Unknown tag: use one of the collection tags above
 - Unknown difficulty: use `Easy`, `Medium`, or `Hard`
-- Output files already exist: add `--force` to overwrite
+- [Problem already exists](/troubleshooting/files-already-exist): use another `-o` folder;
+  `--force` overwrites it, your `solution.py` included
 - Network errors during `scrape`: retry, or check the slug on leetcode.com
 
 ## Machine-readable docs

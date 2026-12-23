@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Stack
-**Tags:**
 
 **LeetCode:** [Problem 1003](https://leetcode.com/problems/check-if-word-is-valid-after-substitutions/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1013](https://leetcode.com/problems/partition-array-into-three-parts-with-equal-sum/description/)
 

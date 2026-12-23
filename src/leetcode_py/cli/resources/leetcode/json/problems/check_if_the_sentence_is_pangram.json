@@ -1,0 +1,104 @@
+{
+    "problem_name": "check_if_the_sentence_is_pangram",
+    "solution_class_name": "Solution",
+    "problem_number": "1832",
+    "problem_title": "Check if the Sentence Is Pangram",
+    "difficulty": "Easy",
+    "topics": "Hash Table, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A **pangram** is a sentence where every letter of the English alphabet appears at least once.\n\nGiven a string `sentence` containing only lowercase English letters, return `true` *if* `sentence` *is a **pangram**, or* `false` *otherwise*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: sentence = \"thequickbrownfoxjumpsoverthelazydog\"\nOutput: true\nExplanation: sentence contains at least one of every letter of the English alphabet.\n```"
+            },
+            {
+                "content": "```\nInput: sentence = \"leetcode\"\nOutput: false\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= sentence.length <= 1000`\n- `sentence` consists of lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "check_if_pangram",
+    "helpers_run_signature": "(solution_class: type, sentence: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.check_if_pangram(sentence)",
+    "helpers_assert_name": "check_if_pangram",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_check_if_pangram, run_check_if_pangram\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CheckIfTheSentenceIsPangram",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "check_if_pangram",
+                "signature": "(self, sentence: str) -> bool",
+                "body": "        # TODO: Implement check_if_pangram\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_check_if_pangram",
+                "signature": "(self, sentence: str, expected: bool)",
+                "parametrize": "sentence, expected",
+                "test_cases": {
+                    "list": [
+                        "('thequickbrownfoxjumpsoverthelazydog', True)",
+                        "('leetcode', False)",
+                        "('a', False)",
+                        "('z', False)",
+                        "('abcdefghijklmnopqrstuvwxyz', True)",
+                        "('zyxwvutsrqponmlkjihgfedcba', True)",
+                        "('abcdefghijklmnopqrstuvwxy', False)",
+                        "('bcdefghijklmnopqrstuvwxyz', False)",
+                        "('abcdefghijklnopqrstuvwxyz', False)",
+                        "('aaaaaaaaaaaaaaaaaaaaaaaaaa', False)",
+                        "('aaabcdefghijklmnopqrstuvwxyzzz', True)",
+                        "('packmyboxwithfivedozenliquorjugs', True)",
+                        "('sphinxofblackquartzjudgemyvow', True)",
+                        "('howvexinglyquickdaftzebrasjump', True)",
+                        "('abcdefghijklmabcdefghijklmabcdefghijklm', False)"
+                    ]
+                },
+                "body": "        result = run_check_if_pangram(Solution, sentence)\n        assert_check_if_pangram(result, expected)"
+            },
+            {
+                "name": "test_check_if_pangram_near_limits",
+                "signature": "(self, sentence: str, expected: bool)",
+                "parametrize": "sentence, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 1000, False, id='all-a')",
+                        "pytest.param('a' * 974 + 'abcdefghijklmnopqrstuvwxyz', True, id='letters-at-end')",
+                        "pytest.param('abcdefghijklmnopqrstuvwxy' * 40, False, id='missing-z')"
+                    ]
+                },
+                "body": "        result = run_check_if_pangram(Solution, sentence)\n        assert_check_if_pangram(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_check_if_pangram, assert_check_if_pangram\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nsentence = 'thequickbrownfoxjumpsoverthelazydog'\nexpected = True",
+    "playground_run": "result = run_check_if_pangram(Solution, sentence)\nresult",
+    "playground_assert": "assert_check_if_pangram(result, expected)"
+}

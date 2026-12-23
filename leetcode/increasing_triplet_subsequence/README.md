@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy, Longest Increasing Subsequence
-**Tags:**
 
 **LeetCode:** [Problem 334](https://leetcode.com/problems/increasing-triplet-subsequence/description/)
 

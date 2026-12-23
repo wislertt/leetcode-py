@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Memoization, Bitmask, Knapsack Problem, Complete Knapsack
-**Tags:**
 
 **LeetCode:** [Problem 638](https://leetcode.com/problems/shopping-offers/description/)
 

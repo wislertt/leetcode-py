@@ -1,0 +1,109 @@
+{
+    "problem_name": "closest_dessert_cost",
+    "solution_class_name": "Solution",
+    "problem_number": "1774",
+    "problem_title": "Closest Dessert Cost",
+    "difficulty": "Medium",
+    "topics": "Array, Dynamic Programming, Backtracking, Knapsack Problem, Mixed Knapsack",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You would like to make dessert and are preparing to buy the ingredients. You have `n` ice cream base flavors and `m` types of toppings to choose from. You must follow these rules when making your dessert:\n\n- There must be **exactly one** ice cream base.\n- You can add **one or more** types of topping or have no toppings at all.\n- There are **at most two** of **each type** of topping.\n\nYou are given three inputs:\n\n- `baseCosts`, an integer array of length `n`, where each `baseCosts[i]` represents the price of the i<sup>th</sup> ice cream base flavor.\n- `toppingCosts`, an integer array of length `m`, where each `toppingCosts[i]` is the price of **one** of the i<sup>th</sup> topping.\n- `target`, an integer representing your target price for dessert.\n\nYou want to make a dessert with a total cost as close to `target` as possible.\n\nReturn *the closest possible cost of the dessert to* `target`. If there are multiple, return *the **lower** one.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: baseCosts = [1,7], toppingCosts = [3,4], target = 10\nOutput: 10\nExplanation: Consider the following combination (all 0-indexed):\n- Choose base 1: cost 7\n- Take 1 of topping 0: cost 1 x 3 = 3\n- Take 0 of topping 1: cost 0 x 4 = 0\nTotal: 7 + 3 + 0 = 10.\n```"
+            },
+            {
+                "content": "```\nInput: baseCosts = [2,3], toppingCosts = [4,5,100], target = 18\nOutput: 17\nExplanation: Consider the following combination (all 0-indexed):\n- Choose base 1: cost 3\n- Take 1 of topping 0: cost 1 x 4 = 4\n- Take 2 of topping 1: cost 2 x 5 = 10\n- Take 0 of topping 2: cost 0 x 100 = 0\nTotal: 3 + 4 + 10 + 0 = 17. You cannot make a dessert with a total cost of 18.\n```"
+            },
+            {
+                "content": "```\nInput: baseCosts = [3,10], toppingCosts = [2,5], target = 9\nOutput: 8\nExplanation: It is possible to make desserts with cost 8 and 10. Return 8 as it is the lower cost.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == baseCosts.length`\n- `m == toppingCosts.length`\n- `1 <= n, m <= 10`\n- <code>1 <= baseCosts[i], toppingCosts[i] <= 10<sup>4</sup></code>\n- <code>1 <= target <= 10<sup>4</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "closest_cost",
+    "helpers_run_signature": "(solution_class: type, base_costs: list[int], topping_costs: list[int], target: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.closest_cost(base_costs, topping_costs, target)",
+    "helpers_assert_name": "closest_cost",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_closest_cost, run_closest_cost\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ClosestDessertCost",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "closest_cost",
+                "signature": "(self, base_costs: list[int], topping_costs: list[int], target: int) -> int",
+                "body": "        # TODO: Implement closest_cost\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_closest_cost",
+                "signature": "(self, base_costs: list[int], topping_costs: list[int], target: int, expected: int)",
+                "parametrize": "base_costs, topping_costs, target, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 7], [3, 4], 10, 10)",
+                        "([2, 3], [4, 5, 100], 18, 17)",
+                        "([3, 10], [2, 5], 9, 8)",
+                        "([1], [1], 1, 1)",
+                        "([10], [1], 1, 10)",
+                        "([5], [10000], 1, 5)",
+                        "([1], [1], 10000, 3)",
+                        "([4], [5], 9, 9)",
+                        "([8, 12], [100], 10, 8)",
+                        "([3, 3, 3], [2, 2], 8, 7)",
+                        "([2], [4], 4, 2)",
+                        "([10000], [10000], 10000, 10000)",
+                        "([9000, 10000], [1, 2, 3], 9500, 9012)",
+                        "([36, 27, 9], [14, 7, 22, 20, 25], 150, 150)",
+                        "([22, 14, 36, 30], [19, 17], 136, 108)",
+                        "([18, 23], [14], 6, 18)",
+                        "([29, 31, 39], [14, 6], 124, 79)"
+                    ]
+                },
+                "body": "        result = run_closest_cost(Solution, base_costs, topping_costs, target)\n        assert_closest_cost(result, expected)"
+            },
+            {
+                "name": "test_closest_cost_near_limits",
+                "signature": "(self, base_costs: list[int], topping_costs: list[int], target: int, expected: int)",
+                "parametrize": "base_costs, topping_costs, target, expected",
+                "test_cases": {
+                    "list": [
+                        "([10000] * 10, [10000] * 10, 10000, 10000)",
+                        "(list(range(1, 11)), [10000] * 10, 10000, 10001)",
+                        "([1] * 10, [476, 481, 487, 491, 499, 503, 509, 521, 523, 541], 10000, 10063)"
+                    ]
+                },
+                "body": "        result = run_closest_cost(Solution, base_costs, topping_costs, target)\n        assert_closest_cost(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_closest_cost, assert_closest_cost\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nbase_costs = [1, 7]\ntopping_costs = [3, 4]\ntarget = 10\nexpected = 10",
+    "playground_run": "result = run_closest_cost(Solution, base_costs, topping_costs, target)\nresult",
+    "playground_assert": "assert_closest_cost(result, expected)"
+}

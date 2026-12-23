@@ -11,7 +11,8 @@ uv run python scripts/problem_creation/batch.py status --list | while read -r N 
   [ "$SOURCE" = unscrapable ] && [ "$STATE" = waiting ] || continue
   D=$(printf '%04d-%04d' $((N / 100 * 100)) $((N / 100 * 100 + 99)))
   L=".scratch/batch/doocs_$D.txt"
-  [ -s "$L" ] || gh api "repos/doocs/leetcode/contents/solution/$D" --jq '.[].name' > "$L" < /dev/null
+  [ -s "$L" ] || curl -sf "https://api.github.com/repos/doocs/leetcode/contents/solution/$D" < /dev/null |
+    sed -n 's/^ *"name": "\(.*\)",$/\1/p' > "$L"
   FOLDER=$(grep "^0*$N\." "$L")
   F=".scratch/batch/scrape_$N.md"
   curl -sf "https://raw.githubusercontent.com/doocs/leetcode/main/solution/$D/${FOLDER// /%20}/README_EN.md" -o "$F" < /dev/null
@@ -36,6 +37,8 @@ Check each printed line before you spawn it:
 
     When the lookup fails twice, use the page's list, and search the other problems' JSON files for each name. Report a name that none of them has.
 
+- An example's explanation in a web copy can be wrong: check each against the reference and correct it.
+- Before you replace a mirror's image URL (`fastly.jsdelivr.net/gh/doocs`) with another, `curl` it, and keep it when it answers 200. Otherwise use the `assets.leetcode.com` link.
 - The page has only 2 or 3 examples, so you invent most cases. Check them all with a reference implementation (`TreeNode[int].from_list` for trees).
 - Design problem (its class is not `Solution`): model the JSON on `design_hit_counter.json`.
 - Output that grows exponentially: model the JSON on `n_queens.json`, which compares full sorted lists for small inputs and only the count for large ones.

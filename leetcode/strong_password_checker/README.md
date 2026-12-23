@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Greedy, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 420](https://leetcode.com/problems/strong-password-checker/description/)
 

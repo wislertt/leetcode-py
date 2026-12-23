@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String, Binary Search, Dynamic Programming, Trie, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 792](https://leetcode.com/problems/number-of-matching-subsequences/description/)
 

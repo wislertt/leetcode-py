@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Interactive, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 158](https://leetcode.com/problems/read-n-characters-given-read4-ii/description/)
 

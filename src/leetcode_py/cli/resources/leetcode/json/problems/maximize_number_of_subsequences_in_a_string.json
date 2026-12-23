@@ -1,0 +1,108 @@
+{
+    "problem_name": "maximize_number_of_subsequences_in_a_string",
+    "solution_class_name": "Solution",
+    "problem_number": "2207",
+    "problem_title": "Maximize Number of Subsequences in a String",
+    "difficulty": "Medium",
+    "topics": "String, Greedy, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** string `text` and another **0-indexed** string `pattern` of length `2`, both of which consist of only lowercase English letters.\n\nYou can add **either** `pattern[0]` **or** `pattern[1]` anywhere in `text` **exactly once**. Note that the character can be added even at the beginning or at the end of `text`.\n\nReturn *the **maximum** number of times* `pattern` *can occur as a **subsequence** of the modified* `text`.\n\nA **subsequence** is a string that can be derived from another string by deleting some or no characters without changing the order of the remaining characters.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: text = \"abdcdbc\", pattern = \"ac\"\nOutput: 4\nExplanation:\nIf we add pattern[0] = 'a' in between text[1] and text[2], we get \"abadcdbc\". Now, the number of times \"ac\" occurs as a subsequence is 4.\nSome other strings which have 4 subsequences \"ac\" after adding a character to text are \"aabdcdbc\" and \"abdacdbc\".\nHowever, strings such as \"abdcadbc\", \"abdccdbc\", and \"abdcdbcc\", although obtainable, have only 3 subsequences \"ac\" and are thus suboptimal.\nIt can be shown that it is not possible to get more than 4 subsequences \"ac\" by adding only one character.\n```"
+            },
+            {
+                "content": "```\nInput: text = \"aabb\", pattern = \"ab\"\nOutput: 6\nExplanation:\nSome of the strings which can be obtained from text and have 6 subsequences \"ab\" are \"aaabb\", \"aaabb\", and \"aabbb\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= text.length <= 10^5`\n- `pattern.length == 2`\n- `text` and `pattern` consist only of lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "maximum_subsequence_count",
+    "helpers_run_signature": "(solution_class: type, text: str, pattern: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.maximum_subsequence_count(text, pattern)",
+    "helpers_assert_name": "maximum_subsequence_count",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_maximum_subsequence_count, run_maximum_subsequence_count\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximizeNumberOfSubsequencesInAString",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "maximum_subsequence_count",
+                "signature": "(self, text: str, pattern: str) -> int",
+                "body": "        # TODO: Implement maximum_subsequence_count\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_maximum_subsequence_count",
+                "signature": "(self, text: str, pattern: str, expected: int)",
+                "parametrize": "text, pattern, expected",
+                "test_cases": {
+                    "list": [
+                        "('abdcdbc', 'ac', 4)",
+                        "('aabb', 'ab', 6)",
+                        "('a', 'ab', 1)",
+                        "('b', 'ab', 1)",
+                        "('z', 'ab', 0)",
+                        "('a', 'aa', 1)",
+                        "('aaaa', 'aa', 10)",
+                        "('bbbaaa', 'ab', 3)",
+                        "('aaabbb', 'ab', 12)",
+                        "('abababab', 'ab', 14)",
+                        "('fwymvreuftzgrcrxczjacqovduqaiig', 'yy', 1)",
+                        "('xyzxyz', 'qq', 0)",
+                        "('mpmpmppp', 'mp', 17)",
+                        "('cccbacbcab', 'bc', 8)",
+                        "('ccaabbabacccbabcabb', 'bb', 28)",
+                        "('baabbcaacabaaaab', 'ca', 21)",
+                        "('caccbabcaacaaca', 'ca', 35)"
+                    ]
+                },
+                "body": "        result = run_maximum_subsequence_count(Solution, text, pattern)\n        assert_maximum_subsequence_count(result, expected)"
+            },
+            {
+                "name": "test_maximum_subsequence_count_near_limits",
+                "signature": "(self, text: str, pattern: str, expected: int)",
+                "parametrize": "text, pattern, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 100000, 'aa', 5000050000, id='all-same')",
+                        "pytest.param('a' * 50000 + 'b' * 50000, 'ab', 2500050000, id='a-then-b')",
+                        "pytest.param('b' * 50000 + 'a' * 50000, 'ab', 50000, id='b-then-a')",
+                        "pytest.param('ab' * 50000, 'ab', 1250075000, id='alternating')",
+                        "pytest.param('z' * 100000, 'ab', 0, id='no-match')"
+                    ]
+                },
+                "body": "        result = run_maximum_subsequence_count(Solution, text, pattern)\n        assert_maximum_subsequence_count(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_maximum_subsequence_count, assert_maximum_subsequence_count\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntext = 'abdcdbc'\npattern = 'ac'\nexpected = 4",
+    "playground_run": "result = run_maximum_subsequence_count(Solution, text, pattern)\nresult",
+    "playground_assert": "assert_maximum_subsequence_count(result, expected)"
+}

@@ -1,0 +1,109 @@
+{
+    "problem_name": "longest_palindrome_by_concatenating_two_letter_words",
+    "solution_class_name": "Solution",
+    "problem_number": "2131",
+    "problem_title": "Longest Palindrome by Concatenating Two Letter Words",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, String, Greedy, Counting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array of strings `words`. Each element of `words` consists of **two** lowercase English letters.\n\nCreate the **longest possible palindrome** by selecting some elements from `words` and concatenating them in **any order**. Each element can be selected **at most once**.\n\nReturn *the **length** of the longest palindrome that you can create*. If it is impossible to create any palindrome, return `0`.\n\nA **palindrome** is a string that reads the same forward and backward.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: words = [\"lc\",\"cl\",\"gg\"]\nOutput: 6\nExplanation: One longest palindrome is \"lc\" + \"gg\" + \"cl\" = \"lcggcl\", of length 6.\nNote that \"clgglc\" is another longest palindrome that can be created.\n```"
+            },
+            {
+                "content": "```\nInput: words = [\"ab\",\"ty\",\"yt\",\"lc\",\"cl\",\"ab\"]\nOutput: 8\nExplanation: One longest palindrome is \"ty\" + \"lc\" + \"cl\" + \"yt\" = \"tylcclyt\", of length 8.\nNote that \"lcyttycl\" is another longest palindrome that can be created.\n```"
+            },
+            {
+                "content": "```\nInput: words = [\"cc\",\"ll\",\"xx\"]\nOutput: 2\nExplanation: One longest palindrome is \"cc\", of length 2.\nNote that \"ll\" is another longest palindrome that can be created, and so is \"xx\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= words.length <= 10^5`\n- `words[i].length == 2`\n- `words[i]` consists of lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "longest_palindrome",
+    "helpers_run_signature": "(solution_class: type, words: list[str])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.longest_palindrome(words)",
+    "helpers_assert_name": "longest_palindrome",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_longest_palindrome, run_longest_palindrome\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "LongestPalindromeByConcatenatingTwoLetterWords",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "longest_palindrome",
+                "signature": "(self, words: list[str]) -> int",
+                "body": "        # TODO: Implement longest_palindrome\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_longest_palindrome",
+                "signature": "(self, words: list[str], expected: int)",
+                "parametrize": "words, expected",
+                "test_cases": {
+                    "list": [
+                        "(['lc', 'cl', 'gg'], 6)",
+                        "(['ab', 'ty', 'yt', 'lc', 'cl', 'ab'], 8)",
+                        "(['cc', 'll', 'xx'], 2)",
+                        "(['ab'], 0)",
+                        "(['aa'], 2)",
+                        "(['ab', 'ba'], 4)",
+                        "(['ab', 'ab'], 0)",
+                        "(['aa', 'aa', 'aa'], 6)",
+                        "(['aa', 'aa', 'bb', 'bb', 'cc'], 10)",
+                        "(['gg', 'gg', 'gg', 'hh', 'hh', 'hh'], 10)",
+                        "(['ab', 'ab', 'ab', 'ba', 'ba'], 8)",
+                        "(['ab', 'cd', 'ef', 'gh'], 0)",
+                        "(['zz', 'az', 'za', 'az', 'za', 'zz', 'zz'], 14)",
+                        "(['ca', 'ab', 'bb', 'bb', 'ba', 'ba', 'ca'], 8)",
+                        "(['ba', 'ab', 'ac', 'ac', 'ab', 'ba'], 8)",
+                        "(['aa', 'ba', 'ab', 'ba', 'ba', 'ca'], 6)",
+                        "(['ac', 'ac', 'aa', 'ac', 'aa', 'ab', 'ca'], 8)"
+                    ]
+                },
+                "body": "        result = run_longest_palindrome(Solution, words)\n        assert_longest_palindrome(result, expected)"
+            },
+            {
+                "name": "test_longest_palindrome_near_limits",
+                "signature": "(self, words: list[str], expected: int)",
+                "parametrize": "words, expected",
+                "test_cases": {
+                    "list": [
+                        "(['ab', 'ba'] * 50000, 200000)",
+                        "(['aa'] * 99999, 199998)",
+                        "(['ab'] * 100000, 0)"
+                    ]
+                },
+                "body": "        result = run_longest_palindrome(Solution, words)\n        assert_longest_palindrome(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_longest_palindrome, assert_longest_palindrome\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nwords = ['lc', 'cl', 'gg']\nexpected = 6",
+    "playground_run": "result = run_longest_palindrome(Solution, words)\nresult",
+    "playground_assert": "assert_longest_palindrome(result, expected)"
+}

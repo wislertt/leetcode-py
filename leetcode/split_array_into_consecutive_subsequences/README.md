@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Greedy, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 659](https://leetcode.com/problems/split-array-into-consecutive-subsequences/description/)
 

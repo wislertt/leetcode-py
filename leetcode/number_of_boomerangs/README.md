@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Math
-**Tags:**
 
 **LeetCode:** [Problem 447](https://leetcode.com/problems/number-of-boomerangs/description/)
 

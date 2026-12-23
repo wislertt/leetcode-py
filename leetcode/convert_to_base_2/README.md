@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math
-**Tags:**
 
 **LeetCode:** [Problem 1017](https://leetcode.com/problems/convert-to-base-2/description/)
 

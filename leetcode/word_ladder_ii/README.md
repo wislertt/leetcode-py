@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Hash Table, String, Backtracking, Breadth-First Search, Bidirectional Search
-**Tags:**
 
 **LeetCode:** [Problem 126](https://leetcode.com/problems/word-ladder-ii/description/)
 

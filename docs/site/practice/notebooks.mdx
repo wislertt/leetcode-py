@@ -1,6 +1,6 @@
 ---
 title: Notebooks
-description: Every problem ships a playground notebook, which this repository keeps in git as plain Python in jupytext percent format.
+description: Every problem ships a playground notebook for trying inputs and inspecting data structures.
 ---
 
 `lcpy gen` writes a `playground.ipynb` in every problem directory, a scratchpad for poking
@@ -8,54 +8,21 @@ at inputs, inspecting data structures, and experimenting before you commit
 to an approach. See [Problem Anatomy](/practice/problem-anatomy) for where
 it fits.
 
-## Percent format in this repository
+## Open it
 
-This repository stores each playground as `playground.py`, in jupytext
-**percent format**: plain Python with `# %%` cell markers.
+Jupyter is not installed with the package. Either:
 
-```python
-# %%
-from helpers import assert_two_sum, run_two_sum
-from solution import Solution
+- **Jupyter**: in the [environment you practise in](/getting-started/installation#install-the-cli),
+  run `pip install jupyter` (with `uv`: `uv pip install jupyter`), then
+  `jupyter lab two_sum/playground.ipynb`.
+- **VS Code**: install the Jupyter extension and open `playground.ipynb`.
 
-# %%
-# Example test case
-nums = [2, 7, 11, 15]
-target = 9
-expected = [0, 1]
+The last cell asserts the result, so it fails until you solve the problem.
 
-# %%
-result = run_two_sum(Solution, nums, target)
-result
+<img src="/images/notebook-example.png" alt="A playground open as a notebook with executed cells" />
 
-# %%
-assert_two_sum(result, expected)
-```
-
-In git that means clean diffs, real code review, and mergeable history,
-with none of the JSON noise `.ipynb` would add.
-
-## Open it as a notebook
-
-A `playground.ipynb` opens in any notebook editor. For a `playground.py`, pick whichever fits your setup:
-
-- **VS Code**: the Python extension supports `# %%` cells natively; open
-  `playground.py` and run cells in the interactive window.
-- **JupyterLab with the jupytext contents manager**: same experience, in
-  the browser.
-- **One-off conversion**: `uv run jupytext --to ipynb
-leetcode/two_sum/playground.py` gives you a real `playground.ipynb`.
-
-<img src="/images/notebook-example.png" alt="playground.py open as a notebook with executed cells" />
-
-## Convert back before committing
-
-If you converted to `.ipynb`, or generated the problem with `bake p-gen`, convert back before you commit. The repo
-keeps only the `.py` form:
-
-```bash
-bake nb-to-py   # all .ipynb under leetcode/ -> py:percent, .ipynb deleted
-```
+Contributors: the repository stores each playground as `playground.py`; see
+[Playground Notebook Cells Do Not Render](/troubleshooting/notebook-cells).
 
 ## A scratchpad, not the contract
 

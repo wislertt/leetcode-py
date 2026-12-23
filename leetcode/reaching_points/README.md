@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Euclidean Algorithm, Greatest Common Divisor
-**Tags:**
 
 **LeetCode:** [Problem 780](https://leetcode.com/problems/reaching-points/description/)
 

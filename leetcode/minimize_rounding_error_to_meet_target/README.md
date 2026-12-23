@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, String, Dynamic Programming, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1058](https://leetcode.com/problems/minimize-rounding-error-to-meet-target/description/)
 

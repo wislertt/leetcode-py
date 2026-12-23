@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Concurrency
-**Tags:**
 
 **LeetCode:** [Problem 1114](https://leetcode.com/problems/print-in-order/description/)
 

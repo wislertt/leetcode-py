@@ -1,0 +1,103 @@
+{
+    "problem_name": "find_nearest_right_node_in_binary_tree",
+    "solution_class_name": "Solution",
+    "problem_number": "1602",
+    "problem_title": "Find Nearest Right Node in Binary Tree",
+    "difficulty": "Medium",
+    "topics": "Tree, Breadth-First Search, Binary Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given the `root` of a binary tree and a node `u` in the tree, return *the **nearest** node on the **same level** that is to the **right** of* `u`*, or return* `null` *if* `u` *is the rightmost node in its level*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1600-1699/1602.Find%20Nearest%20Right%20Node%20in%20Binary%20Tree/images/p3.png)\n\n```\nInput: root = [1,2,3,null,4,5,6], u = 4\nOutput: 5\nExplanation: The nearest node on the same level to the right of node 4 is node 5.\n```"
+            },
+            {
+                "content": "![Example 2](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1600-1699/1602.Find%20Nearest%20Right%20Node%20in%20Binary%20Tree/images/p2.png)\n\n```\nInput: root = [3,null,4,2], u = 2\nOutput: null\nExplanation: There are no nodes to the right of 2.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The number of nodes in the tree is in the range <code>[1, 10<sup>5</sup>]</code>.\n- <code>1 <= Node.val <= 10<sup>5</sup></code>\n- All values in the tree are **distinct**.\n- `u` is a node in the binary tree rooted at `root`.",
+    "readme_additional": "",
+    "helpers_imports": "from leetcode_py import TreeNode",
+    "helpers_content": "def find_by_val(root: TreeNode[int], val: int) -> TreeNode[int]:\n    stack = [root]\n    while stack:\n        node = stack.pop()\n        if node.val == val:\n            return node\n        stack.extend(child for child in (node.left, node.right) if child is not None)\n    raise ValueError(f\"no node with value {val}\")",
+    "helpers_run_name": "find_nearest_right_node",
+    "helpers_run_signature": "(solution_class: type, root_list: list[int | None], u_val: int)",
+    "helpers_run_body": "    root = TreeNode[int].from_list(root_list)\n    assert root is not None\n    u = find_by_val(root, u_val)\n    implementation = solution_class()\n    return implementation.find_nearest_right_node(root, u), root",
+    "helpers_assert_name": "find_nearest_right_node",
+    "helpers_assert_signature": "(result: tuple[TreeNode[int] | None, TreeNode[int]], expected: int | None) -> bool",
+    "helpers_assert_body": "    node, root = result\n    if expected is None:\n        assert node is None\n    else:\n        assert node is find_by_val(root, expected)\n    return True",
+    "solution_imports": "from leetcode_py import TreeNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_find_nearest_right_node, run_find_nearest_right_node\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindNearestRightNodeInBinaryTree",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "find_nearest_right_node",
+                "signature": "(self, root: TreeNode[int], u: TreeNode[int]) -> TreeNode[int] | None",
+                "body": "        # TODO: Implement find_nearest_right_node\n        return None"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_find_nearest_right_node",
+                "signature": "(self, root_list: list[int | None], u_val: int, expected: int | None)",
+                "parametrize": "root_list, u_val, expected",
+                "body": "        result = run_find_nearest_right_node(Solution, root_list, u_val)\n        assert_find_nearest_right_node(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3, None, 4, 5, 6], 4, 5)",
+                        "([3, None, 4, 2], 2, None)",
+                        "([1], 1, None)",
+                        "([1, 2, 3], 1, None)",
+                        "([1, 2, 3], 2, 3)",
+                        "([1, 2, 3], 3, None)",
+                        "([5, 4], 4, None)",
+                        "([5, None, 100000], 100000, None)",
+                        "([1, 2, 3, 4, 5, 6, 7], 5, 6)",
+                        "([1, 2, 3, 4, None, None, 7], 4, 7)",
+                        "([1, 2, 3, 4, None, None, 7], 7, None)",
+                        "([1, 2, 3, None, 4, None, 5, 6, None, None, 7], 6, 7)",
+                        "([1, 2, 3, 4, 5, None, 6, None, None, 7, None, 8], 7, 8)",
+                        "([10, 8, 6, 4, 2, 9, 7, 5, 3, 1], 2, 9)"
+                    ]
+                }
+            },
+            {
+                "name": "test_find_nearest_right_node_near_limits",
+                "signature": "(self, root_list: list[int | None], u_val: int, expected: int | None)",
+                "parametrize": "root_list, u_val, expected",
+                "body": "        result = run_find_nearest_right_node(Solution, root_list, u_val)\n        assert_find_nearest_right_node(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1, 100001)), 65536, 65537)",
+                        "(list(range(1, 100001)), 65535, None)",
+                        "([1, *(v for i in range(2, 100001) for v in (None, i))], 100000, None)"
+                    ]
+                },
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_find_nearest_right_node, assert_find_nearest_right_node\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nroot_list: list[int | None] = [1, 2, 3, None, 4, 5, 6]\nu_val = 4\nexpected = 5",
+    "playground_run": "result = run_find_nearest_right_node(Solution, root_list, u_val)\nresult",
+    "playground_assert": "assert_find_nearest_right_node(result, expected)"
+}

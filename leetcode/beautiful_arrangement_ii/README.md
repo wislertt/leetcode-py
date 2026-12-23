@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math
-**Tags:**
 
 **LeetCode:** [Problem 667](https://leetcode.com/problems/beautiful-arrangement-ii/description/)
 

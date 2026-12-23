@@ -1,0 +1,99 @@
+{
+    "problem_name": "keep_multiplying_found_values_by_two",
+    "solution_class_name": "Solution",
+    "problem_number": "2154",
+    "problem_title": "Keep Multiplying Found Values by Two",
+    "difficulty": "Easy",
+    "topics": "Array, Hash Table, Sorting, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array of integers `nums`. You are also given an integer `original` which is the first number that needs to be searched for in `nums`.\n\nYou then do the following steps:\n\n1. If `original` is found in `nums`, **multiply** it by two (i.e., set `original = 2 * original`).\n2. Otherwise, **stop** the process.\n3. **Repeat** this process with the new number as long as you keep finding the number.\n\nReturn *the **final** value of* `original`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [5,3,6,1,12], original = 3\nOutput: 24\nExplanation:\n- 3 is found in nums. 3 is multiplied by 2 to obtain 6.\n- 6 is found in nums. 6 is multiplied by 2 to obtain 12.\n- 12 is found in nums. 12 is multiplied by 2 to obtain 24.\n- 24 is not found in nums. Thus, 24 is returned.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [2,7,9], original = 4\nOutput: 4\nExplanation:\n- 4 is not found in nums. Thus, 4 is returned.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= nums.length <= 1000`\n- `1 <= nums[i], original <= 1000`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "find_final_value",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], original: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.find_final_value(nums, original)",
+    "helpers_assert_name": "find_final_value",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_find_final_value, run_find_final_value\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "KeepMultiplyingFoundValuesByTwo",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "find_final_value",
+                "signature": "(self, nums: list[int], original: int) -> int",
+                "body": "        # TODO: Implement find_final_value\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_find_final_value",
+                "signature": "(self, nums: list[int], original: int, expected: int)",
+                "parametrize": "nums, original, expected",
+                "test_cases": {
+                    "list": [
+                        "([5, 3, 6, 1, 12], 3, 24)",
+                        "([2, 7, 9], 4, 4)",
+                        "([1], 1, 2)",
+                        "([1], 2, 2)",
+                        "([1000], 1000, 2000)",
+                        "([2, 2, 2], 2, 4)",
+                        "([1, 2, 4, 8, 16], 1, 32)",
+                        "([16, 8, 4, 2, 1], 1, 32)",
+                        "([4, 8, 16], 2, 2)",
+                        "([3, 12, 24], 3, 6)",
+                        "([1, 2, 4, 8, 16, 32, 64, 128, 256, 512], 1, 1024)",
+                        "([250, 500, 1000, 7], 250, 2000)",
+                        "([9, 18, 18, 36, 5], 9, 72)",
+                        "([999, 998, 997], 500, 500)"
+                    ]
+                },
+                "body": "        result = run_find_final_value(Solution, nums, original)\n        assert_find_final_value(result, expected)"
+            },
+            {
+                "name": "test_find_final_value_near_limits",
+                "signature": "(self, nums: list[int], original: int, expected: int)",
+                "parametrize": "nums, original, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": ["([1000] * 1000, 1000, 2000)", "(list(range(1, 1001)), 1, 1024)"]
+                },
+                "body": "        result = run_find_final_value(Solution, nums, original)\n        assert_find_final_value(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_find_final_value, assert_find_final_value\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [5, 3, 6, 1, 12]\noriginal = 3\nexpected = 24",
+    "playground_run": "result = run_find_final_value(Solution, nums, original)\nresult",
+    "playground_assert": "assert_find_final_value(result, expected)"
+}

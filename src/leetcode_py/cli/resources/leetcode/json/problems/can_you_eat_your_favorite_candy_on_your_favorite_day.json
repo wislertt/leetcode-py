@@ -1,0 +1,101 @@
+{
+    "problem_name": "can_you_eat_your_favorite_candy_on_your_favorite_day",
+    "solution_class_name": "Solution",
+    "problem_number": "1744",
+    "problem_title": "Can You Eat Your Favorite Candy on Your Favorite Day?",
+    "difficulty": "Medium",
+    "topics": "Array, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **(0-indexed)** array of positive integers `candiesCount` where `candiesCount[i]` represents the number of candies of the i<sup>th</sup> type you have. You are also given a 2D array `queries` where <code>queries[i] = [favoriteType<sub>i</sub>, favoriteDay<sub>i</sub>, dailyCap<sub>i</sub>]</code>.\n\nYou play a game with the following rules:\n\n- You start eating candies on day **`0`**.\n- You **cannot** eat **any** candy of type `i` unless you have eaten **all** candies of type `i - 1`.\n- You must eat **at least** **one** candy per day until you have eaten all the candies.\n\nConstruct a boolean array `answer` such that `answer.length == queries.length` and `answer[i]` is `true` if you can eat a candy of type <code>favoriteType<sub>i</sub></code> on day <code>favoriteDay<sub>i</sub></code> without eating **more than** <code>dailyCap<sub>i</sub></code> candies on **any** day, and `false` otherwise. Note that you can eat different types of candy on the same day, provided that you follow rule 2.\n\nReturn *the constructed array* `answer`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: candiesCount = [7,4,5,3,8], queries = [[0,2,2],[4,2,4],[2,13,1000000000]]\nOutput: [true,false,true]\nExplanation:\n1- If you eat 2 candies (type 0) on day 0 and 2 candies (type 0) on day 1, you will eat a candy of type 0 on day 2.\n2- You can eat at most 4 candies each day.\n   If you eat 4 candies every day, you will eat 4 candies (type 0) on day 0 and 4 candies (type 0 and type 1) on day 1.\n   On day 2, you can only eat 4 candies (type 1 and type 2), so you cannot eat a candy of type 4 on day 2.\n3- If you eat 1 candy each day, you will eat a candy of type 2 on day 13.\n```"
+            },
+            {
+                "content": "```\nInput: candiesCount = [5,2,6,4,1], queries = [[3,1,2],[4,10,3],[3,10,100],[4,100,30],[1,3,1]]\nOutput: [false,true,true,false,false]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= candiesCount.length <= 10<sup>5</sup></code>\n- <code>1 <= candiesCount[i] <= 10<sup>5</sup></code>\n- <code>1 <= queries.length <= 10<sup>5</sup></code>\n- `queries[i].length == 3`\n- <code>0 <= favoriteType<sub>i</sub> < candiesCount.length</code>\n- <code>0 <= favoriteDay<sub>i</sub> <= 10<sup>9</sup></code>\n- <code>1 <= dailyCap<sub>i</sub> <= 10<sup>9</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "can_eat",
+    "helpers_run_signature": "(solution_class: type, candies_count: list[int], queries: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.can_eat(candies_count, queries)",
+    "helpers_assert_name": "can_eat",
+    "helpers_assert_signature": "(result: list[bool], expected: list[bool]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_can_eat, run_can_eat\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CanYouEatYourFavoriteCandyOnYourFavoriteDay",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "can_eat",
+                "signature": "(self, candies_count: list[int], queries: list[list[int]]) -> list[bool]",
+                "body": "        # TODO: Implement can_eat\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_can_eat",
+                "signature": "(self, candies_count: list[int], queries: list[list[int]], expected: list[bool])",
+                "parametrize": "candies_count, queries, expected",
+                "test_cases": {
+                    "list": [
+                        "([7, 4, 5, 3, 8], [[0, 2, 2], [4, 2, 4], [2, 13, 1000000000]], [True, False, True])",
+                        "([5, 2, 6, 4, 1], [[3, 1, 2], [4, 10, 3], [3, 10, 100], [4, 100, 30], [1, 3, 1]], [False, True, True, False, False])",
+                        "([1], [[0, 0, 1], [0, 1, 1]], [True, False])",
+                        "([5], [[0, 4, 1], [0, 5, 1], [0, 0, 1000000000]], [True, False, True])",
+                        "([3, 3], [[1, 0, 3], [1, 0, 4], [1, 5, 1], [1, 6, 1]], [False, True, True, False])",
+                        "([3, 3], [[0, 2, 1], [0, 3, 1], [1, 2, 1], [1, 3, 1]], [True, False, False, True])",
+                        "([4, 4, 4], [[2, 1, 4], [2, 1, 5], [0, 3, 1], [0, 4, 1]], [False, True, True, False])",
+                        "([1, 1, 1, 1], [[3, 0, 3], [3, 0, 4], [3, 3, 1], [3, 4, 1]], [False, True, True, False])",
+                        "([2, 4, 6, 8, 10], [[4, 1, 10], [4, 1, 11], [2, 11, 1], [2, 12, 1]], [False, True, True, False])",
+                        "([100, 1, 100], [[1, 100, 1], [1, 101, 1], [1, 1, 50], [1, 1, 51]], [True, False, False, True])",
+                        "([8, 4, 4, 5], [[1, 20, 3], [2, 19, 2], [2, 15, 5], [1, 13, 2], [0, 3, 8], [1, 8, 2]], [False, False, True, False, True, True])",
+                        "([2, 6, 2, 6], [[0, 2, 1], [0, 15, 4], [1, 1, 4], [0, 12, 6], [1, 14, 1]], [False, False, True, False, False])",
+                        "([7, 1, 2, 1, 6], [[1, 5, 1], [2, 5, 6], [4, 2, 8], [4, 3, 8], [3, 17, 3]], [False, True, True, True, False])"
+                    ]
+                },
+                "body": "        result = run_can_eat(Solution, candies_count, queries)\n        assert_can_eat(result, expected)"
+            },
+            {
+                "name": "test_can_eat_near_limits",
+                "test_decorator": "",
+                "signature": "(self, candies_count: list[int], queries: list[list[int]], expected: list[bool])",
+                "parametrize": "candies_count, queries, expected",
+                "test_cases": {
+                    "list": [
+                        "([100000] * 100000, [[99999, 10**9, 1], [99999, 10**9, 10**9], [0, 0, 1], [99999, 0, 10**9]] * 25000, [False, True, True, False] * 25000)",
+                        "([1] * 100000, [[99999, 99999, 1], [99999, 0, 99999], [99999, 0, 100000], [0, 1, 1]] * 25000, [True, False, True, False] * 25000)"
+                    ]
+                },
+                "body": "        result = run_can_eat(Solution, candies_count, queries)\n        assert_can_eat(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_can_eat, assert_can_eat\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ncandies_count = [7, 4, 5, 3, 8]\nqueries = [[0, 2, 2], [4, 2, 4], [2, 13, 1000000000]]\nexpected = [True, False, True]",
+    "playground_run": "result = run_can_eat(Solution, candies_count, queries)\nresult",
+    "playground_assert": "assert_can_eat(result, expected)"
+}

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, String, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 955](https://leetcode.com/problems/delete-columns-to-make-sorted-ii/description/)
 

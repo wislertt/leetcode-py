@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Math, Geometry, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 883](https://leetcode.com/problems/projection-area-of-3d-shapes/description/)
 

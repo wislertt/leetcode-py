@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Stack
-**Tags:**
 
 **LeetCode:** [Problem 591](https://leetcode.com/problems/tag-validator/description/)
 

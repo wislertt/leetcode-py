@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, String, Design, Trie
-**Tags:**
 
 **LeetCode:** [Problem 745](https://leetcode.com/problems/prefix-and-suffix-search/description/)
 

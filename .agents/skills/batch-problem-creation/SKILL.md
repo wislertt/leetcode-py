@@ -28,12 +28,11 @@ On `BATCH EXISTS`, find out what that batch is before you change anything, and a
 - Interrupted, to resume: do "Stop every subagent" in step 2, then run `batch.py claim --resume`. It logs every running attempt as `LOST`, and the next attempt would share a folder with a worker still alive. Run each `finish` command it prints. Those attempts wrote a complete report and stopped before they logged it. With no problem done or failed yet, run `batch.py manifest` with no count, which fills the manifest to the count the batch saved. When it has none, ask the user for the count. Otherwise go to "Spawn".
 - Abandoned: do "Stop every subagent" in step 2, run `batch.py abandon`, check its list, then `batch.py abandon --yes` and claim again. It keeps the problems that passed and edits to tracked files, such as numbers filed in `unscrapable.py`. `claim` refuses any uncommitted change, so the user first commits or removes these and whatever else it lists.
 
-Then run `batch.py manifest {count}`, or `batch.py manifest --unscrapable` for that keyword. It scrapes each pick and prints one line for it. Only a `QUEUE` line gets built. File each `NON_PYTHON` and `PREMIUM` number in `unscrapable.py` as `(number, "kebab-name")`, with the name from its line:
+Then run `batch.py manifest {count}`, or `batch.py manifest --unscrapable` for that keyword. It scrapes each pick, prints one line for it and files each `NON_PYTHON` and `PREMIUM` number in `unscrapable.py`. Only a `QUEUE` line gets built.
 
-- `NON_PYTHON`: a SQL, shell or JavaScript problem. Add it to `NON_PYTHON_PROBLEMS`.
-- `PREMIUM`: LeetCode does not give its statement. Add it at the bottom of `UNSCRAPABLE_QUEUE`, which is in discovery order. The next `manifest` run returns it as a `QUEUE` line.
-- `FAILED`: the lookup failed, which says nothing about the problem. File nothing and retry once. When every number is `FAILED`, the network or LeetCode is blocking you, so stop and tell the user.
-- `NOT_FOUND`: LeetCode has no problem with that number. File nothing and tell the user. Another number takes its place.
+- `PREMIUM`: LeetCode does not give its statement. The next `manifest` run returns it as a `QUEUE` line.
+- `FAILED`: the lookup failed, which says nothing about the problem. Retry once. When every number is `FAILED`, the network or LeetCode is blocking you, so stop and tell the user.
+- `NOT_FOUND`: LeetCode has no problem with that number. Tell the user. Another number takes its place.
 
 Run `batch.py manifest` again, with no count, until the manifest holds the count, or the run prints only its total and `FAILED` numbers you already retried. In the second case, go on with a smaller batch and tell the user where each lost number went. Finish the manifest before the first spawn, because each created problem changes what the picker returns.
 
@@ -43,7 +42,7 @@ When `batch.py status --list` shows an `unscrapable` source, read [`web-flow.md`
 
 ### Spawn
 
-Keep 8 subagents running, or the number the user gives, or as many as your tool allows, if fewer. Start each one so that its report reaches you while the others still run (in the background, when your tool has that), and refill its slot on that report, not when the group has ended. On every turn, count the ones still running, from your tool's own list when it has one, and spawn the whole deficit at once: reports arrive late and in clumps, so one spawn per report lets the count sink.
+Keep 8 subagents running, or the number the user gives, or as many as your tool allows, if fewer. Use a mid-tier model (Sonnet in Claude Code). Start each one so that its report reaches you while the others still run (in the background, when your tool has that), and refill its slot on that report, not when the group has ended. On every turn, count the ones still running, from your tool's own list when it has one, and spawn the whole deficit at once: reports arrive late and in clumps, so one spawn per report lets the count sink.
 
 Take each number from the `waiting` lines of `batch.py status`, run in the same turn, and never from memory or by counting up (the manifest has gaps). A number that failed is a retry, so read "On each report" before you spawn it.
 
@@ -83,7 +82,7 @@ By now your context holds every spawn and report: one orchestrator of 50 problem
 
 - the worktree, and that the batch's state is in `.scratch/batch`
 - the counts: problems asked for, created, failed and skipped, and subagents run
-- your own facts for the debrief (item 3 of step 4), and what the report of item 7 needs from steps 1 and 2, such as a lost number
+- your own facts for the debrief (item 3 of step 4), with the average, minimum and maximum tokens per subagent where your tool reports them, and what the report of item 7 needs from steps 1 and 2, such as a lost number
 
 It cannot reach the user. Where steps 3 and 4 say to ask or show the user, it returns that to you, and you pass the answer back. Show the user its report and its commit command.
 
@@ -93,20 +92,13 @@ Run every gate, in this order.
 
 To give up on a problem after 3.2 has staged it, run `batch.py skip {N}`: it refuses and prints the `git restore --staged` command that unstages its files. Run that command, then the skip again. Then take its name out of `tags.json5` and run the gates again from 3.2.
 
-### 3.1 Tags
-
-Insert the tags:
+### 3.1 Register
 
 ```bash
-uv run python scripts/problem_creation/batch.py status --list | while read -r N TAG _ STATE NAME; do
-  [ "$STATE" = done ] && [ "$TAG" != none ] || continue
-  uv run python scripts/problem_creation/insert_tag.py "$TAG" "$NAME" < /dev/null || echo "NOT INSERTED $N: $NAME"
-done
+uv run python scripts/problem_creation/batch.py register
 ```
 
-The block is safe to run again. `NOT INSERTED` means that `src/leetcode_py/cli/resources/leetcode/json/tags.json5` has no block for that tag: correct the cause, then run the block again until none prints.
-
-Set the default `problem: str = "..."` in `bakefile.py` to the name in the last `done` line of `batch.py status --list`, and move each created `unscrapable` entry from `UNSCRAPABLE_QUEUE` to `UNSCRAPABLE_HANDLED`.
+It adds each passed problem to its tag in `tags.json5`, sets the default problem in `bakefile.py` and moves its `unscrapable` entry to `UNSCRAPABLE_HANDLED`. On `tag block not found`, `tags.json5` lacks that tag: correct the cause and run it again, which is safe.
 
 ### 3.2 Notebooks and lint
 
@@ -132,13 +124,7 @@ Pass: `No changes found in any of the specified tags.` For a `Missing` line, fol
 bake check-test-cases
 ```
 
-CI runs the same command, and it fails a problem with 10 cases or fewer. Add checked cases to the JSON, then rebuild the other files with this command, because `bake p-gen -p <name> -f` overwrites `solution.py` with a stub:
-
-```bash
-uv run python scripts/problem_creation/batch.py regenerate <name>
-```
-
-It never writes `solution.py`, and it puts the other files back when it fails. Run 3.2 again after any regeneration, because it formats the new files.
+CI runs the same command, and it fails a problem with fewer cases than the [`problem-creation` skill](../problem-creation/SKILL.md) requires. Add checked cases to the JSON, then rebuild the other files by "Problem folders" in `CODING_STANDARDS.md`. Run 3.2 again after any regeneration, because it formats the new files.
 
 ### 3.5 Consistency
 
@@ -170,14 +156,14 @@ grep -rl "TODO: Implement" docs/site/problems/ leetcode/*/solution.py | wc -l   
 3. Write what the run learned, by `docs/agents/debrief.md`, to `.tracker/archive/<YYYY-MM-DD>-batch-<first>-<last>.md`, the first and last problem numbers. Its facts are what `batch.py facts` prints, from the agents' reports, and your own, such as a step that failed and what it cost, or a wrong or unused line in a skill. Merge repeats into one line with a count. Write no file when there is no fact.
 4. Record the metrics that `batch.py summary` prints. The baseline is 482 to 496 problems per hour with 8 Sonnet subagents (2026-12-23, two batches of 50). Beside the rate of a resumed batch, write "resumed, not comparable" everywhere, because it includes idle time. For a run without subagents, write "no subagents, not comparable". For each experiment in `.tracker/backlog/` that this batch measured, add the date, the batch size, the number of subagents (0 without them) and the value of its metric under its `## Comments`.
 5. File an idea that changes how a batch runs (concurrency, step order, gates) as `.tracker/backlog/<slug>.md`, by `docs/agents/issue-tracker.md`. Give it `Hypothesis:`, `Success:` and `Metric:` lines, with this batch's value of the metric as the baseline.
-6. Stage the commit: run `batch.py stage`, then `git add` these, each only when this batch changed it: `tags.json5`, `unscrapable.py`, `bakefile.py` and the `.tracker/` files of items 3 to 5. Then run `pre-commit run`, and fix, stage and run again until clean, because gitleaks reads only staged files and these were not staged in 3.2. Name anything `git status --short` still shows as unstaged to the user, and leave it.
-7. Report to the user: problems created, failed and skipped with reasons, the result of each gate, the re-test count, the problems per hour, and the debrief and backlog files, or in a contribution what they would hold.
+6. Stage the commit. In a contribution, first run `git restore --staged --worktree bakefile.py`: the default that `register` sets there conflicts between pull requests. Run `batch.py stage`, then `git add` these, each only when this batch changed it: `tags.json5`, `unscrapable.py`, `bakefile.py` and the `.tracker/` files of items 3 to 5. Then run `pre-commit run`, and fix, stage and run again until clean, because gitleaks reads only staged files and these were not staged in 3.2. Name anything `git status --short` still shows as unstaged to the user, and leave it.
+7. Report to the user: problems created, failed and skipped with reasons, the result of each gate, the re-test count, each official example left out (`batch.py facts` lists them) with its reason, the problems per hour, and the debrief and backlog files, or in a contribution what they would hold.
 8. Check that `batch.py abandon`, which only lists, names no problem's files. Then show the user a ready-to-paste command that commits and, only when the commit succeeds, deletes the state, so a commit that a hook refuses can still be staged again:
 
     ```bash
-    git commit -m "<message>" && uv run python scripts/problem_creation/batch.py abandon --yes
+    git commit -m "feat: add <count> problems (<first>-<last>)" && uv run python scripts/problem_creation/batch.py abandon --yes
     ```
 
-    The user commits. When the commit fails, fix the cause, repeat item 6 and give the same command again.
+    The user commits, and a contributor then opens the pull request by "Add one problem with your agent" in `CONTRIBUTING.md`. When the commit fails, fix the cause, repeat item 6 and give the same command again.
 
 Leave the skills as they are during a batch. A retro turns debriefs and measured experiments into skill edits, with the maintainer's approval.

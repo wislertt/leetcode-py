@@ -1,0 +1,95 @@
+{
+    "problem_name": "the_number_of_full_rounds_you_have_played",
+    "solution_class_name": "Solution",
+    "problem_number": "1904",
+    "problem_title": "The Number of Full Rounds You Have Played",
+    "difficulty": "Medium",
+    "topics": "Math, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are participating in an online chess tournament. There is a chess round that starts every `15` minutes. The first round of the day starts at `00:00`, and after every `15` minutes, a new round starts.\n\n- For example, the second round starts at `00:15`, the fourth round starts at `00:45`, and the seventh round starts at `01:30`.\n\nYou are given two strings `loginTime` and `logoutTime` where:\n\n- `loginTime` is the time you will login to the game, and\n- `logoutTime` is the time you will logout from the game.\n\nIf `logoutTime` is **earlier** than `loginTime`, this means you have played from `loginTime` to midnight and from midnight to `logoutTime`.\n\nReturn *the number of full chess rounds you have played in the tournament*.\n\n**Note:** All the given times follow the 24-hour clock. That means the first round of the day starts at `00:00` and the last round of the day starts at `23:45`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: loginTime = \"09:31\", logoutTime = \"10:14\"\nOutput: 1\nExplanation: You played one full round from 09:45 to 10:00.\nYou did not play the full round from 09:30 to 09:45 because you logged in at 09:31 after it began.\nYou did not play the full round from 10:00 to 10:15 because you logged out at 10:14 before it ended.\n```"
+            },
+            {
+                "content": "```\nInput: loginTime = \"21:30\", logoutTime = \"03:00\"\nOutput: 22\nExplanation: You played 10 full rounds from 21:30 to 00:00 and 12 full rounds from 00:00 to 03:00.\n10 + 12 = 22.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `loginTime` and `logoutTime` are in the format `hh:mm`.\n- `00 <= hh <= 23`\n- `00 <= mm <= 59`\n- `loginTime` and `logoutTime` are not equal.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "number_of_rounds",
+    "helpers_run_signature": "(solution_class: type, login_time: str, logout_time: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.number_of_rounds(login_time, logout_time)",
+    "helpers_assert_name": "number_of_rounds",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_number_of_rounds, run_number_of_rounds\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "TheNumberOfFullRoundsYouHavePlayed",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "number_of_rounds",
+                "signature": "(self, login_time: str, logout_time: str) -> int",
+                "body": "        # TODO: Implement number_of_rounds\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_number_of_rounds",
+                "signature": "(self, login_time: str, logout_time: str, expected: int)",
+                "parametrize": "login_time, logout_time, expected",
+                "test_cases": {
+                    "list": [
+                        "('09:31', '10:14', 1)",
+                        "('21:30', '03:00', 22)",
+                        "('00:00', '23:59', 95)",
+                        "('00:01', '00:00', 95)",
+                        "('00:00', '00:15', 1)",
+                        "('00:00', '00:14', 0)",
+                        "('00:01', '00:14', 0)",
+                        "('00:14', '00:30', 1)",
+                        "('00:16', '00:29', 0)",
+                        "('12:01', '12:00', 95)",
+                        "('23:45', '00:00', 1)",
+                        "('23:46', '00:14', 0)",
+                        "('23:59', '00:00', 0)",
+                        "('23:59', '23:58', 95)",
+                        "('10:00', '11:00', 4)",
+                        "('10:01', '10:59', 2)",
+                        "('16:28', '14:26', 87)",
+                        "('04:27', '22:00', 70)",
+                        "('22:27', '05:34', 28)",
+                        "('22:59', '10:23', 45)"
+                    ]
+                },
+                "body": "        result = run_number_of_rounds(Solution, login_time, logout_time)\n        assert_number_of_rounds(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_number_of_rounds, assert_number_of_rounds\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nlogin_time = '09:31'\nlogout_time = '10:14'\nexpected = 1",
+    "playground_run": "result = run_number_of_rounds(Solution, login_time, logout_time)\nresult",
+    "playground_assert": "assert_number_of_rounds(result, expected)"
+}

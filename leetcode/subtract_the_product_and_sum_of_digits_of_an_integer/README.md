@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math
-**Tags:**
 
 **LeetCode:** [Problem 1281](https://leetcode.com/problems/subtract-the-product-and-sum-of-digits-of-an-integer/description/)
 

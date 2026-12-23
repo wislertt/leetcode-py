@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Concurrency
-**Tags:**
 
 **LeetCode:** [Problem 1195](https://leetcode.com/problems/fizz-buzz-multithreaded/description/)
 

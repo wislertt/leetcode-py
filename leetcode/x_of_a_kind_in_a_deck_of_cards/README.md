@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, Math, Counting, Number Theory, Euclidean Algorithm, Greatest Common Divisor
-**Tags:**
 
 **LeetCode:** [Problem 914](https://leetcode.com/problems/x-of-a-kind-in-a-deck-of-cards/description/)
 

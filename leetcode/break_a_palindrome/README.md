@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1328](https://leetcode.com/problems/break-a-palindrome/description/)
 

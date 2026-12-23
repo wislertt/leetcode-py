@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Math, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1252](https://leetcode.com/problems/cells-with-odd-values-in-a-matrix/description/)
 

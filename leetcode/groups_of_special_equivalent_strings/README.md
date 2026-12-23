@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 893](https://leetcode.com/problems/groups-of-special-equivalent-strings/description/)
 

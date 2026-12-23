@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Stack, Depth-First Search
-**Tags:**
 
 **LeetCode:** [Problem 385](https://leetcode.com/problems/mini-parser/description/)
 

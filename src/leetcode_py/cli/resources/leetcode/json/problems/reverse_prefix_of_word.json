@@ -1,0 +1,104 @@
+{
+    "problem_name": "reverse_prefix_of_word",
+    "solution_class_name": "Solution",
+    "problem_number": "2000",
+    "problem_title": "Reverse Prefix of Word",
+    "difficulty": "Easy",
+    "topics": "Two Pointers, String, Stack",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a **0-indexed** string `word` and a character `ch`, **reverse** the segment of `word` that starts at index `0` and ends at the index of the **first occurrence** of `ch` (**inclusive**). If the character `ch` does not exist in `word`, do nothing.\n\n- For example, if `word = \"abcdefd\"` and `ch = \"d\"`, then you should **reverse** the segment that starts at `0` and ends at `3` (**inclusive**). The resulting string will be <code>\"<u>dcba</u>efd\"</code>.\n\nReturn *the resulting string*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: word = \"abcdefd\", ch = \"d\"\nOutput: \"dcbaefd\"\nExplanation: The first occurrence of \"d\" is at index 3.\nReverse the part of word from 0 to 3 (inclusive), the resulting string is \"dcbaefd\".\n```"
+            },
+            {
+                "content": "```\nInput: word = \"xyxzxe\", ch = \"z\"\nOutput: \"zxyxxe\"\nExplanation: The first and only occurrence of \"z\" is at index 3.\nReverse the part of word from 0 to 3 (inclusive), the resulting string is \"zxyxxe\".\n```"
+            },
+            {
+                "content": "```\nInput: word = \"abcd\", ch = \"z\"\nOutput: \"abcd\"\nExplanation: \"z\" does not exist in word.\nYou should not do any reverse operation, the resulting string is \"abcd\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= word.length <= 250`\n- `word` consists of lowercase English letters.\n- `ch` is a lowercase English letter.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "reverse_prefix",
+    "helpers_run_signature": "(solution_class: type, word: str, ch: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.reverse_prefix(word, ch)",
+    "helpers_assert_name": "reverse_prefix",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_reverse_prefix, run_reverse_prefix\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ReversePrefixOfWord",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "reverse_prefix",
+                "signature": "(self, word: str, ch: str) -> str",
+                "body": "        # TODO: Implement reverse_prefix\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_reverse_prefix",
+                "signature": "(self, word: str, ch: str, expected: str)",
+                "parametrize": "word, ch, expected",
+                "test_cases": {
+                    "list": [
+                        "('abcdefd', 'd', 'dcbaefd')",
+                        "('xyxzxe', 'z', 'zxyxxe')",
+                        "('abcd', 'z', 'abcd')",
+                        "('a', 'a', 'a')",
+                        "('a', 'b', 'a')",
+                        "('ab', 'b', 'ba')",
+                        "('abcd', 'a', 'abcd')",
+                        "('abcd', 'd', 'dcba')",
+                        "('aaaa', 'a', 'aaaa')",
+                        "('abab', 'b', 'baab')",
+                        "('zzzabc', 'c', 'cbazzz')",
+                        "('leetcode', 'c', 'cteelode')",
+                        "('rzwuktxcjfpamlonbgyieqdvhs', 'q', 'qeiygbnolmapfjcxtkuwzrdvhs')"
+                    ]
+                },
+                "body": "        result = run_reverse_prefix(Solution, word, ch)\n        assert_reverse_prefix(result, expected)"
+            },
+            {
+                "name": "test_reverse_prefix_near_limits",
+                "signature": "(self, word: str, ch: str, expected: str)",
+                "parametrize": "word, ch, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 249 + 'b', 'b', 'b' + 'a' * 249, id='last-char')",
+                        "pytest.param('a' * 250, 'z', 'a' * 250, id='absent')"
+                    ]
+                },
+                "body": "        result = run_reverse_prefix(Solution, word, ch)\n        assert_reverse_prefix(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_reverse_prefix, assert_reverse_prefix\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nword = 'abcdefd'\nch = 'd'\nexpected = 'dcbaefd'",
+    "playground_run": "result = run_reverse_prefix(Solution, word, ch)\nresult",
+    "playground_assert": "assert_reverse_prefix(result, expected)"
+}

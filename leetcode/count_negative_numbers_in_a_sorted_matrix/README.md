@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Binary Search, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1351](https://leetcode.com/problems/count-negative-numbers-in-a-sorted-matrix/description/)
 

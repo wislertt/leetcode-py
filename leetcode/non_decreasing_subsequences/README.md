@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Backtracking, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 491](https://leetcode.com/problems/non-decreasing-subsequences/description/)
 

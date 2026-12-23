@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, String, Bit Manipulation, Trie
-**Tags:**
 
 **LeetCode:** [Problem 1178](https://leetcode.com/problems/number-of-valid-words-for-each-puzzle/description/)
 

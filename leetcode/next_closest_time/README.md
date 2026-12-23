@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Backtracking, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 681](https://leetcode.com/problems/next-closest-time/description/)
 

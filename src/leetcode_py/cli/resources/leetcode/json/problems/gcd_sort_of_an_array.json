@@ -1,0 +1,123 @@
+{
+    "problem_name": "gcd_sort_of_an_array",
+    "solution_class_name": "Solution",
+    "problem_number": "1998",
+    "problem_title": "GCD Sort of an Array",
+    "difficulty": "Hard",
+    "topics": "Array, Math, Union-Find, Sorting, Number Theory, Prime Factorization, Euclidean Algorithm, Greatest Common Divisor",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer array `nums`, and you can perform the following operation **any** number of times on `nums`:\n\n- Swap the positions of two elements `nums[i]` and `nums[j]` if `gcd(nums[i], nums[j]) > 1` where `gcd(nums[i], nums[j])` is the **greatest common divisor** of `nums[i]` and `nums[j]`.\n\nReturn `true` *if it is possible to sort* `nums` *in **non-decreasing** order using the above swap method, or* `false` *otherwise.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [7,21,3]\nOutput: true\nExplanation: We can sort [7,21,3] by performing the following operations:\n- Swap 7 and 21 because gcd(7,21) = 7. nums = [21,7,3]\n- Swap 21 and 3 because gcd(21,3) = 3. nums = [3,7,21]\n```"
+            },
+            {
+                "content": "```\nInput: nums = [5,2,6,2]\nOutput: false\nExplanation: It is impossible to sort the array because 5 cannot be swapped with any other element.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [10,5,9,3,15]\nOutput: true\nExplanation: We can sort [10,5,9,3,15] by performing the following operations:\n- Swap 10 and 15 because gcd(10,15) = 5. nums = [15,5,9,3,10]\n- Swap 15 and 3 because gcd(15,3) = 3. nums = [3,5,9,15,10]\n- Swap 10 and 15 because gcd(10,15) = 5. nums = [3,5,9,10,15]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= nums.length <= 3 * 10<sup>4</sup></code>\n- <code>2 <= nums[i] <= 10<sup>5</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "gcd_sort",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.gcd_sort(nums)",
+    "helpers_assert_name": "gcd_sort",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_gcd_sort, run_gcd_sort\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "GcdSortOfAnArray",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "gcd_sort",
+                "signature": "(self, nums: list[int]) -> bool",
+                "body": "        # TODO: Implement gcd_sort\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_gcd_sort",
+                "signature": "(self, nums: list[int], expected: bool)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([7, 21, 3], True)",
+                        "([5, 2, 6, 2], False)",
+                        "([10, 5, 9, 3, 15], True)",
+                        "([2], True)",
+                        "([100000], True)",
+                        "([3, 2], False)",
+                        "([2, 3], True)",
+                        "([4, 2], True)",
+                        "([5, 5, 5, 5], True)",
+                        "([2, 3, 5, 7, 11, 13], True)",
+                        "([13, 11, 7, 5, 3, 2], False)",
+                        "([6, 4, 9], True)",
+                        "([15, 7, 10, 6], True)",
+                        "([8, 9, 4, 27, 2, 3], False)",
+                        "([8, 9, 4, 27, 6, 2, 3], True)",
+                        "([30, 7, 14, 35, 2], True)",
+                        "([99991, 2, 99991], False)",
+                        "([100000, 99999, 6, 5], True)",
+                        "([19, 5, 21, 8], False)",
+                        "([9, 16, 29, 16, 16], False)",
+                        "([30, 26, 10, 19, 30, 21], False)",
+                        "([25, 18, 26, 20], True)",
+                        "([22, 23, 4, 12, 12, 7], False)",
+                        "([7, 23, 16, 14, 19], False)",
+                        "([27, 20, 25, 15, 10, 27, 23], False)",
+                        "([5, 14, 26, 4, 27, 17], False)"
+                    ]
+                },
+                "body": "        result = run_gcd_sort(Solution, nums)\n        assert_gcd_sort(result, expected)"
+            },
+            {
+                "name": "test_gcd_sort_near_limits",
+                "test_decorator": "",
+                "signature": "(self, nums: list[int], expected: bool)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([2] * 30000, True, id='all-equal')",
+                        "pytest.param(list(range(100000, 70000, -1)), False, id='descending-top-range')",
+                        "pytest.param(list(range(30001, 1, -1)), False, id='descending-from-two')",
+                        "pytest.param([2 * i for i in range(50000, 20000, -1)], True, id='all-even')",
+                        "pytest.param([99991] * 29999 + [2], False, id='lone-large-prime')",
+                        "pytest.param([2 ** (16 - i % 16) for i in range(30000)], True, id='powers-of-two')",
+                        "pytest.param([6, 10, 15] * 10000, True, id='shared-primes')",
+                        "pytest.param(list(range(2, 30002)), True, id='already-sorted')"
+                    ]
+                },
+                "body": "        result = run_gcd_sort(Solution, nums)\n        assert_gcd_sort(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_gcd_sort, assert_gcd_sort\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [7, 21, 3]\nexpected = True",
+    "playground_run": "result = run_gcd_sort(Solution, nums)\nresult",
+    "playground_assert": "assert_gcd_sort(result, expected)"
+}

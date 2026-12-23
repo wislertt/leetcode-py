@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Tree, Depth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 671](https://leetcode.com/problems/second-minimum-node-in-a-binary-tree/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Two Pointers, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 870](https://leetcode.com/problems/advantage-shuffle/description/)
 

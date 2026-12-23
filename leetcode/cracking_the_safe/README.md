@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Depth-First Search, Graph Theory, Eulerian Circuit, Eulerian Path, Eulerian Graph
-**Tags:**
 
 **LeetCode:** [Problem 753](https://leetcode.com/problems/cracking-the-safe/description/)
 

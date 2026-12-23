@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, String, Trie, Sorting, Aho–Corasick Algorithm
-**Tags:**
 
 **LeetCode:** [Problem 1065](https://leetcode.com/problems/index-pairs-of-a-string/description/)
 

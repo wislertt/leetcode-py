@@ -1,7 +1,7 @@
 ---
 title: LeetCode Python Test Cases with pytest
 sidebarTitle: Testing
-description: "Anatomy of a generated LeetCode test suite: 10+ parametrized pytest cases per problem, logged output, and one suite covering multiple solutions."
+description: "Anatomy of a generated LeetCode test suite: 11+ parametrized pytest cases per problem, logged output, and one suite covering multiple solutions."
 ---
 
 Tests ship with the problem. You never write test scaffolding. You arrive,
@@ -11,18 +11,18 @@ see [Test LeetCode Solutions Locally](/practice/test-locally); this page
 is about how the test cases themselves are built.
 
 ```bash
-bake p-test -p two_sum
-# or: cd leetcode/two_sum && python -m pytest test_solution.py
+cd two_sum
+python -m pytest test_solution.py
 ```
 
 <img
     src="/images/test-example.png"
-    alt="Terminal run of a generated suite: loguru case logs interleaved with pytest output, 58 passed"
+    alt="A generated test_solution.py in an editor: one logged_test method parametrized over 14 binary tree cases"
 />
 
 ## One suite, many cases
 
-Each test method is parametrized over 10+ cases: the examples from the
+Each test method is parametrized over 11+ cases: the examples from the
 problem statement plus edge cases like empty results, negatives, duplicates,
 and boundary sizes.
 
@@ -61,8 +61,8 @@ loguru output: the case being run, `Test passed! ✨` on success, or a full
 `logger.exception` traceback on failure.
 
 ```text
-2026-08-21 10:12:01 | DEBUG | Running test_two_sum(nums=[3, 3], target=6, expected=[0, 1])
-2026-08-21 10:12:01 | DEBUG | Test passed! ✨
+2026-08-21 10:12:01.000 +00:00 | DEBUG    | leetcode_py.tools.logged_test:wrapper:45 - Running test_two_sum(nums=[3, 3], target=6, expected=[0, 1])
+2026-08-21 10:12:01.000 +00:00 | DEBUG    | leetcode_py.tools.logged_test:wrapper:51 - Test passed! ✨
 ```
 
 <img

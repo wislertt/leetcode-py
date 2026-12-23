@@ -45,14 +45,32 @@ CONTRIBUTING_INTRO = """\
 Welcome a newcomer, and say which sections are for them.
 {% endeditable %}
 """
+CONTRIBUTING_SETUP_SECTION = re.compile(
+    r"^## Setup and checks\n.*?(?=^## |^\{% hook workflow %\})", re.MULTILINE | re.DOTALL
+)
+CONTRIBUTING_SETUP = """\
+## Setup and checks
+
+- Install the `bake` CLI once, globally: `uv tool install "bakefile[locked]"` or \
+`mise use -g 'pipx:bakefile[extras=locked]'`.
+- Set up the repo: `bake setup-dev`.
+- Quick automated checks (before you commit): `bake lint`.
+- Automated checks (before you open a pull request): `bake lint --all-tiers`, then `bake test`.
+{% hook pre_pr_commands %}
+- Update tools and dependencies: `bake update`.
+- Every other command: `bake --help`.
+
+"""
 CONTRIBUTING_CHECKS = """
 - CI also runs `repo-checks`, on every pull request:
     - `test-reproducibility`, on Linux, macOS and Windows, regenerates `leetcode/` from the JSON \
 templates, compares the result with the committed files, and checks that each problem has [enough \
-test cases](#1-add-new-problems).
+test cases](#add-one-problem-with-your-agent).
     - `test-cross-platform` runs the unit tests on macOS and Windows, and the end-to-end test on \
 Linux, macOS and Windows, all on Python 3.11. The end-to-end test builds the wheel, installs it in \
-a clean environment and solves a generated problem with it. Run it with `bake test-e2e`.
+a clean environment and solves a generated problem with it. It also runs the `bash` blocks of \
+`README.md` and the user docs against that wheel, on Linux and macOS. See \
+`tests/e2e/test_documented_commands.py`. Run it with `bake test-e2e`.
     - `live-scrape` runs `lcpy scrape` against LeetCode. It fails only on `our code broke`, which \
 needs a fix. `LeetCode blocked us` and `LeetCode could not be reached` are warnings on a passing \
 check. A unit test that connects to another host fails, so run it against a saved response.
@@ -106,6 +124,19 @@ def add_contributing_intro(template: ManagedFile) -> ManagedFile:
     return ManagedFile.from_text(f"{title}\n\n{CONTRIBUTING_INTRO}{body}")
 
 
+def drop_contributing_setup(template: ManagedFile) -> ManagedFile:
+    source = template.read_template()
+    found = CONTRIBUTING_SETUP_SECTION.search(source)
+    if not found or found[0] != CONTRIBUTING_SETUP:
+        raise ManagedContentError(
+            f"template {template.key}: the 'Setup and checks' section is missing or changed; "
+            "see bakelib/factories/managed/contributing.md for the new text, carry the change to "
+            "the 'Development Setup' text in CONTRIBUTING.md, then update CONTRIBUTING_SETUP in "
+            "bakefile.py"
+        )
+    return ManagedFile.from_text(source[: found.start()] + source[found.end() :])
+
+
 class MyBakebook(
     ZervFlowFactory,
     ZervFlowGitHubSettingsSpace,
@@ -123,12 +154,15 @@ class MyBakebook(
     ci_build = "always"
     bake_manage_content = True
     ci: bool = False
-    problem: str = "check_if_there_is_a_valid_path_in_a_grid"
+    problem: str = "calculate_digit_sum_of_a_string"
 
+    # Staged template changed: restore CONTRIBUTING.md and bake.lock, `bake mc sync`, edit blocks
     def _get_managed_files(self) -> dict[str, ManagedFile]:
-        # TODO: give bakelib's template a block above "Read first", then drop this copy
+        # TODO: give bakelib's template a block above "Read first" and a setup section a repo can
+        # leave out, then drop this copy
         managed_files = super()._get_managed_files()
-        contributing = add_contributing_intro(managed_files["CONTRIBUTING.md"])
+        contributing = drop_contributing_setup(managed_files["CONTRIBUTING.md"])
+        contributing = add_contributing_intro(contributing)
         return managed_files | {"CONTRIBUTING.md": contributing.take_over_hand_file(into="repo")}
 
     def _get_github_labels(self) -> list[GitHubLabel]:
@@ -176,7 +210,7 @@ class MyBakebook(
             parallel=True,
         )
         e2e = self._pytest_step(
-            "tests/e2e/", tier="e2e", durations=durations, coverage_report=False
+            "tests/e2e/", tier="e2e", durations=durations, coverage_report=False, parallel=True
         )
         return (
             super()

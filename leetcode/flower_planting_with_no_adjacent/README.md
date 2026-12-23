@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Depth-First Search, Breadth-First Search, Graph Theory, Graph Coloring
-**Tags:**
 
 **LeetCode:** [Problem 1042](https://leetcode.com/problems/flower-planting-with-no-adjacent/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Backtracking
-**Tags:**
 
 **LeetCode:** [Problem 306](https://leetcode.com/problems/additive-number/description/)
 

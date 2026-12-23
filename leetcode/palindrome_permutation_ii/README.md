@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Backtracking
-**Tags:** grind-75
 
 **LeetCode:** [Problem 267](https://leetcode.com/problems/palindrome-permutation-ii/description/)
 

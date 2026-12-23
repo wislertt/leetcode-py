@@ -1,0 +1,107 @@
+{
+    "problem_name": "minimum_cost_homecoming_of_a_robot_in_a_grid",
+    "solution_class_name": "Solution",
+    "problem_number": "2087",
+    "problem_title": "Minimum Cost Homecoming of a Robot in a Grid",
+    "difficulty": "Medium",
+    "topics": "Array, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is an `m x n` grid, where `(0, 0)` is the top-left cell and `(m - 1, n - 1)` is the bottom-right cell. You are given an integer array `startPos` where <code>startPos = [start<sub>row</sub>, start<sub>col</sub>]</code> indicates that **initially**, a **robot** is at the cell <code>(start<sub>row</sub>, start<sub>col</sub>)</code>. You are also given an integer array `homePos` where <code>homePos = [home<sub>row</sub>, home<sub>col</sub>]</code> indicates that its **home** is at the cell <code>(home<sub>row</sub>, home<sub>col</sub>)</code>.\n\nThe robot needs to go to its home. It can move one cell in four directions: **left**, **right**, **up**, or **down**, and it can not move outside the boundary. Every move incurs some cost. You are further given two **0-indexed** integer arrays: `rowCosts` of length `m` and `colCosts` of length `n`.\n\n- If the robot moves **up** or **down** into a cell whose **row** is `r`, then this move costs `rowCosts[r]`.\n- If the robot moves **left** or **right** into a cell whose **column** is `c`, then this move costs `colCosts[c]`.\n\nReturn *the **minimum total cost** for this robot to return home*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/10/11/eg-1.png)\n\n```\nInput: startPos = [1, 0], homePos = [2, 3], rowCosts = [5, 4, 3], colCosts = [8, 2, 6, 7]\nOutput: 18\nExplanation: One optimal path is that:\nStarting from (1, 0)\n-> It goes down to (2, 0). This move costs rowCosts[2] = 3.\n-> It goes right to (2, 1). This move costs colCosts[1] = 2.\n-> It goes right to (2, 2). This move costs colCosts[2] = 6.\n-> It goes right to (2, 3). This move costs colCosts[3] = 7.\nThe total cost is 3 + 2 + 6 + 7 = 18\n```"
+            },
+            {
+                "content": "```\nInput: startPos = [0, 0], homePos = [0, 0], rowCosts = [5], colCosts = [26]\nOutput: 0\nExplanation: The robot is already at its home. Since no moves occur, the total cost is 0.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `m == rowCosts.length`\n- `n == colCosts.length`\n- <code>1 <= m, n <= 10<sup>5</sup></code>\n- <code>0 <= rowCosts[r], colCosts[c] <= 10<sup>4</sup></code>\n- `startPos.length == 2`\n- `homePos.length == 2`\n- <code>0 <= start<sub>row</sub>, home<sub>row</sub> < m</code>\n- <code>0 <= start<sub>col</sub>, home<sub>col</sub> < n</code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_cost",
+    "helpers_run_signature": "(solution_class: type, start_pos: list[int], home_pos: list[int], row_costs: list[int], col_costs: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_cost(start_pos, home_pos, row_costs, col_costs)",
+    "helpers_assert_name": "min_cost",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_cost, run_min_cost\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumCostHomecomingOfARobotInAGrid",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_cost",
+                "signature": "(self, start_pos: list[int], home_pos: list[int], row_costs: list[int], col_costs: list[int]) -> int",
+                "body": "        # TODO: Implement min_cost\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_cost",
+                "signature": "(self, start_pos: list[int], home_pos: list[int], row_costs: list[int], col_costs: list[int], expected: int)",
+                "parametrize": "start_pos, home_pos, row_costs, col_costs, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 0], [2, 3], [5, 4, 3], [8, 2, 6, 7], 18)",
+                        "([0, 0], [0, 0], [5], [26], 0)",
+                        "([0, 0], [0, 1], [1], [2, 3], 3)",
+                        "([0, 1], [0, 0], [1], [2, 3], 2)",
+                        "([0, 0], [1, 0], [4, 9], [7], 9)",
+                        "([1, 0], [0, 0], [4, 9], [7], 4)",
+                        "([2, 2], [0, 0], [1, 2, 3], [4, 5, 6], 12)",
+                        "([0, 2], [2, 0], [3, 3, 3], [3, 3, 3], 12)",
+                        "([0, 0], [2, 2], [0, 0, 0], [0, 0, 0], 0)",
+                        "([0, 0], [0, 2], [10000, 0, 10000], [1, 10000, 10000], 20000)",
+                        "([2, 0], [2, 2], [4, 14, 11], [17, 2, 7], 9)",
+                        "([0, 1], [1, 1], [12, 11], [0, 18], 11)",
+                        "([0, 0], [2, 1], [17, 20, 11, 20, 1], [17, 4], 35)",
+                        "([0, 0], [1, 0], [6, 18, 13], [20, 1, 10, 12], 18)",
+                        "([1, 2], [3, 2], [12, 20, 14, 8], [7, 11, 8], 22)",
+                        "([1, 0], [3, 3], [11, 9, 6, 10], [6, 16, 0, 19, 19], 51)",
+                        "([1, 2], [0, 0], [6, 6, 19, 8, 9], [5, 20, 2], 31)",
+                        "([1, 0], [1, 2], [8, 10], [17, 15, 7, 12], 22)"
+                    ]
+                },
+                "body": "        result = run_min_cost(Solution, start_pos, home_pos, row_costs, col_costs)\n        assert_min_cost(result, expected)"
+            },
+            {
+                "name": "test_min_cost_near_limits",
+                "signature": "(self, start_pos: list[int], home_pos: list[int], row_costs: list[int], col_costs: list[int], expected: int)",
+                "parametrize": "start_pos, home_pos, row_costs, col_costs, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([0, 0], [99999, 99999], [10000] * 100000, [10000] * 100000, 1999980000)",
+                        "([99999, 99999], [0, 0], [10000] * 100000, [0] * 100000, 999990000)",
+                        "([50000, 50000], [50000, 50000], [10000] * 100000, [10000] * 100000, 0)"
+                    ]
+                },
+                "body": "        result = run_min_cost(Solution, start_pos, home_pos, row_costs, col_costs)\n        assert_min_cost(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_cost, assert_min_cost\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nstart_pos = [1, 0]\nhome_pos = [2, 3]\nrow_costs = [5, 4, 3]\ncol_costs = [8, 2, 6, 7]\nexpected = 18",
+    "playground_run": "result = run_min_cost(Solution, start_pos, home_pos, row_costs, col_costs)\nresult",
+    "playground_assert": "assert_min_cost(result, expected)"
+}

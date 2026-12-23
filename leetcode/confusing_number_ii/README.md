@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Backtracking, Depth-First Search
-**Tags:**
 
 **LeetCode:** [Problem 1088](https://leetcode.com/problems/confusing-number-ii/description/)
 

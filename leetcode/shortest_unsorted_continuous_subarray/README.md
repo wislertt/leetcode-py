@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Two Pointers, Stack, Greedy, Sorting, Monotonic Stack
-**Tags:**
 
 **LeetCode:** [Problem 581](https://leetcode.com/problems/shortest-unsorted-continuous-subarray/description/)
 

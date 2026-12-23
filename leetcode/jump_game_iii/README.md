@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Depth-First Search, Breadth-First Search
-**Tags:**
 
 **LeetCode:** [Problem 1306](https://leetcode.com/problems/jump-game-iii/description/)
 

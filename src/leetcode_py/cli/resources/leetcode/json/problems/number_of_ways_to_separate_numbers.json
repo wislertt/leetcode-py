@@ -1,0 +1,113 @@
+{
+    "problem_name": "number_of_ways_to_separate_numbers",
+    "solution_class_name": "Solution",
+    "problem_number": "1977",
+    "problem_title": "Number of Ways to Separate Numbers",
+    "difficulty": "Hard",
+    "topics": "String, Dynamic Programming, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You wrote down many **positive** integers in a string called `num`. However, you realized that you forgot to add commas to separate the different numbers. You remember that the list of integers was **non-decreasing** and that **no** integer had leading zeros.\n\nReturn *the **number of possible lists of integers** that you could have written down to get the string* `num`. Since the answer may be large, return it **modulo** 10<sup>9</sup> + 7.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: num = \"327\"\nOutput: 2\nExplanation: You could have written down the numbers:\n3, 27\n327\n```"
+            },
+            {
+                "content": "```\nInput: num = \"094\"\nOutput: 0\nExplanation: No numbers can have leading zeros and all numbers must be positive.\n```"
+            },
+            {
+                "content": "```\nInput: num = \"0\"\nOutput: 0\nExplanation: No numbers can have leading zeros and all numbers must be positive.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= num.length <= 3500`\n- `num` consists of digits `'0'` through `'9'`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "number_of_combinations",
+    "helpers_run_signature": "(solution_class: type, num: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.number_of_combinations(num)",
+    "helpers_assert_name": "number_of_combinations",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_number_of_combinations, run_number_of_combinations\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfWaysToSeparateNumbers",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "number_of_combinations",
+                "signature": "(self, num: str) -> int",
+                "body": "        # TODO: Implement number_of_combinations\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_number_of_combinations",
+                "signature": "(self, num: str, expected: int)",
+                "parametrize": "num, expected",
+                "test_cases": {
+                    "list": [
+                        "('327', 2)",
+                        "('094', 0)",
+                        "('0', 0)",
+                        "('1', 1)",
+                        "('9', 1)",
+                        "('10', 1)",
+                        "('11', 2)",
+                        "('21', 1)",
+                        "('123', 3)",
+                        "('101', 1)",
+                        "('1111', 5)",
+                        "('1203', 2)",
+                        "('121212', 8)",
+                        "('987654321', 8)",
+                        "('123456789', 30)",
+                        "('100100100', 3)",
+                        "('5005', 1)",
+                        "('312312311', 10)",
+                        "('212211101111', 18)",
+                        "('102101112022021021', 22)"
+                    ]
+                },
+                "body": "        result = run_number_of_combinations(Solution, num)\n        assert_number_of_combinations(result, expected)"
+            },
+            {
+                "name": "test_number_of_combinations_near_limits",
+                "signature": "(self, num: str, expected: int)",
+                "parametrize": "num, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('1' * 3500, 755568658, id='all-ones')",
+                        "pytest.param('9' * 3500, 755568658, id='all-nines')",
+                        "pytest.param('1' + '0' * 3499, 1, id='one-then-zeros')",
+                        "pytest.param('0' * 3500, 0, id='all-zeros')"
+                    ]
+                },
+                "body": "        result = run_number_of_combinations(Solution, num)\n        assert_number_of_combinations(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_number_of_combinations, assert_number_of_combinations\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnum = '327'\nexpected = 2",
+    "playground_run": "result = run_number_of_combinations(Solution, num)\nresult",
+    "playground_assert": "assert_number_of_combinations(result, expected)"
+}

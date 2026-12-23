@@ -1,0 +1,108 @@
+{
+    "problem_name": "throne_inheritance",
+    "solution_class_name": "ThroneInheritance",
+    "problem_number": "1600",
+    "problem_title": "Throne Inheritance",
+    "difficulty": "Medium",
+    "topics": "Hash Table, Tree, Depth-First Search, Design",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A kingdom consists of a king, his children, his grandchildren, and so on. Every once in a while, someone in the family dies or a child is born.\n\nThe kingdom has a well-defined order of inheritance that consists of the king as the first member. Let's define the recursive function `Successor(x, curOrder)`, which given a person `x` and the inheritance order so far, returns who should be the next person after `x` in the order of inheritance.\n\n```\nSuccessor(x, curOrder):\n    if x has no children or all of x's children are in curOrder:\n        if x is the king return null\n        else return Successor(x's parent, curOrder)\n    else return x's oldest child who's not in curOrder\n```\n\nFor example, assume we have a kingdom that consists of the king, his children Alice and Bob (Alice is older than Bob), and finally Alice's son Jack.\n\n1. In the beginning, `curOrder` will be `[\"king\"]`.\n2. Calling `Successor(king, curOrder)` will return Alice, so we append to `curOrder` to get `[\"king\", \"Alice\"]`.\n3. Calling `Successor(Alice, curOrder)` will return Jack, so we append to `curOrder` to get `[\"king\", \"Alice\", \"Jack\"]`.\n4. Calling `Successor(Jack, curOrder)` will return Bob, so we append to `curOrder` to get `[\"king\", \"Alice\", \"Jack\", \"Bob\"]`.\n5. Calling `Successor(Bob, curOrder)` will return `null`. Thus the order of inheritance will be `[\"king\", \"Alice\", \"Jack\", \"Bob\"]`.\n\nUsing the above function, we can always obtain a unique order of inheritance.\n\nImplement the `ThroneInheritance` class:\n\n- `ThroneInheritance(string kingName)` Initializes an object of the `ThroneInheritance` class. The name of the king is given as part of the constructor.\n- `void birth(string parentName, string childName)` Indicates that `parentName` gave birth to `childName`.\n- `void death(string name)` Indicates the death of `name`. The death of the person doesn't affect the `Successor` function nor the current inheritance order. You can treat it as just marking the person as dead.\n- `string[] getInheritanceOrder()` Returns a list representing the current order of inheritance **excluding** dead people.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput\n[\"ThroneInheritance\", \"birth\", \"birth\", \"birth\", \"birth\", \"birth\", \"birth\", \"getInheritanceOrder\", \"death\", \"getInheritanceOrder\"]\n[[\"king\"], [\"king\", \"andy\"], [\"king\", \"bob\"], [\"king\", \"catherine\"], [\"andy\", \"matthew\"], [\"bob\", \"alex\"], [\"bob\", \"asha\"], [null], [\"bob\"], [null]]\nOutput\n[null, null, null, null, null, null, null, [\"king\", \"andy\", \"matthew\", \"bob\", \"alex\", \"asha\", \"catherine\"], null, [\"king\", \"andy\", \"matthew\", \"alex\", \"asha\", \"catherine\"]]\n\nExplanation\nThroneInheritance t= new ThroneInheritance(\"king\"); // order: king\nt.birth(\"king\", \"andy\"); // order: king > andy\nt.birth(\"king\", \"bob\"); // order: king > andy > bob\nt.birth(\"king\", \"catherine\"); // order: king > andy > bob > catherine\nt.birth(\"andy\", \"matthew\"); // order: king > andy > matthew > bob > catherine\nt.birth(\"bob\", \"alex\"); // order: king > andy > matthew > bob > alex > catherine\nt.birth(\"bob\", \"asha\"); // order: king > andy > matthew > bob > alex > asha > catherine\nt.getInheritanceOrder(); // return [\"king\", \"andy\", \"matthew\", \"bob\", \"alex\", \"asha\", \"catherine\"]\nt.death(\"bob\"); // order: king > andy > matthew > bob > alex > asha > catherine\nt.getInheritanceOrder(); // return [\"king\", \"andy\", \"matthew\", \"alex\", \"asha\", \"catherine\"]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= kingName.length, parentName.length, childName.length, name.length <= 15`\n- `kingName`, `parentName`, `childName`, and `name` consist of lowercase English letters only.\n- All arguments `childName` and `kingName` are **distinct**.\n- All `name` arguments of `death` will be passed to either the constructor or as `childName` to `birth` first.\n- For each call to `birth(parentName, childName)`, it is guaranteed that `parentName` is alive.\n- At most 10<sup>5</sup> calls will be made to `birth` and `death`.\n- At most `10` calls will be made to `getInheritanceOrder`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "throne_inheritance",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[str | None]])",
+    "helpers_run_body": "    throne = None\n    results: list[list[str] | None] = []\n    for operation, raw_args in zip(operations, inputs, strict=True):\n        args = [arg for arg in raw_args if arg is not None]\n        if operation == 'ThroneInheritance':\n            throne = solution_class(args[0])\n            results.append(None)\n        elif operation == 'birth' and throne is not None:\n            throne.birth(args[0], args[1])\n            results.append(None)\n        elif operation == 'death' and throne is not None:\n            throne.death(args[0])\n            results.append(None)\n        elif operation == 'getInheritanceOrder' and throne is not None:\n            results.append(throne.get_inheritance_order())\n    return results, throne",
+    "helpers_assert_name": "throne_inheritance",
+    "helpers_assert_signature": "(result: list[list[str] | None], expected: list[list[str] | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_throne_inheritance, run_throne_inheritance\nfrom .solution import ThroneInheritance",
+    "test_content": "def person(i: int) -> str:\n    return \"\".join(chr(97 + i // 26**k % 26) for k in range(4))\n\n\ndef family_case(\n    parents: list[str], dead: str\n) -> tuple[list[str], list[list[str | None]], list[list[str] | None]]:\n    children = [person(i) for i in range(len(parents))]\n    operations = [\"ThroneInheritance\", *[\"birth\"] * len(parents), \"death\", \"getInheritanceOrder\"]\n    births: list[list[str | None]] = [[p, c] for p, c in zip(parents, children, strict=True)]\n    inputs: list[list[str | None]] = [[\"king\"], *births, [dead], [None]]\n    order = [name for name in [\"king\", *children] if name != dead]\n    return operations, inputs, [*[None] * (len(parents) + 2), order]",
+    "test_class_name": "ThroneInheritance",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, king_name: str) -> None",
+                "body": "        # TODO: Initialize\n        pass"
+            },
+            {
+                "name": "birth",
+                "signature": "(self, parent_name: str, child_name: str) -> None",
+                "body": "        # TODO: Implement birth\n        pass"
+            },
+            {
+                "name": "death",
+                "signature": "(self, name: str) -> None",
+                "body": "        # TODO: Implement death\n        pass"
+            },
+            {
+                "name": "get_inheritance_order",
+                "signature": "(self) -> list[str]",
+                "body": "        # TODO: Implement get_inheritance_order\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_throne_inheritance",
+                "signature": "(self, operations: list[str], inputs: list[list[str | None]], expected: list[list[str] | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['ThroneInheritance', 'birth', 'birth', 'birth', 'birth', 'birth', 'birth', 'getInheritanceOrder', 'death', 'getInheritanceOrder'], [['king'], ['king', 'andy'], ['king', 'bob'], ['king', 'catherine'], ['andy', 'matthew'], ['bob', 'alex'], ['bob', 'asha'], [None], ['bob'], [None]], [None, None, None, None, None, None, None, ['king', 'andy', 'matthew', 'bob', 'alex', 'asha', 'catherine'], None, ['king', 'andy', 'matthew', 'alex', 'asha', 'catherine']])",
+                        "(['ThroneInheritance', 'getInheritanceOrder'], [['king'], [None]], [None, ['king']])",
+                        "(['ThroneInheritance', 'death', 'getInheritanceOrder'], [['king'], ['king'], [None]], [None, None, []])",
+                        "(['ThroneInheritance', 'birth', 'getInheritanceOrder', 'death', 'getInheritanceOrder', 'death', 'getInheritanceOrder'], [['a'], ['a', 'b'], [None], ['a'], [None], ['b'], [None]], [None, None, ['a', 'b'], None, ['b'], None, []])",
+                        "(['ThroneInheritance', 'birth', 'birth', 'birth', 'getInheritanceOrder'], [['king'], ['king', 'alice'], ['king', 'bob'], ['alice', 'jack'], [None]], [None, None, None, None, ['king', 'alice', 'jack', 'bob']])",
+                        "(['ThroneInheritance', 'birth', 'birth', 'birth', 'birth', 'getInheritanceOrder', 'death', 'getInheritanceOrder'], [['z'], ['z', 'y'], ['y', 'x'], ['x', 'w'], ['w', 'v'], [None], ['x'], [None]], [None, None, None, None, None, ['z', 'y', 'x', 'w', 'v'], None, ['z', 'y', 'w', 'v']])",
+                        "(['ThroneInheritance', 'birth', 'birth', 'birth', 'birth', 'getInheritanceOrder', 'death', 'death', 'getInheritanceOrder'], [['k'], ['k', 'd'], ['k', 'c'], ['k', 'b'], ['k', 'a'], [None], ['c'], ['a'], [None]], [None, None, None, None, None, ['k', 'd', 'c', 'b', 'a'], None, None, ['k', 'd', 'b']])",
+                        "(['ThroneInheritance', 'birth', 'birth', 'birth', 'getInheritanceOrder', 'birth', 'getInheritanceOrder'], [['king'], ['king', 'a'], ['king', 'b'], ['b', 'c'], [None], ['a', 'e'], [None]], [None, None, None, None, ['king', 'a', 'b', 'c'], None, ['king', 'a', 'e', 'b', 'c']])",
+                        "(['ThroneInheritance', 'birth', 'death', 'birth', 'getInheritanceOrder'], [['king'], ['king', 'son'], ['king'], ['son', 'heir'], [None]], [None, None, None, None, ['son', 'heir']])",
+                        "(['ThroneInheritance', 'birth', 'getInheritanceOrder'], [['abcdefghijklmno'], ['abcdefghijklmno', 'onmlkjihgfedcba'], [None]], [None, None, ['abcdefghijklmno', 'onmlkjihgfedcba']])",
+                        "(['ThroneInheritance', 'birth', 'birth', 'birth', 'death', 'birth', 'getInheritanceOrder'], [['king'], ['king', 'a'], ['a', 'b'], ['king', 'c'], ['a'], ['b', 'd'], [None]], [None, None, None, None, None, None, ['king', 'b', 'd', 'c']])",
+                        "(['ThroneInheritance', 'birth', 'birth', 'birth', 'death', 'birth', 'birth', 'birth', 'getInheritanceOrder', 'birth', 'getInheritanceOrder'], [['king'], ['king', 'pa'], ['pa', 'pb'], ['king', 'pc'], ['pc'], ['pa', 'pe'], ['pa', 'pf'], ['pe', 'pg'], [None], ['pb', 'ph'], [None]], [None, None, None, None, None, None, None, None, ['king', 'pa', 'pb', 'pe', 'pg', 'pf'], None, ['king', 'pa', 'pb', 'ph', 'pe', 'pg', 'pf']])",
+                        "(['ThroneInheritance', 'birth', 'birth', 'birth', 'birth', 'death', 'birth', 'birth', 'getInheritanceOrder', 'death', 'birth', 'birth', 'birth', 'birth', 'birth', 'birth', 'getInheritanceOrder', 'getInheritanceOrder'], [['king'], ['king', 'pa'], ['pa', 'pb'], ['pa', 'pc'], ['king', 'pd'], ['king'], ['pd', 'pf'], ['pf', 'pg'], [None], ['pd'], ['pb', 'pi'], ['pi', 'pj'], ['pi', 'pk'], ['pb', 'pl'], ['pi', 'pm'], ['pl', 'pn'], [None], [None]], [None, None, None, None, None, None, None, None, ['pa', 'pb', 'pc', 'pd', 'pf', 'pg'], None, None, None, None, None, None, None, ['pa', 'pb', 'pi', 'pj', 'pk', 'pm', 'pl', 'pn', 'pc', 'pf', 'pg'], ['pa', 'pb', 'pi', 'pj', 'pk', 'pm', 'pl', 'pn', 'pc', 'pf', 'pg']])",
+                        "(['ThroneInheritance', 'birth', 'birth', 'birth', 'birth', 'birth', 'birth', 'birth', 'getInheritanceOrder', 'birth', 'birth', 'birth', 'birth', 'birth', 'death', 'birth', 'getInheritanceOrder', 'birth', 'birth', 'birth', 'birth', 'birth', 'birth', 'getInheritanceOrder'], [['king'], ['king', 'pa'], ['pa', 'pb'], ['king', 'pc'], ['pc', 'pd'], ['pd', 'pe'], ['pd', 'pf'], ['pd', 'pg'], [None], ['king', 'ph'], ['pg', 'pi'], ['pi', 'pj'], ['pe', 'pk'], ['pd', 'pl'], ['pl'], ['pd', 'pn'], [None], ['pg', 'po'], ['pj', 'pp'], ['pg', 'pq'], ['pd', 'pr'], ['pb', 'ps'], ['pr', 'pt'], [None]], [None, None, None, None, None, None, None, None, ['king', 'pa', 'pb', 'pc', 'pd', 'pe', 'pf', 'pg'], None, None, None, None, None, None, None, ['king', 'pa', 'pb', 'pc', 'pd', 'pe', 'pk', 'pf', 'pg', 'pi', 'pj', 'pn', 'ph'], None, None, None, None, None, None, ['king', 'pa', 'pb', 'ps', 'pc', 'pd', 'pe', 'pk', 'pf', 'pg', 'pi', 'pj', 'pp', 'po', 'pq', 'pn', 'pr', 'pt', 'ph']])"
+                    ]
+                },
+                "body": "        result, _ = run_throne_inheritance(ThroneInheritance, operations, inputs)\n        assert_throne_inheritance(result, expected)"
+            },
+            {
+                "name": "test_throne_inheritance_near_limits",
+                "signature": "(self, operations: list[str], inputs: list[list[str | None]], expected: list[list[str] | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "family_case([\"king\", *map(person, range(99998))], \"king\")",
+                        "family_case([\"king\"] * 99999, person(50000))"
+                    ]
+                },
+                "body": "        result, _ = run_throne_inheritance(ThroneInheritance, operations, inputs)\n        assert_throne_inheritance(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_throne_inheritance, assert_throne_inheritance\nfrom solution import ThroneInheritance",
+    "playground_setup": "# Example test case\noperations = ['ThroneInheritance', 'birth', 'birth', 'birth', 'birth', 'birth', 'birth', 'getInheritanceOrder', 'death', 'getInheritanceOrder']\ninputs = [['king'], ['king', 'andy'], ['king', 'bob'], ['king', 'catherine'], ['andy', 'matthew'], ['bob', 'alex'], ['bob', 'asha'], [None], ['bob'], [None]]\nexpected = [None, None, None, None, None, None, None, ['king', 'andy', 'matthew', 'bob', 'alex', 'asha', 'catherine'], None, ['king', 'andy', 'matthew', 'alex', 'asha', 'catherine']]",
+    "playground_run": "result, throne = run_throne_inheritance(ThroneInheritance, operations, inputs)\nprint(result)\nthrone",
+    "playground_assert": "assert_throne_inheritance(result, expected)"
+}

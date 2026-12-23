@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, String, Minimax, Interactive, Game Theory
-**Tags:**
 
 **LeetCode:** [Problem 843](https://leetcode.com/problems/guess-the-word/description/)
 

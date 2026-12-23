@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Design, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 1261](https://leetcode.com/problems/find-elements-in-a-contaminated-binary-tree/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1121](https://leetcode.com/problems/divide-array-into-increasing-sequences/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 461](https://leetcode.com/problems/hamming-distance/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Math, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 970](https://leetcode.com/problems/powerful-integers/description/)
 

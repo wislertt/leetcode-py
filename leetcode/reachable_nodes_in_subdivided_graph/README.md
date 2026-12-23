@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Graph Theory, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm
-**Tags:**
 
 **LeetCode:** [Problem 882](https://leetcode.com/problems/reachable-nodes-in-subdivided-graph/description/)
 

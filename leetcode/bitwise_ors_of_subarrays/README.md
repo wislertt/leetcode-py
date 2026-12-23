@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 898](https://leetcode.com/problems/bitwise-ors-of-subarrays/description/)
 

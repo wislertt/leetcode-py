@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 940](https://leetcode.com/problems/distinct-subsequences-ii/description/)
 

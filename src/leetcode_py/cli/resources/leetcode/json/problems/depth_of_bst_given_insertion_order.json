@@ -1,0 +1,108 @@
+{
+    "problem_name": "depth_of_bst_given_insertion_order",
+    "solution_class_name": "Solution",
+    "problem_number": "1902",
+    "problem_title": "Depth of BST Given Insertion Order",
+    "difficulty": "Medium",
+    "topics": "Array, Tree, Binary Search Tree, Binary Tree, Ordered Set",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** integer array `order` of length `n`, a **permutation** of integers from `1` to `n` representing the **order** of insertion into a **binary search tree**.\n\nA binary search tree is defined as follows:\n\n- The left subtree of a node contains only nodes with keys **less than** the node's key.\n- The right subtree of a node contains only nodes with keys **greater than** the node's key.\n- Both the left and right subtrees must also be binary search trees.\n\nThe binary search tree is constructed as follows:\n\n- `order[0]` will be the **root** of the binary search tree.\n- All subsequent elements are inserted as the **child** of **any** existing node such that the binary search tree properties hold.\n\nReturn *the **depth** of the binary search tree*.\n\nA binary tree's **depth** is the number of **nodes** along the **longest path** from the root node down to the farthest leaf node.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/06/15/1.png)\n\n```\nInput: order = [2,1,4,3]\nOutput: 3\nExplanation: The binary search tree has a depth of 3 with path 2->4->3.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/06/15/2.png)\n\n```\nInput: order = [2,1,3,4]\nOutput: 3\nExplanation: The binary search tree has a depth of 3 with path 2->3->4.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2021/06/15/3.png)\n\n```\nInput: order = [1,2,3,4]\nOutput: 4\nExplanation: The binary search tree has a depth of 4 with path 1->2->3->4.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == order.length`\n- `1 <= n <= 10^5`\n- `order` is a permutation of integers between `1` and `n`.",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_depth_bst",
+    "helpers_run_signature": "(solution_class: type, order: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_depth_bst(order)",
+    "helpers_assert_name": "max_depth_bst",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_depth_bst, run_max_depth_bst\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DepthOfBSTGivenInsertionOrder",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_depth_bst",
+                "signature": "(self, order: list[int]) -> int",
+                "body": "        # TODO: Implement max_depth_bst\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_depth_bst",
+                "signature": "(self, order: list[int], expected: int)",
+                "parametrize": "order, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 1, 4, 3], 3)",
+                        "([2, 1, 3, 4], 3)",
+                        "([1, 2, 3, 4], 4)",
+                        "([1], 1)",
+                        "([1, 2], 2)",
+                        "([2, 1], 2)",
+                        "([2, 1, 3], 2)",
+                        "([4, 3, 2, 1], 4)",
+                        "([4, 2, 6, 1, 3, 5, 7], 3)",
+                        "([1, 5, 2, 4, 3], 5)",
+                        "([5, 1, 4, 2, 3], 5)",
+                        "([3, 1, 5, 2, 4, 6], 3)",
+                        "([1, 8, 4, 5, 6, 7, 2, 3], 6)",
+                        "([9, 10, 5, 1, 8, 7, 2, 3, 4, 6], 6)",
+                        "([7, 6, 5, 10, 11, 8, 9, 2, 1, 3, 4, 12], 6)",
+                        "([14, 5, 11, 13, 12, 17, 16, 8, 3, 2, 18, 1, 15, 4, 9, 6, 10, 20, 7, 19], 6)"
+                    ]
+                },
+                "body": "        result = run_max_depth_bst(Solution, order)\n        assert_max_depth_bst(result, expected)"
+            },
+            {
+                "name": "test_max_depth_bst_near_limits",
+                "signature": "(self, order: list[int], expected: int)",
+                "parametrize": "order, expected",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1, 100001)), 100000)",
+                        "(list(range(100000, 0, -1)), 100000)",
+                        "([*range(1, 100001, 2), *range(2, 100001, 2)], 50001)",
+                        "([50000, *range(1, 50000), *range(50001, 100001)], 50001)"
+                    ]
+                },
+                "body": "        result = run_max_depth_bst(Solution, order)\n        assert_max_depth_bst(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_depth_bst, assert_max_depth_bst\nfrom solution import Solution",
+    "playground_setup": "# Example test case\norder = [2, 1, 4, 3]\nexpected = 3",
+    "playground_run": "result = run_max_depth_bst(Solution, order)\nresult",
+    "playground_assert": "assert_max_depth_bst(result, expected)"
+}

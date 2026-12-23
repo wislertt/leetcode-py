@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Math, Design, Randomized
-**Tags:**
 
 **LeetCode:** [Problem 381](https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/description/)
 

@@ -1,0 +1,109 @@
+{
+    "problem_name": "minimum_adjacent_swaps_to_reach_the_kth_smallest_number",
+    "solution_class_name": "Solution",
+    "problem_number": "1850",
+    "problem_title": "Minimum Adjacent Swaps to Reach the Kth Smallest Number",
+    "difficulty": "Medium",
+    "topics": "Two Pointers, String, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a string `num`, representing a large integer, and an integer `k`.\n\nWe call some integer **wonderful** if it is a **permutation** of the digits in `num` and is **greater in value** than `num`. There can be many wonderful integers. However, we only care about the **smallest-valued** ones.\n\n- For example, when `num = \"5489355142\"`:\n    - The 1<sup>st</sup> smallest wonderful integer is `\"5489355214\"`.\n    - The 2<sup>nd</sup> smallest wonderful integer is `\"5489355241\"`.\n    - The 3<sup>rd</sup> smallest wonderful integer is `\"5489355412\"`.\n    - The 4<sup>th</sup> smallest wonderful integer is `\"5489355421\"`.\n\nReturn *the **minimum number of adjacent digit swaps** that needs to be applied to* `num` *to reach the* <code>k<sup>th</sup></code> ***smallest wonderful** integer*.\n\nThe tests are generated in such a way that <code>k<sup>th</sup></code> smallest wonderful integer exists.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: num = \"5489355142\", k = 4\nOutput: 2\nExplanation: The 4th smallest wonderful number is \"5489355421\". To get this number:\n- Swap index 7 with index 8: \"5489355142\" -> \"5489355412\"\n- Swap index 8 with index 9: \"5489355412\" -> \"5489355421\"\n```"
+            },
+            {
+                "content": "```\nInput: num = \"11112\", k = 4\nOutput: 4\nExplanation: The 4th smallest wonderful number is \"21111\". To get this number:\n- Swap index 3 with index 4: \"11112\" -> \"11121\"\n- Swap index 2 with index 3: \"11121\" -> \"11211\"\n- Swap index 1 with index 2: \"11211\" -> \"12111\"\n- Swap index 0 with index 1: \"12111\" -> \"21111\"\n```"
+            },
+            {
+                "content": "```\nInput: num = \"00123\", k = 1\nOutput: 1\nExplanation: The 1st smallest wonderful number is \"00132\". To get this number:\n- Swap index 3 with index 4: \"00123\" -> \"00132\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= num.length <= 1000`\n- `1 <= k <= 1000`\n- `num` only consists of digits.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "get_min_swaps",
+    "helpers_run_signature": "(solution_class: type, num: str, k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.get_min_swaps(num, k)",
+    "helpers_assert_name": "get_min_swaps",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_get_min_swaps, run_get_min_swaps\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumAdjacentSwapsToReachTheKthSmallestNumber",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "get_min_swaps",
+                "signature": "(self, num: str, k: int) -> int",
+                "body": "        # TODO: Implement get_min_swaps\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_get_min_swaps",
+                "signature": "(self, num: str, k: int, expected: int)",
+                "parametrize": "num, k, expected",
+                "test_cases": {
+                    "list": [
+                        "('5489355142', 4, 2)",
+                        "('11112', 4, 4)",
+                        "('00123', 1, 1)",
+                        "('12', 1, 1)",
+                        "('09', 1, 1)",
+                        "('132', 1, 2)",
+                        "('115', 2, 2)",
+                        "('1234', 23, 6)",
+                        "('001', 2, 2)",
+                        "('1199', 5, 4)",
+                        "('0123456', 1000, 8)",
+                        "('2147483647', 100, 10)",
+                        "('0000000001', 9, 9)",
+                        "('59884848483559', 1000, 17)",
+                        "('1234567890', 1000, 9)"
+                    ]
+                },
+                "body": "        result = run_get_min_swaps(Solution, num, k)\n        assert_get_min_swaps(result, expected)"
+            },
+            {
+                "name": "test_get_min_swaps_near_limits",
+                "test_decorator": "",
+                "signature": "(self, num: str, k: int, expected: int)",
+                "parametrize": "num, k, expected",
+                "test_cases": {
+                    "list": [
+                        "('0' * 999 + '1', 1, 1)",
+                        "('0' * 500 + '1' * 500, 1000, 501)",
+                        "('0' + '9' * 999, 999, 999)",
+                        "('0123456789' * 100, 1000, 8)",
+                        "(''.join(d * 100 for d in '0123456789'), 1000, 55)"
+                    ]
+                },
+                "body": "        result = run_get_min_swaps(Solution, num, k)\n        assert_get_min_swaps(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_get_min_swaps, assert_get_min_swaps\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnum = '5489355142'\nk = 4\nexpected = 2",
+    "playground_run": "result = run_get_min_swaps(Solution, num, k)\nresult",
+    "playground_assert": "assert_get_min_swaps(result, expected)"
+}

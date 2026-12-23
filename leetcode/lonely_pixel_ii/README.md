@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 533](https://leetcode.com/problems/lonely-pixel-ii/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 325](https://leetcode.com/problems/maximum-size-subarray-sum-equals-k/description/)
 

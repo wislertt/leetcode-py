@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Linked List, Depth-First Search, Doubly-Linked List
-**Tags:**
 
 **LeetCode:** [Problem 430](https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/description/)
 

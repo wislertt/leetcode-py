@@ -1,0 +1,108 @@
+{
+    "problem_name": "stone_game_vi",
+    "solution_class_name": "Solution",
+    "problem_number": "1686",
+    "problem_title": "Stone Game VI",
+    "difficulty": "Medium",
+    "topics": "Array, Math, Greedy, Minimax, Sorting, Heap (Priority Queue), Game Theory, Zero-Sum Game",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Alice and Bob take turns playing a game, with Alice starting first.\n\nThere are `n` stones in a pile. On each player's turn, they can **remove** a stone from the pile and receive points based on the stone's value. Alice and Bob may **value the stones differently**.\n\nYou are given two integer arrays of length `n`, `aliceValues` and `bobValues`. Each `aliceValues[i]` and `bobValues[i]` represents how Alice and Bob, respectively, value the <code>i<sup>th</sup></code> stone.\n\nThe winner is the person with the most points after all the stones are chosen. If both players have the same amount of points, the game results in a draw. Both players will play **optimally**. Both players know the other's values.\n\nDetermine the result of the game, and:\n\n- If Alice wins, return `1`.\n- If Bob wins, return `-1`.\n- If the game results in a draw, return `0`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: aliceValues = [1,3], bobValues = [2,1]\nOutput: 1\nExplanation: If Alice takes stone 1 (0-indexed) first, Alice will receive 3 points.\nBob can only choose stone 0, and will only receive 2 points.\nAlice wins.\n```"
+            },
+            {
+                "content": "```\nInput: aliceValues = [1,2], bobValues = [3,1]\nOutput: 0\nExplanation: If Alice takes stone 0, and Bob takes stone 1, they will both have 1 point.\nDraw.\n```"
+            },
+            {
+                "content": "```\nInput: aliceValues = [2,4,3], bobValues = [1,6,7]\nOutput: -1\nExplanation: Regardless of how Alice plays, Bob will be able to have more points than Alice.\nFor example, if Alice takes stone 1, Bob can take stone 2, and Alice takes stone 0,\nAlice will have 6 points to Bob's 7.\nBob wins.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == aliceValues.length == bobValues.length`\n- <code>1 <= n <= 10<sup>5</sup></code>\n- `1 <= aliceValues[i], bobValues[i] <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "stone_game_vi",
+    "helpers_run_signature": "(solution_class: type, alice_values: list[int], bob_values: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.stone_game_vi(alice_values, bob_values)",
+    "helpers_assert_name": "stone_game_vi",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_stone_game_vi, run_stone_game_vi\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "StoneGameVI",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "stone_game_vi",
+                "signature": "(self, alice_values: list[int], bob_values: list[int]) -> int",
+                "body": "        # TODO: Implement stone_game_vi\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_stone_game_vi",
+                "signature": "(self, alice_values: list[int], bob_values: list[int], expected: int)",
+                "parametrize": "alice_values, bob_values, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 3], [2, 1], 1)",
+                        "([1, 2], [3, 1], 0)",
+                        "([2, 4, 3], [1, 6, 7], -1)",
+                        "([1], [1], 1)",
+                        "([1], [100], 1)",
+                        "([100, 100], [100, 100], 0)",
+                        "([1, 1, 1], [1, 1, 1], 1)",
+                        "([1, 1], [100, 100], -1)",
+                        "([5, 4, 3, 2, 1], [1, 2, 3, 4, 5], 1)",
+                        "([9, 9, 9, 9], [1, 1, 1, 1], 1)",
+                        "([10, 1, 1], [1, 10, 10], 1)",
+                        "([77, 78, 2, 13, 21, 50], [62, 91, 2, 51, 94, 31], 1)",
+                        "([11, 66, 73, 89, 57, 59, 69, 53, 46], [87, 85, 41, 86, 59, 34, 38, 35, 39], 1)",
+                        "([2, 45, 2, 11, 95, 19, 47, 94, 99, 68, 28, 49], [52, 49, 15, 85, 70, 69, 71, 84, 99, 37, 65, 7], 1)",
+                        "([90, 65, 82, 89, 58, 87, 5, 57, 17, 100, 48, 4, 19, 63, 91], [46, 48, 91, 83, 57, 24, 17, 68, 2, 84, 18, 50, 92, 51, 44], 1)"
+                    ]
+                },
+                "body": "        result = run_stone_game_vi(Solution, alice_values, bob_values)\n        assert_stone_game_vi(result, expected)"
+            },
+            {
+                "name": "test_stone_game_vi_near_limits",
+                "test_decorator": "",
+                "signature": "(self, alice_values: list[int], bob_values: list[int], expected: int)",
+                "parametrize": "alice_values, bob_values, expected",
+                "test_cases": {
+                    "list": [
+                        "([1] * 100000, [1] * 100000, 0)",
+                        "([100] * 99999, [100] * 99999, 1)",
+                        "([1] * 100000, [100] * 100000, -1)",
+                        "([i % 100 + 1 for i in range(100000)], [100 - i % 100 for i in range(100000)], 0)"
+                    ]
+                },
+                "body": "        result = run_stone_game_vi(Solution, alice_values, bob_values)\n        assert_stone_game_vi(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_stone_game_vi, assert_stone_game_vi\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nalice_values = [1, 3]\nbob_values = [2, 1]\nexpected = 1",
+    "playground_run": "result = run_stone_game_vi(Solution, alice_values, bob_values)\nresult",
+    "playground_assert": "assert_stone_game_vi(result, expected)"
+}

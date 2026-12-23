@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, Sorting, Counting Sort
-**Tags:**
 
 **LeetCode:** [Problem 1365](https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/description/)
 

@@ -1,0 +1,101 @@
+{
+    "problem_name": "game_of_nim",
+    "solution_class_name": "Solution",
+    "problem_number": "1908",
+    "problem_title": "Game of Nim",
+    "difficulty": "Medium",
+    "topics": "Array, Math, Dynamic Programming, Bit Manipulation, Brainteaser, Game Theory, Nim Game, Sprague\u2013Grundy Theorem, Impartial Game",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Alice and Bob take turns playing a game with **Alice starting first**.\n\nIn this game, there are `n` piles of stones. On each player's turn, the player should remove any **positive** number of stones from a non-empty pile **of his or her choice**. The first player who cannot make a move loses, and the other player wins.\n\nGiven an integer array `piles`, where `piles[i]` is the number of stones in the i<sup>th</sup> pile, return `true` *if Alice wins, or* `false` *if Bob wins*.\n\nBoth Alice and Bob play **optimally**.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: piles = [1]\nOutput: true\nExplanation: There is only one possible scenario:\n- On the first turn, Alice removes one stone from the first pile. piles = [0].\n- On the second turn, there are no stones left for Bob to remove. Alice wins.\n```"
+            },
+            {
+                "content": "```\nInput: piles = [1,1]\nOutput: false\nExplanation: It can be proven that Bob will always win. One possible scenario is:\n- On the first turn, Alice removes one stone from the first pile. piles = [0,1].\n- On the second turn, Bob removes one stone from the second pile. piles = [0,0].\n- On the third turn, there are no stones left for Alice to remove. Bob wins.\n```"
+            },
+            {
+                "content": "```\nInput: piles = [1,2,3]\nOutput: false\nExplanation: It can be proven that Bob will always win. One possible scenario is:\n- On the first turn, Alice removes three stones from the third pile. piles = [1,2,0].\n- On the second turn, Bob removes one stone from the second pile. piles = [1,1,0].\n- On the third turn, Alice removes one stone from the first pile. piles = [0,1,0].\n- On the fourth turn, Bob removes one stone from the second pile. piles = [0,0,0].\n- On the fifth turn, there are no stones left for Alice to remove. Bob wins.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == piles.length`\n- `1 <= n <= 7`\n- `1 <= piles[i] <= 7`",
+    "readme_additional": "**Follow-up:** Could you find a linear time solution? Although the linear time solution may be beyond the scope of an interview, it could be interesting to know.",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "nim_game",
+    "helpers_run_signature": "(solution_class: type, piles: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.nim_game(piles)",
+    "helpers_assert_name": "nim_game",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_nim_game, run_nim_game\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "GameOfNim",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "nim_game",
+                "signature": "(self, piles: list[int]) -> bool",
+                "body": "        # TODO: Implement nim_game\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_nim_game",
+                "signature": "(self, piles: list[int], expected: bool)",
+                "parametrize": "piles, expected",
+                "test_cases": {
+                    "list": [
+                        "([1], True)",
+                        "([1, 1], False)",
+                        "([1, 2, 3], False)",
+                        "([7], True)",
+                        "([7, 7], False)",
+                        "([1, 2], True)",
+                        "([3, 5, 6], False)",
+                        "([4, 5, 6], True)",
+                        "([2, 2, 2], True)",
+                        "([1, 1, 1], True)",
+                        "([1, 4, 5], False)",
+                        "([2, 4, 6], False)",
+                        "([1, 2, 3, 4], True)",
+                        "([7, 7, 7, 7, 7, 7, 7], True)",
+                        "([1, 1, 1, 1, 1, 1, 1], True)",
+                        "([1, 2, 3, 4, 5, 6, 7], False)",
+                        "([7, 6, 5, 4, 3, 2], True)",
+                        "([7, 6, 4], True)",
+                        "([2, 7, 6, 2, 7, 6], False)",
+                        "([4, 5, 6], True)",
+                        "([1, 5, 6, 2, 3, 2, 5], True)",
+                        "([6, 7], True)",
+                        "([7, 6, 5, 7, 2, 7], True)"
+                    ]
+                },
+                "body": "        result = run_nim_game(Solution, piles)\n        assert_nim_game(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_nim_game, assert_nim_game\nfrom solution import Solution",
+    "playground_setup": "# Example test case\npiles = [1, 2, 3]\nexpected = False",
+    "playground_run": "result = run_nim_game(Solution, piles)\nresult",
+    "playground_assert": "assert_nim_game(result, expected)"
+}

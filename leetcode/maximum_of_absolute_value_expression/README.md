@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math
-**Tags:**
 
 **LeetCode:** [Problem 1131](https://leetcode.com/problems/maximum-of-absolute-value-expression/description/)
 

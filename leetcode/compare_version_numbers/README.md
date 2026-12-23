@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Two Pointers, String
-**Tags:**
 
 **LeetCode:** [Problem 165](https://leetcode.com/problems/compare-version-numbers/description/)
 

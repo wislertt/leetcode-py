@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 1078](https://leetcode.com/problems/occurrences-after-bigram/description/)
 

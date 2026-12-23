@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, Binary Search, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 888](https://leetcode.com/problems/fair-candy-swap/description/)
 

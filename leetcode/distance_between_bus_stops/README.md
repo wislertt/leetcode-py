@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array
-**Tags:**
 
 **LeetCode:** [Problem 1184](https://leetcode.com/problems/distance-between-bus-stops/description/)
 

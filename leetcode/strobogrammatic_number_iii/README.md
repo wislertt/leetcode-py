@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Recursion, Array, String
-**Tags:**
 
 **LeetCode:** [Problem 248](https://leetcode.com/problems/strobogrammatic-number-iii/description/)
 

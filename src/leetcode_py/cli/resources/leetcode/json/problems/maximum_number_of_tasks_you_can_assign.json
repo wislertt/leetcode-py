@@ -1,0 +1,112 @@
+{
+    "problem_name": "maximum_number_of_tasks_you_can_assign",
+    "solution_class_name": "Solution",
+    "problem_number": "2071",
+    "problem_title": "Maximum Number of Tasks You Can Assign",
+    "difficulty": "Hard",
+    "topics": "Array, Two Pointers, Binary Search, Greedy, Queue, Sorting, Monotonic Queue",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You have `n` tasks and `m` workers. Each task has a strength requirement stored in a **0-indexed** integer array `tasks`, with the i<sup>th</sup> task requiring `tasks[i]` strength to complete. The strength of each worker is stored in a **0-indexed** integer array `workers`, with the j<sup>th</sup> worker having `workers[j]` strength. Each worker can only be assigned to a **single** task and must have a strength **greater than or equal** to the task's strength requirement (i.e., `workers[j] >= tasks[i]`).\n\nAdditionally, you have `pills` magical pills that will **increase a worker's strength** by `strength`. You can decide which workers receive the magical pills, however, you may only give each worker **at most one** magical pill.\n\nGiven the **0-indexed** integer arrays `tasks` and `workers` and the integers `pills` and `strength`, return *the **maximum** number of tasks that can be completed.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: tasks = [3,2,1], workers = [0,3,3], pills = 1, strength = 1\nOutput: 3\nExplanation:\nWe can assign the magical pill and tasks as follows:\n- Give the magical pill to worker 0.\n- Assign worker 0 to task 2 (0 + 1 >= 1)\n- Assign worker 1 to task 1 (3 >= 2)\n- Assign worker 2 to task 0 (3 >= 3)\n```"
+            },
+            {
+                "content": "```\nInput: tasks = [5,4], workers = [0,0,0], pills = 1, strength = 5\nOutput: 1\nExplanation:\nWe can assign the magical pill and tasks as follows:\n- Give the magical pill to worker 0.\n- Assign worker 0 to task 0 (0 + 5 >= 5)\n```"
+            },
+            {
+                "content": "```\nInput: tasks = [10,15,30], workers = [0,10,10,10,10], pills = 3, strength = 10\nOutput: 2\nExplanation:\nWe can assign the magical pills and tasks as follows:\n- Give the magical pill to worker 0 and worker 1.\n- Assign worker 0 to task 0 (0 + 10 >= 10)\n- Assign worker 1 to task 1 (10 + 10 >= 15)\nThe last pill is not given because it will not make any worker strong enough for the last task.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == tasks.length`\n- `m == workers.length`\n- <code>1 <= n, m <= 5 * 10<sup>4</sup></code>\n- `0 <= pills <= m`\n- <code>0 <= tasks[i], workers[j], strength <= 10<sup>9</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_task_assign",
+    "helpers_run_signature": "(solution_class: type, tasks: list[int], workers: list[int], pills: int, strength: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_task_assign(tasks, workers, pills, strength)",
+    "helpers_assert_name": "max_task_assign",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_task_assign, run_max_task_assign\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumNumberOfTasksYouCanAssign",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_task_assign",
+                "signature": "(self, tasks: list[int], workers: list[int], pills: int, strength: int) -> int",
+                "body": "        # TODO: Implement max_task_assign\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_task_assign",
+                "signature": "(self, tasks: list[int], workers: list[int], pills: int, strength: int, expected: int)",
+                "parametrize": "tasks, workers, pills, strength, expected",
+                "test_cases": {
+                    "list": [
+                        "([3, 2, 1], [0, 3, 3], 1, 1, 3)",
+                        "([5, 4], [0, 0, 0], 1, 5, 1)",
+                        "([10, 15, 30], [0, 10, 10, 10, 10], 3, 10, 2)",
+                        "([1], [0], 0, 0, 0)",
+                        "([1], [0], 1, 1, 1)",
+                        "([0], [0], 0, 0, 1)",
+                        "([1000000000], [0], 1, 1000000000, 1)",
+                        "([5, 9, 8, 5, 9], [1, 6, 4, 2, 6], 1, 5, 3)",
+                        "([4, 4, 4, 4], [4, 4, 4, 4], 0, 10, 4)",
+                        "([1, 2, 3, 4, 5], [1, 2, 3, 4, 5], 0, 0, 5)",
+                        "([7, 7, 7], [1, 1, 1], 3, 5, 0)",
+                        "([2, 4, 6, 8], [9], 1, 3, 1)",
+                        "([9], [1, 2, 3, 4, 5], 5, 4, 1)",
+                        "([1, 5, 5, 8, 12], [0, 3, 4, 6, 7, 9], 2, 5, 5)",
+                        "([10, 11, 9, 5, 11, 25, 18], [25, 18, 16, 19, 0], 2, 5, 5)",
+                        "([30, 1, 19, 29, 2, 8], [8, 4, 8, 21, 10, 12], 1, 4, 4)",
+                        "([12, 12, 25, 16, 11, 6, 24], [6, 17, 10, 0, 18, 22], 5, 9, 6)"
+                    ]
+                },
+                "body": "        result = run_max_task_assign(Solution, tasks, workers, pills, strength)\n        assert_max_task_assign(result, expected)"
+            },
+            {
+                "name": "test_max_task_assign_near_limits",
+                "signature": "(self, tasks: list[int], workers: list[int], pills: int, strength: int, expected: int)",
+                "parametrize": "tasks, workers, pills, strength, expected",
+                "test_cases": {
+                    "list": [
+                        "([0] * 50000, [0] * 50000, 0, 0, 50000)",
+                        "([10**9] * 50000, [0] * 50000, 50000, 10**9, 50000)",
+                        "([10**9] * 50000, [0] * 50000, 25000, 10**9, 25000)",
+                        "([10**9] * 50000, [10**9 - 1] * 50000, 50000, 0, 0)",
+                        "(list(range(1, 50001)), list(range(50000)), 100, 1, 49999)",
+                        "(list(range(50000)), list(range(50000)), 0, 10**9, 50000)"
+                    ]
+                },
+                "body": "        result = run_max_task_assign(Solution, tasks, workers, pills, strength)\n        assert_max_task_assign(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_task_assign, assert_max_task_assign\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntasks = [3, 2, 1]\nworkers = [0, 3, 3]\npills = 1\nstrength = 1\nexpected = 3",
+    "playground_run": "result = run_max_task_assign(Solution, tasks, workers, pills, strength)\nresult",
+    "playground_assert": "assert_max_task_assign(result, expected)"
+}

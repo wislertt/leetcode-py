@@ -1,0 +1,97 @@
+{
+    "problem_name": "maximize_grid_happiness",
+    "solution_class_name": "Solution",
+    "problem_number": "1659",
+    "problem_title": "Maximize Grid Happiness",
+    "difficulty": "Hard",
+    "topics": "Dynamic Programming, Bit Manipulation, Memoization, Bitmask",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given four integers, `m`, `n`, `introvertsCount`, and `extrovertsCount`. You have an `m x n` grid, and there are two types of people: introverts and extroverts. There are `introvertsCount` introverts and `extrovertsCount` extroverts.\n\nYou should decide how many people you want to live in the grid and assign each of them one grid cell. Note that you **do not** have to have all the people living in the grid.\n\nThe **happiness** of each person is calculated as follows:\n\n- Introverts **start** with `120` happiness and **lose** `30` happiness for each neighbor (introvert or extrovert).\n- Extroverts **start** with `40` happiness and **gain** `20` happiness for each neighbor (introvert or extrovert).\n\nNeighbors live in the directly adjacent cells north, east, south, and west of a person's cell.\n\nThe **grid happiness** is the **sum** of each person's happiness. Return *the **maximum possible grid happiness**.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/11/05/grid_happiness.png)\n\n```\nInput: m = 2, n = 3, introvertsCount = 1, extrovertsCount = 2\nOutput: 240\nExplanation: Assume the grid is 1-indexed with coordinates (row, column).\nWe can put the introvert in cell (1,1) and put the extroverts in cells (1,3) and (2,3).\n- Introvert at (1,1) happiness: 120 (starting happiness) - (0 * 30) (0 neighbors) = 120\n- Extrovert at (1,3) happiness: 40 (starting happiness) + (1 * 20) (1 neighbor) = 60\n- Extrovert at (2,3) happiness: 40 (starting happiness) + (1 * 20) (1 neighbor) = 60\nThe grid happiness is 120 + 60 + 60 = 240.\nThe above figure shows the grid in this example with each person's happiness. The introvert stays in the light green cell while the extroverts live on the light purple cells.\n```"
+            },
+            {
+                "content": "```\nInput: m = 3, n = 1, introvertsCount = 2, extrovertsCount = 1\nOutput: 260\nExplanation: Place the two introverts in (1,1) and (3,1) and the extrovert at (2,1).\n- Introvert at (1,1) happiness: 120 (starting happiness) - (1 * 30) (1 neighbor) = 90\n- Extrovert at (2,1) happiness: 40 (starting happiness) + (2 * 20) (2 neighbors) = 80\n- Introvert at (3,1) happiness: 120 (starting happiness) - (1 * 30) (1 neighbor) = 90\nThe grid happiness is 90 + 80 + 90 = 260.\n```"
+            },
+            {
+                "content": "```\nInput: m = 2, n = 2, introvertsCount = 4, extrovertsCount = 0\nOutput: 240\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= m, n <= 5`\n- `0 <= introvertsCount, extrovertsCount <= min(m * n, 6)`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "get_max_grid_happiness",
+    "helpers_run_signature": "(solution_class: type, m: int, n: int, introverts_count: int, extroverts_count: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.get_max_grid_happiness(m, n, introverts_count, extroverts_count)",
+    "helpers_assert_name": "get_max_grid_happiness",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_get_max_grid_happiness, run_get_max_grid_happiness\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximizeGridHappiness",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "get_max_grid_happiness",
+                "signature": "(self, m: int, n: int, introverts_count: int, extroverts_count: int) -> int",
+                "body": "        # TODO: Implement get_max_grid_happiness\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_get_max_grid_happiness",
+                "signature": "(self, m: int, n: int, introverts_count: int, extroverts_count: int, expected: int)",
+                "parametrize": "m, n, introverts_count, extroverts_count, expected",
+                "test_cases": {
+                    "list": [
+                        "(2, 3, 1, 2, 240)",
+                        "(3, 1, 2, 1, 260)",
+                        "(2, 2, 4, 0, 240)",
+                        "(1, 1, 0, 0, 0)",
+                        "(1, 1, 1, 1, 120)",
+                        "(1, 1, 0, 1, 40)",
+                        "(1, 2, 0, 2, 120)",
+                        "(1, 5, 3, 0, 360)",
+                        "(2, 2, 0, 4, 320)",
+                        "(3, 3, 2, 2, 360)",
+                        "(3, 4, 3, 3, 560)",
+                        "(4, 3, 6, 6, 960)",
+                        "(2, 5, 4, 2, 590)",
+                        "(4, 4, 6, 0, 720)",
+                        "(5, 5, 0, 6, 520)",
+                        "(5, 5, 6, 0, 720)",
+                        "(5, 5, 6, 6, 1240)",
+                        "(5, 4, 5, 6, 1120)",
+                        "(1, 5, 5, 5, 420)"
+                    ]
+                },
+                "body": "        result = run_get_max_grid_happiness(Solution, m, n, introverts_count, extroverts_count)\n        assert_get_max_grid_happiness(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_get_max_grid_happiness, assert_get_max_grid_happiness\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nm = 2\nn = 3\nintroverts_count = 1\nextroverts_count = 2\nexpected = 240",
+    "playground_run": "result = run_get_max_grid_happiness(Solution, m, n, introverts_count, extroverts_count)\nresult",
+    "playground_assert": "assert_get_max_grid_happiness(result, expected)"
+}

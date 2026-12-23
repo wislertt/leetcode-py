@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Greedy, Sorting, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1090](https://leetcode.com/problems/largest-values-from-labels/description/)
 

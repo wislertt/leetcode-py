@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Breadth-First Search, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1210](https://leetcode.com/problems/minimum-moves-to-reach-target-with-rotations/description/)
 

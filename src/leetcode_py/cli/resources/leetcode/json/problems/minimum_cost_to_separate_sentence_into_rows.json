@@ -1,0 +1,113 @@
+{
+    "problem_name": "minimum_cost_to_separate_sentence_into_rows",
+    "solution_class_name": "Solution",
+    "problem_number": "2052",
+    "problem_title": "Minimum Cost to Separate Sentence Into Rows",
+    "difficulty": "Medium",
+    "topics": "String, Dynamic Programming",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a string `sentence` containing words separated by spaces, and an integer `k`. Your task is to separate `sentence` into **rows** where the number of characters in each row is **at most** `k`. You may assume that `sentence` does not begin or end with a space, and the words in `sentence` are separated by a single space.\n\nYou can split `sentence` into rows by inserting line breaks between words in `sentence`. A word **cannot** be split between two rows. Each word must be used exactly once, and the word order cannot be rearranged. Adjacent words in a row should be separated by a single space, and rows should not begin or end with spaces.\n\nThe **cost** of a row with length `n` is <code>(k - n)<sup>2</sup></code>, and the **total cost** is the sum of the **costs** for all rows **except** the last one.\n\n- For example if `sentence = \"i love leetcode\"` and `k = 12`:\n    - Separating `sentence` into `\"i\"`, `\"love\"`, and `\"leetcode\"` has a cost of <code>(12 - 1)<sup>2</sup> + (12 - 4)<sup>2</sup> = 185</code>.\n    - Separating `sentence` into `\"i love\"`, and `\"leetcode\"` has a cost of <code>(12 - 6)<sup>2</sup> = 36</code>.\n    - Separating `sentence` into `\"i\"`, and `\"love leetcode\"` is not possible because the length of `\"love leetcode\"` is greater than `k`.\n\nReturn *the **minimum** possible total cost of separating* `sentence` *into rows.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: sentence = \"i love leetcode\", k = 12\nOutput: 36\nExplanation: Separating sentence into \"i\", \"love\", and \"leetcode\" has a cost of\n(12 - 1)^2 + (12 - 4)^2 = 185.\nSeparating sentence into \"i love\", and \"leetcode\" has a cost of (12 - 6)^2 = 36.\nSeparating sentence into \"i\", \"love leetcode\" is not possible because\n\"love leetcode\" has length 13.\n36 is the minimum possible total cost so return it.\n```"
+            },
+            {
+                "content": "```\nInput: sentence = \"apples and bananas taste great\", k = 7\nOutput: 21\nExplanation: Separating sentence into \"apples\", \"and\", \"bananas\", \"taste\", and \"great\"\nhas a cost of (7 - 6)^2 + (7 - 3)^2 + (7 - 7)^2 + (7 - 5)^2 = 21.\n21 is the minimum possible total cost so return it.\n```"
+            },
+            {
+                "content": "```\nInput: sentence = \"a\", k = 5\nOutput: 0\nExplanation: The cost of the last row is not included in the total cost, and since\nthere is only one row, return 0.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= sentence.length <= 5000`\n- `1 <= k <= 5000`\n- The length of each word in `sentence` is at most `k`.\n- `sentence` consists of only lowercase English letters and spaces.\n- `sentence` does not begin or end with a space.\n- Words in `sentence` are separated by a single space.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_cost",
+    "helpers_run_signature": "(solution_class: type, sentence: str, k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_cost(sentence, k)",
+    "helpers_assert_name": "minimum_cost",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_cost, run_minimum_cost\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumCostToSeparateSentenceIntoRows",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_cost",
+                "signature": "(self, sentence: str, k: int) -> int",
+                "body": "        # TODO: Implement minimum_cost\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_cost",
+                "signature": "(self, sentence: str, k: int, expected: int)",
+                "parametrize": "sentence, k, expected",
+                "test_cases": {
+                    "list": [
+                        "('i love leetcode', 12, 36)",
+                        "('apples and bananas taste great', 7, 21)",
+                        "('a', 5, 0)",
+                        "('a', 1, 0)",
+                        "('a b', 1, 0)",
+                        "('a b c d', 2, 3)",
+                        "('a b c', 5, 0)",
+                        "('aaa bb cc ddddd', 6, 10)",
+                        "('abc abc abc abc', 7, 0)",
+                        "('hello world', 10, 25)",
+                        "('hello world', 11, 0)",
+                        "('a bb ccc dddd eeeee', 5, 6)",
+                        "('eeeee dddd ccc bb a', 5, 5)",
+                        "('the quick brown fox jumps over the lazy dog', 11, 18)",
+                        "('to be or not to be that is the question', 13, 1)",
+                        "('aaaaaaaaaa b c d e f g h i j', 10, 1)"
+                    ]
+                },
+                "body": "        result = run_minimum_cost(Solution, sentence, k)\n        assert_minimum_cost(result, expected)"
+            },
+            {
+                "name": "test_minimum_cost_near_limits",
+                "signature": "(self, sentence: str, k: int, expected: int)",
+                "parametrize": "sentence, k, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(' '.join(['a'] * 2500), 1, 0, id=\"all-a-k-1\")",
+                        "pytest.param(' '.join(['a'] * 2500), 2, 2499, id=\"all-a-k-2\")",
+                        "pytest.param(' '.join(['a'] * 2500), 100, 49, id=\"all-a-k-100\")",
+                        "pytest.param(' '.join(['a'] * 2500), 4998, 1, id=\"all-a-k-4998\")",
+                        "pytest.param(' '.join(['a'] * 2500), 5000, 0, id=\"all-a-fits\")",
+                        "pytest.param(' '.join(['abcdefg'] * 625), 1000, 4, id=\"625-words-k-1000\")",
+                        "pytest.param('z' * 5000, 5000, 0, id=\"single-long-word\")",
+                        "pytest.param('z' * 2499 + ' ' + 'y' * 2500, 2500, 1, id=\"two-long-words\")"
+                    ]
+                },
+                "body": "        result = run_minimum_cost(Solution, sentence, k)\n        assert_minimum_cost(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_cost, assert_minimum_cost\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nsentence = 'i love leetcode'\nk = 12\nexpected = 36",
+    "playground_run": "result = run_minimum_cost(Solution, sentence, k)\nresult",
+    "playground_assert": "assert_minimum_cost(result, expected)"
+}

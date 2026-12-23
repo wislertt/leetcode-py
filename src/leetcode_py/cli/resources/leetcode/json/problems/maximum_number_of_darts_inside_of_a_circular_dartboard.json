@@ -1,0 +1,105 @@
+{
+    "problem_name": "maximum_number_of_darts_inside_of_a_circular_dartboard",
+    "solution_class_name": "Solution",
+    "problem_number": "1453",
+    "problem_title": "Maximum Number of Darts Inside of a Circular Dartboard",
+    "difficulty": "Hard",
+    "topics": "Array, Math, Geometry",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Alice is throwing `n` darts on a very large wall. You are given an array `darts` where <code>darts[i] = [x<sub>i</sub>, y<sub>i</sub>]</code> is the position of the i<sup>th</sup> dart that Alice threw on the wall.\n\nBob knows the positions of the `n` darts on the wall. He wants to place a dartboard of radius `r` on the wall so that the maximum number of darts that Alice throws lie on the dartboard.\n\nGiven the integer `r`, return *the maximum number of darts that can lie on the dartboard*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/04/29/sample_1_1806.png)\n\n```\nInput: darts = [[-2,0],[2,0],[0,2],[0,-2]], r = 2\nOutput: 4\nExplanation: Circle dartboard with center in (0,0) and radius = 2 contain all points.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/04/29/sample_2_1806.png)\n\n```\nInput: darts = [[-3,0],[3,0],[2,6],[5,4],[0,9],[7,8]], r = 5\nOutput: 5\nExplanation: Circle dartboard with center in (0,4) and radius = 5 contain all points except the point (7,8).\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= darts.length <= 100`\n- `darts[i].length == 2`\n- <code>-10<sup>4</sup> <= x<sub>i</sub>, y<sub>i</sub> <= 10<sup>4</sup></code>\n- All the `darts` are unique\n- `1 <= r <= 5000`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "num_points",
+    "helpers_run_signature": "(solution_class: type, darts: list[list[int]], r: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.num_points(darts, r)",
+    "helpers_assert_name": "num_points",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_num_points, run_num_points\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumNumberOfDartsInsideOfACircularDartboard",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "num_points",
+                "signature": "(self, darts: list[list[int]], r: int) -> int",
+                "body": "        # TODO: Implement num_points\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_num_points",
+                "signature": "(self, darts: list[list[int]], r: int, expected: int)",
+                "parametrize": "darts, r, expected",
+                "test_cases": {
+                    "list": [
+                        "([[-2, 0], [2, 0], [0, 2], [0, -2]], 2, 4)",
+                        "([[-3, 0], [3, 0], [2, 6], [5, 4], [0, 9], [7, 8]], 5, 5)",
+                        "([[0, 0]], 1, 1)",
+                        "([[10000, -10000]], 5000, 1)",
+                        "([[0, 0], [2, 0]], 1, 2)",
+                        "([[0, 0], [3, 0]], 1, 1)",
+                        "([[-10000, -10000], [10000, 10000]], 5000, 1)",
+                        "([[0, 0], [6, 8]], 5, 2)",
+                        "([[1, 0], [-1, 0], [0, 1], [0, -1]], 1, 4)",
+                        "([[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]], 2, 5)",
+                        "([[0, 0], [0, 1], [1, 0], [1, 1], [50, 50]], 1, 4)",
+                        "([[3, 4], [-3, 4], [-3, -4], [3, -4], [5, 0], [-5, 0]], 5, 6)",
+                        "([[-1, 1], [2, -2], [0, -5], [0, -1], [-5, -4], [-3, 0], [4, -3], [-1, 5]], 3, 4)",
+                        "([[-8, 4], [7, 5], [-4, -7], [6, 2], [-8, -6], [6, 5], [-5, -1], [8, 1], [3, -6], [-4, 1], [-3, 3], [4, 2], [6, 8], [1, -1], [-4, 2]], 4, 6)",
+                        "([[-8, 8], [-2, -4], [-3, 9], [5, -3], [-7, -2], [-9, 8], [0, -4], [3, 9], [-1, -1], [-3, 2], [-5, 9], [-5, -7], [3, 7], [-5, -9], [-8, 0], [-6, 4], [3, -3], [1, -10], [-3, -5], [-4, -1], [1, 9], [10, 7], [-10, 10], [5, 4], [-3, 3]], 5, 10)",
+                        "([[-3474, -2326], [3968, 1318], [-3473, 2328]], 4181, 2)",
+                        "([[-9128, 752], [-246, 752], [-1133, -1911]], 4441, 2)"
+                    ]
+                },
+                "body": "        result = run_num_points(Solution, darts, r)\n        assert_num_points(result, expected)"
+            },
+            {
+                "name": "test_num_points_near_limits",
+                "signature": "(self, darts: list[list[int]], r: int, expected: int)",
+                "parametrize": "darts, r, expected",
+                "test_cases": {
+                    "list": [
+                        "([[i, 0] for i in range(100)], 5000, 100)",
+                        "([[200 * i - 10000, 10000] for i in range(100)], 100, 2)"
+                    ]
+                },
+                "body": "        result = run_num_points(Solution, darts, r)\n        assert_num_points(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_num_points, assert_num_points\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ndarts = [[-2, 0], [2, 0], [0, 2], [0, -2]]\nr = 2\nexpected = 4",
+    "playground_run": "result = run_num_points(Solution, darts, r)\nresult",
+    "playground_assert": "assert_num_points(result, expected)"
+}

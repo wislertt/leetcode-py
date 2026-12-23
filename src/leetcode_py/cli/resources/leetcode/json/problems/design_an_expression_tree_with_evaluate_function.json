@@ -1,0 +1,104 @@
+{
+    "problem_name": "design_an_expression_tree_with_evaluate_function",
+    "solution_class_name": "TreeBuilder",
+    "problem_number": "1628",
+    "problem_title": "Design an Expression Tree With Evaluate Function",
+    "difficulty": "Medium",
+    "topics": "Array, Math, Stack, Tree, Design, Binary Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given the `postfix` tokens of an arithmetic expression, build and return *the binary expression tree that represents this expression.*\n\n**Postfix** notation is a notation for writing arithmetic expressions in which the operands (numbers) appear before their operators. For example, the postfix tokens of the expression `4*(5-(7+2))` are represented in the array `postfix = [\"4\",\"5\",\"7\",\"2\",\"+\",\"-\",\"*\"]`.\n\nThe class `Node` is an interface you should use to implement the binary expression tree. The returned tree will be tested using the `evaluate` function, which is supposed to evaluate the tree's value. You should not remove the `Node` class; however, you can modify it as you wish, and you can define other classes to implement it if needed.\n\nA **[binary expression tree](https://en.wikipedia.org/wiki/Binary_expression_tree)** is a kind of binary tree used to represent arithmetic expressions. Each node of a binary expression tree has either zero or two children. Leaf nodes (nodes with 0 children) correspond to operands (numbers), and internal nodes (nodes with two children) correspond to the operators `'+'` (addition), `'-'` (subtraction), `'*'` (multiplication), and `'/'` (division).\n\nIt's guaranteed that no subtree will yield a value that exceeds 10<sup>9</sup> in absolute value, and all the operations are valid (i.e., no division by zero).",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1600-1699/1628.Design%20an%20Expression%20Tree%20With%20Evaluate%20Function/images/untitled-diagram.png)\n\n```\nInput: s = [\"3\",\"4\",\"+\",\"2\",\"*\",\"7\",\"/\"]\nOutput: 2\nExplanation: this expression evaluates to the above binary tree with expression ((3+4)*2)/7 = 14/7 = 2.\n```"
+            },
+            {
+                "content": "![Example 2](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1600-1699/1628.Design%20an%20Expression%20Tree%20With%20Evaluate%20Function/images/untitled-diagram2.png)\n\n```\nInput: s = [\"4\",\"5\",\"2\",\"7\",\"+\",\"-\",\"*\"]\nOutput: -16\nExplanation: this expression evaluates to the above binary tree with expression 4*(5-(2+7)) = 4*(-4) = -16.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length < 100`\n- `s.length` is odd.\n- `s` consists of numbers and the characters `'+'`, `'-'`, `'*'`, and `'/'`.\n- If `s[i]` is a number, its integer representation is no more than 10<sup>5</sup>.\n- It is guaranteed that `s` is a valid expression.\n- The absolute value of the result and intermediate values will not exceed 10<sup>9</sup>.\n- It is guaranteed that no expression will include division by zero.",
+    "readme_additional": "**Follow up:** Could you design the expression tree such that it is more modular? For example, is your design able to support additional operators without making changes to your existing `evaluate` implementation?",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "build_tree",
+    "helpers_run_signature": "(solution_class: type, postfix: list[str])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.build_tree(postfix).evaluate()",
+    "helpers_assert_name": "build_tree",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "from abc import ABC, abstractmethod",
+    "solution_contents": "class Node(ABC):\n    @abstractmethod\n    def evaluate(self) -> int:\n        \"\"\"Return the value of the expression tree rooted at this node.\"\"\"",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_build_tree, run_build_tree\nfrom .solution import TreeBuilder",
+    "test_content": "",
+    "test_class_name": "DesignAnExpressionTreeWithEvaluateFunction",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "build_tree",
+                "signature": "(self, postfix: list[str]) -> Node",
+                "body": "        # TODO: Implement build_tree\n        raise NotImplementedError"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_build_tree",
+                "signature": "(self, postfix: list[str], expected: int)",
+                "parametrize": "postfix, expected",
+                "test_cases": {
+                    "list": [
+                        "(['3', '4', '+', '2', '*', '7', '/'], 2)",
+                        "(['4', '5', '2', '7', '+', '-', '*'], -16)",
+                        "(['4', '5', '7', '2', '+', '-', '*'], -16)",
+                        "(['7'], 7)",
+                        "(['0'], 0)",
+                        "(['100000'], 100000)",
+                        "(['2', '3', '-'], -1)",
+                        "(['8', '3', '-', '2', '-'], 3)",
+                        "(['8', '3', '2', '-', '-'], 7)",
+                        "(['7', '2', '/'], 3)",
+                        "(['8', '4', '/', '2', '/'], 1)",
+                        "(['8', '4', '2', '/', '/'], 4)",
+                        "(['0', '5', '3', '-', '/'], 0)",
+                        "(['0', '6', '-', '3', '/'], -2)",
+                        "(['9', '0', '8', '-', '4', '/', '*'], -18)",
+                        "(['10000', '100000', '*'], 1000000000)",
+                        "(['0', '10000', '100000', '*', '-'], -1000000000)",
+                        "(['5', '1', '2', '+', '4', '*', '+', '3', '-'], 14)",
+                        "(['12', '34', '+', '56', '7', '/', '*', '89', '-'], 279)",
+                        "(['1', '2', '+', '3', '4', '+', '*', '5', '6', '+', '-'], 10)"
+                    ]
+                },
+                "body": "        result = run_build_tree(TreeBuilder, postfix)\n        assert_build_tree(result, expected)"
+            },
+            {
+                "name": "test_build_tree_near_limits",
+                "signature": "(self, postfix: list[str], expected: int)",
+                "parametrize": "postfix, expected",
+                "test_cases": {
+                    "list": [
+                        "(['1'] + ['1', '+'] * 49, 50)",
+                        "(['1'] * 50 + ['+'] * 49, 50)",
+                        "(['100000'] + ['1', '*'] * 49, 100000)",
+                        "(['2'] * 50 + ['-'] * 49, 0)"
+                    ]
+                },
+                "body": "        result = run_build_tree(TreeBuilder, postfix)\n        assert_build_tree(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_build_tree, assert_build_tree\nfrom solution import TreeBuilder",
+    "playground_setup": "# Example test case\npostfix = ['3', '4', '+', '2', '*', '7', '/']\nexpected = 2",
+    "playground_run": "result = run_build_tree(TreeBuilder, postfix)\nresult",
+    "playground_assert": "assert_build_tree(result, expected)"
+}

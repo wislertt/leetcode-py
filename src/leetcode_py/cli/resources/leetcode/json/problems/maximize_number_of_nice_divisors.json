@@ -1,0 +1,95 @@
+{
+    "problem_name": "maximize_number_of_nice_divisors",
+    "solution_class_name": "Solution",
+    "problem_number": "1808",
+    "problem_title": "Maximize Number of Nice Divisors",
+    "difficulty": "Hard",
+    "topics": "Math, Recursion, Number Theory",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a positive integer `primeFactors`. You are asked to construct a positive integer `n` that satisfies the following conditions:\n\n- The number of prime factors of `n` (not necessarily distinct) is **at most** `primeFactors`.\n- The number of nice divisors of `n` is maximized. Note that a divisor of `n` is **nice** if it is divisible by every prime factor of `n`. For example, if `n = 12`, then its prime factors are `[2,2,3]`, then `6` and `12` are nice divisors, while `3` and `4` are not.\n\nReturn *the number of nice divisors of* `n`. Since that number can be too large, return it **modulo** 10<sup>9</sup> + 7.\n\nNote that a prime number is a natural number greater than `1` that is not a product of two smaller natural numbers. The prime factors of a number `n` is a list of prime numbers such that their product equals `n`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: primeFactors = 5\nOutput: 6\nExplanation: 200 is a valid value of n.\nIt has 5 prime factors: [2,2,2,5,5], and it has 6 nice divisors: [10,20,40,50,100,200].\nThere is not other value of n that has at most 5 prime factors and more nice divisors.\n```"
+            },
+            {
+                "content": "```\nInput: primeFactors = 8\nOutput: 18\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= primeFactors <= 10^9`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_nice_divisors",
+    "helpers_run_signature": "(solution_class: type, prime_factors: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_nice_divisors(prime_factors)",
+    "helpers_assert_name": "max_nice_divisors",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_nice_divisors, run_max_nice_divisors\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximizeNumberOfNiceDivisors",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_nice_divisors",
+                "signature": "(self, prime_factors: int) -> int",
+                "body": "        # TODO: Implement max_nice_divisors\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_nice_divisors",
+                "signature": "(self, prime_factors: int, expected: int)",
+                "parametrize": "prime_factors, expected",
+                "test_cases": {
+                    "list": [
+                        "(5, 6)",
+                        "(8, 18)",
+                        "(1, 1)",
+                        "(2, 2)",
+                        "(3, 3)",
+                        "(4, 4)",
+                        "(6, 9)",
+                        "(7, 12)",
+                        "(9, 27)",
+                        "(10, 36)",
+                        "(11, 54)",
+                        "(57, 162261460)",
+                        "(58, 549681949)",
+                        "(59, 324522920)",
+                        "(100, 703522804)",
+                        "(1000, 620946522)",
+                        "(100000, 13780492)",
+                        "(999999998, 448567593)",
+                        "(999999999, 172851386)",
+                        "(1000000000, 897135186)"
+                    ]
+                },
+                "body": "        result = run_max_nice_divisors(Solution, prime_factors)\n        assert_max_nice_divisors(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_nice_divisors, assert_max_nice_divisors\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nprime_factors = 5\nexpected = 6",
+    "playground_run": "result = run_max_nice_divisors(Solution, prime_factors)\nresult",
+    "playground_assert": "assert_max_nice_divisors(result, expected)"
+}

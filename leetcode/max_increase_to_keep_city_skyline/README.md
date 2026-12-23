@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 807](https://leetcode.com/problems/max-increase-to-keep-city-skyline/description/)
 

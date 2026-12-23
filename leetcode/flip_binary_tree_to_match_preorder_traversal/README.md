@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Depth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 971](https://leetcode.com/problems/flip-binary-tree-to-match-preorder-traversal/description/)
 

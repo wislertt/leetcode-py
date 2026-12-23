@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Math, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask
-**Tags:**
 
 **LeetCode:** [Problem 996](https://leetcode.com/problems/number-of-squareful-arrays/description/)
 

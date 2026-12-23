@@ -1,0 +1,100 @@
+{
+    "problem_name": "kth_smallest_instructions",
+    "solution_class_name": "Solution",
+    "problem_number": "1643",
+    "problem_title": "Kth Smallest Instructions",
+    "difficulty": "Hard",
+    "topics": "Array, Math, Dynamic Programming, Combinatorics",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Bob is standing at cell `(0, 0)`, and he wants to reach `destination`: `(row, column)`. He can only travel **right** and **down**. You are going to help Bob by providing **instructions** for him to reach `destination`.\n\nThe **instructions** are represented as a string, where each character is either:\n\n- `'H'`, meaning move horizontally (go **right**), or\n- `'V'`, meaning move vertically (go **down**).\n\nMultiple **instructions** will lead Bob to `destination`. For example, if `destination` is `(2, 3)`, both `\"HHHVV\"` and `\"HVHVH\"` are valid **instructions**.\n\nHowever, Bob is very picky. Bob has a lucky number `k`, and he wants the `k`<sup>th</sup> **lexicographically smallest instructions** that will lead him to `destination`. `k` is **1-indexed**.\n\nGiven an integer array `destination` and an integer `k`, return *the* `k`<sup>th</sup> ***lexicographically smallest instructions** that will take Bob to* `destination`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/10/12/ex1.png)\n\n```\nInput: destination = [2,3], k = 1\nOutput: \"HHHVV\"\nExplanation: All the instructions that reach (2, 3) in lexicographic order are as follows:\n[\"HHHVV\", \"HHVHV\", \"HHVVH\", \"HVHHV\", \"HVHVH\", \"HVVHH\", \"VHHHV\", \"VHHVH\", \"VHVHH\", \"VVHHH\"].\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/10/12/ex2.png)\n\n```\nInput: destination = [2,3], k = 2\nOutput: \"HHVHV\"\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2020/10/12/ex3.png)\n\n```\nInput: destination = [2,3], k = 3\nOutput: \"HHVVH\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `destination.length == 2`\n- `1 <= row, column <= 15`\n- `1 <= k <= nCr(row + column, row)`, where `nCr(a, b)` denotes `a` choose `b`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "kth_smallest_path",
+    "helpers_run_signature": "(solution_class: type, destination: list[int], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.kth_smallest_path(destination, k)",
+    "helpers_assert_name": "kth_smallest_path",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_kth_smallest_path, run_kth_smallest_path\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "KthSmallestInstructions",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "kth_smallest_path",
+                "signature": "(self, destination: list[int], k: int) -> str",
+                "body": "        # TODO: Implement kth_smallest_path\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_kth_smallest_path",
+                "signature": "(self, destination: list[int], k: int, expected: str)",
+                "parametrize": "destination, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 3], 1, 'HHHVV')",
+                        "([2, 3], 2, 'HHVHV')",
+                        "([2, 3], 3, 'HHVVH')",
+                        "([2, 3], 10, 'VVHHH')",
+                        "([1, 1], 1, 'HV')",
+                        "([1, 1], 2, 'VH')",
+                        "([1, 15], 1, 'HHHHHHHHHHHHHHHV')",
+                        "([1, 15], 16, 'VHHHHHHHHHHHHHHH')",
+                        "([15, 1], 1, 'HVVVVVVVVVVVVVVV')",
+                        "([15, 1], 9, 'VVVVVVVVHVVVVVVV')",
+                        "([3, 3], 11, 'VHHHVV')",
+                        "([4, 2], 7, 'VHVHVV')",
+                        "([5, 5], 126, 'HVVVVVHHHH')",
+                        "([5, 5], 127, 'VHHHHHVVVV')",
+                        "([15, 15], 1, 'HHHHHHHHHHHHHHHVVVVVVVVVVVVVVV')",
+                        "([15, 15], 155117520, 'VVVVVVVVVVVVVVVHHHHHHHHHHHHHHH')",
+                        "([15, 15], 77558760, 'HVVVVVVVVVVVVVVVHHHHHHHHHHHHHH')",
+                        "([15, 15], 77558761, 'VHHHHHHHHHHHHHHHVVVVVVVVVVVVVV')",
+                        "([8, 4], 486, 'VVVVVVHHVVHH')",
+                        "([7, 5], 49, 'HHVHVHVVVVVH')",
+                        "([8, 8], 11142, 'VVHVHVHVHVHVHVHH')",
+                        "([2, 6], 13, 'HHVHHVHH')"
+                    ]
+                },
+                "body": "        result = run_kth_smallest_path(Solution, destination, k)\n        assert_kth_smallest_path(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_kth_smallest_path, assert_kth_smallest_path\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ndestination = [2, 3]\nk = 1\nexpected = 'HHHVV'",
+    "playground_run": "result = run_kth_smallest_path(Solution, destination, k)\nresult",
+    "playground_assert": "assert_kth_smallest_path(result, expected)"
+}

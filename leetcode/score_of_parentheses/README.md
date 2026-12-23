@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Stack, Bracket Sequences
-**Tags:**
 
 **LeetCode:** [Problem 856](https://leetcode.com/problems/score-of-parentheses/description/)
 

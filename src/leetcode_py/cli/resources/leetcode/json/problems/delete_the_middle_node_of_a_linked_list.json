@@ -1,0 +1,105 @@
+{
+    "problem_name": "delete_the_middle_node_of_a_linked_list",
+    "solution_class_name": "Solution",
+    "problem_number": "2095",
+    "problem_title": "Delete the Middle Node of a Linked List",
+    "difficulty": "Medium",
+    "topics": "Linked List, Two Pointers",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given the `head` of a linked list. **Delete** the **middle node**, and return *the* `head` *of the modified linked list*.\n\nThe **middle node** of a linked list of size `n` is the <code>\u230an / 2\u230b<sup>th</sup></code> node from the **start** using **0-based indexing**, where `\u230ax\u230b` denotes the largest integer less than or equal to `x`.\n\n- For `n` = `1`, `2`, `3`, `4`, and `5`, the middle nodes are `0`, `1`, `1`, `2`, and `2`, respectively.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/11/16/eg1drawio.png)\n\n```\nInput: head = [1,3,4,7,1,2,6]\nOutput: [1,3,4,1,2,6]\nExplanation:\nThe above figure represents the given linked list. The indices of the nodes are written below.\nSince n = 7, node 3 with value 7 is the middle node, which is marked in red.\nWe return the new list after removing this node.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/11/16/eg2drawio.png)\n\n```\nInput: head = [1,2,3,4]\nOutput: [1,2,4]\nExplanation:\nThe above figure represents the given linked list.\nFor n = 4, node 2 with value 3 is the middle node, which is marked in red.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2021/11/16/eg3drawio.png)\n\n```\nInput: head = [2,1]\nOutput: [2]\nExplanation:\nThe above figure represents the given linked list.\nFor n = 2, node 1 with value 1 is the middle node, which is marked in red.\nNode 0 with value 2 is the only node remaining after removing node 1.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The number of nodes in the list is in the range <code>[1, 10<sup>5</sup>]</code>.\n- <code>1 <= Node.val <= 10<sup>5</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "from leetcode_py import ListNode",
+    "helpers_content": "",
+    "helpers_run_name": "delete_middle",
+    "helpers_run_signature": "(solution_class: type, head_list: list[int])",
+    "helpers_run_body": "    head = ListNode[int].from_list(head_list)\n    implementation = solution_class()\n    result = implementation.delete_middle(head)\n    return result.to_list(max_length=100_000) if result else []",
+    "helpers_assert_name": "delete_middle",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "from leetcode_py import ListNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_delete_middle, run_delete_middle\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DeleteTheMiddleNodeOfALinkedList",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "delete_middle",
+                "signature": "(self, head: ListNode[int] | None) -> ListNode[int] | None",
+                "body": "        # TODO: Implement delete_middle\n        return head"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_delete_middle",
+                "signature": "(self, head_list: list[int], expected: list[int])",
+                "parametrize": "head_list, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 3, 4, 7, 1, 2, 6], [1, 3, 4, 1, 2, 6])",
+                        "([1, 2, 3, 4], [1, 2, 4])",
+                        "([2, 1], [2])",
+                        "([1], [])",
+                        "([100000], [])",
+                        "([1, 2, 3], [1, 3])",
+                        "([1, 2, 3, 4, 5], [1, 2, 4, 5])",
+                        "([5, 5, 5, 5], [5, 5, 5])",
+                        "([1, 100000, 1], [1, 1])",
+                        "([9, 8, 7, 6, 5, 4], [9, 8, 7, 5, 4])",
+                        "([73446, 36244, 64456, 24413, 28096, 16207, 46890, 73386], [73446, 36244, 64456, 24413, 16207, 46890, 73386])",
+                        "([89835, 94719, 90065, 42438, 76819, 38948, 62429, 66234, 60753], [89835, 94719, 90065, 42438, 38948, 62429, 66234, 60753])",
+                        "([54538, 59084, 76725, 86786, 32541, 60709, 61627, 97131, 98317, 82425, 30952, 29386], [54538, 59084, 76725, 86786, 32541, 60709, 97131, 98317, 82425, 30952, 29386])",
+                        "([32028, 99315, 42531, 73564, 34407, 33713, 8881, 46496, 6043, 57206, 48407, 82717, 39822, 82937, 39862], [32028, 99315, 42531, 73564, 34407, 33713, 8881, 6043, 57206, 48407, 82717, 39822, 82937, 39862])"
+                    ]
+                },
+                "body": "        result = run_delete_middle(Solution, head_list)\n        assert_delete_middle(result, expected)"
+            },
+            {
+                "name": "test_delete_middle_near_limits",
+                "signature": "(self, head_list: list[int], expected: list[int])",
+                "parametrize": "head_list, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(*(list(range(1, 100001)), [*range(1, 50001), *range(50002, 100001)]), id=\"even\")",
+                        "pytest.param(*([100000] * 99999, [100000] * 99998), id=\"odd\")"
+                    ]
+                },
+                "body": "        result = run_delete_middle(Solution, head_list)\n        assert_delete_middle(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_delete_middle, assert_delete_middle\nfrom solution import Solution\nfrom leetcode_py import ListNode",
+    "playground_setup": "# Example test case\nhead_list: list[int] = [1, 3, 4, 7, 1, 2, 6]\nexpected: list[int] = [1, 3, 4, 1, 2, 6]",
+    "playground_run": "result = run_delete_middle(Solution, head_list)\nresult",
+    "playground_assert": "assert_delete_middle(result, expected)"
+}

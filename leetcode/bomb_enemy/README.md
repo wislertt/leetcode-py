@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 361](https://leetcode.com/problems/bomb-enemy/description/)
 

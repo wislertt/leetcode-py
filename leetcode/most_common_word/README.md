@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, String, Counting
-**Tags:**
 
 **LeetCode:** [Problem 819](https://leetcode.com/problems/most-common-word/description/)
 

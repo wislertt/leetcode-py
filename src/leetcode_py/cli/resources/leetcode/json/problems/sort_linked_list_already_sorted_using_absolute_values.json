@@ -1,0 +1,109 @@
+{
+    "problem_name": "sort_linked_list_already_sorted_using_absolute_values",
+    "solution_class_name": "Solution",
+    "problem_number": "2046",
+    "problem_title": "Sort Linked List Already Sorted Using Absolute Values",
+    "difficulty": "Medium",
+    "topics": "Linked List, Two Pointers, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given the `head` of a singly linked list that is sorted in **non-decreasing** order using the **absolute values** of its nodes, return *the list sorted in **non-decreasing** order using the **actual values** of its nodes*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/10/17/image-20211017201240-3.png)\n\n```\nInput: head = [0,2,-5,5,10,-10]\nOutput: [-10,-5,0,2,5,10]\nExplanation: The list sorted in non-descending order using the absolute values of the nodes is [0,2,-5,5,10,-10].\nThe list sorted in non-descending order using the actual values is [-10,-5,0,2,5,10].\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/10/17/image-20211017201318-4.png)\n\n```\nInput: head = [0,1,2]\nOutput: [0,1,2]\nExplanation: The linked list is already sorted in non-decreasing order.\n```"
+            },
+            {
+                "content": "```\nInput: head = [1]\nOutput: [1]\nExplanation: The linked list is already sorted in non-decreasing order.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The number of nodes in the list is the range `[1, 10^5]`.\n- `-5000 <= Node.val <= 5000`\n- `head` is sorted in non-decreasing order using the absolute value of its nodes.",
+    "readme_additional": "**Follow up:** Can you think of a solution with `O(n)` time complexity?",
+    "helpers_imports": "from leetcode_py import ListNode",
+    "helpers_content": "",
+    "helpers_run_name": "sort_linked_list",
+    "helpers_run_signature": "(solution_class: type, head_list: list[int])",
+    "helpers_run_body": "    head = ListNode[int].from_list(head_list)\n    implementation = solution_class()\n    return implementation.sort_linked_list(head)",
+    "helpers_assert_name": "sort_linked_list",
+    "helpers_assert_signature": "(result: ListNode[int] | None, expected_list: list[int]) -> bool",
+    "helpers_assert_body": "    values = [] if result is None else result.to_list(max_length=100_001)\n    assert values == expected_list\n    return True",
+    "solution_imports": "from leetcode_py import ListNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_sort_linked_list, run_sort_linked_list\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SortLinkedListAlreadySortedUsingAbsoluteValues",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "sort_linked_list",
+                "signature": "(self, head: ListNode[int] | None) -> ListNode[int] | None",
+                "body": "        # TODO: Implement sort_linked_list\n        return None"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_sort_linked_list",
+                "signature": "(self, head_list: list[int], expected_list: list[int])",
+                "parametrize": "head_list, expected_list",
+                "test_cases": {
+                    "list": [
+                        "([0, 2, -5, 5, 10, -10], [-10, -5, 0, 2, 5, 10])",
+                        "([0, 1, 2], [0, 1, 2])",
+                        "([1], [1])",
+                        "([-1], [-1])",
+                        "([0], [0])",
+                        "([-1, -2, -3, -4], [-4, -3, -2, -1])",
+                        "([1, -2], [-2, 1])",
+                        "([-1, 2], [-1, 2])",
+                        "([2, -2], [-2, 2])",
+                        "([-2, 2], [-2, 2])",
+                        "([0, 0, 0], [0, 0, 0])",
+                        "([1, -1, 1, -1], [-1, -1, 1, 1])",
+                        "([-5000, 5000], [-5000, 5000])",
+                        "([0, -1, 2, -3, 4, -5, 6], [-5, -3, -1, 0, 2, 4, 6])",
+                        "([1, 2, 3, -4, -5], [-5, -4, 1, 2, 3])",
+                        "([-1, -1, 2, 2, -3, -3, 3], [-3, -3, -1, -1, 2, 2, 3])",
+                        "([0, 0, -7, 7, -7, 100, -5000], [-5000, -7, -7, 0, 0, 7, 100])"
+                    ]
+                },
+                "body": "        result = run_sort_linked_list(Solution, head_list)\n        assert_sort_linked_list(result, expected_list)"
+            },
+            {
+                "name": "test_sort_linked_list_near_limits",
+                "test_decorator": "",
+                "signature": "(self, head_list: list[int], expected_list: list[int])",
+                "parametrize": "head_list, expected_list",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([0] + [1, -1] * 49999, [-1] * 49999 + [0] + [1] * 49999, id='alternating-signs')",
+                        "pytest.param([-(i // 20) for i in range(100000)], [-(i // 20) for i in range(99999, -1, -1)], id='all-non-positive')",
+                        "pytest.param([i // 20 for i in range(100000)], [i // 20 for i in range(100000)], id='all-non-negative')"
+                    ]
+                },
+                "body": "        result = run_sort_linked_list(Solution, head_list)\n        assert_sort_linked_list(result, expected_list)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_sort_linked_list, assert_sort_linked_list\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nhead_list = [0, 2, -5, 5, 10, -10]\nexpected_list = [-10, -5, 0, 2, 5, 10]",
+    "playground_run": "result = run_sort_linked_list(Solution, head_list)\nresult",
+    "playground_assert": "assert_sort_linked_list(result, expected_list)"
+}

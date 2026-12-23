@@ -1,0 +1,113 @@
+{
+    "problem_name": "move_sub_tree_of_n_ary_tree",
+    "solution_class_name": "Solution",
+    "problem_number": "1516",
+    "problem_title": "Move Sub-Tree of N-Ary Tree",
+    "difficulty": "Hard",
+    "topics": "Tree, Depth-First Search",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given the `root` of an N-ary tree of unique values, and two nodes of the tree `p` and `q`.\n\nYou should move the subtree of the node `p` to become a direct child of node `q`. If `p` is already a direct child of `q`, do not change anything. Node `p` **must be** the last child in the children list of node `q`.\n\nReturn *the root of the tree* after adjusting it.\n\nThere are 3 cases for nodes `p` and `q`:\n\n1. Node `q` is in the sub-tree of node `p`.\n2. Node `p` is in the sub-tree of node `q`.\n3. Neither node `p` is in the sub-tree of node `q` nor node `q` is in the sub-tree of node `p`.\n\nIn cases 2 and 3, you just need to move `p` (with its sub-tree) to be a child of `q`, but in case 1 the tree may be disconnected, thus you need to reconnect the tree again. **Please read the examples carefully before solving this problem.**\n\n*Nary-Tree input serialization is represented in their level order traversal, each group of children is separated by the null value (See examples).*\n\n![N-ary tree serialization](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1500-1599/1516.Move%20Sub-Tree%20of%20N-Ary%20Tree/images/sample_4_964.png)\n\nFor example, the above tree is serialized as `[1,null,2,3,4,5,null,null,6,7,null,8,null,9,10,null,null,11,null,12,null,13,null,null,14]`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1500-1599/1516.Move%20Sub-Tree%20of%20N-Ary%20Tree/images/move_e1.jpg)\n\n```\nInput: root = [1,null,2,3,null,4,5,null,6,null,7,8], p = 4, q = 1\nOutput: [1,null,2,3,4,null,5,null,6,null,7,8]\nExplanation: This example follows the second case as node p is in the sub-tree of node q. We move node p with its sub-tree to be a direct child of node q.\nNotice that node 4 is the last child of node 1.\n```"
+            },
+            {
+                "content": "![Example 2](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1500-1599/1516.Move%20Sub-Tree%20of%20N-Ary%20Tree/images/move_e2.jpg)\n\n```\nInput: root = [1,null,2,3,null,4,5,null,6,null,7,8], p = 7, q = 4\nOutput: [1,null,2,3,null,4,5,null,6,null,7,8]\nExplanation: Node 7 is already a direct child of node 4. We don't change anything.\n```"
+            },
+            {
+                "content": "![Example 3](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1500-1599/1516.Move%20Sub-Tree%20of%20N-Ary%20Tree/images/move_e3.jpg)\n\n```\nInput: root = [1,null,2,3,null,4,5,null,6,null,7,8], p = 3, q = 8\nOutput: [1,null,2,null,4,5,null,7,8,null,null,null,3,null,6]\nExplanation: This example follows case 3 because node p is not in the sub-tree of node q and vice-versa. We can move node 3 with its sub-tree and make it as node 8's child.\n```"
+            },
+            {
+                "content": "![Example 4](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1500-1599/1516.Move%20Sub-Tree%20of%20N-Ary%20Tree/images/untitled-diagramdrawio.png)\n\n```\nInput: root = [1,null,2,3,null,4], p = 1, q = 4\nOutput: [4,null,1,null,2,3]\nExplanation: This example follows case 1 because node q is in the sub-tree of node p. Disconnect 4 with its parent and move node 1 with its sub-tree and make it as node 4's child.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The total number of nodes is between `[2, 1000]`.\n- Each node has a **unique** value.\n- `p != null`\n- `q != null`\n- `p` and `q` are two different nodes (i.e. `p != q`).",
+    "readme_additional": "**Note:** In this repository, when `q` is in the sub-tree of `p`, the expected result puts `q` in the former position of `p` among the children of its parent.",
+    "helpers_imports": "from collections import deque\nfrom .solution import NaryNode",
+    "helpers_content": "def _nary_from_list(vals: list[int | None]) -> dict[int, NaryNode]:\n    \"\"\"Build an n-ary tree from level-order form and return its nodes by value, root first.\"\"\"\n    root_val = vals[0]\n    assert root_val is not None\n    root = NaryNode(root_val)\n    nodes = {root_val: root}\n    queue = deque([root])\n    node = root\n    for val in vals[1:]:\n        if val is None:\n            node = queue.popleft()\n        else:\n            child = NaryNode(val)\n            nodes[val] = child\n            node.children.append(child)\n            queue.append(child)\n    return nodes\n\n\ndef _nary_to_list(root: NaryNode) -> list[int | None]:\n    out: list[int | None] = [root.val, None]\n    queue = deque([root])\n    seen = {root.val}\n    while queue:\n        node = queue.popleft()\n        for child in node.children:\n            assert child.val not in seen, \"the result is not a tree\"\n            seen.add(child.val)\n            out.append(child.val)\n            queue.append(child)\n        out.append(None)\n    while out[-1] is None:\n        out.pop()\n    return out",
+    "helpers_run_name": "move_sub_tree",
+    "helpers_run_signature": "(solution_class: type, root_list: list[int | None], p: int, q: int)",
+    "helpers_run_body": "    nodes = _nary_from_list(root_list)\n    implementation = solution_class()\n    return implementation.move_sub_tree(next(iter(nodes.values())), nodes[p], nodes[q])",
+    "helpers_assert_name": "move_sub_tree",
+    "helpers_assert_signature": "(result: NaryNode, expected_list: list[int | None]) -> bool",
+    "helpers_assert_body": "    assert _nary_to_list(result) == expected_list\n    return True",
+    "solution_imports": "from __future__ import annotations",
+    "solution_contents": "class NaryNode:\n    def __init__(self, val: int = 0, children: list[NaryNode] | None = None) -> None:\n        self.val = val\n        self.children = children if children is not None else []\n\n\n",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_move_sub_tree, run_move_sub_tree\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MoveSubTreeOfNAryTree",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "move_sub_tree",
+                "signature": "(self, root: NaryNode, p: NaryNode, q: NaryNode) -> NaryNode",
+                "body": "        # TODO: Implement move_sub_tree\n        return root"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_move_sub_tree",
+                "signature": "(self, root_list: list[int | None], p: int, q: int, expected_list: list[int | None])",
+                "parametrize": "root_list, p, q, expected_list",
+                "test_cases": {
+                    "list": [
+                        "([1, None, 2, 3, None, 4, 5, None, 6, None, 7, 8], 4, 1, [1, None, 2, 3, 4, None, 5, None, 6, None, 7, 8])",
+                        "([1, None, 2, 3, None, 4, 5, None, 6, None, 7, 8], 7, 4, [1, None, 2, 3, None, 4, 5, None, 6, None, 7, 8])",
+                        "([1, None, 2, 3, None, 4, 5, None, 6, None, 7, 8], 3, 8, [1, None, 2, None, 4, 5, None, 7, 8, None, None, None, 3, None, 6])",
+                        "([1, None, 2, 3, None, 4], 1, 4, [4, None, 1, None, 2, 3])",
+                        "([1, None, 2], 2, 1, [1, None, 2])",
+                        "([1, None, 2], 1, 2, [2, None, 1])",
+                        "([1, None, 2, 3], 2, 3, [1, None, 3, None, 2])",
+                        "([1, None, 2, 3], 3, 1, [1, None, 2, 3])",
+                        "([1, None, 2, None, 3], 3, 1, [1, None, 2, 3])",
+                        "([1, None, 2, None, 3], 2, 3, [1, None, 3, None, 2])",
+                        "([1, None, 2, 3, None, 4, 5, None, 6, None, 7, 8], 2, 7, [1, None, 7, 3, None, 2, None, 6, None, 4, 5, None, None, 8])",
+                        "([1, None, 2, 3, None, 4, 5, None, 6, None, 7, 8], 1, 6, [6, None, 1, None, 2, 3, None, 4, 5, None, None, 7, 8])",
+                        "([1, None, 2, 3, None, 4, 5, None, 6, None, 7, 8], 2, 4, [1, None, 4, 3, None, 7, 8, 2, None, 6, None, None, None, 5])",
+                        "([1, None, 2, 3, None, 4, 5, None, 6, None, 7, 8], 8, 2, [1, None, 2, 3, None, 4, 5, 8, None, 6, None, 7])",
+                        "([1, None, 2, 3, 4, None, None, 5, None, 6], 4, 5, [1, None, 2, 3, None, None, 5, None, 4, None, 6])",
+                        "([1, None, 2, 3, 4, 7, 8, None, None, 6, None, 5, None, None, None, None, 9], 2, 6, [1, None, 3, 4, 7, 8, None, 6, None, 5, None, None, None, 2, None, 9])",
+                        "([1, None, 2, 5, 9, None, 3, 4, 10, None, 7, None, None, None, 6, 8, None, None, None, 11, None, 12], 11, 1, [1, None, 2, 5, 9, 11, None, 3, 4, 10, None, 7, None, None, None, None, 6, 8, None, None, None, None, 12])",
+                        "([1, None, 2, 3, 7, None, 4, 9, None, 5, 6, 10, 14, None, 12, None, 8, None, None, 13, 15, None, None, 11], 4, 3, [1, None, 2, 3, 7, None, 9, None, 5, 6, 10, 14, 4, None, 12, None, None, 13, 15, None, None, 11, None, None, 8])"
+                    ]
+                },
+                "body": "        result = run_move_sub_tree(Solution, root_list, p, q)\n        assert_move_sub_tree(result, expected_list)"
+            },
+            {
+                "name": "test_move_sub_tree_near_limits",
+                "signature": "(self, root_list: list[int | None], p: int, q: int, expected_list: list[int | None])",
+                "parametrize": "root_list, p, q, expected_list",
+                "test_cases": {
+                    "list": [
+                        "([1, None, *range(2, 1001)], 2, 3, [1, None, *range(3, 1001), None, 2])",
+                        "([x for v in range(1, 1001) for x in (v, None)][:-1], 2, 1000, [1, None, 1000, None, *[x for v in range(2, 1000) for x in (v, None)][:-1]])",
+                        "([x for v in range(1, 1001) for x in (v, None)][:-1], 1000, 1, [1, None, 2, 1000, None, 3, None, None, *[x for v in range(4, 1000) for x in (v, None)][:-1]])"
+                    ]
+                },
+                "body": "        result = run_move_sub_tree(Solution, root_list, p, q)\n        assert_move_sub_tree(result, expected_list)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_move_sub_tree, assert_move_sub_tree\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nroot_list: list[int | None] = [1, None, 2, 3, None, 4, 5, None, 6, None, 7, 8]\np = 4\nq = 1\nexpected_list: list[int | None] = [1, None, 2, 3, 4, None, 5, None, 6, None, 7, 8]",
+    "playground_run": "result = run_move_sub_tree(Solution, root_list, p, q)\nresult",
+    "playground_assert": "assert_move_sub_tree(result, expected_list)"
+}

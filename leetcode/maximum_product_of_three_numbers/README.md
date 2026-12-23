@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Math, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 628](https://leetcode.com/problems/maximum-product-of-three-numbers/description/)
 

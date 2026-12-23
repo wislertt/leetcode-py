@@ -1,0 +1,106 @@
+{
+    "problem_name": "maximum_good_people_based_on_statements",
+    "solution_class_name": "Solution",
+    "problem_number": "2151",
+    "problem_title": "Maximum Good People Based on Statements",
+    "difficulty": "Hard",
+    "topics": "Array, Backtracking, Bit Manipulation, Enumeration",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There are two types of persons:\n\n- The **good person**: The person who always tells the truth.\n- The **bad person**: The person who might tell the truth and might lie.\n\nYou are given a **0-indexed** 2D integer array `statements` of size `n x n` that represents the statements made by `n` people about each other. More specifically, `statements[i][j]` could be one of the following:\n\n- `0` which represents a statement made by person `i` that person `j` is a **bad** person.\n- `1` which represents a statement made by person `i` that person `j` is a **good** person.\n- `2` represents that **no statement** is made by person `i` about person `j`.\n\nAdditionally, no person ever makes a statement about themselves. Formally, we have that `statements[i][i] = 2` for all `0 <= i < n`.\n\nReturn *the **maximum** number of people who can be **good** based on the statements made by the* `n` *people*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2022/01/15/logic1.jpg)\n\n```\nInput: statements = [[2,1,2],[1,2,2],[2,0,2]]\nOutput: 2\nExplanation: Each person makes a single statement.\n- Person 0 states that person 1 is good.\n- Person 1 states that person 0 is good.\n- Person 2 states that person 1 is bad.\nLet's take person 2 as the key.\n- Assuming that person 2 is a good person:\n    - Based on the statement made by person 2, person 1 is a bad person.\n    - Now we know for sure that person 1 is bad and person 2 is good.\n    - Based on the statement made by person 1, and since person 1 is bad, they could be:\n        - telling the truth. There will be a contradiction in this case and this assumption is invalid.\n        - lying. In this case, person 0 is also a bad person and lied in their statement.\n    - Following that person 2 is a good person, there will be only one good person in the group.\n- Assuming that person 2 is a bad person:\n    - Based on the statement made by person 2, and since person 2 is bad, they could be:\n        - telling the truth. Following this scenario, person 0 and 1 are both bad as explained before.\n            - Following that person 2 is bad but told the truth, there will be no good persons in the group.\n        - lying. In this case person 1 is a good person.\n            - Since person 1 is a good person, person 0 is also a good person.\n            - Following that person 2 is bad and lied, there will be two good persons in the group.\nWe can see that at most 2 persons are good in the best case, so we return 2.\nNote that there is more than one way to arrive at this conclusion.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2022/01/15/logic2.jpg)\n\n```\nInput: statements = [[2,0],[0,2]]\nOutput: 1\nExplanation: Each person makes a single statement.\n- Person 0 states that person 1 is bad.\n- Person 1 states that person 0 is bad.\nLet's take person 0 as the key.\n- Assuming that person 0 is a good person:\n    - Based on the statement made by person 0, person 1 is a bad person and was lying.\n    - Following that person 0 is a good person, there will be only one good person in the group.\n- Assuming that person 0 is a bad person:\n    - Based on the statement made by person 0, and since person 0 is bad, they could be:\n        - telling the truth. Following this scenario, person 0 and 1 are both bad.\n            - Following that person 0 is bad but told the truth, there will be no good persons in the group.\n        - lying. In this case person 1 is a good person.\n            - Following that person 0 is bad and lied, there will be only one good person in the group.\nWe can see that at most, one person is good in the best case, so we return 1.\nNote that there is more than one way to arrive at this conclusion.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == statements.length == statements[i].length`\n- `2 <= n <= 15`\n- `statements[i][j]` is either `0`, `1`, or `2`.\n- `statements[i][i] == 2`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "maximum_good",
+    "helpers_run_signature": "(solution_class: type, statements: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.maximum_good(statements)",
+    "helpers_assert_name": "maximum_good",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_maximum_good, run_maximum_good\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumGoodPeopleBasedOnStatements",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "maximum_good",
+                "signature": "(self, statements: list[list[int]]) -> int",
+                "body": "        # TODO: Implement maximum_good\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_maximum_good",
+                "signature": "(self, statements: list[list[int]], expected: int)",
+                "parametrize": "statements, expected",
+                "body": "        result = run_maximum_good(Solution, statements)\n        assert_maximum_good(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([[2, 1, 2], [1, 2, 2], [2, 0, 2]], 2)",
+                        "([[2, 0], [0, 2]], 1)",
+                        "([[2, 2], [2, 2]], 2)",
+                        "([[2, 1], [1, 2]], 2)",
+                        "([[2, 1], [0, 2]], 1)",
+                        "([[2, 0], [2, 2]], 1)",
+                        "([[2, 1, 1], [1, 2, 1], [1, 1, 2]], 3)",
+                        "([[2, 0, 0], [0, 2, 0], [0, 0, 2]], 1)",
+                        "([[2, 1, 2], [2, 2, 1], [0, 2, 2]], 2)",
+                        "([[2, 1, 0, 0], [1, 2, 0, 0], [0, 0, 2, 1], [0, 0, 1, 2]], 2)",
+                        "([[2, 2, 2, 2], [0, 2, 2, 2], [0, 2, 2, 2], [0, 2, 2, 2]], 3)",
+                        "([[2, 0, 2, 2], [1, 2, 2, 2], [2, 2, 2, 0], [0, 2, 2, 2]], 2)",
+                        "([[2, 2, 2, 0, 0], [2, 2, 2, 2, 1], [2, 2, 2, 2, 1], [2, 1, 2, 2, 2], [2, 2, 2, 1, 2]], 4)",
+                        "([[2, 1, 2, 2, 2, 2], [0, 2, 0, 2, 2, 1], [2, 2, 2, 2, 2, 2], [1, 2, 2, 2, 2, 2], [2, 0, 2, 2, 2, 2], [0, 2, 2, 2, 2, 2]], 3)",
+                        "([[2, 2, 1, 2, 1, 0, 2], [2, 2, 2, 2, 2, 2, 2], [1, 1, 2, 2, 2, 2, 2], [2, 1, 2, 2, 2, 2, 2], [2, 0, 2, 2, 2, 2, 1], [2, 0, 2, 2, 2, 2, 2], [2, 2, 2, 2, 2, 2, 2]], 3)"
+                    ]
+                }
+            },
+            {
+                "name": "test_maximum_good_near_limits",
+                "test_decorator": "",
+                "signature": "(self, statements: list[list[int]], expected: int)",
+                "parametrize": "statements, expected",
+                "body": "        result = run_maximum_good(Solution, statements)\n        assert_maximum_good(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([[2] * 15 for _ in range(15)], 15)",
+                        "([[2 if i == j else 1 for j in range(15)] for i in range(15)], 15)",
+                        "([[2 if i == j else 0 for j in range(15)] for i in range(15)], 1)",
+                        "([[2 if i == j else int((i < 9) == (j < 9)) for j in range(15)] for i in range(15)], 9)",
+                        "([[0 if j == i + 1 else 2 for j in range(15)] for i in range(15)], 8)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_maximum_good, assert_maximum_good\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nstatements = [[2, 1, 2], [1, 2, 2], [2, 0, 2]]\nexpected = 2",
+    "playground_run": "result = run_maximum_good(Solution, statements)\nresult",
+    "playground_assert": "assert_maximum_good(result, expected)"
+}

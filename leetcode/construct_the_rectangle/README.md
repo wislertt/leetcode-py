@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math
-**Tags:**
 
 **LeetCode:** [Problem 492](https://leetcode.com/problems/construct-the-rectangle/description/)
 

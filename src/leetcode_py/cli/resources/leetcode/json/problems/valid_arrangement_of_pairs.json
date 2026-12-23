@@ -1,0 +1,107 @@
+{
+    "problem_name": "valid_arrangement_of_pairs",
+    "solution_class_name": "Solution",
+    "problem_number": "2097",
+    "problem_title": "Valid Arrangement of Pairs",
+    "difficulty": "Hard",
+    "topics": "Array, Depth-First Search, Graph Theory, Eulerian Circuit, Eulerian Path, Semi-Eulerian Graph",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** 2D integer array `pairs` where <code>pairs[i] = [start<sub>i</sub>, end<sub>i</sub>]</code>. An arrangement of `pairs` is **valid** if for every index `i` where `1 <= i < pairs.length`, we have <code>end<sub>i-1</sub> == start<sub>i</sub></code>.\n\nReturn ***any** valid arrangement of* `pairs`.\n\n**Note:** The inputs will be generated such that there exists a valid arrangement of `pairs`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: pairs = [[5,1],[4,5],[11,9],[9,4]]\nOutput: [[11,9],[9,4],[4,5],[5,1]]\nExplanation: This is a valid arrangement since end_(i-1) always equals start_i.\nend_0 = 9 == 9 = start_1\nend_1 = 4 == 4 = start_2\nend_2 = 5 == 5 = start_3\n```"
+            },
+            {
+                "content": "```\nInput: pairs = [[1,3],[3,2],[2,1]]\nOutput: [[1,3],[3,2],[2,1]]\nExplanation: This is a valid arrangement since end_(i-1) always equals start_i.\nend_0 = 3 == 3 = start_1\nend_1 = 2 == 2 = start_2\nThe arrangements [[2,1],[1,3],[3,2]] and [[3,2],[2,1],[1,3]] are also valid.\n```"
+            },
+            {
+                "content": "```\nInput: pairs = [[1,2],[1,3],[2,1]]\nOutput: [[1,2],[2,1],[1,3]]\nExplanation: This is a valid arrangement since end_(i-1) always equals start_i.\nend_0 = 2 == 2 = start_1\nend_1 = 1 == 1 = start_2\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= pairs.length <= 10^5`\n- `pairs[i].length == 2`\n- <code>0 <= start<sub>i</sub>, end<sub>i</sub> <= 10<sup>9</sup></code>\n- <code>start<sub>i</sub> != end<sub>i</sub></code>\n- No two pairs are exactly the same.\n- There **exists** a valid arrangement of `pairs`.",
+    "readme_additional": "",
+    "helpers_imports": "from itertools import pairwise",
+    "helpers_content": "",
+    "helpers_run_name": "valid_arrangement",
+    "helpers_run_signature": "(solution_class: type, pairs: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.valid_arrangement(pairs)",
+    "helpers_assert_name": "valid_arrangement",
+    "helpers_assert_signature": "(result: list[list[int]], expected: list[list[int]]) -> bool",
+    "helpers_assert_body": "    assert sorted(result) == sorted(expected)\n    assert all(a[1] == b[0] for a, b in pairwise(result))\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_valid_arrangement, run_valid_arrangement\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ValidArrangementOfPairs",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "valid_arrangement",
+                "signature": "(self, pairs: list[list[int]]) -> list[list[int]]",
+                "body": "        # TODO: Implement valid_arrangement\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_valid_arrangement",
+                "signature": "(self, pairs: list[list[int]], expected: list[list[int]])",
+                "parametrize": "pairs, expected",
+                "test_cases": {
+                    "list": [
+                        "([[5, 1], [4, 5], [11, 9], [9, 4]], [[11, 9], [9, 4], [4, 5], [5, 1]])",
+                        "([[1, 3], [3, 2], [2, 1]], [[1, 3], [3, 2], [2, 1]])",
+                        "([[1, 2], [1, 3], [2, 1]], [[1, 2], [2, 1], [1, 3]])",
+                        "([[0, 1]], [[0, 1]])",
+                        "([[1000000000, 0]], [[1000000000, 0]])",
+                        "([[0, 1000000000], [1000000000, 0]], [[0, 1000000000], [1000000000, 0]])",
+                        "([[3, 4], [2, 3], [1, 2]], [[1, 2], [2, 3], [3, 4]])",
+                        "([[1, 2], [2, 1], [1, 3], [3, 1], [1, 4]], [[1, 2], [2, 1], [1, 3], [3, 1], [1, 4]])",
+                        "([[0, 5], [0, 1], [1, 0]], [[0, 1], [1, 0], [0, 5]])",
+                        "([[1, 2], [2, 3], [3, 1], [1, 4], [4, 5], [5, 1]], [[1, 2], [2, 3], [3, 1], [1, 4], [4, 5], [5, 1]])",
+                        "([[8, 7], [7, 8], [8, 9]], [[8, 7], [7, 8], [8, 9]])",
+                        "([[1, 3], [0, 3], [0, 4], [3, 1], [4, 0]], [[0, 4], [4, 0], [0, 3], [3, 1], [1, 3]])",
+                        "([[2, 4], [4, 0], [4, 2], [1, 3], [3, 4], [3, 1], [0, 3]], [[2, 4], [4, 0], [0, 3], [3, 1], [1, 3], [3, 4], [4, 2]])",
+                        "([[4, 2], [2, 4], [1, 4], [2, 1]], [[2, 4], [4, 2], [2, 1], [1, 4]])",
+                        "([[2, 0], [2, 1], [1, 4], [0, 2], [4, 0]], [[2, 0], [0, 2], [2, 1], [1, 4], [4, 0]])",
+                        "([[3, 0], [2, 1], [0, 3], [1, 2], [1, 0]], [[1, 2], [2, 1], [1, 0], [0, 3], [3, 0]])"
+                    ]
+                },
+                "body": "        result = run_valid_arrangement(Solution, pairs)\n        assert_valid_arrangement(result, expected)"
+            },
+            {
+                "name": "test_valid_arrangement_near_limits",
+                "test_decorator": "",
+                "signature": "(self, pairs: list[list[int]], expected: list[list[int]])",
+                "parametrize": "pairs, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([[i, i + 1] for i in range(99999, -1, -1)], [[i, i + 1] for i in range(100000)], id=\"long-path\")",
+                        "pytest.param([[0, i] for i in range(1, 50001)] + [[i, 0] for i in range(1, 50001)], [p for i in range(1, 50001) for p in ([0, i], [i, 0])], id=\"hub-loops\")"
+                    ]
+                },
+                "body": "        result = run_valid_arrangement(Solution, pairs)\n        assert_valid_arrangement(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_valid_arrangement, assert_valid_arrangement\nfrom solution import Solution",
+    "playground_setup": "# Example test case\npairs = [[5, 1], [4, 5], [11, 9], [9, 4]]\nexpected = [[11, 9], [9, 4], [4, 5], [5, 1]]",
+    "playground_run": "result = run_valid_arrangement(Solution, pairs)\nresult",
+    "playground_assert": "assert_valid_arrangement(result, expected)"
+}

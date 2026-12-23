@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1144](https://leetcode.com/problems/decrease-elements-to-make-array-zigzag/description/)
 

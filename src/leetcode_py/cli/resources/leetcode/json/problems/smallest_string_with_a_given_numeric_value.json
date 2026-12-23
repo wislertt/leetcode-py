@@ -1,0 +1,105 @@
+{
+    "problem_name": "smallest_string_with_a_given_numeric_value",
+    "solution_class_name": "Solution",
+    "problem_number": "1663",
+    "problem_title": "Smallest String With A Given Numeric Value",
+    "difficulty": "Medium",
+    "topics": "String, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "The **numeric value** of a **lowercase character** is defined as its position `(1-indexed)` in the alphabet, so the numeric value of `a` is `1`, the numeric value of `b` is `2`, the numeric value of `c` is `3`, and so on.\n\nThe **numeric value** of a **string** consisting of lowercase characters is defined as the sum of its characters' numeric values. For example, the numeric value of the string `\"abe\"` is equal to `1 + 2 + 5 = 8`.\n\nYou are given two integers `n` and `k`. Return *the **lexicographically smallest string** with **length** equal to `n` and **numeric value** equal to `k`.*\n\nNote that a string `x` is lexicographically smaller than string `y` if `x` comes before `y` in dictionary order, that is, either `x` is a prefix of `y`, or if `i` is the first position such that `x[i] != y[i]`, then `x[i]` comes before `y[i]` in alphabetic order.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: n = 3, k = 27\nOutput: \"aay\"\nExplanation: The numeric value of the string is 1 + 1 + 25 = 27, and it is the smallest string with such a value and length equal to 3.\n```"
+            },
+            {
+                "content": "```\nInput: n = 5, k = 73\nOutput: \"aaszz\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n <= 10^5`\n- `n <= k <= 26 * n`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "get_smallest_string",
+    "helpers_run_signature": "(solution_class: type, n: int, k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.get_smallest_string(n, k)",
+    "helpers_assert_name": "get_smallest_string",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_get_smallest_string, run_get_smallest_string\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SmallestStringWithAGivenNumericValue",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "get_smallest_string",
+                "signature": "(self, n: int, k: int) -> str",
+                "body": "        # TODO: Implement get_smallest_string\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_get_smallest_string",
+                "signature": "(self, n: int, k: int, expected: str)",
+                "parametrize": "n, k, expected",
+                "test_cases": {
+                    "list": [
+                        "(3, 27, 'aay')",
+                        "(5, 73, 'aaszz')",
+                        "(1, 1, 'a')",
+                        "(1, 26, 'z')",
+                        "(2, 2, 'aa')",
+                        "(2, 27, 'az')",
+                        "(2, 28, 'bz')",
+                        "(2, 52, 'zz')",
+                        "(3, 28, 'aaz')",
+                        "(3, 29, 'abz')",
+                        "(4, 4, 'aaaa')",
+                        "(4, 104, 'zzzz')",
+                        "(5, 30, 'aaaaz')",
+                        "(6, 100, 'aatzzz')"
+                    ]
+                },
+                "body": "        result = run_get_smallest_string(Solution, n, k)\n        assert_get_smallest_string(result, expected)"
+            },
+            {
+                "name": "test_get_smallest_string_near_limits",
+                "test_decorator": "",
+                "signature": "(self, n: int, k: int, expected: str)",
+                "parametrize": "n, k, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(100000, 100000, 'a' * 100000, id=\"all-a\")",
+                        "pytest.param(100000, 2600000, 'z' * 100000, id=\"all-z\")",
+                        "pytest.param(100000, 100001, 'a' * 99999 + 'b', id=\"one-b\")",
+                        "pytest.param(100000, 2599999, 'y' + 'z' * 99999, id=\"one-y\")",
+                        "pytest.param(100000, 1350000, 'a' * 50000 + 'z' * 50000, id=\"half-half\")"
+                    ]
+                },
+                "body": "        result = run_get_smallest_string(Solution, n, k)\n        assert_get_smallest_string(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_get_smallest_string, assert_get_smallest_string\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 3\nk = 27\nexpected = 'aay'",
+    "playground_run": "result = run_get_smallest_string(Solution, n, k)\nresult",
+    "playground_assert": "assert_get_smallest_string(result, expected)"
+}

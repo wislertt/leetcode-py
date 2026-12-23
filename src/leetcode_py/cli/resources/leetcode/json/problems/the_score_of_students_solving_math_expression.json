@@ -1,0 +1,111 @@
+{
+    "problem_name": "the_score_of_students_solving_math_expression",
+    "solution_class_name": "Solution",
+    "problem_number": "2019",
+    "problem_title": "The Score of Students Solving Math Expression",
+    "difficulty": "Hard",
+    "topics": "Array, Hash Table, Math, String, Dynamic Programming, Stack, Memoization",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a string `s` that contains digits `0-9`, addition symbols `'+'`, and multiplication symbols `'*'` **only**, representing a **valid** math expression of **single digit numbers** (e.g., `3+5*2`). This expression was given to `n` elementary school students. The students were instructed to get the answer of the expression by following this **order of operations**:\n\n1. Compute **multiplication**, reading from **left to right**; Then,\n2. Compute **addition**, reading from **left to right**.\n\nYou are given an integer array `answers` of length `n`, which are the submitted answers of the students in no particular order. You are asked to grade the `answers`, by following these **rules**:\n\n- If an answer **equals** the correct answer of the expression, this student will be rewarded `5` points;\n- Otherwise, if the answer **could be interpreted** as if the student applied the operators **in the wrong order** but had **correct arithmetic**, this student will be rewarded `2` points;\n- Otherwise, this student will be rewarded `0` points.\n\nReturn *the sum of the points of the students*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/09/17/student_solving_math.png)\n\n```\nInput: s = \"7+3*1*2\", answers = [20,13,42]\nOutput: 7\nExplanation: As illustrated above, the correct answer of the expression is 13, therefore one student is rewarded 5 points: [20,13,42]\nA student might have applied the operators in this wrong order: ((7+3)*1)*2 = 20. Therefore one student is rewarded 2 points: [20,13,42]\nThe points for the students are: [2,5,0]. The sum of the points is 2+5+0=7.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"3+5*2\", answers = [13,0,10,13,13,16,16]\nOutput: 19\nExplanation: The correct answer of the expression is 13, therefore three students are rewarded 5 points each: [13,0,10,13,13,16,16]\nA student might have applied the operators in this wrong order: ((3+5)*2 = 16. Therefore two students are rewarded 2 points: [13,0,10,13,13,16,16]\nThe points for the students are: [5,0,0,5,5,2,2]. The sum of the points is 5+0+0+5+5+2+2=19.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"6+0*1\", answers = [12,9,6,4,8,6]\nOutput: 10\nExplanation: The correct answer of the expression is 6.\nIf a student had incorrectly done (6+0)*1, the answer would also be 6.\nBy the rules of grading, the students will still be rewarded 5 points (as they got the correct answer), not 2 points.\nThe points for the students are: [0,0,5,0,0,5]. The sum of the points is 10.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `3 <= s.length <= 31`\n- `s` represents a valid expression that contains only digits `0-9`, `'+'`, and `'*'` only.\n- All the integer operands in the expression are in the **inclusive** range `[0, 9]`.\n- `1 <=` The count of all operators (`'+'` and `'*'`) in the math expression `<= 15`\n- Test data are generated such that the correct answer of the expression is in the range of `[0, 1000]`.\n- Test data are generated such that value never exceeds `10^9` in intermediate steps of multiplication.\n- `n == answers.length`\n- `1 <= n <= 10^4`\n- `0 <= answers[i] <= 1000`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "score_of_students",
+    "helpers_run_signature": "(solution_class: type, s: str, answers: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.score_of_students(s, answers)",
+    "helpers_assert_name": "score_of_students",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_score_of_students, run_score_of_students\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "TheScoreOfStudentsSolvingMathExpression",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "score_of_students",
+                "signature": "(self, s: str, answers: list[int]) -> int",
+                "body": "        # TODO: Implement score_of_students\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_score_of_students",
+                "signature": "(self, s: str, answers: list[int], expected: int)",
+                "parametrize": "s, answers, expected",
+                "test_cases": {
+                    "list": [
+                        "('7+3*1*2', [20, 13, 42], 7)",
+                        "('3+5*2', [13, 0, 10, 13, 13, 16, 16], 19)",
+                        "('6+0*1', [12, 9, 6, 4, 8, 6], 10)",
+                        "('0+0', [0], 5)",
+                        "('0*0', [1], 0)",
+                        "('9+9', [18, 81, 0], 5)",
+                        "('9*9', [81, 81, 18], 10)",
+                        "('1+2*3+4', [11, 13, 15, 21, 11, 0], 16)",
+                        "('2+3*4', [14, 20, 14, 20, 9], 14)",
+                        "('1*1*1*1', [1, 1, 0, 2], 10)",
+                        "('5+2*0+3', [8, 0, 3, 5, 21, 1000], 9)",
+                        "('9*9*9*0+1', [1, 0, 729, 730, 1000], 7)",
+                        "('0*9*9*9*9+2', [2, 0, 1000, 11], 7)",
+                        "('8*9+9*9*9+9', [810, 1000, 0, 729], 5)",
+                        "('3*2+3*9', [87, 33, 628, 81, 135], 11)",
+                        "('5+5*5*3*9+1+4*6', [710, 729, 709, 44, 705], 11)",
+                        "('3*0+5+2+8', [29, 15, 731, 45, 25], 11)",
+                        "('4+6*5+2+6', [42, 130, 52, 882, 76], 11)",
+                        "('0+6+5+3+8', [22, 652], 5)"
+                    ]
+                },
+                "body": "        result = run_score_of_students(Solution, s, answers)\n        assert_score_of_students(result, expected)"
+            },
+            {
+                "name": "test_score_of_students_near_limits",
+                "test_decorator": "",
+                "signature": "(self, s: str, answers: list[int], expected: int)",
+                "parametrize": "s, answers, expected",
+                "test_cases": {
+                    "list": [
+                        "('1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1', [16] * 10000, 50000)",
+                        "('2*3+2*3+2*3+2*3+2*3+2*3+2*3+2*3', list(range(1001)) * 9, 2889)",
+                        "('9*9*9*9*9*9*9*9*0+9*9*9+1+1*1*1', [731] * 5000 + [0] * 5000, 25000)"
+                    ]
+                },
+                "body": "        result = run_score_of_students(Solution, s, answers)\n        assert_score_of_students(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_score_of_students, assert_score_of_students\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = '7+3*1*2'\nanswers = [20, 13, 42]\nexpected = 7",
+    "playground_run": "result = run_score_of_students(Solution, s, answers)\nresult",
+    "playground_assert": "assert_score_of_students(result, expected)"
+}

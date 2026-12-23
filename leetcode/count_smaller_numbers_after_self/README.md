@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set, Treap
-**Tags:**
 
 **LeetCode:** [Problem 315](https://leetcode.com/problems/count-smaller-numbers-after-self/description/)
 

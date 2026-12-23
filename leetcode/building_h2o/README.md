@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Concurrency
-**Tags:**
 
 **LeetCode:** [Problem 1117](https://leetcode.com/problems/building-h2o/description/)
 

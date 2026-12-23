@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 1318](https://leetcode.com/problems/minimum-flips-to-make-a-or-b-equal-to-c/description/)
 

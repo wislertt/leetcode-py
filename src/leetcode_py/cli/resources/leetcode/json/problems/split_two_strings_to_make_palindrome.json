@@ -1,0 +1,113 @@
+{
+    "problem_name": "split_two_strings_to_make_palindrome",
+    "solution_class_name": "Solution",
+    "problem_number": "1616",
+    "problem_title": "Split Two Strings to Make Palindrome",
+    "difficulty": "Medium",
+    "topics": "Two Pointers, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given two strings `a` and `b` of the same length. Choose an index and split both strings **at the same index**, splitting `a` into two strings: <code>a<sub>prefix</sub></code> and <code>a<sub>suffix</sub></code> where <code>a = a<sub>prefix</sub> + a<sub>suffix</sub></code>, and splitting `b` into two strings: <code>b<sub>prefix</sub></code> and <code>b<sub>suffix</sub></code> where <code>b = b<sub>prefix</sub> + b<sub>suffix</sub></code>. Check if <code>a<sub>prefix</sub> + b<sub>suffix</sub></code> or <code>b<sub>prefix</sub> + a<sub>suffix</sub></code> forms a palindrome.\n\nWhen you split a string `s` into <code>s<sub>prefix</sub></code> and <code>s<sub>suffix</sub></code>, either <code>s<sub>suffix</sub></code> or <code>s<sub>prefix</sub></code> is allowed to be empty. For example, if `s = \"abc\"`, then `\"\" + \"abc\"`, `\"a\" + \"bc\"`, `\"ab\" + \"c\"`, and `\"abc\" + \"\"` are valid splits.\n\nReturn `true` *if it is possible to form a palindrome string, otherwise return* `false`.\n\n**Notice** that `x + y` denotes the concatenation of strings `x` and `y`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: a = \"x\", b = \"y\"\nOutput: true\nExplanation: If either a or b are palindromes the answer is true since you can split in the following way:\naprefix = \"\", asuffix = \"x\"\nbprefix = \"\", bsuffix = \"y\"\nThen, aprefix + bsuffix = \"\" + \"y\" = \"y\", which is a palindrome.\n```"
+            },
+            {
+                "content": "```\nInput: a = \"xbdef\", b = \"xecab\"\nOutput: false\n```"
+            },
+            {
+                "content": "```\nInput: a = \"ulacfd\", b = \"jizalu\"\nOutput: true\nExplanation: Split them at index 3:\naprefix = \"ula\", asuffix = \"cfd\"\nbprefix = \"jiz\", bsuffix = \"alu\"\nThen, aprefix + bsuffix = \"ula\" + \"alu\" = \"ulaalu\", which is a palindrome.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= a.length, b.length <= 10<sup>5</sup></code>\n- `a.length == b.length`\n- `a` and `b` consist of lowercase English letters",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "check_palindrome_formation",
+    "helpers_run_signature": "(solution_class: type, a: str, b: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.check_palindrome_formation(a, b)",
+    "helpers_assert_name": "check_palindrome_formation",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_check_palindrome_formation, run_check_palindrome_formation\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SplitTwoStringsToMakePalindrome",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "check_palindrome_formation",
+                "signature": "(self, a: str, b: str) -> bool",
+                "body": "        # TODO: Implement check_palindrome_formation\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_check_palindrome_formation",
+                "signature": "(self, a: str, b: str, expected: bool)",
+                "parametrize": "a, b, expected",
+                "body": "        result = run_check_palindrome_formation(Solution, a, b)\n        assert_check_palindrome_formation(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "('x', 'y', True)",
+                        "('xbdef', 'xecab', False)",
+                        "('ulacfd', 'jizalu', True)",
+                        "('a', 'a', True)",
+                        "('ab', 'cd', False)",
+                        "('ab', 'ca', True)",
+                        "('abdef', 'fecab', True)",
+                        "('aejbaalflrmkswrydwdkdwdyrwskmrlfqizjezd', 'uvebspqckawkhbrtlqwblfwzfptanhiglaabjea', True)",
+                        "('pvhmupgqeltozftlmfjjde', 'yjgpzbezspnnpszebzmhvp', True)",
+                        "('abcxyz', 'qqqcba', True)",
+                        "('cbaqqq', 'zyxabc', True)",
+                        "('abaaaa', 'zzzzzz', True)",
+                        "('abcdef', 'abcdef', False)",
+                        "('aaaa', 'bbbb', True)",
+                        "('babbab', 'abbbba', True)",
+                        "('bbbaaaa', 'bababaa', False)",
+                        "('bbaa', 'aaab', True)",
+                        "('abaabaab', 'bbaabbab', False)",
+                        "('ab', 'ab', False)",
+                        "('bbaab', 'bbbba', True)"
+                    ]
+                }
+            },
+            {
+                "name": "test_check_palindrome_formation_near_limits",
+                "signature": "(self, a: str, b: str, expected: bool)",
+                "parametrize": "a, b, expected",
+                "body": "        result = run_check_palindrome_formation(Solution, a, b)\n        assert_check_palindrome_formation(result, expected)",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 100000, 'b' * 100000, True, id='all-a-all-b')",
+                        "pytest.param('ab' * 50000, 'cd' * 50000, False, id='no-match')",
+                        "pytest.param('a' * 50000 + 'c' * 50000, 'd' * 50000 + 'a' * 50000, True, id='cross-middle')",
+                        "pytest.param('a' * 49999 + 'bc' + 'd' * 49999, 'e' * 50000 + 'f' + 'a' * 49999, False, id='middle-mismatch')"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_check_palindrome_formation, assert_check_palindrome_formation\nfrom solution import Solution",
+    "playground_setup": "# Example test case\na = 'ulacfd'\nb = 'jizalu'\nexpected = True",
+    "playground_run": "result = run_check_palindrome_formation(Solution, a, b)\nresult",
+    "playground_assert": "assert_check_palindrome_formation(result, expected)"
+}

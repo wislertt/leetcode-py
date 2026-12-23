@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 132](https://leetcode.com/problems/palindrome-partitioning-ii/description/)
 

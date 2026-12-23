@@ -1,0 +1,98 @@
+{
+    "problem_name": "cat_and_mouse_ii",
+    "solution_class_name": "Solution",
+    "problem_number": "1728",
+    "problem_title": "Cat and Mouse II",
+    "difficulty": "Hard",
+    "topics": "Array, Math, Dynamic Programming, Graph Theory, Topological Sort, Memoization, Minimax, Matrix, Game Theory, Zero-Sum Game",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A game is played by a cat and a mouse named Cat and Mouse.\n\nThe environment is represented by a `grid` of size `rows x cols`, where each element is a wall, floor, player (Cat, Mouse), or food.\n\n- Players are represented by the characters `'C'`(Cat), `'M'`(Mouse).\n- Floors are represented by the character `'.'` and can be walked on.\n- Walls are represented by the character `'#'` and cannot be walked on.\n- Food is represented by the character `'F'` and can be walked on.\n- There is only one of each character `'C'`, `'M'`, and `'F'` in `grid`.\n\nMouse and Cat play according to the following rules:\n\n- Mouse **moves first**, then they take turns to move.\n- During each turn, Cat and Mouse can jump in one of the four directions (left, right, up, down). They cannot jump over the wall nor outside of the `grid`.\n- `catJump, mouseJump` are the maximum lengths Cat and Mouse can jump at a time, respectively. Cat and Mouse can jump less than the maximum length.\n- Staying in the same position is allowed.\n- Mouse can jump over Cat.\n\nThe game can end in 4 ways:\n\n- If Cat occupies the same position as Mouse, Cat wins.\n- If Cat reaches the food first, Cat wins.\n- If Mouse reaches the food first, Mouse wins.\n- If Mouse cannot get to the food within 1000 turns, Cat wins.\n\nGiven a `rows x cols` matrix `grid` and two integers `catJump` and `mouseJump`, return `true` *if Mouse can win the game if both Cat and Mouse play optimally, otherwise return* `false`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/09/12/sample_111_1955.png)\n\n```\nInput: grid = [\"####F\",\"#C...\",\"M....\"], catJump = 1, mouseJump = 2\nOutput: true\nExplanation: Cat cannot catch Mouse on its turn nor can it get the food before Mouse.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/09/12/sample_2_1955.png)\n\n```\nInput: grid = [\"M.C...F\"], catJump = 1, mouseJump = 4\nOutput: true\n```"
+            },
+            {
+                "content": "```\nInput: grid = [\"M.C...F\"], catJump = 1, mouseJump = 3\nOutput: false\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `rows == grid.length`\n- `cols = grid[i].length`\n- `1 <= rows, cols <= 8`\n- `grid[i][j]` consist only of characters `'C'`, `'M'`, `'F'`, `'.'`, and `'#'`.\n- There is only one of each character `'C'`, `'M'`, and `'F'` in `grid`.\n- `1 <= catJump, mouseJump <= 8`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "can_mouse_win",
+    "helpers_run_signature": "(solution_class: type, grid: list[str], cat_jump: int, mouse_jump: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.can_mouse_win(grid, cat_jump, mouse_jump)",
+    "helpers_assert_name": "can_mouse_win",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_can_mouse_win, run_can_mouse_win\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CatAndMouseII",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "can_mouse_win",
+                "signature": "(self, grid: list[str], cat_jump: int, mouse_jump: int) -> bool",
+                "body": "        # TODO: Implement can_mouse_win\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_can_mouse_win",
+                "signature": "(self, grid: list[str], cat_jump: int, mouse_jump: int, expected: bool)",
+                "parametrize": "grid, cat_jump, mouse_jump, expected",
+                "test_cases": {
+                    "list": [
+                        "(['####F', '#C...', 'M....'], 1, 2, True)",
+                        "(['M.C...F'], 1, 4, True)",
+                        "(['M.C...F'], 1, 3, False)",
+                        "(['MFC'], 1, 1, True)",
+                        "(['CFM'], 8, 1, True)",
+                        "(['CMF'], 1, 1, True)",
+                        "(['MCF'], 1, 1, False)",
+                        "(['M', 'F', 'C'], 1, 1, True)",
+                        "(['M#F', '..#', 'C..'], 1, 1, False)",
+                        "(['M#F', '###', 'C..'], 8, 8, False)",
+                        "(['C#MF'], 1, 1, True)",
+                        "(['M.......', '........', '........', '........', '........', '........', '........', '......CF'], 1, 8, False)",
+                        "(['M......F', '........', '........', '........', '........', '........', '........', 'C.......'], 1, 8, True)",
+                        "(['C......F', '........', '........', '........', '........', '........', '........', 'M.......'], 8, 1, False)",
+                        "(['M.F', 'C..', '#..'], 2, 1, True)",
+                        "(['...#.', '.M..F', '..#..', '.C.##'], 2, 1, False)",
+                        "(['F....', '#....', '...MC', '.#...', '.....'], 1, 4, True)",
+                        "(['....#.#', '..#..#.', 'C...#M.', '#.#.#..', '##.#...', '#F.#.#.'], 2, 3, False)",
+                        "(['...##C..', '..##....', '......M.', '#.#.#..#', '........', '.....#..', '.F..##..', '......#.'], 3, 3, True)",
+                        "(['..#.....', '...##...', '#.......', '...#....', '.#.#.#..', '........', '.C.....F', '.M..#...'], 2, 3, False)"
+                    ]
+                },
+                "body": "        result = run_can_mouse_win(Solution, grid, cat_jump, mouse_jump)\n        assert_can_mouse_win(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_can_mouse_win, assert_can_mouse_win\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ngrid = ['####F', '#C...', 'M....']\ncat_jump = 1\nmouse_jump = 2\nexpected = True",
+    "playground_run": "result = run_can_mouse_win(Solution, grid, cat_jump, mouse_jump)\nresult",
+    "playground_assert": "assert_can_mouse_win(result, expected)"
+}

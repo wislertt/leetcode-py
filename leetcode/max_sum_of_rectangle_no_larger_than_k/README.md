@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Binary Search, Matrix, Prefix Sum, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 363](https://leetcode.com/problems/max-sum-of-rectangle-no-larger-than-k/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Greedy, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 1199](https://leetcode.com/problems/minimum-time-to-build-blocks/description/)
 

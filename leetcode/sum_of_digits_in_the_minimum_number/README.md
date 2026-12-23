@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Math
-**Tags:**
 
 **LeetCode:** [Problem 1085](https://leetcode.com/problems/sum-of-digits-in-the-minimum-number/description/)
 

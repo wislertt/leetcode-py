@@ -17,7 +17,30 @@ from leetcode_py.tools.generator import (
 )
 
 
+def generate_two_sum_copy(tmp_path: Path, **tags: object) -> str:
+    """Generate two_sum under a name no tag lists, and return its README."""
+    data = load_json_data(get_problems_json_path() / "two_sum.json")
+    del data["_tags"]
+    data |= {"problem_name": "untagged_problem", **tags}
+    json_path = tmp_path / "untagged_problem.json"
+    json_path.write_text(json.dumps(data), encoding="utf-8")
+    generate_problem(json_path, get_template_path(), tmp_path / "out")
+    return (tmp_path / "out/untagged_problem/README.md").read_text(encoding="utf-8")
+
+
 class TestGenerator:
+    @pytest.mark.parametrize("tags", [{}, {"_tags": {"list": []}}])
+    def test_a_problem_without_tags_gets_no_tags_line(self, tmp_path: Path, tags: dict):
+        readme = generate_two_sum_copy(tmp_path, **tags)
+
+        assert "**Tags:**" not in readme
+        assert "**Topics:** Array, Hash Table\n\n**LeetCode:**" in readme
+
+    def test_a_problem_with_tags_keeps_its_tags_line(self, tmp_path: Path):
+        readme = generate_two_sum_copy(tmp_path, _tags={"list": ["a", "b"]})
+
+        assert "**Topics:** Array, Hash Table\n**Tags:** a, b\n\n**LeetCode:**" in readme
+
     def test_load_json_data_success(self, tmp_path: Path):
         json_path = tmp_path / "data.json"
         json_path.write_text(json.dumps({"problem_name": "test"}), encoding="utf-8")

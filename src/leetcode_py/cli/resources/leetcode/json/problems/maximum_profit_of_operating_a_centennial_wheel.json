@@ -1,0 +1,112 @@
+{
+    "problem_name": "maximum_profit_of_operating_a_centennial_wheel",
+    "solution_class_name": "Solution",
+    "problem_number": "1599",
+    "problem_title": "Maximum Profit of Operating a Centennial Wheel",
+    "difficulty": "Medium",
+    "topics": "Array, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are the operator of a Centennial Wheel that has **four gondolas**, and each gondola has room for **up to four people**. You have the ability to rotate the gondolas **counterclockwise**, which costs you `runningCost` dollars.\n\nYou are given an array `customers` of length `n` where `customers[i]` is the number of new customers arriving just before the `i`th rotation (0-indexed). This means you **must rotate the wheel** `i` **times before the** `customers[i]` **customers arrive**. **You cannot make customers wait if there is room in the gondola**. Each customer pays `boardingCost` dollars when they board on the gondola closest to the ground and will exit once that gondola reaches the ground again.\n\nYou can stop the wheel at any time, including **before serving all customers**. If you decide to stop serving customers, **all subsequent rotations are free** in order to get all the customers down safely. Note that if there are currently more than four customers waiting at the wheel, only four will board the gondola, and the rest will wait **for the next rotation**.\n\nReturn *the minimum number of rotations you need to perform to maximize your profit.* If there is **no scenario** where the profit is positive, return `-1`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/09/09/wheeldiagram12.png)\n\n```\nInput: customers = [8,3], boardingCost = 5, runningCost = 6\nOutput: 3\nExplanation: The numbers written on the gondolas are the number of people currently there.\n1. 8 customers arrive, 4 board and 4 wait for the next gondola, the wheel rotates. Current profit is 4 * $5 - 1 * $6 = $14.\n2. 3 customers arrive, the 4 waiting board the wheel and the other 3 wait, the wheel rotates. Current profit is 8 * $5 - 2 * $6 = $28.\n3. The final 3 customers board the gondola, the wheel rotates. Current profit is 11 * $5 - 3 * $6 = $37.\nThe highest profit was $37 after rotating the wheel 3 times.\n```"
+            },
+            {
+                "content": "```\nInput: customers = [10,9,6], boardingCost = 6, runningCost = 4\nOutput: 7\nExplanation:\n1. 10 customers arrive, 4 board and 6 wait for the next gondola, the wheel rotates. Current profit is 4 * $6 - 1 * $4 = $20.\n2. 9 customers arrive, 4 board and 11 wait (2 originally waiting, 9 newly waiting), the wheel rotates. Current profit is 8 * $6 - 2 * $4 = $40.\n3. The final 6 customers arrive, 4 board and 13 wait, the wheel rotates. Current profit is 12 * $6 - 3 * $4 = $60.\n4. 4 board and 9 wait, the wheel rotates. Current profit is 16 * $6 - 4 * $4 = $80.\n5. 4 board and 5 wait, the wheel rotates. Current profit is 20 * $6 - 5 * $4 = $100.\n6. 4 board and 1 waits, the wheel rotates. Current profit is 24 * $6 - 6 * $4 = $120.\n7. 1 boards, the wheel rotates. Current profit is 25 * $6 - 7 * $4 = $122.\nThe highest profit was $122 after rotating the wheel 7 times.\n```"
+            },
+            {
+                "content": "```\nInput: customers = [3,4,0,5,1], boardingCost = 1, runningCost = 92\nOutput: -1\nExplanation:\n1. 3 customers arrive, 3 board and 0 wait, the wheel rotates. Current profit is 3 * $1 - 1 * $92 = -$89.\n2. 4 customers arrive, 4 board and 0 wait, the wheel rotates. Current profit is 7 * $1 - 2 * $92 = -$177.\n3. 0 customers arrive, 0 board and 0 wait, the wheel rotates. Current profit is 7 * $1 - 3 * $92 = -$269.\n4. 5 customers arrive, 4 board and 1 waits, the wheel rotates. Current profit is 11 * $1 - 4 * $92 = -$357.\n5. 1 customer arrives, 2 board and 0 wait, the wheel rotates. Current profit is 13 * $1 - 5 * $92 = -$447.\nThe profit was never positive, so return -1.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == customers.length`\n- `1 <= n <= 10^5`\n- `0 <= customers[i] <= 50`\n- `1 <= boardingCost, runningCost <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_operations_max_profit",
+    "helpers_run_signature": "(solution_class: type, customers: list[int], boarding_cost: int, running_cost: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_operations_max_profit(customers, boarding_cost, running_cost)",
+    "helpers_assert_name": "min_operations_max_profit",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_operations_max_profit, run_min_operations_max_profit\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumProfitOfOperatingACentennialWheel",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_operations_max_profit",
+                "signature": "(self, customers: list[int], boarding_cost: int, running_cost: int) -> int",
+                "body": "        # TODO: Implement min_operations_max_profit\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_operations_max_profit",
+                "signature": "(self, customers: list[int], boarding_cost: int, running_cost: int, expected: int)",
+                "parametrize": "customers, boarding_cost, running_cost, expected",
+                "test_cases": {
+                    "list": [
+                        "([8, 3], 5, 6, 3)",
+                        "([10, 9, 6], 6, 4, 7)",
+                        "([3, 4, 0, 5, 1], 1, 92, -1)",
+                        "([0], 1, 1, -1)",
+                        "([1], 1, 1, -1)",
+                        "([1], 2, 1, 1)",
+                        "([4], 1, 4, -1)",
+                        "([5], 10, 10, 1)",
+                        "([6], 6, 11, 2)",
+                        "([0, 0, 0, 4], 100, 1, 4)",
+                        "([4, 0, 0, 0, 1], 10, 9, 1)",
+                        "([50], 100, 1, 13)",
+                        "([2, 2, 2, 2], 5, 10, -1)",
+                        "([4, 4, 4], 5, 6, 3)",
+                        "([10, 10, 6, 4, 7], 3, 8, 9)",
+                        "([7, 0, 3, 8, 9, 6, 3], 18, 3, 10)",
+                        "([1, 5, 7, 5, 4, 2, 2, 7], 16, 24, 9)",
+                        "([9, 12, 4], 17, 5, 7)",
+                        "([11, 0, 11, 7, 1, 10, 12], 5, 8, 13)"
+                    ]
+                },
+                "body": "        result = run_min_operations_max_profit(Solution, customers, boarding_cost, running_cost)\n        assert_min_operations_max_profit(result, expected)"
+            },
+            {
+                "name": "test_min_operations_max_profit_near_limits",
+                "signature": "(self, customers: list[int], boarding_cost: int, running_cost: int, expected: int)",
+                "parametrize": "customers, boarding_cost, running_cost, expected",
+                "test_cases": {
+                    "list": [
+                        "([50] * 100000, 100, 1, 1250000)",
+                        "([50] * 100000, 1, 100, -1)",
+                        "([0] * 99999 + [50], 100, 100, -1)",
+                        "([4] * 100000, 100, 100, 100000)"
+                    ]
+                },
+                "body": "        result = run_min_operations_max_profit(Solution, customers, boarding_cost, running_cost)\n        assert_min_operations_max_profit(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_operations_max_profit, assert_min_operations_max_profit\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ncustomers = [8, 3]\nboarding_cost = 5\nrunning_cost = 6\nexpected = 3",
+    "playground_run": "result = run_min_operations_max_profit(Solution, customers, boarding_cost, running_cost)\nresult",
+    "playground_assert": "assert_min_operations_max_profit(result, expected)"
+}

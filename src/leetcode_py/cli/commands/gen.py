@@ -6,7 +6,7 @@ import typer
 
 from leetcode_py.tools.generator import batch_format_and_check, generate_problem
 
-from ..utils.difficulty import validate_difficulty
+from ..utils.difficulty import echo_no_match, validate_difficulty
 from ..utils.problem_finder import (
     find_problem_by_number,
     find_problems_by_tag,
@@ -105,6 +105,8 @@ def resolve_problems(
 
     if difficulty:
         problems = _filter_by_difficulty(problems, difficulty)
+        if not problems:
+            echo_no_match(difficulty, problem_tag)
 
     return problems
 
@@ -116,7 +118,11 @@ def generate(
     ] = None,
     problem_slugs: Annotated[
         list[str] | None,
-        typer.Option("-s", "--problem-slug", help="Problem slug(s) (use multiple -s flags)"),
+        typer.Option(
+            "-s",
+            "--problem-slug",
+            help="Problem name(s) as the folder is named, e.g. two_sum (use multiple -s flags)",
+        ),
     ] = None,
     problem_tag: Annotated[
         str | None,
@@ -137,7 +143,12 @@ def generate(
     ] = None,
     all_problems: Annotated[bool, typer.Option("--all", help="Generate all problems")] = False,
     output: Annotated[str, typer.Option(".", "-o", "--output", help="Output directory")] = ".",
-    force: Annotated[bool, typer.Option("--force", help="Force overwrite existing files")] = False,
+    force: Annotated[
+        bool,
+        typer.Option(
+            "--force", help="Overwrite existing problem files, including your own solution.py"
+        ),
+    ] = False,
     no_check: Annotated[
         bool,
         typer.Option(
@@ -181,10 +192,10 @@ def generate(
 
     typer.echo(f"Completed: {success_count} successful, {failed_count} failed")
 
-    if failed_count > 0:
-        raise typer.Exit(1)
-
     # Batch format, lint, and type check only the newly created problem directories
     if created_dirs and not no_check:
         typer.echo("Running format and check...")
         batch_format_and_check(created_dirs)
+
+    if failed_count > 0:
+        raise typer.Exit(1)

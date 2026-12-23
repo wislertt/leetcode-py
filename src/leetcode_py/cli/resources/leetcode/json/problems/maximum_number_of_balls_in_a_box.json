@@ -1,0 +1,93 @@
+{
+    "problem_name": "maximum_number_of_balls_in_a_box",
+    "solution_class_name": "Solution",
+    "problem_number": "1742",
+    "problem_title": "Maximum Number of Balls in a Box",
+    "difficulty": "Easy",
+    "topics": "Hash Table, Math, Counting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are working in a ball factory where you have `n` balls numbered from `lowLimit` up to `highLimit` **inclusive** (i.e., `n == highLimit - lowLimit + 1`), and an infinite number of boxes numbered from `1` to `infinity`.\n\nYour job at this factory is to put each ball in the box with a number equal to the sum of digits of the ball's number. For example, the ball number `321` will be put in the box number `3 + 2 + 1 = 6` and the ball number `10` will be put in the box number `1 + 0 = 1`.\n\nGiven two integers `lowLimit` and `highLimit`, return *the number of balls in the box with the most balls.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: lowLimit = 1, highLimit = 10\nOutput: 2\nExplanation:\nBox Number:  1 2 3 4 5 6 7 8 9 10 11 ...\nBall Count:  2 1 1 1 1 1 1 1 1 0  0  ...\nBox 1 has the most number of balls with 2 balls.\n```"
+            },
+            {
+                "content": "```\nInput: lowLimit = 5, highLimit = 15\nOutput: 2\nExplanation:\nBox Number:  1 2 3 4 5 6 7 8 9 10 11 ...\nBall Count:  1 1 1 1 2 2 1 1 1 0  0  ...\nBoxes 5 and 6 have the most number of balls with 2 balls in each.\n```"
+            },
+            {
+                "content": "```\nInput: lowLimit = 19, highLimit = 28\nOutput: 2\nExplanation:\nBox Number:  1 2 3 4 5 6 7 8 9 10 11 12 ...\nBall Count:  0 1 1 1 1 1 1 1 1 2  0  0  ...\nBox 10 has the most number of balls with 2 balls.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= lowLimit <= highLimit <= 10^5`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_balls",
+    "helpers_run_signature": "(solution_class: type, low_limit: int, high_limit: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_balls(low_limit, high_limit)",
+    "helpers_assert_name": "count_balls",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_balls, run_count_balls\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumNumberOfBallsInABox",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_balls",
+                "signature": "(self, low_limit: int, high_limit: int) -> int",
+                "body": "        # TODO: Implement count_balls\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_balls",
+                "signature": "(self, low_limit: int, high_limit: int, expected: int)",
+                "parametrize": "low_limit, high_limit, expected",
+                "test_cases": {
+                    "list": [
+                        "(1, 10, 2)",
+                        "(5, 15, 2)",
+                        "(19, 28, 2)",
+                        "(1, 1, 1)",
+                        "(100000, 100000, 1)",
+                        "(1, 100000, 6000)",
+                        "(99999, 100000, 1)",
+                        "(9, 10, 1)",
+                        "(10, 10, 1)",
+                        "(1, 9, 1)",
+                        "(11, 104, 9)",
+                        "(500, 1499, 80)",
+                        "(99000, 100000, 75)",
+                        "(27, 4321, 325)",
+                        "(1, 1000, 75)"
+                    ]
+                },
+                "body": "        result = run_count_balls(Solution, low_limit, high_limit)\n        assert_count_balls(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_balls, assert_count_balls\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nlow_limit = 1\nhigh_limit = 10\nexpected = 2",
+    "playground_run": "result = run_count_balls(Solution, low_limit, high_limit)\nresult",
+    "playground_assert": "assert_count_balls(result, expected)"
+}

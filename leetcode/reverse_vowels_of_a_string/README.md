@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Two Pointers, String
-**Tags:**
 
 **LeetCode:** [Problem 345](https://leetcode.com/problems/reverse-vowels-of-a-string/description/)
 

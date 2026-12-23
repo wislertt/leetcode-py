@@ -1,0 +1,105 @@
+{
+    "problem_name": "car_fleet_ii",
+    "solution_class_name": "Solution",
+    "problem_number": "1776",
+    "problem_title": "Car Fleet II",
+    "difficulty": "Hard",
+    "topics": "Array, Math, Stack, Heap (Priority Queue), Monotonic Stack",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There are `n` cars traveling at different speeds in the same direction along a one-lane road. You are given an array `cars` of length `n`, where <code>cars[i] = [position<sub>i</sub>, speed<sub>i</sub>]</code> represents:\n\n- <code>position<sub>i</sub></code> is the distance between the `i`<sup>th</sup> car and the beginning of the road in meters. It is guaranteed that <code>position<sub>i</sub> < position<sub>i+1</sub></code>.\n- <code>speed<sub>i</sub></code> is the initial speed of the `i`<sup>th</sup> car in meters per second.\n\nFor simplicity, cars can be considered as points moving along the number line. Two cars collide when they occupy the same position. Once a car collides with another car, they unite and form a single car fleet. The cars in the formed fleet will have the same position and the same speed, which is the initial speed of the **slowest** car in the fleet.\n\nReturn an array `answer`, where `answer[i]` is the time, in seconds, at which the `i`<sup>th</sup> car collides with the next car, or `-1` if the car does not collide with the next car. Answers within 10<sup>-5</sup> of the actual answers are accepted.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: cars = [[1,2],[2,1],[4,3],[7,2]]\nOutput: [1.00000,-1.00000,3.00000,-1.00000]\nExplanation: After exactly one second, the first car will collide with the second car, and form a car fleet with speed 1 m/s. After exactly 3 seconds, the third car will collide with the fourth car, and form a car fleet with speed 2 m/s.\n```"
+            },
+            {
+                "content": "```\nInput: cars = [[3,4],[5,4],[6,3],[9,1]]\nOutput: [2.00000,1.00000,1.50000,-1.00000]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= cars.length <= 10<sup>5</sup></code>\n- <code>1 <= position<sub>i</sub>, speed<sub>i</sub> <= 10<sup>6</sup></code>\n- <code>position<sub>i</sub> < position<sub>i+1</sub></code>",
+    "readme_additional": "",
+    "helpers_imports": "import pytest",
+    "helpers_content": "",
+    "helpers_run_name": "get_collision_times",
+    "helpers_run_signature": "(solution_class: type, cars: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.get_collision_times(cars)",
+    "helpers_assert_name": "get_collision_times",
+    "helpers_assert_signature": "(result: list[float], expected: list[float]) -> bool",
+    "helpers_assert_body": "    assert result == pytest.approx(expected, rel=0, abs=1e-5)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_get_collision_times, run_get_collision_times\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CarFleetII",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "get_collision_times",
+                "signature": "(self, cars: list[list[int]]) -> list[float]",
+                "body": "        # TODO: Implement get_collision_times\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_get_collision_times",
+                "signature": "(self, cars: list[list[int]], expected: list[float])",
+                "parametrize": "cars, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 2], [2, 1], [4, 3], [7, 2]], [1.0, -1.0, 3.0, -1.0])",
+                        "([[3, 4], [5, 4], [6, 3], [9, 1]], [2.0, 1.0, 1.5, -1.0])",
+                        "([[5, 5]], [-1.0])",
+                        "([[1, 1], [2, 2]], [-1.0, -1.0])",
+                        "([[1, 2], [2, 1]], [1.0, -1.0])",
+                        "([[1, 3], [2, 2], [3, 1]], [1.0, 1.0, -1.0])",
+                        "([[1, 1], [2, 2], [3, 3], [4, 4]], [-1.0, -1.0, -1.0, -1.0])",
+                        "([[1, 3], [3, 2], [5, 1]], [2.0, 2.0, -1.0])",
+                        "([[1, 10], [10, 9], [11, 1]], [1.1111111111111112, 0.125, -1.0])",
+                        "([[1, 1000000], [1000000, 1]], [1.0, -1.0])",
+                        "([[999999, 2], [1000000, 1]], [1.0, -1.0])",
+                        "([[1, 4], [4, 4], [6, 4], [8, 2]], [3.5, 2.0, 1.0, -1.0])",
+                        "([[7, 8], [11, 3], [23, 6], [27, 9], [38, 5]], [0.8, -1.0, 15.0, 2.75, -1.0])",
+                        "([[3, 3], [10, 5], [15, 8], [24, 6], [32, 4], [33, 8], [34, 6]], [-1.0, 22.0, 4.25, 4.0, -1.0, 0.5, -1.0])",
+                        "([[5, 6], [7, 1], [8, 2], [9, 5], [16, 6], [31, 3], [32, 8], [37, 3], [39, 5]], [0.4, -1.0, -1.0, 11.0, 5.0, -1.0, 1.0, -1.0, -1.0])",
+                        "([[4, 6], [5, 8], [20, 9], [21, 7], [27, 9], [29, 3], [31, 4], [32, 6], [33, 3], [34, 1], [37, 4], [38, 4]], [6.0, 4.142857142857143, 0.5, 2.0, 0.3333333333333333, 2.5, 1.0, 0.3333333333333333, 0.5, -1.0, -1.0, -1.0])"
+                    ]
+                },
+                "body": "        result = run_get_collision_times(Solution, cars)\n        assert_get_collision_times(result, expected)"
+            },
+            {
+                "name": "test_get_collision_times_near_limits",
+                "test_decorator": "",
+                "signature": "(self, cars: list[list[int]], expected: list[float])",
+                "parametrize": "cars, expected",
+                "test_cases": {
+                    "list": [
+                        "([[10 * i, 10**6] for i in range(1, 100000)] + [[10**6, 1]], [(10**6 - 10 * i) / 999999 for i in range(1, 100000)] + [-1.0])",
+                        "([[i, 10**6] for i in range(1, 100001)], [-1.0] * 100000)",
+                        "([[i, 100001 - i] for i in range(1, 100001)], [1.0] * 99999 + [-1.0])"
+                    ]
+                },
+                "body": "        result = run_get_collision_times(Solution, cars)\n        assert_get_collision_times(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_get_collision_times, assert_get_collision_times\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ncars = [[1, 2], [2, 1], [4, 3], [7, 2]]\nexpected = [1.0, -1.0, 3.0, -1.0]",
+    "playground_run": "result = run_get_collision_times(Solution, cars)\nresult",
+    "playground_assert": "assert_get_collision_times(result, expected)"
+}

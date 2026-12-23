@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Indexed Tree, Segment Tree, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 406](https://leetcode.com/problems/queue-reconstruction-by-height/description/)
 

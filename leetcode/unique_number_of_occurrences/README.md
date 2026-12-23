@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table
-**Tags:**
 
 **LeetCode:** [Problem 1207](https://leetcode.com/problems/unique-number-of-occurrences/description/)
 

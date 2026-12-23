@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table
-**Tags:**
 
 **LeetCode:** [Problem 575](https://leetcode.com/problems/distribute-candies/description/)
 

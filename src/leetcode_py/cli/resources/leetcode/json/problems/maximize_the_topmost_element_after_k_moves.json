@@ -1,0 +1,109 @@
+{
+    "problem_name": "maximize_the_topmost_element_after_k_moves",
+    "solution_class_name": "Solution",
+    "problem_number": "2202",
+    "problem_title": "Maximize the Topmost Element After K Moves",
+    "difficulty": "Medium",
+    "topics": "Array, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** integer array `nums` representing the contents of a **pile**, where `nums[0]` is the topmost element of the pile.\n\nIn one move, you can perform **either** of the following:\n\n- If the pile is not empty, **remove** the topmost element of the pile.\n- If there are one or more removed elements, **add** any one of them back onto the pile. This element becomes the new topmost element.\n\nYou are also given an integer `k`, which denotes the total number of moves to be made.\n\nReturn *the **maximum value** of the topmost element of the pile possible after **exactly*** `k` *moves*. In case it is not possible to obtain a non-empty pile after `k` moves, return `-1`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [5,2,2,4,0,6], k = 4\nOutput: 5\nExplanation:\nOne of the ways we can end with 5 at the top of the pile after 4 moves is as follows:\n- Step 1: Remove the topmost element = 5. The pile becomes [2,2,4,0,6].\n- Step 2: Remove the topmost element = 2. The pile becomes [2,4,0,6].\n- Step 3: Remove the topmost element = 2. The pile becomes [4,0,6].\n- Step 4: Add 5 back onto the pile. The pile becomes [5,4,0,6].\nNote that this is not the only way to end with 5 at the top of the pile. It can be shown that 5 is the largest answer possible after 4 moves.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [2], k = 1\nOutput: -1\nExplanation:\nIn the first move, our only option is to pop the topmost element of the pile.\nSince it is not possible to obtain a non-empty pile after one move, we return -1.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= nums.length <= 10<sup>5</sup></code>\n- <code>0 <= nums[i], k <= 10<sup>9</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "maximum_top",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.maximum_top(nums, k)",
+    "helpers_assert_name": "maximum_top",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_maximum_top, run_maximum_top\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximizeTheTopmostElementAfterKMoves",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "maximum_top",
+                "signature": "(self, nums: list[int], k: int) -> int",
+                "body": "        # TODO: Implement maximum_top\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_maximum_top",
+                "signature": "(self, nums: list[int], k: int, expected: int)",
+                "parametrize": "nums, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([5, 2, 2, 4, 0, 6], 4, 5)",
+                        "([2], 1, -1)",
+                        "([2], 0, 2)",
+                        "([2], 2, 2)",
+                        "([3, 7], 1, 7)",
+                        "([9, 1], 2, 9)",
+                        "([1, 2, 3], 0, 1)",
+                        "([1, 2, 9], 2, 9)",
+                        "([1, 2, 9], 3, 2)",
+                        "([1, 2, 9], 4, 9)",
+                        "([4, 4, 4, 4], 3, 4)",
+                        "([1, 2, 3, 4, 5], 3, 4)",
+                        "([5, 4, 3, 2, 1], 3, 5)",
+                        "([0, 0], 5, 0)",
+                        "([8, 1, 2, 3], 1, 1)",
+                        "([2, 16], 3, 16)",
+                        "([2, 4, 16], 7, 16)",
+                        "([17, 8, 12, 4], 7, 17)",
+                        "([3, 19, 12], 4, 19)"
+                    ]
+                },
+                "body": "        result = run_maximum_top(Solution, nums, k)\n        assert_maximum_top(result, expected)"
+            },
+            {
+                "name": "test_maximum_top_near_limits",
+                "test_decorator": "",
+                "signature": "(self, nums: list[int], k: int, expected: int)",
+                "parametrize": "nums, k, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(list(range(100_000)), 10**9, 99_999, id=\"ascending-huge-k\")",
+                        "pytest.param(list(range(100_000)), 100_000, 99_998, id=\"k-equals-n\")",
+                        "pytest.param([10**9] * 100_000, 50_000, 10**9, id=\"all-max\")",
+                        "pytest.param([7], 10**9 - 1, -1, id=\"single-odd-k\")"
+                    ]
+                },
+                "body": "        result = run_maximum_top(Solution, nums, k)\n        assert_maximum_top(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_maximum_top, assert_maximum_top\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [5, 2, 2, 4, 0, 6]\nk = 4\nexpected = 5",
+    "playground_run": "result = run_maximum_top(Solution, nums, k)\nresult",
+    "playground_assert": "assert_maximum_top(result, expected)"
+}

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 548](https://leetcode.com/problems/split-array-with-equal-sum/description/)
 

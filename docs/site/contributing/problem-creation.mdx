@@ -11,18 +11,15 @@ one sentence; the assistant scrapes, templates, generates, implements the
 optimal solution, and verifies. Human intervention stays minimal: the
 prompt, and a review of the result.
 
+To go from a clone to a pull request, follow
+[Add one problem with your agent](https://github.com/wislertt/leetcode-py/blob/main/CONTRIBUTING.md#add-one-problem-with-your-agent)
+in `CONTRIBUTING.md`. This page explains what happens on the way.
+
 ## Set up the context
 
-For best results, have these files in the assistant's context:
-
-- [`.agents/skills/problem-creation/SKILL.md`](https://github.com/wislertt/leetcode-py/blob/main/.agents/skills/problem-creation/SKILL.md):
-  the complete creation workflow
-- [`.agents/skills/test-quality-assurance/SKILL.md`](https://github.com/wislertt/leetcode-py/blob/main/.agents/skills/test-quality-assurance/SKILL.md):
-  test enhancement and reproducibility checks
-- [`AGENTS.md`](https://github.com/wislertt/leetcode-py/blob/main/AGENTS.md):
-  repository rules
-- [`CODING_STANDARDS.md`](https://github.com/wislertt/leetcode-py/blob/main/CODING_STANDARDS.md):
-  code standards, problem files and testing patterns
+The workflow is in
+[`.agents/skills/problem-creation/SKILL.md`](https://github.com/wislertt/leetcode-py/blob/main/.agents/skills/problem-creation/SKILL.md),
+which points to the other files the assistant needs.
 
 ## Ask for a problem
 
@@ -49,6 +46,7 @@ Include the problem number and title; adding a tag puts it in a collection.
 4. Updates `tags.json5` with the requested tags
 5. Generates `leetcode/{problem_name}/` with the full problem structure
 6. Runs the lint checks, iterating from step 3 until everything passes
+7. Writes the solution, then runs its tests and the lint until both pass
 
 <img
     src="/images/problems-are-generated.png"
@@ -72,14 +70,10 @@ The generated `solution.py` arrives as a typed stub with a `TODO`, and
 ## Implement and verify
 
 The assistant then implements the optimal solution in `solution.py` (one
-`Solution` class) and runs quality assurance per the test QA skill: tests
-pass, at least 12 cases, and the suite reproduces after a regenerate and
-restore cycle.
-
-```bash
-bake p-test -p house_robber
-bake check-test-cases -t 12
-```
+`Solution` class) and runs that problem's tests. For an extra reproducibility
+check, ask it for the
+[`test-quality-assurance` skill](https://github.com/wislertt/leetcode-py/blob/main/.agents/skills/test-quality-assurance/SKILL.md):
+it runs only when you ask.
 
 <Note>
     Generated test cases are a starting point, not gospel. The assistant verifies expected values, and so
@@ -91,7 +85,8 @@ bake check-test-cases -t 12
 The `batch-problem-creation` skill
 ([`.agents/skills/batch-problem-creation/SKILL.md`](https://github.com/wislertt/leetcode-py/blob/main/.agents/skills/batch-problem-creation/SKILL.md))
 loops the whole workflow over the next problems in the roadmap lists. Name
-the skill and a count (default 5) in your prompt:
+the skill and a count (default 5) in your prompt. It starts one subagent per
+problem, up to 8 at a time, so its token cost grows with the count:
 
 ```text
 Use the batch-problem-creation skill to add 10 problems

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Depth-First Search, Binary Search Tree, Sorting, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 1305](https://leetcode.com/problems/all-elements-in-two-binary-search-trees/description/)
 

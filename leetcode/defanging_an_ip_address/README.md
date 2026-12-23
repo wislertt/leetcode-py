@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 1108](https://leetcode.com/problems/defanging-an-ip-address/description/)
 

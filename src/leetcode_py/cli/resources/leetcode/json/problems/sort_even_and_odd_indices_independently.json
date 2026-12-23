@@ -1,0 +1,103 @@
+{
+    "problem_name": "sort_even_and_odd_indices_independently",
+    "solution_class_name": "Solution",
+    "problem_number": "2164",
+    "problem_title": "Sort Even and Odd Indices Independently",
+    "difficulty": "Easy",
+    "topics": "Array, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** integer array `nums`. Rearrange the values of `nums` according to the following rules:\n\n1. Sort the values at **odd indices** of `nums` in **non-increasing** order.\n    - For example, if `nums = [4,1,2,3]` before this step, it becomes `[4,3,2,1]` after. The values at odd indices `1` and `3` are sorted in non-increasing order.\n2. Sort the values at **even indices** of `nums` in **non-decreasing** order.\n    - For example, if `nums = [4,1,2,3]` before this step, it becomes `[2,1,4,3]` after. The values at even indices `0` and `2` are sorted in non-decreasing order.\n\nReturn *the array formed after rearranging the values of* `nums`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [4,1,2,3]\nOutput: [2,3,4,1]\nExplanation:\nFirst, we sort the values present at odd indices (1 and 3) in non-increasing order.\nSo, nums changes from [4,1,2,3] to [4,3,2,1].\nNext, we sort the values present at even indices (0 and 2) in non-decreasing order.\nSo, nums changes from [4,1,2,3] to [2,3,4,1].\nThus, the array formed after rearranging the values is [2,3,4,1].\n```"
+            },
+            {
+                "content": "```\nInput: nums = [2,1]\nOutput: [2,1]\nExplanation:\nSince there is exactly one odd index and one even index, no rearrangement of values takes place.\nThe resultant array formed is [2,1], which is the same as the initial array.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= nums.length <= 100`\n- `1 <= nums[i] <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "sort_even_odd",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.sort_even_odd(nums)",
+    "helpers_assert_name": "sort_even_odd",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_sort_even_odd, run_sort_even_odd\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SortEvenAndOddIndicesIndependently",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "sort_even_odd",
+                "signature": "(self, nums: list[int]) -> list[int]",
+                "body": "        # TODO: Implement sort_even_odd\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_sort_even_odd",
+                "signature": "(self, nums: list[int], expected: list[int])",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([4, 1, 2, 3], [2, 3, 4, 1])",
+                        "([2, 1], [2, 1])",
+                        "([1], [1])",
+                        "([100], [100])",
+                        "([3, 2, 1], [1, 2, 3])",
+                        "([5, 5, 5, 5], [5, 5, 5, 5])",
+                        "([1, 2, 3, 4, 5, 6], [1, 6, 3, 4, 5, 2])",
+                        "([6, 5, 4, 3, 2, 1], [2, 5, 4, 3, 6, 1])",
+                        "([1, 100, 1, 100, 1], [1, 100, 1, 100, 1])",
+                        "([100, 1, 100, 1, 100, 1], [100, 1, 100, 1, 100, 1])",
+                        "([39, 89, 71, 90, 80], [39, 90, 71, 89, 80])",
+                        "([20, 27, 82, 3, 28, 67, 26, 66], [20, 67, 26, 66, 28, 27, 82, 3])",
+                        "([24, 98, 57, 21, 61, 30, 18, 39, 21, 47, 22], [18, 98, 21, 47, 22, 39, 24, 30, 57, 21, 61])",
+                        "([39, 5, 67, 37, 100, 76, 53, 64, 45, 39, 31, 53, 53, 36, 78], [31, 76, 39, 64, 45, 53, 53, 39, 53, 37, 67, 36, 78, 5, 100])"
+                    ]
+                },
+                "body": "        result = run_sort_even_odd(Solution, nums)\n        assert_sort_even_odd(result, expected)"
+            },
+            {
+                "name": "test_sort_even_odd_near_limits",
+                "signature": "(self, nums: list[int], expected: list[int])",
+                "parametrize": "nums, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(list(range(1, 101)), [1, 100, 3, 98, 5, 96, 7, 94, 9, 92, 11, 90, 13, 88, 15, 86, 17, 84, 19, 82, 21, 80, 23, 78, 25, 76, 27, 74, 29, 72, 31, 70, 33, 68, 35, 66, 37, 64, 39, 62, 41, 60, 43, 58, 45, 56, 47, 54, 49, 52, 51, 50, 53, 48, 55, 46, 57, 44, 59, 42, 61, 40, 63, 38, 65, 36, 67, 34, 69, 32, 71, 30, 73, 28, 75, 26, 77, 24, 79, 22, 81, 20, 83, 18, 85, 16, 87, 14, 89, 12, 91, 10, 93, 8, 95, 6, 97, 4, 99, 2], id='ascending')",
+                        "pytest.param(list(range(100, 0, -1)), [2, 99, 4, 97, 6, 95, 8, 93, 10, 91, 12, 89, 14, 87, 16, 85, 18, 83, 20, 81, 22, 79, 24, 77, 26, 75, 28, 73, 30, 71, 32, 69, 34, 67, 36, 65, 38, 63, 40, 61, 42, 59, 44, 57, 46, 55, 48, 53, 50, 51, 52, 49, 54, 47, 56, 45, 58, 43, 60, 41, 62, 39, 64, 37, 66, 35, 68, 33, 70, 31, 72, 29, 74, 27, 76, 25, 78, 23, 80, 21, 82, 19, 84, 17, 86, 15, 88, 13, 90, 11, 92, 9, 94, 7, 96, 5, 98, 3, 100, 1], id='descending')",
+                        "pytest.param([100] * 100, [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100], id='all-max')"
+                    ]
+                },
+                "body": "        result = run_sort_even_odd(Solution, nums)\n        assert_sort_even_odd(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_sort_even_odd, assert_sort_even_odd\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [4, 1, 2, 3]\nexpected = [2, 3, 4, 1]",
+    "playground_run": "result = run_sort_even_odd(Solution, nums)\nresult",
+    "playground_assert": "assert_sort_even_odd(result, expected)"
+}

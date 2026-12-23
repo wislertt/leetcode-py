@@ -1,0 +1,108 @@
+{
+    "problem_name": "find_if_path_exists_in_graph",
+    "solution_class_name": "Solution",
+    "problem_number": "1971",
+    "problem_title": "Find if Path Exists in Graph",
+    "difficulty": "Easy",
+    "topics": "Depth-First Search, Breadth-First Search, Union-Find, Graph Theory",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is a **bi-directional** graph with `n` vertices, where each vertex is labeled from `0` to `n - 1` (**inclusive**). The edges in the graph are represented as a 2D integer array `edges`, where each <code>edges[i] = [u<sub>i</sub>, v<sub>i</sub>]</code> denotes a bi-directional edge between vertex <code>u<sub>i</sub></code> and vertex <code>v<sub>i</sub></code>. Every vertex pair is connected by **at most one** edge, and no vertex has an edge to itself.\n\nYou want to determine if there is a **valid path** that exists from vertex `source` to vertex `destination`.\n\nGiven `edges` and the integers `n`, `source`, and `destination`, return `true` *if there is a **valid path** from* `source` *to* `destination`*, or* `false` *otherwise*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/08/14/validpath-ex1.png)\n\n```\nInput: n = 3, edges = [[0,1],[1,2],[2,0]], source = 0, destination = 2\nOutput: true\nExplanation: There are two paths from vertex 0 to vertex 2:\n- 0 → 1 → 2\n- 0 → 2\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/08/14/validpath-ex2.png)\n\n```\nInput: n = 6, edges = [[0,1],[0,2],[3,5],[5,4],[4,3]], source = 0, destination = 5\nOutput: false\nExplanation: There is no path from vertex 0 to vertex 5.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= n <= 2 * 10<sup>5</sup></code>\n- <code>0 <= edges.length <= 2 * 10<sup>5</sup></code>\n- `edges[i].length == 2`\n- <code>0 <= u<sub>i</sub>, v<sub>i</sub> <= n - 1</code>\n- <code>u<sub>i</sub> != v<sub>i</sub></code>\n- `0 <= source, destination <= n - 1`\n- There are no duplicate edges.\n- There are no self edges.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "valid_path",
+    "helpers_run_signature": "(solution_class: type, n: int, edges: list[list[int]], source: int, destination: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.valid_path(n, edges, source, destination)",
+    "helpers_assert_name": "valid_path",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_valid_path, run_valid_path\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindIfPathExistsInGraph",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "valid_path",
+                "signature": "(self, n: int, edges: list[list[int]], source: int, destination: int) -> bool",
+                "body": "        # TODO: Implement valid_path\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_valid_path",
+                "signature": "(self, n: int, edges: list[list[int]], source: int, destination: int, expected: bool)",
+                "parametrize": "n, edges, source, destination, expected",
+                "test_cases": {
+                    "list": [
+                        "(3, [[0, 1], [1, 2], [2, 0]], 0, 2, True)",
+                        "(6, [[0, 1], [0, 2], [3, 5], [5, 4], [4, 3]], 0, 5, False)",
+                        "(1, [], 0, 0, True)",
+                        "(2, [], 0, 1, False)",
+                        "(2, [], 1, 1, True)",
+                        "(2, [[0, 1]], 0, 1, True)",
+                        "(2, [[0, 1]], 1, 0, True)",
+                        "(4, [[0, 1], [1, 2], [2, 3]], 3, 0, True)",
+                        "(5, [[0, 1], [0, 2], [0, 3], [0, 4]], 4, 1, True)",
+                        "(6, [[0, 1], [1, 2], [2, 0], [3, 4], [4, 5], [5, 3]], 1, 4, False)",
+                        "(5, [[3, 4], [2, 3], [1, 2], [0, 1]], 0, 4, True)",
+                        "(7, [[0, 1], [2, 3], [4, 5], [5, 6], [1, 2]], 0, 3, True)",
+                        "(7, [[0, 1], [2, 3], [4, 5], [5, 6], [1, 2]], 0, 6, False)",
+                        "(6, [[3, 0], [5, 3], [2, 0]], 0, 5, True)",
+                        "(8, [[6, 3], [5, 0], [7, 4], [2, 1], [3, 0]], 0, 7, False)",
+                        "(10, [[9, 0], [8, 2], [9, 3], [9, 7], [9, 1], [5, 3], [6, 3]], 0, 9, True)",
+                        "(12, [[6, 3], [9, 0], [6, 4], [4, 2], [5, 0], [5, 2], [9, 8], [10, 8], [8, 3]], 0, 11, False)"
+                    ]
+                },
+                "body": "        result = run_valid_path(Solution, n, edges, source, destination)\n        assert_valid_path(result, expected)"
+            },
+            {
+                "name": "test_valid_path_near_limits",
+                "test_decorator": "",
+                "signature": "(self, n: int, edges: list[list[int]], source: int, destination: int, expected: bool)",
+                "parametrize": "n, edges, source, destination, expected",
+                "test_cases": {
+                    "list": [
+                        "(200000, [[i, i + 1] for i in range(199999)], 0, 199999, True)",
+                        "(200000, [[i, i + 1] for i in range(199999) if i != 100000], 0, 199999, False)",
+                        "(200000, [[0, i] for i in range(1, 200000)], 199999, 1, True)",
+                        "(200000, [], 0, 199999, False)",
+                        "(200000, [[i, (i + 1) % 200000] for i in range(200000)], 0, 100000, True)"
+                    ]
+                },
+                "body": "        result = run_valid_path(Solution, n, edges, source, destination)\n        assert_valid_path(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_valid_path, assert_valid_path\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 3\nedges = [[0, 1], [1, 2], [2, 0]]\nsource = 0\ndestination = 2\nexpected = True",
+    "playground_run": "result = run_valid_path(Solution, n, edges, source, destination)\nresult",
+    "playground_assert": "assert_valid_path(result, expected)"
+}

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 1297](https://leetcode.com/problems/maximum-number-of-occurrences-of-a-substring/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Backtracking, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 784](https://leetcode.com/problems/letter-case-permutation/description/)
 

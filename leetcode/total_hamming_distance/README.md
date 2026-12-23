@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 477](https://leetcode.com/problems/total-hamming-distance/description/)
 

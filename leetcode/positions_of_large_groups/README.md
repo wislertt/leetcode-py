@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 830](https://leetcode.com/problems/positions-of-large-groups/description/)
 

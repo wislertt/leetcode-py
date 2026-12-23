@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, Bit Manipulation, Primality Test
-**Tags:**
 
 **LeetCode:** [Problem 762](https://leetcode.com/problems/prime-number-of-set-bits-in-binary-representation/description/)
 

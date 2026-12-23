@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Stack, Tree, Depth-First Search, String, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 536](https://leetcode.com/problems/construct-binary-tree-from-string/description/)
 

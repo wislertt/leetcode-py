@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1128](https://leetcode.com/problems/number-of-equivalent-domino-pairs/description/)
 

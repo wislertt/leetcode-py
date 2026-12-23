@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1005](https://leetcode.com/problems/maximize-sum-of-array-after-k-negations/description/)
 

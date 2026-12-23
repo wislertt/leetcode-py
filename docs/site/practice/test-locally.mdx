@@ -12,15 +12,8 @@ reloads.
 
 ## One-time setup
 
-```bash
-pip install leetcode-py-sdk
-pip install pytest
-```
-
-The package pulls in `loguru`, which the suites use to log every case.
-`pytest` is not a package dependency, so install it in the same
-environment. Or use `uv`: `uv tool install leetcode-py-sdk` plus
-`uv pip install pytest` in your active venv.
+[Install the CLI and pytest](/getting-started/installation#install-the-cli)
+in your practice folder.
 
 ## Generate a problem, see red
 
@@ -30,11 +23,11 @@ cd two_sum
 python -m pytest test_solution.py
 ```
 
-The suite runs immediately and mostly fails, because `solution.py`
+The suite runs immediately and fails, because `solution.py`
 arrives as a TODO stub:
 
 ```text
-15 failed, 3 passed in 0.86s
+15 failed in 0.21s
 ```
 
 Every failing case is named by its parametrized id, and the assertion
@@ -63,17 +56,17 @@ python -m pytest test_solution.py
 ```
 
 ```text
-18 passed in 0.45s
+15 passed in 0.02s
 ```
 
 Never edit the tests to make them pass. The suite is the contract; the
-10+ cases per problem include the LeetCode examples plus edge cases
+11+ cases per problem include the LeetCode examples plus edge cases
 (empty results, negatives, duplicates, boundary sizes), so green here
 means green, not "green for the two examples I checked".
 
 ## Iterate on one case at a time
 
-Mid-debug, you want one case, not eighteen. pytest flags that earn
+Mid-debug, you want one case, not fifteen. pytest flags that earn
 their keep on these suites:
 
 | Command                     | Effect                             |
@@ -87,25 +80,29 @@ python -m pytest test_solution.py -k nums0
 ```
 
 ```text
-1 passed, 17 deselected in 0.26s
+1 passed, 14 deselected in 0.02s
 ```
 
 With `-s`, each case logs its inputs and verdict:
 
 ```text
-2026-08-24 14:41:49 | DEBUG | Running test_two_sum(nums=[2, 7, 11, 15], target=9, expected=[0, 1])
-2026-08-24 14:41:49 | DEBUG | Test passed! ✨
+2026-08-24 14:41:49.000 +00:00 | DEBUG    | leetcode_py.tools.logged_test:wrapper:45 - Running test_two_sum(nums=[2, 7, 11, 15], target=9, expected=[0, 1])
+2026-08-24 14:41:49.000 +00:00 | DEBUG    | leetcode_py.tools.logged_test:wrapper:51 - Test passed! ✨
 ```
 
 ## A whole practice tree works the same
 
-Generate a collection and plain `pytest` discovers every suite under
-the current directory:
+Generate a collection into its own folder, and plain `pytest` there discovers
+every suite:
 
 ```bash
-lcpy gen -t blind-75
+lcpy gen -t blind-75 -o blind-75
+cd blind-75
 python -m pytest          # every problem, every case
 ```
+
+Run `pytest` inside one output folder, not above two of them: the same problem
+in both stops collection with `import file mismatch`.
 
 Pick your set in [Collections](/cli/collections) or browse the
 [Catalog](/catalog).

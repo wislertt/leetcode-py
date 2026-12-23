@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Depth-First Search, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 419](https://leetcode.com/problems/battleships-in-a-board/description/)
 

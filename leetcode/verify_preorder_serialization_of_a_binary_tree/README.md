@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Stack, Tree, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 331](https://leetcode.com/problems/verify-preorder-serialization-of-a-binary-tree/description/)
 

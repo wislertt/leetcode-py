@@ -1,0 +1,109 @@
+{
+    "problem_name": "check_array_formation_through_concatenation",
+    "solution_class_name": "Solution",
+    "problem_number": "1640",
+    "problem_title": "Check Array Formation Through Concatenation",
+    "difficulty": "Easy",
+    "topics": "Array, Hash Table",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array of **distinct** integers `arr` and an array of integer arrays `pieces`, where the integers in `pieces` are **distinct**. Your goal is to form `arr` by concatenating the arrays in `pieces` **in any order**. However, you are **not** allowed to reorder the integers in each array `pieces[i]`.\n\nReturn `true` *if it is possible to form the array* `arr` *from* `pieces`. Otherwise, return `false`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: arr = [15,88], pieces = [[88],[15]]\nOutput: true\nExplanation: Concatenate [15] then [88]\n```"
+            },
+            {
+                "content": "```\nInput: arr = [49,18,16], pieces = [[16,18,49]]\nOutput: false\nExplanation: Even though the numbers match, we cannot reorder pieces[0].\n```"
+            },
+            {
+                "content": "```\nInput: arr = [91,4,64,78], pieces = [[78],[4,64],[91]]\nOutput: true\nExplanation: Concatenate [91] then [4,64] then [78]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= pieces.length <= arr.length <= 100`\n- `sum(pieces[i].length) == arr.length`\n- `1 <= pieces[i].length <= arr.length`\n- `1 <= arr[i], pieces[i][j] <= 100`\n- The integers in `arr` are **distinct**.\n- The integers in `pieces` are **distinct** (i.e., If we flatten pieces in a 1D array, all the integers in this array are distinct).",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "can_form_array",
+    "helpers_run_signature": "(solution_class: type, arr: list[int], pieces: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.can_form_array(arr, pieces)",
+    "helpers_assert_name": "can_form_array",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_can_form_array, run_can_form_array\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CheckArrayFormationThroughConcatenation",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "can_form_array",
+                "signature": "(self, arr: list[int], pieces: list[list[int]]) -> bool",
+                "body": "        # TODO: Implement can_form_array\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_can_form_array",
+                "signature": "(self, arr: list[int], pieces: list[list[int]], expected: bool)",
+                "parametrize": "arr, pieces, expected",
+                "test_cases": {
+                    "list": [
+                        "([15, 88], [[88], [15]], True)",
+                        "([49, 18, 16], [[16, 18, 49]], False)",
+                        "([91, 4, 64, 78], [[78], [4, 64], [91]], True)",
+                        "([1], [[1]], True)",
+                        "([1], [[2]], False)",
+                        "([100], [[100]], True)",
+                        "([1, 2, 3], [[2], [1, 3]], False)",
+                        "([1, 2, 3], [[3], [1, 2]], True)",
+                        "([1, 2, 3], [[1, 2, 3]], True)",
+                        "([1, 2, 3], [[3, 2, 1]], False)",
+                        "([1, 2, 3, 4], [[3, 4], [1, 2]], True)",
+                        "([1, 2, 3, 4], [[2, 3], [1], [4]], True)",
+                        "([1, 2, 3, 4], [[1, 2], [4, 3]], False)",
+                        "([5, 6, 7], [[5], [6], [8]], False)",
+                        "([10, 20, 30, 40, 50], [[40, 50], [10], [20, 30]], True)",
+                        "([10, 20, 30, 40, 50], [[10, 30], [20], [40, 50]], False)",
+                        "([7, 3, 9, 2, 8, 1], [[8, 1], [7, 3, 9], [2]], True)"
+                    ]
+                },
+                "body": "        result = run_can_form_array(Solution, arr, pieces)\n        assert_can_form_array(result, expected)"
+            },
+            {
+                "name": "test_can_form_array_near_limits",
+                "signature": "(self, arr: list[int], pieces: list[list[int]], expected: bool)",
+                "parametrize": "arr, pieces, expected",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1, 101)), [[i] for i in range(100, 0, -1)], True)",
+                        "(list(range(1, 101)), [list(range(1, 101))], True)",
+                        "(list(range(1, 101)), [list(range(51, 101)), list(range(50, 0, -1))], False)"
+                    ]
+                },
+                "body": "        result = run_can_form_array(Solution, arr, pieces)\n        assert_can_form_array(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_can_form_array, assert_can_form_array\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narr = [15, 88]\npieces = [[88], [15]]\nexpected = True",
+    "playground_run": "result = run_can_form_array(Solution, arr, pieces)\nresult",
+    "playground_assert": "assert_can_form_array(result, expected)"
+}

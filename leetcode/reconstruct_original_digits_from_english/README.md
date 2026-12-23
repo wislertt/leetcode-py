@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Math, String
-**Tags:**
 
 **LeetCode:** [Problem 423](https://leetcode.com/problems/reconstruct-original-digits-from-english/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Bit Manipulation, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 782](https://leetcode.com/problems/transform-to-chessboard/description/)
 

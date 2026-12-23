@@ -1,0 +1,114 @@
+{
+    "problem_name": "detect_cycles_in_2d_grid",
+    "solution_class_name": "Solution",
+    "problem_number": "1559",
+    "problem_title": "Detect Cycles in 2D Grid",
+    "difficulty": "Medium",
+    "topics": "Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a 2D array of characters `grid` of size `m x n`, you need to find if there exists any cycle consisting of the **same value** in `grid`.\n\nA cycle is a path of **length 4 or more** in the grid that starts and ends at the same cell. From a given cell, you can move to one of the cells adjacent to it - in one of the four directions (up, down, left, or right), if it has the **same value** of the current cell.\n\nAlso, you cannot move to the cell that you visited in your last move. For example, the cycle `(1, 1) -> (1, 2) -> (1, 1)` is invalid because from `(1, 2)` we visited `(1, 1)` which was the last visited cell.\n\nReturn `true` if any cycle of the same value exists in `grid`, otherwise, return `false`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/07/15/1.png)\n\n```\nInput: grid = [[\"a\",\"a\",\"a\",\"a\"],[\"a\",\"b\",\"b\",\"a\"],[\"a\",\"b\",\"b\",\"a\"],[\"a\",\"a\",\"a\",\"a\"]]\nOutput: true\nExplanation: There are two valid cycles shown in different colors in the image below:\n```\n\n![Example 1 cycles](https://assets.leetcode.com/uploads/2020/07/15/11.png)"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/07/15/22.png)\n\n```\nInput: grid = [[\"c\",\"c\",\"c\",\"a\"],[\"c\",\"d\",\"c\",\"c\"],[\"c\",\"c\",\"e\",\"c\"],[\"f\",\"c\",\"c\",\"c\"]]\nOutput: true\nExplanation: There is only one valid cycle highlighted in the image below:\n```\n\n![Example 2 cycle](https://assets.leetcode.com/uploads/2020/07/15/2.png)"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2020/07/15/3.png)\n\n```\nInput: grid = [[\"a\",\"b\",\"b\"],[\"b\",\"z\",\"b\"],[\"b\",\"b\",\"a\"]]\nOutput: false\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `m == grid.length`\n- `n == grid[i].length`\n- `1 <= m, n <= 500`\n- `grid` consists only of lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "contains_cycle",
+    "helpers_run_signature": "(solution_class: type, grid: list[list[str]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.contains_cycle(grid)",
+    "helpers_assert_name": "contains_cycle",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_contains_cycle, run_contains_cycle\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DetectCyclesIn2DGrid",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "contains_cycle",
+                "signature": "(self, grid: list[list[str]]) -> bool",
+                "body": "        # TODO: Implement contains_cycle\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_contains_cycle",
+                "signature": "(self, grid: list[list[str]], expected: bool)",
+                "parametrize": "grid, expected",
+                "body": "        result = run_contains_cycle(Solution, grid)\n        assert_contains_cycle(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([['a', 'a', 'a', 'a'], ['a', 'b', 'b', 'a'], ['a', 'b', 'b', 'a'], ['a', 'a', 'a', 'a']], True)",
+                        "([['c', 'c', 'c', 'a'], ['c', 'd', 'c', 'c'], ['c', 'c', 'e', 'c'], ['f', 'c', 'c', 'c']], True)",
+                        "([['a', 'b', 'b'], ['b', 'z', 'b'], ['b', 'b', 'a']], False)",
+                        "([['a']], False)",
+                        "([['a', 'a', 'a', 'a', 'a']], False)",
+                        "([['a'], ['a'], ['a'], ['a']], False)",
+                        "([['a', 'a'], ['a', 'a']], True)",
+                        "([['a', 'b'], ['b', 'a']], False)",
+                        "([['a', 'a'], ['a', 'b']], False)",
+                        "([['a', 'a', 'a'], ['a', 'b', 'a'], ['a', 'a', 'a']], True)",
+                        "([['a', 'a', 'a'], ['a', 'b', 'a'], ['a', 'b', 'a']], False)",
+                        "([['a', 'a', 'a'], ['a', 'a', 'b'], ['a', 'a', 'a']], True)",
+                        "([['a', 'b', 'a', 'b'], ['b', 'a', 'b', 'a'], ['a', 'b', 'a', 'b']], False)",
+                        "([['x', 'x', 'x', 'x'], ['x', 'y', 'y', 'x'], ['x', 'y', 'x', 'x'], ['x', 'x', 'x', 'y']], True)",
+                        "([['a', 'a', 'b', 'b'], ['a', 'b', 'b', 'a'], ['b', 'b', 'a', 'a']], False)",
+                        "([['z', 'z', 'z', 'a', 'b'], ['a', 'b', 'z', 'a', 'b'], ['a', 'b', 'z', 'z', 'z']], False)",
+                        "([['a', 'b', 'c', 'd', 'e'], ['f', 'b', 'b', 'g', 'h'], ['i', 'b', 'b', 'j', 'k']], True)",
+                        "([['a', 'a', 'a', 'a', 'a'], ['b', 'b', 'b', 'b', 'a'], ['a', 'a', 'a', 'a', 'a'], ['a', 'b', 'b', 'b', 'b'], ['a', 'a', 'a', 'a', 'a']], False)",
+                        "([['b', 'b', 'b', 'a'], ['b', 'a', 'b', 'b'], ['b', 'b', 'b', 'b']], True)",
+                        "([['a', 'a', 'a', 'a', 'a'], ['a', 'b', 'b', 'b', 'b'], ['a', 'a', 'a', 'b', 'b'], ['a', 'b', 'b', 'b', 'a'], ['a', 'a', 'a', 'a', 'b']], True)",
+                        "([['a', 'b', 'b', 'b'], ['b', 'b', 'a', 'b'], ['b', 'b', 'a', 'a'], ['b', 'b', 'a', 'b'], ['a', 'b', 'a', 'b'], ['a', 'a', 'b', 'a']], True)"
+                    ]
+                }
+            },
+            {
+                "name": "test_contains_cycle_near_limits",
+                "test_decorator": "",
+                "signature": "(self, grid: list[list[str]], expected: bool)",
+                "parametrize": "grid, expected",
+                "body": "        result = run_contains_cycle(Solution, grid)\n        assert_contains_cycle(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([['a'] * 500 for _ in range(500)], True)",
+                        "([['ab'[(r + c) % 2] for c in range(500)] for r in range(500)], False)",
+                        "([['a' if r == 0 or c % 2 == 0 else 'b' for c in range(500)] for r in range(500)], False)",
+                        "([['a' if r in (0, 499) or c in (0, 499) else 'bc'[(r + c) % 2] for c in range(500)] for r in range(500)], True)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_contains_cycle, assert_contains_cycle\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ngrid = [['a', 'a', 'a', 'a'], ['a', 'b', 'b', 'a'], ['a', 'b', 'b', 'a'], ['a', 'a', 'a', 'a']]\nexpected = True",
+    "playground_run": "result = run_contains_cycle(Solution, grid)\nresult",
+    "playground_assert": "assert_contains_cycle(result, expected)"
+}

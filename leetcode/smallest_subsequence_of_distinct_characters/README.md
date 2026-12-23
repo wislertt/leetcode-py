@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Stack, Greedy, Monotonic Stack
-**Tags:**
 
 **LeetCode:** [Problem 1081](https://leetcode.com/problems/smallest-subsequence-of-distinct-characters/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 479](https://leetcode.com/problems/largest-palindrome-product/description/)
 

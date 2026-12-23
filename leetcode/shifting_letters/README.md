@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, String, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 848](https://leetcode.com/problems/shifting-letters/description/)
 

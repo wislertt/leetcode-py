@@ -1,0 +1,130 @@
+{
+    "problem_name": "design_bitset",
+    "solution_class_name": "Bitset",
+    "problem_number": "2166",
+    "problem_title": "Design Bitset",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, String, Design",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A Bitset is a data structure that compactly stores bits.\n\nImplement the `Bitset` class:\n\n- `Bitset(int size)` Initializes the Bitset with `size` bits, all of which are `0`.\n- `void fix(int idx)` Updates the value of the bit at the index `idx` to `1`. If the value was already `1`, no change occurs.\n- `void unfix(int idx)` Updates the value of the bit at the index `idx` to `0`. If the value was already `0`, no change occurs.\n- `void flip()` Flips the values of each bit in the Bitset. In other words, all bits with value `0` will now have value `1` and vice versa.\n- `boolean all()` Checks if the value of **each** bit in the Bitset is `1`. Returns `true` if it satisfies the condition, `false` otherwise.\n- `boolean one()` Checks if there is **at least one** bit in the Bitset with value `1`. Returns `true` if it satisfies the condition, `false` otherwise.\n- `int count()` Returns the **total number** of bits in the Bitset which have value `1`.\n- `String toString()` Returns the current composition of the Bitset. Note that in the resultant string, the character at the <code>i<sup>th</sup></code> index should coincide with the value at the <code>i<sup>th</sup></code> bit of the Bitset.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput\n[\"Bitset\", \"fix\", \"fix\", \"flip\", \"all\", \"unfix\", \"flip\", \"one\", \"unfix\", \"count\", \"toString\"]\n[[5], [3], [1], [], [], [0], [], [], [0], [], []]\nOutput\n[null, null, null, null, false, null, null, true, null, 2, \"01010\"]\n\nExplanation:\nBitset bs = new Bitset(5); // bitset = \"00000\".\nbs.fix(3);     // the value at idx = 3 is updated to 1, so bitset = \"00010\".\nbs.fix(1);     // the value at idx = 1 is updated to 1, so bitset = \"01010\".\nbs.flip();     // the value of each bit is flipped, so bitset = \"10101\".\nbs.all();      // return False, as not all values of the bitset are 1.\nbs.unfix(0);   // the value at idx = 0 is updated to 0, so bitset = \"00101\".\nbs.flip();     // the value of each bit is flipped, so bitset = \"11010\".\nbs.one();      // return True, as there is at least 1 index with value 1.\nbs.unfix(0);   // the value at idx = 0 is updated to 0, so bitset = \"01010\".\nbs.count();    // return 2, as there are 2 bits with value 1.\nbs.toString(); // return \"01010\", which is the composition of bitset.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= size <= 10^5`\n- `0 <= idx <= size - 1`\n- At most `10^5` calls will be made **in total** to `fix`, `unfix`, `flip`, `all`, `one`, `count`, and `toString`.\n- At least one call will be made to `all`, `one`, `count`, or `toString`.\n- At most `5` calls will be made to `toString`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "bitset",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[int]])",
+    "helpers_run_body": "    bitset = None\n    results: list[bool | int | str | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'Bitset':\n            bitset = solution_class(args[0])\n            results.append(None)\n            continue\n        assert bitset is not None\n        if op == 'fix':\n            bitset.fix(args[0])\n            results.append(None)\n        elif op == 'unfix':\n            bitset.unfix(args[0])\n            results.append(None)\n        elif op == 'flip':\n            bitset.flip()\n            results.append(None)\n        elif op == 'all':\n            results.append(bitset.all())\n        elif op == 'one':\n            results.append(bitset.one())\n        elif op == 'count':\n            results.append(bitset.count())\n        else:\n            results.append(bitset.to_string())\n    return results, bitset",
+    "helpers_assert_name": "bitset",
+    "helpers_assert_signature": "(result: list[bool | int | str | None], expected: list[bool | int | str | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_bitset, run_bitset\nfrom .solution import Bitset",
+    "test_content": "",
+    "test_class_name": "DesignBitset",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, size: int) -> None",
+                "body": "        # TODO: Implement __init__\n        pass"
+            },
+            {
+                "name": "fix",
+                "signature": "(self, idx: int) -> None",
+                "body": "        # TODO: Implement fix\n        pass"
+            },
+            {
+                "name": "unfix",
+                "signature": "(self, idx: int) -> None",
+                "body": "        # TODO: Implement unfix\n        pass"
+            },
+            {
+                "name": "flip",
+                "signature": "(self) -> None",
+                "body": "        # TODO: Implement flip\n        pass"
+            },
+            {
+                "name": "all",
+                "signature": "(self) -> bool",
+                "body": "        # TODO: Implement all\n        return False"
+            },
+            {
+                "name": "one",
+                "signature": "(self) -> bool",
+                "body": "        # TODO: Implement one\n        return False"
+            },
+            {
+                "name": "count",
+                "signature": "(self) -> int",
+                "body": "        # TODO: Implement count\n        return 0"
+            },
+            {
+                "name": "to_string",
+                "signature": "(self) -> str",
+                "body": "        # TODO: Implement to_string\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_design_bitset",
+                "signature": "(self, operations: list[str], inputs: list[list[int]], expected: list[bool | int | str | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['Bitset', 'fix', 'fix', 'flip', 'all', 'unfix', 'flip', 'one', 'unfix', 'count', 'toString'], [[5], [3], [1], [], [], [0], [], [], [0], [], []], [None, None, None, None, False, None, None, True, None, 2, '01010'])",
+                        "(['Bitset', 'all', 'one', 'count', 'toString'], [[1], [], [], [], []], [None, False, False, 0, '0'])",
+                        "(['Bitset', 'fix', 'all', 'one', 'count', 'flip', 'all', 'one', 'toString'], [[1], [0], [], [], [], [], [], [], []], [None, None, True, True, 1, None, False, False, '0'])",
+                        "(['Bitset', 'flip', 'all', 'count', 'unfix', 'all', 'one', 'toString'], [[2], [], [], [], [1], [], [], []], [None, None, True, 2, None, False, True, '10'])",
+                        "(['Bitset', 'fix', 'fix', 'count', 'unfix', 'unfix', 'count', 'one'], [[3], [1], [1], [], [1], [1], [], []], [None, None, None, 1, None, None, 0, False])",
+                        "(['Bitset', 'flip', 'fix', 'count', 'unfix', 'unfix', 'count', 'toString'], [[4], [], [2], [], [2], [2], [], []], [None, None, None, 4, None, None, 3, '1101'])",
+                        "(['Bitset', 'flip', 'flip', 'one', 'count', 'toString'], [[4], [], [], [], [], []], [None, None, None, False, 0, '0000'])",
+                        "(['Bitset', 'fix', 'fix', 'fix', 'all', 'flip', 'one', 'flip', 'all'], [[3], [0], [1], [2], [], [], [], [], []], [None, None, None, None, True, None, False, None, True])",
+                        "(['Bitset', 'fix', 'fix', 'toString', 'flip', 'toString', 'fix', 'toString'], [[6], [0], [5], [], [], [], [0], []], [None, None, None, '100001', None, '011110', None, '111110'])",
+                        "(['Bitset', 'fix', 'one', 'unfix', 'flip', 'all', 'all', 'count', 'unfix', 'count', 'count', 'unfix', 'count', 'count', 'all', 'all', 'fix', 'count', 'toString'], [[3], [2], [], [2], [], [], [], [], [0], [], [], [2], [], [], [], [], [0], [], []], [None, None, True, None, None, True, True, 3, None, 2, 2, None, 1, 1, False, False, None, 2, '110'])",
+                        "(['Bitset', 'count', 'count', 'one', 'count', 'fix', 'one', 'count', 'count', 'flip', 'flip', 'count', 'toString'], [[7], [], [], [], [], [2], [], [], [], [], [], [], []], [None, 0, 0, False, 0, None, True, 1, 1, None, None, 1, '0010000'])",
+                        "(['Bitset', 'count', 'fix', 'unfix', 'one', 'one', 'count', 'fix', 'flip', 'one', 'all', 'unfix', 'fix', 'count', 'toString'], [[3], [], [0], [1], [], [], [], [1], [], [], [], [1], [2], [], []], [None, 0, None, None, True, True, 1, None, None, True, False, None, None, 1, '001'])",
+                        "(['Bitset', 'unfix', 'count', 'one', 'fix', 'flip', 'all', 'count', 'one', 'flip', 'count', 'toString'], [[4], [3], [], [], [0], [], [], [], [], [], [], []], [None, None, 0, False, None, None, False, 3, True, None, 1, '1000'])",
+                        "(['Bitset', 'one', 'unfix', 'one', 'all', 'unfix', 'unfix', 'all', 'unfix', 'unfix', 'one', 'one', 'one', 'fix', 'unfix', 'count', 'all', 'count', 'toString'], [[2], [], [1], [], [], [1], [0], [], [1], [0], [], [], [], [0], [0], [], [], [], []], [None, False, None, False, False, None, None, False, None, None, False, False, False, None, None, 0, False, 0, '00'])",
+                        "(['Bitset', 'count', 'one', 'fix', 'unfix', 'one', 'count', 'flip', 'fix', 'count', 'toString'], [[8], [], [], [4], [5], [], [], [], [4], [], []], [None, 0, False, None, None, True, 1, None, None, 8, '11111111'])"
+                    ]
+                },
+                "body": "        result, _ = run_bitset(Bitset, operations, inputs)\n        assert_bitset(result, expected)"
+            },
+            {
+                "name": "test_design_bitset_near_limits",
+                "signature": "(self, operations: list[str], inputs: list[list[int]], expected: list[bool | int | str | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['Bitset'] + ['flip'] * 99997 + ['all', 'one', 'count'], [[100000]] + [[]] * 100000, [None] * 99998 + [True, True, 100000])",
+                        "(['Bitset'] + ['fix'] * 50000 + ['flip', 'count', 'one', 'all'], [[100000]] + [[i] for i in range(50000)] + [[]] * 4, [None] * 50002 + [50000, True, False])",
+                        "(['Bitset', 'flip'] + ['unfix'] * 99990 + ['count', 'toString'], [[100000], []] + [[i] for i in range(99990)] + [[], []], [None] * 99992 + [10, '0' * 99990 + '1' * 10])"
+                    ]
+                },
+                "body": "        result, _ = run_bitset(Bitset, operations, inputs)\n        assert_bitset(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_bitset, assert_bitset\nfrom solution import Bitset",
+    "playground_setup": "# Example test case\noperations = ['Bitset', 'fix', 'fix', 'flip', 'all', 'unfix', 'flip', 'one', 'unfix', 'count', 'toString']\ninputs = [[5], [3], [1], [], [], [0], [], [], [0], [], []]\nexpected = [None, None, None, None, False, None, None, True, None, 2, '01010']",
+    "playground_run": "result, bitset = run_bitset(Bitset, operations, inputs)\nprint(result)\nbitset",
+    "playground_assert": "assert_bitset(result, expected)"
+}

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Memoization, Math, Dynamic Programming, Backtracking, Game Theory
-**Tags:** grind-75
 
 **LeetCode:** [Problem 294](https://leetcode.com/problems/flip-game-ii/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Search, Ternary Search
-**Tags:**
 
 **LeetCode:** [Problem 852](https://leetcode.com/problems/peak-index-in-a-mountain-array/description/)
 

@@ -1,0 +1,97 @@
+{
+    "problem_name": "stone_game_iv",
+    "solution_class_name": "Solution",
+    "problem_number": "1510",
+    "problem_title": "Stone Game IV",
+    "difficulty": "Hard",
+    "topics": "Math, Dynamic Programming, Minimax, Game Theory, Nim Game, Sprague\u2013Grundy Theorem, Zero-Sum Game",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Alice and Bob take turns playing a game, with Alice starting first.\n\nInitially, there are `n` stones in a pile. On each player's turn, that player makes a *move* consisting of removing **any** non-zero **square number** of stones in the pile.\n\nAlso, if a player cannot make a move, he/she loses the game.\n\nGiven a positive integer `n`, return `true` if and only if Alice wins the game otherwise return `false`, assuming both players play optimally.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: n = 1\nOutput: true\nExplanation: Alice can remove 1 stone winning the game because Bob doesn't have any moves.\n```"
+            },
+            {
+                "content": "```\nInput: n = 2\nOutput: false\nExplanation: Alice can only remove 1 stone, after that Bob removes the last one winning the game (2 -> 1 -> 0).\n```"
+            },
+            {
+                "content": "```\nInput: n = 4\nOutput: true\nExplanation: n is already a perfect square, Alice can win with one move, removing 4 stones (4 -> 0).\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n <=` 10<sup>5</sup>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "winner_square_game",
+    "helpers_run_signature": "(solution_class: type, n: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.winner_square_game(n)",
+    "helpers_assert_name": "winner_square_game",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_winner_square_game, run_winner_square_game\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "StoneGameIV",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "winner_square_game",
+                "signature": "(self, n: int) -> bool",
+                "body": "        # TODO: Implement winner_square_game\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_winner_square_game",
+                "signature": "(self, n: int, expected: bool)",
+                "parametrize": "n, expected",
+                "test_cases": {
+                    "list": [
+                        "(1, True)",
+                        "(2, False)",
+                        "(4, True)",
+                        "(3, True)",
+                        "(5, False)",
+                        "(7, False)",
+                        "(8, True)",
+                        "(10, False)",
+                        "(12, False)",
+                        "(15, False)",
+                        "(17, False)",
+                        "(18, True)",
+                        "(20, False)",
+                        "(34, False)",
+                        "(100, True)",
+                        "(9999, True)",
+                        "(10000, True)",
+                        "(99999, True)",
+                        "(100000, True)"
+                    ]
+                },
+                "body": "        result = run_winner_square_game(Solution, n)\n        assert_winner_square_game(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_winner_square_game, assert_winner_square_game\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 4\nexpected = True",
+    "playground_run": "result = run_winner_square_game(Solution, n)\nresult",
+    "playground_assert": "assert_winner_square_game(result, expected)"
+}

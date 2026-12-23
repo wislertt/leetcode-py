@@ -1,0 +1,105 @@
+{
+    "problem_name": "find_all_the_lonely_nodes",
+    "solution_class_name": "Solution",
+    "problem_number": "1469",
+    "problem_title": "Find All The Lonely Nodes",
+    "difficulty": "Easy",
+    "topics": "Tree, Depth-First Search, Breadth-First Search, Binary Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "In a binary tree, a **lonely** node is a node that is the only child of its parent node. The root of the tree is not lonely because it does not have a parent node.\n\nGiven the `root` of a binary tree, return *an array containing the values of all lonely nodes* in the tree. Return the list **in any order**.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1400-1499/1469.Find%20All%20The%20Lonely%20Nodes/images/e1.png)\n\n```\nInput: root = [1,2,3,null,4]\nOutput: [4]\nExplanation: Light blue node is the only lonely node.\nNode 1 is the root and is not lonely.\nNodes 2 and 3 have the same parent and are not lonely.\n```"
+            },
+            {
+                "content": "![Example 2](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1400-1499/1469.Find%20All%20The%20Lonely%20Nodes/images/e2.png)\n\n```\nInput: root = [7,1,4,6,null,5,3,null,null,null,null,null,2]\nOutput: [6,2]\nExplanation: Light blue nodes are lonely nodes.\nPlease remember that order doesn't matter, [2,6] is also an acceptable answer.\n```"
+            },
+            {
+                "content": "![Example 3](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1400-1499/1469.Find%20All%20The%20Lonely%20Nodes/images/tree.png)\n\n```\nInput: root = [11,99,88,77,null,null,66,55,null,null,44,33,null,null,22]\nOutput: [77,55,33,66,44,22]\nExplanation: Nodes 99 and 88 share the same parent. Node 11 is the root.\nAll other nodes are lonely.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The number of nodes in the `tree` is in the range `[1, 1000]`.\n- `1 <= Node.val <= 10^6`",
+    "helpers_imports": "from leetcode_py import TreeNode",
+    "helpers_content": "",
+    "helpers_run_name": "get_lonely_nodes",
+    "helpers_run_signature": "(solution_class: type, root_list: list[int | None])",
+    "helpers_run_body": "    root = TreeNode[int].from_list(root_list)\n    implementation = solution_class()\n    return implementation.get_lonely_nodes(root)",
+    "helpers_assert_name": "get_lonely_nodes",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert sorted(result) == sorted(expected)\n    return True",
+    "solution_imports": "from leetcode_py import TreeNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_get_lonely_nodes, run_get_lonely_nodes\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindAllTheLonelyNodes",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "get_lonely_nodes",
+                "signature": "(self, root: TreeNode[int] | None) -> list[int]",
+                "body": "        # TODO: Implement get_lonely_nodes\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_get_lonely_nodes",
+                "signature": "(self, root_list: list[int | None], expected: list[int])",
+                "parametrize": "root_list, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3, None, 4], [4])",
+                        "([7, 1, 4, 6, None, 5, 3, None, None, None, None, None, 2], [6, 2])",
+                        "([11, 99, 88, 77, None, None, 66, 55, None, None, 44, 33, None, None, 22], [77, 55, 33, 66, 44, 22])",
+                        "([1], [])",
+                        "([1000000], [])",
+                        "([1, 2], [2])",
+                        "([1, None, 2], [2])",
+                        "([1, 2, 3], [])",
+                        "([1, 2, 3, 4, 5, 6, 7], [])",
+                        "([5, 5, None, 5, None, 5], [5, 5, 5])",
+                        "([1, 2, 3, 4, None, None, 5], [4, 5])",
+                        "([1, None, 2, 3, 4], [2])",
+                        "([10, 20, 30, None, 40, 50, None, 60, None, None, 70], [40, 50, 60, 70])",
+                        "([1, 2, 3, 4, 5, 6], [6])"
+                    ]
+                },
+                "body": "        result = run_get_lonely_nodes(Solution, root_list)\n        assert_get_lonely_nodes(result, expected)"
+            },
+            {
+                "name": "test_get_lonely_nodes_near_limits",
+                "signature": "(self, root_list: list[int | None], expected: list[int])",
+                "parametrize": "root_list, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(*([1] + [2, None] * 999, [2] * 999), id=\"left-chain\")",
+                        "pytest.param(*([1] + [None, 1000000] * 999, [1000000] * 999), id=\"right-chain\")",
+                        "pytest.param(*(list(range(1, 1001)), [1000]), id=\"complete\")"
+                    ]
+                },
+                "body": "        result = run_get_lonely_nodes(Solution, root_list)\n        assert_get_lonely_nodes(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_get_lonely_nodes, assert_get_lonely_nodes\nfrom solution import Solution\nfrom leetcode_py import TreeNode",
+    "playground_setup": "# Example test case\nroot_list: list[int | None] = [1, 2, 3, None, 4]\nexpected = [4]",
+    "playground_run": "result = run_get_lonely_nodes(Solution, root_list)\nresult",
+    "playground_assert": "assert_get_lonely_nodes(result, expected)"
+}

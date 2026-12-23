@@ -1,0 +1,97 @@
+{
+    "problem_name": "the_earliest_and_latest_rounds_where_players_compete",
+    "solution_class_name": "Solution",
+    "problem_number": "1900",
+    "problem_title": "The Earliest and Latest Rounds Where Players Compete",
+    "difficulty": "Hard",
+    "topics": "Dynamic Programming, Memoization",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is a tournament where `n` players are participating. The players are standing in a single row and are numbered from `1` to `n` based on their **initial** standing position (player `1` is the first player in the row, player `2` is the second player in the row, etc.).\n\nThe tournament consists of multiple rounds (starting from round number `1`). In each round, the i<sup>th</sup> player from the front of the row competes against the i<sup>th</sup> player from the end of the row, and the winner advances to the next round. When the number of players is odd for the current round, the player in the middle automatically advances to the next round.\n\n- For example, if the row consists of players `1, 2, 4, 6, 7`\n    - Player `1` competes against player `7`.\n    - Player `2` competes against player `6`.\n    - Player `4` automatically advances to the next round.\n\nAfter each round is over, the winners are lined back up in the row based on the **original ordering** assigned to them initially (ascending order).\n\nThe players numbered `firstPlayer` and `secondPlayer` are the best in the tournament. They can win against any other player before they compete against each other. If any two other players compete against each other, either of them might win, and thus you may **choose** the outcome of this round.\n\nGiven the integers `n`, `firstPlayer`, and `secondPlayer`, return *an integer array containing two values, the **earliest** possible round number and the **latest** possible round number in which these two players will compete against each other, respectively*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: n = 11, firstPlayer = 2, secondPlayer = 4\nOutput: [3,4]\nExplanation:\nOne possible scenario which leads to the earliest round number:\nFirst round: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11\nSecond round: 2, 3, 4, 5, 6, 11\nThird round: 2, 3, 4\nOne possible scenario which leads to the latest round number:\nFirst round: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11\nSecond round: 1, 2, 3, 4, 5, 6\nThird round: 1, 2, 4\nFourth round: 2, 4\n```"
+            },
+            {
+                "content": "```\nInput: n = 5, firstPlayer = 1, secondPlayer = 5\nOutput: [1,1]\nExplanation: The players numbered 1 and 5 compete in the first round.\nThere is no way to make them compete in any other round.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= n <= 28`\n- `1 <= firstPlayer < secondPlayer <= n`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "earliest_and_latest",
+    "helpers_run_signature": "(solution_class: type, n: int, first_player: int, second_player: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.earliest_and_latest(n, first_player, second_player)",
+    "helpers_assert_name": "earliest_and_latest",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_earliest_and_latest, run_earliest_and_latest\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "TheEarliestAndLatestRoundsWherePlayersCompete",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "earliest_and_latest",
+                "signature": "(self, n: int, first_player: int, second_player: int) -> list[int]",
+                "body": "        # TODO: Implement earliest_and_latest\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_earliest_and_latest",
+                "signature": "(self, n: int, first_player: int, second_player: int, expected: list[int])",
+                "parametrize": "n, first_player, second_player, expected",
+                "test_cases": {
+                    "list": [
+                        "(11, 2, 4, [3, 4])",
+                        "(5, 1, 5, [1, 1])",
+                        "(2, 1, 2, [1, 1])",
+                        "(3, 1, 2, [2, 2])",
+                        "(3, 2, 3, [2, 2])",
+                        "(4, 1, 2, [2, 2])",
+                        "(4, 2, 3, [1, 1])",
+                        "(5, 2, 3, [3, 3])",
+                        "(7, 3, 5, [1, 1])",
+                        "(8, 4, 5, [1, 1])",
+                        "(10, 1, 2, [4, 4])",
+                        "(15, 7, 9, [1, 1])",
+                        "(16, 1, 2, [4, 4])",
+                        "(17, 5, 12, [2, 5])",
+                        "(20, 9, 10, [2, 5])",
+                        "(27, 13, 14, [2, 5])",
+                        "(27, 1, 26, [2, 2])",
+                        "(28, 1, 2, [5, 5])",
+                        "(28, 1, 28, [1, 1])",
+                        "(28, 27, 28, [5, 5])",
+                        "(28, 13, 16, [1, 1])",
+                        "(28, 8, 22, [2, 5])"
+                    ]
+                },
+                "body": "        result = run_earliest_and_latest(Solution, n, first_player, second_player)\n        assert_earliest_and_latest(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_earliest_and_latest, assert_earliest_and_latest\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 11\nfirst_player = 2\nsecond_player = 4\nexpected = [3, 4]",
+    "playground_run": "result = run_earliest_and_latest(Solution, n, first_player, second_player)\nresult",
+    "playground_assert": "assert_earliest_and_latest(result, expected)"
+}

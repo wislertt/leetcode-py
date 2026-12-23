@@ -1,0 +1,108 @@
+{
+    "problem_name": "two_best_non_overlapping_events",
+    "solution_class_name": "Solution",
+    "problem_number": "2054",
+    "problem_title": "Two Best Non-Overlapping Events",
+    "difficulty": "Medium",
+    "topics": "Array, Binary Search, Dynamic Programming, Sorting, Heap (Priority Queue)",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** 2D integer array of `events` where <code>events[i] = [startTime<sub>i</sub>, endTime<sub>i</sub>, value<sub>i</sub>]</code>. The <code>i<sup>th</sup></code> event starts at <code>startTime<sub>i</sub></code> and ends at <code>endTime<sub>i</sub></code>, and if you attend this event, you will receive a value of <code>value<sub>i</sub></code>. You can choose **at most** **two** **non-overlapping** events to attend such that the sum of their values is **maximized**.\n\nReturn *this **maximum** sum.*\n\nNote that the start time and end time is **inclusive**: that is, you cannot attend two events where one of them starts and the other ends at the same time. More specifically, if you attend an event with end time `t`, the next event must start at or after `t + 1`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2026/01/03/untitled-diagramdrawio.png)\n\n```\nInput: events = [[1,3,2],[4,5,2],[2,4,3]]\nOutput: 4\nExplanation: Choose the green events, 0 and 1 for a sum of 2 + 2 = 4.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2026/01/03/2054b.png)\n\n```\nInput: events = [[1,3,2],[4,5,2],[1,5,5]]\nOutput: 5\nExplanation: Choose event 2 for a sum of 5.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2026/01/03/2054c.png)\n\n```\nInput: events = [[1,5,3],[1,5,1],[6,6,5]]\nOutput: 8\nExplanation: Choose events 0 and 2 for a sum of 3 + 5 = 8.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>2 <= events.length <= 10<sup>5</sup></code>\n- `events[i].length == 3`\n- <code>1 <= startTime<sub>i</sub> <= endTime<sub>i</sub> <= 10<sup>9</sup></code>\n- <code>1 <= value<sub>i</sub> <= 10<sup>6</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_two_events",
+    "helpers_run_signature": "(solution_class: type, events: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_two_events(events)",
+    "helpers_assert_name": "max_two_events",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_two_events, run_max_two_events\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "TwoBestNonOverlappingEvents",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_two_events",
+                "signature": "(self, events: list[list[int]]) -> int",
+                "body": "        # TODO: Implement max_two_events\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_two_events",
+                "signature": "(self, events: list[list[int]], expected: int)",
+                "parametrize": "events, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 3, 2], [4, 5, 2], [2, 4, 3]], 4)",
+                        "([[1, 3, 2], [4, 5, 2], [1, 5, 5]], 5)",
+                        "([[1, 5, 3], [1, 5, 1], [6, 6, 5]], 8)",
+                        "([[1, 1, 1], [1, 1, 1]], 1)",
+                        "([[1, 1, 1], [2, 2, 1]], 2)",
+                        "([[1, 2, 4], [2, 3, 5]], 5)",
+                        "([[1, 2, 4], [3, 4, 5]], 9)",
+                        "([[5, 6, 7], [1, 2, 3]], 10)",
+                        "([[1, 10, 100], [2, 3, 40], [4, 5, 50]], 100)",
+                        "([[1, 1000000000, 1000000], [1, 1000000000, 1000000]], 1000000)",
+                        "([[1, 1, 1000000], [1000000000, 1000000000, 1000000]], 2000000)",
+                        "([[1, 2, 1], [3, 4, 2], [5, 6, 3], [7, 8, 4]], 7)",
+                        "([[10, 20, 8], [1, 9, 2], [21, 30, 3], [5, 15, 9]], 12)",
+                        "([[7, 15, 8], [12, 16, 36], [24, 27, 14], [12, 14, 34], [8, 13, 2], [17, 19, 1]], 50)",
+                        "([[24, 30, 20], [22, 30, 12], [5, 12, 47], [26, 26, 28], [2, 10, 9], [16, 18, 4], [25, 27, 36], [4, 10, 6]], 83)",
+                        "([[24, 30, 50], [10, 14, 50], [10, 14, 12], [30, 37, 22], [27, 28, 39], [30, 32, 19], [26, 34, 4], [30, 36, 34], [4, 4, 11], [15, 22, 6]], 100)"
+                    ]
+                },
+                "body": "        result = run_max_two_events(Solution, events)\n        assert_max_two_events(result, expected)"
+            },
+            {
+                "name": "test_max_two_events_near_limits",
+                "test_decorator": "",
+                "signature": "(self, events: list[list[int]], expected: int)",
+                "parametrize": "events, expected",
+                "test_cases": {
+                    "list": [
+                        "([[i, i, 1] for i in range(1, 100001)], 2)",
+                        "([[1, 10**9, 10**6] for _ in range(100000)], 1000000)",
+                        "([[i, i + 1, i] for i in range(100000, 0, -1)], 199998)"
+                    ]
+                },
+                "body": "        result = run_max_two_events(Solution, events)\n        assert_max_two_events(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_two_events, assert_max_two_events\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nevents = [[1, 3, 2], [4, 5, 2], [2, 4, 3]]\nexpected = 4",
+    "playground_run": "result = run_max_two_events(Solution, events)\nresult",
+    "playground_assert": "assert_max_two_events(result, expected)"
+}

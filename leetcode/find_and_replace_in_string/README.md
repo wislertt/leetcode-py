@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 833](https://leetcode.com/problems/find-and-replace-in-string/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Depth-First Search, Breadth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 1161](https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/description/)
 

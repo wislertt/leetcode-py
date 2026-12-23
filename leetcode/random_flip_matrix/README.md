@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Math, Reservoir Sampling, Randomized
-**Tags:**
 
 **LeetCode:** [Problem 519](https://leetcode.com/problems/random-flip-matrix/description/)
 

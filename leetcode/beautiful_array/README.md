@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Divide and Conquer
-**Tags:**
 
 **LeetCode:** [Problem 932](https://leetcode.com/problems/beautiful-array/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Two Pointers, String
-**Tags:**
 
 **LeetCode:** [Problem 777](https://leetcode.com/problems/swap-adjacent-in-lr-string/description/)
 

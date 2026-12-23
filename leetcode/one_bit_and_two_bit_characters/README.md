@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array
-**Tags:**
 
 **LeetCode:** [Problem 717](https://leetcode.com/problems/one-bit-and-two-bit-characters/description/)
 

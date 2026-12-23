@@ -14,9 +14,7 @@ class Solution:
             if node is None:
                 continue
             if not children_done:
-                stack.append((node, True))
-                stack.append((node.left, False))
-                stack.append((node.right, False))
+                stack.extend([(node, True), (node.left, False), (node.right, False)])
                 continue
             low = high = node.val
             total = node.val

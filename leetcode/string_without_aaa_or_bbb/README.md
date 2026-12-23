@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 984](https://leetcode.com/problems/string-without-aaa-or-bbb/description/)
 

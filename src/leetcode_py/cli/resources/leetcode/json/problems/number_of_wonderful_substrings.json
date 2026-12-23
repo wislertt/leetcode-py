@@ -1,0 +1,111 @@
+{
+    "problem_name": "number_of_wonderful_substrings",
+    "solution_class_name": "Solution",
+    "problem_number": "1915",
+    "problem_title": "Number of Wonderful Substrings",
+    "difficulty": "Medium",
+    "topics": "Hash Table, String, Bit Manipulation, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A **wonderful** string is a string where **at most one** letter appears an **odd** number of times.\n\n- For example, `\"ccjjc\"` and `\"abab\"` are wonderful, but `\"ab\"` is not.\n\nGiven a string `word` that consists of the first ten lowercase English letters (`'a'` through `'j'`), return *the **number of wonderful non-empty substrings** in* `word`. *If the same substring appears multiple times in* `word`*, then count **each occurrence** separately.*\n\nA **substring** is a contiguous sequence of characters in a string.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: word = \"aba\"\nOutput: 4\nExplanation: The four wonderful substrings are marked in brackets below:\n- \"[a]ba\" -> \"a\"\n- \"a[b]a\" -> \"b\"\n- \"ab[a]\" -> \"a\"\n- \"[aba]\" -> \"aba\"\n```"
+            },
+            {
+                "content": "```\nInput: word = \"aabb\"\nOutput: 9\nExplanation: The nine wonderful substrings are marked in brackets below:\n- \"[a]abb\" -> \"a\"\n- \"[aa]bb\" -> \"aa\"\n- \"[aab]b\" -> \"aab\"\n- \"[aabb]\" -> \"aabb\"\n- \"a[a]bb\" -> \"a\"\n- \"a[abb]\" -> \"abb\"\n- \"aa[b]b\" -> \"b\"\n- \"aa[bb]\" -> \"bb\"\n- \"aab[b]\" -> \"b\"\n```"
+            },
+            {
+                "content": "```\nInput: word = \"he\"\nOutput: 2\nExplanation: The two wonderful substrings are marked in brackets below:\n- \"[h]e\" -> \"h\"\n- \"h[e]\" -> \"e\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= word.length <= 10<sup>5</sup></code>\n- `word` consists of lowercase English letters from `'a'` to `'j'`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "wonderful_substrings",
+    "helpers_run_signature": "(solution_class: type, word: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.wonderful_substrings(word)",
+    "helpers_assert_name": "wonderful_substrings",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_wonderful_substrings, run_wonderful_substrings\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfWonderfulSubstrings",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "wonderful_substrings",
+                "signature": "(self, word: str) -> int",
+                "body": "        # TODO: Implement wonderful_substrings\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_wonderful_substrings",
+                "signature": "(self, word: str, expected: int)",
+                "parametrize": "word, expected",
+                "test_cases": {
+                    "list": [
+                        "('aba', 4)",
+                        "('aabb', 9)",
+                        "('he', 2)",
+                        "('a', 1)",
+                        "('j', 1)",
+                        "('ab', 2)",
+                        "('aa', 3)",
+                        "('abab', 7)",
+                        "('ccjjc', 13)",
+                        "('abcdefghij', 10)",
+                        "('jihgfedcbaabcdefghij', 48)",
+                        "('aaaaaaaaaa', 55)",
+                        "('abcabcabc', 21)",
+                        "('aabbccddee', 45)",
+                        "('iafagej', 8)",
+                        "('cbaabbbacbacaac', 67)",
+                        "('dhaehajchiegbgabdahegdijbfjbba', 39)",
+                        "('ccbbbccccacccbcabcccbbbbbbaabbbcbabccacbbbcbbcacabbbaacacbac', 998)"
+                    ]
+                },
+                "body": "        result = run_wonderful_substrings(Solution, word)\n        assert_wonderful_substrings(result, expected)"
+            },
+            {
+                "name": "test_wonderful_substrings_near_limits",
+                "signature": "(self, word: str, expected: int)",
+                "parametrize": "word, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 100000, 5000050000, id='all-a')",
+                        "pytest.param('ab' * 50000, 3750025000, id='alternating-ab')",
+                        "pytest.param('abcdefghij' * 10000, 749965000, id='cycle-a-to-j')",
+                        "pytest.param('a' * 50000 + 'j' * 50000, 4375050000, id='half-a-half-j')"
+                    ]
+                },
+                "body": "        result = run_wonderful_substrings(Solution, word)\n        assert_wonderful_substrings(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_wonderful_substrings, assert_wonderful_substrings\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nword = 'aba'\nexpected = 4",
+    "playground_run": "result = run_wonderful_substrings(Solution, word)\nresult",
+    "playground_assert": "assert_wonderful_substrings(result, expected)"
+}

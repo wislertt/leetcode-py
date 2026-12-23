@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1330](https://leetcode.com/problems/reverse-subarray-to-maximize-array-value/description/)
 

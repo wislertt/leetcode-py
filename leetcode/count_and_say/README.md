@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 38](https://leetcode.com/problems/count-and-say/description/)
 

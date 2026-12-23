@@ -1,0 +1,112 @@
+{
+    "problem_name": "make_the_xor_of_all_segments_equal_to_zero",
+    "solution_class_name": "Solution",
+    "problem_number": "1787",
+    "problem_title": "Make the XOR of All Segments Equal to Zero",
+    "difficulty": "Hard",
+    "topics": "Array, Hash Table, Dynamic Programming, Bit Manipulation, Counting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array `nums` and an integer `k`. The XOR of a segment `[left, right]` where `left <= right` is the XOR of all the elements with indices between `left` and `right`, inclusive: `nums[left] XOR nums[left+1] XOR ... XOR nums[right]`.\n\nReturn *the minimum number of elements to change in the array* such that the XOR of all segments of size `k` is equal to zero.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [1,2,0,3,0], k = 1\nOutput: 3\nExplanation: Modify the array from [1,2,0,3,0] to from [0,0,0,0,0].\n```"
+            },
+            {
+                "content": "```\nInput: nums = [3,4,5,2,1,7,3,4,7], k = 3\nOutput: 3\nExplanation: Modify the array from [3,4,5,2,1,7,3,4,7] to [3,4,7,3,4,7,3,4,7].\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,2,4,1,2,5,1,2,6], k = 3\nOutput: 3\nExplanation: Modify the array from [1,2,4,1,2,5,1,2,6] to [1,2,3,1,2,3,1,2,3].\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= k <= nums.length <= 2000`\n- `0 <= nums[i] < 2^10`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_changes",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_changes(nums, k)",
+    "helpers_assert_name": "min_changes",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_changes, run_min_changes\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MakeTheXOROfAllSegmentsEqualToZero",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_changes",
+                "signature": "(self, nums: list[int], k: int) -> int",
+                "body": "        # TODO: Implement min_changes\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_changes",
+                "signature": "(self, nums: list[int], k: int, expected: int)",
+                "parametrize": "nums, k, expected",
+                "body": "        result = run_min_changes(Solution, nums, k)\n        assert_min_changes(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 0, 3, 0], 1, 3)",
+                        "([3, 4, 5, 2, 1, 7, 3, 4, 7], 3, 3)",
+                        "([1, 2, 4, 1, 2, 5, 1, 2, 6], 3, 3)",
+                        "([0], 1, 0)",
+                        "([5], 1, 1)",
+                        "([7, 7], 2, 0)",
+                        "([1, 2], 2, 1)",
+                        "([1, 2, 3], 3, 0)",
+                        "([4, 4, 4, 4], 1, 4)",
+                        "([1, 1, 2, 2, 3, 3], 2, 4)",
+                        "([1023, 512, 511, 1023, 512, 511], 3, 0)",
+                        "([1, 2, 3, 4, 5, 6, 7, 8], 4, 4)",
+                        "([26, 19, 19, 28, 13, 14, 6, 25, 28, 19, 0, 15, 25, 11], 3, 11)",
+                        "([4, 4, 4, 0, 3, 1, 3, 0, 4, 2], 2, 6)",
+                        "([3, 0, 2, 0, 5, 5, 2, 3, 0], 3, 6)",
+                        "([0, 5, 1, 4, 5, 5, 1, 3], 3, 4)",
+                        "([5, 1, 0, 3, 4, 1, 3, 1, 3, 2, 1, 4], 4, 7)"
+                    ]
+                }
+            },
+            {
+                "name": "test_min_changes_near_limits",
+                "test_decorator": "",
+                "signature": "(self, nums: list[int], k: int, expected: int)",
+                "parametrize": "nums, k, expected",
+                "body": "        result = run_min_changes(Solution, nums, k)\n        assert_min_changes(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([0] * 2000, 1, 0)",
+                        "([1023] * 2000, 1, 2000)",
+                        "([1023] * 2000, 2000, 0)",
+                        "([1023] * 2000, 1999, 1)",
+                        "([i % 1024 for i in range(2000)], 1000, 1000)",
+                        "([(i * i + 7 * i) % 1024 for i in range(2000)], 3, 1994)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_changes, assert_min_changes\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [1, 2, 0, 3, 0]\nk = 1\nexpected = 3",
+    "playground_run": "result = run_min_changes(Solution, nums, k)\nresult",
+    "playground_assert": "assert_min_changes(result, expected)"
+}

@@ -1,0 +1,104 @@
+{
+    "problem_name": "build_an_array_with_stack_operations",
+    "solution_class_name": "Solution",
+    "problem_number": "1441",
+    "problem_title": "Build an Array With Stack Operations",
+    "difficulty": "Medium",
+    "topics": "Array, Stack, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer array `target` and an integer `n`.\n\nYou have an empty stack with the two following operations:\n\n- **`\"Push\"`**: pushes an integer to the top of the stack.\n- **`\"Pop\"`**: removes the integer on the top of the stack.\n\nYou also have a stream of the integers in the range `[1, n]`.\n\nUse the two stack operations to make the numbers in the stack (from the bottom to the top) equal to `target`. You should follow the following rules:\n\n- If the stream of the integers is not empty, pick the next integer from the stream and push it to the top of the stack.\n- If the stack is not empty, pop the integer at the top of the stack.\n- If, at any moment, the elements in the stack (from the bottom to the top) are equal to `target`, do not read new integers from the stream and do not do more operations on the stack.\n\nReturn *the stack operations needed to build* `target` following the mentioned rules. If there are multiple valid answers, return **any of them**.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: target = [1,3], n = 3\nOutput: [\"Push\",\"Push\",\"Pop\",\"Push\"]\nExplanation: Initially the stack s is empty. The last element is the top of the stack.\nRead 1 from the stream and push it to the stack. s = [1].\nRead 2 from the stream and push it to the stack. s = [1,2].\nPop the integer on the top of the stack. s = [1].\nRead 3 from the stream and push it to the stack. s = [1,3].\n```"
+            },
+            {
+                "content": "```\nInput: target = [1,2,3], n = 3\nOutput: [\"Push\",\"Push\",\"Push\"]\nExplanation: Initially the stack s is empty. The last element is the top of the stack.\nRead 1 from the stream and push it to the stack. s = [1].\nRead 2 from the stream and push it to the stack. s = [1,2].\nRead 3 from the stream and push it to the stack. s = [1,2,3].\n```"
+            },
+            {
+                "content": "```\nInput: target = [1,2], n = 4\nOutput: [\"Push\",\"Push\"]\nExplanation: Initially the stack s is empty. The last element is the top of the stack.\nRead 1 from the stream and push it to the stack. s = [1].\nRead 2 from the stream and push it to the stack. s = [1,2].\nSince the stack (from the bottom to the top) is equal to target, we stop the stack operations.\nThe answers that read integer 3 from the stream are not accepted.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= target.length <= 100`\n- `1 <= n <= 100`\n- `1 <= target[i] <= n`\n- `target` is strictly increasing.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "build_array",
+    "helpers_run_signature": "(solution_class: type, target: list[int], n: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.build_array(target, n)",
+    "helpers_assert_name": "build_array",
+    "helpers_assert_signature": "(result: list[str], expected: list[str], target: list[int], n: int) -> bool",
+    "helpers_assert_body": "    # Any valid sequence is accepted, so replay it instead of comparing for equality\n    assert len(result) == len(expected)\n    stack: list[int] = []\n    next_value = 1\n    for operation in result:\n        assert stack != target\n        if operation == \"Push\":\n            assert next_value <= n\n            stack.append(next_value)\n            next_value += 1\n        else:\n            assert operation == \"Pop\" and stack\n            stack.pop()\n    assert stack == target\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_build_array, run_build_array\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "BuildAnArrayWithStackOperations",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "build_array",
+                "signature": "(self, target: list[int], n: int) -> list[str]",
+                "body": "        # TODO: Implement build_array\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_build_array",
+                "signature": "(self, target: list[int], n: int, expected: list[str])",
+                "parametrize": "target, n, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 3], 3, ['Push', 'Push', 'Pop', 'Push'])",
+                        "([1, 2, 3], 3, ['Push', 'Push', 'Push'])",
+                        "([1, 2], 4, ['Push', 'Push'])",
+                        "([1], 1, ['Push'])",
+                        "([1], 100, ['Push'])",
+                        "([2], 2, ['Push', 'Pop', 'Push'])",
+                        "([3], 3, ['Push', 'Pop', 'Push', 'Pop', 'Push'])",
+                        "([2, 3, 4], 4, ['Push', 'Pop', 'Push', 'Push', 'Push'])",
+                        "([1, 3, 5], 5, ['Push', 'Push', 'Pop', 'Push', 'Push', 'Pop', 'Push'])",
+                        "([2, 4, 6], 8, ['Push', 'Pop', 'Push', 'Push', 'Pop', 'Push', 'Push', 'Pop', 'Push'])",
+                        "([1, 5], 10, ['Push', 'Push', 'Pop', 'Push', 'Pop', 'Push', 'Pop', 'Push'])",
+                        "([4, 5, 9], 9, ['Push', 'Pop', 'Push', 'Pop', 'Push', 'Pop', 'Push', 'Push', 'Push', 'Pop', 'Push', 'Pop', 'Push', 'Pop', 'Push'])",
+                        "([1, 2, 7, 8], 12, ['Push', 'Push', 'Push', 'Pop', 'Push', 'Pop', 'Push', 'Pop', 'Push', 'Pop', 'Push', 'Push'])"
+                    ]
+                },
+                "body": "        result = run_build_array(Solution, target, n)\n        assert_build_array(result, expected, target, n)"
+            },
+            {
+                "name": "test_build_array_near_limits",
+                "signature": "(self, target: list[int], n: int, expected: list[str])",
+                "parametrize": "target, n, expected",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1, 101)), 100, ['Push'] * 100)",
+                        "([100], 100, ['Push', 'Pop'] * 99 + ['Push'])"
+                    ]
+                },
+                "body": "        result = run_build_array(Solution, target, n)\n        assert_build_array(result, expected, target, n)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_build_array, assert_build_array\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntarget = [1, 3]\nn = 3\nexpected = ['Push', 'Push', 'Pop', 'Push']",
+    "playground_run": "result = run_build_array(Solution, target, n)\nresult",
+    "playground_assert": "assert_build_array(result, expected, target, n)"
+}

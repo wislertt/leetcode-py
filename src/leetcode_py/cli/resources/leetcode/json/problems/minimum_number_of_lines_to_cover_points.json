@@ -1,0 +1,94 @@
+{
+    "problem_name": "minimum_number_of_lines_to_cover_points",
+    "solution_class_name": "Solution",
+    "problem_number": "2152",
+    "problem_title": "Minimum Number of Lines to Cover Points",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, Math, Dynamic Programming, Backtracking, Bit Manipulation, Geometry, Bitmask",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array `points` where <code>points[i] = [x<sub>i</sub>, y<sub>i</sub>]</code> represents a point on an **X-Y** plane.\n\n**Straight lines** are going to be added to the **X-Y** plane, such that every point is covered by at **least** one line.\n\nReturn *the **minimum** number of **straight lines** needed to cover all the points*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/2100-2199/2152.Minimum%20Number%20of%20Lines%20to%20Cover%20Points/images/image-20220123200023-1.png)\n\n```\nInput: points = [[0,1],[2,3],[4,5],[4,3]]\nOutput: 2\nExplanation: The minimum number of straight lines needed is two. One possible solution is to add:\n- One line connecting the point at (0, 1) to the point at (4, 5).\n- Another line connecting the point at (2, 3) to the point at (4, 3).\n```"
+            },
+            {
+                "content": "![Example 2](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/2100-2199/2152.Minimum%20Number%20of%20Lines%20to%20Cover%20Points/images/image-20220123200057-3.png)\n\n```\nInput: points = [[0,2],[-2,-2],[1,4]]\nOutput: 1\nExplanation: The minimum number of straight lines needed is one. The only solution is to add:\n- One line connecting the point at (-2, -2) to the point at (1, 4).\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= points.length <= 10`\n- `points[i].length == 2`\n- <code>-100 <= x<sub>i</sub>, y<sub>i</sub> <= 100</code>\n- All the `points` are **unique**.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_lines",
+    "helpers_run_signature": "(solution_class: type, points: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_lines(points)",
+    "helpers_assert_name": "minimum_lines",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_lines, run_minimum_lines\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumNumberOfLinesToCoverPoints",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_lines",
+                "signature": "(self, points: list[list[int]]) -> int",
+                "body": "        # TODO: Implement minimum_lines\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_lines",
+                "signature": "(self, points: list[list[int]], expected: int)",
+                "parametrize": "points, expected",
+                "test_cases": {
+                    "list": [
+                        "([[0, 1], [2, 3], [4, 5], [4, 3]], 2)",
+                        "([[0, 2], [-2, -2], [1, 4]], 1)",
+                        "([[0, 0]], 1)",
+                        "([[-100, -100], [100, 100]], 1)",
+                        "([[0, 0], [1, 0], [0, 1]], 2)",
+                        "([[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0]], 1)",
+                        "([[7, -100], [7, -50], [7, -1], [7, 0], [7, 3], [7, 100]], 1)",
+                        "([[-5, 25], [-4, 16], [-3, 9], [-2, 4], [-1, 1], [0, 0], [1, 1], [2, 4], [3, 9], [4, 16]], 5)",
+                        "([[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2]], 3)",
+                        "([[0, 0], [0, 1], [1, 0], [1, 1], [2, 0], [2, 1], [3, 0], [3, 1], [4, 0], [4, 1]], 2)",
+                        "([[-100, -100], [0, 0], [100, 99]], 2)",
+                        "([[-100, -99], [0, 0], [100, 99]], 1)",
+                        "([[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [0, 2], [1, 1], [2, 2]], 3)",
+                        "([[-100, -100], [-100, 100], [100, -100], [100, 100], [0, 0]], 2)",
+                        "([[1, -2], [-1, 0], [-1, 2], [-1, -2], [2, -2]], 2)",
+                        "([[2, 1], [2, 0], [1, 2], [1, 3], [0, 0], [3, 0], [1, 0]], 3)",
+                        "([[2, 2], [2, 0], [0, -1], [-1, 0], [1, 0], [0, 1], [1, -1], [1, 1]], 4)",
+                        "([[2, 0], [0, 3], [1, 1], [3, 0], [2, 3], [0, 0], [3, 2], [2, 1], [1, 2], [2, 2]], 4)",
+                        "([[30, 67], [-4, -18], [20, -77], [-8, 16], [80, -57], [-6, 35], [34, 66], [-57, 23], [61, -53], [12, 80]], 5)"
+                    ]
+                },
+                "body": "        result = run_minimum_lines(Solution, points)\n        assert_minimum_lines(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_lines, assert_minimum_lines\nfrom solution import Solution",
+    "playground_setup": "# Example test case\npoints = [[0, 1], [2, 3], [4, 5], [4, 3]]\nexpected = 2",
+    "playground_run": "result = run_minimum_lines(Solution, points)\nresult",
+    "playground_assert": "assert_minimum_lines(result, expected)"
+}

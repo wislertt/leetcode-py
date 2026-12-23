@@ -1,0 +1,112 @@
+{
+    "problem_name": "lowest_common_ancestor_of_a_binary_tree_iv",
+    "solution_class_name": "Solution",
+    "problem_number": "1676",
+    "problem_title": "Lowest Common Ancestor of a Binary Tree IV",
+    "difficulty": "Medium",
+    "topics": "Hash Table, Tree, Depth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given the `root` of a binary tree and an array of tree node objects `nodes`, return *the lowest common ancestor (LCA) of **all the nodes** in* `nodes`. All the nodes will exist in the tree, and all values of the tree's nodes are **unique**.\n\nExtending the **[definition of LCA on Wikipedia](https://en.wikipedia.org/wiki/Lowest_common_ancestor)**: \"The lowest common ancestor of `n` nodes <code>p<sub>1</sub></code>, <code>p<sub>2</sub></code>, ..., <code>p<sub>n</sub></code> in a binary tree `T` is the lowest node that has every <code>p<sub>i</sub></code> as a **descendant** (where we allow **a node to be a descendant of itself**) for every valid `i`\". A **descendant** of a node `x` is a node `y` that is on the path from node `x` to some leaf node.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1600-1699/1676.Lowest%20Common%20Ancestor%20of%20a%20Binary%20Tree%20IV/images/binarytree.png)\n\n```\nInput: root = [3,5,1,6,2,0,8,null,null,7,4], nodes = [4,7]\nOutput: 2\nExplanation: The lowest common ancestor of nodes 4 and 7 is node 2.\n```"
+            },
+            {
+                "content": "![Example 2](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1600-1699/1676.Lowest%20Common%20Ancestor%20of%20a%20Binary%20Tree%20IV/images/binarytree.png)\n\n```\nInput: root = [3,5,1,6,2,0,8,null,null,7,4], nodes = [1]\nOutput: 1\nExplanation: The lowest common ancestor of a single node is the node itself.\n```"
+            },
+            {
+                "content": "![Example 3](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1600-1699/1676.Lowest%20Common%20Ancestor%20of%20a%20Binary%20Tree%20IV/images/binarytree.png)\n\n```\nInput: root = [3,5,1,6,2,0,8,null,null,7,4], nodes = [7,6,2,4]\nOutput: 5\nExplanation: The lowest common ancestor of the nodes 7, 6, 2, and 4 is node 5.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The number of nodes in the tree is in the range `[1, 10^4]`.\n- `-10^9 <= Node.val <= 10^9`\n- All `Node.val` are **unique**.\n- All `nodes[i]` will exist in the tree.\n- All `nodes[i]` are distinct.",
+    "readme_additional": "",
+    "helpers_imports": "from leetcode_py import TreeNode",
+    "helpers_content": "def index_by_value(root: TreeNode[int]) -> dict[int, TreeNode[int]]:\n    # Iterative, because a chain of 10^4 nodes exceeds the recursion limit\n    found: dict[int, TreeNode[int]] = {}\n    stack = [root]\n    while stack:\n        node = stack.pop()\n        found[node.val] = node\n        stack.extend([child for child in (node.left, node.right) if child])\n    return found\n",
+    "helpers_run_name": "lowest_common_ancestor",
+    "helpers_run_signature": "(solution_class: type, root_list: list[int | None], node_vals: list[int])",
+    "helpers_run_body": "    root = TreeNode[int].from_list(root_list)\n    assert root is not None\n    found = index_by_value(root)\n    implementation = solution_class()\n    return implementation.lowest_common_ancestor(root, [found[val] for val in node_vals])",
+    "helpers_assert_name": "lowest_common_ancestor",
+    "helpers_assert_signature": "(result: TreeNode[int], expected_val: int) -> bool",
+    "helpers_assert_body": "    assert result.val == expected_val\n    return True",
+    "solution_imports": "from leetcode_py import TreeNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_lowest_common_ancestor, run_lowest_common_ancestor\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "LowestCommonAncestorOfABinaryTreeIV",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "lowest_common_ancestor",
+                "signature": "(self, root: TreeNode[int], nodes: list[TreeNode[int]]) -> TreeNode[int]",
+                "body": "        # TODO: Implement lowest_common_ancestor\n        return root"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_lowest_common_ancestor",
+                "signature": "(self, root_list: list[int | None], node_vals: list[int], expected_val: int)",
+                "parametrize": "root_list, node_vals, expected_val",
+                "test_cases": {
+                    "list": [
+                        "([3,5,1,6,2,0,8,None,None,7,4], [4,7], 2)",
+                        "([3,5,1,6,2,0,8,None,None,7,4], [1], 1)",
+                        "([3,5,1,6,2,0,8,None,None,7,4], [7,6,2,4], 5)",
+                        "([3,5,1,6,2,0,8,None,None,7,4], [5,1], 3)",
+                        "([3,5,1,6,2,0,8,None,None,7,4], [5,4], 5)",
+                        "([3,5,1,6,2,0,8,None,None,7,4], [0,8], 1)",
+                        "([3,5,1,6,2,0,8,None,None,7,4], [6,4,8], 3)",
+                        "([3,5,1,6,2,0,8,None,None,7,4], [3,5,1,6,2,0,8,7,4], 3)",
+                        "([1], [1], 1)",
+                        "([1,2], [2,1], 1)",
+                        "([1,None,2,None,3], [3,2], 2)",
+                        "([4,2,6,1,3,5,7], [1,3], 2)",
+                        "([4,2,6,1,3,5,7], [7,5,6], 6)",
+                        "([4,2,6,1,3,5,7], [1,3,5,7], 4)",
+                        "([-1000000000,1000000000,0], [1000000000,0], -1000000000)",
+                        "([-93,-86,-40,-33,83,-13,14,70,84,93,11,43], [93,-93,84], -93)",
+                        "([-89,61,-19,98,65,-72,97,50,-30,52,-82,1,28,-51,53,23,40,-26,25,64], [-19,25,-26], -89)"
+                    ]
+                },
+                "body": "        result = run_lowest_common_ancestor(Solution, root_list, node_vals)\n        assert_lowest_common_ancestor(result, expected_val)"
+            },
+            {
+                "name": "test_lowest_common_ancestor_near_limits",
+                "signature": "(self, root_list: list[int | None], node_vals: list[int], expected_val: int)",
+                "parametrize": "root_list, node_vals, expected_val",
+                "test_cases": {
+                    "list": [
+                        "([0, *[x for i in range(1, 10000) for x in (None, i)]], [9999, 5000], 5000)",
+                        "([0, *[x for i in range(1, 10000) for x in (None, i)]], [*range(9999, -1, -1)], 0)",
+                        "([0, *[x for i in range(1, 10000) for x in (None, i)]], [9999], 9999)",
+                        "([*range(10000)], [9999, 9998], 311)",
+                        "([*range(10000)], [*range(8191, 10000)], 3)",
+                        "([*range(10000)], [8191, 8192, 4095], 4095)"
+                    ]
+                },
+                "body": "        result = run_lowest_common_ancestor(Solution, root_list, node_vals)\n        assert_lowest_common_ancestor(result, expected_val)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_lowest_common_ancestor, assert_lowest_common_ancestor\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nroot_list: list[int | None] = [3, 5, 1, 6, 2, 0, 8, None, None, 7, 4]\nnode_vals = [4, 7]\nexpected_val = 2",
+    "playground_run": "result = run_lowest_common_ancestor(Solution, root_list, node_vals)\nresult",
+    "playground_assert": "assert_lowest_common_ancestor(result, expected_val)"
+}

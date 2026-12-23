@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1391](https://leetcode.com/problems/check-if-there-is-a-valid-path-in-a-grid/description/)
 

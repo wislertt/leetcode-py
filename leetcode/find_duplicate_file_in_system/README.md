@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String
-**Tags:**
 
 **LeetCode:** [Problem 609](https://leetcode.com/problems/find-duplicate-file-in-system/description/)
 

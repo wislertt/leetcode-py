@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Search, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 436](https://leetcode.com/problems/find-right-interval/description/)
 

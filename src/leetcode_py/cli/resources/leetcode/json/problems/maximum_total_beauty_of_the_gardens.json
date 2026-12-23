@@ -1,0 +1,105 @@
+{
+    "problem_name": "maximum_total_beauty_of_the_gardens",
+    "solution_class_name": "Solution",
+    "problem_number": "2234",
+    "problem_title": "Maximum Total Beauty of the Gardens",
+    "difficulty": "Hard",
+    "topics": "Array, Two Pointers, Binary Search, Greedy, Sorting, Enumeration, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Alice is a caretaker of `n` gardens and she wants to plant flowers to maximize the total beauty of all her gardens.\n\nYou are given a **0-indexed** integer array `flowers` of size `n`, where `flowers[i]` is the number of flowers already planted in the `i`th garden. Flowers that are already planted **cannot** be removed. You are then given another integer `newFlowers`, which is the **maximum** number of flowers that Alice can additionally plant. You are also given the integers `target`, `full`, and `partial`.\n\nA garden is considered **complete** if it has **at least** `target` flowers. The **total beauty** of the gardens is then determined as the **sum** of the following:\n\n- The number of **complete** gardens multiplied by `full`.\n- The **minimum** number of flowers in any of the **incomplete** gardens multiplied by `partial`. If there are no incomplete gardens, then this value will be `0`.\n\nReturn *the **maximum** total beauty that Alice can obtain after planting at most* `newFlowers` *flowers.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: flowers = [1,3,1,1], newFlowers = 7, target = 6, full = 12, partial = 1\nOutput: 14\nExplanation: Alice can plant\n- 2 flowers in the 0th garden\n- 3 flowers in the 1st garden\n- 1 flower in the 2nd garden\n- 1 flower in the 3rd garden\nThe gardens will then be [3,6,2,2]. She planted a total of 2 + 3 + 1 + 1 = 7 flowers.\nThere is 1 garden that is complete.\nThe minimum number of flowers in the incomplete gardens is 2.\nThus, the total beauty is 1 * 12 + 2 * 1 = 12 + 2 = 14.\nNo other way of planting flowers can obtain a total beauty higher than 14.\n```"
+            },
+            {
+                "content": "```\nInput: flowers = [2,4,5,3], newFlowers = 10, target = 5, full = 2, partial = 6\nOutput: 30\nExplanation: Alice can plant\n- 3 flowers in the 0th garden\n- 0 flowers in the 1st garden\n- 0 flowers in the 2nd garden\n- 2 flowers in the 3rd garden\nThe gardens will then be [5,4,5,5]. She planted a total of 3 + 0 + 0 + 2 = 5 flowers.\nThere are 3 gardens that are complete.\nThe minimum number of flowers in the incomplete gardens is 4.\nThus, the total beauty is 3 * 2 + 4 * 6 = 6 + 24 = 30.\nNo other way of planting flowers can obtain a total beauty higher than 30.\nNote that Alice could make all the gardens complete but in this case, she would obtain a lower total beauty.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= flowers.length <= 10<sup>5</sup></code>\n- <code>1 <= flowers[i], target <= 10<sup>5</sup></code>\n- <code>1 <= newFlowers <= 10<sup>10</sup></code>\n- <code>1 <= full, partial <= 10<sup>5</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "maximum_beauty",
+    "helpers_run_signature": "(solution_class: type, flowers: list[int], new_flowers: int, target: int, full: int, partial: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.maximum_beauty(flowers, new_flowers, target, full, partial)",
+    "helpers_assert_name": "maximum_beauty",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_maximum_beauty, run_maximum_beauty\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumTotalBeautyOfTheGardens",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "maximum_beauty",
+                "signature": "(self, flowers: list[int], new_flowers: int, target: int, full: int, partial: int) -> int",
+                "body": "        # TODO: Implement maximum_beauty\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_maximum_beauty",
+                "signature": "(self, flowers: list[int], new_flowers: int, target: int, full: int, partial: int, expected: int)",
+                "parametrize": "flowers, new_flowers, target, full, partial, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 3, 1, 1], 7, 6, 12, 1, 14)",
+                        "([2, 4, 5, 3], 10, 5, 2, 6, 30)",
+                        "([1], 1, 1, 5, 7, 5)",
+                        "([1], 1, 2, 5, 7, 7)",
+                        "([1], 3, 10, 100, 2, 8)",
+                        "([5, 5, 5], 1, 5, 4, 9, 12)",
+                        "([8, 9, 10], 100, 3, 7, 100000, 21)",
+                        "([1, 1, 1, 1], 4, 2, 10, 1, 40)",
+                        "([1, 2, 3, 4, 5], 5, 6, 3, 3, 12)",
+                        "([20, 1, 15, 17, 18, 19], 14, 20, 2, 9, 137)",
+                        "([1, 1, 1], 10000000000, 100000, 100000, 100000, 10000100000)",
+                        "([21, 21, 20, 4, 17], 78, 29, 49, 3, 280)",
+                        "([16, 7, 24, 15, 2, 2, 5, 12], 31, 30, 32, 8, 112)",
+                        "([2, 29, 24, 6, 14], 39, 21, 12, 8, 200)",
+                        "([12, 30, 14, 24, 1, 1, 7, 23], 54, 19, 12, 4, 136)"
+                    ]
+                },
+                "body": "        result = run_maximum_beauty(Solution, flowers, new_flowers, target, full, partial)\n        assert_maximum_beauty(result, expected)"
+            },
+            {
+                "name": "test_maximum_beauty_near_limits",
+                "test_decorator": "",
+                "signature": "(self, flowers: list[int], new_flowers: int, target: int, full: int, partial: int, expected: int)",
+                "parametrize": "flowers, new_flowers, target, full, partial, expected",
+                "test_cases": {
+                    "list": [
+                        "([1] * 100_000, 10_000_000_000, 100_000, 100_000, 100_000, 19_999_800_000)",
+                        "([1] * 100_000, 10_000_000_000, 100_000, 1, 100_000, 9_999_999_999)",
+                        "([100000] * 100_000, 1, 100_000, 100_000, 100_000, 10_000_000_000)",
+                        "([1] * 100_000, 100_000, 100_000, 100_000, 1, 100_001)"
+                    ]
+                },
+                "body": "        result = run_maximum_beauty(Solution, flowers, new_flowers, target, full, partial)\n        assert_maximum_beauty(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_maximum_beauty, assert_maximum_beauty\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nflowers = [1, 3, 1, 1]\nnew_flowers = 7\ntarget = 6\nfull = 12\npartial = 1\nexpected = 14",
+    "playground_run": "result = run_maximum_beauty(Solution, flowers, new_flowers, target, full, partial)\nresult",
+    "playground_assert": "assert_maximum_beauty(result, expected)"
+}

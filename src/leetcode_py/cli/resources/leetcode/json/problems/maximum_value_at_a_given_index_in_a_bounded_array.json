@@ -1,0 +1,91 @@
+{
+    "problem_name": "maximum_value_at_a_given_index_in_a_bounded_array",
+    "solution_class_name": "Solution",
+    "problem_number": "1802",
+    "problem_title": "Maximum Value at a Given Index in a Bounded Array",
+    "difficulty": "Medium",
+    "topics": "Math, Binary Search, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given three positive integers: `n`, `index`, and `maxSum`. You want to construct an array `nums` (**0-indexed**) that satisfies the following conditions:\n\n- `nums.length == n`\n- `nums[i]` is a **positive** integer where `0 <= i < n`.\n- `abs(nums[i] - nums[i+1]) <= 1` where `0 <= i < n-1`.\n- The sum of all the elements of `nums` does not exceed `maxSum`.\n- `nums[index]` is **maximized**.\n\nReturn `nums[index]` *of the constructed array*.\n\nNote that `abs(x)` equals `x` if `x >= 0`, and `-x` otherwise.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: n = 4, index = 2, maxSum = 6\nOutput: 2\nExplanation: nums = [1,2,2,1] is one array that satisfies all the conditions.\nThere are no arrays that satisfy all the conditions and have nums[2] == 3, so 2 is the maximum nums[2].\n```"
+            },
+            {
+                "content": "```\nInput: n = 6, index = 1, maxSum = 10\nOutput: 3\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n <= maxSum <= 10^9`\n- `0 <= index < n`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_value",
+    "helpers_run_signature": "(solution_class: type, n: int, index: int, max_sum: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_value(n, index, max_sum)",
+    "helpers_assert_name": "max_value",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_value, run_max_value\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumValueAtAGivenIndexInABoundedArray",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_value",
+                "signature": "(self, n: int, index: int, max_sum: int) -> int",
+                "body": "        # TODO: Implement max_value\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_value",
+                "signature": "(self, n: int, index: int, max_sum: int, expected: int)",
+                "parametrize": "n, index, max_sum, expected",
+                "test_cases": {
+                    "list": [
+                        "(4, 2, 6, 2)",
+                        "(6, 1, 10, 3)",
+                        "(1, 0, 1, 1)",
+                        "(1, 0, 24, 24)",
+                        "(3, 2, 18, 7)",
+                        "(5, 0, 5, 1)",
+                        "(5, 2, 9, 3)",
+                        "(5, 2, 8, 2)",
+                        "(8, 7, 14, 4)",
+                        "(9, 4, 90, 12)",
+                        "(8, 3, 100, 14)",
+                        "(1, 0, 1000000000, 1000000000)",
+                        "(1000000000, 0, 1000000000, 1)",
+                        "(2, 1, 1000000000, 500000000)",
+                        "(3, 1, 1000000000, 333333334)",
+                        "(1000000000, 500000000, 1000000000, 1)"
+                    ]
+                },
+                "body": "        result = run_max_value(Solution, n, index, max_sum)\n        assert_max_value(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_value, assert_max_value\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 4\nindex = 2\nmax_sum = 6\nexpected = 2",
+    "playground_run": "result = run_max_value(Solution, n, index, max_sum)\nresult",
+    "playground_assert": "assert_max_value(result, expected)"
+}

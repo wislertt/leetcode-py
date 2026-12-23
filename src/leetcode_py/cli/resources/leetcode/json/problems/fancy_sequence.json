@@ -1,0 +1,112 @@
+{
+    "problem_name": "fancy_sequence",
+    "solution_class_name": "Fancy",
+    "problem_number": "1622",
+    "problem_title": "Fancy Sequence",
+    "difficulty": "Hard",
+    "topics": "Math, Design, Segment Tree, Number Theory, Fermat's Little Theorem",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Write an API that generates fancy sequences using the `append`, `addAll`, and `multAll` operations.\n\nImplement the `Fancy` class:\n\n- `Fancy()` Initializes the object with an empty sequence.\n- `void append(val)` Appends an integer `val` to the end of the sequence.\n- `void addAll(inc)` Increments all existing values in the sequence by an integer `inc`.\n- `void multAll(m)` Multiplies all existing values in the sequence by an integer `m`.\n- `int getIndex(idx)` Gets the current value at index `idx` (0-indexed) of the sequence **modulo** 10<sup>9</sup> + 7. If the index is greater or equal than the length of the sequence, return `-1`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput\n[\"Fancy\", \"append\", \"addAll\", \"append\", \"multAll\", \"getIndex\", \"addAll\", \"append\", \"multAll\", \"getIndex\", \"getIndex\", \"getIndex\"]\n[[], [2], [3], [7], [2], [0], [3], [10], [2], [0], [1], [2]]\nOutput\n[null, null, null, null, null, 10, null, null, null, 26, 34, 20]\n\nExplanation\nFancy fancy = new Fancy();\nfancy.append(2);   // fancy sequence: [2]\nfancy.addAll(3);   // fancy sequence: [2+3] -> [5]\nfancy.append(7);   // fancy sequence: [5, 7]\nfancy.multAll(2);  // fancy sequence: [5*2, 7*2] -> [10, 14]\nfancy.getIndex(0); // return 10\nfancy.addAll(3);   // fancy sequence: [10+3, 14+3] -> [13, 17]\nfancy.append(10);  // fancy sequence: [13, 17, 10]\nfancy.multAll(2);  // fancy sequence: [13*2, 17*2, 10*2] -> [26, 34, 20]\nfancy.getIndex(0); // return 26\nfancy.getIndex(1); // return 34\nfancy.getIndex(2); // return 20\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= val, inc, m <= 100`\n- <code>0 <= idx <= 10<sup>5</sup></code>\n- At most 10<sup>5</sup> calls total will be made to `append`, `addAll`, `multAll`, and `getIndex`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "fancy",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[int]])",
+    "helpers_run_body": "    fancy = None\n    results: list[int | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'Fancy':\n            fancy = solution_class()\n            results.append(None)\n        elif op == 'append' and fancy is not None:\n            fancy.append(args[0])\n            results.append(None)\n        elif op == 'add_all' and fancy is not None:\n            fancy.add_all(args[0])\n            results.append(None)\n        elif op == 'mult_all' and fancy is not None:\n            fancy.mult_all(args[0])\n            results.append(None)\n        elif op == 'get_index' and fancy is not None:\n            results.append(fancy.get_index(args[0]))\n    return results, fancy",
+    "helpers_assert_name": "fancy",
+    "helpers_assert_signature": "(result: list[int | None], expected: list[int | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_fancy, run_fancy\nfrom .solution import Fancy",
+    "test_content": "",
+    "test_class_name": "FancySequence",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self) -> None",
+                "body": "        # TODO: Implement __init__\n        pass"
+            },
+            {
+                "name": "append",
+                "signature": "(self, val: int) -> None",
+                "body": "        # TODO: Implement append\n        pass"
+            },
+            {
+                "name": "add_all",
+                "signature": "(self, inc: int) -> None",
+                "body": "        # TODO: Implement add_all\n        pass"
+            },
+            {
+                "name": "mult_all",
+                "signature": "(self, m: int) -> None",
+                "body": "        # TODO: Implement mult_all\n        pass"
+            },
+            {
+                "name": "get_index",
+                "signature": "(self, idx: int) -> int",
+                "body": "        # TODO: Implement get_index\n        return -1"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_fancy_sequence",
+                "signature": "(self, operations: list[str], inputs: list[list[int]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['Fancy', 'append', 'add_all', 'append', 'mult_all', 'get_index', 'add_all', 'append', 'mult_all', 'get_index', 'get_index', 'get_index'], [[], [2], [3], [7], [2], [0], [3], [10], [2], [0], [1], [2]], [None, None, None, None, None, 10, None, None, None, 26, 34, 20])",
+                        "(['Fancy', 'get_index'], [[], [0]], [None, -1])",
+                        "(['Fancy', 'add_all', 'mult_all', 'get_index'], [[], [5], [7], [0]], [None, None, None, -1])",
+                        "(['Fancy', 'add_all', 'mult_all', 'append', 'get_index'], [[], [100], [100], [1], [0]], [None, None, None, None, 1])",
+                        "(['Fancy', 'append', 'get_index', 'get_index', 'get_index'], [[], [100], [0], [1], [100000]], [None, None, 100, -1, -1])",
+                        "(['Fancy', 'append', 'mult_all', 'add_all', 'get_index'], [[], [5], [1], [1], [0]], [None, None, None, None, 6])",
+                        "(['Fancy', 'append', 'mult_all', 'mult_all', 'mult_all', 'mult_all', 'mult_all', 'get_index'], [[], [100], [100], [100], [100], [100], [100], [0]], [None, None, None, None, None, None, None, 999993007])",
+                        "(['Fancy', 'append', 'mult_all', 'append', 'mult_all', 'append', 'get_index', 'get_index', 'get_index'], [[], [1], [2], [1], [3], [1], [0], [1], [2]], [None, None, None, None, None, None, 6, 3, 1])",
+                        "(['Fancy', 'append', 'append', 'add_all', 'append', 'get_index', 'get_index', 'get_index', 'get_index'], [[], [3], [3], [4], [3], [0], [1], [2], [3]], [None, None, None, None, None, 7, 7, 3, -1])",
+                        "(['Fancy', 'append', 'append', 'append', 'mult_all', 'add_all', 'get_index', 'get_index', 'get_index'], [[], [1], [2], [3], [10], [1], [2], [1], [0]], [None, None, None, None, None, None, 31, 21, 11])",
+                        "(['Fancy', 'mult_all', 'add_all', 'append', 'append', 'append', 'append', 'add_all', 'get_index', 'get_index', 'append', 'add_all', 'append', 'get_index'], [[], [57], [77], [63], [92], [38], [77], [10], [4], [4], [94], [45], [39], [0]], [None, None, None, None, None, None, None, None, -1, -1, None, None, None, 118])",
+                        "(['Fancy', 'get_index', 'mult_all', 'append', 'get_index', 'mult_all', 'append', 'add_all', 'append', 'append', 'append', 'append', 'append', 'append', 'get_index', 'append', 'add_all', 'get_index', 'append', 'get_index'], [[], [0], [85], [37], [6], [85], [49], [42], [74], [90], [93], [13], [96], [15], [0], [57], [80], [2], [90], [0]], [None, -1, None, None, -1, None, None, None, None, None, None, None, None, None, 3187, None, None, 154, None, 3267])",
+                        "(['Fancy', 'get_index', 'append', 'get_index', 'append', 'append', 'append', 'get_index', 'mult_all', 'append', 'append', 'add_all', 'append', 'append', 'add_all', 'append', 'add_all', 'add_all', 'mult_all', 'mult_all', 'append', 'get_index', 'add_all', 'get_index', 'append', 'get_index'], [[], [3], [48], [6], [85], [42], [17], [2], [65], [44], [34], [70], [40], [53], [95], [45], [32], [76], [36], [73], [60], [3], [94], [6], [42], [0]], [None, -1, None, -1, None, None, None, 42, None, None, None, None, None, None, None, None, None, None, None, None, None, 3621384, None, 638698, None, 8916898])"
+                    ]
+                },
+                "body": "        result, _ = run_fancy(Fancy, operations, inputs)\n        assert_fancy(result, expected)"
+            },
+            {
+                "name": "test_fancy_sequence_near_limits",
+                "test_decorator": "",
+                "signature": "(self, operations: list[str], inputs: list[list[int]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['Fancy', 'append'] + ['mult_all'] * 99998 + ['get_index'], [[], [1]] + [[100]] * 99998 + [[0]], [None] * 100000 + [pow(100, 99998, 10**9 + 7)])",
+                        "(['Fancy'] + ['append'] * 50000 + ['add_all'] * 49999 + ['get_index'], [[]] + [[1]] * 50000 + [[100]] * 49999 + [[49999]], [None] * 100000 + [1 + 100 * 49999])"
+                    ]
+                },
+                "body": "        result, _ = run_fancy(Fancy, operations, inputs)\n        assert_fancy(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_fancy, assert_fancy\nfrom solution import Fancy",
+    "playground_setup": "# Example test case\noperations = ['Fancy', 'append', 'add_all', 'append', 'mult_all', 'get_index', 'add_all', 'append', 'mult_all', 'get_index', 'get_index', 'get_index']\ninputs = [[], [2], [3], [7], [2], [0], [3], [10], [2], [0], [1], [2]]\nexpected = [None, None, None, None, None, 10, None, None, None, 26, 34, 20]",
+    "playground_run": "result, fancy = run_fancy(Fancy, operations, inputs)\nprint(result)\nfancy",
+    "playground_assert": "assert_fancy(result, expected)"
+}

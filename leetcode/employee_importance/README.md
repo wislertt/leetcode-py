@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Tree, Depth-First Search, Breadth-First Search
-**Tags:**
 
 **LeetCode:** [Problem 690](https://leetcode.com/problems/employee-importance/description/)
 

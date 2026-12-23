@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 831](https://leetcode.com/problems/masking-personal-information/description/)
 

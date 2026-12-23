@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, String, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 318](https://leetcode.com/problems/maximum-product-of-word-lengths/description/)
 

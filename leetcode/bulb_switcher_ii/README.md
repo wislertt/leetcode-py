@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Bit Manipulation, Depth-First Search, Breadth-First Search
-**Tags:**
 
 **LeetCode:** [Problem 672](https://leetcode.com/problems/bulb-switcher-ii/description/)
 

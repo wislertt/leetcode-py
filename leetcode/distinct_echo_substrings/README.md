@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Trie, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree
-**Tags:**
 
 **LeetCode:** [Problem 1316](https://leetcode.com/problems/distinct-echo-substrings/description/)
 

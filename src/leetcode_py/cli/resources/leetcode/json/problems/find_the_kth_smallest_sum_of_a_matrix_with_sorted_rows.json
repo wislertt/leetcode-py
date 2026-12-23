@@ -1,0 +1,110 @@
+{
+    "problem_name": "find_the_kth_smallest_sum_of_a_matrix_with_sorted_rows",
+    "solution_class_name": "Solution",
+    "problem_number": "1439",
+    "problem_title": "Find the Kth Smallest Sum of a Matrix With Sorted Rows",
+    "difficulty": "Hard",
+    "topics": "Array, Binary Search, Heap (Priority Queue), Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an `m x n` matrix `mat` that has its rows sorted in non-decreasing order and an integer `k`.\n\nYou are allowed to choose **exactly one element** from each row to form an array.\n\nReturn *the* `k`th *smallest array sum among all possible arrays*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: mat = [[1,3,11],[2,4,6]], k = 5\nOutput: 7\nExplanation: Choosing one element from each row, the first k smallest sum are:\n[1,2], [1,4], [3,2], [3,4], [1,6]. Where the 5th sum is 7.\n```"
+            },
+            {
+                "content": "```\nInput: mat = [[1,3,11],[2,4,6]], k = 9\nOutput: 17\n```"
+            },
+            {
+                "content": "```\nInput: mat = [[1,10,10],[1,4,5],[2,3,6]], k = 7\nOutput: 9\nExplanation: Choosing one element from each row, the first k smallest sum are:\n[1,1,2], [1,1,3], [1,4,2], [1,4,3], [1,1,6], [1,5,2], [1,5,3]. Where the 7th sum is 9.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `m == mat.length`\n- `n == mat[i].length`\n- `1 <= m, n <= 40`\n- `1 <= mat[i][j] <= 5000`\n- <code>1 <= k <= min(200, n<sup>m</sup>)</code>\n- `mat[i]` is a non-decreasing array.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "kth_smallest",
+    "helpers_run_signature": "(solution_class: type, mat: list[list[int]], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.kth_smallest(mat, k)",
+    "helpers_assert_name": "kth_smallest",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_kth_smallest, run_kth_smallest\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindTheKthSmallestSumOfAMatrixWithSortedRows",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "kth_smallest",
+                "signature": "(self, mat: list[list[int]], k: int) -> int",
+                "body": "        # TODO: Implement kth_smallest\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_kth_smallest",
+                "signature": "(self, mat: list[list[int]], k: int, expected: int)",
+                "parametrize": "mat, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 3, 11], [2, 4, 6]], 5, 7)",
+                        "([[1, 3, 11], [2, 4, 6]], 9, 17)",
+                        "([[1, 10, 10], [1, 4, 5], [2, 3, 6]], 7, 9)",
+                        "([[1]], 1, 1)",
+                        "([[5000]], 1, 5000)",
+                        "([[1, 2, 3, 4, 5]], 4, 4)",
+                        "([[3], [4], [5]], 1, 12)",
+                        "([[2, 2, 2], [2, 2, 2]], 6, 4)",
+                        "([[1, 1, 10], [2, 2, 9]], 5, 10)",
+                        "([[1, 5000], [1, 5000], [1, 5000]], 8, 15000)",
+                        "([[17, 28], [5, 24]], 2, 33)",
+                        "([[23, 24, 26], [12, 23, 28], [17, 27, 28]], 17, 74)",
+                        "([[3, 15, 16, 29, 29], [1, 2, 27, 28, 30], [4, 4, 11, 22, 29]], 40, 40)",
+                        "([[11, 12, 25, 28], [5, 5, 12, 16], [1, 3, 19, 22], [6, 15, 25, 26]], 181, 67)",
+                        "([[2, 17, 23], [1, 18, 23], [2, 22, 29], [14, 25, 29], [3, 24, 29]], 156, 96)",
+                        "([[12, 18], [5, 16], [5, 21], [1, 18], [8, 29], [19, 22]], 39, 91)"
+                    ]
+                },
+                "body": "        result = run_kth_smallest(Solution, mat, k)\n        assert_kth_smallest(result, expected)"
+            },
+            {
+                "name": "test_kth_smallest_near_limits",
+                "signature": "(self, mat: list[list[int]], k: int, expected: int)",
+                "parametrize": "mat, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1] * 40 for _ in range(40)], 200, 40)",
+                        "([[5000] * 40 for _ in range(40)], 200, 200000)",
+                        "([list(range(1, 41)) for _ in range(40)], 200, 42)",
+                        "([list(range(4961, 5001)) for _ in range(40)], 1, 198440)",
+                        "([[1] + [5000] * 39 for _ in range(40)], 200, 5039)"
+                    ]
+                },
+                "body": "        result = run_kth_smallest(Solution, mat, k)\n        assert_kth_smallest(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_kth_smallest, assert_kth_smallest\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nmat = [[1, 3, 11], [2, 4, 6]]\nk = 5\nexpected = 7",
+    "playground_run": "result = run_kth_smallest(Solution, mat, k)\nresult",
+    "playground_assert": "assert_kth_smallest(result, expected)"
+}

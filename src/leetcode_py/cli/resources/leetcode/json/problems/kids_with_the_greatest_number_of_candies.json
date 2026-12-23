@@ -1,0 +1,91 @@
+{
+    "problem_name": "kids_with_the_greatest_number_of_candies",
+    "solution_class_name": "Solution",
+    "problem_number": "1431",
+    "problem_title": "Kids With the Greatest Number of Candies",
+    "difficulty": "Easy",
+    "topics": "Array",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There are `n` kids with candies. You are given an integer array `candies`, where each `candies[i]` represents the number of candies the i<sup>th</sup> kid has, and an integer `extraCandies`, denoting the number of extra candies that you have.\n\nReturn a boolean array `result` of length `n`, where `result[i]` is `true` if, after giving the i<sup>th</sup> kid all the `extraCandies`, they will have the **greatest** number of candies among all the kids, or `false` otherwise.\n\nNote that **multiple** kids can have the **greatest** number of candies.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: candies = [2,3,5,1,3], extraCandies = 3\nOutput: [true,true,true,false,true]\nExplanation: If you give all extraCandies to:\n- Kid 1, they will have 2 + 3 = 5 candies, which is the greatest among the kids.\n- Kid 2, they will have 3 + 3 = 6 candies, which is the greatest among the kids.\n- Kid 3, they will have 5 + 3 = 8 candies, which is the greatest among the kids.\n- Kid 4, they will have 1 + 3 = 4 candies, which is not the greatest among the kids.\n- Kid 5, they will have 3 + 3 = 6 candies, which is the greatest among the kids.\n```"
+            },
+            {
+                "content": "```\nInput: candies = [4,2,1,1,2], extraCandies = 1\nOutput: [true,false,false,false,false]\nExplanation: There is only 1 extra candy.\nKid 1 will always have the greatest number of candies, even if a different kid is given the extra candy.\n```"
+            },
+            {
+                "content": "```\nInput: candies = [12,1,12], extraCandies = 10\nOutput: [true,false,true]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == candies.length`\n- `2 <= n <= 100`\n- `1 <= candies[i] <= 100`\n- `1 <= extraCandies <= 50`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "kids_with_candies",
+    "helpers_run_signature": "(solution_class: type, candies: list[int], extra_candies: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.kids_with_candies(candies, extra_candies)",
+    "helpers_assert_name": "kids_with_candies",
+    "helpers_assert_signature": "(result: list[bool], expected: list[bool]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_kids_with_candies, run_kids_with_candies\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "KidsWithTheGreatestNumberOfCandies",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "kids_with_candies",
+                "signature": "(self, candies: list[int], extra_candies: int) -> list[bool]",
+                "body": "        # TODO: Implement kids_with_candies\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_kids_with_candies",
+                "signature": "(self, candies: list[int], extra_candies: int, expected: list[bool])",
+                "parametrize": "candies, extra_candies, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 3, 5, 1, 3], 3, [True, True, True, False, True])",
+                        "([4, 2, 1, 1, 2], 1, [True, False, False, False, False])",
+                        "([12, 1, 12], 10, [True, False, True])",
+                        "([1, 1], 1, [True, True])",
+                        "([1, 100], 1, [False, True])",
+                        "([100, 1], 50, [True, False])",
+                        "([7, 7, 7, 7], 2, [True, True, True, True])",
+                        "([1, 2, 3, 4, 5], 2, [False, False, True, True, True])",
+                        "([9, 8, 7, 6], 1, [True, True, False, False])",
+                        "([50, 100, 49], 50, [True, True, False])",
+                        "([68, 22, 43, 63, 83, 81], 15, [True, False, False, False, True, True])",
+                        "([80, 62, 1, 20, 51, 78, 74, 28, 17, 61], 2, [True, False, False, False, False, True, False, False, False, False])",
+                        "([30, 54, 5, 54, 52, 38, 54, 27, 33, 7, 21, 73, 5, 54, 26], 35, [False, True, False, True, True, True, True, False, False, False, False, True, False, True, False])"
+                    ]
+                },
+                "body": "        result = run_kids_with_candies(Solution, candies, extra_candies)\n        assert_kids_with_candies(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_kids_with_candies, assert_kids_with_candies\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ncandies = [2, 3, 5, 1, 3]\nextra_candies = 3\nexpected = [True, True, True, False, True]",
+    "playground_run": "result = run_kids_with_candies(Solution, candies, extra_candies)\nresult",
+    "playground_assert": "assert_kids_with_candies(result, expected)"
+}

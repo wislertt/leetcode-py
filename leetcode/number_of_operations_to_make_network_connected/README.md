@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory
-**Tags:**
 
 **LeetCode:** [Problem 1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/description/)
 

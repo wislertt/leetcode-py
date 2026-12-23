@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1389](https://leetcode.com/problems/create-target-array-in-the-given-order/description/)
 

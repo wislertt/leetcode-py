@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Math, Geometry, Sorting, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1030](https://leetcode.com/problems/matrix-cells-in-distance-order/description/)
 

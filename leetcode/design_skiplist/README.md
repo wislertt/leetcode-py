@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Linked List, Design
-**Tags:**
 
 **LeetCode:** [Problem 1206](https://leetcode.com/problems/design-skiplist/description/)
 

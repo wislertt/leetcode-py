@@ -1,0 +1,114 @@
+{
+    "problem_name": "find_good_days_to_rob_the_bank",
+    "solution_class_name": "Solution",
+    "problem_number": "2100",
+    "problem_title": "Find Good Days to Rob the Bank",
+    "difficulty": "Medium",
+    "topics": "Array, Dynamic Programming, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You and a gang of thieves are planning on robbing a bank. You are given a **0-indexed** integer array `security`, where `security[i]` is the number of guards on duty on the i<sup>th</sup> day. The days are numbered starting from `0`. You are also given an integer `time`.\n\nThe i<sup>th</sup> day is a good day to rob the bank if:\n\n- There are at least `time` days before and after the i<sup>th</sup> day,\n- The number of guards at the bank for the `time` days **before** `i` are **non-increasing**, and\n- The number of guards at the bank for the `time` days **after** `i` are **non-decreasing**.\n\nMore formally, this means day `i` is a good day to rob the bank if and only if `security[i - time] >= security[i - time + 1] >= ... >= security[i] <= ... <= security[i + time - 1] <= security[i + time]`.\n\nReturn *a list of **all** days **(0-indexed)** that are good days to rob the bank*. *The order that the days are returned in does **not** matter.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: security = [5,3,3,3,5,6,2], time = 2\nOutput: [2,3]\nExplanation:\nOn day 2, we have security[0] >= security[1] >= security[2] <= security[3] <= security[4].\nOn day 3, we have security[1] >= security[2] >= security[3] <= security[4] <= security[5].\nNo other days satisfy this condition, so days 2 and 3 are the only good days to rob the bank.\n```"
+            },
+            {
+                "content": "```\nInput: security = [1,1,1,1,1], time = 0\nOutput: [0,1,2,3,4]\nExplanation:\nSince time equals 0, every day is a good day to rob the bank, so return every day.\n```"
+            },
+            {
+                "content": "```\nInput: security = [1,2,3,4,5,6], time = 2\nOutput: []\nExplanation:\nNo day has 2 days before it that have a non-increasing number of guards.\nThus, no day is a good day to rob the bank, so return an empty list.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= security.length <= 10<sup>5</sup></code>\n- <code>0 <= security[i], time <= 10<sup>5</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "good_days_to_rob_bank",
+    "helpers_run_signature": "(solution_class: type, security: list[int], time: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.good_days_to_rob_bank(security, time)",
+    "helpers_assert_name": "good_days_to_rob_bank",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert sorted(result) == sorted(expected)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_good_days_to_rob_bank, run_good_days_to_rob_bank\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindGoodDaysToRobTheBank",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "good_days_to_rob_bank",
+                "signature": "(self, security: list[int], time: int) -> list[int]",
+                "body": "        # TODO: Implement good_days_to_rob_bank\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_good_days_to_rob_bank",
+                "signature": "(self, security: list[int], time: int, expected: list[int])",
+                "parametrize": "security, time, expected",
+                "test_cases": {
+                    "list": [
+                        "([5, 3, 3, 3, 5, 6, 2], 2, [2, 3])",
+                        "([1, 1, 1, 1, 1], 0, [0, 1, 2, 3, 4])",
+                        "([1, 2, 3, 4, 5, 6], 2, [])",
+                        "([1], 0, [0])",
+                        "([1], 1, [])",
+                        "([0], 100000, [])",
+                        "([3, 2, 1, 2, 3], 2, [2])",
+                        "([3, 2, 1, 2, 3], 3, [])",
+                        "([1, 2, 3, 4, 5], 0, [0, 1, 2, 3, 4])",
+                        "([6, 5, 4, 3, 2, 1], 1, [])",
+                        "([1, 2, 3, 4, 5, 6], 1, [])",
+                        "([4, 4, 4, 4, 4], 2, [2])",
+                        "([2, 1, 2, 1, 2, 1, 2], 1, [1, 3, 5])",
+                        "([100000, 0, 100000], 1, [1])",
+                        "([9, 8, 7, 7, 7, 8, 9, 6, 5, 5, 6, 7], 2, [2, 3, 4, 8, 9])",
+                        "([3, 0, 3, 0, 4, 3, 2, 0, 0, 1], 1, [1, 3, 7, 8])",
+                        "([3, 2, 0, 2, 0, 3, 3, 2, 2, 0, 2, 3], 2, [9])",
+                        "([4, 3, 3, 3, 2, 2, 4, 3, 1, 3], 2, [4])",
+                        "([3, 0, 3, 1, 4, 1, 4, 3, 2, 3], 2, [])",
+                        "([2, 1, 4, 3, 3, 1, 1, 0, 2, 4, 0], 1, [1, 3, 5, 7])"
+                    ]
+                },
+                "body": "        result = run_good_days_to_rob_bank(Solution, security, time)\n        assert_good_days_to_rob_bank(result, expected)"
+            },
+            {
+                "name": "test_good_days_to_rob_bank_near_limits",
+                "test_decorator": "",
+                "signature": "(self, security: list[int], time: int, expected: list[int])",
+                "parametrize": "security, time, expected",
+                "test_cases": {
+                    "list": [
+                        "([100000] * 100000, 100, list(range(100, 99900)))",
+                        "([100000] * 100000, 49999, [49999, 50000])",
+                        "(list(range(100000)), 0, list(range(100000)))",
+                        "(list(range(100000)), 100000, [])",
+                        "([abs(i - 50000) for i in range(100000)], 49999, [50000])"
+                    ]
+                },
+                "body": "        result = run_good_days_to_rob_bank(Solution, security, time)\n        assert_good_days_to_rob_bank(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_good_days_to_rob_bank, assert_good_days_to_rob_bank\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nsecurity = [5, 3, 3, 3, 5, 6, 2]\ntime = 2\nexpected = [2, 3]",
+    "playground_run": "result = run_good_days_to_rob_bank(Solution, security, time)\nresult",
+    "playground_assert": "assert_good_days_to_rob_bank(result, expected)"
+}

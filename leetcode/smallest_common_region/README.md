@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String, Tree, Depth-First Search, Breadth-First Search, Binary Lifting, Lowest Common Ancestor
-**Tags:**
 
 **LeetCode:** [Problem 1257](https://leetcode.com/problems/smallest-common-region/description/)
 

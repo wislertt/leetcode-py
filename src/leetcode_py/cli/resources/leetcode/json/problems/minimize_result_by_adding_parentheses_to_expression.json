@@ -1,0 +1,97 @@
+{
+    "problem_name": "minimize_result_by_adding_parentheses_to_expression",
+    "solution_class_name": "Solution",
+    "problem_number": "2232",
+    "problem_title": "Minimize Result by Adding Parentheses to Expression",
+    "difficulty": "Medium",
+    "topics": "String, Enumeration",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** string `expression` of the form `\"num1+num2\"` where `num1` and `num2` represent positive integers.\n\nAdd a pair of parentheses to `expression` such that after the addition of parentheses, `expression` is a **valid** mathematical expression and evaluates to the **smallest** possible value. The left parenthesis **must** be added to the left of `'+'` and the right parenthesis **must** be added to the right of `'+'`.\n\nReturn `expression` *after adding a pair of parentheses such that* `expression` *evaluates to the **smallest** possible value.* If there are multiple answers that yield the same result, return any of them.\n\nThe input has been generated such that the original value of `expression`, and the value of `expression` after adding any pair of parentheses that meets the requirements fits within a signed 32-bit integer.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: expression = \"247+38\"\nOutput: \"2(47+38)\"\nExplanation: The expression evaluates to 2 * (47 + 38) = 2 * 85 = 170.\nNote that \"2(4)7+38\" is invalid because the right parenthesis must be to the right of the '+'.\nIt can be shown that 170 is the smallest possible value.\n```"
+            },
+            {
+                "content": "```\nInput: expression = \"12+34\"\nOutput: \"1(2+3)4\"\nExplanation: The expression evaluates to 1 * (2 + 3) * 4 = 1 * 5 * 4 = 20.\n```"
+            },
+            {
+                "content": "```\nInput: expression = \"999+999\"\nOutput: \"(999+999)\"\nExplanation: The expression evaluates to 999 + 999 = 1998.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `3 <= expression.length <= 10`\n- `expression` consists of digits from `'1'` to `'9'` and `'+'`.\n- `expression` starts and ends with digits.\n- `expression` contains exactly one `'+'`.\n- The original value of `expression`, and the value of `expression` after adding any pair of parentheses that meets the requirements fits within a signed 32-bit integer.",
+    "readme_additional": "",
+    "helpers_imports": "import re",
+    "helpers_content": "def evaluate(parenthesized: str) -> int:\n    match = re.fullmatch(r\"(\\d*)\\((\\d+)\\+(\\d+)\\)(\\d*)\", parenthesized, flags=re.ASCII)\n    assert match is not None\n    before, left, right, after = match.groups()\n    return int(before or 1) * (int(left) + int(right)) * int(after or 1)",
+    "helpers_run_name": "minimize_result",
+    "helpers_run_signature": "(solution_class: type, expression: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimize_result(expression)",
+    "helpers_assert_name": "minimize_result",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result.replace(\"(\", \"\").replace(\")\", \"\") == expected.replace(\"(\", \"\").replace(\")\", \"\")\n    assert evaluate(result) == evaluate(expected)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimize_result, run_minimize_result\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimizeResultByAddingParenthesesToExpression",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimize_result",
+                "signature": "(self, expression: str) -> str",
+                "body": "        # TODO: Implement minimize_result\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimize_result",
+                "signature": "(self, expression: str, expected: str)",
+                "parametrize": "expression, expected",
+                "test_cases": {
+                    "list": [
+                        "('247+38', '2(47+38)')",
+                        "('12+34', '1(2+3)4')",
+                        "('999+999', '(999+999)')",
+                        "('1+1', '(1+1)')",
+                        "('9+9', '(9+9)')",
+                        "('1+9999', '(1+999)9')",
+                        "('9999+1', '9(999+1)')",
+                        "('11111+1111', '1(1111+111)1')",
+                        "('99999999+9', '9(9999999+9)')",
+                        "('9+99999999', '(9+9999999)9')",
+                        "('99999+9999', '(99999+9999)')",
+                        "('123456+789', '1(23456+789)')",
+                        "('9+5', '(9+5)')",
+                        "('7885+624', '(7885+624)')",
+                        "('74+7', '7(4+7)')",
+                        "('616+97671', '(616+9767)1')",
+                        "('778726+534', '7(78726+534)')",
+                        "('7+34', '(7+3)4')",
+                        "('2648+4', '2(648+4)')"
+                    ]
+                },
+                "body": "        result = run_minimize_result(Solution, expression)\n        assert_minimize_result(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimize_result, assert_minimize_result\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nexpression = '247+38'\nexpected = '2(47+38)'",
+    "playground_run": "result = run_minimize_result(Solution, expression)\nresult",
+    "playground_assert": "assert_minimize_result(result, expected)"
+}

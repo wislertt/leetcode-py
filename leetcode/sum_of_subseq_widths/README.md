@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 891](https://leetcode.com/problems/sum-of-subseq-widths/description/)
 

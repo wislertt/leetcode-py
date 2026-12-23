@@ -1,0 +1,102 @@
+{
+    "problem_name": "abbreviating_the_product_of_a_range",
+    "solution_class_name": "Solution",
+    "problem_number": "2117",
+    "problem_title": "Abbreviating the Product of a Range",
+    "difficulty": "Hard",
+    "topics": "Math, Number Theory",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given two positive integers `left` and `right` with `left <= right`. Calculate the **product** of all integers in the **inclusive** range `[left, right]`.\n\nSince the product may be very large, you will **abbreviate** it following these steps:\n\n1. Count all **trailing** zeros in the product and **remove** them. Let us denote this count as `C`.\n    - For example, there are `3` trailing zeros in `1000`, and there are `0` trailing zeros in `546`.\n2. Denote the remaining number of digits in the product as `d`. If `d > 10`, then express the product as `[pre]...[suf]` where `[pre]` denotes the **first** `5` digits of the product, and `[suf]` denotes the **last** `5` digits of the product **after** removing all trailing zeros. If `d <= 10`, we keep it unchanged.\n    - For example, we express `1234567654321` as `12345...54321`, but `1234567` is represented as `1234567`.\n3. Finally, represent the product as a **string** `\"[pre]...[suf]eC\"`.\n    - For example, `12345678987600000` will be represented as `\"12345...89876e5\"`.\n\nReturn *a string denoting the **abbreviated product** of all integers in the **inclusive** range* `[left, right]`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: left = 1, right = 4\nOutput: \"24e0\"\nExplanation: The product is 1 × 2 × 3 × 4 = 24.\nThere are no trailing zeros, so 24 remains the same. The abbreviation will end with \"e0\".\nSince the number of digits is 2, which is less than 10, we do not have to abbreviate it further.\nThus, the final representation is \"24e0\".\n```"
+            },
+            {
+                "content": "```\nInput: left = 2, right = 11\nOutput: \"399168e2\"\nExplanation: The product is 39916800.\nThere are 2 trailing zeros, which we remove to get 399168. The abbreviation will end with \"e2\".\nThe number of digits after removing the trailing zeros is 6, so we do not abbreviate it further.\nHence, the abbreviated product is \"399168e2\".\n```"
+            },
+            {
+                "content": "```\nInput: left = 371, right = 375\nOutput: \"7219856259e3\"\nExplanation: The product is 7219856259000.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= left <= right <= 10<sup>4</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "abbreviate_product",
+    "helpers_run_signature": "(solution_class: type, left: int, right: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.abbreviate_product(left, right)",
+    "helpers_assert_name": "abbreviate_product",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_abbreviate_product, run_abbreviate_product\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "AbbreviatingTheProductOfARange",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "abbreviate_product",
+                "signature": "(self, left: int, right: int) -> str",
+                "body": "        # TODO: Implement abbreviate_product\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_abbreviate_product",
+                "signature": "(self, left: int, right: int, expected: str)",
+                "parametrize": "left, right, expected",
+                "test_cases": {
+                    "list": [
+                        "(1, 4, '24e0')",
+                        "(2, 11, '399168e2')",
+                        "(371, 375, '7219856259e3')",
+                        "(1, 1, '1e0')",
+                        "(10, 10, '1e1')",
+                        "(10000, 10000, '1e4')",
+                        "(1, 10, '36288e2')",
+                        "(1, 15, '1307674368e3')",
+                        "(1, 20, '24329...17664e4')",
+                        "(5, 5, '5e0')",
+                        "(24, 27, '4212e2')",
+                        "(100, 102, '10302e2')",
+                        "(999, 1001, '999999e3')",
+                        "(9998, 10000, '99970002e4')",
+                        "(9999, 10000, '9999e4')",
+                        "(1, 100, '93326...16864e24')",
+                        "(1, 1000, '40238...53472e249')",
+                        "(5000, 6000, '31736...43584e253')",
+                        "(1, 10000, '28462...79008e2499')",
+                        "(3139, 3169, '29151...76416e7')",
+                        "(7312, 7321, '43957...69088e2')",
+                        "(5868, 5877, '48778...64928e4')",
+                        "(6910, 6920, '17286...04288e3')",
+                        "(4597, 4630, '37757...18752e10')"
+                    ]
+                },
+                "body": "        result = run_abbreviate_product(Solution, left, right)\n        assert_abbreviate_product(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_abbreviate_product, assert_abbreviate_product\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nleft = 1\nright = 4\nexpected = '24e0'",
+    "playground_run": "result = run_abbreviate_product(Solution, left, right)\nresult",
+    "playground_assert": "assert_abbreviate_product(result, expected)"
+}

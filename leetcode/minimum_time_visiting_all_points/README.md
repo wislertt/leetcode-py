@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Math, Geometry
-**Tags:**
 
 **LeetCode:** [Problem 1266](https://leetcode.com/problems/minimum-time-visiting-all-points/description/)
 

@@ -14,30 +14,38 @@ There are two ways to use leetcode-py, depending on your goal:
 
 ## Requirements
 
-- **Python 3.11+**
-- **Graphviz**: needed for data structure visualizations. Install it before
-  running the project ([install guide](https://graphviz.org/download/))
+- **Python 3.11+** (`python3 --version`). An older Python gets an old release or none.
+- **Graphviz**, optional: it draws data structure diagrams in Jupyter
+  ([install guide](https://graphviz.org/download/)). Without it you get text output.
 
 ## Install the CLI
 
-The package is published on PyPI as `leetcode-py-sdk`:
+Install `lcpy` and `pytest` into a virtual environment in your practice
+folder. The generated tests import `leetcode_py` from the same environment,
+and `pytest` is not a package dependency.
 
 ```bash
-pip install leetcode-py-sdk
+mkdir my-practice && cd my-practice
+python3 -m venv .venv
+source .venv/bin/activate
+pip install leetcode-py-sdk pytest
 ```
 
 Or with `uv`:
 
 ```bash
-uv tool install leetcode-py-sdk
+mkdir my-practice && cd my-practice
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip install leetcode-py-sdk pytest
 ```
 
-The generated tests run with `pytest`, which is not a package dependency.
-Install it, with the package, in the environment you practice in:
+On Windows, use `py -m venv .venv` in place of `python3 -m venv .venv`, and
+activate with `.venv\Scripts\activate`. In a new terminal, activate the
+environment again before you use `lcpy` or `pytest`.
 
-```bash
-pip install leetcode-py-sdk pytest
-```
+`uv tool install leetcode-py-sdk` gives you the `lcpy` command only: the
+tests cannot import `leetcode_py` from it.
 
 Verify the installation:
 
@@ -48,27 +56,12 @@ lcpy --help
 You should see the `gen`, `list`, and `scrape` commands. Head to the
 [Quickstart](/getting-started/quickstart) to generate your first problem.
 
-## Development setup
+## Development setup (contributors)
 
-To work within the repository itself (adding problems, changing templates,
-or hacking on the generator) you additionally need:
-
-- [**uv**](https://docs.astral.sh/uv/): fast Python package manager
-- [**bakefile**](https://bakefile.wisl.dev/): the task runner that
-  wraps the common workflows
-- **Git**
-
-```bash
-git clone https://github.com/wislertt/leetcode-py.git
-cd leetcode-py
-uv sync
-```
-
-Confirm everything works by running the full test suite:
-
-```bash
-bake test
-```
+Practising needs none of this. To work within the repository itself (adding problems, changing templates,
+or hacking on the generator), follow
+[Development Setup](https://github.com/wislertt/leetcode-py/blob/main/CONTRIBUTING.md#development-setup)
+in the contributing guide.
 
 <Note>
     Problems in `leetcode/` are generated from JSON templates. Never edit them by hand; see [Problem

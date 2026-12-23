@@ -1,0 +1,107 @@
+{
+    "problem_name": "sum_of_floored_pairs",
+    "solution_class_name": "Solution",
+    "problem_number": "1862",
+    "problem_title": "Sum of Floored Pairs",
+    "difficulty": "Hard",
+    "topics": "Array, Math, Binary Search, Counting, Enumeration, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an integer array `nums`, return the sum of `floor(nums[i] / nums[j])` for all pairs of indices `0 <= i, j < nums.length` in the array. Since the answer may be too large, return it **modulo** <code>10<sup>9</sup> + 7</code>.\n\nThe `floor()` function returns the integer part of the division.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [2,5,9]\nOutput: 10\nExplanation:\nfloor(2 / 5) = floor(2 / 9) = floor(5 / 9) = 0\nfloor(2 / 2) = floor(5 / 5) = floor(9 / 9) = 1\nfloor(5 / 2) = 2\nfloor(9 / 2) = 4\nfloor(9 / 5) = 1\nWe calculate the floor of the division for every pair of indices in the array then sum them up.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [7,7,7,7,7,7,7]\nOutput: 49\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= nums.length <= 10<sup>5</sup></code>\n- <code>1 <= nums[i] <= 10<sup>5</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "sum_of_floored_pairs",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.sum_of_floored_pairs(nums)",
+    "helpers_assert_name": "sum_of_floored_pairs",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_sum_of_floored_pairs, run_sum_of_floored_pairs\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SumOfFlooredPairs",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "sum_of_floored_pairs",
+                "signature": "(self, nums: list[int]) -> int",
+                "body": "        # TODO: Implement sum_of_floored_pairs\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_sum_of_floored_pairs",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 5, 9], 10)",
+                        "([7, 7, 7, 7, 7, 7, 7], 49)",
+                        "([1], 1)",
+                        "([100000], 1)",
+                        "([1, 100000], 100002)",
+                        "([1, 1, 1], 9)",
+                        "([1, 2, 3, 4, 5], 27)",
+                        "([5, 4, 3, 2, 1], 27)",
+                        "([2, 2, 4, 4, 8, 8], 44)",
+                        "([3, 7, 11, 13, 17, 19], 38)",
+                        "([100000, 99999, 50000, 49999, 1], 300012)",
+                        "([6, 1, 6, 3, 1, 12], 76)",
+                        "([19, 15, 19, 15, 10, 5, 18, 3, 21], 93)",
+                        "([29, 18, 26, 11, 6, 6, 21, 20, 9, 21, 23], 111)",
+                        "([24, 6, 10, 20, 4, 17, 23, 5, 5, 18], 117)",
+                        "([82444, 91459, 78907, 94845, 1509, 6571, 24884, 74359], 394)"
+                    ]
+                },
+                "body": "        result = run_sum_of_floored_pairs(Solution, nums)\n        assert_sum_of_floored_pairs(result, expected)"
+            },
+            {
+                "name": "test_sum_of_floored_pairs_near_limits",
+                "test_decorator": "",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([1] * 100000, 999999937)",
+                        "([100000] * 100000, 999999937)",
+                        "([1] * 50000 + [100000] * 50000, 998249972)",
+                        "([1] * 99999 + [100000], 999699869)",
+                        "(list(range(1, 100001)), 837975693)"
+                    ]
+                },
+                "body": "        result = run_sum_of_floored_pairs(Solution, nums)\n        assert_sum_of_floored_pairs(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_sum_of_floored_pairs, assert_sum_of_floored_pairs\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [2, 5, 9]\nexpected = 10",
+    "playground_run": "result = run_sum_of_floored_pairs(Solution, nums)\nresult",
+    "playground_assert": "assert_sum_of_floored_pairs(result, expected)"
+}

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 790](https://leetcode.com/problems/domino-and-tromino-tiling/description/)
 

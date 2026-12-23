@@ -1,0 +1,107 @@
+{
+    "problem_name": "minimize_hamming_distance_after_swap_operations",
+    "solution_class_name": "Solution",
+    "problem_number": "1722",
+    "problem_title": "Minimize Hamming Distance After Swap Operations",
+    "difficulty": "Medium",
+    "topics": "Array, Depth-First Search, Union-Find",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given two integer arrays, `source` and `target`, both of length `n`. You are also given an array `allowedSwaps` where each <code>allowedSwaps[i] = [a<sub>i</sub>, b<sub>i</sub>]</code> indicates that you are allowed to swap the elements at index <code>a<sub>i</sub></code> and index <code>b<sub>i</sub></code> **(0-indexed)** of array `source`. Note that you can swap elements at a specific pair of indices **multiple** times and in **any** order.\n\nThe **Hamming distance** of two arrays of the same length, `source` and `target`, is the number of positions where the elements are different. Formally, it is the number of indices `i` for `0 <= i <= n-1` where `source[i] != target[i]` **(0-indexed)**.\n\nReturn *the **minimum Hamming distance** of* `source` *and* `target` *after performing **any** amount of swap operations on array* `source`*.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: source = [1,2,3,4], target = [2,1,4,5], allowedSwaps = [[0,1],[2,3]]\nOutput: 1\nExplanation: source can be transformed the following way:\n- Swap indices 0 and 1: source = [2,1,3,4]\n- Swap indices 2 and 3: source = [2,1,4,3]\nThe Hamming distance of source and target is 1 as they differ in 1 position: index 3.\n```"
+            },
+            {
+                "content": "```\nInput: source = [1,2,3,4], target = [1,3,2,4], allowedSwaps = []\nOutput: 2\nExplanation: There are no allowed swaps.\nThe Hamming distance of source and target is 2 as they differ in 2 positions: index 1 and index 2.\n```"
+            },
+            {
+                "content": "```\nInput: source = [5,1,2,4,3], target = [1,5,4,2,3], allowedSwaps = [[0,4],[4,2],[1,3],[1,4]]\nOutput: 0\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == source.length == target.length`\n- <code>1 <= n <= 10<sup>5</sup></code>\n- <code>1 <= source[i], target[i] <= 10<sup>5</sup></code>\n- <code>0 <= allowedSwaps.length <= 10<sup>5</sup></code>\n- `allowedSwaps[i].length == 2`\n- <code>0 <= a<sub>i</sub>, b<sub>i</sub> <= n - 1</code>\n- <code>a<sub>i</sub> != b<sub>i</sub></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_hamming_distance",
+    "helpers_run_signature": "(solution_class: type, source: list[int], target: list[int], allowed_swaps: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_hamming_distance(source, target, allowed_swaps)",
+    "helpers_assert_name": "minimum_hamming_distance",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_hamming_distance, run_minimum_hamming_distance\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimizeHammingDistanceAfterSwapOperations",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_hamming_distance",
+                "signature": "(self, source: list[int], target: list[int], allowed_swaps: list[list[int]]) -> int",
+                "body": "        # TODO: Implement minimum_hamming_distance\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_hamming_distance",
+                "signature": "(self, source: list[int], target: list[int], allowed_swaps: list[list[int]], expected: int)",
+                "parametrize": "source, target, allowed_swaps, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3, 4], [2, 1, 4, 5], [[0, 1], [2, 3]], 1)",
+                        "([1, 2, 3, 4], [1, 3, 2, 4], [], 2)",
+                        "([5, 1, 2, 4, 3], [1, 5, 4, 2, 3], [[0, 4], [4, 2], [1, 3], [1, 4]], 0)",
+                        "([1], [1], [], 0)",
+                        "([1], [100000], [], 1)",
+                        "([1, 2], [2, 1], [[0, 1]], 0)",
+                        "([1, 2], [2, 1], [], 2)",
+                        "([7, 7, 7], [7, 7, 7], [[0, 1], [1, 2]], 0)",
+                        "([1, 1, 2], [1, 2, 2], [[0, 1], [1, 2], [0, 2]], 1)",
+                        "([1, 2, 3, 4, 5], [5, 4, 3, 2, 1], [[0, 1], [1, 2], [2, 3], [3, 4]], 0)",
+                        "([1, 2, 3, 4], [3, 4, 1, 2], [[0, 2], [2, 0], [0, 2], [1, 3]], 0)",
+                        "([1, 2, 3, 4], [4, 3, 2, 1], [[0, 1], [2, 3]], 4)",
+                        "([2, 2, 3, 3, 4], [3, 3, 2, 2, 4], [[0, 2], [1, 3]], 0)",
+                        "([1, 2, 3, 4, 5, 6], [2, 1, 6, 5, 4, 3], [[0, 1], [2, 4], [4, 5]], 2)"
+                    ]
+                },
+                "body": "        result = run_minimum_hamming_distance(Solution, source, target, allowed_swaps)\n        assert_minimum_hamming_distance(result, expected)"
+            },
+            {
+                "name": "test_minimum_hamming_distance_near_limits",
+                "signature": "(self, source: list[int], target: list[int], allowed_swaps: list[list[int]], expected: int)",
+                "parametrize": "source, target, allowed_swaps, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(list(range(1, 100001)), list(range(100000, 0, -1)), [[i, i + 1] for i in range(99999)], 0, id='chain')",
+                        "pytest.param(list(range(1, 100001)), list(range(100000, 0, -1)), [[0, i] for i in range(1, 100000)], 0, id='star')",
+                        "pytest.param([1] * 100000, [2] * 100000, [[i + 1, i] for i in range(99999)], 100000, id='no-match')",
+                        "pytest.param(list(range(1, 100001)), list(range(100000, 0, -1)), [], 100000, id='no-swaps')"
+                    ]
+                },
+                "body": "        result = run_minimum_hamming_distance(Solution, source, target, allowed_swaps)\n        assert_minimum_hamming_distance(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_hamming_distance, assert_minimum_hamming_distance\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nsource = [1, 2, 3, 4]\ntarget = [2, 1, 4, 5]\nallowed_swaps = [[0, 1], [2, 3]]\nexpected = 1",
+    "playground_run": "result = run_minimum_hamming_distance(Solution, source, target, allowed_swaps)\nresult",
+    "playground_assert": "assert_minimum_hamming_distance(result, expected)"
+}

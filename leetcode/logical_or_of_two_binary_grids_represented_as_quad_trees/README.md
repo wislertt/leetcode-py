@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Divide and Conquer, Tree
-**Tags:**
 
 **LeetCode:** [Problem 558](https://leetcode.com/problems/logical-or-of-two-binary-grids-represented-as-quad-trees/description/)
 

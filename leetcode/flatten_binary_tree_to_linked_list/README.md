@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Linked List, Stack, Tree, Depth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 114](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/description/)
 

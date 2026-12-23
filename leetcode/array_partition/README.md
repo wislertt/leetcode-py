@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Greedy, Sorting, Counting Sort
-**Tags:**
 
 **LeetCode:** [Problem 561](https://leetcode.com/problems/array-partition/description/)
 

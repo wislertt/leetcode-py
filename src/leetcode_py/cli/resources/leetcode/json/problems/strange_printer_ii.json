@@ -1,0 +1,111 @@
+{
+    "problem_name": "strange_printer_ii",
+    "solution_class_name": "Solution",
+    "problem_number": "1591",
+    "problem_title": "Strange Printer II",
+    "difficulty": "Hard",
+    "topics": "Array, Graph Theory, Topological Sort, Matrix, Directed Acyclic Graph",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is a strange printer with the following two special requirements:\n\n- On each turn, the printer will print a solid rectangular pattern of a single color on the grid. This will cover up the existing colors in the rectangle.\n- Once the printer has used a color for the above operation, **the same color cannot be used again**.\n\nYou are given a `m x n` matrix `targetGrid`, where `targetGrid[row][col]` is the color in the position `(row, col)` of the grid.\n\nReturn `true` if it is possible to print the matrix `targetGrid`, otherwise, return `false`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/12/23/print1.jpg)\n\n```\nInput: targetGrid = [[1,1,1,1],[1,2,2,1],[1,2,2,1],[1,1,1,1]]\nOutput: true\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/12/23/print2.jpg)\n\n```\nInput: targetGrid = [[1,1,1,1],[1,1,3,3],[1,1,3,4],[5,5,1,4]]\nOutput: true\n```"
+            },
+            {
+                "content": "```\nInput: targetGrid = [[1,2,1],[2,1,2],[1,2,1]]\nOutput: false\nExplanation: It is impossible to form targetGrid because it is not allowed to print the same color in different turns.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `m == targetGrid.length`\n- `n == targetGrid[i].length`\n- `1 <= m, n <= 60`\n- `1 <= targetGrid[row][col] <= 60`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "is_printable",
+    "helpers_run_signature": "(solution_class: type, target_grid: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.is_printable(target_grid)",
+    "helpers_assert_name": "is_printable",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_is_printable, run_is_printable\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "StrangePrinterII",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "is_printable",
+                "signature": "(self, target_grid: list[list[int]]) -> bool",
+                "body": "        # TODO: Implement is_printable\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_is_printable",
+                "signature": "(self, target_grid: list[list[int]], expected: bool)",
+                "parametrize": "target_grid, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 1, 1, 1], [1, 2, 2, 1], [1, 2, 2, 1], [1, 1, 1, 1]], True)",
+                        "([[1, 1, 1, 1], [1, 1, 3, 3], [1, 1, 3, 4], [5, 5, 1, 4]], True)",
+                        "([[1, 2, 1], [2, 1, 2], [1, 2, 1]], False)",
+                        "([[1]], True)",
+                        "([[60]], True)",
+                        "([[1, 2, 3, 4, 5]], True)",
+                        "([[1], [2], [1]], True)",
+                        "([[1, 2, 1, 2]], False)",
+                        "([[1, 1, 1], [3, 1, 3]], False)",
+                        "([[2, 2, 2], [2, 2, 2]], True)",
+                        "([[1, 2], [2, 1]], False)",
+                        "([[1, 2, 1], [3, 2, 3], [1, 2, 1]], True)",
+                        "([[1, 3, 1], [2, 2, 2], [1, 3, 1]], True)",
+                        "([[1, 2, 3, 1]], True)",
+                        "([[4, 2, 4], [4, 2, 4]], True)",
+                        "([[1, 1, 2], [1, 3, 3], [2, 3, 3]], True)"
+                    ]
+                },
+                "body": "        result = run_is_printable(Solution, target_grid)\n        assert_is_printable(result, expected)"
+            },
+            {
+                "name": "test_is_printable_near_limits",
+                "signature": "(self, target_grid: list[list[int]], expected: bool)",
+                "parametrize": "target_grid, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1] * 60 for _ in range(60)], True)",
+                        "([[r + 1] * 60 for r in range(60)], True)",
+                        "([[min(r, c, 59 - r, 59 - c) + 1 for c in range(60)] for r in range(60)], True)",
+                        "([[(r + c) % 2 + 1 for c in range(60)] for r in range(60)], False)",
+                        "([[(r * 60 + c) % 60 + 1 for c in range(60)] for r in range(60)], True)",
+                        "([[(r + c) % 60 + 1 for c in range(60)] for r in range(60)], False)"
+                    ]
+                },
+                "body": "        result = run_is_printable(Solution, target_grid)\n        assert_is_printable(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_is_printable, assert_is_printable\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntarget_grid = [[1, 1, 1, 1], [1, 2, 2, 1], [1, 2, 2, 1], [1, 1, 1, 1]]\nexpected = True",
+    "playground_run": "result = run_is_printable(Solution, target_grid)\nresult",
+    "playground_assert": "assert_is_printable(result, expected)"
+}

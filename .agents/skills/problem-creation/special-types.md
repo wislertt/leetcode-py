@@ -16,6 +16,7 @@ Rules for the problem types that need more than a plain function. Read the secti
 
 - `solution_imports` and `test_imports` import `ListNode`: `from leetcode_py import ListNode`. A nullable parameter is `ListNode | None`.
 - Build the input in the run helper with `ListNode.from_list(head_list)`.
+- `to_list()` and `==` stop at 1000 nodes: for longer lists compare `to_list(max_length=...)` in the helper.
 
 ## Custom node classes
 

@@ -1,0 +1,107 @@
+{
+    "problem_name": "maximum_running_time_of_n_computers",
+    "solution_class_name": "Solution",
+    "problem_number": "2141",
+    "problem_title": "Maximum Running Time of N Computers",
+    "difficulty": "Hard",
+    "topics": "Array, Binary Search, Greedy, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You have `n` computers. You are given the integer `n` and a **0-indexed** integer array `batteries` where the i<sup>th</sup> battery can **run** a computer for `batteries[i]` minutes. You are interested in running **all** `n` computers **simultaneously** using the given batteries.\n\nInitially, you can insert **at most one battery** into each computer. After that and at any integer time moment, you can remove a battery from a computer and insert another battery **any number of times**. The inserted battery can be a totally new battery or a battery from another computer. You may assume that the removing and inserting processes take no time.\n\nNote that the batteries cannot be recharged.\n\nReturn *the **maximum** number of minutes you can run all the* `n` *computers simultaneously.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2022/01/06/example1-fit.png)\n\n```\nInput: n = 2, batteries = [3,3,3]\nOutput: 4\nExplanation:\nInitially, insert battery 0 into the first computer and battery 1 into the second computer.\nAfter two minutes, remove battery 1 from the second computer and insert battery 2 instead. Note that battery 1 can still run for one minute.\nAt the end of the third minute, battery 0 is drained, and you need to remove it from the first computer and insert battery 1 instead.\nBy the end of the fourth minute, battery 1 is also drained, and the first computer is no longer running.\nWe can run the two computers simultaneously for at most 4 minutes, so we return 4.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2022/01/06/example2.png)\n\n```\nInput: n = 2, batteries = [1,1,1,1]\nOutput: 2\nExplanation:\nInitially, insert battery 0 into the first computer and battery 2 into the second computer.\nAfter one minute, battery 0 and battery 2 are drained so you need to remove them and insert battery 1 into the first computer and battery 3 into the second computer.\nAfter another minute, battery 1 and battery 3 are also drained so the first and second computers are no longer running.\nWe can run the two computers simultaneously for at most 2 minutes, so we return 2.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= n <= batteries.length <= 10<sup>5</sup></code>\n- <code>1 <= batteries[i] <= 10<sup>9</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_run_time",
+    "helpers_run_signature": "(solution_class: type, n: int, batteries: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_run_time(n, batteries)",
+    "helpers_assert_name": "max_run_time",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_run_time, run_max_run_time\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumRunningTimeOfNComputers",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_run_time",
+                "signature": "(self, n: int, batteries: list[int]) -> int",
+                "body": "        # TODO: Implement max_run_time\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_run_time",
+                "signature": "(self, n: int, batteries: list[int], expected: int)",
+                "parametrize": "n, batteries, expected",
+                "body": "        result = run_max_run_time(Solution, n, batteries)\n        assert_max_run_time(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "(2, [3, 3, 3], 4)",
+                        "(2, [1, 1, 1, 1], 2)",
+                        "(1, [1], 1)",
+                        "(1, [5, 2, 4], 11)",
+                        "(3, [7, 7, 7], 7)",
+                        "(3, [10, 3, 5], 3)",
+                        "(2, [100, 1, 1], 2)",
+                        "(2, [1, 2, 3, 4, 5], 7)",
+                        "(3, [10, 10, 3, 5], 8)",
+                        "(4, [9, 9, 9, 1, 1, 1], 3)",
+                        "(2, [1000000000, 1000000000], 1000000000)",
+                        "(3, [30, 13, 18, 20, 8], 29)",
+                        "(5, [20, 15, 10, 8, 19, 23], 16)",
+                        "(7, [2, 4, 5, 7, 17, 2, 14, 19], 4)",
+                        "(8, [16, 20, 16, 16, 27, 23, 5, 20, 25, 4], 19)",
+                        "(8, [19, 12, 11, 17, 13, 1, 15, 8, 13, 6, 16, 24], 18)"
+                    ]
+                }
+            },
+            {
+                "name": "test_max_run_time_near_limits",
+                "test_decorator": "",
+                "signature": "(self, n: int, batteries: list[int], expected: int)",
+                "parametrize": "n, batteries, expected",
+                "body": "        result = run_max_run_time(Solution, n, batteries)\n        assert_max_run_time(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "(1, [10**9] * 100000, 10**14)",
+                        "(100000, [10**9] * 100000, 10**9)",
+                        "(100000, [1] * 100000, 1)",
+                        "(2, [10**9] + [1] * 99999, 99999)",
+                        "(50000, list(range(1, 100001)), 100001)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_run_time, assert_max_run_time\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 2\nbatteries = [3, 3, 3]\nexpected = 4",
+    "playground_run": "result = run_max_run_time(Solution, n, batteries)\nresult",
+    "playground_assert": "assert_max_run_time(result, expected)"
+}

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 1067](https://leetcode.com/problems/digit-count-in-range/description/)
 

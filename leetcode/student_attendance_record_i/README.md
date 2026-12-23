@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 551](https://leetcode.com/problems/student-attendance-record-i/description/)
 

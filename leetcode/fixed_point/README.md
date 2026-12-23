@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Binary Search
-**Tags:**
 
 **LeetCode:** [Problem 1064](https://leetcode.com/problems/fixed-point/description/)
 

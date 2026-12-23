@@ -1,0 +1,104 @@
+{
+    "problem_name": "find_the_winner_of_an_array_game",
+    "solution_class_name": "Solution",
+    "problem_number": "1535",
+    "problem_title": "Find the Winner of an Array Game",
+    "difficulty": "Medium",
+    "topics": "Array, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an integer array `arr` of **distinct** integers and an integer `k`.\n\nA game will be played between the first two elements of the array (i.e. `arr[0]` and `arr[1]`). In each round of the game, we compare `arr[0]` with `arr[1]`, the larger integer wins and remains at position `0`, and the smaller integer moves to the end of the array. The game ends when an integer wins `k` consecutive rounds.\n\nReturn *the integer which will win the game*.\n\nIt is **guaranteed** that there will be a winner of the game.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: arr = [2,1,3,5,4,6,7], k = 2\nOutput: 5\nExplanation: Let's see the rounds of the game:\nRound |       arr       | winner | win_count\n  1   | [2,1,3,5,4,6,7] | 2      | 1\n  2   | [2,3,5,4,6,7,1] | 3      | 1\n  3   | [3,5,4,6,7,1,2] | 5      | 1\n  4   | [5,4,6,7,1,2,3] | 5      | 2\nSo we can see that 4 rounds will be played and 5 is the winner because it wins 2 consecutive games.\n```"
+            },
+            {
+                "content": "```\nInput: arr = [3,2,1], k = 10\nOutput: 3\nExplanation: 3 will win the first 10 rounds consecutively.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= arr.length <= 10^5`\n- `1 <= arr[i] <= 10^6`\n- `arr` contains **distinct** integers.\n- `1 <= k <= 10^9`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "get_winner",
+    "helpers_run_signature": "(solution_class: type, arr: list[int], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.get_winner(arr, k)",
+    "helpers_assert_name": "get_winner",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_get_winner, run_get_winner\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindTheWinnerOfAnArrayGame",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "get_winner",
+                "signature": "(self, arr: list[int], k: int) -> int",
+                "body": "        # TODO: Implement get_winner\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_get_winner",
+                "signature": "(self, arr: list[int], k: int, expected: int)",
+                "parametrize": "arr, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 1, 3, 5, 4, 6, 7], 2, 5)",
+                        "([3, 2, 1], 10, 3)",
+                        "([1, 2], 1, 2)",
+                        "([2, 1], 1, 2)",
+                        "([2, 1], 1000000000, 2)",
+                        "([1, 1000000], 3, 1000000)",
+                        "([1, 2, 3, 4, 5], 1, 2)",
+                        "([1, 2, 3, 4, 5], 2, 5)",
+                        "([5, 4, 3, 2, 1], 3, 5)",
+                        "([1, 25, 35, 42, 68, 70], 1, 25)",
+                        "([4, 1, 2, 6, 3, 5], 2, 4)",
+                        "([9, 1, 8, 2, 10, 3], 3, 9)",
+                        "([40, 69, 7, 32, 24, 47], 4, 69)",
+                        "([47, 1, 37, 91, 46, 29, 44, 43, 75, 63], 3, 91)",
+                        "([5, 30, 28, 82, 15, 32, 26, 14, 74, 95, 92, 96, 86, 11, 94], 2, 30)"
+                    ]
+                },
+                "body": "        result = run_get_winner(Solution, arr, k)\n        assert_get_winner(result, expected)"
+            },
+            {
+                "name": "test_get_winner_near_limits",
+                "signature": "(self, arr: list[int], k: int, expected: int)",
+                "parametrize": "arr, k, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1, 100001)), 1_000_000_000, 100000)",
+                        "([*range(2, 100001), 1], 99_998, 100000)",
+                        "([100000, *range(1, 100000)], 1_000_000_000, 100000)"
+                    ]
+                },
+                "body": "        result = run_get_winner(Solution, arr, k)\n        assert_get_winner(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_get_winner, assert_get_winner\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narr = [2, 1, 3, 5, 4, 6, 7]\nk = 2\nexpected = 5",
+    "playground_run": "result = run_get_winner(Solution, arr, k)\nresult",
+    "playground_assert": "assert_get_winner(result, expected)"
+}

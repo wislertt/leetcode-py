@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Dynamic Programming, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 750](https://leetcode.com/problems/number-of-corner-rectangles/description/)
 

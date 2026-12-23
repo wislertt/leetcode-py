@@ -1,0 +1,111 @@
+{
+    "problem_name": "form_largest_integer_with_digits_that_add_up_to_target",
+    "solution_class_name": "Solution",
+    "problem_number": "1449",
+    "problem_title": "Form Largest Integer With Digits That Add up to Target",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming, Knapsack Problem, Complete Knapsack",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an array of integers `cost` and an integer `target`, return *the **maximum** integer you can paint under the following rules*:\n\n- The cost of painting a digit `(i + 1)` is given by `cost[i]` (**0-indexed**).\n- The total cost used must be equal to `target`.\n- The integer does not have `0` digits.\n\nSince the answer may be very large, return it as a string. If there is no way to paint any integer given the condition, return `\"0\"`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: cost = [4,3,2,5,6,7,2,5,5], target = 9\nOutput: \"7772\"\nExplanation: The cost to paint the digit '7' is 2, and the digit '2' is 3. Then\ncost(\"7772\") = 2*3 + 3*1 = 9. You could also paint \"977\", but \"7772\" is the\nlargest number.\n\nDigit    cost\n  1  ->   4\n  2  ->   3\n  3  ->   2\n  4  ->   5\n  5  ->   6\n  6  ->   7\n  7  ->   2\n  8  ->   5\n  9  ->   5\n```"
+            },
+            {
+                "content": "```\nInput: cost = [7,6,5,5,5,6,8,7,8], target = 12\nOutput: \"85\"\nExplanation: The cost to paint the digit '8' is 7, and the digit '5' is 5. Then\ncost(\"85\") = 7 + 5 = 12.\n```"
+            },
+            {
+                "content": "```\nInput: cost = [2,4,6,2,4,6,4,4,4], target = 5\nOutput: \"0\"\nExplanation: It is impossible to paint any integer with total cost equal to target.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `cost.length == 9`\n- `1 <= cost[i], target <= 5000`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "largest_number",
+    "helpers_run_signature": "(solution_class: type, cost: list[int], target: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.largest_number(cost, target)",
+    "helpers_assert_name": "largest_number",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_largest_number, run_largest_number\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FormLargestIntegerWithDigitsThatAddUpToTarget",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "largest_number",
+                "signature": "(self, cost: list[int], target: int) -> str",
+                "body": "        # TODO: Implement largest_number\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_largest_number",
+                "signature": "(self, cost: list[int], target: int, expected: str)",
+                "parametrize": "cost, target, expected",
+                "test_cases": {
+                    "list": [
+                        "([4, 3, 2, 5, 6, 7, 2, 5, 5], 9, '7772')",
+                        "([7, 6, 5, 5, 5, 6, 8, 7, 8], 12, '85')",
+                        "([2, 4, 6, 2, 4, 6, 4, 4, 4], 5, '0')",
+                        "([1, 1, 1, 1, 1, 1, 1, 1, 1], 1, '9')",
+                        "([5, 5, 5, 5, 5, 5, 5, 5, 5], 4, '0')",
+                        "([2, 2, 2, 2, 2, 2, 2, 2, 2], 7, '0')",
+                        "([1, 1, 1, 1, 1, 1, 1, 1, 1], 5, '99999')",
+                        "([3, 9, 9, 9, 9, 9, 9, 9, 9], 12, '1111')",
+                        "([9, 9, 9, 9, 9, 2, 9, 9, 3], 11, '96666')",
+                        "([6, 10, 15, 40, 40, 40, 40, 40, 40], 40, '211111')",
+                        "([10, 6, 40, 40, 40, 40, 40, 40, 15], 31, '921')",
+                        "([3, 3, 4, 3, 9, 3, 3, 3, 7], 24, '88888888')",
+                        "([8, 5, 7, 9, 5, 7, 2, 7, 8], 13, '77775')",
+                        "([9, 7, 2, 4, 2, 8, 7, 4, 6], 28, '55555555555555')",
+                        "([5, 7, 2, 2, 6, 6, 7, 8, 6], 16, '44444444')",
+                        "([3, 9, 4, 7, 5, 6, 6, 9, 2], 14, '9999999')",
+                        "([5, 2, 9, 7, 4, 3, 2, 3, 7], 25, '877777777777')"
+                    ]
+                },
+                "body": "        result = run_largest_number(Solution, cost, target)\n        assert_largest_number(result, expected)"
+            },
+            {
+                "name": "test_largest_number_near_limits",
+                "test_decorator": "",
+                "signature": "(self, cost: list[int], target: int, expected: str)",
+                "parametrize": "cost, target, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([1] * 9, 5000, '9' * 5000, id=\"all-ones\")",
+                        "pytest.param([5000] * 9, 5000, '9', id=\"one-digit\")",
+                        "pytest.param([2] * 9, 4999, '0', id=\"impossible\")",
+                        "pytest.param([2, 3, 5000, 5000, 5000, 5000, 5000, 5000, 5000], 4999, '2' + '1' * 2498, id=\"one-odd\")",
+                        "pytest.param([5000] * 8 + [1], 5000, '9' * 5000, id=\"only-nine-cheap\")"
+                    ]
+                },
+                "body": "        result = run_largest_number(Solution, cost, target)\n        assert_largest_number(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_largest_number, assert_largest_number\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ncost = [4, 3, 2, 5, 6, 7, 2, 5, 5]\ntarget = 9\nexpected = '7772'",
+    "playground_run": "result = run_largest_number(Solution, cost, target)\nresult",
+    "playground_assert": "assert_largest_number(result, expected)"
+}

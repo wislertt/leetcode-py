@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Breadth-First Search
-**Tags:**
 
 **LeetCode:** [Problem 1345](https://leetcode.com/problems/jump-game-iv/description/)
 

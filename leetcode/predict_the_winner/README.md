@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Dynamic Programming, Recursion, Game Theory
-**Tags:**
 
 **LeetCode:** [Problem 486](https://leetcode.com/problems/predict-the-winner/description/)
 

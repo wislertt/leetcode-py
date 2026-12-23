@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, Brainteaser, Game Theory
-**Tags:**
 
 **LeetCode:** [Problem 292](https://leetcode.com/problems/nim-game/description/)
 

@@ -1,0 +1,115 @@
+{
+    "problem_name": "destroying_asteroids",
+    "solution_class_name": "Solution",
+    "problem_number": "2126",
+    "problem_title": "Destroying Asteroids",
+    "difficulty": "Medium",
+    "topics": "Array, Greedy, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer `mass`, which represents the original mass of a planet. You are further given an integer array `asteroids`, where `asteroids[i]` is the mass of the `i`<sup>th</sup> asteroid.\n\nYou can arrange for the planet to collide with the asteroids in **any arbitrary order**. If the mass of the planet is **greater than or equal to** the mass of the asteroid, the asteroid is **destroyed** and the planet **gains** the mass of the asteroid. Otherwise, the planet is destroyed.\n\nReturn `true` *if **all** asteroids can be destroyed. Otherwise, return* `false`*.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: mass = 10, asteroids = [3,9,19,5,21]\nOutput: true\nExplanation: One way to order the asteroids is [9,19,5,3,21]:\n- The planet collides with the asteroid with a mass of 9. New planet mass: 10 + 9 = 19\n- The planet collides with the asteroid with a mass of 19. New planet mass: 19 + 19 = 38\n- The planet collides with the asteroid with a mass of 5. New planet mass: 38 + 5 = 43\n- The planet collides with the asteroid with a mass of 3. New planet mass: 43 + 3 = 46\n- The planet collides with the asteroid with a mass of 21. New planet mass: 46 + 21 = 67\nAll asteroids are destroyed.\n```"
+            },
+            {
+                "content": "```\nInput: mass = 5, asteroids = [4,9,23,4]\nOutput: false\nExplanation: The planet cannot ever gain enough mass to destroy the asteroid with a mass of 23.\nAfter the planet destroys the other asteroids, it will have a mass of 5 + 4 + 9 + 4 = 22.\nThis is less than 23, so a collision would not destroy the last asteroid.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= mass <= 10^5`\n- `1 <= asteroids.length <= 10^5`\n- `1 <= asteroids[i] <= 10^5`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "asteroids_destroyed",
+    "helpers_run_signature": "(solution_class: type, mass: int, asteroids: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.asteroids_destroyed(mass, asteroids)",
+    "helpers_assert_name": "asteroids_destroyed",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_asteroids_destroyed, run_asteroids_destroyed\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DestroyingAsteroids",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "asteroids_destroyed",
+                "signature": "(self, mass: int, asteroids: list[int]) -> bool",
+                "body": "        # TODO: Implement asteroids_destroyed\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_asteroids_destroyed",
+                "signature": "(self, mass: int, asteroids: list[int], expected: bool)",
+                "parametrize": "mass, asteroids, expected",
+                "test_cases": {
+                    "list": [
+                        "(10, [3, 9, 19, 5, 21], True)",
+                        "(5, [4, 9, 23, 4], False)",
+                        "(1, [1], True)",
+                        "(1, [2], False)",
+                        "(100000, [100000], True)",
+                        "(99999, [100000], False)",
+                        "(1, [1, 2, 4, 8, 16], True)",
+                        "(1, [1, 2, 4, 8, 17], False)",
+                        "(1, [16, 8, 4, 2, 1], True)",
+                        "(3, [3, 3, 3, 3], True)",
+                        "(2, [3, 3, 3], False)",
+                        "(5, [5, 10, 20, 40], True)",
+                        "(7, [1, 1, 1, 30], False)",
+                        "(7, [30, 10, 10, 3], True)",
+                        "(6, [30, 10, 10, 3], False)",
+                        "(4, [17, 22], False)",
+                        "(5, [27, 17, 20, 4, 9], True)",
+                        "(8, [19, 29, 28], False)",
+                        "(9, [4, 14, 21, 17, 5, 19], True)",
+                        "(4, [26, 8, 14, 16, 6, 5], False)",
+                        "(4, [29, 17, 27, 16], False)",
+                        "(8, [22, 26, 22, 28, 4], False)",
+                        "(1, [11, 26, 21, 25, 16], False)"
+                    ]
+                },
+                "body": "        result = run_asteroids_destroyed(Solution, mass, asteroids)\n        assert_asteroids_destroyed(result, expected)"
+            },
+            {
+                "name": "test_asteroids_destroyed_near_limits",
+                "test_decorator": "",
+                "signature": "(self, mass: int, asteroids: list[int], expected: bool)",
+                "parametrize": "mass, asteroids, expected",
+                "test_cases": {
+                    "list": [
+                        "(100000, [100000] * 100000, True)",
+                        "(1, [1] * 100000, True)",
+                        "(1, list(range(1, 100001)), True)",
+                        "(99999, [100000] * 100000, False)",
+                        "(50000, [1] * 49999 + [100000], False)",
+                        "(50001, [100000] + [1] * 49999, True)"
+                    ]
+                },
+                "body": "        result = run_asteroids_destroyed(Solution, mass, asteroids)\n        assert_asteroids_destroyed(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_asteroids_destroyed, assert_asteroids_destroyed\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nmass = 10\nasteroids = [3, 9, 19, 5, 21]\nexpected = True",
+    "playground_run": "result = run_asteroids_destroyed(Solution, mass, asteroids)\nresult",
+    "playground_assert": "assert_asteroids_destroyed(result, expected)"
+}

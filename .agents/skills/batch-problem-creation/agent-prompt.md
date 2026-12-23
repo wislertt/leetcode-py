@@ -23,7 +23,7 @@ Read each file in a call of its own, because the output of one call can be cut o
 
 1. Write `src/leetcode_py/cli/resources/leetcode/json/problems/<name>.json` with a Python script, by "Test Cases Format" and "Verified expected values" in problem-creation. Include the statement's official examples among the test cases, unless you report why not. `_tags` is `{ "list": $tags }`. Leave `tags.json5` alone, because the orchestrator inserts the tag.
 2. Run `bake p-gen -p <name>`. Fix the JSON, not the generated files, until it is clean. When the folder already has a `solution.py`, skip this: step 4 regenerates the other files and keeps it, while `-f` here would replace it with a stub. When the folder is there without one, add `-f`.
-3. Implement one optimal solution in the generated class in `solution.py`.
+3. Implement one optimal solution in the generated class in `solution.py`. Before you report, re-derive both complexity comments from the final code.
 4. Run the QA chain in step 2 of test-quality-assurance, with two changes. Everything must pass, tests included.
     - In place of `bake lint`, run these:
 
@@ -64,7 +64,7 @@ Read each file in a call of its own, because the output of one call can be cut o
     uv run python scripts/problem_creation/batch.py finish $token PASS
     ```
 
-    If it names a defect, fix it and run the command again. If it says that a newer attempt replaced yours or that the problem was skipped, change nothing more.
+    If it names a defect, fix it, run the test command of step 4 again, and once the tests pass run this command again. If it says that a newer attempt replaced yours or that the problem was skipped, change nothing more.
 
 7. Reply with one line: the number, PASS or FAIL, and what step 6 printed if it logged nothing. The report holds the rest.
 

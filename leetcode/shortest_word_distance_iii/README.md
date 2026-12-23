@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, String
-**Tags:**
 
 **LeetCode:** [Problem 245](https://leetcode.com/problems/shortest-word-distance-iii/description/)
 

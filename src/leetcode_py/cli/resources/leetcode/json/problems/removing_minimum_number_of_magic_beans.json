@@ -1,0 +1,108 @@
+{
+    "problem_name": "removing_minimum_number_of_magic_beans",
+    "solution_class_name": "Solution",
+    "problem_number": "2171",
+    "problem_title": "Removing Minimum Number of Magic Beans",
+    "difficulty": "Medium",
+    "topics": "Array, Greedy, Sorting, Enumeration, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array of **positive** integers `beans`, where each integer represents the number of magic beans found in a particular magic bag.\n\n**Remove** any number of beans (**possibly none**) from each bag such that the number of beans in each remaining **non-empty** bag (still containing **at least one** bean) is **equal**. Once a bean has been removed from a bag, you are **not** allowed to return it to any of the bags.\n\nReturn *the **minimum** number of magic beans that you have to remove*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: beans = [4,1,6,5]\nOutput: 4\nExplanation:\n- We remove 1 bean from the bag with only 1 bean.\n  This results in the remaining bags: [4,0,6,5]\n- Then we remove 2 beans from the bag with 6 beans.\n  This results in the remaining bags: [4,0,4,5]\n- Then we remove 1 bean from the bag with 5 beans.\n  This results in the remaining bags: [4,0,4,4]\nWe removed a total of 1 + 2 + 1 = 4 beans to make the remaining non-empty bags have an equal number of beans.\nThere are no other solutions that remove 4 beans or fewer.\n```"
+            },
+            {
+                "content": "```\nInput: beans = [2,10,3,2]\nOutput: 7\nExplanation:\n- We remove 2 beans from one of the bags with 2 beans.\n  This results in the remaining bags: [0,10,3,2]\n- Then we remove 2 beans from the other bag with 2 beans.\n  This results in the remaining bags: [0,10,3,0]\n- Then we remove 3 beans from the bag with 3 beans.\n  This results in the remaining bags: [0,10,0,0]\nWe removed a total of 2 + 2 + 3 = 7 beans to make the remaining non-empty bags have an equal number of beans.\nThere are no other solutions that removes 7 beans or fewer.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= beans.length <= 10^5`\n- `1 <= beans[i] <= 10^5`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_removal",
+    "helpers_run_signature": "(solution_class: type, beans: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_removal(beans)",
+    "helpers_assert_name": "minimum_removal",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_removal, run_minimum_removal\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "RemovingMinimumNumberOfMagicBeans",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_removal",
+                "signature": "(self, beans: list[int]) -> int",
+                "body": "        # TODO: Implement minimum_removal\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_removal",
+                "signature": "(self, beans: list[int], expected: int)",
+                "parametrize": "beans, expected",
+                "test_cases": {
+                    "list": [
+                        "([4, 1, 6, 5], 4)",
+                        "([2, 10, 3, 2], 7)",
+                        "([1], 0)",
+                        "([100000], 0)",
+                        "([7, 7, 7, 7], 0)",
+                        "([1, 100], 1)",
+                        "([50, 100], 50)",
+                        "([1, 2, 3, 4, 5], 6)",
+                        "([5, 4, 3, 2, 1], 6)",
+                        "([1, 1, 1, 100], 3)",
+                        "([3, 3, 3, 10, 10], 9)",
+                        "([100000, 1, 100000], 1)",
+                        "([4, 10, 7, 10, 7, 5], 15)",
+                        "([7, 4, 4, 18, 19, 5, 1, 13, 6], 38)",
+                        "([39, 1, 12, 34, 32, 38, 21, 23, 41, 5, 9, 32], 95)",
+                        "([41, 68, 12, 78, 63, 49, 56, 49, 95, 88, 96, 30, 44, 6, 33, 88, 5, 36, 98, 54], 501)"
+                    ]
+                },
+                "body": "        result = run_minimum_removal(Solution, beans)\n        assert_minimum_removal(result, expected)"
+            },
+            {
+                "name": "test_minimum_removal_near_limits",
+                "test_decorator": "",
+                "signature": "(self, beans: list[int], expected: int)",
+                "parametrize": "beans, expected",
+                "test_cases": {
+                    "list": [
+                        "([100000] * 100000, 0)",
+                        "([1] * 100000, 0)",
+                        "(list(range(1, 100001)), 2500000000)",
+                        "(list(range(100000, 0, -1)), 2500000000)",
+                        "([1] * 99999 + [100000], 99999)",
+                        "([1] * 50000 + [100000] * 50000, 50000)"
+                    ]
+                },
+                "body": "        result = run_minimum_removal(Solution, beans)\n        assert_minimum_removal(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_removal, assert_minimum_removal\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nbeans = [4, 1, 6, 5]\nexpected = 4",
+    "playground_run": "result = run_minimum_removal(Solution, beans)\nresult",
+    "playground_assert": "assert_minimum_removal(result, expected)"
+}

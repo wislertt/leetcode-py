@@ -1,0 +1,108 @@
+{
+    "problem_name": "minimum_cost_to_reach_city_with_discounts",
+    "solution_class_name": "Solution",
+    "problem_number": "2093",
+    "problem_title": "Minimum Cost to Reach City With Discounts",
+    "difficulty": "Medium",
+    "topics": "Graph Theory, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A series of highways connect `n` cities numbered from `0` to `n - 1`. You are given a 2D integer array `highways` where <code>highways[i] = [city1<sub>i</sub>, city2<sub>i</sub>, toll<sub>i</sub>]</code> indicates that there is a highway that connects <code>city1<sub>i</sub></code> and <code>city2<sub>i</sub></code>, allowing a car to go from <code>city1<sub>i</sub></code> to <code>city2<sub>i</sub></code> **and vice versa** for a cost of <code>toll<sub>i</sub></code>.\n\nYou are also given an integer `discounts` which represents the number of discounts you have. You can use a discount to travel across the i<sup>th</sup> highway for a cost of <code>toll<sub>i</sub> / 2</code> (**integer division**). Each discount may only be used **once**, and you can only use at most **one** discount per highway.\n\nReturn *the **minimum total cost** to go from city* `0` *to city* `n - 1`*, or* `-1` *if it is not possible to go from city* `0` *to city* `n - 1`*.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/11/29/image-20211129222429-1.png)\n\n```\nInput: n = 5, highways = [[0,1,4],[2,1,3],[1,4,11],[3,2,3],[3,4,2]], discounts = 1\nOutput: 9\nExplanation:\nGo from 0 to 1 for a cost of 4.\nGo from 1 to 4 and use a discount for a cost of 11 / 2 = 5.\nThe minimum cost to go from 0 to 4 is 4 + 5 = 9.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/11/29/image-20211129222650-4.png)\n\n```\nInput: n = 4, highways = [[1,3,17],[1,2,7],[3,2,5],[0,1,6],[3,0,20]], discounts = 20\nOutput: 8\nExplanation:\nGo from 0 to 1 and use a discount for a cost of 6 / 2 = 3.\nGo from 1 to 2 and use a discount for a cost of 7 / 2 = 3.\nGo from 2 to 3 and use a discount for a cost of 5 / 2 = 2.\nThe minimum cost to go from 0 to 3 is 3 + 3 + 2 = 8.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2021/11/29/image-20211129222531-3.png)\n\n```\nInput: n = 4, highways = [[0,1,3],[2,3,2]], discounts = 0\nOutput: -1\nExplanation:\nIt is impossible to go from 0 to 3 so return -1.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= n <= 1000`\n- `1 <= highways.length <= 1000`\n- `highways[i].length == 3`\n- <code>0 <= city1<sub>i</sub>, city2<sub>i</sub> <= n - 1</code>\n- <code>city1<sub>i</sub> != city2<sub>i</sub></code>\n- <code>0 <= toll<sub>i</sub> <= 10<sup>5</sup></code>\n- `0 <= discounts <= 500`\n- There are no duplicate highways.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_cost",
+    "helpers_run_signature": "(solution_class: type, n: int, highways: list[list[int]], discounts: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_cost(n, highways, discounts)",
+    "helpers_assert_name": "minimum_cost",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_cost, run_minimum_cost\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumCostToReachCityWithDiscounts",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_cost",
+                "signature": "(self, n: int, highways: list[list[int]], discounts: int) -> int",
+                "body": "        # TODO: Implement minimum_cost\n        return -1"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_cost",
+                "signature": "(self, n: int, highways: list[list[int]], discounts: int, expected: int)",
+                "parametrize": "n, highways, discounts, expected",
+                "test_cases": {
+                    "list": [
+                        "(5, [[0, 1, 4], [2, 1, 3], [1, 4, 11], [3, 2, 3], [3, 4, 2]], 1, 9)",
+                        "(4, [[1, 3, 17], [1, 2, 7], [3, 2, 5], [0, 1, 6], [3, 0, 20]], 20, 8)",
+                        "(4, [[0, 1, 3], [2, 3, 2]], 0, -1)",
+                        "(2, [[0, 1, 0]], 0, 0)",
+                        "(2, [[1, 0, 7]], 1, 3)",
+                        "(2, [[0, 1, 1]], 500, 0)",
+                        "(3, [[0, 1, 5]], 2, -1)",
+                        "(4, [[0, 1, 1], [1, 2, 1], [0, 2, 10], [2, 3, 100]], 1, 52)",
+                        "(3, [[0, 1, 5], [1, 2, 5], [0, 2, 11]], 0, 10)",
+                        "(3, [[0, 1, 5], [1, 2, 5], [0, 2, 11]], 1, 5)",
+                        "(4, [[0, 1, 3], [1, 2, 3], [2, 3, 3]], 3, 3)",
+                        "(5, [[1, 3, 4], [0, 1, 17], [0, 3, 17], [3, 4, 15], [0, 4, 18], [0, 2, 6], [2, 3, 19], [2, 4, 26], [1, 2, 0]], 2, 9)",
+                        "(4, [[0, 2, 22], [1, 3, 28], [0, 1, 17], [1, 2, 23], [2, 3, 24], [0, 3, 9]], 3, 4)",
+                        "(6, [[1, 5, 9], [0, 4, 5], [0, 5, 6], [1, 2, 7], [1, 3, 3], [2, 3, 26], [4, 5, 14], [3, 5, 2], [2, 5, 14], [3, 4, 9], [1, 4, 9]], 1, 3)",
+                        "(4, [[0, 2, 23], [0, 3, 20], [1, 2, 17], [2, 3, 30]], 2, 10)",
+                        "(5, [[3, 4, 19], [0, 1, 25], [0, 4, 29], [1, 3, 22], [0, 3, 25]], 1, 14)"
+                    ]
+                },
+                "body": "        result = run_minimum_cost(Solution, n, highways, discounts)\n        assert_minimum_cost(result, expected)"
+            },
+            {
+                "name": "test_minimum_cost_near_limits",
+                "signature": "(self, n: int, highways: list[list[int]], discounts: int, expected: int)",
+                "parametrize": "n, highways, discounts, expected",
+                "test_cases": {
+                    "list": [
+                        "(1000, [[i, i + 1, 100_000] for i in range(999)] + [[0, 2, 100_000]], 500, 74_800_000)",
+                        "(1000, [[0, i, 100_000] for i in range(1, 999)] + [[998, 999, 1], [1, 2, 1]], 500, 50_000)",
+                        "(1000, [[i, i + 1, 1] for i in range(998)] + [[0, 2, 1], [1, 3, 1]], 500, -1)"
+                    ]
+                },
+                "body": "        result = run_minimum_cost(Solution, n, highways, discounts)\n        assert_minimum_cost(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_cost, assert_minimum_cost\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 5\nhighways = [[0, 1, 4], [2, 1, 3], [1, 4, 11], [3, 2, 3], [3, 4, 2]]\ndiscounts = 1\nexpected = 9",
+    "playground_run": "result = run_minimum_cost(Solution, n, highways, discounts)\nresult",
+    "playground_assert": "assert_minimum_cost(result, expected)"
+}

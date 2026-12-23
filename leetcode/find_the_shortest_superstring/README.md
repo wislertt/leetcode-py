@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, String, Dynamic Programming, Bit Manipulation, Bitmask, Hamiltonian Path
-**Tags:**
 
 **LeetCode:** [Problem 943](https://leetcode.com/problems/find-the-shortest-superstring/description/)
 

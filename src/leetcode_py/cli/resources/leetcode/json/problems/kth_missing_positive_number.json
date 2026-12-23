@@ -1,0 +1,105 @@
+{
+    "problem_name": "kth_missing_positive_number",
+    "solution_class_name": "Solution",
+    "problem_number": "1539",
+    "problem_title": "Kth Missing Positive Number",
+    "difficulty": "Easy",
+    "topics": "Array, Binary Search",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an array `arr` of positive integers sorted in a **strictly increasing order**, and an integer `k`.\n\nReturn *the* `k`<sup>th</sup> ***positive** integer that is **missing** from this array.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: arr = [2,3,4,7,11], k = 5\nOutput: 9\nExplanation: The missing positive integers are [1,5,6,8,9,10,12,13,...]. The 5th missing positive integer is 9.\n```"
+            },
+            {
+                "content": "```\nInput: arr = [1,2,3,4], k = 2\nOutput: 6\nExplanation: The missing positive integers are [5,6,7,...]. The 2nd missing positive integer is 6.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= arr.length <= 1000`\n- `1 <= arr[i] <= 1000`\n- `1 <= k <= 1000`\n- `arr[i] < arr[j]` for `1 <= i < j <= arr.length`",
+    "readme_additional": "**Follow up:** Could you solve this problem in less than O(n) complexity?",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "find_kth_positive",
+    "helpers_run_signature": "(solution_class: type, arr: list[int], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.find_kth_positive(arr, k)",
+    "helpers_assert_name": "find_kth_positive",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_find_kth_positive, run_find_kth_positive\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "KthMissingPositiveNumber",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "find_kth_positive",
+                "signature": "(self, arr: list[int], k: int) -> int",
+                "body": "        # TODO: Implement find_kth_positive\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_find_kth_positive",
+                "signature": "(self, arr: list[int], k: int, expected: int)",
+                "parametrize": "arr, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 3, 4, 7, 11], 5, 9)",
+                        "([1, 2, 3, 4], 2, 6)",
+                        "([1], 1, 2)",
+                        "([2], 1, 1)",
+                        "([2], 2, 3)",
+                        "([5], 4, 4)",
+                        "([5], 5, 6)",
+                        "([1000], 999, 999)",
+                        "([1000], 1000, 1001)",
+                        "([1, 3], 1, 2)",
+                        "([3, 10], 2, 2)",
+                        "([3, 10], 3, 4)",
+                        "([4, 5, 6], 3, 3)",
+                        "([4, 5, 6], 4, 7)",
+                        "([1, 10, 21, 22, 25], 12, 14)"
+                    ]
+                },
+                "body": "        result = run_find_kth_positive(Solution, arr, k)\n        assert_find_kth_positive(result, expected)"
+            },
+            {
+                "name": "test_find_kth_positive_near_limits",
+                "signature": "(self, arr: list[int], k: int, expected: int)",
+                "parametrize": "arr, k, expected",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1, 1001)), 1000, 2000)",
+                        "(list(range(1, 1001)), 1, 1001)",
+                        "(list(range(2, 1001, 2)), 500, 999)",
+                        "(list(range(2, 1001, 2)), 1000, 1500)"
+                    ]
+                },
+                "body": "        result = run_find_kth_positive(Solution, arr, k)\n        assert_find_kth_positive(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_find_kth_positive, assert_find_kth_positive\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narr = [2, 3, 4, 7, 11]\nk = 5\nexpected = 9",
+    "playground_run": "result = run_find_kth_positive(Solution, arr, k)\nresult",
+    "playground_assert": "assert_find_kth_positive(result, expected)"
+}

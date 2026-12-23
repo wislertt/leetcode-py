@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Binary Search
-**Tags:**
 
 **LeetCode:** [Problem 793](https://leetcode.com/problems/preimage-size-of-factorial-zeroes-function/description/)
 

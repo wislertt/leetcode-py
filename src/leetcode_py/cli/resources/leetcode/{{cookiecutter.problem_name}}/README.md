@@ -1,8 +1,8 @@
 # {{cookiecutter.problem_title}}
 
 **Difficulty:** {{cookiecutter.difficulty}}
-**Topics:** {{cookiecutter.topics}}
-**Tags:** {% for _, tags in cookiecutter._tags | dictsort %}{{ tags | join(', ') }}{% endfor %}
+**Topics:** {{cookiecutter.topics}}{% if cookiecutter._tags.list %}
+**Tags:** {% for _, tags in cookiecutter._tags | dictsort %}{{ tags | join(', ') }}{% endfor %}{% endif %}
 {% if cookiecutter.problem_number %}
 **LeetCode:** [Problem {{cookiecutter.problem_number}}](https://leetcode.com/problems/{{cookiecutter.problem_name.replace('_', "-")}}/description/)
 {% endif %}

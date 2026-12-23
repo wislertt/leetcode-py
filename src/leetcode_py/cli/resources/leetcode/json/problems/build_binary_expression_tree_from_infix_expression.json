@@ -1,0 +1,114 @@
+{
+    "problem_name": "build_binary_expression_tree_from_infix_expression",
+    "solution_class_name": "Solution",
+    "problem_number": "1597",
+    "problem_title": "Build Binary Expression Tree From Infix Expression",
+    "difficulty": "Hard",
+    "topics": "String, Stack, Tree, Binary Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A **[binary expression tree](https://en.wikipedia.org/wiki/Binary_expression_tree)** is a kind of binary tree used to represent arithmetic expressions. Each node of a binary expression tree has either zero or two children. Leaf nodes (nodes with 0 children) correspond to operands (numbers), and internal nodes (nodes with 2 children) correspond to the operators `'+'` (addition), `'-'` (subtraction), `'*'` (multiplication), and `'/'` (division).\n\nFor each internal node with operator `o`, the **[infix expression](https://en.wikipedia.org/wiki/Infix_notation)** it represents is `(A o B)`, where `A` is the expression the left subtree represents and `B` is the expression the right subtree represents.\n\nYou are given a string `s`, an **infix expression** containing operands, the operators described above, and parentheses `'('` and `')'`.\n\nReturn *any valid **binary expression tree**, whose **[in-order traversal](https://en.wikipedia.org/wiki/Tree_traversal#In-order_(LNR))** reproduces* `s` *after omitting the parenthesis from it.*\n\n**Please note that order of operations applies in** `s`**.** That is, expressions in parentheses are evaluated first, and multiplication and division happen before addition and subtraction.\n\nOperands must also appear in the **same order** in both `s` and the in-order traversal of the tree.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1500-1599/1597.Build%20Binary%20Expression%20Tree%20From%20Infix%20Expression/images/ex1-4.png)\n\n```\nInput: s = \"3*4-2*5\"\nOutput: [-,*,*,3,4,2,5]\nExplanation: The tree above is the only valid tree whose inorder traversal produces s.\n```"
+            },
+            {
+                "content": "![Example 2](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1500-1599/1597.Build%20Binary%20Expression%20Tree%20From%20Infix%20Expression/images/ex1-2.png)\n\n```\nInput: s = \"2-3/(5*2)+1\"\nOutput: [+,-,1,2,/,null,null,null,null,3,*,null,null,5,2]\nExplanation: The inorder traversal of the tree above is 2-3/5*2+1 which is the same as s without the parenthesis. The tree also produces the correct result and its operands are in the same order as they appear in s.\n```\n\nThe tree below is also a valid binary expression tree with the same inorder traversal as `s`, but it is not a valid answer because it does not evaluate to the same value.\n\n![Same inorder traversal, different value](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1500-1599/1597.Build%20Binary%20Expression%20Tree%20From%20Infix%20Expression/images/ex1-1.png)\n\nThe third tree below is also not valid. Although it produces the same result and is equivalent to the above trees, its inorder traversal does not produce `s` and its operands are not in the same order as `s`.\n\n![Same value, different inorder traversal](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1500-1599/1597.Build%20Binary%20Expression%20Tree%20From%20Infix%20Expression/images/ex1-3.png)"
+            },
+            {
+                "content": "```\nInput: s = \"1+2+3+4+5\"\nOutput: [+,+,5,+,4,null,null,+,3,null,null,1,2]\nExplanation: The tree [+,+,5,+,+,null,null,1,2,3,4] is also one of many other valid trees.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 100`\n- `s` consists of digits and the characters `'('`, `')'`, `'+'`, `'-'`, `'*'`, and `'/'`.\n- Operands in `s` are **exactly** 1 digit.\n- It is guaranteed that `s` is a valid expression.",
+    "readme_additional": "",
+    "helpers_imports": "from fractions import Fraction\nfrom operator import add, mul, sub, truediv\n\nfrom leetcode_py import TreeNode",
+    "helpers_content": "def _evaluate(node: TreeNode[str], inorder: list[str]) -> Fraction:\n    \"\"\"Collect the in-order tokens, and return the value with one stand-in per operand.\"\"\"\n    if node.left is None and node.right is None:\n        assert node.val in \"0123456789\" and len(node.val) == 1\n        # Trees that agree only for the given digits must not pass, so each position gets its own\n        stand_in = Fraction(pow(1_000_003, len(inorder) + 1, 2**61 - 1))\n        inorder.append(node.val)\n        return stand_in\n    assert node.left is not None and node.right is not None\n    operations = {\"+\": add, \"-\": sub, \"*\": mul, \"/\": truediv}\n    assert node.val in operations\n    left = _evaluate(node.left, inorder)\n    inorder.append(node.val)\n    right = _evaluate(node.right, inorder)\n    return operations[node.val](left, right)",
+    "helpers_run_name": "exp_tree",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.exp_tree(s)",
+    "helpers_assert_name": "exp_tree",
+    "helpers_assert_signature": "(result: TreeNode[str] | None, expected_list: list[str | None]) -> bool",
+    "helpers_assert_body": "    assert result is not None\n    expected = TreeNode[str].from_list(expected_list)\n    assert expected is not None\n    result_inorder: list[str] = []\n    expected_inorder: list[str] = []\n    result_value = _evaluate(result, result_inorder)\n    expected_value = _evaluate(expected, expected_inorder)\n    assert result_inorder == expected_inorder\n    assert result_value == expected_value\n    return True",
+    "solution_imports": "from leetcode_py import TreeNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_exp_tree, run_exp_tree\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "BuildBinaryExpressionTreeFromInfixExpression",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "exp_tree",
+                "signature": "(self, s: str) -> TreeNode[str] | None",
+                "body": "        # TODO: Implement exp_tree\n        return None"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_exp_tree",
+                "signature": "(self, s: str, expected_list: list[str | None])",
+                "parametrize": "s, expected_list",
+                "test_cases": {
+                    "list": [
+                        "('3*4-2*5', ['-', '*', '*', '3', '4', '2', '5'])",
+                        "('2-3/(5*2)+1', ['+', '-', '1', '2', '/', None, None, None, None, '3', '*', None, None, '5', '2'])",
+                        "('1+2+3+4+5', ['+', '+', '5', '+', '4', None, None, '+', '3', None, None, '1', '2'])",
+                        "('7', ['7'])",
+                        "('((4))', ['4'])",
+                        "('1+2*3', ['+', '1', '*', None, None, '2', '3'])",
+                        "('(1+2)*3', ['*', '+', '3', '1', '2'])",
+                        "('8-3-2', ['-', '-', '2', '8', '3'])",
+                        "('8/4/2', ['/', '/', '2', '8', '4'])",
+                        "('8-(3-2)', ['-', '8', '-', None, None, '3', '2'])",
+                        "('8/(4/2)', ['/', '8', '/', None, None, '4', '2'])",
+                        "('0*(9+9)', ['*', '0', '+', None, None, '9', '9'])",
+                        "('(1+2)*(3-4)/5', ['/', '*', '5', '+', '-', None, None, '1', '2', '3', '4'])",
+                        "('2*3+4*5-6/2', ['-', '+', '/', '*', '*', '6', '2', '2', '3', '4', '5'])",
+                        "('((2+3)*(4-1))/((7-2)*(1+1))', ['/', '*', '*', '+', '-', '-', '+', '2', '3', '4', '1', '7', '2', '1', '1'])",
+                        "('9-8+7*6/5-(4+3*(2-1))', ['-', '+', '+', '-', '/', '4', '*', '9', '8', '*', '5', None, None, '3', '-', None, None, None, None, '7', '6', None, None, None, None, '2', '1'])",
+                        "('7*2*(4*6)*(9+6)-2+5', ['+', '-', '5', '*', '2', None, None, '*', '+', None, None, '*', '*', '9', '6', '7', '2', '4', '6'])",
+                        "('3+2', ['+', '3', '2'])",
+                        "('((3*9)-9-9-3)', ['-', '-', '3', '-', '9', None, None, '*', '9', None, None, '3', '9'])",
+                        "('7-1+1*(2-4)', ['+', '-', '*', '7', '1', '1', '-', None, None, None, None, None, None, '2', '4'])",
+                        "('3*(3+1)+8', ['+', '*', '8', '3', '+', None, None, None, None, '3', '1'])"
+                    ]
+                },
+                "body": "        result = run_exp_tree(Solution, s)\n        assert_exp_tree(result, expected_list)"
+            },
+            {
+                "name": "test_exp_tree_near_limits",
+                "signature": "(self, s: str, expected_list: list[str | None])",
+                "parametrize": "s, expected_list",
+                "test_cases": {
+                    "list": [
+                        "('1+' * 49 + '1', ['+', '+', '1'] + ['+', '1', None, None] * 47 + ['1', '1'])",
+                        "('9*' * 49 + '9', ['*', '*', '9'] + ['*', '9', None, None] * 47 + ['9', '9'])",
+                        "('1-(' * 24 + '1-1' + ')' * 24, ['-', '1', '-'] + [None, None, '1', '-'] * 23 + [None, None, '1', '1'])",
+                        "('(' * 49 + '5' + ')' * 49, ['5'])"
+                    ]
+                },
+                "body": "        result = run_exp_tree(Solution, s)\n        assert_exp_tree(result, expected_list)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_exp_tree, assert_exp_tree\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = '3*4-2*5'\nexpected_list: list[str | None] = ['-', '*', '*', '3', '4', '2', '5']",
+    "playground_run": "result = run_exp_tree(Solution, s)\nresult",
+    "playground_assert": "assert_exp_tree(result, expected_list)"
+}

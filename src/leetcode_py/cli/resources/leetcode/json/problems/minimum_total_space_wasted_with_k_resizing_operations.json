@@ -1,0 +1,111 @@
+{
+    "problem_name": "minimum_total_space_wasted_with_k_resizing_operations",
+    "solution_class_name": "Solution",
+    "problem_number": "1959",
+    "problem_title": "Minimum Total Space Wasted With K Resizing Operations",
+    "difficulty": "Medium",
+    "topics": "Array, Dynamic Programming, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are currently designing a dynamic array. You are given a **0-indexed** integer array `nums`, where `nums[i]` is the number of elements that will be in the array at time `i`. In addition, you are given an integer `k`, the **maximum** number of times you can **resize** the array (to **any** size).\n\nThe size of the array at time `t`, size<sub>t</sub>, must be at least `nums[t]` because there needs to be enough space in the array to hold all the elements. The **space wasted** at time `t` is defined as <code>size<sub>t</sub> - nums[t]</code>, and the **total** space wasted is the **sum** of the space wasted across every time `t` where `0 <= t < nums.length`.\n\nReturn *the **minimum** **total space wasted** if you can resize the array at most* `k` *times*.\n\n**Note:** The array can have **any size** at the start and does **not** count towards the number of resizing operations.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [10,20], k = 0\nOutput: 10\nExplanation: size = [20,20].\nWe can set the initial size to be 20.\nThe total wasted space is (20 - 10) + (20 - 20) = 10.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [10,20,30], k = 1\nOutput: 10\nExplanation: size = [20,20,30].\nWe can set the initial size to be 20 and resize to 30 at time 2.\nThe total wasted space is (20 - 10) + (20 - 20) + (30 - 30) = 10.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [10,20,15,30,20], k = 2\nOutput: 15\nExplanation: size = [10,20,20,30,30].\nWe can set the initial size to 10, resize to 20 at time 1, and resize to 30 at time 3.\nThe total wasted space is (10 - 10) + (20 - 20) + (20 - 15) + (30 - 30) + (30 - 20) = 15.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= nums.length <= 200`\n- `1 <= nums[i] <= 10^6`\n- `0 <= k <= nums.length - 1`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_space_wasted_k_resizing",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_space_wasted_k_resizing(nums, k)",
+    "helpers_assert_name": "min_space_wasted_k_resizing",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_space_wasted_k_resizing, run_min_space_wasted_k_resizing\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumTotalSpaceWastedWithKResizingOperations",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_space_wasted_k_resizing",
+                "signature": "(self, nums: list[int], k: int) -> int",
+                "body": "        # TODO: Implement min_space_wasted_k_resizing\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_space_wasted_k_resizing",
+                "signature": "(self, nums: list[int], k: int, expected: int)",
+                "parametrize": "nums, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([10, 20], 0, 10)",
+                        "([10, 20, 30], 1, 10)",
+                        "([10, 20, 15, 30, 20], 2, 15)",
+                        "([1], 0, 0)",
+                        "([1000000], 0, 0)",
+                        "([5, 5, 5, 5], 0, 0)",
+                        "([1, 1000000], 0, 999999)",
+                        "([1, 1000000], 1, 0)",
+                        "([30, 20, 10], 1, 10)",
+                        "([10, 20, 30, 40, 50], 4, 0)",
+                        "([50, 10, 50, 10, 50], 2, 40)",
+                        "([7, 7, 3, 3, 9, 9, 1, 1], 3, 0)",
+                        "([100, 1, 1, 1, 100], 2, 0)",
+                        "([85, 75, 1, 95, 5, 69], 3, 74)",
+                        "([95, 3, 36, 80, 40, 68, 34, 52], 2, 159)",
+                        "([95, 78, 64, 59, 2, 29, 64, 47, 41, 28], 4, 74)",
+                        "([24, 15, 9, 16, 41, 99, 46, 31, 43, 78, 51, 67], 5, 64)"
+                    ]
+                },
+                "body": "        result = run_min_space_wasted_k_resizing(Solution, nums, k)\n        assert_min_space_wasted_k_resizing(result, expected)"
+            },
+            {
+                "name": "test_min_space_wasted_k_resizing_near_limits",
+                "signature": "(self, nums: list[int], k: int, expected: int)",
+                "parametrize": "nums, k, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([1000000] * 200, 0, 0)",
+                        "(list(range(1, 201)), 0, 19900)",
+                        "(list(range(1, 201)), 199, 0)",
+                        "(list(range(1, 201)), 99, 100)",
+                        "([1, 1000000] * 100, 0, 99999900)"
+                    ]
+                },
+                "body": "        result = run_min_space_wasted_k_resizing(Solution, nums, k)\n        assert_min_space_wasted_k_resizing(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_space_wasted_k_resizing, assert_min_space_wasted_k_resizing\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [10, 20, 15, 30, 20]\nk = 2\nexpected = 15",
+    "playground_run": "result = run_min_space_wasted_k_resizing(Solution, nums, k)\nresult",
+    "playground_assert": "assert_min_space_wasted_k_resizing(result, expected)"
+}

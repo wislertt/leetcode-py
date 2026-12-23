@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 1031](https://leetcode.com/problems/maximum-sum-of-two-non-overlapping-subarrays/description/)
 

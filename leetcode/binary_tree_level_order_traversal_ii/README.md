@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Breadth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 107](https://leetcode.com/problems/binary-tree-level-order-traversal-ii/description/)
 

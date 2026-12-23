@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array
-**Tags:**
 
 **LeetCode:** [Problem 1313](https://leetcode.com/problems/decompress-run-length-encoded-list/description/)
 

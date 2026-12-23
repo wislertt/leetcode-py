@@ -1,0 +1,94 @@
+{
+    "problem_name": "number_of_sets_of_k_non_overlapping_line_segments",
+    "solution_class_name": "Solution",
+    "problem_number": "1621",
+    "problem_title": "Number of Sets of K Non-Overlapping Line Segments",
+    "difficulty": "Medium",
+    "topics": "Math, Dynamic Programming, Combinatorics, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given `n` points on a 1-D plane, where the i<sup>th</sup> point (from `0` to `n-1`) is at `x = i`, find the number of ways we can draw **exactly** `k` **non-overlapping** line segments such that each segment covers two or more points. The endpoints of each segment must have **integral coordinates**. The `k` line segments **do not** have to cover all `n` points, and they are **allowed** to share endpoints.\n\nReturn *the number of ways we can draw* `k` *non-overlapping line segments*. Since this number can be huge, return it **modulo** <code>10<sup>9</sup> + 7</code>.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/09/07/ex1.png)\n\n```\nInput: n = 4, k = 2\nOutput: 5\nExplanation: The two line segments are shown in red and blue.\nThe image above shows the 5 different ways {(0,2),(2,3)}, {(0,1),(1,3)}, {(0,1),(2,3)}, {(1,2),(2,3)}, {(0,1),(1,2)}.\n```"
+            },
+            {
+                "content": "```\nInput: n = 3, k = 1\nOutput: 3\nExplanation: The 3 ways are {(0,1)}, {(0,2)}, {(1,2)}.\n```"
+            },
+            {
+                "content": "```\nInput: n = 30, k = 7\nOutput: 796297179\nExplanation: The total number of possible ways to draw 7 line segments is 3796297200. Taking this number modulo 10^9 + 7 gives us 796297179.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= n <= 1000`\n- `1 <= k <= n-1`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "number_of_sets",
+    "helpers_run_signature": "(solution_class: type, n: int, k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.number_of_sets(n, k)",
+    "helpers_assert_name": "number_of_sets",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_number_of_sets, run_number_of_sets\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfSetsOfKNonOverlappingLineSegments",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "number_of_sets",
+                "signature": "(self, n: int, k: int) -> int",
+                "body": "        # TODO: Implement number_of_sets\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_number_of_sets",
+                "signature": "(self, n: int, k: int, expected: int)",
+                "parametrize": "n, k, expected",
+                "test_cases": {
+                    "list": [
+                        "(4, 2, 5)",
+                        "(3, 1, 3)",
+                        "(30, 7, 796297179)",
+                        "(2, 1, 1)",
+                        "(3, 2, 1)",
+                        "(4, 1, 6)",
+                        "(4, 3, 1)",
+                        "(5, 2, 15)",
+                        "(5, 3, 7)",
+                        "(6, 3, 28)",
+                        "(10, 4, 1287)",
+                        "(10, 9, 1)",
+                        "(50, 10, 984308396)",
+                        "(1000, 1, 499500)",
+                        "(1000, 500, 70047606)",
+                        "(1000, 999, 1)"
+                    ]
+                },
+                "body": "        result = run_number_of_sets(Solution, n, k)\n        assert_number_of_sets(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_number_of_sets, assert_number_of_sets\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 4\nk = 2\nexpected = 5",
+    "playground_run": "result = run_number_of_sets(Solution, n, k)\nresult",
+    "playground_assert": "assert_number_of_sets(result, expected)"
+}

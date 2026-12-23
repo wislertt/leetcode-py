@@ -1,0 +1,104 @@
+{
+    "problem_name": "sequentially_ordinal_rank_tracker",
+    "solution_class_name": "SORTracker",
+    "problem_number": "2102",
+    "problem_title": "Sequentially Ordinal Rank Tracker",
+    "difficulty": "Hard",
+    "topics": "Design, Heap (Priority Queue), Data Stream, Ordered Set",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A scenic location is represented by its `name` and attractiveness `score`, where `name` is a **unique** string among all locations and `score` is an integer. Locations can be ranked from the best to the worst. The **higher** the score, the better the location. If the scores of two locations are equal, then the location with the **lexicographically smaller** name is better.\n\nYou are building a system that tracks the ranking of locations with the system initially starting with no locations. It supports:\n\n- **Adding** scenic locations, **one at a time**.\n- **Querying** the i<sup>th</sup> **best** location of **all locations already added**, where `i` is the number of times the system has been queried (including the current query).\n    - For example, when the system is queried for the 4<sup>th</sup> time, it returns the 4<sup>th</sup> best location of all locations already added.\n\nNote that the test data are generated so that **at any time**, the number of queries **does not exceed** the number of locations added to the system.\n\nImplement the `SORTracker` class:\n\n- `SORTracker()` Initializes the tracker system.\n- `void add(string name, int score)` Adds a scenic location with `name` and `score` to the system.\n- `string get()` Queries and returns the i<sup>th</sup> best location, where `i` is the number of times this method has been invoked (including this invocation).",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput\n[\"SORTracker\", \"add\", \"add\", \"get\", \"add\", \"get\", \"add\", \"get\", \"add\", \"get\", \"add\", \"get\", \"get\"]\n[[], [\"bradford\", 2], [\"branford\", 3], [], [\"alps\", 2], [], [\"orland\", 2], [], [\"orlando\", 3], [], [\"alpine\", 2], [], []]\nOutput\n[null, null, null, \"branford\", null, \"alps\", null, \"bradford\", null, \"bradford\", null, \"bradford\", \"orland\"]\n\nExplanation:\nSORTracker tracker = new SORTracker(); // Initialize the tracker system.\ntracker.add(\"bradford\", 2); // Add location with name=\"bradford\" and score=2 to the system.\ntracker.add(\"branford\", 3); // Add location with name=\"branford\" and score=3 to the system.\ntracker.get();              // The sorted locations, from best to worst, are: branford, bradford.\n                            // Note that branford precedes bradford due to its higher score (3 > 2).\n                            // This is the 1st time get() is called, so return the best location: \"branford\".\ntracker.add(\"alps\", 2);     // Add location with name=\"alps\" and score=2 to the system.\ntracker.get();              // Sorted locations: branford, alps, bradford.\n                            // Note that alps precedes bradford even though they have the same score (2).\n                            // This is because \"alps\" is lexicographically smaller than \"bradford\".\n                            // Return the 2nd best location \"alps\", as it is the 2nd time get() is called.\ntracker.add(\"orland\", 2);   // Add location with name=\"orland\" and score=2 to the system.\ntracker.get();              // Sorted locations: branford, alps, bradford, orland.\n                            // Return \"bradford\", as it is the 3rd time get() is called.\ntracker.add(\"orlando\", 3);  // Add location with name=\"orlando\" and score=3 to the system.\ntracker.get();              // Sorted locations: branford, orlando, alps, bradford, orland.\n                            // Return \"bradford\".\ntracker.add(\"alpine\", 2);   // Add location with name=\"alpine\" and score=2 to the system.\ntracker.get();              // Sorted locations: branford, orlando, alpine, alps, bradford, orland.\n                            // Return \"bradford\".\ntracker.get();              // Sorted locations: branford, orlando, alpine, alps, bradford, orland.\n                            // Return \"orland\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `name` consists of lowercase English letters, and is unique among all locations.\n- `1 <= name.length <= 10`\n- `1 <= score <= 10^5`\n- At any time, the number of calls to `get` does not exceed the number of calls to `add`.\n- At most `4 * 10^4` calls **in total** will be made to `add` and `get`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "sor_tracker",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[str | int]])",
+    "helpers_run_body": "    tracker = None\n    results: list[str | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'SORTracker':\n            tracker = solution_class()\n            results.append(None)\n        elif op == 'add' and tracker is not None:\n            tracker.add(*args)\n            results.append(None)\n        elif op == 'get' and tracker is not None:\n            results.append(tracker.get())\n    return results, tracker",
+    "helpers_assert_name": "sor_tracker",
+    "helpers_assert_signature": "(result: list[str | None], expected: list[str | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_sor_tracker, run_sor_tracker\nfrom .solution import SORTracker",
+    "test_content": "",
+    "test_class_name": "SORTracker",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self) -> None",
+                "body": "        # TODO: Initialize tracker\n        pass"
+            },
+            {
+                "name": "add",
+                "signature": "(self, name: str, score: int) -> None",
+                "body": "        # TODO: Implement add\n        pass"
+            },
+            {
+                "name": "get",
+                "signature": "(self) -> str",
+                "body": "        # TODO: Implement get\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_sor_tracker",
+                "signature": "(self, operations: list[str], inputs: list[list[str | int]], expected: list[str | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['SORTracker', 'add', 'add', 'get', 'add', 'get', 'add', 'get', 'add', 'get', 'add', 'get', 'get'], [[], ['bradford', 2], ['branford', 3], [], ['alps', 2], [], ['orland', 2], [], ['orlando', 3], [], ['alpine', 2], [], []], [None, None, None, 'branford', None, 'alps', None, 'bradford', None, 'bradford', None, 'bradford', 'orland'])",
+                        "(['SORTracker', 'add', 'get'], [[], ['a', 1], []], [None, None, 'a'])",
+                        "(['SORTracker', 'add', 'get'], [[], ['zzzzzzzzzz', 100000], []], [None, None, 'zzzzzzzzzz'])",
+                        "(['SORTracker', 'add', 'add', 'get', 'get'], [[], ['b', 5], ['a', 5], [], []], [None, None, None, 'a', 'b'])",
+                        "(['SORTracker', 'add', 'add', 'add', 'get', 'get', 'get'], [[], ['ab', 3], ['a', 3], ['abc', 3], [], [], []], [None, None, None, None, 'a', 'ab', 'abc'])",
+                        "(['SORTracker', 'add', 'add', 'add', 'get', 'get', 'get'], [[], ['a', 1], ['b', 2], ['c', 3], [], [], []], [None, None, None, None, 'c', 'b', 'a'])",
+                        "(['SORTracker', 'add', 'add', 'add', 'get', 'get', 'get'], [[], ['c', 3], ['b', 2], ['a', 1], [], [], []], [None, None, None, None, 'c', 'b', 'a'])",
+                        "(['SORTracker', 'add', 'get', 'add', 'get', 'add', 'get'], [[], ['m', 10], [], ['z', 20], [], ['a', 30], []], [None, None, 'm', None, 'm', None, 'm'])",
+                        "(['SORTracker', 'add', 'get', 'add', 'get', 'add', 'get'], [[], ['m', 10], [], ['a', 1], [], ['b', 1], []], [None, None, 'm', None, 'a', None, 'b'])",
+                        "(['SORTracker', 'add', 'add', 'get', 'add', 'get', 'add', 'get', 'add', 'get'], [[], ['d', 4], ['e', 4], [], ['c', 4], [], ['b', 4], [], ['a', 4], []], [None, None, None, 'd', None, 'd', None, 'd', None, 'd'])",
+                        "(['SORTracker', 'add', 'add', 'add', 'get', 'add', 'add', 'get', 'get', 'add', 'get', 'get'], [[], ['x', 7], ['y', 9], ['w', 7], [], ['v', 9], ['u', 8], [], [], ['t', 100000], [], []], [None, None, None, None, 'y', None, None, 'y', 'u', None, 'u', 'w'])",
+                        "(['SORTracker', 'add', 'add', 'get', 'get', 'add', 'get'], [[], ['cc', 1], ['ccc', 4], [], [], ['caa', 2], []], [None, None, None, 'ccc', 'cc', None, 'cc'])",
+                        "(['SORTracker', 'add', 'add', 'get', 'get', 'add', 'get', 'add', 'get', 'add', 'add'], [[], ['aa', 3], ['cc', 2], [], [], ['ab', 2], [], ['cbc', 2], [], ['c', 2], ['b', 2]], [None, None, None, 'aa', 'cc', None, 'cc', None, 'cc', None, None])",
+                        "(['SORTracker', 'add', 'add', 'add', 'add', 'get', 'add', 'get', 'get', 'get', 'add', 'add', 'get', 'add', 'get', 'add', 'get'], [[], ['cc', 2], ['c', 4], ['b', 1], ['bba', 2], [], ['ba', 4], [], [], [], ['ccc', 2], ['aaa', 1], [], ['aa', 2], [], ['cbb', 2], []], [None, None, None, None, None, 'c', None, 'c', 'bba', 'cc', None, None, 'ccc', None, 'ccc', None, 'ccc'])",
+                        "(['SORTracker', 'add', 'add', 'get', 'get', 'add', 'get', 'add', 'add', 'add', 'add', 'get', 'get', 'get', 'get', 'add', 'add', 'add', 'get', 'add', 'add', 'add', 'get', 'get', 'get'], [[], ['aa', 1], ['bc', 1], [], [], ['a', 4], [], ['acb', 4], ['ca', 2], ['ab', 3], ['bb', 2], [], [], [], [], ['bac', 3], ['c', 1], ['b', 4], [], ['caa', 4], ['aac', 2], ['cba', 4], [], [], []], [None, None, None, 'aa', 'bc', None, 'bc', None, None, None, None, 'bb', 'ca', 'aa', 'bc', None, None, None, 'aa', None, None, None, 'bb', 'ca', 'aa'])"
+                    ]
+                },
+                "body": "        result, _ = run_sor_tracker(SORTracker, operations, inputs)\n        assert_sor_tracker(result, expected)"
+            },
+            {
+                "name": "test_sor_tracker_near_limits",
+                "signature": "(self, operations: list[str], inputs: list[list[str | int]], expected: list[str | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['SORTracker'] + ['add'] * 20000 + ['get'] * 20000, [[]] + [[''.join('abcdefghij'[int(d)] for d in f'{i:05}'), 100000] for i in range(20000)] + [[]] * 20000, [None] * 20001 + [''.join('abcdefghij'[int(d)] for d in f'{i:05}') for i in range(20000)])",
+                        "(['SORTracker'] + ['add', 'get'] * 20000, [[]] + [x for i in range(20000) for x in ([''.join('abcdefghij'[int(d)] for d in f'{i:05}'), i + 1], [])], [None] + [None, 'aaaaa'] * 20000)"
+                    ]
+                },
+                "body": "        result, _ = run_sor_tracker(SORTracker, operations, inputs)\n        assert_sor_tracker(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_sor_tracker, assert_sor_tracker\nfrom solution import SORTracker",
+    "playground_setup": "# Example test case\noperations = ['SORTracker', 'add', 'add', 'get', 'add', 'get', 'add', 'get', 'add', 'get', 'add', 'get', 'get']\ninputs: list[list[str | int]] = [[], ['bradford', 2], ['branford', 3], [], ['alps', 2], [], ['orland', 2], [], ['orlando', 3], [], ['alpine', 2], [], []]\nexpected = [None, None, None, 'branford', None, 'alps', None, 'bradford', None, 'bradford', None, 'bradford', 'orland']",
+    "playground_run": "result, tracker = run_sor_tracker(SORTracker, operations, inputs)\nprint(result)\ntracker",
+    "playground_assert": "assert_sor_tracker(result, expected)"
+}

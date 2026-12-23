@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Concurrency
-**Tags:**
 
 **LeetCode:** [Problem 1116](https://leetcode.com/problems/print-zero-even-odd/description/)
 

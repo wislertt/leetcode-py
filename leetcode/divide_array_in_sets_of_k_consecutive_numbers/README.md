@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1296](https://leetcode.com/problems/divide-array-in-sets-of-k-consecutive-numbers/description/)
 

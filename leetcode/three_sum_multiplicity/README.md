@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Two Pointers, Sorting, Counting
-**Tags:**
 
 **LeetCode:** [Problem 923](https://leetcode.com/problems/three-sum-multiplicity/description/)
 

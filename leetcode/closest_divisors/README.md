@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Prime Factorization
-**Tags:**
 
 **LeetCode:** [Problem 1362](https://leetcode.com/problems/closest-divisors/description/)
 

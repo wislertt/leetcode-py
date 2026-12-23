@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Search, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 1182](https://leetcode.com/problems/shortest-distance-to-target-color/description/)
 

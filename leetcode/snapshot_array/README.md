@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Binary Search, Design, Persistent Data Structure
-**Tags:**
 
 **LeetCode:** [Problem 1146](https://leetcode.com/problems/snapshot-array/description/)
 

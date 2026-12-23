@@ -1,0 +1,112 @@
+{
+    "problem_name": "next_palindrome_using_same_digits",
+    "solution_class_name": "Solution",
+    "problem_number": "1842",
+    "problem_title": "Next Palindrome Using Same Digits",
+    "difficulty": "Hard",
+    "topics": "Two Pointers, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a numeric string `num`, representing a very large **palindrome**.\n\nReturn *the **smallest palindrome larger than** `num` that can be created by rearranging its digits. If no such palindrome exists, return an empty string* `\"\"`.\n\nA **palindrome** is a number that reads the same backward as forward.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: num = \"1221\"\nOutput: \"2112\"\nExplanation: The next palindrome larger than \"1221\" is \"2112\".\n```"
+            },
+            {
+                "content": "```\nInput: num = \"32123\"\nOutput: \"\"\nExplanation: No palindromes larger than \"32123\" can be made by rearranging the digits.\n```"
+            },
+            {
+                "content": "```\nInput: num = \"45544554\"\nOutput: \"54455445\"\nExplanation: The next palindrome larger than \"45544554\" is \"54455445\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= num.length <= 10^5`\n- `num` is a **palindrome**.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "next_palindrome",
+    "helpers_run_signature": "(solution_class: type, num: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.next_palindrome(num)",
+    "helpers_assert_name": "next_palindrome",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_next_palindrome, run_next_palindrome\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NextPalindromeUsingSameDigits",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "next_palindrome",
+                "signature": "(self, num: str) -> str",
+                "body": "        # TODO: Implement next_palindrome\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_next_palindrome",
+                "signature": "(self, num: str, expected: str)",
+                "parametrize": "num, expected",
+                "test_cases": {
+                    "list": [
+                        "('1221', '2112')",
+                        "('32123', '')",
+                        "('45544554', '54455445')",
+                        "('1', '')",
+                        "('11', '')",
+                        "('121', '')",
+                        "('1111', '')",
+                        "('123321', '132231')",
+                        "('321123', '')",
+                        "('1001', '')",
+                        "('1200021', '2010102')",
+                        "('9229', '')",
+                        "('13531', '31513')",
+                        "('12344321', '12433421')",
+                        "('99811899', '')",
+                        "('1234554321', '1235445321')",
+                        "('120060021', '200161002')",
+                        "('2211001122', '')"
+                    ]
+                },
+                "body": "        result = run_next_palindrome(Solution, num)\n        assert_next_palindrome(result, expected)"
+            },
+            {
+                "name": "test_next_palindrome_near_limits",
+                "signature": "(self, num: str, expected: str)",
+                "parametrize": "num, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('1' * 100000, '', id=\"all-ones\")",
+                        "pytest.param('9' * 25000 + '1' * 50000 + '9' * 25000, '', id=\"descending-half\")",
+                        "pytest.param('1' * 49999 + '22' + '1' * 49999, '1' * 49998 + '2112' + '1' * 49998, id=\"swap-at-middle\")",
+                        "pytest.param('1' + '2' * 99998 + '1', '21' + '2' * 99996 + '12', id=\"move-front-digit\")",
+                        "pytest.param('1' * 49998 + '232' + '1' * 49998, '1' * 49997 + '21312' + '1' * 49997, id=\"odd-length\")"
+                    ]
+                },
+                "body": "        result = run_next_palindrome(Solution, num)\n        assert_next_palindrome(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_next_palindrome, assert_next_palindrome\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnum = '1221'\nexpected = '2112'",
+    "playground_run": "result = run_next_palindrome(Solution, num)\nresult",
+    "playground_assert": "assert_next_palindrome(result, expected)"
+}

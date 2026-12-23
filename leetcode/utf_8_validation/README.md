@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 393](https://leetcode.com/problems/utf-8-validation/description/)
 

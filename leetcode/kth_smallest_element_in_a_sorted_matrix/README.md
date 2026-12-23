@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Search, Sorting, Heap (Priority Queue), Matrix
-**Tags:**
 
 **LeetCode:** [Problem 378](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/description/)
 

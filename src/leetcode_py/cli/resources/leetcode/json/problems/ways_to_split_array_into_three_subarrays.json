@@ -1,0 +1,108 @@
+{
+    "problem_name": "ways_to_split_array_into_three_subarrays",
+    "solution_class_name": "Solution",
+    "problem_number": "1712",
+    "problem_title": "Ways to Split Array Into Three Subarrays",
+    "difficulty": "Medium",
+    "topics": "Array, Two Pointers, Binary Search, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A split of an integer array is **good** if:\n\n- The array is split into three **non-empty** contiguous subarrays - named `left`, `mid`, `right` respectively from left to right.\n- The sum of the elements in `left` is less than or equal to the sum of the elements in `mid`, and the sum of the elements in `mid` is less than or equal to the sum of the elements in `right`.\n\nGiven `nums`, an array of **non-negative** integers, return *the number of **good** ways to split* `nums`. As the number may be too large, return it **modulo** 10<sup>9</sup> + 7.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [1,1,1]\nOutput: 1\nExplanation: The only good way to split nums is [1] [1] [1].\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,2,2,2,5,0]\nOutput: 3\nExplanation: There are three good ways of splitting nums:\n[1] [2] [2,2,5,0]\n[1] [2,2] [2,5,0]\n[1,2] [2,2] [5,0]\n```"
+            },
+            {
+                "content": "```\nInput: nums = [3,2,1]\nOutput: 0\nExplanation: There is no good way to split nums.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>3 <= nums.length <= 10<sup>5</sup></code>\n- <code>0 <= nums[i] <= 10<sup>4</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "ways_to_split",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.ways_to_split(nums)",
+    "helpers_assert_name": "ways_to_split",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_ways_to_split, run_ways_to_split\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "WaysToSplitArrayIntoThreeSubarrays",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "ways_to_split",
+                "signature": "(self, nums: list[int]) -> int",
+                "body": "        # TODO: Implement ways_to_split\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_ways_to_split",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 1, 1], 1)",
+                        "([1, 2, 2, 2, 5, 0], 3)",
+                        "([3, 2, 1], 0)",
+                        "([0, 0, 0], 1)",
+                        "([0, 0, 0, 0], 3)",
+                        "([1, 2, 3], 1)",
+                        "([2, 1, 1], 0)",
+                        "([1, 1, 2], 1)",
+                        "([5, 0, 5, 0, 5], 4)",
+                        "([0, 0, 1], 1)",
+                        "([10000, 10000, 10000], 1)",
+                        "([1, 2, 3, 4, 5, 6, 7, 8], 10)",
+                        "([8, 7, 6, 5, 4, 3, 2, 1], 1)",
+                        "([4, 1, 3, 2, 6, 0, 0, 9, 2], 9)"
+                    ]
+                },
+                "body": "        result = run_ways_to_split(Solution, nums)\n        assert_ways_to_split(result, expected)"
+            },
+            {
+                "name": "test_ways_to_split_near_limits",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([0] * 100000, 999849973)",
+                        "([10000] * 100000, 833333333)",
+                        "([10000] + [0] * 99999, 0)",
+                        "([0] * 99999 + [10000], 999849973)",
+                        "(list(range(10001)) * 9, 747361712)"
+                    ]
+                },
+                "body": "        result = run_ways_to_split(Solution, nums)\n        assert_ways_to_split(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_ways_to_split, assert_ways_to_split\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [1, 2, 2, 2, 5, 0]\nexpected = 3",
+    "playground_run": "result = run_ways_to_split(Solution, nums)\nresult",
+    "playground_assert": "assert_ways_to_split(result, expected)"
+}
