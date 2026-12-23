@@ -5,12 +5,14 @@ description: "lcpy reports a problem number, name, or tag it cannot find. Check 
 ---
 
 ```
-Error: Problem number 42 not found
+Error: Problem number 99999 not found
 ```
 
 `lcpy gen` resolves numbers and tags against the JSON catalog bundled with
 your installed version. The error means the number, name, or tag is not in
-that catalog. A close cousin, reported as a warning during bulk runs:
+that catalog. An unknown number stops the whole run before anything is
+generated; an unknown tag prints `No problems found with tag`. An unknown
+name is skipped with a warning, and the run exits with code 1:
 
 ```
 Warning: JSON file not found for problem 'two-sum', skipping
@@ -22,8 +24,8 @@ the name is spelled as a slug instead of snake_case.
 ## Reproduce
 
 ```bash
-lcpy gen -n 42
-# Error: Problem number 42 not found
+lcpy gen -n 99999
+# Error: Problem number 99999 not found
 
 lcpy gen -s two-sum
 # Warning: JSON file not found for problem 'two-sum', skipping
@@ -47,7 +49,8 @@ lcpy gen -s two_sum
 ```
 
 - **Problem added to the repo after you installed**: upgrade the package,
-  `pip install --upgrade leetcode-py-sdk`, then generate again.
+  `pip install --upgrade leetcode-py-sdk` (with `uv`:
+  `uv pip install --upgrade leetcode-py-sdk`), then generate again.
 - **Problem not in the catalog at all**: it has to be scraped and added
   first; see [Problem Creation](/contributing/problem-creation).
 

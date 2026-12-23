@@ -29,15 +29,19 @@ One CLI: `lcpy` generates and lists. `bake` tasks exist only inside a clone of t
 ## Generating problems
 
 ```bash
-pip install leetcode-py-sdk pytest   # pytest runs the generated suites
+mkdir my-practice && cd my-practice
+python3 -m venv .venv
+source .venv/bin/activate
+pip install leetcode-py-sdk pytest
 ```
 
 ```bash
-mkdir my-practice && cd my-practice
-lcpy gen -t grind-75    # a full practice env, no repo checkout needed
+lcpy gen -t grind-75 -o grind-75          # all Grind 75 problems
 ```
 
-`gen` selects problems by number (`-n 1`), slug (`-s two-sum`), collection tag (`-t blind-75`), difficulty (`-d Easy`), or `--all`; repeatable flags accept several values. `-o` sets the output directory and `--force` overwrites existing files. `gen` refuses to clobber without `--force`.
+Install `leetcode-py-sdk` and `pytest` into one environment: the suites import `leetcode_py`, which a `uv tool install` does not expose.
+
+`gen` selects problems with exactly one of `-n 1` (number), `-s two_sum` (directory name), `-t blind-75` (collection tag) or `--all`; `-n` and `-s` repeat. `-d Easy` only filters that selection. `-o` sets the output directory. `gen` leaves an existing problem directory as it is and reports an error; `--force` overwrites it, a solved `solution.py` included.
 
 ## Problem anatomy
 
@@ -102,8 +106,9 @@ These tags ship in the catalog: `grind-75`, `grind`, `blind-75`, `neetcode-150`,
 ## Common gotchas
 
 - `lcpy` is the published CLI (`leetcode-py-sdk` on PyPI) and runs in any repo; `bake` tasks need this repo's `bakefile.py`.
-- `gen` fails on existing files; add `--force`.
-- Problems are snake_case directories (`two_sum`), LeetCode slugs are kebab-case (`two-sum`); `-s` takes the slug, `-p` in `bake p-test` takes the directory name.
+- `gen` fails on an existing problem: generate into another `-o` directory. Use `--force` only when the user accepts losing their `solution.py`.
+- Run `pytest` inside one output directory: the same problem in two trees below it stops collection.
+- Problems are snake_case directories (`two_sum`), LeetCode slugs are kebab-case (`two-sum`); `lcpy gen -s` and `bake p-test -p` take the directory name, `lcpy scrape -s` takes the slug.
 - `@logged_test` wraps the test function and must sit directly above `@pytest.mark.parametrize`.
 
 ## Machine-readable docs

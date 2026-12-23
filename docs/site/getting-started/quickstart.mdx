@@ -1,13 +1,16 @@
 ---
-title: "lcpy Quickstart: First Problem in 5 Commands"
+title: "lcpy Quickstart: Your First Problem"
 sidebarTitle: Quickstart
 description: Generate your first problem, run its tests, and solve it.
 ---
 
-From a clean install to a solved problem in five commands. Install the
-package first, with `pytest` to run the tests:
+From a clean install to a solved problem. You need Python 3.11+; for `uv` or
+Windows, see [Installation](/getting-started/installation).
 
 ```bash
+mkdir my-practice && cd my-practice
+python3 -m venv .venv
+source .venv/bin/activate
 pip install leetcode-py-sdk pytest
 ```
 
@@ -18,14 +21,7 @@ lcpy gen -n 1   # Two Sum
 ```
 
 This creates a `two_sum/` directory in the current folder, with a
-complete, testable scaffold. You can also generate a whole collection at once:
-
-```bash
-lcpy gen -t grind-75      # all Grind 75 problems
-lcpy gen -t neetcode-250  # the full NeetCode 250 roadmap
-```
-
-Browse every collection in the [Catalog](/catalog).
+complete, testable scaffold.
 
 ## 2. Look at what you got
 
@@ -76,19 +72,21 @@ class Solution:
 python -m pytest test_solution.py
 ```
 
-All green? Move to the next problem. Stuck? Drop into `playground.ipynb` and
-inspect your data structures: trees, linked lists, and graphs all render as
-diagrams. See [Visualizations](/practice/visualizations).
+All green? Move to the next problem. Stuck? Open `playground.ipynb`
+([Notebooks](/practice/notebooks)) and inspect your data structures
+([Visualizations](/practice/visualizations)).
 
-## Working inside this repository
+## 6. Generate a collection
 
-If you cloned the repo for development, the same loop goes through `bake`:
+Go back to `my-practice` and give each collection its own folder, so it does
+not collide with problems you [already have](/troubleshooting/files-already-exist):
 
 ```bash
-bake p-test -p two_sum   # test one problem
-bake p-gen -p two_sum    # regenerate one problem from its JSON template
-bake test                # run the whole suite
+cd ..
+lcpy gen -t grind-75 -o grind-75          # all Grind 75 problems
+lcpy gen -t neetcode-250 -o neetcode-250  # the full NeetCode 250 roadmap
 ```
 
-See the [bakefile reference](/contributing/bakefile) for everything else the
-runner provides.
+To test a whole collection, run `pytest`
+[inside its folder](/practice/test-locally#a-whole-practice-tree-works-the-same).
+Browse every collection in the [Catalog](/catalog).

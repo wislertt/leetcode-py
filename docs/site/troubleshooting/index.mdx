@@ -1,19 +1,37 @@
 ---
 title: "lcpy Errors and Troubleshooting"
 sidebarTitle: Troubleshooting
-description: "Fixes for the lcpy errors users hit most, each on its own page, plus contributor fixes for bake tasks and generated-file drift."
+description: "Fixes for the errors lcpy users hit most, plus contributor fixes for bake tasks and generated-file drift."
 ---
 
-Every user-facing error gets its own page with the exact message, the
-cause, and the fix:
+## Using lcpy
 
 - [lcpy gen Error: Problem Not Found](/troubleshooting/unknown-problem)
 - [lcpy gen Error: Problem Already Exists](/troubleshooting/files-already-exist)
 - [Visualizations Show ASCII Instead of Diagrams](/troubleshooting/graphviz-missing)
-- [Playground Notebook Cells Do Not Render](/troubleshooting/notebook-cells)
 
-The rest of this page covers contributor-side failures in the repository
-itself.
+### No module named pytest, or No module named 'leetcode_py'
+
+The Python running the tests lacks the packages. Activate your practice
+environment (`source .venv/bin/activate`), or
+[install into one](/getting-started/installation#install-the-cli). A
+`uv tool install` cannot run the tests.
+
+### externally-managed-environment
+
+`pip` refused to install into the system Python. Use a
+[virtual environment](/getting-started/installation#install-the-cli).
+
+### ERROR: file or directory not found: test_solution.py
+
+You are not in a problem folder. `cd two_sum` first (or the folder of the
+problem you want), then rerun.
+
+## For contributors
+
+The rest of this page covers failures in a clone of the repository.
+
+- [Playground Notebook Cells Do Not Render](/troubleshooting/notebook-cells)
 
 ## check-consistency reports drift
 
