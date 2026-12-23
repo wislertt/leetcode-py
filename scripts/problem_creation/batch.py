@@ -53,7 +53,14 @@ CATALOG = Path("docs/site/catalog")
 COUNT_FILES = ("README.md", "docs/site/index.mdx", "docs/site/getting-started/why-leetcode-py.mdx")
 COUNT = re.compile(r"(?<=problem-count:start).*?(?=problem-count:end)", re.DOTALL)
 STUB = "# TODO: Implement"
-SPELLED_CLASS = re.compile(r"\[\^?(?:0-9|(?:a-z|A-Z|0-9|_){4})\]")
+# An odd run of backslashes escapes the bracket; the lookaheads require all four parts of a word
+SPELLED_CLASS = re.compile(
+    r"(?<!\\)(?:\\\\)*"
+    r"\[\^?(?:0-9|(?=[^]]*a-z)(?=[^]]*A-Z)(?=[^]]*0-9)(?=[^]]*_)(?:a-z|A-Z|0-9|_){4})\]"
+)
+TAKES_PATTERN = frozenset(
+    ["compile", "search", "match", "fullmatch", "split", "findall", "finditer", "sub", "subn"]
+)
 STATUS_LINE = re.compile(r"^\W*status\W+(PASS|FAIL)\b", re.MULTILINE)
 FACTS = re.compile(r"^\W*facts\b\W*?:[ *]*(.*)", re.MULTILINE | re.DOTALL)
 EXAMPLES = re.compile(r"^\W*examples\b\W*?:[ *]*(.*)", re.MULTILINE)
@@ -284,12 +291,14 @@ def _regex_defect(solution: Path) -> str | None:
     for node in ast.walk(ast.parse(solution.read_bytes())):
         match node:
             case ast.Call(
-                func=ast.Attribute(value=ast.Name(id="re")),
+                func=ast.Attribute(value=ast.Name(id="re"), attr=function),
                 args=[ast.Constant(value=str(pattern)), *_],
-            ) if SPELLED_CLASS.search(pattern):
+            ) if function in TAKES_PATTERN and SPELLED_CLASS.search(pattern):
                 return (
                     f"{solution.as_posix()}:{node.lineno}: write `\\d` for `[0-9]` and `\\w` "
-                    "for `[A-Za-z0-9_]` (`\\D` and `\\W` for the negated ones)"
+                    "for `[A-Za-z0-9_]` (`\\D` and `\\W` for the negated ones). `\\d` and `\\w` "
+                    "also match non-ASCII characters, so input not limited to ASCII needs "
+                    "`flags=re.ASCII`"
                 )
     return None
 
@@ -946,7 +955,7 @@ def summary(tsv: bool) -> None:
     print(f"problems per hour: {speed}{note}")
     seconds = [(row.end or 0) - row.spawned for row in judged]
     mean = f"{sum(seconds) / len(seconds):.0f}" if seconds else "n/a"
-    print(f"mean subagent seconds: {mean}")
+    print(f"mean subagent seconds: {mean}{note}")
     in_flight = f"{sum(seconds) / (hours * 3600):.1f}" if judged and hours > 0 else "n/a"
     print(f"mean attempts in flight: {in_flight}{note}")
     first = {row.number: row.result for row in reversed(judged)}
