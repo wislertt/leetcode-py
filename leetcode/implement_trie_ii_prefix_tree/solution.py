@@ -1,6 +1,6 @@
 from typing import Any
 
-from leetcode_py.data_structures import DictTree, RecursiveDict
+from leetcode_py.data_structures import DictTree
 
 
 class Trie(DictTree[str]):
@@ -11,7 +11,6 @@ class Trie(DictTree[str]):
     # Space: O(1)
     def __init__(self) -> None:
         super().__init__()
-        self.root: RecursiveDict[str] = {}
 
     # Time: O(m) where m is word length
     # Space: O(m)

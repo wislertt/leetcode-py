@@ -2,7 +2,7 @@ from collections import Counter
 
 
 class Solution:
-    # Time: O(n log m), m = max(max(nums), high)
+    # Time: O(n log high)
     # Space: O(n)
     def count_pairs(self, nums: list[int], low: int, high: int) -> int:
         prefixes = Counter(nums)

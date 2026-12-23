@@ -1,6 +1,6 @@
 class Solution:
-    # Time: O((n + m) * s) bit operations, s = max(target, min(base_costs))
-    # Space: O(s)
+    # Time: O((n + m) * (s + c)) bit operations, s = max(target, min(base_costs)), c = largest cost
+    # Space: O(s + c)
     def closest_cost(self, base_costs: list[int], topping_costs: list[int], target: int) -> int:
         # Bit c of reachable is set when cost c can be made; costs above limit are never best
         limit = max(2 * target, min(base_costs))
