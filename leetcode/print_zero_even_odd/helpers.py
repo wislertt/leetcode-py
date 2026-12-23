@@ -25,6 +25,7 @@ def run_print_zero_even_odd(
 def assert_print_zero_even_odd(result: list[tuple[str, int]], expected: str) -> bool:
     assert "".join(str(number) for _, number in result) == expected
     for name, number in result:
-        owner = "zero" if number == 0 else "odd" if number % 2 else "even"
+        parity = "odd" if number % 2 else "even"
+        owner = "zero" if number == 0 else parity
         assert name == owner, f"{name}() printed {number}"
     return True

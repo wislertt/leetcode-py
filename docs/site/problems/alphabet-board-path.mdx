@@ -65,11 +65,13 @@ class Solution:
         for char in target:
             next_row, next_col = divmod(ord(char) - ord("a"), 5)
             # "z" is alone in its row: go up or left before down or right to stay on the board
-            path.append("U" * (row - next_row))
-            path.append("L" * (col - next_col))
-            path.append("D" * (next_row - row))
-            path.append("R" * (next_col - col))
-            path.append("!")
+            path += [
+                "U" * (row - next_row),
+                "L" * (col - next_col),
+                "D" * (next_row - row),
+                "R" * (next_col - col),
+                "!",
+            ]
             row, col = next_row, next_col
         return "".join(path)
 ```

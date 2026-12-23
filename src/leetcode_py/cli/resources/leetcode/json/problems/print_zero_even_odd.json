@@ -28,7 +28,7 @@
     "helpers_run_body": "    printer = solution_class(n)\n    events: list[tuple[str, int]] = []\n\n    def call(name: str) -> None:\n        getattr(printer, name)(lambda number: events.append((name, number)))\n\n    # Daemon threads, so a deadlocked solution fails the test and does not hang it\n    threads = [Thread(target=call, args=(name,), daemon=True) for name in start_order]\n    for thread in threads:\n        thread.start()\n    deadline = monotonic() + 10\n    for thread in threads:\n        thread.join(max(0.0, deadline - monotonic()))\n    assert not any(thread.is_alive() for thread in threads), 'a thread never finished'\n    return events",
     "helpers_assert_name": "print_zero_even_odd",
     "helpers_assert_signature": "(result: list[tuple[str, int]], expected: str) -> bool",
-    "helpers_assert_body": "    assert ''.join(str(number) for _, number in result) == expected\n    for name, number in result:\n        owner = 'zero' if number == 0 else 'odd' if number % 2 else 'even'\n        assert name == owner, f'{name}() printed {number}'\n    return True",
+    "helpers_assert_body": "    assert ''.join(str(number) for _, number in result) == expected\n    for name, number in result:\n        parity = 'odd' if number % 2 else 'even'\n        owner = 'zero' if number == 0 else parity\n        assert name == owner, f'{name}() printed {number}'\n    return True",
     "solution_imports": "from collections.abc import Callable",
     "solution_contents": "",
     "solution_class_content": "",
