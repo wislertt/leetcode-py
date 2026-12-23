@@ -8,3 +8,7 @@ Every subagent reads `problem-creation/SKILL.md` (about 39,000 characters) and `
 - Hypothesis: a subagent uses fewer tokens, with no more retries.
 - Success: half the characters, and the same share of first-try PASS over one batch of 50 or more.
 - Metric: tokens per subagent and first-try PASS share.
+
+## Comments
+
+- 2026-12-23: batch of 10, interrupted and resumed, 8 subagents before the interruption and 4 after. First-try PASS: 10 of 10. Tokens per subagent: about 52,000, over the 4 agents after the resume, with the skills untrimmed (baseline).

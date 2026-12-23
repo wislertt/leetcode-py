@@ -13,3 +13,7 @@ Left:
 - Hypothesis: the skill loses about a third of its text, and no batch loses or invents a number.
 - Success: one batch of 50 or more with no hand-corrected manifest, problem name or tag.
 - Metric: hand corrections per batch, from the debrief.
+
+## Comments
+
+- 2026-12-23: batch of 10, interrupted and resumed, 8 subagents before the interruption and 4 after. Hand corrections: 0. Every problem was untagged, so the tag insert did not run. 89.7 problems per hour (resumed, not comparable).
