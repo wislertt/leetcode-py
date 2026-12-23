@@ -60,10 +60,14 @@ The full pipeline is documented in
 ## Repo-wide tasks
 
 Inherited from bakefile's built-in library tasks: `bake test` (unit
-tests), `bake test-e2e` (builds the wheel, installs it in a clean environment and
-solves a generated problem), `bake test-all`, `bake lint`, `bake clean`, `bake setup-dev`,
+tests), `bake test-e2e`, `bake test-all`, `bake lint`, `bake clean`, `bake setup-dev`,
 `bake update` (upgrade dependencies), `bake build`, `bake deploy`, `bake bd`,
 `bake check-deploy`, `bake version`. Unit tests run in
 parallel, so keep them independent of each other. See
 the [bakefile docs](https://bakefile.wisl.dev/) for what the runner itself
 provides.
+
+`bake test-e2e` builds the wheel, installs it in a clean environment and solves a
+generated problem. It also runs the `bash` blocks of the README and user docs. A
+command that cannot run there goes in the skip list of
+`tests/e2e/test_documented_commands.py`, with its reason.

@@ -68,7 +68,9 @@ templates, compares the result with the committed files, and checks that each pr
 test cases](#add-one-problem-with-your-agent).
     - `test-cross-platform` runs the unit tests on macOS and Windows, and the end-to-end test on \
 Linux, macOS and Windows, all on Python 3.11. The end-to-end test builds the wheel, installs it in \
-a clean environment and solves a generated problem with it. Run it with `bake test-e2e`.
+a clean environment and solves a generated problem with it. It also runs the `bash` blocks of \
+`README.md` and the user docs against that wheel, on Linux and macOS. See \
+`tests/e2e/test_documented_commands.py`. Run it with `bake test-e2e`.
     - `live-scrape` runs `lcpy scrape` against LeetCode. It fails only on `our code broke`, which \
 needs a fix. `LeetCode blocked us` and `LeetCode could not be reached` are warnings on a passing \
 check. A unit test that connects to another host fails, so run it against a saved response.
@@ -128,8 +130,9 @@ def drop_contributing_setup(template: ManagedFile) -> ManagedFile:
     if not found or found[0] != CONTRIBUTING_SETUP:
         raise ManagedContentError(
             f"template {template.key}: the 'Setup and checks' section is missing or changed; "
-            "carry the change to CONTRIBUTING.md's own setup, then update "
-            "CONTRIBUTING_SETUP in bakefile.py"
+            "see bakelib/factories/managed/contributing.md for the new text, carry the change to "
+            "the 'Development Setup' text in CONTRIBUTING.md, then update CONTRIBUTING_SETUP in "
+            "bakefile.py"
         )
     return ManagedFile.from_text(source[: found.start()] + source[found.end() :])
 
@@ -153,7 +156,7 @@ class MyBakebook(
     ci: bool = False
     problem: str = "maximum_split_of_positive_even_integers"
 
-    # Staged template changed: restore the file and bake.lock, `bake mc sync`, then edit blocks
+    # Staged template changed: restore CONTRIBUTING.md and bake.lock, `bake mc sync`, edit blocks
     def _get_managed_files(self) -> dict[str, ManagedFile]:
         # TODO: give bakelib's template a block above "Read first" and a setup section a repo can
         # leave out, then drop this copy
@@ -207,7 +210,7 @@ class MyBakebook(
             parallel=True,
         )
         e2e = self._pytest_step(
-            "tests/e2e/", tier="e2e", durations=durations, coverage_report=False
+            "tests/e2e/", tier="e2e", durations=durations, coverage_report=False, parallel=True
         )
         return (
             super()

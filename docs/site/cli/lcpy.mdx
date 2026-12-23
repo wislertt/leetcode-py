@@ -31,7 +31,8 @@ package.
 | `--no-check`         | Skip the format and check pass after generating      |
 
 Pick problems with exactly one of `-n`, `-s`, `-t` or `--all`; `-d` only
-filters that choice.
+filters that choice. When no selected problem has that difficulty, `lcpy` prints
+`No problems matched difficulty 'Hard'`. With `-t`, the message also names the tag.
 
 Each line below is a separate example:
 
@@ -48,7 +49,7 @@ After generating, `lcpy` formats and checks the new files. Lines such as
 `Found 2 errors (2 fixed, 0 remaining).` are that pass at work, not a failure.
 If a problem fails during generation, for example because it
 [already exists](/troubleshooting/files-already-exist), the others are still
-generated but the pass is skipped.
+generated, formatted and checked, and the command exits with code 1.
 
 What lands on disk is documented in
 [Problem Anatomy](/practice/problem-anatomy), and running the suites is

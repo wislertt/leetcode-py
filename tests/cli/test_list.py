@@ -75,3 +75,10 @@ def test_list_combined_filters():
     assert result.exit_code == 0
     assert "LeetCode Problems" in result.stdout
     assert "Two Sum" in result.stdout
+
+
+def test_list_says_when_tag_and_difficulty_match_no_problem(easy_only_tag):
+    result = runner.invoke(app, ["list", "-t", easy_only_tag, "-d", "Hard"])
+
+    assert result.exit_code == 0
+    assert "No problems matched tag 'easy-only' and difficulty 'Hard'" in result.stderr
