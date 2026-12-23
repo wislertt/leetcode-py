@@ -24,7 +24,7 @@ We know that there is a defect in **at most one** of the sensors. Return _the se
 Input: sensor1 = [2,3,4,5], sensor2 = [2,1,3,4]
 Output: 1
 Explanation: Sensor 2 has the correct values.
-The second data point from sensor 2 is dropped, and the last value of sensor 1 is replaced by a 5.
+The second data point is dropped from sensor 1, and the last value of sensor 1 is replaced by a 5.
 ```
 
 ### Example 2:
@@ -42,7 +42,7 @@ Dropping the last value for either sensor could produce the output for the other
 Input: sensor1 = [2,3,2,2,3,2], sensor2 = [2,3,2,3,2,7]
 Output: 2
 Explanation: Sensor 1 has the correct values.
-The fourth data point from sensor 1 is dropped, and the last value of sensor 1 is replaced by a 7.
+The fourth data point is dropped from sensor 2, and the last value of sensor 2 is replaced by a 7.
 ```
 
 ## Constraints

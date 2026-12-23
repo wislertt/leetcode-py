@@ -10,7 +10,7 @@
 
 You are given an integer array `nums` of length `n` and an integer `k`. Your task is to find the number of **distinct** elements in **every** subarray of size `k` within `nums`.
 
-Return an array `ans` such that `ans[i]` is the count of distinct elements in `nums[i..(i + k - 1)]` for each index `0 <= i < n - k`.
+Return an array `ans` such that `ans[i]` is the count of distinct elements in `nums[i..(i + k - 1)]` for each index `0 <= i <= n - k`.
 
 ## Examples
 
