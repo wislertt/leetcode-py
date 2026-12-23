@@ -3,8 +3,8 @@ import heapq
 
 class Solution:
     # V = n cities, E = highways, K = discounts
-    # Time: O((V + E * K) * log(E * K))
-    # Space: O(V + E * K)
+    # Time: O(V + E * (K + 1) * log(E * (K + 1)))
+    # Space: O(V + E * (K + 1))
     def minimum_cost(self, n: int, highways: list[list[int]], discounts: int) -> int:
         graph: list[list[tuple[int, int]]] = [[] for _ in range(n)]
         for a, b, toll in highways:

@@ -1,5 +1,5 @@
 class Solution:
-    # Time: O(9^d), d = digits of n (at most 8 digits searched here)
+    # Time: O(9^d), d = digits of n (at most 7 digits searched here)
     # Space: O(d)
     def next_beautiful_number(self, n: int) -> int:
         counts = [0] * 10
