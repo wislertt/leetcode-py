@@ -1,4 +1,0 @@
-- **Navigation**: the prompt of a batch's agents is `.agents/skills/batch-problem-creation/agent-prompt.md`. `scripts/problem_creation/batch.py` fills it, and `tests/repo/test_batch.py` fails when a placeholder stays unfilled.
-- **Stale steering**: step 1 of the QA chain in `.agents/skills/test-quality-assurance/SKILL.md` (`cp -r` to `leetcode/{problem_name}_backup`) copies into the folder when an earlier run left it, so the new backup lands one level too deep. Only its "Tests Fail After Regeneration" entry says to run step 6 before a repeat.
-- **Tool economy**: `tests/repo/test_batch.py` took 77 s for 62 tests on a busy machine, because each test makes a git repo.
-- **Read**: `AGENTS.md`, `CODING_STANDARDS.md`, `docs/agents/debrief.md`, `docs/agents/steering.md`

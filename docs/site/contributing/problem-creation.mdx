@@ -133,13 +133,11 @@ playground cells. Bulk generation for practice is covered in
 
 ## Fix drift
 
-`leetcode/` is never edited by hand. When `bake check-consistency` (or CI)
-reports that `leetcode/` no longer matches the templates, edit the JSON
-template, then regenerate:
-
-```bash
-bake p-gen -p two_sum --force
-```
+In `leetcode/`, only `solution.py` is edited by hand. When
+`bake check-consistency` (or CI) reports that `leetcode/` no longer matches
+the templates, edit the JSON template, then regenerate the problem as in
+[check-consistency reports drift](/troubleshooting#check-consistency-reports-drift).
+Regenerating replaces your `solution.py` with a stub, so copy it out first.
 
 To rebuild everything from scratch, `bake gen-all-problems` deletes
 `leetcode/` and regenerates all problems (it asks first outside CI). Two

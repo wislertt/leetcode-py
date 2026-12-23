@@ -34,7 +34,7 @@ Read each file in a call of its own, because the output of one call can be cut o
         uv run ty check --error-on-warning leetcode/<name>
         ```
 
-        When the first one refuses a type name, reword the text. If no other word fits, leave the script as it is, report FAIL and name the type under `facts`.
+        Run every one, as written: the batch's pre-commit run checks the same things later, and a bare `ruff` is not the repo's version. When the first one refuses a type name, reword the text. If no other word fits, leave the script as it is, report FAIL and name the type under `facts`.
 
     - Send the output of `bake p-test` to a file, because it prints several lines for each case. This prints the totals of a pass, or the end of a failure, and the file holds the rest:
 
@@ -44,8 +44,6 @@ Read each file in a call of its own, because the output of one call can be cut o
         else tail -60 .scratch/batch/<name>_test.log
         fi
         ```
-
-    A `p-test` run over 1 minute is an infinite loop. Kill it, run the cases one by one and fix the cause.
 
 5. As soon as the tests pass, or you give up, write your report to `$report`, in this form:
 

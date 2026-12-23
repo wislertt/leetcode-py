@@ -11,16 +11,11 @@ When user requests a problem by **number** or **name/slug**, the assistant will:
 
 1. **Scrape** problem data using `uv run lcpy scrape`
 2. **Transform** data into proper JSON template format
-3. **CRITICAL: Include images** - Extract image URLs from scraped data and add to `_readme_examples` with format: `![Example N](image_url)\n\n` before code blocks
-    - Check scraped data for image URLs in the `raw_content` field
-    - Look for patterns: `https://assets.leetcode.com/uploads/...` or `<img alt="" src="..." />`
-    - Common patterns: `kthtree1.jpg`, `kthtree2.jpg`, `clone_graph.png`, `container.jpg`
-    - Images provide crucial visual context, especially for tree and graph problems
-    - Always verify images are included in `_readme_examples` and accessible
+3. **Include images**: put each image URL in `raw_content` (`https://assets.leetcode.com/uploads/...`) in `_readme_examples`, as `![Example N](image_url)\n\n` before the example's code block, and check that it loads
 4. **Create** JSON file in `src/leetcode_py/cli/resources/leetcode/json/problems/{problem_name}.json` (note the `src/` prefix — the non-`src` path silently fails `bake p-gen` with `Warning: JSON file not found`)
 5. **Update tags.json5** - If user specifies tags, insert the problem name by [`tags.md`](tags.md)
 6. **Generate** problem structure using `bake p-gen`
-7. **Update @bakefile.py** - Set `problem = "{problem_name}"` on the `MyBakebook` class to the newly created problem name for easier `bake` command usage
+7. **Update @bakefile.py** - Set `problem = "{problem_name}"` on the `MyBakebook` class to the new problem, the one that `bake p-test` and `bake p-gen` take without `-p`
 8. **Verify** with `bake lint` - fix template issues in JSON if possible, or manually fix generated files if template limitations
 9. **Iterate** if JSON fixes: re-run `bake p-gen -p {problem_name} -f` and `bake lint` until passes to ensure reproducibility
 10. **Solve** - Write one optimal solution in the generated class in `leetcode/{problem_name}/solution.py`, then run `bake p-test -p {problem_name}` and `bake lint` until both pass. When an expected value is wrong, fix the JSON, run `uv run python scripts/problem_creation/batch.py regenerate {problem_name}`, which keeps `solution.py` where `bake p-gen -f` overwrites it with a stub, and rerun both checks
@@ -55,20 +50,12 @@ Read the saved file, because your tool may cut off long printed output, and `raw
 
 Required fields for `src/leetcode_py/cli/resources/leetcode/json/problems/{problem_name}.json`:
 
-**CRITICAL: Use single quotes for Python strings in playground fields to avoid JSON escaping issues with Jupyter notebooks.**
-
-**JSON Escaping Rules:**
-
-- `playground_test_case`: Use single quotes for string literals (e.g., `s = 'hello'` not `s = "hello"`)
-- `playground_execution`: Use single quotes for string literals
-- `playground_assertion`: Use single quotes for string literals
-- Double quotes in JSON + cookiecutter + Jupyter notebook = triple escaping issues
-
 **Test Cases Format:**
 
-- `test_cases`: Use structured format with `{"list": ["..."]}` instead of string arrays
-- Each test case should be a string representation of the tuple/parameters
-- Example: `{"list": ["('input1', 'input2', expected)", "('input3', 'input4', expected)"]}`
+- `test_cases` is `{"list": ["..."]}`, not an array of strings.
+- Python code in the JSON (`test_cases` and the `playground_*` fields) has single quotes around its strings, which need no escaping: `s = 'hello'`.
+- It has `None` where LeetCode has `null`, as in `([1, None, 2], 3, 1)`. `null` fails the lint with F821.
+- Cases cover the edges (empty input, one element, the constraints' limits), duplicates and sorted input, and mixed inputs of growing complexity.
 
 **Every `test_cases` entry is one complete Python tuple literal.** The generator parses it with `ast.literal_eval`, and splits an entry without its own parentheses (`'(H)', 'H'`) into loose values. pytest then stops with `the number of names (2) must be equal to the number of values (3)`.
 
@@ -81,31 +68,16 @@ Required fields for `src/leetcode_py/cli/resources/leetcode/json/problems/{probl
 - An explanation goes inside the code block of its example, on the line after `Output:`, as plain `Explanation: ...`.
 - Code in a constraint has backticks, as on LeetCode: ``- `1 <= s.length <= 5 * 10^4` ``.
 
-**IMPORTANT: Create actual JSON files, not JSON5**
-
-The template below uses JSON5 format with comments for documentation purposes only. When creating the actual `.json` file, you must:
-
-1. **Remove all comments** (lines starting with `//`)
-2. **Use proper JSON syntax** with quoted property names
-3. **Save as `.json` file** (not `.json5`)
-
-**Template with comments (JSON5 format for reference only):**
+The template below is JSON5 only so that it can hold comments. Write the real file as plain JSON, with no comments, quoted property names and the extension `.json`.
 
 ````json5
 {
-    // ============================================================================
-    // COMPREHENSIVE LEETCODE TEMPLATE EXAMPLE
-    // ============================================================================
-    // This example demonstrates ALL template patterns using valid_anagram as base
-    // with comprehensive comments showing variations for different problem types.
-    //
     // REFERENCE PROBLEMS (see src/leetcode_py/cli/resources/leetcode/json/problems/ for complete examples):
     // 1. valid_anagram        - Basic: string parameters, boolean return
     // 2. invert_binary_tree   - Tree: TreeNode imports/parameters
     // 3. merge_two_sorted_lists - LinkedList: ListNode imports/parameters
     // 4. lru_cache           - Design: custom class, multiple methods, operations
     // 5. implement_trie_prefix_tree - Trie: DictTree inheritance
-    // ============================================================================
 
     // === PROBLEM IDENTIFICATION ===
     problem_name: "valid_anagram", // snake_case: used for directory/file names
@@ -246,9 +218,6 @@ The template below uses JSON5 format with comments for documentation purposes on
     },
 
     // === PLAYGROUND NOTEBOOK ===
-    // CRITICAL: Use single quotes for Python strings to avoid JSON escaping issues with Jupyter notebooks
-    // Double quotes in JSON + cookiecutter + Jupyter notebook = triple escaping issues
-    // ALWAYS use single quotes: s = 'hello', not s = "hello"
     playground_imports: "from helpers import run_is_anagram, assert_is_anagram\nfrom solution import Solution",
     // For tree: "from helpers import run_invert_tree, assert_invert_tree\nfrom solution import Solution\nfrom leetcode_py import TreeNode"
     // For design: "from helpers import run_lru_cache, assert_lru_cache\nfrom solution import LRUCache"
@@ -270,16 +239,7 @@ The template below uses JSON5 format with comments for documentation purposes on
     - **GOTCHA — digit-leading names break pytest collection.** A slug like `3sum-smaller` yields `problem_name` `3sum_smaller`, whose package pytest cannot import (`ImportError: attempted relative import with no known parent package`). Fix by spelling it out per repo precedent (`three_sum_smaller`, like `two_sum`/`three_sum`) or, when there is no natural spelling (pure-numeric prefix like `132-pattern`), shifting digits out of leading position: `pattern_132` (precedent `dota2_senate`, `number_of_1_bits`)
 - **solution_class_name**: Usually "Solution", except for design problems (e.g., "LRUCache")
 - **test_class_name**: PascalCase (e.g., "TwoSum", "ValidPalindrome")
-- **method_name**: snake_case (e.g., "two_sum", "is_palindrome", "character_replacement")
-- **parameters**: Use snake_case for all parameter names
-
-**CRITICAL: Method Naming Convention**
-
-- Always convert LeetCode method names from camelCase to snake_case
-- Example: `characterReplacement` → `character_replacement`
-- Example: `isSubtree` → `is_subtree`
-- Example: `countSubstrings` → `count_substrings`
-- This ensures Python convention compliance and consistency across the codebase
+- **method and parameter names**: LeetCode's camelCase name in snake_case (`characterReplacement` → `character_replacement`)
 
 ### PascalCase Rules for Properties
 
@@ -301,33 +261,11 @@ for inputs, expected in cases:
 ```
 
 - Bound the reference: memoize exponential recursion, and iterate over the positions that matter, never over the size of a value (a wall 10^9 wide).
-- Check hand-made inputs against the constraints: value ranges, and structure such as a square grid. A forbidden input crashes the solution and looks like a solution bug.
+- In that script, assert that each hand-made input meets the constraints: value ranges, and structure such as a square grid or strictly increasing rows. Drop or reshape an input that does not, even when its expected value looks right: it crashes the solution and looks like a solution bug.
 - When the statement promises one unique answer, assert that the input has only one. For "the k closest values" (272), the k-th and the next candidate must differ in distance.
 - For "return any of them", the assert helper checks that the answer is valid and has the right length, never equality (see `largest_divisible_subset.json` and `course_schedule_ii.json`).
 
-## Generation Commands
-
-```bash
-# Generate problem
-bake p-gen -p {problem_name}
-
-# Regenerate before the solution is written (-f replaces solution.py with a stub)
-bake p-gen -p {problem_name} -f
-# Regenerate after it is written (keeps solution.py)
-uv run python scripts/problem_creation/batch.py regenerate {problem_name}
-
-# Test specific problem (uses MyBakebook.problem field from bakefile.py by default)
-bake p-test
-# Or specify problem explicitly:
-bake p-test -p {problem_name}
-
-# Lint entire project (faster with ty)
-bake lint
-```
-
 ## Reading `bake lint` output
-
-While creating a problem in a batch, do not run `bake lint`. The batch prompt gives the checks for its own problem.
 
 `bake lint` is repo-wide (~2min), not problem-scoped. Run it once and read the saved output twice:
 
