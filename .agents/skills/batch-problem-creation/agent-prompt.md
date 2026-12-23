@@ -64,7 +64,7 @@ Read each file in a call of its own, because the output of one call can be cut o
     uv run python scripts/problem_creation/batch.py finish $token PASS
     ```
 
-    If it names a defect, fix it and run the command again. If it says that a newer attempt replaced yours or that the problem was skipped, change nothing more.
+    If it names a defect, fix it, run the test command of step 4 again, and once the tests pass run this command again. If it says that a newer attempt replaced yours or that the problem was skipped, change nothing more.
 
 7. Reply with one line: the number, PASS or FAIL, and what step 6 printed if it logged nothing. The report holds the rest.
 

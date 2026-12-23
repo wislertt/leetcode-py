@@ -7,6 +7,7 @@ file there, so workers that finish at the same moment never write to the same on
 """
 
 import argparse
+import ast
 import filecmp
 import io
 import json
@@ -55,6 +56,7 @@ STUB = "# TODO: Implement"
 STATUS_LINE = re.compile(r"^\W*status\W+(PASS|FAIL)\b", re.MULTILINE)
 FACTS = re.compile(r"^\W*facts\b\W*?:[ *]*(.*)", re.MULTILINE | re.DOTALL)
 EXAMPLES = re.compile(r"^\W*examples\b\W*?:[ *]*(.*)", re.MULTILINE)
+ALL_INCLUDED = re.compile(r"all( \d+| two| three)?( official)?( examples)?( are)? included", re.I)
 
 
 @dataclass
@@ -266,7 +268,9 @@ def _sonar_defect(solution: Path) -> str | None:
         return None
     return (
         f"{found.stdout}{found.stderr}{solution.as_posix()} needs a `del` for each unused "
-        "parameter and one `extend` for consecutive `append` calls"
+        "parameter and one `extend` for consecutive `append` calls. When an `append` reads what "
+        "the one before it added, do not merge them: compute its value into a name between the "
+        f"two calls. After the fix, rerun `bake p-test -p {solution.parent.name}`"
     )
 
 
@@ -723,34 +727,79 @@ def register() -> None:
     ]
     if not done:
         sys.exit("no problem has passed, so nothing was registered")
+    premium = {problem.number for problem, _ in done if problem.source == "unscrapable"}
+    lists, moved = "", 0
+    if premium:
+        lists, moved = _move_to_handled(UNSCRAPABLE.read_text(encoding="utf-8"), premium)
     for problem, name in done:
         if problem.tag != "none":
             insert_tag(problem.tag, name)
-    default = f'problem: str = "{done[-1][1]}"'
+    highest = max(done, key=lambda passed: passed[0].number)[1]
+    default = f'problem: str = "{highest}"'
     text, found = re.subn(r'problem: str = "\w*"', default, BAKEFILE.read_text(encoding="utf-8"))
     if found != 1:
         sys.exit(f"{BAKEFILE} needs one `problem: str` default, found {found}")
     BAKEFILE.write_text(text, encoding="utf-8")
-    moved = _mark_handled({p.number for p, _ in done if p.source == "unscrapable"})
+    if premium:
+        UNSCRAPABLE.write_text(lists, encoding="utf-8")
     print(f"{BAKEFILE}: {default}")
     print(f"moved {moved} entries to UNSCRAPABLE_HANDLED")
 
 
-def _mark_handled(numbers: set[int]) -> int:
-    """Move these numbers from UNSCRAPABLE_QUEUE to the end of UNSCRAPABLE_HANDLED."""
-    handled, mark, queue = UNSCRAPABLE.read_text(encoding="utf-8").partition("UNSCRAPABLE_QUEUE:")
-    head, close, rest = queue.partition("\n]")
-    moved: list[str] = []
-    kept: list[str] = []
-    for line in head.split("\n"):
-        entry = re.match(r"\s*\((\d+),", line)
-        (moved if entry and int(entry[1]) in numbers else kept).append(line)
-    if not moved:
-        return 0
-    before, end, after = handled.partition("\n]")
-    handled = "\n".join([before, *moved]) + end + after
-    UNSCRAPABLE.write_text(handled + mark + "\n".join(kept) + close + rest, encoding="utf-8")
-    return len(moved)
+def _move_to_handled(text: str, numbers: set[int]) -> tuple[str, int]:
+    """Return the file with these entries moved to UNSCRAPABLE_HANDLED, and how many moved."""
+    # bytes, because ast counts columns in them
+    data = text.encode()
+    starts = [0, *(newline.end() for newline in re.finditer(b"\n", data))]
+    lists = {
+        target.id: node.value
+        for node in ast.parse(data).body
+        if isinstance(node, ast.Assign | ast.AnnAssign) and isinstance(node.value, ast.List)
+        for target in (node.targets if isinstance(node, ast.Assign) else [node.target])
+        if isinstance(target, ast.Name)
+    }
+    if missing := {"UNSCRAPABLE_HANDLED", "UNSCRAPABLE_QUEUE"} - lists.keys():
+        sys.exit(f"{UNSCRAPABLE} has no list {', '.join(sorted(missing))}: nothing was registered")
+    handled, queue = lists["UNSCRAPABLE_HANDLED"], lists["UNSCRAPABLE_QUEUE"]
+    known = {ast.literal_eval(entry)[0] for entry in handled.elts}
+    found: set[int] = set()
+    moved: list[bytes] = []
+    edits: list[tuple[int, int, bytes]] = []
+    for entry in queue.elts:
+        number = ast.literal_eval(entry)[0]
+        if number not in numbers:
+            continue
+        start = starts[entry.lineno - 1] + entry.col_offset
+        end = starts[(entry.end_lineno or 0) - 1] + (entry.end_col_offset or 0)
+        if number not in known | found:
+            moved.append(data[start:end])
+        found.add(number)
+        end = len(data) - len(data[end:].removeprefix(b",").lstrip(b" \t"))
+        line = starts[entry.lineno - 1]
+        if not data[line:start].strip() and data[end : end + 1] == b"\n":
+            start, end = line, end + 1
+        edits.append((start, end, b""))
+    if unfiled := numbers - known - found:
+        sys.exit(
+            f"{UNSCRAPABLE} has {', '.join(f'#{n}' for n in sorted(unfiled))} in neither "
+            "UNSCRAPABLE_QUEUE nor UNSCRAPABLE_HANDLED, so nothing was registered: file each "
+            "in the queue and run register again"
+        )
+    if moved:
+        close = starts[(handled.end_lineno or 0) - 1] + (handled.end_col_offset or 0) - 1
+        if handled.elts:
+            last = handled.elts[-1]
+            after = starts[(last.end_lineno or 0) - 1] + (last.end_col_offset or 0)
+        else:
+            after = starts[handled.lineno - 1] + handled.col_offset + 1
+        tail = data[after:close].rstrip()
+        if handled.elts and not tail.startswith(b","):
+            tail = b"," + tail
+        added = b"".join(b"\n    " + entry + b"," for entry in moved)
+        edits.append((after, close, tail + added + b"\n"))
+    for start, end, new in sorted(edits, reverse=True):
+        data = data[:start] + new + data[end:]
+    return data.decode(), len(moved)
 
 
 def _stage_count(file: str) -> None:
@@ -855,7 +904,7 @@ def facts() -> None:
             if found and found[1].strip(' \n.`"').lower() not in ("", "none"):
                 print(f"#{tried.number} attempt {tried.index}: {found[1].rstrip()}")
         left_out = EXAMPLES.search(tries[-1].read_report()) if tries else None
-        if left_out and not left_out[1].lower().startswith("all "):
+        if left_out and not ALL_INCLUDED.fullmatch(left_out[1].strip(" *.`")):
             print(f"#{tries[-1].number} example left out: {left_out[1].rstrip()}")
 
 

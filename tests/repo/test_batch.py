@@ -1246,46 +1246,103 @@ def test_a_pass_refuses_what_sonar_flags(run: Run, solution: str, code: str) -> 
         _finish(run, token, "PASS")
 
 
-def test_a_register_records_the_passed_problems(run: Run, monkeypatch: pytest.MonkeyPatch) -> None:
+TAGS = Path("src/leetcode_py/cli/resources/leetcode/json/tags.json5")
+LISTS = Path("scripts/problem_creation/problem_lists/unscrapable.py")
+NO_TAGS = "{\n    demo: [\n    ],\n}\n"
+HANDLED = 'UNSCRAPABLE_HANDLED = [\n    (1, "a"),\n]\n\n'
+MOVED = 'UNSCRAPABLE_HANDLED = [\n    (1, "a"),\n    (7, "problem-7"),\n]\n\n'
+OTHERS = 'NON_PYTHON_PROBLEMS = [\n    (595, "c"),\n]\n'
+
+
+def _pass_premium(run: Run, monkeypatch: pytest.MonkeyPatch, lists: str) -> None:
     pick = {"problem_number": 7, "problem_name": "problem-7", "tag_name": "demo"}
     monkeypatch.setattr(
         batch, "get_next_problems", lambda _count: [pick | {"source": "unscrapable"}]
     )
-    tags = Path("src/leetcode_py/cli/resources/leetcode/json/tags.json5")
-    tags.write_text("{\n    demo: [\n    ],\n}\n", encoding="utf-8")
+    TAGS.write_text(NO_TAGS, encoding="utf-8")
     Path("bakefile.py").write_text('    problem: str = "old"\n', encoding="utf-8")
-    lists = Path("scripts/problem_creation/problem_lists/unscrapable.py")
-    lists.parent.mkdir(parents=True)
-    lists.write_text(
-        'UNSCRAPABLE_HANDLED = [\n    (1, "a"),\n]\n\n'
-        'UNSCRAPABLE_QUEUE: list = [\n    (7, "problem-7"),\n    (77, "b"),\n]\n',
-        encoding="utf-8",
-    )
+    LISTS.parent.mkdir(parents=True)
+    LISTS.write_text(lists, encoding="utf-8")
     _commit_all()
     _start(run)
     token = _spawn(run, 7)
     _write(7)
     _finish(run, token, "PASS")
 
-    run("register")
-    run("register")
 
-    assert '"problem_7"' in tags.read_text(encoding="utf-8")
+@pytest.mark.parametrize(
+    "queue, left",
+    [
+        ('[\n    (7, "problem-7"),\n    (77, "b"),\n]', '[\n    (77, "b"),\n]'),
+        ('[(7, "problem-7")]', "[]"),
+        ('[(7, "problem-7"), (77, "b")]', '[(77, "b")]'),
+    ],
+)
+def test_a_register_records_the_passed_problems(
+    run: Run, monkeypatch: pytest.MonkeyPatch, queue: str, left: str
+) -> None:
+    _pass_premium(run, monkeypatch, f"{HANDLED}UNSCRAPABLE_QUEUE: list = {queue}\n{OTHERS}")
+
+    assert "moved 1 " in run("register")
+    assert "moved 0 " in run("register")
+
+    assert '"problem_7"' in TAGS.read_text(encoding="utf-8")
     assert Path("bakefile.py").read_text(encoding="utf-8") == '    problem: str = "problem_7"\n'
-    assert lists.read_text(encoding="utf-8") == (
-        'UNSCRAPABLE_HANDLED = [\n    (1, "a"),\n    (7, "problem-7"),\n]\n\n'
-        'UNSCRAPABLE_QUEUE: list = [\n    (77, "b"),\n]\n'
-    )
+    assert LISTS.read_text(encoding="utf-8") == f"{MOVED}UNSCRAPABLE_QUEUE: list = {left}\n{OTHERS}"
 
 
-def test_the_facts_list_the_examples_left_out(run: Run) -> None:
+def test_a_register_writes_nothing_when_a_premium_number_is_not_filed(
+    run: Run, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    lists = f'{HANDLED}UNSCRAPABLE_QUEUE: list = [(77, "b")]\n'
+    _pass_premium(run, monkeypatch, lists)
+
+    with pytest.raises(SystemExit, match="#7 in neither"):
+        run("register")
+
+    assert TAGS.read_text(encoding="utf-8") == NO_TAGS
+    assert Path("bakefile.py").read_text(encoding="utf-8") == '    problem: str = "old"\n'
+    assert LISTS.read_text(encoding="utf-8") == lists
+
+
+def test_a_register_makes_the_highest_number_the_default(
+    run: Run, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _offer(monkeypatch, 9, 8)
+    LISTS.parent.mkdir(parents=True)
+    LISTS.write_text(f"{HANDLED}UNSCRAPABLE_QUEUE: list = []\n", encoding="utf-8")
+    Path("bakefile.py").write_text('    problem: str = "old"\n', encoding="utf-8")
+    _commit_all()
     _start(run, 2)
-    for number, examples in ((7, "all official examples included"), (8, "2 is not: too long")):
+    for number in (9, 8):
         token = _spawn(run, number)
         _write(number)
-        _write_report(token, "PASS").write_text(
-            f"- status: PASS\n- examples: {examples}\n- facts: none\n", encoding="utf-8"
-        )
-        run("finish", token, "PASS")
+        _finish(run, token, "PASS")
 
-    assert run("facts") == "#8 example left out: 2 is not: too long\n"
+    run("register")
+
+    assert Path("bakefile.py").read_text(encoding="utf-8") == '    problem: str = "problem_9"\n'
+
+
+@pytest.mark.parametrize(
+    "examples, printed",
+    [
+        ("all official examples included", False),
+        ("**All official examples included.**", False),
+        ("`all included`", False),
+        ("2 is not: too long", True),
+        ("all but example 3", True),
+        ("all official examples except 2", True),
+        ("all official examples included except 2", True),
+    ],
+)
+def test_the_facts_list_the_examples_left_out(run: Run, examples: str, printed: bool) -> None:
+    _start(run)
+    token = _spawn(run, 7)
+    _write(7)
+    _write_report(token, "PASS").write_text(
+        f"- status: PASS\n- examples: {examples}\n- facts: none\n", encoding="utf-8"
+    )
+    run("finish", token, "PASS")
+
+    assert run("facts").startswith("#7 example left out: ") is printed

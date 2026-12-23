@@ -18,7 +18,7 @@ When user requests a problem by **number** or **name/slug**, the assistant will:
 7. **Update @bakefile.py** - Set `problem = "{problem_name}"` on the `MyBakebook` class to the new problem, the one that `bake p-test` and `bake p-gen` take without `-p`
 8. **Verify** with `bake lint` - fix template issues in JSON if possible, or manually fix generated files if template limitations
 9. **Iterate** if JSON fixes: re-run `bake p-gen -p {problem_name} -f` and `bake lint` until passes to ensure reproducibility
-10. **Solve** - Write one optimal solution in the generated class in `leetcode/{problem_name}/solution.py`, then run `bake p-test -p {problem_name}` and `bake lint` until both pass. When an expected value is wrong, fix the JSON, run `uv run python scripts/problem_creation/batch.py regenerate {problem_name}`, which keeps `solution.py` where `bake p-gen -f` overwrites it with a stub, and rerun both checks
+10. **Solve** - Write one optimal solution in the generated class in `leetcode/{problem_name}/solution.py`, then run `bake p-test -p {problem_name}` and `bake lint` until both pass. When an expected value is wrong, fix the JSON, rebuild the files by "Problem folders" in `CODING_STANDARDS.md`, and rerun both checks
 
 **If the user gives no problem number or name**, run:
 
