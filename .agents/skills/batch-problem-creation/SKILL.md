@@ -19,11 +19,13 @@ The count is the number the user gives with the request, 5 when absent. For the 
 
 ## 1. Build the manifest
 
-Run `batch.py claim`. On `BATCH EXISTS`, find out what that batch is before you change anything, and ask the user when you cannot tell:
+Run `batch.py claim`. On `UNCOMMITTED CHANGES`, show the user the list it prints and stop, because the user decides what to commit or stash. From the claim to the commit, the worktree belongs to the batch: ask the user to edit in another one meanwhile, because steps 3 and 4 rewrite and stage whole files.
+
+On `BATCH EXISTS`, find out what that batch is before you change anything, and ask the user when you cannot tell:
 
 - Still running: stop. Two batches cannot share a worktree.
 - Interrupted, to resume: run `batch.py claim --resume`. With no problem done or failed yet, go on with `manifest` below, which adds nothing to a full one. Otherwise go to "Spawn".
-- Abandoned: run `batch.py abandon`, check its list, then `batch.py abandon --yes` and claim again.
+- Abandoned: run `batch.py abandon`, check its list, then `batch.py abandon --yes` and claim again. It keeps the problems that passed, so the user commits or removes those before the claim.
 
 Then run `batch.py manifest {count}`, or `batch.py manifest --unscrapable` for that keyword. It scrapes each pick and prints one line for it. Only a `QUEUE` line gets built. File each `NON_PYTHON` and `PREMIUM` number in `unscrapable.py` as `(number, "kebab-name")`, with the name from its line:
 

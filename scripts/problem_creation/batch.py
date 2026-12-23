@@ -223,7 +223,18 @@ def _remove(paths: list[Path]) -> None:
         print(f"removed {path.as_posix()}")
 
 
+def _refuse_uncommitted() -> None:
+    changes = _git("status", "--porcelain", "--untracked-files=normal")
+    if changes:
+        sys.exit(
+            f"UNCOMMITTED CHANGES, so no batch was started:\n{changes}"
+            "A batch rewrites and stages whole files. Commit or stash these first."
+        )
+
+
 def claim(resume: bool) -> None:
+    if not resume and not BATCH.exists():
+        _refuse_uncommitted()
     BATCH.parent.mkdir(exist_ok=True)
     try:
         BATCH.mkdir()

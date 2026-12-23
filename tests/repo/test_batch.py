@@ -1,5 +1,6 @@
 import json
 import multiprocessing
+import os
 import shutil
 import subprocess
 from collections.abc import Callable
@@ -48,8 +49,11 @@ def _offer(monkeypatch: pytest.MonkeyPatch, *numbers: int) -> None:
     monkeypatch.setattr(batch, "get_next_problems", lambda _count: picks)
 
 
-def _start(run: Run, count: int = 1) -> None:
+def _start(run: Run, count: int = 1, existing: tuple[int, ...] = ()) -> None:
+    """Write the existing problems between the claim and the first attempt, not tracked by git."""
     run("claim")
+    for number in existing:
+        _write(number)
     run("manifest", count)
 
 
@@ -78,6 +82,31 @@ def _write_page(number: int) -> Path:
 def _states(run: Run) -> dict[int, str]:
     lines = [line.split() for line in run("status", "--list").splitlines()]
     return {int(number): state for number, _tag, _source, state, _name in lines}
+
+
+@pytest.mark.parametrize("tracked", [True, False])
+def test_a_new_batch_refuses_uncommitted_work_and_changes_nothing(run: Run, tracked: bool) -> None:
+    draft = Path("draft.py")
+    draft.write_text("mine", encoding="utf-8")
+    if tracked:
+        _track(draft)
+
+    with pytest.raises(SystemExit, match=r"draft\.py"):
+        run("claim")
+
+    assert draft.read_text(encoding="utf-8") == "mine"
+    assert not Path(".scratch").exists()
+
+
+def test_a_resume_accepts_the_uncommitted_files_of_its_batch(run: Run) -> None:
+    _start(run, 2)
+    token = _spawn(run, 7)
+    _write(7)
+    run("finish", token, "PASS")
+
+    run("claim", "--resume")
+
+    assert _states(run) == {7: "done", 8: "waiting"}
 
 
 def test_a_passed_problem_leaves_the_queue(run: Run) -> None:
@@ -209,6 +238,16 @@ def _track(*paths: Path) -> None:
     subprocess.run(["git", "add", "--", *map(str, paths)], check=True)
 
 
+def _commit_all() -> None:
+    _track(Path())
+    identity = ["-c", "user.name=test", "-c", "user.email=test@example.com"]
+    subprocess.run(
+        ["git", *identity, "commit", "-q", "-m", "batch"],
+        check=True,
+        env={**os.environ, "GIT_CONFIG_GLOBAL": os.devnull},
+    )
+
+
 def _files() -> set[str]:
     """Return the name of each problem's JSON file, folder and page on disk."""
     found = [*PROBLEMS.iterdir(), *Path("leetcode").iterdir(), *PAGES.glob("*")]
@@ -216,8 +255,7 @@ def _files() -> set[str]:
 
 
 def test_a_skip_removes_only_what_the_batch_made_for_that_problem(run: Run) -> None:
-    _write(99)
-    _start(run, 2)
+    _start(run, 2, existing=(99,))
     tokens = [_spawn(run, 7), _spawn(run, 8)]
     for number in (7, 8):
         _write(number)
@@ -242,8 +280,7 @@ def test_a_skip_removes_only_what_the_batch_made_for_that_problem(run: Run) -> N
 
 @pytest.mark.parametrize("spawned", [True, False])
 def test_a_skip_keeps_a_problem_that_predates_the_batch(run: Run, spawned: bool) -> None:
-    _write(7)
-    _start(run)
+    _start(run, existing=(7,))
     if spawned:
         run("finish", _spawn(run, 7), "FAIL")
 
@@ -255,8 +292,7 @@ def test_a_skip_keeps_a_problem_that_predates_the_batch(run: Run, spawned: bool)
 def _start_mixed_batch(run: Run, monkeypatch: pytest.MonkeyPatch) -> None:
     """Leave 7 passed, 8 failed, 9 failed but tracked, and 10 failed but older than the batch."""
     _offer(monkeypatch, 7, 8, 9, 10)
-    _write(10)
-    _start(run, 4)
+    _start(run, 4, existing=(10,))
     for number, result in ((7, "FAIL"), (7, "PASS"), (8, "FAIL"), (9, "FAIL"), (10, "FAIL")):
         token = _spawn(run, number)
         _write(number)
@@ -288,6 +324,7 @@ def test_an_abandon_removes_unfinished_problems_and_the_state(
     run("abandon", "--yes")
 
     assert _files() == KEPT
+    _commit_all()
     assert "NEW BATCH" in run("claim")
 
 
@@ -329,6 +366,7 @@ def test_an_interrupted_abandon_can_be_repeated(
     run("abandon", "--yes")
 
     assert _files() == KEPT
+    _commit_all()
     assert "NEW BATCH" in run("claim")
 
 
@@ -482,6 +520,7 @@ def test_a_batch_ends_with_its_passed_problems_staged_and_no_state(run: Run) -> 
     assert "problem_" not in shown
     assert _files() == {"problem_7", "problem_7.json"}
     assert _staged() == staged
+    _commit_all()
     assert "NEW BATCH" in run("claim")
 
 
