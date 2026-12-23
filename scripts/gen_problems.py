@@ -31,8 +31,18 @@ LEETCODE_BASE = "https://leetcode.com/problems"
 TITLE_SUFFIXES = (" Python Solution with Tests", " Python Solution")
 DESCRIPTION_LIMIT = 120  # keeps 307 entries under the llms.txt 100k cap
 
-CODE = re.compile(r"```.*?```|`[^`\n]*`", re.DOTALL)
-PASSED_TAG = re.compile(r"</?(?:sup|sub|u|code)>")  # check_descriptions.py keeps them paired
+FENCE = re.compile(
+    r"^(?P<indent>[ \t]*)```[^`\n]*\n"
+    r"(?:(?P=indent).*\n|(?!(?P=indent))[ \t]*\n)*?"
+    r"(?P=indent)```[ \t]*$",
+    re.MULTILINE,
+)
+INLINE_CODE = re.compile(r"(?<![`\\])`[^`\n]+`(?!`)")
+PASSED_TAG = re.compile(r"(?<!\\)</?(?:sup|sub|u|code)>")
+KEPT_OR_JSX = re.compile(
+    rf"{FENCE.pattern}|{INLINE_CODE.pattern}|{PASSED_TAG.pattern}|[<{{}}]", re.MULTILINE
+)
+JSX_ESCAPES = {"<": "&lt;", "{": "&#123;", "}": "&#125;"}
 
 
 def kebab(name: str) -> str:
@@ -52,12 +62,7 @@ def mdx_escape(text: str) -> str:
 
     Fenced blocks and inline code spans stay verbatim: character references
     like &lt; render literally inside code, not as the character."""
-    parts = re.split(f"({CODE.pattern}|{PASSED_TAG.pattern})", text, flags=re.DOTALL)
-    for i, part in enumerate(parts):
-        if i % 2:
-            continue
-        parts[i] = part.replace("{", "&#123;").replace("}", "&#125;").replace("<", "&lt;")
-    return "".join(parts)
+    return KEPT_OR_JSX.sub(lambda found: JSX_ESCAPES.get(found[0], found[0]), text)
 
 
 def load_tags() -> dict[str, list]:
