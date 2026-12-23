@@ -1,13 +1,12 @@
-# Trim the skills each batch subagent reads
+# Measure the trimmed problem skills, then trim consistency-fix
 
 Status: needs-triage
 
-Every subagent reads `problem-creation/SKILL.md` (about 39,000 characters) and `test-quality-assurance/SKILL.md` (about 12,000) in full. Both carry stories of past failures and rules said more than once; `consistency-fix/SKILL.md` has the same habit.
+Every batch subagent reads `problem-creation/SKILL.md` and `test-quality-assurance/SKILL.md` in full. On 2026-12-23 they went from 39,029 and about 12,000 bytes to 19,489 and 5,265, with the special types, premium problems and tags in pages beside the first. Batches after that date measure the trimmed skills.
 
-- Keep each rule that still holds, without its story. Move the branches few problems need (design, interactive, linked list) into files beside the skill.
-- Done 2026-12-23: `problem-creation/SKILL.md` is 20,775 bytes, with the special types, premium problems and tags in pages beside it. Batches after this date measure the trimmed skill. Left: `test-quality-assurance/SKILL.md` and `consistency-fix/SKILL.md`.
+- Left to trim: `consistency-fix/SKILL.md` (12,249 bytes), which carries stories of past failures and rules said more than once. Keep each rule that still holds, without its story.
 - Hypothesis: a subagent uses fewer tokens, with no more retries.
-- Success: half the characters, and the same share of first-try PASS over one batch of 50 or more.
+- Success: fewer tokens per subagent than the baseline below, and the same share of first-try PASS, over one batch of 50 or more.
 - Metric: tokens per subagent and first-try PASS share.
 
 ## Comments
