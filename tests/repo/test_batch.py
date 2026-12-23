@@ -895,6 +895,92 @@ def test_a_regenerate_rewrites_every_file_but_the_solution(run: Run, two_sum: Pa
     assert Path(".scratch/batch").exists() == had_batch
 
 
+def _kept_copies() -> list[dict[str, str]]:
+    return [_contents(path) for path in sorted(Path(".scratch").glob("two_sum-*"))]
+
+
+@pytest.mark.parametrize("name", ["two_sum", "Two_Sum"])
+@pytest.mark.parametrize("state", ["unstaged", "staged", "untracked", "ignored"])
+def test_a_regenerate_keeps_a_copy_of_uncommitted_changes(
+    run: Run, two_sum: Path, state: str, name: str
+) -> None:
+    if not Path("leetcode", name).exists():
+        pytest.skip("this file system is case-sensitive")
+    if state in ("unstaged", "staged"):
+        _commit_all()
+    if state == "ignored":
+        Path(".gitignore").write_text("test_solution.py", encoding="utf-8")
+    (two_sum / "test_solution.py").write_text("mine", encoding="utf-8")
+    if state == "staged":
+        _track(two_sum / "test_solution.py")
+
+    printed = run("regenerate", name)
+
+    (copy,) = [path for path in Path(".scratch").iterdir() if path.name != "batch"]
+    assert _contents(copy) == {"test_solution.py": "mine"}
+    assert copy.as_posix() in printed
+    assert "test_solution.py" in printed
+
+
+def test_a_regenerate_of_committed_files_keeps_no_copy(run: Run, two_sum: Path) -> None:
+    _commit_all()
+
+    printed = run("regenerate", two_sum.name)
+
+    assert _kept_copies() == []
+    assert "uncommitted" not in printed
+
+
+def test_a_regenerate_keeps_the_python_playground_that_the_notebook_replaces(
+    run: Run, two_sum: Path
+) -> None:
+    playground = two_sum / "playground.py"
+    playground.write_text("committed", encoding="utf-8")
+    _commit_all()
+    playground.write_text("mine", encoding="utf-8")
+
+    assert "playground.py" in run("regenerate", "two_sum")
+
+    assert _kept_copies() == [{"playground.py": "mine"}]
+    assert playground.read_text(encoding="utf-8") == "mine"
+
+
+def test_a_regenerate_runs_again_after_each_edit_of_the_statement(run: Run, two_sum: Path) -> None:
+    _commit_all()
+    run("regenerate", "two_sum")
+    first = (two_sum / "README.md").read_text(encoding="utf-8")
+    statement = PROBLEMS / "two_sum.json"
+    data = json.loads(statement.read_text(encoding="utf-8")) | {"problem_title": "Renamed"}
+    statement.write_text(json.dumps(data), encoding="utf-8")
+
+    run("regenerate", "two_sum")
+    run("regenerate", "two_sum")
+
+    assert "Renamed" in (two_sum / "README.md").read_text(encoding="utf-8")
+    assert _kept_copies() == [{"README.md": first}]
+
+
+@pytest.mark.parametrize("file", ["test_solution.py", "playground.ipynb"])
+def test_a_regenerate_never_installs_python_that_does_not_parse(
+    run: Run, two_sum: Path, file: str
+) -> None:
+    before = _contents(two_sum)
+    statement = PROBLEMS / "two_sum.json"
+    data = json.loads(statement.read_text(encoding="utf-8"))
+    if file == "playground.ipynb":
+        data["playground_setup"] = "nums = ("
+    else:
+        methods = data["_test_methods"]["list"]
+        methods[0]["test_cases"]["list"][0] = "([2, 7], 9, (0, 1]"
+    statement.write_text(json.dumps(data), encoding="utf-8")
+
+    with pytest.raises(SystemExit, match=rf"(?s)nothing was changed.*{file}"):
+        run("regenerate", "two_sum")
+
+    assert _contents(two_sum) == before
+    assert _kept_copies() == []
+
+
 def test_a_regenerate_leaves_files_that_pass_the_formatter(run: Run, two_sum: Path) -> None:
     run("regenerate", "two_sum")
 

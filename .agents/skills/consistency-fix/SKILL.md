@@ -80,7 +80,7 @@ rm -f leetcode/{problem}/playground.ipynb  # legacy trees: see Post-Regen Cleanu
 
 Committed must equal generated-after-lint; when the drift source is fence content, only regen produces it.
 
-**README-only variant:** when a JSON edit changes only the README (e.g. fence-balancing after a scraper bug), run "When only the README changes" in `.agents/skills/test-quality-assurance/SKILL.md` for each problem.
+**README-only variant:** when a JSON edit changes only the README (e.g. fence-balancing after a scraper bug), run "When only the README changes" in `.agents/skills/test-quality-assurance/SKILL.md` for each problem. Keep only the new `README.md`: `regenerate` also replaces hand-tuned `test_solution.py`, `helpers.py` and `playground.py`. Put each of those back from the copy that `regenerate` names, or with `git restore` when it names none.
 
 **Fix (fallback, no oxfmt):** apply the diff hunks by hand. Collapse double-blanks to single, reindent nested list items to 4 spaces, pad blank lines around block emphasis, strip trailing blanks (keep one newline at EOF).
 
