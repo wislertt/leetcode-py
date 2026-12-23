@@ -126,10 +126,15 @@ To give up on a problem after 3.2 has staged it, unstage its folder, JSON file a
 ### 3.1 Backups and tags
 
 ```bash
-find leetcode -maxdepth 1 -name '*_backup'
+uv run python scripts/problem_creation/batch.py status --list | while read -r _ _ _ _ NAME; do
+  B="leetcode/${NAME//-/_}_backup"
+  git status --porcelain -- "$B" < /dev/null | grep -q '^??' && echo "$B"
+done
 ```
 
-This prints nothing, unless a lost subagent was checking a problem the repo already had. Then, when `solution.py` in the problem's own folder is a stub, copy the backup's over it, and delete the backup. Next, insert the tags:
+A line is a backup this batch made: its problem is in the manifest, and the folder is untracked although the claim found a clean tree. It comes from a lost subagent that was checking a problem the repo already had. For each printed folder, when `solution.py` in the problem's own folder is a stub, copy the backup's over it, then delete the backup. Leave any other `*_backup` folder as it is, because it is the user's.
+
+Next, insert the tags:
 
 ```bash
 uv run python scripts/problem_creation/batch.py status --list | while read -r N TAG _ STATE NAME; do
