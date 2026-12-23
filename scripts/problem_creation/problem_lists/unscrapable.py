@@ -224,7 +224,9 @@ UNSCRAPABLE_HANDLED = [
 
 # Todo queue in discovery order. Move a tuple into UNSCRAPABLE_HANDLED once the
 # problem is created; append new discoveries at the bottom.
-UNSCRAPABLE_QUEUE = []
+UNSCRAPABLE_QUEUE = [
+    (1062, "longest-repeating-substring"),
+]
 
 # Problems that cannot be implemented in Python (SQL, shell, etc.).
 # Never created; kept separate from the unscrapable lists so the todo queue
