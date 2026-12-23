@@ -24,8 +24,8 @@ Run `batch.py claim`. On `UNCOMMITTED CHANGES`, show the user the list it prints
 On `BATCH EXISTS`, find out what that batch is before you change anything, and ask the user when you cannot tell:
 
 - Still running: stop. Two batches cannot share a worktree.
-- Interrupted, to resume: run `batch.py claim --resume`. With no problem done or failed yet, run `batch.py manifest` with no count, which fills the manifest to the count the batch saved. When it has none, ask the user for the count. Otherwise go to "Spawn".
-- Abandoned: do "Stop every subagent" in step 2, run `batch.py abandon`, check its list, then `batch.py abandon --yes` and claim again. It keeps the problems that passed, so the user commits or removes those before the claim.
+- Interrupted, to resume: do "Stop every subagent" in step 2, then run `batch.py claim --resume`. It logs every running attempt as `LOST`, and the next attempt would share a folder with a worker still alive. With no problem done or failed yet, run `batch.py manifest` with no count, which fills the manifest to the count the batch saved. When it has none, ask the user for the count. Otherwise go to "Spawn".
+- Abandoned: do "Stop every subagent" in step 2, run `batch.py abandon`, check its list, then `batch.py abandon --yes` and claim again. It keeps the problems that passed and edits to tracked files, such as numbers filed in `unscrapable.py`. `claim` refuses any uncommitted change, so the user first commits or removes these and whatever else it lists.
 
 Then run `batch.py manifest {count}`, or `batch.py manifest --unscrapable` for that keyword. It scrapes each pick and prints one line for it. Only a `QUEUE` line gets built. File each `NON_PYTHON` and `PREMIUM` number in `unscrapable.py` as `(number, "kebab-name")`, with the name from its line:
 
@@ -117,7 +117,7 @@ Spawn one waiting number at a time, follow the whole prompt above yourself, from
 
 ### Stop every subagent
 
-Do this before step 3, and before every `batch.py abandon`. A subagent can write after its report, and one logged as `LOST` can still be alive. The gates miss most of what it writes after them, so wrong content reaches the commit, and after `abandon` its files stay behind.
+Do this before step 3, and before every `batch.py claim --resume` and `batch.py abandon`. A subagent can write after its report, and one logged as `LOST` can still be alive. The gates miss most of what it writes after them, so wrong content reaches the commit, and after `abandon` its files stay behind.
 
 Stop every subagent this batch started, with your tool, then read the tool's list and confirm that none still runs. When your tool cannot stop one, wait until it ends. When you cannot see them, as with those of an earlier session, ask the user to end that session and confirm it.
 
@@ -132,13 +132,13 @@ To give up on a problem after 3.2 has staged it, unstage its folder, JSON file a
 ### 3.1 Backups and tags
 
 ```bash
-uv run python scripts/problem_creation/batch.py status --list | while read -r _ _ _ _ NAME; do
-  B="leetcode/${NAME//-/_}_backup"
-  git status --porcelain -- "$B" < /dev/null | grep -q '^??' && echo "$B"
-done
+LIST=$(uv run python scripts/problem_creation/batch.py status --list) &&
+  printf '%s\n' "$LIST" | while read -r _ _ _ _ NAME; do
+    git status --porcelain -- "leetcode/${NAME//-/_}_backup" < /dev/null
+  done
 ```
 
-A line is a backup this batch made: its problem is in the manifest, and the folder is untracked although the claim found a clean tree. It comes from a lost subagent that was checking a problem the repo already had. For each printed folder, when `solution.py` in the problem's own folder is a stub, copy the backup's over it, then delete the backup. Leave any other `*_backup` folder as it is, because it is the user's.
+No output with exit 0 means no backup. A `??` line is a backup this batch made: its problem is in the manifest, and the folder is untracked although the claim found a clean tree. It comes from a lost subagent that was checking a problem the repo already had. For each printed folder, when `solution.py` in the problem's own folder is a stub, copy the backup's over it, then delete the backup. Leave any other `*_backup` folder as it is, because it is the user's.
 
 Next, insert the tags:
 
@@ -214,7 +214,7 @@ grep -rl "TODO: Implement" docs/site/problems/ leetcode/*/solution.py | wc -l   
       awk '$4 == "done" { print "leetcode/" $5 "/test_solution.py" }') | tail -3
     ```
 
-2. Find out whose run this is. The maintainer's run writes the `.tracker/` files of items 3 to 5. A contribution needs none ("Tickets" in `CONTRIBUTING.md`), so there put the same facts, metrics and ideas in the report of item 7 and write nothing in `.tracker/`. It is a contribution when `git remote get-url origin` names a fork, or when the user says so. Ask when you cannot tell.
+2. Find out whose run this is. The maintainer's run writes the `.tracker/` files of items 3 to 5. A contribution needs none ("Tickets" in `CONTRIBUTING.md`), so there put the same facts, metrics and ideas in the report of item 7 and write nothing in `.tracker/`. It is a contribution when `git remote get-url origin` does not name `wislertt/leetcode-py`, or when the user says so. Ask when you cannot tell.
 3. Write what the run learned, by `docs/agents/debrief.md`, to `.tracker/archive/<YYYY-MM-DD>-batch-<first>-<last>.md`, the first and last problem numbers. Its facts are the agents' `facts` lines and your own, such as a step that failed and what it cost, or a wrong or unused line in a skill. Merge repeats into one line with a count. Write no file when there is no fact.
 4. Record the metrics that `batch.py summary` prints. The baseline is 120 to 138 problems per hour with 8 subagents (2026-09-01, 100 problems, few of them premium). Beside the rate of a resumed batch, write "resumed, not comparable" everywhere, because it includes idle time. For a run without subagents, write "no subagents, not comparable". For each experiment in `.tracker/backlog/` that this batch measured, add the date, the batch size, the number of subagents (0 without them) and the value of its metric under its `## Comments`.
 5. File an idea that changes how a batch runs (concurrency, step order, gates) as `.tracker/backlog/<slug>.md`, by `docs/agents/issue-tracker.md`. Give it `Hypothesis:`, `Success:` and `Metric:` lines, with this batch's value of the metric as the baseline.

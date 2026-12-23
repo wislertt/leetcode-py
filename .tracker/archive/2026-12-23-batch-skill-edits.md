@@ -1,0 +1,3 @@
+- **Stale steering**: step 1 of `.agents/skills/batch-problem-creation/SKILL.md` resumed a batch without stopping the earlier session's subagents, although `scripts/problem_creation/batch.py claim --resume` logs their attempts as `LOST` and the next attempt shares their folder. The skill now stops them first.
+- **Stale steering**: the backup block in step 3.1 of the same skill exited 1 with no output when the last problem had no backup. It now exits 0, and still fails when `batch.py status` fails.
+- **Read**: `CODING_STANDARDS.md`, `docs/agents/debrief.md`, `docs/agents/steering.md`
