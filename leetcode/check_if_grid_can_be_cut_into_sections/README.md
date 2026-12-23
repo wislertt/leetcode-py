@@ -8,17 +8,17 @@
 
 ## Problem Description
 
-You are given an integer <code>n</code> representing the dimensions of an <code>n x n</code> grid, with the origin at the bottom-left corner of the grid. You are also given a 2D array of coordinates <code>rectangles</code>, where <code>rectangles[i]</code> is in the form <code>[start<sub>x</sub>, start<sub>y</sub>, end<sub>x</sub>, end<sub>y</sub>]</code>, representing a rectangle on the grid. Each rectangle is defined as follows:
+You are given an integer `n` representing the dimensions of an `n x n` grid, with the origin at the bottom-left corner of the grid. You are also given a 2D array of coordinates `rectangles`, where `rectangles[i]` is in the form <code>[start<sub>x</sub>, start<sub>y</sub>, end<sub>x</sub>, end<sub>y</sub>]</code>, representing a rectangle on the grid. Each rectangle is defined as follows:
 
 - <code>(start<sub>x</sub>, start<sub>y</sub>)</code>: The bottom-left corner of the rectangle.
 - <code>(end<sub>x</sub>, end<sub>y</sub>)</code>: The top-right corner of the rectangle.
 
-<strong>Note </strong>that the rectangles do not overlap. Your task is to determine if it is possible to make <strong>either two horizontal or two vertical cuts</strong> on the grid such that:
+**Note** that the rectangles do not overlap. Your task is to determine if it is possible to make **either two horizontal or two vertical cuts** on the grid such that:
 
-- Each of the three resulting sections formed by the cuts contains <strong>at least</strong> one rectangle.
-- Every rectangle belongs to <strong>exactly</strong> one section.
+- Each of the three resulting sections formed by the cuts contains **at least** one rectangle.
+- Every rectangle belongs to **exactly** one section.
 
-Return <code>true</code> if such cuts can be made; otherwise, return <code>false</code>.
+Return `true` if such cuts can be made; otherwise, return `false`.
 
 ## Examples
 
@@ -31,7 +31,7 @@ Input: n = 5, rectangles = [[1,0,5,2],[0,2,2,4],[3,2,5,3],[0,4,4,5]]
 Output: true
 ```
 
-**Explanation:** The grid is shown in the diagram. We can make horizontal cuts at <code>y = 2</code> and <code>y = 4</code>. Hence, the output is true.
+**Explanation:** The grid is shown in the diagram. We can make horizontal cuts at `y = 2` and `y = 4`. Hence, the output is true.
 
 ### Example 2:
 
@@ -42,7 +42,7 @@ Input: n = 4, rectangles = [[0,0,1,1],[2,0,3,4],[0,2,2,3],[3,0,4,3]]
 Output: true
 ```
 
-**Explanation:** We can make vertical cuts at <code>x = 2</code> and <code>x = 3</code>. Hence, the output is true.
+**Explanation:** We can make vertical cuts at `x = 2` and `x = 3`. Hence, the output is true.
 
 ### Example 3:
 

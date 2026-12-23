@@ -10,7 +10,7 @@
 
 There are `n` cars at given miles away from the starting mile 0, traveling to reach the mile `target`.
 
-You are given two integer arrays `position` and `speed`, both of length `n`, where `position[i]` is the starting mile of the `i<sup>th</sup>` car and `speed[i]` is the speed of the `i<sup>th</sup>` car in miles per hour.
+You are given two integer arrays `position` and `speed`, both of length `n`, where `position[i]` is the starting mile of the <code>i<sup>th</sup></code> car and `speed[i]` is the speed of the <code>i<sup>th</sup></code> car in miles per hour.
 
 A car cannot pass another car, but it can catch up and then travel next to it at the speed of the slower car.
 

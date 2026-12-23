@@ -8,9 +8,9 @@
 
 ## Problem Description
 
-You are given a <strong>0-indexed</strong> integer array <code>nums</code>. A pair of indices <code>(i, j)</code> is a <strong>bad pair</strong> if <code>i &lt; j</code> and <code>j - i != nums[j] - nums[i]</code>.
+You are given a **0-indexed** integer array `nums`. A pair of indices `(i, j)` is a **bad pair** if `i < j` and `j - i != nums[j] - nums[i]`.
 
-Return <em>the total number of <strong>bad pairs</strong> in </em><code>nums</code>.
+Return _the total number of **bad pairs** in_ `nums`.
 
 ## Examples
 

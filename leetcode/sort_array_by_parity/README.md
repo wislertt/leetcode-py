@@ -8,9 +8,9 @@
 
 ## Problem Description
 
-Given an integer array <code>nums</code>, move all the even integers at the beginning of the array followed by all the odd integers.</p>
+Given an integer array `nums`, move all the even integers at the beginning of the array followed by all the odd integers.
 
-<p>Return <em>any array that satisfies this condition</em>.</p>
+Return _any array that satisfies this condition_.
 
 ## Examples
 

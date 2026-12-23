@@ -8,9 +8,9 @@
 
 ## Problem Description
 
-Given an <code>m x n</code> matrix <code>matrix</code> and an integer <code>k</code>, return <em>the max sum of a rectangle in the matrix such that its sum is no larger than</em> <code>k</code>.
+Given an `m x n` matrix `matrix` and an integer `k`, return _the max sum of a rectangle in the matrix such that its sum is no larger than_ `k`.
 
-It is <strong>guaranteed</strong> that there will be a rectangle with a sum no larger than <code>k</code>.
+It is **guaranteed** that there will be a rectangle with a sum no larger than `k`.
 
 ## Examples
 

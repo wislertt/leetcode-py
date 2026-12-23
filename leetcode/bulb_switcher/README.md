@@ -8,11 +8,11 @@
 
 ## Problem Description
 
-<p>There are <code>n</code> bulbs that are initially off. You first turn on all the bulbs, then you turn off every second bulb.</p>
+There are `n` bulbs that are initially off. You first turn on all the bulbs, then you turn off every second bulb.
 
-<p>On the third round, you toggle every third bulb (turning on if it's off or turning off if it's on). For the <code>i<sup>th</sup></code> round, you toggle every <code>i</code> bulb. For the <code>n<sup>th</sup></code> round, you only toggle the last bulb.</p>
+On the third round, you toggle every third bulb (turning on if it's off or turning off if it's on). For the <code>i<sup>th</sup></code> round, you toggle every `i` bulb. For the <code>n<sup>th</sup></code> round, you only toggle the last bulb.
 
-<p>Return <em>the number of bulbs that are on after <code>n</code> rounds</em>.</p>
+Return _the number of bulbs that are on after `n` rounds_.
 
 ## Examples
 

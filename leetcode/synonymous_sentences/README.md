@@ -8,7 +8,7 @@
 
 ## Problem Description
 
-You are given a list of equivalent string pairs `synonyms` where `synonyms[i] = [s<sub>i</sub>, t<sub>i</sub>]` indicates that `s<sub>i</sub>` and `t<sub>i</sub>` are equivalent strings. You are also given a sentence `text`.
+You are given a list of equivalent string pairs `synonyms` where <code>synonyms[i] = [s<sub>i</sub>, t<sub>i</sub>]</code> indicates that <code>s<sub>i</sub></code> and <code>t<sub>i</sub></code> are equivalent strings. You are also given a sentence `text`.
 
 Return all possible synonymous sentences **sorted lexicographically**.
 
@@ -33,8 +33,8 @@ Output: ["I am happy today but was sad yesterday","I am joy today but was sad ye
 
 - `0 <= synonyms.length <= 10`
 - `synonyms[i].length == 2`
-- `1 <= s<sub>i</sub>.length, t<sub>i</sub>.length <= 10`
-- `s<sub>i</sub> != t<sub>i</sub>`
+- <code>1 <= s<sub>i</sub>.length, t<sub>i</sub>.length <= 10</code>
+- <code>s<sub>i</sub> != t<sub>i</sub></code>
 - `text` consists of at most `10` words.
 - All the pairs of `synonyms` are **unique**.
 - The words of `text` are separated by single spaces.

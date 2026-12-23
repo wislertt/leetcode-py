@@ -8,19 +8,17 @@
 
 ## Problem Description
 
-<p>You are given <code>nums</code>, an array of positive integers of size <code>2 * n</code>. You must perform <code>n</code> operations on this array.</p>
+You are given `nums`, an array of positive integers of size `2 * n`. You must perform `n` operations on this array.
 
-<p>In the <code>i<sup>th</sup></code> operation <strong>(1-indexed)</strong>, you will:</p>
+In the <code>i<sup>th</sup></code> operation **(1-indexed)**, you will:
 
-<ul>
-	<li>Choose two elements, <code>x</code> and <code>y</code>.</li>
-	<li>Receive a score of <code>i * gcd(x, y)</code>.</li>
-	<li>Remove <code>x</code> and <code>y</code> from <code>nums</code>.</li>
-</ul>
+- Choose two elements, `x` and `y`.
+- Receive a score of `i * gcd(x, y)`.
+- Remove `x` and `y` from `nums`.
 
-<p>Return <em>the maximum score you can receive after performing </em><code>n</code><em> operations.</em></p>
+Return _the maximum score you can receive after performing_ `n` _operations._
 
-<p>The function <code>gcd(x, y)</code> is the greatest common divisor of <code>x</code> and <code>y</code>.</p>
+The function `gcd(x, y)` is the greatest common divisor of `x` and `y`.
 
 ## Examples
 

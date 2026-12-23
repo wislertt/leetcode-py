@@ -8,7 +8,7 @@
 
 ## Problem Description
 
-You are given a <span data-keyword="binary-array">binary array</span> `nums`.
+You are given a binary array `nums`.
 
 You can do the following operation on the array **any** number of times (possibly zero):
 

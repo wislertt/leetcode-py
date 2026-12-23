@@ -8,18 +8,16 @@
 
 ## Problem Description
 
-<p>You are given a <strong>0-indexed</strong> binary string <code>s</code> having an even length.</p>
+You are given a **0-indexed** binary string `s` having an even length.
 
-<p>A string is <strong>beautiful</strong> if it&#39;s possible to partition it into one or more substrings such that:</p>
+A string is **beautiful** if it's possible to partition it into one or more substrings such that:
 
-<ul>
-	<li>Each substring has an <strong>even length</strong>.</li>
-	<li>Each substring contains <strong>only</strong> <code>1</code>&#39;s or <strong>only</strong> <code>0</code>&#39;s.</li>
-</ul>
+- Each substring has an **even length**.
+- Each substring contains **only** `1`'s or **only** `0`'s.
 
-<p>You can change any character in <code>s</code> to <code>0</code> or <code>1</code>.</p>
+You can change any character in `s` to `0` or `1`.
 
-<p>Return <em>the <strong>minimum</strong> number of changes required to make the string </em><code>s</code> <em>beautiful</em>.</p>
+Return _the **minimum** number of changes required to make the string_ `s` _beautiful_.
 
 ## Examples
 

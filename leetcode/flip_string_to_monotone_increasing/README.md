@@ -8,11 +8,11 @@
 
 ## Problem Description
 
-<p>A binary string is monotone increasing if it consists of some number of <code>0</code>&#39;s (possibly none), followed by some number of <code>1</code>&#39;s (also possibly none).</p>
+A binary string is monotone increasing if it consists of some number of `0`'s (possibly none), followed by some number of `1`'s (also possibly none).
 
-<p>You are given a binary string <code>s</code>. You can flip <code>s[i]</code> changing it from <code>0</code> to <code>1</code> or from <code>1</code> to <code>0</code>.</p>
+You are given a binary string `s`. You can flip `s[i]` changing it from `0` to `1` or from `1` to `0`.
 
-<p>Return <em>the minimum number of flips to make </em><code>s</code><em> monotone increasing</em>.</p>
+Return _the minimum number of flips to make_ `s` _monotone increasing_.
 
 ## Examples
 

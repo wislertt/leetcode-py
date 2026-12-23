@@ -8,17 +8,15 @@
 
 ## Problem Description
 
-<p>Given a string <code>s</code> consisting only of characters <code>'a'</code>, <code>'b'</code>, and <code>'c'</code>. You are asked to apply the following algorithm on the string any number of times:</p>
+Given a string `s` consisting only of characters `'a'`, `'b'`, and `'c'`. You are asked to apply the following algorithm on the string any number of times:
 
-<ol>
-	<li>Pick a <strong>non-empty</strong> prefix from the string <code>s</code> where all the characters in the prefix are equal.</li>
-	<li>Pick a <strong>non-empty</strong> suffix from the string <code>s</code> where all the characters in this suffix are equal.</li>
-	<li>The prefix and the suffix should not intersect at any index.</li>
-	<li>The characters from the prefix and suffix must be the same.</li>
-	<li>Delete both the prefix and the suffix.</li>
-</ol>
+1. Pick a **non-empty** prefix from the string `s` where all the characters in the prefix are equal.
+2. Pick a **non-empty** suffix from the string `s` where all the characters in this suffix are equal.
+3. The prefix and the suffix should not intersect at any index.
+4. The characters from the prefix and suffix must be the same.
+5. Delete both the prefix and the suffix.
 
-<p>Return <em>the <strong>minimum length</strong> of </em><code>s</code> <em>after performing the above operation any number of times (possibly zero times)</em>.</p>
+Return _the **minimum length** of_ `s` _after performing the above operation any number of times (possibly zero times)_.
 
 ## Examples
 

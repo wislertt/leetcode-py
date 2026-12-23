@@ -10,17 +10,17 @@
 
 You are given the customer visit log of a shop represented by a **0-indexed** string `customers` consisting only of characters `'N'` and `'Y'`:
 
-- if the `i<sup>th</sup>` character is `'Y'`, it means that customers come at the `i<sup>th</sup>` hour
-- whereas `'N'` indicates that no customers come at the `i<sup>th</sup>` hour.
+- if the <code>i<sup>th</sup></code> character is `'Y'`, it means that customers come at the <code>i<sup>th</sup></code> hour
+- whereas `'N'` indicates that no customers come at the <code>i<sup>th</sup></code> hour.
 
-If the shop closes at the `j<sup>th</sup>` hour (`0 <= j <= n`), the **penalty** is calculated as follows:
+If the shop closes at the <code>j<sup>th</sup></code> hour (`0 <= j <= n`), the **penalty** is calculated as follows:
 
 - For every hour when the shop is open and no customers come, the penalty increases by `1`.
 - For every hour when the shop is closed and customers come, the penalty increases by `1`.
 
 Return _the **earliest** hour at which the shop must be closed to incur a **minimum** penalty_.
 
-**Note** that if a shop closes at the `j<sup>th</sup>` hour, it means the shop is closed at the hour `j`.
+**Note** that if a shop closes at the <code>j<sup>th</sup></code> hour, it means the shop is closed at the hour `j`.
 
 ## Examples
 
@@ -56,5 +56,5 @@ Explanation: It is best to close the shop at the 4th hour as customers arrive at
 
 ## Constraints
 
-- `1 <= customers.length <= 10<sup>5</sup>`
+- <code>1 <= customers.length <= 10<sup>5</sup></code>
 - `customers` consists only of characters `'Y'` and `'N'`.

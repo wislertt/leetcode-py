@@ -10,7 +10,7 @@
 
 Let's say a positive integer is a **super-palindrome** if it is a palindrome, and it is also the square of a palindrome.
 
-Given two positive integers <code>left</code> and <code>right</code> represented as strings, return <em>the number of <strong>super-palindromes</strong> integers in the inclusive range</em> <code>[left, right]</code>.
+Given two positive integers `left` and `right` represented as strings, return _the number of **super-palindromes** integers in the inclusive range_ `[left, right]`.
 
 ## Examples
 

@@ -8,11 +8,11 @@
 
 ## Problem Description
 
-Given an array of positive integers <code>nums</code>, remove the <strong>smallest</strong> subarray (possibly <strong>empty</strong>) such that the <strong>sum</strong> of the remaining elements is divisible by <code>p</code>. It is <strong>not</strong> allowed to remove the whole array.</p>
+Given an array of positive integers `nums`, remove the **smallest** subarray (possibly **empty**) such that the **sum** of the remaining elements is divisible by `p`. It is **not** allowed to remove the whole array.
 
-<p>Return <em>the length of the smallest subarray that you need to remove, or </em><code>-1</code><em> if it's impossible</em>.</p>
+Return _the length of the smallest subarray that you need to remove, or_ `-1` _if it's impossible_.
 
-<p>A <strong>subarray</strong> is defined as a contiguous block of elements in the array.</p>
+A **subarray** is defined as a contiguous block of elements in the array.
 
 ## Examples
 

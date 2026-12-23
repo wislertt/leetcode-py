@@ -8,16 +8,14 @@
 
 ## Problem Description
 
-You are given a <strong>0-indexed</strong> integer array <code>nums</code> of length <code>n</code>.
+You are given a **0-indexed** integer array `nums` of length `n`.
 
-<p><code>nums</code> contains a <strong>valid split</strong> at index <code>i</code> if the following are true:</p>
+`nums` contains a **valid split** at index `i` if the following are true:
 
-<ul>
-	<li>The sum of the first <code>i + 1</code> elements is <strong>greater than or equal to</strong> the sum of the last <code>n - i - 1</code> elements.</li>
-	<li>There is <strong>at least one</strong> element to the right of <code>i</code>. That is, <code>0 &lt;= i &lt; n - 1</code>.</li>
-</ul>
+- The sum of the first `i + 1` elements is **greater than or equal to** the sum of the last `n - i - 1` elements.
+- There is **at least one** element to the right of `i`. That is, `0 <= i < n - 1`.
 
-<p>Return <em>the number of <strong>valid splits</strong> in</em> <code>nums</code>.</p>
+Return _the number of **valid splits** in_ `nums`.
 
 ## Examples
 

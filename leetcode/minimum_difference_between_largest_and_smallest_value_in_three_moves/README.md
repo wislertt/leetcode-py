@@ -8,11 +8,11 @@
 
 ## Problem Description
 
-<p>You are given an integer array <code>nums</code>.</p>
+You are given an integer array `nums`.
 
-<p>In one move, you can choose one element of <code>nums</code> and change it to <strong>any value</strong>.</p>
+In one move, you can choose one element of `nums` and change it to **any value**.
 
-<p>Return <em>the minimum difference between the largest and smallest value of </em><code>nums</code><em> <strong>after performing at most three moves</strong></em>.</p>
+Return _the minimum difference between the largest and smallest value of_ `nums` _**after performing at most three moves**_.
 
 ## Examples
 

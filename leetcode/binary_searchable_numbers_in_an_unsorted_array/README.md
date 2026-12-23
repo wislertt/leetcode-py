@@ -8,24 +8,24 @@
 
 ## Problem Description
 
-<p>Consider a function that implements an algorithm <strong>similar</strong> to <a href="https://leetcode.com/explore/learn/card/binary-search/" target="_blank">Binary Search</a>. The function has two input parameters: <code>sequence</code> is a sequence of integers, and <code>target</code> is an integer value. The purpose of the function is to find if the <code>target</code> exists in the <code>sequence</code>.</p>
+Consider a function that implements an algorithm **similar** to [Binary Search](https://leetcode.com/explore/learn/card/binary-search/). The function has two input parameters: `sequence` is a sequence of integers, and `target` is an integer value. The purpose of the function is to find if the `target` exists in the `sequence`.
 
-<p>The pseudocode of the function is as follows:</p>
+The pseudocode of the function is as follows:
 
-<pre>
+```
 func(sequence, target)
   while sequence is not empty
-    <strong>randomly</strong> choose an element from sequence as the pivot
-    if pivot = target, return <strong>true</strong>
-    else if pivot &lt; target, remove pivot and all elements to its left from the sequence
+    randomly choose an element from sequence as the pivot
+    if pivot = target, return true
+    else if pivot < target, remove pivot and all elements to its left from the sequence
     else, remove pivot and all elements to its right from the sequence
   end while
-  return <strong>false</strong>
-</pre>
+  return false
+```
 
-<p>When the <code>sequence</code> is sorted, the function works correctly for <strong>all</strong> values. When the <code>sequence</code> is not sorted, the function does not work for all values, but may still work for <strong>some</strong> values.</p>
+When the `sequence` is sorted, the function works correctly for **all** values. When the `sequence` is not sorted, the function does not work for all values, but may still work for **some** values.
 
-<p>Given an integer array <code>nums</code>, representing the <code>sequence</code>, that contains <strong>unique</strong> numbers and <strong>may or may not be sorted</strong>, return <em>the number of values that are <strong>guaranteed</strong> to be found using the function, for <strong>every possible</strong> pivot selection</em>.</p>
+Given an integer array `nums`, representing the `sequence`, that contains **unique** numbers and **may or may not be sorted**, return _the number of values that are **guaranteed** to be found using the function, for **every possible** pivot selection_.
 
 ## Examples
 
@@ -61,8 +61,8 @@ Because only -1 is guaranteed to be found, you should return 1.
 
 ## Constraints
 
-- 1 &lt;= nums.length &lt;= 10<sup>5</sup>
-- -10<sup>5</sup> &lt;= nums[i] &lt;= 10<sup>5</sup>
-- All the values of <code>nums</code> are <strong>unique</strong>.
+- 1 <= nums.length <= 10<sup>5</sup>
+- -10<sup>5</sup> <= nums[i] <= 10<sup>5</sup>
+- All the values of `nums` are **unique**.
 
-<p><strong>Follow-up:</strong> If <code>nums</code> has <strong>duplicates</strong>, would you modify your algorithm? If so, how?</p>
+**Follow-up:** If `nums` has **duplicates**, would you modify your algorithm? If so, how?

@@ -149,6 +149,7 @@ class MyBakebook(
                     "gen-problems": script("gen_problems", at="format"),
                     "sort-tags": script("sort_tags", at="check", parallel=True),
                     "check-tag-problems": script("check_tag_problems", at="check", parallel=True),
+                    "check-descriptions": script("check_descriptions", at="check", parallel=True),
                 }
             )
         )

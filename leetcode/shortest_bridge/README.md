@@ -8,13 +8,13 @@
 
 ## Problem Description
 
-<p>You are given an <code>n x n</code> binary matrix <code>grid</code> where <code>1</code> represents land and <code>0</code> represents water.</p>
+You are given an `n x n` binary matrix `grid` where `1` represents land and `0` represents water.
 
-<p>An island is a 4-directionally connected group of <code>1</code>&#39;s not connected to any other <code>1</code>&#39;s. There are <strong>exactly two islands</strong> in <code>grid</code>.</p>
+An island is a 4-directionally connected group of `1`'s not connected to any other `1`'s. There are **exactly two islands** in `grid`.
 
-<p>You may change <code>0</code>&#39;s to <code>1</code>&#39;s to connect the two islands to form <strong>one island</strong>.</p>
+You may change `0`'s to `1`'s to connect the two islands to form **one island**.
 
-<p>Return <em>the smallest number of </em><code>0</code><em>&#39;s you must flip to connect the two islands</em>.</p>
+Return _the smallest number of_ `0`_'s you must flip to connect the two islands_.
 
 ## Examples
 

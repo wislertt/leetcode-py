@@ -8,9 +8,9 @@
 
 ## Problem Description
 
-You are given a string <code>word</code> and a <strong>non-negative</strong> integer <code>k</code>.
+You are given a string `word` and a **non-negative** integer `k`.
 
-Return the total number of <span data-keyword="substring-nonempty">substrings</span> of <code>word</code> that contain every vowel (<code>'a'</code>, <code>'e'</code>, <code>'i'</code>, <code>'o'</code>, and <code>'u'</code>) <strong>at least</strong> once and <strong>exactly</strong> <code>k</code> consonants.
+Return the total number of substrings of `word` that contain every vowel (`'a'`, `'e'`, `'i'`, `'o'`, and `'u'`) **at least** once and **exactly** `k` consonants.
 
 ## Examples
 

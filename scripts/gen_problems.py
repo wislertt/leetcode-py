@@ -31,6 +31,19 @@ LEETCODE_BASE = "https://leetcode.com/problems"
 TITLE_SUFFIXES = (" Python Solution with Tests", " Python Solution")
 DESCRIPTION_LIMIT = 120  # keeps 307 entries under the llms.txt 100k cap
 
+FENCE = re.compile(
+    r"^(?P<indent>[ \t]*)```[^`\n]*\n"
+    r"(?:(?P=indent).*\n|(?!(?P=indent))[ \t]*\n)*?"
+    r"(?P=indent)```[ \t]*$",
+    re.MULTILINE,
+)
+INLINE_CODE = re.compile(r"(?<![`\\])`[^`\n]+`(?!`)")
+PASSED_TAG = re.compile(r"(?<!\\)</?(?:sup|sub|u|code)>")
+KEPT_OR_JSX = re.compile(
+    rf"{FENCE.pattern}|{INLINE_CODE.pattern}|{PASSED_TAG.pattern}|[<{{}}]", re.MULTILINE
+)
+JSX_ESCAPES = {"<": "&lt;", "{": "&#123;", "}": "&#125;"}
+
 
 def kebab(name: str) -> str:
     return name.replace("_", "-")
@@ -44,16 +57,12 @@ def strip_trailing_ws(text: str) -> str:
 
 
 def mdx_escape(text: str) -> str:
-    """Escape JSX-significant characters (<, {, }) so raw MDX compiles.
+    """Escape JSX-significant characters (<, {, }) so raw MDX compiles, except
+    in the few tags Markdown has no form for (PASSED_TAG).
 
     Fenced blocks and inline code spans stay verbatim: character references
     like &lt; render literally inside code, not as the character."""
-    parts = re.split(r"(```.*?```|`[^`\n]*`)", text, flags=re.DOTALL)
-    for i, part in enumerate(parts):
-        if part.startswith("`"):
-            continue
-        parts[i] = part.replace("{", "&#123;").replace("}", "&#125;").replace("<", "&lt;")
-    return "".join(parts)
+    return KEPT_OR_JSX.sub(lambda found: JSX_ESCAPES.get(found[0], found[0]), text)
 
 
 def load_tags() -> dict[str, list]:
@@ -133,7 +142,7 @@ def validate_mdx(content: str) -> None:
             continue
         if in_fence or line.lstrip().startswith("{/*"):
             continue
-        prose = re.sub(r"`[^`]*`", "", line)
+        prose = PASSED_TAG.sub("", re.sub(r"`[^`]*`", "", line))
         assert "<" not in prose and "{" not in prose and "}" not in prose, (
             f"unescaped JSX character in: {line}"
         )

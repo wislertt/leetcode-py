@@ -8,13 +8,11 @@
 
 ## Problem Description
 
-The <strong>complement</strong> of an integer is the integer you get when you flip all the <code>0</code>'s to <code>1</code>'s and all the <code>1</code>'s to <code>0</code>'s in its binary representation.
+The **complement** of an integer is the integer you get when you flip all the `0`'s to `1`'s and all the `1`'s to `0`'s in its binary representation.
 
-<ul>
-	<li>For example, The integer <code>5</code> is <code>"101"</code> in binary and its <strong>complement</strong> is <code>"010"</code> which is the integer <code>2</code>.</li>
-</ul>
+- For example, The integer `5` is `"101"` in binary and its **complement** is `"010"` which is the integer `2`.
 
-<p>Given an integer <code>num</code>, return <em>its complement</em>.</p>
+Given an integer `num`, return _its complement_.
 
 ## Examples
 

@@ -8,11 +8,11 @@
 
 ## Problem Description
 
-An <strong>additive number</strong> is a string whose digits can form an <strong>additive sequence</strong>.
+An **additive number** is a string whose digits can form an **additive sequence**.
 
-<p>A valid <strong>additive sequence</strong> should contain <strong>at least</strong> three numbers. Except for the first two numbers, each subsequent number in the sequence must be the sum of the preceding two.</p>
+A valid **additive sequence** should contain **at least** three numbers. Except for the first two numbers, each subsequent number in the sequence must be the sum of the preceding two.
 
-<p>Given a string containing only digits, return <code>true</code> if it is an <strong>additive number</strong> or <code>false</code> otherwise.</p>
+Given a string containing only digits, return `true` if it is an **additive number** or `false` otherwise.
 
 ## Examples
 
@@ -47,6 +47,6 @@ Explanation: No valid additive sequence exists.
 - `1 <= num.length <= 35`
 - `num` consists only of digits.
 
-<p><strong>Note:</strong> Numbers in the additive sequence <strong>cannot</strong> have leading zeros, so sequence <code>1, 2, 03</code> or <code>1, 02, 3</code> is invalid.</p>
+**Note:** Numbers in the additive sequence **cannot** have leading zeros, so sequence `1, 2, 03` or `1, 02, 3` is invalid.
 
 **Follow up:** How would you handle overflow for very large input integers?

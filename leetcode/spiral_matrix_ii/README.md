@@ -14,7 +14,7 @@ Given a positive integer `n`, generate an `n x n` `matrix` filled with elements 
 
 ### Example 1:
 
-<img alt="" src="https://assets.leetcode.com/uploads/2020/11/13/spiraln.jpg" style="width: 242px; height: 242px;" />
+![](https://assets.leetcode.com/uploads/2020/11/13/spiraln.jpg)
 
 ```
 Input: n = 3

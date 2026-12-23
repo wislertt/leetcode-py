@@ -8,21 +8,21 @@
 
 ## Problem Description
 
-<p>The chess knight has a <strong>unique movement</strong>&nbsp;,it may move two squares vertically and one square horizontally, or two squares horizontally and one square vertically (with both forming the shape of an <strong>L</strong>). The possible movements of chess knight are shown in this diagram:</p>
+The chess knight has a **unique movement** ,it may move two squares vertically and one square horizontally, or two squares horizontally and one square vertically (with both forming the shape of an **L**). The possible movements of chess knight are shown in this diagram:
 
-<p>A chess knight can move as indicated in the chess diagram below:</p>
+A chess knight can move as indicated in the chess diagram below:
 
-<p>We have a chess knight and a phone pad as shown below, the knight can only stand on a numeric cell&nbsp;(i.e. blue cell).</p>
+We have a chess knight and a phone pad as shown below, the knight can only stand on a numeric cell (i.e. blue cell).
 
-<p><img alt="" src="https://assets.leetcode.com/uploads/2020/08/18/chess.jpg" style="width: 402px; height: 402px;" /></p>
+![](https://assets.leetcode.com/uploads/2020/08/18/chess.jpg)
 
-<p><img alt="" src="https://assets.leetcode.com/uploads/2020/08/18/phone.jpg" style="width: 282px; height: 302px;" /></p>
+![](https://assets.leetcode.com/uploads/2020/08/18/phone.jpg)
 
-<p>Given an integer <code>n</code>, return how many distinct phone numbers of length <code>n</code> we can dial.</p>
+Given an integer `n`, return how many distinct phone numbers of length `n` we can dial.
 
-<p>You are allowed to place the knight on any numeric cell initially and then you should perform <code>n - 1</code> jumps to dial a number of length <code>n</code>. All jumps should be valid knight jumps.</p>
+You are allowed to place the knight on any numeric cell initially and then you should perform `n - 1` jumps to dial a number of length `n`. All jumps should be valid knight jumps.
 
-<p>As the answer may be very large, return the answer modulo <code>10<sup>9</sup> + 7</code>.</p>
+As the answer may be very large, return the answer modulo <code>10<sup>9</sup> + 7</code>.
 
 ## Examples
 
