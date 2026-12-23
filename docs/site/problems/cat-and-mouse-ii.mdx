@@ -103,9 +103,7 @@ class Solution:
         mouse_moves = {i: moves(i, mouse_jump) for i in open_cells}
         cat_moves = {i: moves(i, cat_jump) for i in open_cells}
 
-        # Retrograde analysis: collect the states the mouse can force a win from.
-        # A state is (mouse, cat, turn), turn 0 for the mouse; all other states are cat wins.
-        # Assumes no forced win on a grid this small is longer than the 1000-turn limit.
+        # Retrograde analysis assumes no forced win on so small a grid exceeds the 1000-turn limit
         won = {(food, c, turn) for c in open_cells if c != food for turn in (0, 1)}
         cat_options_left = {(m, c): len(cat_moves[c]) for m in open_cells for c in open_cells}
         queue = list(won)

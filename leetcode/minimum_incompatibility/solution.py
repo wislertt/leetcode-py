@@ -3,7 +3,7 @@ from itertools import combinations
 
 
 class Solution:
-    # Time: O(n * log(n) + 2^n * C(n - 1, m - 1) * m), where m = n / k is the subset size
+    # Time: O(n * log(n) + 2^n * (n + C(n - 1, m - 1) * m)), where m = n / k is the subset size
     # Space: O(2^n)
     def minimum_incompatibility(self, nums: list[int], k: int) -> int:
         n = len(nums)
