@@ -1,0 +1,110 @@
+{
+    "problem_name": "determine_if_two_strings_are_close",
+    "solution_class_name": "Solution",
+    "problem_number": "1657",
+    "problem_title": "Determine if Two Strings Are Close",
+    "difficulty": "Medium",
+    "topics": "Hash Table, String, Sorting, Counting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Two strings are considered **close** if you can attain one from the other using the following operations:\n\n- Operation 1: Swap any two **existing** characters.\n    - For example, <code>a<u>b</u>cd<u>e</u> -> a<u>e</u>cd<u>b</u></code>\n- Operation 2: Transform **every** occurrence of one **existing** character into another **existing** character, and do the same with the other character.\n    - For example, <code><u>aa</u>c<u>abb</u> -> <u>bb</u>c<u>baa</u></code> (all `a`'s turn into `b`'s, and all `b`'s turn into `a`'s)\n\nYou can use the operations on either string as many times as necessary.\n\nGiven two strings, `word1` and `word2`, return `true` *if* `word1` *and* `word2` *are **close**, and* `false` *otherwise.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: word1 = \"abc\", word2 = \"bca\"\nOutput: true\nExplanation: You can attain word2 from word1 in 2 operations.\nApply Operation 1: \"abc\" -> \"acb\"\nApply Operation 1: \"acb\" -> \"bca\"\n```"
+            },
+            {
+                "content": "```\nInput: word1 = \"a\", word2 = \"aa\"\nOutput: false\nExplanation: It is impossible to attain word2 from word1, or vice versa, in any number of operations.\n```"
+            },
+            {
+                "content": "```\nInput: word1 = \"cabbba\", word2 = \"abbccc\"\nOutput: true\nExplanation: You can attain word2 from word1 in 3 operations.\nApply Operation 1: \"cabbba\" -> \"caabbb\"\nApply Operation 2: \"caabbb\" -> \"baaccc\"\nApply Operation 2: \"baaccc\" -> \"abbccc\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= word1.length, word2.length <= 10<sup>5</sup></code>\n- `word1` and `word2` contain only lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "close_strings",
+    "helpers_run_signature": "(solution_class: type, word1: str, word2: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.close_strings(word1, word2)",
+    "helpers_assert_name": "close_strings",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_close_strings, run_close_strings\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DetermineIfTwoStringsAreClose",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "close_strings",
+                "signature": "(self, word1: str, word2: str) -> bool",
+                "body": "        # TODO: Implement close_strings\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_close_strings",
+                "signature": "(self, word1: str, word2: str, expected: bool)",
+                "parametrize": "word1, word2, expected",
+                "test_cases": {
+                    "list": [
+                        "('abc', 'bca', True)",
+                        "('a', 'aa', False)",
+                        "('cabbba', 'abbccc', True)",
+                        "('a', 'a', True)",
+                        "('a', 'b', False)",
+                        "('ab', 'ba', True)",
+                        "('aa', 'bb', False)",
+                        "('aab', 'abb', True)",
+                        "('uau', 'ssx', False)",
+                        "('abbzzca', 'babzzcz', False)",
+                        "('aabbcc', 'abcabc', True)",
+                        "('aaabbc', 'abbccc', True)",
+                        "('aaaabc', 'aabbcc', False)",
+                        "('abcd', 'abcde', False)",
+                        "('aabbcd', 'aabccd', True)"
+                    ]
+                },
+                "body": "        result = run_close_strings(Solution, word1, word2)\n        assert_close_strings(result, expected)"
+            },
+            {
+                "name": "test_close_strings_near_limits",
+                "signature": "(self, word1: str, word2: str, expected: bool)",
+                "parametrize": "word1, word2, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 100000, 'a' * 100000, True, id='all-a')",
+                        "pytest.param('a' * 100000, 'b' * 100000, False, id='all-a-all-b')",
+                        "pytest.param('a' * 100000, 'a' * 99999, False, id='length-off-by-one')",
+                        "pytest.param('a' * 60000 + 'b' * 40000, 'a' * 40000 + 'b' * 60000, True, id='swapped-counts')",
+                        "pytest.param('a' * 60000 + 'b' * 40000, 'a' * 50000 + 'b' * 50000, False, id='different-counts')",
+                        "pytest.param('abcdefghijklmnopqrstuvwxyz' * 3846, 'zyxwvutsrqponmlkjihgfedcba' * 3846, True, id='all-letters')"
+                    ]
+                },
+                "body": "        result = run_close_strings(Solution, word1, word2)\n        assert_close_strings(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_close_strings, assert_close_strings\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nword1 = 'abc'\nword2 = 'bca'\nexpected = True",
+    "playground_run": "result = run_close_strings(Solution, word1, word2)\nresult",
+    "playground_assert": "assert_close_strings(result, expected)"
+}

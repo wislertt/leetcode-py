@@ -1,0 +1,107 @@
+{
+    "problem_name": "count_subtrees_with_max_distance_between_cities",
+    "solution_class_name": "Solution",
+    "problem_number": "1617",
+    "problem_title": "Count Subtrees With Max Distance Between Cities",
+    "difficulty": "Hard",
+    "topics": "Dynamic Programming, Bit Manipulation, Tree, Enumeration, Bitmask",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There are `n` cities numbered from `1` to `n`. You are given an array `edges` of size `n-1`, where <code>edges[i] = [u<sub>i</sub>, v<sub>i</sub>]</code> represents a bidirectional edge between cities <code>u<sub>i</sub></code> and <code>v<sub>i</sub></code>. There exists a unique path between each pair of cities. In other words, the cities form a **tree**.\n\nA **subtree** is a subset of cities where every city is reachable from every other city in the subset, where the path between each pair passes through only the cities from the subset. Two subtrees are different if there is a city in one subtree that is not present in the other.\n\nFor each `d` from `1` to `n-1`, find the number of subtrees in which the **maximum distance** between any two cities in the subtree is equal to `d`.\n\nReturn *an array of size* `n-1` *where the* `d`<sup>th</sup> *element **(1-indexed)** is the number of subtrees in which the **maximum distance** between any two cities is equal to* `d`.\n\n**Notice** that the **distance** between the two cities is the number of edges in the path between them.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/09/21/p1.png)\n\n```\nInput: n = 4, edges = [[1,2],[2,3],[2,4]]\nOutput: [3,4,0]\nExplanation:\nThe subtrees with subsets {1,2}, {2,3} and {2,4} have a max distance of 1.\nThe subtrees with subsets {1,2,3}, {1,2,4}, {2,3,4} and {1,2,3,4} have a max distance of 2.\nNo subtree has two nodes where the max distance between them is 3.\n```"
+            },
+            {
+                "content": "```\nInput: n = 2, edges = [[1,2]]\nOutput: [1]\n```"
+            },
+            {
+                "content": "```\nInput: n = 3, edges = [[1,2],[2,3]]\nOutput: [2,1]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= n <= 15`\n- `edges.length == n-1`\n- `edges[i].length == 2`\n- <code>1 <= u<sub>i</sub>, v<sub>i</sub> <= n</code>\n- All pairs <code>(u<sub>i</sub>, v<sub>i</sub>)</code> are distinct.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_subgraphs_for_each_diameter",
+    "helpers_run_signature": "(solution_class: type, n: int, edges: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_subgraphs_for_each_diameter(n, edges)",
+    "helpers_assert_name": "count_subgraphs_for_each_diameter",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_subgraphs_for_each_diameter, run_count_subgraphs_for_each_diameter\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CountSubtreesWithMaxDistanceBetweenCities",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_subgraphs_for_each_diameter",
+                "signature": "(self, n: int, edges: list[list[int]]) -> list[int]",
+                "body": "        # TODO: Implement count_subgraphs_for_each_diameter\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_subgraphs_for_each_diameter",
+                "signature": "(self, n: int, edges: list[list[int]], expected: list[int])",
+                "parametrize": "n, edges, expected",
+                "test_cases": {
+                    "list": [
+                        "(4, [[1, 2], [2, 3], [2, 4]], [3, 4, 0])",
+                        "(2, [[1, 2]], [1])",
+                        "(3, [[1, 2], [2, 3]], [2, 1])",
+                        "(2, [[2, 1]], [1])",
+                        "(3, [[3, 1], [3, 2]], [2, 1])",
+                        "(4, [[1, 2], [2, 3], [3, 4]], [3, 2, 1])",
+                        "(5, [[3, 1], [3, 2], [3, 4], [3, 5]], [4, 11, 0, 0])",
+                        "(6, [[1, 2], [1, 3], [2, 4], [2, 5], [3, 6]], [5, 6, 4, 3, 0])",
+                        "(7, [[1, 2], [1, 3], [2, 4], [2, 5], [3, 6], [3, 7]], [6, 9, 6, 9, 0, 0])",
+                        "(8, [[1, 2], [2, 3], [3, 4], [2, 5], [2, 6], [3, 7], [3, 8]], [7, 22, 49, 0, 0, 0, 0])",
+                        "(6, [[5, 6], [1, 2], [3, 4], [5, 3], [5, 1]], [5, 6, 6, 2, 0])",
+                        "(8, [[3, 8], [6, 2], [5, 7], [6, 1], [3, 5], [6, 3], [7, 4]], [7, 10, 13, 9, 6, 0, 0])",
+                        "(9, [[3, 6], [9, 4], [9, 1], [1, 5], [9, 3], [6, 8], [6, 7], [4, 2]], [8, 11, 12, 16, 15, 0, 0, 0])",
+                        "(10, [[5, 9], [4, 10], [1, 3], [8, 2], [5, 6], [5, 4], [6, 8], [9, 7], [5, 1]], [9, 16, 29, 40, 19, 0, 0, 0, 0])",
+                        "(12, [[12, 11], [1, 6], [12, 3], [10, 7], [10, 12], [1, 4], [10, 8], [10, 2], [12, 1], [10, 5], [7, 9]], [11, 42, 141, 236, 96, 0, 0, 0, 0, 0, 0])"
+                    ]
+                },
+                "body": "        result = run_count_subgraphs_for_each_diameter(Solution, n, edges)\n        assert_count_subgraphs_for_each_diameter(result, expected)"
+            },
+            {
+                "name": "test_count_subgraphs_for_each_diameter_near_limits",
+                "signature": "(self, n: int, edges: list[list[int]], expected: list[int])",
+                "parametrize": "n, edges, expected",
+                "test_cases": {
+                    "list": [
+                        "(15, [[i, i + 1] for i in range(1, 15)], [14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1])",
+                        "(15, [[1, i] for i in range(2, 16)], [14, 16369, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])",
+                        "(15, [[i // 2, i] for i in range(2, 16)], [14, 25, 42, 87, 126, 441, 0, 0, 0, 0, 0, 0, 0, 0])"
+                    ]
+                },
+                "body": "        result = run_count_subgraphs_for_each_diameter(Solution, n, edges)\n        assert_count_subgraphs_for_each_diameter(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_subgraphs_for_each_diameter, assert_count_subgraphs_for_each_diameter\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 4\nedges = [[1, 2], [2, 3], [2, 4]]\nexpected = [3, 4, 0]",
+    "playground_run": "result = run_count_subgraphs_for_each_diameter(Solution, n, edges)\nresult",
+    "playground_assert": "assert_count_subgraphs_for_each_diameter(result, expected)"
+}

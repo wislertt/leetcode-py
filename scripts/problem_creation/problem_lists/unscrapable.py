@@ -248,6 +248,15 @@ UNSCRAPABLE_HANDLED = [
     (1516, "move-sub-tree-of-n-ary-tree"),
     (1548, "the-most-similar-path-in-a-graph"),
     (1554, "strings-differ-by-one-character"),
+    (1580, "put-boxes-into-the-warehouse-ii"),
+    (1586, "binary-search-tree-iterator-ii"),
+    (1597, "build-binary-expression-tree-from-infix-expression"),
+    (1602, "find-nearest-right-node-in-binary-tree"),
+    (1612, "check-if-two-expression-trees-are-equivalent"),
+    (1618, "maximum-font-to-fit-a-sentence-in-a-screen"),
+    (1628, "design-an-expression-tree-with-evaluate-function"),
+    (1634, "add-two-polynomials-represented-as-linked-lists"),
+    (1644, "lowest-common-ancestor-of-a-binary-tree-ii"),
 ]
 
 # Todo queue in discovery order. Move a tuple into UNSCRAPABLE_HANDLED once the
@@ -388,6 +397,16 @@ NON_PYTHON_PROBLEMS = [
     (1555, "bank-account-summary"),
     (1565, "unique-orders-and-customers-per-month"),
     (1571, "warehouse-manager"),
+    (1581, "customer-who-visited-but-did-not-make-any-transactions"),
+    (1587, "bank-account-summary-ii"),
+    (1596, "the-most-frequently-ordered-products-for-each-customer"),
+    (1607, "sellers-with-no-sales"),
+    (1613, "find-the-missing-ids"),
+    (1623, "all-valid-triplets-that-can-represent-a-country"),
+    (1633, "percentage-of-users-attended-a-contest"),
+    (1635, "hopper-company-queries-i"),
+    (1645, "hopper-company-queries-ii"),
+    (1651, "hopper-company-queries-iii"),
 ]
 
 

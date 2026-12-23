@@ -1,0 +1,107 @@
+{
+    "problem_name": "create_sorted_array_through_instructions",
+    "solution_class_name": "Solution",
+    "problem_number": "1649",
+    "problem_title": "Create Sorted Array through Instructions",
+    "difficulty": "Hard",
+    "topics": "Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an integer array `instructions`, you are asked to create a sorted array from the elements in `instructions`. You start with an empty container `nums`. For each element from **left to right** in `instructions`, insert it into `nums`. The **cost** of each insertion is the **minimum** of the following:\n\n- The number of elements currently in `nums` that are **strictly less than** `instructions[i]`.\n- The number of elements currently in `nums` that are **strictly greater than** `instructions[i]`.\n\nFor example, if inserting element `3` into `nums = [1,2,3,5]`, the **cost** of insertion is `min(2, 1)` (elements `1` and `2` are less than `3`, element `5` is greater than `3`) and `nums` will become `[1,2,3,3,5]`.\n\nReturn *the **total cost** to insert all elements from* `instructions` *into* `nums`. Since the answer may be large, return it **modulo** 10<sup>9</sup> + 7.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: instructions = [1,5,6,2]\nOutput: 1\nExplanation: Begin with nums = [].\nInsert 1 with cost min(0, 0) = 0, now nums = [1].\nInsert 5 with cost min(1, 0) = 0, now nums = [1,5].\nInsert 6 with cost min(2, 0) = 0, now nums = [1,5,6].\nInsert 2 with cost min(1, 2) = 1, now nums = [1,2,5,6].\nThe total cost is 0 + 0 + 0 + 1 = 1.\n```"
+            },
+            {
+                "content": "```\nInput: instructions = [1,2,3,6,5,4]\nOutput: 3\nExplanation: Begin with nums = [].\nInsert 1 with cost min(0, 0) = 0, now nums = [1].\nInsert 2 with cost min(1, 0) = 0, now nums = [1,2].\nInsert 3 with cost min(2, 0) = 0, now nums = [1,2,3].\nInsert 6 with cost min(3, 0) = 0, now nums = [1,2,3,6].\nInsert 5 with cost min(3, 1) = 1, now nums = [1,2,3,5,6].\nInsert 4 with cost min(3, 2) = 2, now nums = [1,2,3,4,5,6].\nThe total cost is 0 + 0 + 0 + 0 + 1 + 2 = 3.\n```"
+            },
+            {
+                "content": "```\nInput: instructions = [1,3,3,3,2,4,2,1,2]\nOutput: 4\nExplanation: Begin with nums = [].\nInsert 1 with cost min(0, 0) = 0, now nums = [1].\nInsert 3 with cost min(1, 0) = 0, now nums = [1,3].\nInsert 3 with cost min(1, 0) = 0, now nums = [1,3,3].\nInsert 3 with cost min(1, 0) = 0, now nums = [1,3,3,3].\nInsert 2 with cost min(1, 3) = 1, now nums = [1,2,3,3,3].\nInsert 4 with cost min(5, 0) = 0, now nums = [1,2,3,3,3,4].\nInsert 2 with cost min(1, 4) = 1, now nums = [1,2,2,3,3,3,4].\nInsert 1 with cost min(0, 6) = 0, now nums = [1,1,2,2,3,3,3,4].\nInsert 2 with cost min(2, 4) = 2, now nums = [1,1,2,2,2,3,3,3,4].\nThe total cost is 0 + 0 + 0 + 0 + 1 + 0 + 1 + 0 + 2 = 4.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= instructions.length <= 10^5`\n- `1 <= instructions[i] <= 10^5`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "create_sorted_array",
+    "helpers_run_signature": "(solution_class: type, instructions: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.create_sorted_array(instructions)",
+    "helpers_assert_name": "create_sorted_array",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_create_sorted_array, run_create_sorted_array\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CreateSortedArrayThroughInstructions",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "create_sorted_array",
+                "signature": "(self, instructions: list[int]) -> int",
+                "body": "        # TODO: Implement create_sorted_array\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_create_sorted_array",
+                "signature": "(self, instructions: list[int], expected: int)",
+                "parametrize": "instructions, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 5, 6, 2], 1)",
+                        "([1, 2, 3, 6, 5, 4], 3)",
+                        "([1, 3, 3, 3, 2, 4, 2, 1, 2], 4)",
+                        "([1], 0)",
+                        "([100000], 0)",
+                        "([1, 2], 0)",
+                        "([2, 2, 2, 2], 0)",
+                        "([1, 2, 3, 4, 5], 0)",
+                        "([5, 4, 3, 2, 1], 0)",
+                        "([1, 100000, 50000], 1)",
+                        "([1, 9, 2, 8, 3, 7, 4, 6, 5], 16)",
+                        "([3, 1, 3, 1, 2, 2, 3, 1, 2], 7)",
+                        "([5, 4, 3, 2, 5, 5, 5, 1], 0)",
+                        "([6, 4, 20, 7, 15, 5, 6, 13, 3, 15, 2, 8], 12)",
+                        "([5, 8, 5, 3, 6, 6, 3, 4, 6, 2, 3, 1, 4, 8, 4, 1, 5, 7, 2, 7], 27)"
+                    ]
+                },
+                "body": "        result = run_create_sorted_array(Solution, instructions)\n        assert_create_sorted_array(result, expected)"
+            },
+            {
+                "name": "test_create_sorted_array_near_limits",
+                "signature": "(self, instructions: list[int], expected: int)",
+                "parametrize": "instructions, expected",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1, 100001)), 0)",
+                        "([100000] * 100000, 0)",
+                        "([x for i in range(1, 50001) for x in (i, 100001 - i)], 499949986)"
+                    ]
+                },
+                "body": "        result = run_create_sorted_array(Solution, instructions)\n        assert_create_sorted_array(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_create_sorted_array, assert_create_sorted_array\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ninstructions = [1, 5, 6, 2]\nexpected = 1",
+    "playground_run": "result = run_create_sorted_array(Solution, instructions)\nresult",
+    "playground_assert": "assert_create_sorted_array(result, expected)"
+}

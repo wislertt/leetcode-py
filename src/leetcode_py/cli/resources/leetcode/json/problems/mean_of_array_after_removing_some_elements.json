@@ -1,0 +1,108 @@
+{
+    "problem_name": "mean_of_array_after_removing_some_elements",
+    "solution_class_name": "Solution",
+    "problem_number": "1619",
+    "problem_title": "Mean of Array After Removing Some Elements",
+    "difficulty": "Easy",
+    "topics": "Array, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an integer array `arr`, return *the mean of the remaining integers after removing the smallest `5%` and the largest `5%` of the elements.*\n\nAnswers within 10<sup>-5</sup> of the **actual answer** will be considered accepted.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: arr = [1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3]\nOutput: 2.00000\nExplanation: After erasing the minimum and the maximum values of this array, all elements are equal to 2, so the mean is 2.\n```"
+            },
+            {
+                "content": "```\nInput: arr = [6,2,7,5,1,2,0,3,10,2,5,0,5,5,0,8,7,6,8,0]\nOutput: 4.00000\n```"
+            },
+            {
+                "content": "```\nInput: arr = [6,0,7,0,7,5,7,8,3,4,0,7,8,1,6,8,1,1,2,4,8,1,9,5,4,3,8,5,10,8,6,6,1,0,6,10,8,2,3,4]\nOutput: 4.77778\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `20 <= arr.length <= 1000`\n- `arr.length` **is a multiple** of `20`.\n- <code>0 <= arr[i] <= 10<sup>5</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "trim_mean",
+    "helpers_run_signature": "(solution_class: type, arr: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.trim_mean(arr)",
+    "helpers_assert_name": "trim_mean",
+    "helpers_assert_signature": "(result: float, expected: float) -> bool",
+    "helpers_assert_body": "    assert abs(result - expected) <= 1e-5\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_trim_mean, run_trim_mean\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MeanOfArrayAfterRemovingSomeElements",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "trim_mean",
+                "signature": "(self, arr: list[int]) -> float",
+                "body": "        # TODO: Implement trim_mean\n        return 0.0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_trim_mean",
+                "signature": "(self, arr: list[int], expected: float)",
+                "parametrize": "arr, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3], 2.0)",
+                        "([6, 2, 7, 5, 1, 2, 0, 3, 10, 2, 5, 0, 5, 5, 0, 8, 7, 6, 8, 0], 4.0)",
+                        "([6, 0, 7, 0, 7, 5, 7, 8, 3, 4, 0, 7, 8, 1, 6, 8, 1, 1, 2, 4, 8, 1, 9, 5, 4, 3, 8, 5, 10, 8, 6, 6, 1, 0, 6, 10, 8, 2, 3, 4], 4.77778)",
+                        "([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0.0)",
+                        "([100000, 100000, 100000, 100000, 100000, 100000, 100000, 100000, 100000, 100000, 100000, 100000, 100000, 100000, 100000, 100000, 100000, 100000, 100000, 100000], 100000.0)",
+                        "([0, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 100000], 50.0)",
+                        "([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100000, 100000, 100000, 100000, 100000, 100000, 100000, 100000, 100000, 100000], 50000.0)",
+                        "([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 9.5)",
+                        "([19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0], 9.5)",
+                        "([0, 0, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 9, 9], 6.72222)",
+                        "([0, 1, 2, 2, 4, 1, 4, 5, 0, 4, 1, 3, 0, 3, 1, 4, 5, 0, 4, 3], 2.33333)",
+                        "([71, 17, 21, 87, 80, 55, 55, 50, 95, 36, 62, 91, 18, 73, 4, 90, 56, 70, 10, 1, 34, 53, 98, 26, 85, 36, 41, 29, 94, 62, 80, 45, 0, 98, 35, 62, 1, 60, 71, 14], 51.91667)",
+                        "([172, 616, 861, 635, 856, 949, 360, 889, 845, 899, 196, 349, 460, 849, 2, 301, 168, 634, 758, 617, 645, 469, 292, 555, 686, 132, 776, 460, 678, 939, 549, 310, 659, 917, 344, 21, 3, 758, 619, 459, 882, 533, 128, 973, 673, 622, 226, 557, 649, 468, 19, 759, 916, 787, 86, 676, 281, 49, 308, 132], 528.25926)",
+                        "([17016, 10173, 56388, 32459, 25054, 80403, 47763, 91517, 57704, 86193, 28785, 38279, 99270, 88751, 20226, 95130, 97959, 42638, 48815, 50113, 98232, 37517, 25271, 80836, 87025, 68039, 1435, 9340, 71334, 11511, 52470, 65533, 77907, 2586, 69907, 60330, 63650, 63813, 43964, 67425, 30471, 52970, 10459, 64776, 95870, 20570, 84464, 16683, 96649, 68260, 23883, 55472, 19431, 26985, 96843, 89368, 14052, 96028, 28900, 38443, 91093, 78929, 75161, 25991, 23952, 2876, 70559, 37092, 11995, 51578, 90115, 29696, 13059, 54629, 80344, 75607, 2551, 68375, 75887, 18445], 52493.33333)",
+                        "([9, 8, 3, 6, 1, 8, 0, 9, 3, 5, 3, 10, 2, 3, 3, 3, 5, 2, 8, 1, 2, 0, 4, 6, 5, 4, 5, 2, 1, 10, 6, 5, 9, 0, 0, 8, 0, 2, 7, 8, 2, 5, 8, 5, 3, 8, 0, 10, 6, 4, 7, 0, 9, 8, 7, 9, 9, 8, 1, 3, 8, 4, 6, 3, 8, 0, 3, 2, 4, 2, 3, 1, 5, 2, 7, 1, 8, 3, 5, 10, 9, 9, 6, 9, 1, 2, 1, 10, 10, 8, 8, 8, 10, 7, 1, 5, 9, 8, 2, 1], 4.96667)"
+                    ]
+                },
+                "body": "        result = run_trim_mean(Solution, arr)\n        assert_trim_mean(result, expected)"
+            },
+            {
+                "name": "test_trim_mean_near_limits",
+                "signature": "(self, arr: list[int], expected: float)",
+                "parametrize": "arr, expected",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1000)), 499.5)",
+                        "([100000] * 1000, 100000.0)",
+                        "([0] * 50 + [3] * 900 + [100000] * 50, 3.0)",
+                        "([0, 100000] * 500, 50000.0)"
+                    ]
+                },
+                "body": "        result = run_trim_mean(Solution, arr)\n        assert_trim_mean(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_trim_mean, assert_trim_mean\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narr = [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3]\nexpected = 2.0",
+    "playground_run": "result = run_trim_mean(Solution, arr)\nresult",
+    "playground_assert": "assert_trim_mean(result, expected)"
+}

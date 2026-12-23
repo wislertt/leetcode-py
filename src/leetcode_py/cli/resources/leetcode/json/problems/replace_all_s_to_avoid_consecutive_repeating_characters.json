@@ -1,0 +1,103 @@
+{
+    "problem_name": "replace_all_s_to_avoid_consecutive_repeating_characters",
+    "solution_class_name": "Solution",
+    "problem_number": "1576",
+    "problem_title": "Replace All ?'s to Avoid Consecutive Repeating Characters",
+    "difficulty": "Easy",
+    "topics": "String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a string `s` containing only lowercase English letters and the `'?'` character, convert **all** the `'?'` characters into lowercase letters such that the final string does not contain any **consecutive repeating** characters. You **cannot** modify the non `'?'` characters.\n\nIt is **guaranteed** that there are no consecutive repeating characters in the given string **except** for `'?'`.\n\nReturn *the final string after all the conversions (possibly zero) have been made*. If there is more than one solution, return **any of them**. It can be shown that an answer is always possible with the given constraints.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"?zs\"\nOutput: \"azs\"\nExplanation: There are 25 solutions for this problem. From \"azs\" to \"yzs\", all are valid. Only \"z\" is an invalid modification as the string will consist of consecutive repeating characters in \"zzs\".\n```"
+            },
+            {
+                "content": "```\nInput: s = \"ubv?w\"\nOutput: \"ubvaw\"\nExplanation: There are 24 solutions for this problem. Only \"v\" and \"w\" are invalid modifications as the strings will consist of consecutive repeating characters in \"ubvvw\" and \"ubvww\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 100`\n- `s` consist of lowercase English letters and `'?'`.",
+    "readme_additional": "",
+    "helpers_imports": "import re\nfrom itertools import pairwise",
+    "helpers_content": "",
+    "helpers_run_name": "modify_string",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.modify_string(s)",
+    "helpers_assert_name": "modify_string",
+    "helpers_assert_signature": "(result: str, s: str) -> bool",
+    "helpers_assert_body": "    # Any valid answer is accepted, so check the rules rather than one string\n    assert len(result) == len(s)\n    assert re.fullmatch('[a-z]+', result)\n    assert all(c in ('?', r) for r, c in zip(result, s, strict=True))\n    assert all(a != b for a, b in pairwise(result))\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_modify_string, run_modify_string\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ReplaceAllSToAvoidConsecutiveRepeatingCharacters",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "modify_string",
+                "signature": "(self, s: str) -> str",
+                "body": "        # TODO: Implement modify_string\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_modify_string",
+                "signature": "(self, s: str)",
+                "parametrize": "s",
+                "test_cases": {
+                    "list": [
+                        "'?zs'",
+                        "'ubv?w'",
+                        "'?'",
+                        "'a'",
+                        "'??'",
+                        "'???????'",
+                        "'a?'",
+                        "'?a'",
+                        "'a?a'",
+                        "'a?b'",
+                        "'b?a'",
+                        "'??ab??'",
+                        "'z?z?z'",
+                        "'ab?ac?ab'",
+                        "'abcdefg'",
+                        "'?b?a?c?'",
+                        "'j?qg??b'",
+                        "'yw?w?abz??cb'"
+                    ]
+                },
+                "body": "        result = run_modify_string(Solution, s)\n        assert_modify_string(result, s)"
+            },
+            {
+                "name": "test_modify_string_near_limits",
+                "test_decorator": "",
+                "signature": "(self, s: str)",
+                "parametrize": "s",
+                "test_cases": {
+                    "list": ["'?' * 100", "'ab' * 50", "'a?' * 50", "'??b' * 33 + '?'"]
+                },
+                "body": "        result = run_modify_string(Solution, s)\n        assert_modify_string(result, s)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_modify_string, assert_modify_string\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'ubv?w'",
+    "playground_run": "result = run_modify_string(Solution, s)\nresult",
+    "playground_assert": "assert_modify_string(result, s)"
+}

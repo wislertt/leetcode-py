@@ -1,0 +1,106 @@
+{
+    "problem_name": "rearrange_spaces_between_words",
+    "solution_class_name": "Solution",
+    "problem_number": "1592",
+    "problem_title": "Rearrange Spaces Between Words",
+    "difficulty": "Easy",
+    "topics": "String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a string `text` of words that are placed among some number of spaces. Each word consists of one or more lowercase English letters and are separated by at least one space. It's guaranteed that `text` **contains at least one word**.\n\nRearrange the spaces so that there is an **equal** number of spaces between every pair of adjacent words and that number is **maximized**. If you cannot redistribute all the spaces equally, place the **extra spaces at the end**, meaning the returned string should be the same length as `text`.\n\nReturn *the string after rearranging the spaces*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: text = \"  this   is  a sentence \"\nOutput: \"this   is   a   sentence\"\nExplanation: There are a total of 9 spaces and 4 words. We can evenly divide the 9 spaces between the words: 9 / (4-1) = 3 spaces.\n```"
+            },
+            {
+                "content": "```\nInput: text = \" practice   makes   perfect\"\nOutput: \"practice   makes   perfect \"\nExplanation: There are a total of 7 spaces and 3 words. 7 / (3-1) = 3 spaces plus 1 extra space. We place this extra space at the end of the string.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= text.length <= 100`\n- `text` consists of lowercase English letters and `' '`.\n- `text` contains at least one word.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "reorder_spaces",
+    "helpers_run_signature": "(solution_class: type, text: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.reorder_spaces(text)",
+    "helpers_assert_name": "reorder_spaces",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_reorder_spaces, run_reorder_spaces\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "RearrangeSpacesBetweenWords",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "reorder_spaces",
+                "signature": "(self, text: str) -> str",
+                "body": "        # TODO: Implement reorder_spaces\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_reorder_spaces",
+                "signature": "(self, text: str, expected: str)",
+                "parametrize": "text, expected",
+                "test_cases": {
+                    "list": [
+                        "('  this   is  a sentence ', 'this   is   a   sentence')",
+                        "(' practice   makes   perfect', 'practice   makes   perfect ')",
+                        "('hello', 'hello')",
+                        "('a', 'a')",
+                        "('  hello', 'hello  ')",
+                        "('hello   ', 'hello   ')",
+                        "('   word   ', 'word      ')",
+                        "('a b', 'a b')",
+                        "('  a b', 'a   b')",
+                        "('a b c ', 'a b c ')",
+                        "('  a  b  c  ', 'a    b    c')",
+                        "('one two three four', 'one two three four')",
+                        "('    go go go    ', 'go     go     go')",
+                        "('a   b c d', 'a b c d  ')",
+                        "('    z    y x', 'z    y    x ')"
+                    ]
+                },
+                "body": "        result = run_reorder_spaces(Solution, text)\n        assert_reorder_spaces(result, expected)"
+            },
+            {
+                "name": "test_reorder_spaces_near_limits",
+                "signature": "(self, text: str, expected: str)",
+                "parametrize": "text, expected",
+                "test_cases": {
+                    "list": [
+                        "('a' * 100, 'a' * 100)",
+                        "(' ' * 99 + 'a', 'a' + ' ' * 99)",
+                        "(' ' * 98 + 'ab', 'ab' + ' ' * 98)",
+                        "('a' + ' ' * 98 + 'b', 'a' + ' ' * 98 + 'b')",
+                        "('a ' * 50, 'a ' * 50)"
+                    ]
+                },
+                "body": "        result = run_reorder_spaces(Solution, text)\n        assert_reorder_spaces(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_reorder_spaces, assert_reorder_spaces\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntext = '  this   is  a sentence '\nexpected = 'this   is   a   sentence'",
+    "playground_run": "result = run_reorder_spaces(Solution, text)\nresult",
+    "playground_assert": "assert_reorder_spaces(result, expected)"
+}

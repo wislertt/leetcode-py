@@ -1,0 +1,105 @@
+{
+    "problem_name": "slowest_key",
+    "solution_class_name": "Solution",
+    "problem_number": "1629",
+    "problem_title": "Slowest Key",
+    "difficulty": "Easy",
+    "topics": "Array, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A newly designed keypad was tested, where a tester pressed a sequence of `n` keys, one at a time.\n\nYou are given a string `keysPressed` of length `n`, where `keysPressed[i]` was the i<sup>th</sup> key pressed in the testing sequence, and a sorted list `releaseTimes`, where `releaseTimes[i]` was the time the i<sup>th</sup> key was released. Both arrays are **0-indexed**. The 0<sup>th</sup> key was pressed at the time `0`, and every subsequent key was pressed at the **exact** time the previous key was released.\n\nThe tester wants to know the key of the keypress that had the **longest duration**. The i<sup>th</sup> keypress had a **duration** of `releaseTimes[i] - releaseTimes[i - 1]`, and the 0<sup>th</sup> keypress had a duration of `releaseTimes[0]`.\n\nNote that the same key could have been pressed multiple times during the test, and these multiple presses of the same key **may not** have had the same **duration**.\n\n*Return the key of the keypress that had the **longest duration**. If there are multiple such keypresses, return the lexicographically largest key of the keypresses.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: releaseTimes = [9,29,49,50], keysPressed = \"cbcd\"\nOutput: \"c\"\nExplanation: The keypresses were as follows:\nKeypress for 'c' had a duration of 9 (pressed at time 0 and released at time 9).\nKeypress for 'b' had a duration of 29 - 9 = 20 (pressed at time 9 right after the release of the previous character and released at time 29).\nKeypress for 'c' had a duration of 49 - 29 = 20 (pressed at time 29 right after the release of the previous character and released at time 49).\nKeypress for 'd' had a duration of 50 - 49 = 1 (pressed at time 49 right after the release of the previous character and released at time 50).\nThe longest of these was the keypress for 'b' and the second keypress for 'c', both with duration 20.\n'c' is lexicographically larger than 'b', so the answer is 'c'.\n```"
+            },
+            {
+                "content": "```\nInput: releaseTimes = [12,23,36,46,62], keysPressed = \"spuda\"\nOutput: \"a\"\nExplanation: The keypresses were as follows:\nKeypress for 's' had a duration of 12.\nKeypress for 'p' had a duration of 23 - 12 = 11.\nKeypress for 'u' had a duration of 36 - 23 = 13.\nKeypress for 'd' had a duration of 46 - 36 = 10.\nKeypress for 'a' had a duration of 62 - 46 = 16.\nThe longest of these was the keypress for 'a' with duration 16.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `releaseTimes.length == n`\n- `keysPressed.length == n`\n- `2 <= n <= 1000`\n- `1 <= releaseTimes[i] <= 10^9`\n- `releaseTimes[i] < releaseTimes[i+1]`\n- `keysPressed` contains only lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "slowest_key",
+    "helpers_run_signature": "(solution_class: type, release_times: list[int], keys_pressed: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.slowest_key(release_times, keys_pressed)",
+    "helpers_assert_name": "slowest_key",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_slowest_key, run_slowest_key\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SlowestKey",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "slowest_key",
+                "signature": "(self, release_times: list[int], keys_pressed: str) -> str",
+                "body": "        # TODO: Implement slowest_key\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_slowest_key",
+                "signature": "(self, release_times: list[int], keys_pressed: str, expected: str)",
+                "parametrize": "release_times, keys_pressed, expected",
+                "test_cases": {
+                    "list": [
+                        "([9, 29, 49, 50], 'cbcd', 'c')",
+                        "([12, 23, 36, 46, 62], 'spuda', 'a')",
+                        "([1, 2], 'ab', 'b')",
+                        "([1, 2], 'ba', 'b')",
+                        "([5, 6], 'az', 'a')",
+                        "([1, 10], 'za', 'a')",
+                        "([10, 20, 30, 40], 'abzc', 'z')",
+                        "([100, 101, 102, 103], 'abcd', 'a')",
+                        "([1, 2, 3, 1000000000], 'zzzq', 'q')",
+                        "([999999999, 1000000000], 'mn', 'm')",
+                        "([3, 6, 9, 14, 19], 'aaaaa', 'a')",
+                        "([2, 4, 9, 11, 16], 'xyxzy', 'y')",
+                        "([2, 4, 11, 29, 39, 41, 46], 'dhkpxdb', 'p')",
+                        "([9, 21, 24, 28, 54], 'uwrnx', 'x')",
+                        "([15, 30, 36], 'nqm', 'q')",
+                        "([10, 14, 23, 26], 'mqzg', 'm')"
+                    ]
+                },
+                "body": "        result = run_slowest_key(Solution, release_times, keys_pressed)\n        assert_slowest_key(result, expected)"
+            },
+            {
+                "name": "test_slowest_key_near_limits",
+                "signature": "(self, release_times: list[int], keys_pressed: str, expected: str)",
+                "parametrize": "release_times, keys_pressed, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(list(range(1, 1001)), 'a' * 999 + 'b', 'b', id='all-ties')",
+                        "pytest.param([*range(1, 1000), 10**9], 'a' * 999 + 'z', 'z', id='last-longest')",
+                        "pytest.param([10**9 - 999 + i for i in range(1000)], 'q' + 'z' * 999, 'q', id='first-longest')"
+                    ]
+                },
+                "body": "        result = run_slowest_key(Solution, release_times, keys_pressed)\n        assert_slowest_key(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_slowest_key, assert_slowest_key\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nrelease_times = [9, 29, 49, 50]\nkeys_pressed = 'cbcd'\nexpected = 'c'",
+    "playground_run": "result = run_slowest_key(Solution, release_times, keys_pressed)\nresult",
+    "playground_assert": "assert_slowest_key(result, expected)"
+}

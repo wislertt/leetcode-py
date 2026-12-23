@@ -1,0 +1,117 @@
+{
+    "problem_name": "maximum_number_of_visible_points",
+    "solution_class_name": "Solution",
+    "problem_number": "1610",
+    "problem_title": "Maximum Number of Visible Points",
+    "difficulty": "Hard",
+    "topics": "Array, Math, Geometry, Sliding Window, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array `points`, an integer `angle`, and your `location`, where <code>location = [pos<sub>x</sub>, pos<sub>y</sub>]</code> and <code>points[i] = [x<sub>i</sub>, y<sub>i</sub>]</code> both denote **integral coordinates** on the X-Y plane.\n\nInitially, you are facing directly east from your position. You **cannot move** from your position, but you can **rotate**. In other words, <code>pos<sub>x</sub></code> and <code>pos<sub>y</sub></code> cannot be changed. Your field of view in **degrees** is represented by `angle`, determining how wide you can see from any given view direction. Let `d` be the amount in degrees that you rotate counterclockwise. Then, your field of view is the **inclusive** range of angles `[d - angle/2, d + angle/2]`.\n\n[Video: rotating the field of view](https://assets.leetcode.com/uploads/2020/09/30/angle.mp4)\n\nYou can **see** some set of points if, for each point, the **angle** formed by the point, your position, and the immediate east direction from your position is **in your field of view**.\n\nThere can be multiple points at one coordinate. There may be points at your location, and you can always see these points regardless of your rotation. Points do not obstruct your vision to other points.\n\nReturn *the maximum number of points you can see*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/09/30/89a07e9b-00ab-4967-976a-c723b2aa8656.png)\n\n```\nInput: points = [[2,1],[2,2],[3,3]], angle = 90, location = [1,1]\nOutput: 3\nExplanation: The shaded region represents your field of view. All points can be made visible in your field of view, including [3,3] even though [2,2] is in front and in the same line of sight.\n```"
+            },
+            {
+                "content": "```\nInput: points = [[2,1],[2,2],[3,4],[1,1]], angle = 90, location = [1,1]\nOutput: 4\nExplanation: All points can be made visible in your field of view, including the one at your location.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2020/09/30/5010bfd3-86e6-465f-ac64-e9df941d2e49.png)\n\n```\nInput: points = [[1,0],[2,1]], angle = 13, location = [1,1]\nOutput: 1\nExplanation: You can only see one of the two points, as shown above.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= points.length <= 10<sup>5</sup></code>\n- `points[i].length == 2`\n- `location.length == 2`\n- `0 <= angle < 360`\n- <code>0 <= pos<sub>x</sub>, pos<sub>y</sub>, x<sub>i</sub>, y<sub>i</sub> <= 100</code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "visible_points",
+    "helpers_run_signature": "(solution_class: type, points: list[list[int]], angle: int, location: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.visible_points(points, angle, location)",
+    "helpers_assert_name": "visible_points",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_visible_points, run_visible_points\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumNumberOfVisiblePoints",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "visible_points",
+                "signature": "(self, points: list[list[int]], angle: int, location: list[int]) -> int",
+                "body": "        # TODO: Implement visible_points\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_visible_points",
+                "signature": "(self, points: list[list[int]], angle: int, location: list[int], expected: int)",
+                "parametrize": "points, angle, location, expected",
+                "body": "        result = run_visible_points(Solution, points, angle, location)\n        assert_visible_points(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([[2, 1], [2, 2], [3, 3]], 90, [1, 1], 3)",
+                        "([[2, 1], [2, 2], [3, 4], [1, 1]], 90, [1, 1], 4)",
+                        "([[1, 0], [2, 1]], 13, [1, 1], 1)",
+                        "([[5, 5]], 0, [5, 5], 1)",
+                        "([[0, 0]], 0, [100, 100], 1)",
+                        "([[1, 1], [1, 1], [1, 1]], 0, [1, 1], 3)",
+                        "([[2, 2], [3, 3], [4, 4], [0, 0]], 0, [1, 1], 3)",
+                        "([[2, 1], [1, 2], [0, 1], [1, 0]], 89, [1, 1], 1)",
+                        "([[2, 1], [1, 2], [0, 1], [1, 0]], 90, [1, 1], 2)",
+                        "([[2, 1], [1, 2], [0, 1], [1, 0]], 270, [1, 1], 4)",
+                        "([[2, 1], [2, 2]], 44, [1, 1], 1)",
+                        "([[2, 1], [2, 2]], 45, [1, 1], 2)",
+                        "([[0, 2], [0, 0]], 90, [1, 1], 2)",
+                        "([[0, 2], [0, 0]], 89, [1, 1], 1)",
+                        "([[100, 51], [100, 49], [0, 50]], 3, [50, 50], 2)",
+                        "([[100, 100], [99, 100], [100, 99]], 1, [0, 0], 3)",
+                        "([[100, 100], [99, 100], [100, 99]], 0, [0, 0], 1)",
+                        "([[2, 1], [1, 2], [0, 1], [1, 0]], 359, [1, 1], 4)",
+                        "([[2, 5], [3, 1], [2, 4], [5, 6], [0, 3], [0, 1], [2, 4], [4, 2]], 30, [3, 2], 3)",
+                        "([[2, 3], [1, 0], [5, 2], [5, 3], [5, 2], [2, 3], [6, 0], [4, 5], [6, 0], [3, 4], [4, 3], [5, 6]], 120, [5, 1], 10)",
+                        "([[0, 1], [3, 3], [4, 1], [6, 2], [0, 4], [6, 0], [1, 4], [2, 2], [3, 1], [0, 0], [0, 0], [5, 1], [4, 3], [3, 5], [1, 5]], 200, [5, 5], 15)",
+                        "([[5, 3], [3, 4], [3, 6], [4, 1], [1, 5], [3, 3], [0, 6], [6, 2], [6, 0], [0, 1], [4, 1], [4, 2], [4, 0], [3, 5], [2, 5], [5, 0], [5, 1], [6, 1], [4, 0], [6, 3]], 315, [2, 1], 20)"
+                    ]
+                }
+            },
+            {
+                "name": "test_visible_points_near_limits",
+                "test_decorator": "",
+                "signature": "(self, points: list[list[int]], angle: int, location: list[int], expected: int)",
+                "parametrize": "points, angle, location, expected",
+                "body": "        result = run_visible_points(Solution, points, angle, location)\n        assert_visible_points(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([[1, 1]] * 100000, 0, [1, 1], 100000)",
+                        "([[100, 100]] * 100000, 0, [0, 0], 100000)",
+                        "([[2, 1]] * 50000 + [[0, 1]] * 50000, 179, [1, 1], 50000)",
+                        "([[2, 1]] * 50000 + [[0, 1]] * 50000, 180, [1, 1], 100000)",
+                        "([[x % 101, x // 101 % 101] for x in range(100000)], 359, [50, 50], 100000)",
+                        "([[x % 101, x // 101 % 101] for x in range(100000)], 90, [0, 0], 100000)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_visible_points, assert_visible_points\nfrom solution import Solution",
+    "playground_setup": "# Example test case\npoints = [[2, 1], [2, 2], [3, 3]]\nangle = 90\nlocation = [1, 1]\nexpected = 3",
+    "playground_run": "result = run_visible_points(Solution, points, angle, location)\nresult",
+    "playground_assert": "assert_visible_points(result, expected)"
+}

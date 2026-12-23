@@ -1,0 +1,109 @@
+{
+    "problem_name": "add_two_polynomials_represented_as_linked_lists",
+    "solution_class_name": "Solution",
+    "problem_number": "1634",
+    "problem_title": "Add Two Polynomials Represented as Linked Lists",
+    "difficulty": "Medium",
+    "topics": "Linked List, Math, Two Pointers",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A polynomial linked list is a special type of linked list where every node represents a term in a polynomial expression.\n\nEach node has three attributes:\n\n- `coefficient`: an integer representing the number multiplier of the term. The coefficient of the term **9**x<sup>4</sup> is `9`.\n- `power`: an integer representing the exponent. The power of the term 9x<sup>**4**</sup> is `4`.\n- `next`: a pointer to the next node in the list, or `null` if it is the last node of the list.\n\nFor example, the polynomial 5x<sup>3</sup> + 4x - 7 is represented by the polynomial linked list illustrated below:\n\n![Polynomial linked list](https://assets.leetcode.com/uploads/2020/09/30/polynomial2.png)\n\nThe polynomial linked list must be in its standard form: the polynomial must be in **strictly** descending order by its `power` value. Also, terms with a `coefficient` of `0` are omitted.\n\nGiven two polynomial linked list heads, `poly1` and `poly2`, add the polynomials together and return *the head of the sum of the polynomials*.\n\n**`PolyNode` format:**\n\nThe input/output format is as a list of `n` nodes, where each node is represented as its `[coefficient, power]`. For example, the polynomial 5x<sup>3</sup> + 4x - 7 would be represented as: `[[5,3],[4,1],[-7,0]]`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/10/14/ex1.png)\n\n```\nInput: poly1 = [[1,1]], poly2 = [[1,0]]\nOutput: [[1,1],[1,0]]\nExplanation: poly1 = x. poly2 = 1. The sum is x + 1.\n```"
+            },
+            {
+                "content": "```\nInput: poly1 = [[2,2],[4,1],[3,0]], poly2 = [[3,2],[-4,1],[-1,0]]\nOutput: [[5,2],[2,0]]\nExplanation: poly1 = 2x^2 + 4x + 3. poly2 = 3x^2 - 4x - 1. The sum is 5x^2 + 2. Notice that we omit the \"0x\" term.\n```"
+            },
+            {
+                "content": "```\nInput: poly1 = [[1,2]], poly2 = [[-1,2]]\nOutput: []\nExplanation: The sum is 0. We return an empty list.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `0 <= n <= 10^4`\n- `-10^9 <= PolyNode.coefficient <= 10^9`\n- `PolyNode.coefficient != 0`\n- `0 <= PolyNode.power <= 10^9`\n- `PolyNode.power > PolyNode.next.power`",
+    "readme_additional": "",
+    "helpers_imports": "from .solution import PolyNode",
+    "helpers_content": "def _build_poly(terms: list[list[int]]) -> PolyNode | None:\n    head: PolyNode | None = None\n    for coefficient, power in reversed(terms):\n        head = PolyNode(coefficient, power, head)\n    return head\n\n\ndef _serialize_poly(head: PolyNode | None) -> list[list[int]]:\n    terms: list[list[int]] = []\n    while head is not None:\n        terms.append([head.coefficient, head.power])\n        head = head.next\n    return terms",
+    "helpers_run_name": "add_poly",
+    "helpers_run_signature": "(solution_class: type, poly1: list[list[int]], poly2: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    result = implementation.add_poly(_build_poly(poly1), _build_poly(poly2))\n    return _serialize_poly(result)",
+    "helpers_assert_name": "add_poly",
+    "helpers_assert_signature": "(result: list[list[int]], expected: list[list[int]]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "from __future__ import annotations",
+    "solution_contents": "class PolyNode:\n    def __init__(self, x: int = 0, y: int = 0, next: PolyNode | None = None):\n        self.coefficient = x\n        self.power = y\n        self.next = next\n\n\n",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_add_poly, run_add_poly\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "AddTwoPolynomialsRepresentedAsLinkedLists",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "add_poly",
+                "signature": "(self, poly1: PolyNode | None, poly2: PolyNode | None) -> PolyNode | None",
+                "body": "        # TODO: Implement add_poly\n        return None"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_add_poly",
+                "signature": "(self, poly1: list[list[int]], poly2: list[list[int]], expected: list[list[int]])",
+                "parametrize": "poly1, poly2, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 1]], [[1, 0]], [[1, 1], [1, 0]])",
+                        "([[2, 2], [4, 1], [3, 0]], [[3, 2], [-4, 1], [-1, 0]], [[5, 2], [2, 0]])",
+                        "([[1, 2]], [[-1, 2]], [])",
+                        "([], [], [])",
+                        "([], [[5, 3], [4, 1], [-7, 0]], [[5, 3], [4, 1], [-7, 0]])",
+                        "([[5, 3], [4, 1], [-7, 0]], [], [[5, 3], [4, 1], [-7, 0]])",
+                        "([[1, 0]], [[1, 0]], [[2, 0]])",
+                        "([[7, 0]], [[-7, 0]], [])",
+                        "([[9, 5], [8, 4]], [[7, 3], [6, 2]], [[9, 5], [8, 4], [7, 3], [6, 2]])",
+                        "([[7, 3], [6, 2]], [[9, 5], [8, 4]], [[9, 5], [8, 4], [7, 3], [6, 2]])",
+                        "([[1, 4], [1, 2], [1, 0]], [[2, 3], [2, 1]], [[1, 4], [2, 3], [1, 2], [2, 1], [1, 0]])",
+                        "([[3, 3], [2, 2], [1, 1]], [[-3, 3], [-2, 2], [1, 1]], [[2, 1]])",
+                        "([[4, 6], [2, 3], [5, 0]], [[-2, 3]], [[4, 6], [5, 0]])",
+                        "([[1000000000, 1000000000]], [[1000000000, 1000000000]], [[2000000000, 1000000000]])",
+                        "([[-1000000000, 1000000000], [1, 0]], [[1000000000, 1000000000], [-1, 0]], [])",
+                        "([[-5, 8]], [[3, 9], [5, 8], [1, 1]], [[3, 9], [1, 1]])"
+                    ]
+                },
+                "body": "        result = run_add_poly(Solution, poly1, poly2)\n        assert_add_poly(result, expected)"
+            },
+            {
+                "name": "test_add_poly_near_limits",
+                "test_decorator": "",
+                "signature": "(self, poly1: list[list[int]], poly2: list[list[int]], expected: list[list[int]])",
+                "parametrize": "poly1, poly2, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, p] for p in range(19999, 0, -2)], [[1, p] for p in range(19998, -1, -2)], [[1, p] for p in range(19999, -1, -1)])",
+                        "([[10**9, p] for p in range(9999, -1, -1)], [[-(10**9), p] for p in range(9999, -1, -1)], [])",
+                        "([[10**9, p] for p in range(10**9, 10**9 - 10**4, -1)], [[10**9, p] for p in range(10**9, 10**9 - 10**4, -1)], [[2 * 10**9, p] for p in range(10**9, 10**9 - 10**4, -1)])",
+                        "([[1, p] for p in range(10**4, 0, -1)], [[2, 0]], [[1, p] for p in range(10**4, 0, -1)] + [[2, 0]])"
+                    ]
+                },
+                "body": "        result = run_add_poly(Solution, poly1, poly2)\n        assert_add_poly(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_add_poly, assert_add_poly\nfrom solution import Solution",
+    "playground_setup": "# Example test case (each term is [coefficient, power])\npoly1 = [[2, 2], [4, 1], [3, 0]]\npoly2 = [[3, 2], [-4, 1], [-1, 0]]\nexpected = [[5, 2], [2, 0]]",
+    "playground_run": "result = run_add_poly(Solution, poly1, poly2)\nresult",
+    "playground_assert": "assert_add_poly(result, expected)"
+}

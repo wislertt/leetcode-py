@@ -1,0 +1,98 @@
+{
+    "problem_name": "design_an_ordered_stream",
+    "solution_class_name": "OrderedStream",
+    "problem_number": "1656",
+    "problem_title": "Design an Ordered Stream",
+    "difficulty": "Easy",
+    "topics": "Array, Hash Table, Design, Data Stream",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is a stream of `n` `(idKey, value)` pairs arriving in an **arbitrary** order, where `idKey` is an integer between `1` and `n` and `value` is a string. No two pairs have the same `id`.\n\nDesign a stream that returns the values in **increasing order of their IDs** by returning a **chunk** (list) of values after each insertion. The concatenation of all the **chunks** should result in a list of the sorted values.\n\nImplement the `OrderedStream` class:\n\n- `OrderedStream(int n)` Constructs the stream to take `n` values.\n- `String[] insert(int idKey, String value)` Inserts the pair `(idKey, value)` into the stream, then returns the **largest possible chunk** of currently inserted values that appear next in the order.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/11/10/q1.gif)\n\n```\nInput\n[\"OrderedStream\", \"insert\", \"insert\", \"insert\", \"insert\", \"insert\"]\n[[5], [3, \"ccccc\"], [1, \"aaaaa\"], [2, \"bbbbb\"], [5, \"eeeee\"], [4, \"ddddd\"]]\nOutput\n[null, [], [\"aaaaa\"], [\"bbbbb\", \"ccccc\"], [], [\"ddddd\", \"eeeee\"]]\n\nExplanation\n// Note that the values ordered by ID is [\"aaaaa\", \"bbbbb\", \"ccccc\", \"ddddd\", \"eeeee\"].\nOrderedStream os = new OrderedStream(5);\nos.insert(3, \"ccccc\"); // Inserts (3, \"ccccc\"), returns [].\nos.insert(1, \"aaaaa\"); // Inserts (1, \"aaaaa\"), returns [\"aaaaa\"].\nos.insert(2, \"bbbbb\"); // Inserts (2, \"bbbbb\"), returns [\"bbbbb\", \"ccccc\"].\nos.insert(5, \"eeeee\"); // Inserts (5, \"eeeee\"), returns [].\nos.insert(4, \"ddddd\"); // Inserts (4, \"ddddd\"), returns [\"ddddd\", \"eeeee\"].\n// Concatentating all the chunks returned:\n// [] + [\"aaaaa\"] + [\"bbbbb\", \"ccccc\"] + [] + [\"ddddd\", \"eeeee\"]\n//     = [\"aaaaa\", \"bbbbb\", \"ccccc\", \"ddddd\", \"eeeee\"]\n// The resulting order is the same as the order above.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n <= 1000`\n- `1 <= id <= n`\n- `value.length == 5`\n- `value` consists only of lowercase letters.\n- Each call to `insert` will have a unique `id`.\n- Exactly `n` calls will be made to `insert`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "ordered_stream",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[int | str]])",
+    "helpers_run_body": "    stream = None\n    results: list[list[str] | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'OrderedStream':\n            stream = solution_class(*args)\n            results.append(None)\n        elif op == 'insert' and stream is not None:\n            results.append(stream.insert(*args))\n    return results, stream",
+    "helpers_assert_name": "ordered_stream",
+    "helpers_assert_signature": "(result: list[list[str] | None], expected: list[list[str] | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_ordered_stream, run_ordered_stream\nfrom .solution import OrderedStream",
+    "test_content": "",
+    "test_class_name": "DesignAnOrderedStream",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, n: int) -> None",
+                "body": "        # TODO: Initialize\n        pass"
+            },
+            {
+                "name": "insert",
+                "signature": "(self, id_key: int, value: str) -> list[str]",
+                "body": "        # TODO: Implement insert\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_ordered_stream",
+                "signature": "(self, operations: list[str], inputs: list[list[int | str]], expected: list[list[str] | None])",
+                "parametrize": "operations, inputs, expected",
+                "body": "        result, _ = run_ordered_stream(OrderedStream, operations, inputs)\n        assert_ordered_stream(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "(['OrderedStream', 'insert', 'insert', 'insert', 'insert', 'insert'], [[5], [3, 'ccccc'], [1, 'aaaaa'], [2, 'bbbbb'], [5, 'eeeee'], [4, 'ddddd']], [None, [], ['aaaaa'], ['bbbbb', 'ccccc'], [], ['ddddd', 'eeeee']])",
+                        "(['OrderedStream', 'insert'], [[1], [1, 'xzpqt']], [None, ['xzpqt']])",
+                        "(['OrderedStream', 'insert', 'insert'], [[2], [1, 'qhuhy'], [2, 'mybwt']], [None, ['qhuhy'], ['mybwt']])",
+                        "(['OrderedStream', 'insert', 'insert'], [[2], [2, 'fordi'], [1, 'putrp']], [None, [], ['putrp', 'fordi']])",
+                        "(['OrderedStream', 'insert', 'insert', 'insert', 'insert', 'insert'], [[5], [1, 'mosdh'], [2, 'wsixz'], [3, 'uongc'], [4, 'jjrgy'], [5, 'gjhyf']], [None, ['mosdh'], ['wsixz'], ['uongc'], ['jjrgy'], ['gjhyf']])",
+                        "(['OrderedStream', 'insert', 'insert', 'insert', 'insert', 'insert'], [[5], [5, 'fzwyi'], [4, 'amkcr'], [3, 'umnpb'], [2, 'biyvg'], [1, 'szvtp']], [None, [], [], [], [], ['szvtp', 'biyvg', 'umnpb', 'amkcr', 'fzwyi']])",
+                        "(['OrderedStream', 'insert', 'insert', 'insert', 'insert', 'insert'], [[5], [2, 'uyttk'], [3, 'pkiqg'], [4, 'awncn'], [5, 'migbm'], [1, 'jrjps']], [None, [], [], [], [], ['jrjps', 'uyttk', 'pkiqg', 'awncn', 'migbm']])",
+                        "(['OrderedStream', 'insert', 'insert', 'insert', 'insert', 'insert'], [[5], [1, 'ebvig'], [3, 'coywk'], [5, 'gipwo'], [2, 'znaep'], [4, 'oopsa']], [None, ['ebvig'], [], [], ['znaep', 'coywk'], ['oopsa', 'gipwo']])",
+                        "(['OrderedStream', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert'], [[6], [2, 'baviu'], [1, 'lqflh'], [4, 'wiowu'], [3, 'iyugr'], [6, 'kjyhh'], [5, 'rcxmu']], [None, [], ['lqflh', 'baviu'], [], ['iyugr', 'wiowu'], [], ['rcxmu', 'kjyhh']])",
+                        "(['OrderedStream', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert'], [[6], [4, 'lrted'], [5, 'ojzlw'], [6, 'uvcei'], [1, 'bvyhh'], [2, 'mscar'], [3, 'vdvsd']], [None, [], [], [], ['bvyhh'], ['mscar'], ['vdvsd', 'lrted', 'ojzlw', 'uvcei']])",
+                        "(['OrderedStream', 'insert', 'insert', 'insert'], [[3], [3, 'zzzzz'], [1, 'zzzzz'], [2, 'zzzzz']], [None, [], ['zzzzz'], ['zzzzz', 'zzzzz']])",
+                        "(['OrderedStream', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert'], [[7], [6, 'nwumo'], [1, 'cbvxs'], [4, 'xhxan'], [5, 'mmuhn'], [3, 'hmzel'], [7, 'xvkql'], [2, 'uvsjd']], [None, [], ['cbvxs'], [], [], [], [], ['uvsjd', 'hmzel', 'xhxan', 'mmuhn', 'nwumo', 'xvkql']])",
+                        "(['OrderedStream', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert'], [[10], [9, 'xujem'], [10, 'fqkyx'], [6, 'qdmki'], [5, 'etgfc'], [2, 'djxaq'], [3, 'seypt'], [1, 'ophlo'], [8, 'mquzj'], [7, 'rftzv'], [4, 'qefso']], [None, [], [], [], [], [], [], ['ophlo', 'djxaq', 'seypt'], [], [], ['qefso', 'etgfc', 'qdmki', 'rftzv', 'mquzj', 'xujem', 'fqkyx']])",
+                        "(['OrderedStream', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert'], [[15], [9, 'kxvat'], [12, 'cxjsc'], [11, 'piojc'], [8, 'dwued'], [7, 'ufgha'], [15, 'smhcu'], [6, 'vykgd'], [10, 'kzdkg'], [3, 'afmts'], [4, 'luqeq'], [14, 'okihw'], [1, 'ygdev'], [2, 'vjdal'], [13, 'ulhmp'], [5, 'tjzpk']], [None, [], [], [], [], [], [], [], [], [], [], [], ['ygdev'], ['vjdal', 'afmts', 'luqeq'], [], ['tjzpk', 'vykgd', 'ufgha', 'dwued', 'kxvat', 'kzdkg', 'piojc', 'cxjsc', 'ulhmp', 'okihw', 'smhcu']])"
+                    ]
+                }
+            },
+            {
+                "name": "test_ordered_stream_near_limits",
+                "test_decorator": "",
+                "signature": "(self, operations: list[str], inputs: list[list[int | str]], expected: list[list[str] | None])",
+                "parametrize": "operations, inputs, expected",
+                "body": "        result, _ = run_ordered_stream(OrderedStream, operations, inputs)\n        assert_ordered_stream(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(['OrderedStream'] + ['insert'] * 1000, [[1000]] + [[i, 'abcde'] for i in range(1, 1001)], [None] + [['abcde']] * 1000, id='ascending')",
+                        "pytest.param(['OrderedStream'] + ['insert'] * 1000, [[1000]] + [[i, 'zzzzz'] for i in range(1000, 0, -1)], [None] + [[]] * 999 + [['zzzzz'] * 1000], id='descending')"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_ordered_stream, assert_ordered_stream\nfrom solution import OrderedStream",
+    "playground_setup": "# Example test case\noperations = ['OrderedStream', 'insert', 'insert', 'insert', 'insert', 'insert']\ninputs = [[5], [3, 'ccccc'], [1, 'aaaaa'], [2, 'bbbbb'], [5, 'eeeee'], [4, 'ddddd']]\nexpected = [None, [], ['aaaaa'], ['bbbbb', 'ccccc'], [], ['ddddd', 'eeeee']]",
+    "playground_run": "result, stream = run_ordered_stream(OrderedStream, operations, inputs)\nprint(result)\nstream",
+    "playground_assert": "assert_ordered_stream(result, expected)"
+}

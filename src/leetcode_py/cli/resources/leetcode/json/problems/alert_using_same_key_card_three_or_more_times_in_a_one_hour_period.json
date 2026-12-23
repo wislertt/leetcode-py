@@ -1,0 +1,104 @@
+{
+    "problem_name": "alert_using_same_key_card_three_or_more_times_in_a_one_hour_period",
+    "solution_class_name": "Solution",
+    "problem_number": "1604",
+    "problem_title": "Alert Using Same Key-Card Three or More Times in a One Hour Period",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, String, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "LeetCode company workers use key-cards to unlock office doors. Each time a worker uses their key-card, the security system saves the worker's name and the time when it was used. The system emits an **alert** if any worker uses the key-card **three or more times** in a one-hour period.\n\nYou are given a list of strings `keyName` and `keyTime` where `[keyName[i], keyTime[i]]` corresponds to a person's name and the time when their key-card was used **in a** **single day**.\n\nAccess times are given in the **24-hour time format \"HH:MM\"**, such as `\"23:51\"` and `\"09:49\"`.\n\nReturn a *list of unique worker names who received an alert for frequent keycard use*. Sort the names in **ascending order alphabetically**.\n\nNotice that `\"10:00\"` - `\"11:00\"` is considered to be within a one-hour period, while `\"22:51\"` - `\"23:52\"` is not considered to be within a one-hour period.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: keyName = [\"daniel\",\"daniel\",\"daniel\",\"luis\",\"luis\",\"luis\",\"luis\"], keyTime = [\"10:00\",\"10:40\",\"11:00\",\"09:00\",\"11:00\",\"13:00\",\"15:00\"]\nOutput: [\"daniel\"]\nExplanation: \"daniel\" used the keycard 3 times in a one-hour period (\"10:00\",\"10:40\", \"11:00\").\n```"
+            },
+            {
+                "content": "```\nInput: keyName = [\"alice\",\"alice\",\"alice\",\"bob\",\"bob\",\"bob\",\"bob\"], keyTime = [\"12:01\",\"12:00\",\"18:00\",\"21:00\",\"21:20\",\"21:30\",\"23:00\"]\nOutput: [\"bob\"]\nExplanation: \"bob\" used the keycard 3 times in a one-hour period (\"21:00\",\"21:20\", \"21:30\").\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= keyName.length, keyTime.length <= 10^5`\n- `keyName.length == keyTime.length`\n- `keyTime[i]` is in the format **\"HH:MM\"**.\n- `[keyName[i], keyTime[i]]` is **unique**.\n- `1 <= keyName[i].length <= 10`\n- `keyName[i]` contains only lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "alert_names",
+    "helpers_run_signature": "(solution_class: type, key_name: list[str], key_time: list[str])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.alert_names(key_name, key_time)",
+    "helpers_assert_name": "alert_names",
+    "helpers_assert_signature": "(result: list[str], expected: list[str]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_alert_names, run_alert_names\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "AlertUsingSameKeyCardThreeOrMoreTimesInAOneHourPeriod",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "alert_names",
+                "signature": "(self, key_name: list[str], key_time: list[str]) -> list[str]",
+                "body": "        # TODO: Implement alert_names\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_alert_names",
+                "signature": "(self, key_name: list[str], key_time: list[str], expected: list[str])",
+                "parametrize": "key_name, key_time, expected",
+                "body": "        result = run_alert_names(Solution, key_name, key_time)\n        assert_alert_names(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "(['daniel', 'daniel', 'daniel', 'luis', 'luis', 'luis', 'luis'], ['10:00', '10:40', '11:00', '09:00', '11:00', '13:00', '15:00'], ['daniel'])",
+                        "(['alice', 'alice', 'alice', 'bob', 'bob', 'bob', 'bob'], ['12:01', '12:00', '18:00', '21:00', '21:20', '21:30', '23:00'], ['bob'])",
+                        "(['a'], ['00:00'], [])",
+                        "(['a', 'a'], ['10:00', '10:01'], [])",
+                        "(['a', 'a', 'a'], ['10:00', '10:30', '11:00'], ['a'])",
+                        "(['a', 'a', 'a'], ['10:00', '10:30', '11:01'], [])",
+                        "(['a', 'a', 'a'], ['22:51', '23:00', '23:52'], [])",
+                        "(['a', 'a', 'a'], ['23:58', '23:59', '00:00'], [])",
+                        "(['a', 'a', 'a'], ['00:00', '00:01', '00:02'], ['a'])",
+                        "(['a', 'a', 'a'], ['23:57', '23:58', '23:59'], ['a'])",
+                        "(['a', 'a', 'a'], ['11:00', '10:00', '10:30'], ['a'])",
+                        "(['zed', 'zed', 'zed', 'amy', 'amy', 'amy'], ['08:00', '08:10', '08:20', '09:00', '09:10', '09:20'], ['amy', 'zed'])",
+                        "(['a', 'a', 'b'], ['10:00', '10:10', '10:20'], [])",
+                        "(['a', 'a', 'a', 'a', 'a', 'a'], ['01:00', '03:00', '05:00', '05:30', '06:00', '09:00'], ['a'])",
+                        "(['a', 'a', 'a', 'a', 'a'], ['01:00', '01:40', '02:20', '03:00', '03:40'], [])",
+                        "(['ab', 'ab', 'ab', 'a', 'a', 'a'], ['12:00', '12:20', '12:40', '12:00', '13:00', '14:00'], ['ab'])"
+                    ]
+                }
+            },
+            {
+                "name": "test_alert_names_near_limits",
+                "signature": "(self, key_name: list[str], key_time: list[str], expected: list[str])",
+                "parametrize": "key_name, key_time, expected",
+                "body": "        result = run_alert_names(Solution, key_name, key_time)\n        assert_alert_names(result, expected)",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "(\n    ['a' + chr(97 + i // 37440) + chr(97 + i // 1440 % 26) for i in range(100000)],\n    [f'{i % 1440 // 60:02d}:{i % 60:02d}' for i in range(100000)],\n    ['a' + chr(97 + k // 26) + chr(97 + k % 26) for k in range(70)],\n)",
+                        "(\n    [f'{i // 2:05d}'.translate({48 + d: 97 + d for d in range(10)}) for i in range(100000)],\n    ['10:00', '10:01'] * 50000,\n    [],\n)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_alert_names, assert_alert_names\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nkey_name = ['daniel', 'daniel', 'daniel', 'luis', 'luis', 'luis', 'luis']\nkey_time = ['10:00', '10:40', '11:00', '09:00', '11:00', '13:00', '15:00']\nexpected = ['daniel']",
+    "playground_run": "result = run_alert_names(Solution, key_name, key_time)\nresult",
+    "playground_assert": "assert_alert_names(result, expected)"
+}

@@ -1,0 +1,109 @@
+{
+    "problem_name": "distribute_repeating_integers",
+    "solution_class_name": "Solution",
+    "problem_number": "1655",
+    "problem_title": "Distribute Repeating Integers",
+    "difficulty": "Hard",
+    "topics": "Array, Hash Table, Dynamic Programming, Backtracking, Bit Manipulation, Counting, Bitmask",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array of `n` integers, `nums`, where there are at most `50` unique values in the array. You are also given an array of `m` customer order quantities, `quantity`, where `quantity[i]` is the amount of integers the i<sup>th</sup> customer ordered. Determine if it is possible to distribute `nums` such that:\n\n- The i<sup>th</sup> customer gets **exactly** `quantity[i]` integers,\n- The integers the i<sup>th</sup> customer gets are **all equal**, and\n- Every customer is satisfied.\n\nReturn `true` *if it is possible to distribute* `nums` *according to the above conditions*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [1,2,3,4], quantity = [2]\nOutput: false\nExplanation: The 0th customer cannot be given two different integers.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,2,3,3], quantity = [2]\nOutput: true\nExplanation: The 0th customer is given [3,3]. The integers [1,2] are not used.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,1,2,2], quantity = [2,2]\nOutput: true\nExplanation: The 0th customer is given [1,1], and the 1st customer is given [2,2].\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == nums.length`\n- `1 <= n <= 10^5`\n- `1 <= nums[i] <= 1000`\n- `m == quantity.length`\n- `1 <= m <= 10`\n- `1 <= quantity[i] <= 10^5`\n- There are at most `50` unique values in `nums`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "can_distribute",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], quantity: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.can_distribute(nums, quantity)",
+    "helpers_assert_name": "can_distribute",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_can_distribute, run_can_distribute\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DistributeRepeatingIntegers",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "can_distribute",
+                "signature": "(self, nums: list[int], quantity: list[int]) -> bool",
+                "body": "        # TODO: Implement can_distribute\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_can_distribute",
+                "signature": "(self, nums: list[int], quantity: list[int], expected: bool)",
+                "parametrize": "nums, quantity, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3, 4], [2], False)",
+                        "([1, 2, 3, 3], [2], True)",
+                        "([1, 1, 2, 2], [2, 2], True)",
+                        "([1], [1], True)",
+                        "([1], [2], False)",
+                        "([7, 7, 7], [1, 1, 1], True)",
+                        "([7, 7, 7], [1, 1, 1, 1], False)",
+                        "([1, 1, 1, 1, 1, 2, 2, 2, 2], [3, 2, 2, 2], True)",
+                        "([1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3], [4, 3, 3, 2, 2], True)",
+                        "([1, 1, 1, 1, 2, 2, 2, 2], [3, 3, 2], False)",
+                        "([3, 1, 2, 3, 1, 3], [3, 2], True)",
+                        "([1, 1, 2, 2, 3, 3], [3], False)",
+                        "([5, 5, 5, 5, 5, 5, 5, 5, 5, 5], [1, 2, 3, 4], True)",
+                        "([1000, 999, 1000, 999, 1000], [2, 3], True)",
+                        "([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], True)"
+                    ]
+                },
+                "body": "        result = run_can_distribute(Solution, nums, quantity)\n        assert_can_distribute(result, expected)"
+            },
+            {
+                "name": "test_can_distribute_near_limits",
+                "signature": "(self, nums: list[int], quantity: list[int], expected: bool)",
+                "parametrize": "nums, quantity, expected",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1, 51)) * 2000, [2000] * 10, True)",
+                        "(list(range(1, 51)) * 2000, [2001], False)",
+                        "([1000] * 100000, [10000] * 10, True)",
+                        "([1000] * 100000, [100000, 1], False)",
+                        "(list(range(1, 51)) * 2000, [1000] * 9 + [2000], True)"
+                    ]
+                },
+                "body": "        result = run_can_distribute(Solution, nums, quantity)\n        assert_can_distribute(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_can_distribute, assert_can_distribute\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [1, 1, 2, 2]\nquantity = [2, 2]\nexpected = True",
+    "playground_run": "result = run_can_distribute(Solution, nums, quantity)\nresult",
+    "playground_assert": "assert_can_distribute(result, expected)"
+}

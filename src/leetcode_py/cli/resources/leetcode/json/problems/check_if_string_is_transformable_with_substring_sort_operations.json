@@ -1,0 +1,123 @@
+{
+    "problem_name": "check_if_string_is_transformable_with_substring_sort_operations",
+    "solution_class_name": "Solution",
+    "problem_number": "1585",
+    "problem_title": "Check If String Is Transformable With Substring Sort Operations",
+    "difficulty": "Hard",
+    "topics": "String, Greedy, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given two strings `s` and `t`, transform string `s` into string `t` using the following operation any number of times:\n\n- Choose a **non-empty** substring in `s` and sort it in place so the characters are in **ascending order**.\n    - For example, applying the operation on the underlined substring in <code>\"1<u>4234</u>\"</code> results in <code>\"1<u>2344</u>\"</code>.\n\nReturn `true` if *it is possible to transform `s` into `t`*. Otherwise, return `false`.\n\nA **substring** is a contiguous sequence of characters within a string.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"84532\", t = \"34852\"\nOutput: true\nExplanation: You can transform s into t using the following sort operations:\n\"84532\" (from index 2 to 3) -> \"84352\"\n\"84352\" (from index 0 to 2) -> \"34852\"\n```"
+            },
+            {
+                "content": "```\nInput: s = \"34521\", t = \"23415\"\nOutput: true\nExplanation: You can transform s into t using the following sort operations:\n\"34521\" -> \"23451\"\n\"23451\" -> \"23415\"\n```"
+            },
+            {
+                "content": "```\nInput: s = \"12345\", t = \"12435\"\nOutput: false\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `s.length == t.length`\n- <code>1 <= s.length <= 10<sup>5</sup></code>\n- `s` and `t` consist of only digits.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "is_transformable",
+    "helpers_run_signature": "(solution_class: type, s: str, t: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.is_transformable(s, t)",
+    "helpers_assert_name": "is_transformable",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_is_transformable, run_is_transformable\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CheckIfStringIsTransformableWithSubstringSortOperations",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "is_transformable",
+                "signature": "(self, s: str, t: str) -> bool",
+                "body": "        # TODO: Implement is_transformable\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_is_transformable",
+                "signature": "(self, s: str, t: str, expected: bool)",
+                "parametrize": "s, t, expected",
+                "test_cases": {
+                    "list": [
+                        "('84532', '34852', True)",
+                        "('34521', '23415', True)",
+                        "('12345', '12435', False)",
+                        "('1', '1', True)",
+                        "('1', '2', False)",
+                        "('10', '01', True)",
+                        "('01', '10', False)",
+                        "('4321', '1234', True)",
+                        "('1234', '4321', False)",
+                        "('1122', '1122', True)",
+                        "('2121', '1122', True)",
+                        "('2211', '1212', True)",
+                        "('112', '122', False)",
+                        "('9000', '0009', True)",
+                        "('5230', '0523', True)",
+                        "('5230', '3520', False)",
+                        "('31420', '13042', True)",
+                        "('9876543', '7896543', True)",
+                        "('4023146', '0423146', True)",
+                        "('2033212', '0122233', True)",
+                        "('2033212', '2213320', False)",
+                        "('1322203', '1022233', True)",
+                        "('1322203', '2133220', False)",
+                        "('1010132', '0011123', True)",
+                        "('1010132', '0211031', False)",
+                        "('1221112', '1221112', True)",
+                        "('1221112', '1122211', False)",
+                        "('2222101', '0122221', True)",
+                        "('2222101', '2221012', True)"
+                    ]
+                },
+                "body": "        result = run_is_transformable(Solution, s, t)\n        assert_is_transformable(result, expected)"
+            },
+            {
+                "name": "test_is_transformable_near_limits",
+                "test_decorator": "",
+                "signature": "(self, s: str, t: str, expected: bool)",
+                "parametrize": "s, t, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('9876543210' * 10000, ''.join(sorted('9876543210' * 10000)), True, id=\"sort-all\")",
+                        "pytest.param(''.join(sorted('9876543210' * 10000)), '9876543210' * 10000, False, id=\"unsort-all\")",
+                        "pytest.param('1' * 99999 + '0', '0' + '1' * 99999, True, id=\"zero-to-front\")",
+                        "pytest.param('0' + '1' * 99999, '1' * 99999 + '0', False, id=\"zero-to-back\")",
+                        "pytest.param('7' * 100000, '7' * 100000, True, id=\"all-same\")"
+                    ]
+                },
+                "body": "        result = run_is_transformable(Solution, s, t)\n        assert_is_transformable(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_is_transformable, assert_is_transformable\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = '84532'\nt = '34852'\nexpected = True",
+    "playground_run": "result = run_is_transformable(Solution, s, t)\nresult",
+    "playground_assert": "assert_is_transformable(result, expected)"
+}
