@@ -167,6 +167,7 @@ class MyBakebook(
             tier="unit",
             durations=durations,
             extra_args="--ignore=tests/e2e",
+            parallel=True,
         )
         e2e = self._pytest_step(
             "tests/e2e/", tier="e2e", durations=durations, coverage_report=False
