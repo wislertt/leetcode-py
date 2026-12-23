@@ -8,27 +8,21 @@
 
 ## Problem Description
 
-<p>Every valid email consists of a local name and a domain name, separated by the <code>&#39;@&#39;</code> sign. Besides lowercase letters, the email may contain one or more <code>&#39;.&#39;</code> or <code>&#39;+&#39;</code>.</p>
+Every valid email consists of a local name and a domain name, separated by the `'@'` sign. Besides lowercase letters, the email may contain one or more `'.'` or `'+'`.
 
-<ul>
-	<li>For example, in <code>&quot;alice@leetcode.com&quot;</code>, <code>&quot;alice&quot;</code> is the <strong>local name</strong>, and <code>&quot;leetcode.com&quot;</code> is the <strong>domain name</strong>.</li>
-</ul>
+- For example, in `"alice@leetcode.com"`, `"alice"` is the **local name**, and `"leetcode.com"` is the **domain name**.
 
-<p>If you add periods <code>&#39;.&#39;</code> between some characters in the <strong>local name</strong> part of an email address, mail sent there will be forwarded to the same address without dots in the local name. Note that this rule <strong>does not apply</strong> to domain names.</p>
+If you add periods `'.'` between some characters in the **local name** part of an email address, mail sent there will be forwarded to the same address without dots in the local name. Note that this rule **does not apply** to domain names.
 
-<ul>
-	<li>For example, <code>&quot;alice.z@leetcode.com&quot;</code> and <code>&quot;alicez@leetcode.com&quot;</code> forward to the same email address.</li>
-</ul>
+- For example, `"alice.z@leetcode.com"` and `"alicez@leetcode.com"` forward to the same email address.
 
-<p>If you add a plus <code>&#39;+&#39;</code> in the <strong>local name</strong>, everything after the first plus sign will be <strong>ignored</strong>. This allows certain emails to be filtered. Note that this rule <strong>does not apply</strong> to domain names.</p>
+If you add a plus `'+'` in the **local name**, everything after the first plus sign will be **ignored**. This allows certain emails to be filtered. Note that this rule **does not apply** to domain names.
 
-<ul>
-	<li>For example, <code>&quot;m.y+name@email.com&quot;</code> will be forwarded to <code>&quot;my@email.com&quot;</code>.</li>
-</ul>
+- For example, `"m.y+name@email.com"` will be forwarded to `"my@email.com"`.
 
-<p>It is possible to use both of these rules at the same time.</p>
+It is possible to use both of these rules at the same time.
 
-<p>Given an array of strings <code>emails</code> where we send one email to each <code>emails[i]</code>, return <em>the number of different addresses that actually receive mails</em>.</p>
+Given an array of strings `emails` where we send one email to each `emails[i]`, return _the number of different addresses that actually receive mails_.
 
 ## Examples
 

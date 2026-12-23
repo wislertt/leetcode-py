@@ -8,11 +8,11 @@
 
 ## Problem Description
 
-<p>Given an array of integers <code>nums</code>, half of the integers in <code>nums</code> are <strong>odd</strong>, and the other half are <strong>even</strong>.</p>
+Given an array of integers `nums`, half of the integers in `nums` are **odd**, and the other half are **even**.
 
-<p>Sort the array so that whenever <code>nums[i]</code> is odd, <code>i</code> is <strong>odd</strong>, and whenever <code>nums[i]</code> is even, <code>i</code> is <strong>even</strong>.</p>
+Sort the array so that whenever `nums[i]` is odd, `i` is **odd**, and whenever `nums[i]` is even, `i` is **even**.
 
-<p>Return <em>any answer array that satisfies this condition</em>.</p>
+Return _any answer array that satisfies this condition_.
 
 ## Examples
 

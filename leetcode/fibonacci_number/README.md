@@ -8,14 +8,14 @@
 
 ## Problem Description
 
-The <b>Fibonacci numbers</b>, commonly denoted <code>F(n)</code> form a sequence, called the <b>Fibonacci sequence</b>, such that each number is the sum of the two preceding ones, starting from <code>0</code> and <code>1</code>. That is,
+The **Fibonacci numbers**, commonly denoted `F(n)` form a sequence, called the **Fibonacci sequence**, such that each number is the sum of the two preceding ones, starting from `0` and `1`. That is,
 
-<pre>
+```
 F(0) = 0, F(1) = 1
-F(n) = F(n - 1) + F(n - 2), for n &gt; 1.
-</pre>
+F(n) = F(n - 1) + F(n - 2), for n > 1.
+```
 
-<p>Given <code>n</code>, calculate <code>F(n)</code>.</p>
+Given `n`, calculate `F(n)`.
 
 ## Examples
 

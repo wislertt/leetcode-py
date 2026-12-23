@@ -8,7 +8,7 @@
 
 ## Problem Description
 
-<p>Given two integer arrays <code>pushed</code> and <code>popped</code> each with <strong>distinct</strong> values, return <code>true</code> if this could have been the result of a sequence of push and pop operations on an initially empty stack, or <code>false</code> otherwise.</p>
+Given two integer arrays `pushed` and `popped` each with **distinct** values, return `true` if this could have been the result of a sequence of push and pop operations on an initially empty stack, or `false` otherwise.
 
 ## Examples
 

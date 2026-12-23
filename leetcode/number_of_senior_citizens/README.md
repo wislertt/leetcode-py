@@ -8,16 +8,14 @@
 
 ## Problem Description
 
-<p>You are given a <strong>0-indexed</strong> array of strings <code>details</code>. Each element of <code>details</code> provides information about a given passenger compressed into a string of length <code>15</code>. The system is such that:</p>
+You are given a **0-indexed** array of strings `details`. Each element of `details` provides information about a given passenger compressed into a string of length `15`. The system is such that:
 
-<ul>
-	<li>The first ten characters consist of the phone number of passengers.</li>
-	<li>The next character denotes the gender of the person.</li>
-	<li>The following two characters are used to indicate the age of the person.</li>
-	<li>The last two characters determine the seat allotted to that person.</li>
-</ul>
+- The first ten characters consist of the phone number of passengers.
+- The next character denotes the gender of the person.
+- The following two characters are used to indicate the age of the person.
+- The last two characters determine the seat allotted to that person.
 
-<p>Return <em>the number of passengers who are <strong>strictly more than 60 years old</strong></em>.</p>
+Return _the number of passengers who are **strictly more than 60 years old**_.
 
 ## Examples
 

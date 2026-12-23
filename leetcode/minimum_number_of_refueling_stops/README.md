@@ -10,7 +10,7 @@
 
 A car travels from a starting position to a destination which is `target` miles east of the starting position.
 
-There are gas stations along the way. The gas stations are represented as an array `stations` where `stations[i] = [position<sub>i</sub>, fuel<sub>i</sub>]` indicates that the `i<sup>th</sup>` gas station is `position<sub>i</sub>` miles east of the starting position and has `fuel<sub>i</sub>` liters of gas.
+There are gas stations along the way. The gas stations are represented as an array `stations` where <code>stations[i] = [position<sub>i</sub>, fuel<sub>i</sub>]</code> indicates that the <code>i<sup>th</sup></code> gas station is <code>position<sub>i</sub></code> miles east of the starting position and has <code>fuel<sub>i</sub></code> liters of gas.
 
 The car starts with an infinite tank of gas, which initially has `startFuel` liters of fuel in it. It uses one liter of gas per one mile that it drives. When the car reaches a gas station, it may stop and refuel, transferring all the gas from the station into the car.
 
@@ -52,5 +52,5 @@ We made 2 refueling stops along the way, so we return 2.
 
 - `1 <= target, startFuel <= 10^9`
 - `0 <= stations.length <= 500`
-- `1 <= position<sub>i</sub> < position<sub>i+1</sub> < target`
-- `1 <= fuel<sub>i</sub> < 10^9`
+- <code>1 <= position<sub>i</sub> < position<sub>i+1</sub> < target</code>
+- <code>1 <= fuel<sub>i</sub> < 10^9</code>

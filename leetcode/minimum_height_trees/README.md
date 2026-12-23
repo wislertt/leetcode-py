@@ -20,7 +20,7 @@ The **height** of a rooted tree is the number of edges on the longest downward p
 
 ### Example 1:
 
-<img alt="" src="https://assets.leetcode.com/uploads/2020/09/01/e1.jpg" style="width: 800px; height: 213px;" />
+![](https://assets.leetcode.com/uploads/2020/09/01/e1.jpg)
 
 ```
 Input: n = 4, edges = [[1,0],[1,2],[1,3]]
@@ -30,7 +30,7 @@ Explanation: As shown, the height of the tree is 1 when the root is the node wit
 
 ### Example 2:
 
-<img alt="" src="https://assets.leetcode.com/uploads/2020/09/01/e2.jpg" style="width: 800px; height: 321px;" />
+![](https://assets.leetcode.com/uploads/2020/09/01/e2.jpg)
 
 ```
 Input: n = 6, edges = [[3,0],[3,1],[3,2],[3,4],[5,4]]

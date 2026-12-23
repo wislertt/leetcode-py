@@ -8,9 +8,9 @@
 
 ## Problem Description
 
-Given an integer <code>n</code>, return <em>the number of trailing zeroes in </em><code>n!</code>.
+Given an integer `n`, return _the number of trailing zeroes in_ `n!`.
 
-<p>Note that <code>n! = n * (n - 1) * (n - 2) * ... * 3 * 2 * 1</code>.</p>
+Note that `n! = n * (n - 1) * (n - 2) * ... * 3 * 2 * 1`.
 
 ## Examples
 
@@ -41,4 +41,4 @@ Output: 0
 
 - 0 <= n <= 10^4
 
-<p><strong>Follow up:</strong> Could you write a solution that works in logarithmic time complexity?</p>
+**Follow up:** Could you write a solution that works in logarithmic time complexity?

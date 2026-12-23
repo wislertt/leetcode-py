@@ -8,14 +8,12 @@
 
 ## Problem Description
 
-Given a <strong>0-indexed</strong> integer array <code>nums</code> of size <code>n</code> and two integers <code>lower</code> and <code>upper</code>, return <em>the number of <strong>fair pairs</strong></em>.
+Given a **0-indexed** integer array `nums` of size `n` and two integers `lower` and `upper`, return _the number of **fair pairs**_.
 
-A pair <code>(i, j)</code> is <strong>fair</strong> if:
+A pair `(i, j)` is **fair** if:
 
-<ul>
-<li><code>0 &lt;= i &lt; j &lt; n</code>, and</li>
-<li><code>lower &lt;= nums[i] + nums[j] &lt;= upper</code></li>
-</ul>
+- `0 <= i < j < n`, and
+- `lower <= nums[i] + nums[j] <= upper`
 
 ## Examples
 

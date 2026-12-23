@@ -8,11 +8,11 @@
 
 ## Problem Description
 
-A <strong>sentence</strong> is a string of single-space separated words where each word consists only of lowercase English letters.</p>
+A **sentence** is a string of single-space separated words where each word consists only of lowercase English letters.
 
-<p>A word is <strong>uncommon</strong> if it appears exactly once in one of the sentences, and <strong>does not appear</strong> in the other sentence.</p>
+A word is **uncommon** if it appears exactly once in one of the sentences, and **does not appear** in the other sentence.
 
-<p>Given two sentences <code>s1</code> and <code>s2</code>, return <em>a list of all the <strong>uncommon words</strong></em>. You may return the answer in any order.
+Given two sentences `s1` and `s2`, return _a list of all the **uncommon words**_. You may return the answer in any order.
 
 ## Examples
 

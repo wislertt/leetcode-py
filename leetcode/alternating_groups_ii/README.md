@@ -8,18 +8,16 @@
 
 ## Problem Description
 
-There is a circle of red and blue tiles. You are given an array of integers <code>colors</code> and an integer <code>k</code>. The color of tile <code>i</code> is represented by <code>colors[i]</code>:
+There is a circle of red and blue tiles. You are given an array of integers `colors` and an integer `k`. The color of tile `i` is represented by `colors[i]`:
 
-<ul>
-	<li><code>colors[i] == 0</code> means that tile <code>i</code> is <strong>red</strong>.</li>
-	<li><code>colors[i] == 1</code> means that tile <code>i</code> is <strong>blue</strong>.</li>
-</ul>
+- `colors[i] == 0` means that tile `i` is **red**.
+- `colors[i] == 1` means that tile `i` is **blue**.
 
-<p>An <strong>alternating</strong> group is every <code>k</code> contiguous tiles in the circle with <strong>alternating</strong> colors (each tile in the group except the first and last one has a different color from its <strong>left</strong> and <strong>right</strong> tiles).</p>
+An **alternating** group is every `k` contiguous tiles in the circle with **alternating** colors (each tile in the group except the first and last one has a different color from its **left** and **right** tiles).
 
-<p>Return the number of <strong>alternating</strong> groups.</p>
+Return the number of **alternating** groups.
 
-<p><strong>Note</strong> that since <code>colors</code> represents a <strong>circle</strong>, the <strong>first</strong> and the <strong>last</strong> tiles are considered to be next to each other.</p>
+**Note** that since `colors` represents a **circle**, the **first** and the **last** tiles are considered to be next to each other.
 
 ## Examples
 

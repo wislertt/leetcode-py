@@ -8,11 +8,11 @@
 
 ## Problem Description
 
-Given an integer <code>n</code>, return <em>a list of all possible <strong>full binary trees</strong> with</em> <code>n</code> <em>nodes</em>. Each node of each tree in the answer must have <code>Node.val == 0</code>.</p>
+Given an integer `n`, return _a list of all possible **full binary trees** with_ `n` _nodes_. Each node of each tree in the answer must have `Node.val == 0`.
 
-<p>Each element of the answer is the root node of one possible tree. You may return the final list of trees in <strong>any order</strong>.</p>
+Each element of the answer is the root node of one possible tree. You may return the final list of trees in **any order**.
 
-<p>A <strong>full binary tree</strong> is a binary tree where each node has exactly <code>0</code> or <code>2</code> children.</p>
+A **full binary tree** is a binary tree where each node has exactly `0` or `2` children.
 
 ## Examples
 

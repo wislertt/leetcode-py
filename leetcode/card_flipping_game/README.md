@@ -8,11 +8,11 @@
 
 ## Problem Description
 
-You are given two <strong>0-indexed</strong> integer arrays <code>fronts</code> and <code>backs</code> of length <code>n</code>, where the <code>i<sup>th</sup></code> card has the positive integer <code>fronts[i]</code> printed on the front and <code>backs[i]</code> printed on the back. Initially, each card is placed on a table such that the front number is facing up and the other is facing down. You may flip over any number of cards (possibly zero).
+You are given two **0-indexed** integer arrays `fronts` and `backs` of length `n`, where the <code>i<sup>th</sup></code> card has the positive integer `fronts[i]` printed on the front and `backs[i]` printed on the back. Initially, each card is placed on a table such that the front number is facing up and the other is facing down. You may flip over any number of cards (possibly zero).
 
-After flipping the cards, an integer is considered <strong>good</strong> if it is facing down on some card and <strong>not</strong> facing up on any card.
+After flipping the cards, an integer is considered **good** if it is facing down on some card and **not** facing up on any card.
 
-Return <em>the minimum possible good integer after flipping the cards</em>. If there are no good integers, return <code>0</code>.
+Return _the minimum possible good integer after flipping the cards_. If there are no good integers, return `0`.
 
 ## Examples
 

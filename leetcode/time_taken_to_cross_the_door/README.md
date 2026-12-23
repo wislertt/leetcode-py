@@ -8,27 +8,23 @@
 
 ## Problem Description
 
-There are <code>n</code> persons numbered from <code>0</code> to <code>n - 1</code> and a door. Each person can enter or exit through the door once, taking one second.</p>
+There are `n` persons numbered from `0` to `n - 1` and a door. Each person can enter or exit through the door once, taking one second.
 
-<p>You are given a <strong>non-decreasing</strong> integer array <code>arrival</code> of size <code>n</code>, where <code>arrival[i]</code> is the arrival time of the <code>i<sup>th</sup></code> person at the door. You are also given an array <code>state</code> of size <code>n</code>, where <code>state[i]</code> is <code>0</code> if person <code>i</code> wants to enter through the door or <code>1</code> if they want to exit through the door.</p>
+You are given a **non-decreasing** integer array `arrival` of size `n`, where `arrival[i]` is the arrival time of the <code>i<sup>th</sup></code> person at the door. You are also given an array `state` of size `n`, where `state[i]` is `0` if person `i` wants to enter through the door or `1` if they want to exit through the door.
 
-<p>If two or more persons want to use the door at the <strong>same</strong> time, they follow the following rules:</p>
+If two or more persons want to use the door at the **same** time, they follow the following rules:
 
-<ul>
-	<li>If the door was <strong>not</strong> used in the previous second, then the person who wants to <strong>exit</strong> goes first.</li>
-	<li>If the door was used in the previous second for <strong>entering</strong>, the person who wants to enter goes first.</li>
-	<li>If the door was used in the previous second for <strong>exiting</strong>, the person who wants to <strong>exit</strong> goes first.</li>
-	<li>If multiple persons want to go in the same direction, the person with the <strong>smallest</strong> index goes first.</li>
-</ul>
+- If the door was **not** used in the previous second, then the person who wants to **exit** goes first.
+- If the door was used in the previous second for **entering**, the person who wants to enter goes first.
+- If the door was used in the previous second for **exiting**, the person who wants to **exit** goes first.
+- If multiple persons want to go in the same direction, the person with the **smallest** index goes first.
 
-<p>Return <em>an array </em><code>answer</code><em> of size </em><code>n</code><em> where </em><code>answer[i]</code><em> is the second at which the <code>i<sup>th</sup></code> person crosses the door</em>.</p>
+Return _an array_ `answer` _of size_ `n` _where_ `answer[i]` _is the second at which the <code>i<sup>th</sup></code> person crosses the door_.
 
-<p><strong>Note</strong> that:</p>
+**Note** that:
 
-<ul>
-	<li>Only one person can cross the door at each second.</li>
-	<li>A person may arrive at the door and wait without entering or exiting to follow the mentioned rules.</li>
-</ul>
+- Only one person can cross the door at each second.
+- A person may arrive at the door and wait without entering or exiting to follow the mentioned rules.
 
 ## Examples
 

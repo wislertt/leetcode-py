@@ -8,9 +8,9 @@
 
 ## Problem Description
 
-A binary tree is <strong>uni-valued</strong> if every node in the tree has the same value.
+A binary tree is **uni-valued** if every node in the tree has the same value.
 
-Given the <code>root</code> of a binary tree, return <code>true</code> if the given tree is <strong>uni-valued</strong>, or <code>false</code> otherwise.
+Given the `root` of a binary tree, return `true` if the given tree is **uni-valued**, or `false` otherwise.
 
 ## Examples
 

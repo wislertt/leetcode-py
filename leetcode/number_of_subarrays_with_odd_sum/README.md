@@ -8,9 +8,9 @@
 
 ## Problem Description
 
-<p>Given an array of integers <code>arr</code>, return <em>the number of subarrays with an <strong>odd</strong> sum</em>.</p>
+Given an array of integers `arr`, return _the number of subarrays with an **odd** sum_.
 
-<p>Since the answer can be very large, return it modulo <code>10<sup>9</sup> + 7</code>.</p>
+Since the answer can be very large, return it modulo <code>10<sup>9</sup> + 7</code>.
 
 ## Examples
 

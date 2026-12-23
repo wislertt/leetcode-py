@@ -8,9 +8,9 @@
 
 ## Problem Description
 
-<p>Given an integer array <code>nums</code> and two integers <code>lower</code> and <code>upper</code>, return <em>the number of range sums that lie in</em> <code>[lower, upper]</code> <em>inclusive</em>.</p>
+Given an integer array `nums` and two integers `lower` and `upper`, return _the number of range sums that lie in_ `[lower, upper]` _inclusive_.
 
-<p>Range sum <code>S(i, j)</code> is defined as the sum of the elements in <code>nums</code> between indices <code>i</code> and <code>j</code> inclusive, where <code>i &lt;= j</code>.</p>
+Range sum `S(i, j)` is defined as the sum of the elements in `nums` between indices `i` and `j` inclusive, where `i <= j`.
 
 ## Examples
 
@@ -31,9 +31,7 @@ Output: 1
 
 ## Constraints
 
-<ul>
-	<li><code>1 &lt;= nums.length &lt;= 10<sup>5</sup></code></li>
-	<li><code>-2<sup>31</sup> &lt;= nums[i] &lt;= 2<sup>31</sup> - 1</code></li>
-	<li><code>-10<sup>5</sup> &lt;= lower &lt;= upper &lt;= 10<sup>5</sup></code></li>
-	<li>The answer is <strong>guaranteed</strong> to fit in a <strong>32-bit</strong> integer.</li>
-</ul>
+- <code>1 <= nums.length <= 10<sup>5</sup></code>
+- <code>-2<sup>31</sup> <= nums[i] <= 2<sup>31</sup> - 1</code>
+- <code>-10<sup>5</sup> <= lower <= upper <= 10<sup>5</sup></code>
+- The answer is **guaranteed** to fit in a **32-bit** integer.

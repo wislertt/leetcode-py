@@ -8,16 +8,14 @@
 
 ## Problem Description
 
-<p>You start with an initial power of <code>power</code>, an initial score of <code>0</code>, and a bag of tokens given as an integer array <code>tokens</code>, where each&nbsp;<code>tokens[i]</code> denotes the value of token<sub>i</sub>.</p>
+You start with an initial power of `power`, an initial score of `0`, and a bag of tokens given as an integer array `tokens`, where each `tokens[i]` denotes the value of token<sub>i</sub>.
 
-<p>Your goal is to maximize the total <strong>score</strong> by strategically playing these tokens. In one move, you can play an <strong>unplayed</strong> token in one of the two ways (but not both for the same token):</p>
+Your goal is to maximize the total **score** by strategically playing these tokens. In one move, you can play an **unplayed** token in one of the two ways (but not both for the same token):
 
-<ul>
-	<li><strong>Face-up:</strong> If your current power is at least <code>tokens[i]</code>, you may play token<sub>i</sub>, losing <code>tokens[i]</code> power and gaining <code>1</code> score.</li>
-	<li><strong>Face-down:</strong> If your current score is at least <code>1</code>, you may play token<sub>i</sub>, gaining <code>tokens[i]</code> power and losing <code>1</code> score.</li>
-</ul>
+- **Face-up:** If your current power is at least `tokens[i]`, you may play token<sub>i</sub>, losing `tokens[i]` power and gaining `1` score.
+- **Face-down:** If your current score is at least `1`, you may play token<sub>i</sub>, gaining `tokens[i]` power and losing `1` score.
 
-<p>Return <em>the maximum possible <strong>score</strong> you can achieve after playing any number of tokens</em>.</p>
+Return _the maximum possible **score** you can achieve after playing any number of tokens_.
 
 ## Examples
 

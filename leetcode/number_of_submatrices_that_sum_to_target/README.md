@@ -8,11 +8,11 @@
 
 ## Problem Description
 
-Given a <code>matrix</code>&nbsp;and a <code>target</code>, return the number of non-empty submatrices that sum to <code>target</code>.
+Given a `matrix` and a `target`, return the number of non-empty submatrices that sum to `target`.
 
-A submatrix <code>x1, y1, x2, y2</code> is the set of all cells <code>matrix[x][y]</code> with <code>x1 &lt;= x &lt;= x2</code> and <code>y1 &lt;= y &lt;= y2</code>.
+A submatrix `x1, y1, x2, y2` is the set of all cells `matrix[x][y]` with `x1 <= x <= x2` and `y1 <= y <= y2`.
 
-Two submatrices <code>(x1, y1, x2, y2)</code> and <code>(x1&#39;, y1&#39;, x2&#39;, y2&#39;)</code> are different if they have some coordinate&nbsp;that is different: for example, if <code>x1 != x1&#39;</code>.
+Two submatrices `(x1, y1, x2, y2)` and `(x1', y1', x2', y2')` are different if they have some coordinate that is different: for example, if `x1 != x1'`.
 
 ## Examples
 
@@ -43,7 +43,7 @@ Output: 0
 
 ## Constraints
 
-- <code>1 &lt;= matrix.length &lt;= 100</code>
-- <code>1 &lt;= matrix[0].length &lt;= 100</code>
-- <code>-1000 &lt;= matrix[i][j] &lt;= 1000</code>
-- <code>-10<sup>8</sup> &lt;= target &lt;= 10<sup>8</sup></code>
+- `1 <= matrix.length <= 100`
+- `1 <= matrix[0].length <= 100`
+- `-1000 <= matrix[i][j] <= 1000`
+- <code>-10<sup>8</sup> <= target <= 10<sup>8</sup></code>

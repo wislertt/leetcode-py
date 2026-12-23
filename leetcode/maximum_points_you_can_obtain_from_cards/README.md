@@ -8,13 +8,13 @@
 
 ## Problem Description
 
-There are several cards <strong>arranged in a row</strong>, and each card has an associated number of points. The points are given in the integer array <code>cardPoints</code>.
+There are several cards **arranged in a row**, and each card has an associated number of points. The points are given in the integer array `cardPoints`.
 
-In one step, you can take one card from the beginning or from the end of the row. You have to take exactly <code>k</code> cards.
+In one step, you can take one card from the beginning or from the end of the row. You have to take exactly `k` cards.
 
 Your score is the sum of the points of the cards you have taken.
 
-Given the integer array <code>cardPoints</code> and the integer <code>k</code>, return the <em>maximum score</em> you can obtain.
+Given the integer array `cardPoints` and the integer `k`, return the _maximum score_ you can obtain.
 
 ## Examples
 

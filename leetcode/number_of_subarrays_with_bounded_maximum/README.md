@@ -8,9 +8,9 @@
 
 ## Problem Description
 
-Given an integer array <code>nums</code> and two integers <code>left</code> and <code>right</code>, return <em>the number of contiguous non-empty <strong>subarrays</strong> such that the value of the maximum array element in that subarray is in the range</em> <code>[left, right]</code>.
+Given an integer array `nums` and two integers `left` and `right`, return _the number of contiguous non-empty **subarrays** such that the value of the maximum array element in that subarray is in the range_ `[left, right]`.
 
-The test cases are generated so that the answer will fit in a <strong>32-bit</strong> integer.
+The test cases are generated so that the answer will fit in a **32-bit** integer.
 
 ## Examples
 

@@ -8,24 +8,20 @@
 
 ## Problem Description
 
-<p>A <strong>sentence</strong> is a list of words that are separated by a<strong> single</strong> space with no leading or trailing spaces.</p>
+A **sentence** is a list of words that are separated by a **single** space with no leading or trailing spaces.
 
-<ul>
-	<li>For example, <code>"Hello World"</code>, <code>"HELLO"</code>, <code>"hello world hello world"</code> are all sentences.</li>
-</ul>
+- For example, `"Hello World"`, `"HELLO"`, `"hello world hello world"` are all sentences.
 
-<p>Words consist of <strong>only</strong> uppercase and lowercase English letters. Uppercase and lowercase English letters are considered different.</p>
+Words consist of **only** uppercase and lowercase English letters. Uppercase and lowercase English letters are considered different.
 
-<p>A sentence is <strong>circular </strong>if:</p>
+A sentence is **circular** if:
 
-<ul>
-	<li>The last character of each word in the sentence is equal to the first character of its next word.</li>
-	<li>The last character of the last word is equal to the first character of the first word.</li>
-</ul>
+- The last character of each word in the sentence is equal to the first character of its next word.
+- The last character of the last word is equal to the first character of the first word.
 
-<p>For example, <code>"leetcode exercises sound delightful"</code>, <code>"eetcode"</code>, <code>"leetcode eats soul" </code>are all circular sentences. However, <code>"Leetcode is cool"</code>, <code>"happy Leetcode"</code>, <code>"Leetcode"</code> and <code>"I like Leetcode"</code> are <strong>not</strong> circular sentences.</p>
+For example, `"leetcode exercises sound delightful"`, `"eetcode"`, `"leetcode eats soul"` are all circular sentences. However, `"Leetcode is cool"`, `"happy Leetcode"`, `"Leetcode"` and `"I like Leetcode"` are **not** circular sentences.
 
-<p>Given a string <code>sentence</code>, return <code>true</code><em> if it is circular</em>. Otherwise, return <code>false</code>.</p>
+Given a string `sentence`, return `true` _if it is circular_. Otherwise, return `false`.
 
 ## Examples
 

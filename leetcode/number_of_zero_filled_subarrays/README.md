@@ -8,9 +8,9 @@
 
 ## Problem Description
 
-<p>Given an integer array <code>nums</code>, return <em>the number of <strong>subarrays</strong> filled with </em><code>0</code>.</p>
+Given an integer array `nums`, return _the number of **subarrays** filled with_ `0`.
 
-<p>A <strong>subarray</strong> is a contiguous non-empty sequence of elements within an array.</p>
+A **subarray** is a contiguous non-empty sequence of elements within an array.
 
 ## Examples
 

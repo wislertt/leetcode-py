@@ -8,13 +8,13 @@
 
 ## Problem Description
 
-Consider all the leaves of a binary tree, from left to right order, the values of those leaves form a <strong>leaf value sequence</strong>.</p>
+Consider all the leaves of a binary tree, from left to right order, the values of those leaves form a **leaf value sequence**.
 
-<p>For example, in the given tree above, the leaf value sequence is <code>(6, 7, 4, 9, 8)</code>.</p>
+For example, in the given tree above, the leaf value sequence is `(6, 7, 4, 9, 8)`.
 
-<p>Two binary trees are considered <em>leaf-similar</em> if their leaf value sequence is the same.</p>
+Two binary trees are considered _leaf-similar_ if their leaf value sequence is the same.
 
-<p>Return <code>true</code> if and only if the two given trees with head nodes <code>root1</code> and <code>root2</code> are leaf-similar.
+Return `true` if and only if the two given trees with head nodes `root1` and `root2` are leaf-similar.
 
 ## Examples
 

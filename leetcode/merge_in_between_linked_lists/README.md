@@ -10,7 +10,7 @@
 
 You are given two linked lists: `list1` and `list2` of sizes `n` and `m` respectively.
 
-Remove `list1`'s nodes from the `a<sup>th</sup>` node to the `b<sup>th</sup>` node, and put `list2` in their place.
+Remove `list1`'s nodes from the <code>a<sup>th</sup></code> node to the <code>b<sup>th</sup></code> node, and put `list2` in their place.
 
 The blue edges and nodes in the following figure indicate the result:
 
