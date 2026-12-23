@@ -177,3 +177,62 @@ def test_gen_default_output_directory():
     assert result.exit_code == 0
     # The help should show the default value
     assert "Output directory" in result.stdout
+
+
+def test_gen_formats_created_problems_when_another_fails(tmp_path):
+    clean, partial = tmp_path / "clean", tmp_path / "partial"
+    assert runner.invoke(app, ["gen", "-n", "125", "-o", str(clean)]).exit_code == 0
+    runner.invoke(app, ["gen", "-n", "1", "-o", str(partial), "--no-check"])
+    untouched = (partial / "two_sum" / "solution.py").read_bytes()
+
+    result = runner.invoke(app, ["gen", "-n", "1", "-n", "125", "-o", str(partial)])
+
+    assert result.exit_code == 1
+    assert "Running format and check..." in result.stdout
+    for file in ("solution.py", "test_solution.py", "helpers.py"):
+        formatted = (clean / "valid_palindrome" / file).read_text(encoding="utf-8")
+        assert (partial / "valid_palindrome" / file).read_text(encoding="utf-8") == formatted
+    assert (partial / "two_sum" / "solution.py").read_bytes() == untouched
+
+
+def test_gen_existing_problem_error_says_force_replaces_solution(tmp_path):
+    args = ["gen", "-n", "1", "-o", str(tmp_path), "--no-check"]
+    runner.invoke(app, args)
+
+    result = runner.invoke(app, args)
+
+    assert result.exit_code == 1
+    assert (
+        "Error: Problem 'two_sum' already exists. "
+        "Use --force to overwrite it, including your own solution.py."
+    ) in result.stderr
+
+
+def _help_text(command: str) -> str:
+    # The help is a wrapped, boxed table, so drop colors, borders and line breaks
+    output = runner.invoke(app, [command, "--help"]).stdout
+    return " ".join(re.sub(r"\x1b\[[0-9;]*m|[│╭╮╰╯─|]", "", output).split())
+
+
+def test_gen_help_says_force_replaces_solution():
+    assert "Overwrite existing problem files, including your own solution.py" in _help_text("gen")
+
+
+def test_gen_says_when_difficulty_matches_no_problem(tmp_path):
+    result = runner.invoke(app, ["gen", "-n", "1", "-d", "Hard", "-o", str(tmp_path)])
+
+    assert result.exit_code == 0
+    assert "No problems matched difficulty 'Hard'" in result.stderr
+
+
+def test_gen_says_when_tag_and_difficulty_match_no_problem(tmp_path, easy_only_tag):
+    result = runner.invoke(app, ["gen", "-t", easy_only_tag, "-d", "Hard", "-o", str(tmp_path)])
+
+    assert result.exit_code == 0
+    assert "No problems matched tag 'easy-only' and difficulty 'Hard'" in result.stderr
+
+
+def test_gen_help_says_what_problem_slug_takes():
+    text = _help_text("gen")
+    assert "Problem name(s) as the folder is named, e.g. two_sum" in text
+    assert "Problem slug(s)" not in text
