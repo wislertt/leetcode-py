@@ -64,6 +64,8 @@ Left by an earlier attempt: {LEFT}. Unless that is `none`, finish the problem fr
    report why not. _tags is { "list": ["{TAG}"] }, or { "list": [] } when the
    tag is `none`. Leave tags.json5 alone, because the orchestrator inserts the tag.
 2. Run `bake p-gen -p {problem_name}`. Fix the JSON, not the generated files, until it is clean.
+   If an earlier attempt left the folder, skip this: step 4 regenerates it and keeps its solution,
+   while `-f` here would replace that solution with a stub.
 3. Implement one optimal solution in the generated class in solution.py.
 4. Run the QA chain in step 2 of test-quality-assurance, with these three commands in place of
    `bake lint`:
@@ -116,6 +118,8 @@ Go on to step 3 when `status` shows nothing running and nothing waiting.
 ## 3. Finalize
 
 Run every gate, in this order.
+
+To give up on a problem after 3.2 has staged it, unstage its folder, JSON file and docs page with `git restore --staged` before `batch.py skip {N}`, which leaves staged files in place. Then take its name out of `tags.json5` and run the gates again from 3.2.
 
 ### 3.1 Backups and tags
 
@@ -190,7 +194,7 @@ grep -rl "TODO: Implement" docs/site/problems/ leetcode/*/solution.py | wc -l   
 
 ## 4. Summarize
 
-1. Re-test the batch. With no `done` problem, skip this, because pytest without a path runs every test:
+1. Re-test the batch. When a test fails, fix that problem and go back to 3.2, because its docs page shows the broken solution. With no `done` problem, skip this, because pytest without a path runs every test:
 
     ```bash
     uv run pytest -q $(uv run python scripts/problem_creation/batch.py status --list |

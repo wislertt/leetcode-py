@@ -1,0 +1,6 @@
+- **Automated checks**: no gate compares a problem with what its agent tested at `batch.py finish PASS`. In a rehearsal with fake problems, an agent that wrote after its PASS got wrong content into the commit in two ways: it changed the JSON file, the tests and the solution together, or it changed only the JSON file after `bake check-consistency` had passed. The gates caught a stub (`batch.py stage`), a JSON-only change made before 3.5 (`bake check-consistency`) and a wrong solution (the re-test in step 4).
+- **Automated checks**: an agent that writes after `batch.py abandon --yes` leaves an untracked JSON file, and `scripts/problem_creation/next_problem.py` then treats that number as done.
+- **Stale steering**: `.agents/skills/batch-problem-creation/SKILL.md` told a retry to run `bake p-gen` on a folder that exists, which fails and suggests `--force`, and `--force` replaces the kept solution with a stub. Fixed in the prompt.
+- **Stale steering**: the same skill did not say what to do when the re-test fails, or that `batch.py skip` leaves files that `batch.py stage` already staged. Both are now stated.
+- **Coding standards**: `next_problem.py` had no tests, and it stopped reading the problem lists as soon as one list ran out. `tests/repo/test_next_problem.py` covers that case.
+- **Read**: `docs/agents/debrief.md`, `docs/agents/steering.md`
