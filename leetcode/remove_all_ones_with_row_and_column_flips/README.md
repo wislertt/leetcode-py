@@ -18,7 +18,7 @@ Return `true` _if it is possible to remove all_ `1`_'s from_ `grid` using **any*
 
 ### Example 1:
 
-![Example 1](https://assets.leetcode.com/uploads/2022/01/03/image-20220103191300-1.png)
+![Example 1](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/2100-2199/2128.Remove%20All%20Ones%20With%20Row%20and%20Column%20Flips/images/image-20220103191300-1.png)
 
 ```
 Input: grid = [[0,1,0],[1,0,1],[0,1,0]]
@@ -30,7 +30,7 @@ Explanation: One possible way to remove all 1's from grid is to:
 
 ### Example 2:
 
-![Example 2](https://assets.leetcode.com/uploads/2022/01/03/image-20220103181204-7.png)
+![Example 2](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/2100-2199/2128.Remove%20All%20Ones%20With%20Row%20and%20Column%20Flips/images/image-20220103181204-7.png)
 
 ```
 Input: grid = [[1,1,0],[0,0,0],[0,0,0]]
@@ -40,7 +40,7 @@ Explanation: It is impossible to remove all 1's from grid.
 
 ### Example 3:
 
-![Example 3](https://assets.leetcode.com/uploads/2022/01/03/image-20220103181224-8.png)
+![Example 3](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/2100-2199/2128.Remove%20All%20Ones%20With%20Row%20and%20Column%20Flips/images/image-20220103181224-8.png)
 
 ```
 Input: grid = [[0]]
