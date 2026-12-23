@@ -15,6 +15,7 @@ import secrets
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from collections import Counter, defaultdict
 from collections.abc import Iterable
@@ -22,8 +23,11 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from string import Template
 
+import typer
 from next_problem import FALLBACK_MAX_PROBLEM, get_next_problems
 
+from leetcode_py.cli.utils.resources import get_template_path
+from leetcode_py.tools.generator import generate_problem
 from leetcode_py.tools.scraper import LeetCodeScraper, PremiumProblemError
 
 BATCH = Path(".scratch/batch")
@@ -67,6 +71,7 @@ class Attempt:
     result: str = "RUNNING"
     name: str = ""
     existed: list[str] = field(default_factory=list)
+    old_backups: list[str] = field(default_factory=list)
 
     @property
     def path(self) -> Path:
@@ -203,10 +208,10 @@ def _settle_backup(name: str) -> None:
     shutil.move(backup, BACKUPS / f"{name}-{time.time_ns()}")
 
 
-def _settle_backups(names: Iterable[str], existed: list[str]) -> None:
-    """Leave a backup that is older than the batch, because no worker made it."""
+def _settle_backups(names: Iterable[str], old_backups: list[str]) -> None:
+    """Leave the backup of a name in old_backups: it is older than the batch, not a worker's."""
     for name in names:
-        if _backup_of(name).name not in existed:
+        if name not in old_backups:
             _settle_backup(name)
 
 
@@ -370,12 +375,15 @@ def spawn(numbers: list[int]) -> None:
     for number in numbers:
         problem, tries = problems[number], attempts[number]
         names = _names_of(problem, by_number)
-        backups = {_backup_of(name).name for name in names if _backup_of(name).exists()}
-        existed = tries[0].existed if tries else sorted(names | backups)
-        _settle_backups(names, existed)
+        existed = tries[0].existed if tries else sorted(names)
+        backups = [name for name in existed if _backup_of(name).exists()]
+        old_backups = tries[0].old_backups if tries else backups
+        _settle_backups(names, old_backups)
         index = len(tries) + 1
         token = f"{number}-{index}-{secrets.token_hex(3)}"
-        attempt = Attempt(number, index, token, time.time(), existed=existed)
+        attempt = Attempt(
+            number, index, token, time.time(), existed=existed, old_backups=old_backups
+        )
         attempt.prompt.write_text(_fill_prompt(attempt, problem, names, tries), encoding="utf-8")
         _write_attempt(attempt, new=True)
         print(
@@ -387,7 +395,6 @@ def spawn(numbers: list[int]) -> None:
 
 def _fill_prompt(attempt: Attempt, problem: Problem, names: set[str], tries: list[Attempt]) -> str:
     kind = "md" if problem.source == "unscrapable" else "json"
-    existed = names & set(attempt.existed)
     reports = [text for tried in reversed(tries) if (text := tried.read_report().strip())]
     return Template(PROMPT.read_text(encoding="utf-8")).substitute(
         number=attempt.number,
@@ -395,8 +402,8 @@ def _fill_prompt(attempt: Attempt, problem: Problem, names: set[str], tries: lis
         worktree=Path.cwd().as_posix(),
         statement=(BATCH / f"scrape_{attempt.number}.{kind}").as_posix(),
         tags=json.dumps([] if problem.tag == "none" else [problem.tag]),
-        existed=", ".join(sorted(existed)) or "none",
-        left=", ".join(sorted(names - existed)) or "none",
+        existed=", ".join(attempt.existed) or "none",
+        left=", ".join(sorted(names - set(attempt.existed))) or "none",
         report=attempt.report.as_posix(),
         earlier_report=reports[0] if reports else "none",
     )
@@ -458,18 +465,43 @@ def finish(token: str, result: str) -> None:
             sys.exit(f"#{attempt.number} needs one JSON file and folder, found {found}: not logged")
         attempt.name = candidates[0]
     if result != "LOST":
-        _settle_backups(names, attempt.existed)
+        _settle_backups(names, attempt.old_backups)
     if result == "PASS" and (defect := _defect(attempt.name)):
         sys.exit(f"{defect}: fix it, then log PASS again")
     _write_result(attempt, result)
     print(f"{token} {result}")
 
 
-def _restore_existing(chosen: list[Problem], attempts: dict[int, list[Attempt]]) -> None:
-    """Give a problem that is older than the batch its solution back from a worker's backup."""
+def _restore_kept(chosen: list[Problem], attempts: dict[int, list[Attempt]]) -> None:
+    """Give a passed or older problem its solution back from a worker's backup."""
     for problem in chosen:
         if tries := attempts[problem.number]:
-            _settle_backups(tries[0].existed, tries[0].existed)
+            passed = {tries[-1].name} - {""}
+            _settle_backups(passed.union(tries[0].existed), tries[0].old_backups)
+
+
+def _refuse_lost_solutions(problems: list[Problem], attempts: dict[int, list[Attempt]]) -> None:
+    """Keep the state while a problem that stays has no solution: a copy in it may be the only one.
+
+    An older problem may have been a stub all along, so it counts only when the state has a copy.
+    """
+    for problem in problems:
+        tries = attempts[problem.number]
+        names = {name for name in tries[0].existed if _has_saved_solution(name)} if tries else set()
+        if _state(problem, tries) == "done":
+            names.add(tries[-1].name)
+        for name in sorted(names):
+            solution = FOLDERS / name / "solution.py"
+            if _is_stub(solution):
+                sys.exit(
+                    f"{solution.as_posix()} is missing or a stub, so nothing was removed: restore "
+                    f"it (look for a copy in {BATCH.as_posix()}), or run `skip {problem.number}` "
+                    "to give up on a problem this batch made"
+                )
+
+
+def _has_saved_solution(name: str) -> bool:
+    return any(not _is_stub(path) for path in BACKUPS.glob(f"{name}-*/solution.py"))
 
 
 def skip(number: int) -> None:
@@ -479,7 +511,7 @@ def skip(number: int) -> None:
         sys.exit(f"#{number} is not in the manifest")
     problem = problems[number]
     _refuse_running([problem], attempts)
-    _restore_existing([problem], attempts)
+    _restore_kept([problem], attempts)
     _remove(_made_by_batch([problem], attempts))
     if not problem.skipped:
         _record(f"SKIP {number}")
@@ -496,11 +528,28 @@ def abandon(confirmed: bool) -> None:
         print(*(f"would remove {path.as_posix()}" for path in [*paths, BATCH]), sep="\n")
         print("nothing was removed: run `abandon --yes` to do it")
         return
-    _restore_existing(unfinished, attempts)
+    _restore_kept(list(problems.values()), attempts)
+    _refuse_lost_solutions(list(problems.values()), attempts)
     _remove(paths)
     # without its manifest, a half-removed state cannot make a passed problem look unfinished
     MANIFEST.unlink(missing_ok=True)
     _remove([BATCH])
+
+
+def regenerate(name: str) -> None:
+    """Build the files beside the solution first, so no moment leaves a stub in its place."""
+    with tempfile.TemporaryDirectory(dir=BATCH) as built:
+        try:
+            generate_problem(PROBLEMS / f"{name}.json", get_template_path(), Path(built))
+        except typer.Exit:
+            sys.exit(f"{name} was not generated, so nothing was changed")
+        shutil.copytree(
+            Path(built, name),
+            FOLDERS / name,
+            ignore=shutil.ignore_patterns("solution.py"),
+            dirs_exist_ok=True,
+        )
+    print(f"regenerated {(FOLDERS / name).as_posix()} and kept its solution.py")
 
 
 def _stage_count(file: str) -> None:
@@ -517,7 +566,7 @@ def stage() -> None:
     problems, _ = _read_manifest()
     attempts = _read_attempts()
     paths = [CATALOG]
-    _restore_existing(list(problems.values()), attempts)
+    _restore_kept(list(problems.values()), attempts)
     for number, problem in problems.items():
         state = _state(problem, attempts[number])
         if state == "skipped":
@@ -525,7 +574,6 @@ def stage() -> None:
         if state != "done":
             sys.exit(f"#{number} is {state}, so nothing was staged")
         name = attempts[number][-1].name
-        _settle_backups([name], attempts[number][-1].existed)
         if defect := _defect(name):
             sys.exit(f"{defect}, so nothing was staged")
         paths += [FOLDERS / name, PROBLEMS / f"{name}.json", _page_of(name)]
@@ -635,6 +683,8 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     sub.add_argument(
         "--yes", action="store_true", help="remove the unfinished problems' files and the state"
     )
+    sub = command("regenerate", "Rebuild a problem's files from its JSON and keep its solution.py.")
+    sub.add_argument("name", help="the problem_name in the JSON")
     command("stage", "Stage the batch's problems, their pages, the catalog and the counts.")
     sub = command("summary", "Show the speed and the results of the batch.")
     sub.add_argument("--tsv", action="store_true", help="print one row per attempt instead")
@@ -667,6 +717,8 @@ def main(argv: list[str] | None = None) -> None:
             skip(args.number)
         case "abandon":
             abandon(args.yes)
+        case "regenerate":
+            regenerate(args.name)
         case "stage":
             stage()
         case "summary":

@@ -63,8 +63,8 @@ def _spawn(run: Run, number: int) -> str:
     return _tokens(run("spawn", number))[0]
 
 
-def _tokens(pointers: str) -> list[str]:
-    return [pointer.split()[-1] for pointer in pointers.splitlines()]
+def _tokens(lines: str) -> list[str]:
+    return [line.split()[-1] for line in lines.splitlines()]
 
 
 def _finish(run: Run, token: str, result: str, facts: str = "none") -> str:
@@ -626,7 +626,7 @@ def test_an_abandon_keeps_a_passed_problem_that_another_worker_wrote_into(run: R
     assert _files() == {"problem_7", "problem_7.json"}
 
 
-def test_a_pointer_leads_to_a_prompt_with_nothing_left_to_fill(
+def test_a_spawned_line_leads_to_a_prompt_with_nothing_left_to_fill(
     run: Run, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     picks = [
@@ -637,10 +637,10 @@ def test_a_pointer_leads_to_a_prompt_with_nothing_left_to_fill(
     _start(run, 2)
     worktree = Path.cwd().as_posix()
 
-    pointers = run("spawn", 7, 8).splitlines()
+    lines = run("spawn", 7, 8).splitlines()
 
-    assert all(f'--directory "{worktree}"' in pointer for pointer in pointers)
-    untagged, tagged = (run("start", token) for token in _tokens("\n".join(pointers)))
+    assert all(f'--directory "{worktree}"' in line for line in lines)
+    untagged, tagged = (run("start", token) for token in _tokens("\n".join(lines)))
     assert '`_tags` is `{ "list": [] }`' in untagged
     assert '`_tags` is `{ "list": ["blind-75"] }`' in tagged
     for prompt in (untagged, tagged):
@@ -786,6 +786,123 @@ def test_a_backup_older_than_the_batch_stays(run: Run) -> None:
     run("stage")
 
     assert (backup / "solution.py").read_text(encoding="utf-8") == "mine"
+
+
+def _pass(run: Run, number: int) -> Path:
+    token = _spawn(run, number)
+    solution = _write(number, "solved") / "solution.py"
+    _finish(run, token, "PASS")
+    return solution
+
+
+def test_an_abandon_keeps_the_state_while_a_passed_problem_holds_a_stub(run: Run) -> None:
+    _start(run)
+    solution = _pass(run, 7)
+    saved = Path(".scratch/batch/regen/problem_7.py")
+    saved.parent.mkdir()
+    shutil.move(solution, saved)
+    solution.write_text(STUB, encoding="utf-8")
+
+    with pytest.raises(SystemExit, match="nothing was removed"):
+        run("abandon", "--yes")
+
+    assert saved.read_text(encoding="utf-8") == "solved"
+    shutil.move(saved, solution)
+    run("abandon", "--yes")
+    assert solution.read_text(encoding="utf-8") == "solved"
+
+
+def test_a_skip_lets_the_batch_go_when_a_passed_problem_holds_a_stub(run: Run) -> None:
+    _start(run)
+    _pass(run, 7).write_text(STUB, encoding="utf-8")
+
+    run("skip", 7)
+    run("abandon", "--yes")
+
+    assert _files() == set()
+
+
+def test_an_abandon_restores_a_passed_problem_from_a_backup(run: Run) -> None:
+    _start(run)
+    solution = _pass(run, 7)
+    backup = _write(7, "solved", folder="problem_7_backup")
+    _write(7, STUB)
+
+    run("abandon", "--yes")
+
+    assert not backup.exists()
+    assert solution.read_text(encoding="utf-8") == "solved"
+
+
+def test_an_abandon_keeps_the_saved_solution_of_an_existing_problem(run: Run) -> None:
+    _start(run, existing=(7,))
+    token = _spawn(run, 7)
+    _write(7, "old", folder="problem_7_backup")
+    run("finish", token, "LOST")
+    _finish(run, _spawn(run, 7), "FAIL")
+    _write(7, STUB)
+
+    with pytest.raises(SystemExit, match="nothing was removed"):
+        run("abandon", "--yes")
+
+    saved = Path(".scratch/batch/backups").glob("*/solution.py")
+    assert [path.read_text(encoding="utf-8") for path in saved] == ["old"]
+
+
+def _write_two_sum() -> Path:
+    """Write a real statement, which the generator can build, beside a solved folder."""
+    root = Path(batch.__file__).parents[2]
+    shutil.copy(root / PROBLEMS / "two_sum.json", PROBLEMS)
+    folder = Path("leetcode/two_sum")
+    folder.mkdir()
+    (folder / "solution.py").write_text("solved", encoding="utf-8")
+    (folder / "test_solution.py").write_text("old tests", encoding="utf-8")
+    return folder
+
+
+def test_a_regenerate_rewrites_every_file_but_the_solution(run: Run) -> None:
+    _start(run)
+    folder = _write_two_sum()
+
+    run("regenerate", "two_sum")
+
+    assert (folder / "solution.py").read_text(encoding="utf-8") == "solved"
+    assert "class TestTwoSum" in (folder / "test_solution.py").read_text(encoding="utf-8")
+    assert (folder / "helpers.py").exists()
+
+
+@pytest.mark.parametrize("failing", ["generate_problem", "copytree"])
+def test_a_regenerate_that_stops_keeps_the_solution(
+    run: Run, monkeypatch: pytest.MonkeyPatch, failing: str
+) -> None:
+    _start(run)
+    folder = _write_two_sum()
+    owner = batch if failing == "generate_problem" else shutil
+    real = getattr(owner, failing)
+
+    def interrupted(*args: object, **kwargs: object) -> None:
+        real(*args, **kwargs)
+        # the generator copies its template with copytree too
+        if failing == "generate_problem" or args[1] == folder:
+            raise KeyboardInterrupt
+
+    with monkeypatch.context() as patch:
+        patch.setattr(owner, failing, interrupted)
+        with pytest.raises(KeyboardInterrupt):
+            run("regenerate", "two_sum")
+
+    assert (folder / "solution.py").read_text(encoding="utf-8") == "solved"
+
+
+def test_a_regenerate_with_a_broken_statement_changes_nothing(run: Run) -> None:
+    _start(run)
+    folder = _write_two_sum()
+    (PROBLEMS / "two_sum.json").write_text("{", encoding="utf-8")
+
+    with pytest.raises(SystemExit, match="nothing was changed"):
+        run("regenerate", "two_sum")
+
+    assert (folder / "test_solution.py").read_text(encoding="utf-8") == "old tests"
 
 
 def test_the_batch_and_the_catalog_count_problems_in_the_same_files() -> None:
