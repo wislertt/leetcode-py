@@ -1,0 +1,105 @@
+{
+    "problem_name": "the_time_when_the_network_becomes_idle",
+    "solution_class_name": "Solution",
+    "problem_number": "2039",
+    "problem_title": "The Time When the Network Becomes Idle",
+    "difficulty": "Medium",
+    "topics": "Array, Breadth-First Search, Graph Theory",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is a network of `n` servers, labeled from `0` to `n - 1`. You are given a 2D integer array `edges`, where <code>edges[i] = [u<sub>i</sub>, v<sub>i</sub>]</code> indicates there is a message channel between servers <code>u<sub>i</sub></code> and <code>v<sub>i</sub></code>, and they can pass **any** number of messages to **each other** directly in **one** second. You are also given a **0-indexed** integer array `patience` of length `n`.\n\nAll servers are **connected**, i.e., a message can be passed from one server to any other server(s) directly or indirectly through the message channels.\n\nThe server labeled `0` is the **master** server. The rest are **data** servers. Each data server needs to send its message to the master server for processing and wait for a reply. Messages move between servers **optimally**, so every message takes the **least amount of time** to arrive at the master server. The master server will process all newly arrived messages **instantly** and send a reply to the originating server via the **reversed path** the message had gone through.\n\nAt the beginning of second `0`, each data server sends its message to be processed. Starting from second `1`, at the **beginning** of **every** second, each data server will check if it has received a reply to the message it sent (including any newly arrived replies) from the master server:\n\n- If it has not, it will **resend** the message periodically. The data server `i` will resend the message every `patience[i]` second(s), i.e., the data server `i` will resend the message if `patience[i]` second(s) have **elapsed** since the **last** time the message was sent from this server.\n- Otherwise, **no more resending** will occur from this server.\n\nThe network becomes **idle** when there are **no** messages passing between servers or arriving at servers.\n\nReturn *the **earliest second** starting from which the network becomes **idle***.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/09/22/quiet-place-example1.png)\n\n```\nInput: edges = [[0,1],[1,2]], patience = [0,2,1]\nOutput: 8\nExplanation:\nAt (the beginning of) second 0,\n- Data server 1 sends its message (denoted 1A) to the master server.\n- Data server 2 sends its message (denoted 2A) to the master server.\n\nAt second 1,\n- Message 1A arrives at the master server. Master server processes message 1A instantly and sends a reply 1A back.\n- Server 1 has not received any reply. 1 second (1 < patience[1] = 2) elapsed since this server has sent the message, therefore it does not resend the message.\n- Server 2 has not received any reply. 1 second (1 == patience[2] = 1) elapsed since this server has sent the message, therefore it resends the message (denoted 2B).\n\nAt second 2,\n- The reply 1A arrives at server 1. No more resending will occur from server 1.\n- Message 2A arrives at the master server. Master server processes message 2A instantly and sends a reply 2A back.\n- Server 2 resends the message (denoted 2C).\n...\nAt second 4,\n- The reply 2A arrives at server 2. No more resending will occur from server 2.\n...\nAt second 7, reply 2D arrives at server 2.\n\nStarting from the beginning of the second 8, there are no messages passing between servers or arriving at servers.\nThis is the time when the network becomes idle.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/09/04/network_a_quiet_place_2.png)\n\n```\nInput: edges = [[0,1],[0,2],[1,2]], patience = [0,10,10]\nOutput: 3\nExplanation: Data servers 1 and 2 receive a reply back at the beginning of second 2.\nFrom the beginning of the second 3, the network becomes idle.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == patience.length`\n- <code>2 <= n <= 10<sup>5</sup></code>\n- `patience[0] == 0`\n- <code>1 <= patience[i] <= 10<sup>5</sup></code> for `1 <= i < n`\n- <code>1 <= edges.length <= min(10<sup>5</sup>, n * (n - 1) / 2)</code>\n- `edges[i].length == 2`\n- <code>0 <= u<sub>i</sub>, v<sub>i</sub> < n</code>\n- <code>u<sub>i</sub> != v<sub>i</sub></code>\n- There are no duplicate edges.\n- Each server can directly or indirectly reach another server.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "network_becomes_idle",
+    "helpers_run_signature": "(solution_class: type, edges: list[list[int]], patience: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.network_becomes_idle(edges, patience)",
+    "helpers_assert_name": "network_becomes_idle",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_network_becomes_idle, run_network_becomes_idle\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "TheTimeWhenTheNetworkBecomesIdle",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "network_becomes_idle",
+                "signature": "(self, edges: list[list[int]], patience: list[int]) -> int",
+                "body": "        # TODO: Implement network_becomes_idle\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_network_becomes_idle",
+                "signature": "(self, edges: list[list[int]], patience: list[int], expected: int)",
+                "parametrize": "edges, patience, expected",
+                "test_cases": {
+                    "list": [
+                        "([[0, 1], [1, 2]], [0, 2, 1], 8)",
+                        "([[0, 1], [0, 2], [1, 2]], [0, 10, 10], 3)",
+                        "([[0, 1]], [0, 1], 4)",
+                        "([[1, 0]], [0, 2], 3)",
+                        "([[0, 1]], [0, 100000], 3)",
+                        "([[0, 1], [1, 2], [2, 3]], [0, 1, 1, 1], 12)",
+                        "([[0, 1], [1, 2], [2, 3]], [0, 2, 4, 6], 7)",
+                        "([[0, 1], [0, 2], [0, 3], [0, 4]], [0, 1, 2, 3, 4], 4)",
+                        "([[3, 2], [2, 1], [1, 0]], [0, 5, 3, 2], 11)",
+                        "([[0, 1], [0, 2], [2, 3], [2, 4]], [0, 6, 5, 6, 1], 8)",
+                        "([[0, 1], [0, 2], [1, 3], [1, 4], [4, 5]], [0, 5, 4, 6, 5, 4], 11)",
+                        "([[0, 1], [0, 2], [1, 3], [3, 4], [2, 5], [5, 6], [3, 0], [4, 6]], [0, 4, 1, 4, 6, 5, 4], 11)",
+                        "([[0, 1], [0, 2], [2, 3], [3, 4], [1, 5], [2, 6], [1, 7], [5, 7], [1, 4], [7, 0]], [0, 2, 5, 5, 2, 6, 6, 4], 7)",
+                        "([[0, 1], [0, 2], [0, 3], [2, 4], [1, 5], [2, 6], [4, 7], [0, 8], [8, 6], [3, 7], [4, 5]], [0, 5, 5, 6, 2, 2, 2, 1, 6], 8)",
+                        "([[0, 1], [0, 2], [0, 3], [2, 4], [0, 5], [4, 6], [1, 7], [7, 8], [1, 9], [5, 7], [0, 9], [1, 6], [9, 3], [9, 2]], [0, 4, 3, 6, 5, 3, 5, 1, 4, 3], 11)"
+                    ]
+                },
+                "body": "        result = run_network_becomes_idle(Solution, edges, patience)\n        assert_network_becomes_idle(result, expected)"
+            },
+            {
+                "name": "test_network_becomes_idle_near_limits",
+                "test_decorator": "",
+                "signature": "(self, edges: list[list[int]], patience: list[int], expected: int)",
+                "parametrize": "edges, patience, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([[i, i + 1] for i in range(99999)], [0] + [1] * 99999, 399996, id='path-patience-1')",
+                        "pytest.param([[i, i + 1] for i in range(99999)], [0] + [100000] * 99999, 299999, id='path-patience-max')",
+                        "pytest.param([[0, i] for i in range(1, 100000)], [0] + [1] * 99999, 4, id='star')",
+                        "pytest.param([[i, j] for i in range(447) for j in range(i)], [0] + [100000] * 446, 3, id='complete-graph')"
+                    ]
+                },
+                "body": "        result = run_network_becomes_idle(Solution, edges, patience)\n        assert_network_becomes_idle(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_network_becomes_idle, assert_network_becomes_idle\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nedges = [[0, 1], [1, 2]]\npatience = [0, 2, 1]\nexpected = 8",
+    "playground_run": "result = run_network_becomes_idle(Solution, edges, patience)\nresult",
+    "playground_assert": "assert_network_becomes_idle(result, expected)"
+}

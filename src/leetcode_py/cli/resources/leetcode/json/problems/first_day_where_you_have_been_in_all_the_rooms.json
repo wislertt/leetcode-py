@@ -1,0 +1,106 @@
+{
+    "problem_name": "first_day_where_you_have_been_in_all_the_rooms",
+    "solution_class_name": "Solution",
+    "problem_number": "1997",
+    "problem_title": "First Day Where You Have Been in All the Rooms",
+    "difficulty": "Medium",
+    "topics": "Array, Dynamic Programming",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There are `n` rooms you need to visit, labeled from `0` to `n - 1`. Each day is labeled, starting from `0`. You will go in and visit one room a day.\n\nInitially on day `0`, you visit room `0`. The **order** you visit the rooms for the coming days is determined by the following **rules** and a given **0-indexed** array `nextVisit` of length `n`:\n\n- Assuming that on a day, you visit room `i`,\n- if you have been in room `i` an **odd** number of times (**including** the current visit), on the **next** day you will visit a room with a **lower or equal room number** specified by `nextVisit[i]` where `0 <= nextVisit[i] <= i`;\n- if you have been in room `i` an **even** number of times (**including** the current visit), on the **next** day you will visit room `(i + 1) mod n`.\n\nReturn *the label of the **first** day where you have been in **all** the rooms*. It can be shown that such a day exists. Since the answer may be very large, return it **modulo** <code>10<sup>9</sup> + 7</code>.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nextVisit = [0,0]\nOutput: 2\nExplanation:\n- On day 0, you visit room 0. The total times you have been in room 0 is 1, which is odd.\n  On the next day you will visit room nextVisit[0] = 0\n- On day 1, you visit room 0, The total times you have been in room 0 is 2, which is even.\n  On the next day you will visit room (0 + 1) mod 2 = 1\n- On day 2, you visit room 1. This is the first day where you have been in all the rooms.\n```"
+            },
+            {
+                "content": "```\nInput: nextVisit = [0,0,2]\nOutput: 6\nExplanation:\nYour room visiting order for each day is: [0,0,1,0,0,1,2,...].\nDay 6 is the first day where you have been in all the rooms.\n```"
+            },
+            {
+                "content": "```\nInput: nextVisit = [0,1,2,0]\nOutput: 6\nExplanation:\nYour room visiting order for each day is: [0,0,1,1,2,2,3,...].\nDay 6 is the first day where you have been in all the rooms.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == nextVisit.length`\n- <code>2 <= n <= 10<sup>5</sup></code>\n- `0 <= nextVisit[i] <= i`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "first_day_been_in_all_rooms",
+    "helpers_run_signature": "(solution_class: type, next_visit: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.first_day_been_in_all_rooms(next_visit)",
+    "helpers_assert_name": "first_day_been_in_all_rooms",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_first_day_been_in_all_rooms, run_first_day_been_in_all_rooms\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FirstDayWhereYouHaveBeenInAllTheRooms",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "first_day_been_in_all_rooms",
+                "signature": "(self, next_visit: list[int]) -> int",
+                "body": "        # TODO: Implement first_day_been_in_all_rooms\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_first_day_been_in_all_rooms",
+                "signature": "(self, next_visit: list[int], expected: int)",
+                "parametrize": "next_visit, expected",
+                "test_cases": {
+                    "list": [
+                        "([0, 0], 2)",
+                        "([0, 0, 2], 6)",
+                        "([0, 1, 2, 0], 6)",
+                        "([0, 1], 2)",
+                        "([0, 0, 0], 6)",
+                        "([0, 1, 2, 3, 4], 8)",
+                        "([0, 0, 0, 0, 0, 0], 62)",
+                        "([0, 0, 1, 2], 12)",
+                        "([0, 1, 0, 1, 0], 20)",
+                        "([0, 0, 2, 1, 3, 2], 26)",
+                        "([0, 1, 1, 3, 0, 5, 4], 24)",
+                        "([0, 0, 0, 3, 3, 3, 6, 2], 30)",
+                        "([0, 1, 2, 2, 1, 0, 3, 7, 4, 9], 156)",
+                        "([0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], 2274)"
+                    ]
+                },
+                "body": "        result = run_first_day_been_in_all_rooms(Solution, next_visit)\n        assert_first_day_been_in_all_rooms(result, expected)"
+            },
+            {
+                "name": "test_first_day_been_in_all_rooms_near_limits",
+                "test_decorator": "",
+                "signature": "(self, next_visit: list[int], expected: int)",
+                "parametrize": "next_visit, expected",
+                "test_cases": {
+                    "list": [
+                        "([0] * 100000, 607723518)",
+                        "(list(range(100000)), 199998)",
+                        "([0] * 50000 + list(range(50000, 100000)), 36430898)"
+                    ]
+                },
+                "body": "        result = run_first_day_been_in_all_rooms(Solution, next_visit)\n        assert_first_day_been_in_all_rooms(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_first_day_been_in_all_rooms, assert_first_day_been_in_all_rooms\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnext_visit = [0, 0]\nexpected = 2",
+    "playground_run": "result = run_first_day_been_in_all_rooms(Solution, next_visit)\nresult",
+    "playground_assert": "assert_first_day_been_in_all_rooms(result, expected)"
+}

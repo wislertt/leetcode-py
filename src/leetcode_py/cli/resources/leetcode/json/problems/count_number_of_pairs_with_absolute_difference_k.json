@@ -1,0 +1,108 @@
+{
+    "problem_name": "count_number_of_pairs_with_absolute_difference_k",
+    "solution_class_name": "Solution",
+    "problem_number": "2006",
+    "problem_title": "Count Number of Pairs With Absolute Difference K",
+    "difficulty": "Easy",
+    "topics": "Array, Hash Table, Counting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an integer array `nums` and an integer `k`, return *the number of pairs* `(i, j)` *where* `i < j` *such that* `|nums[i] - nums[j]| == k`.\n\nThe value of `|x|` is defined as:\n\n- `x` if `x >= 0`.\n- `-x` if `x < 0`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [1,2,2,1], k = 1\nOutput: 4\nExplanation: The pairs with an absolute difference of 1 are at indices:\n- (0, 1): values 1 and 2\n- (0, 2): values 1 and 2\n- (1, 3): values 2 and 1\n- (2, 3): values 2 and 1\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,3], k = 3\nOutput: 0\nExplanation: There are no pairs with an absolute difference of 3.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [3,2,1,5,4], k = 2\nOutput: 3\nExplanation: The pairs with an absolute difference of 2 are at indices:\n- (0, 2): values 3 and 1\n- (0, 3): values 3 and 5\n- (1, 4): values 2 and 4\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= nums.length <= 200`\n- `1 <= nums[i] <= 100`\n- `1 <= k <= 99`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_k_difference",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_k_difference(nums, k)",
+    "helpers_assert_name": "count_k_difference",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_k_difference, run_count_k_difference\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CountNumberOfPairsWithAbsoluteDifferenceK",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_k_difference",
+                "signature": "(self, nums: list[int], k: int) -> int",
+                "body": "        # TODO: Implement count_k_difference\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_k_difference",
+                "signature": "(self, nums: list[int], k: int, expected: int)",
+                "parametrize": "nums, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 2, 1], 1, 4)",
+                        "([1, 3], 3, 0)",
+                        "([3, 2, 1, 5, 4], 2, 3)",
+                        "([1], 1, 0)",
+                        "([1, 100], 99, 1)",
+                        "([100, 1], 99, 1)",
+                        "([7, 7, 7, 7], 1, 0)",
+                        "([1, 2, 3, 4, 5], 1, 4)",
+                        "([5, 4, 3, 2, 1], 4, 1)",
+                        "([1, 1, 2, 2, 3, 3], 1, 8)",
+                        "([2, 4, 6, 8, 10], 2, 4)",
+                        "([10, 20, 30], 5, 0)",
+                        "([1, 100, 1, 100], 99, 4)",
+                        "([5, 4, 1, 6, 1, 3, 6, 5], 2, 6)",
+                        "([2, 4, 4, 8, 5, 4, 4, 9, 8, 4, 2, 4], 3, 4)",
+                        "([4, 3, 5, 3, 3, 1, 4, 3, 4, 2, 2, 4, 4, 5, 2], 1, 45)"
+                    ]
+                },
+                "body": "        result = run_count_k_difference(Solution, nums, k)\n        assert_count_k_difference(result, expected)"
+            },
+            {
+                "name": "test_count_k_difference_near_limits",
+                "signature": "(self, nums: list[int], k: int, expected: int)",
+                "parametrize": "nums, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([1] * 100 + [100] * 100, 99, 10000)",
+                        "([1, 2] * 100, 1, 10000)",
+                        "([50] * 200, 1, 0)"
+                    ]
+                },
+                "body": "        result = run_count_k_difference(Solution, nums, k)\n        assert_count_k_difference(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_k_difference, assert_count_k_difference\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [1, 2, 2, 1]\nk = 1\nexpected = 4",
+    "playground_run": "result = run_count_k_difference(Solution, nums, k)\nresult",
+    "playground_assert": "assert_count_k_difference(result, expected)"
+}

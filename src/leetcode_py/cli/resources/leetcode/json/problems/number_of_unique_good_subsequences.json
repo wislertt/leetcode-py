@@ -1,0 +1,108 @@
+{
+    "problem_name": "number_of_unique_good_subsequences",
+    "solution_class_name": "Solution",
+    "problem_number": "1987",
+    "problem_title": "Number of Unique Good Subsequences",
+    "difficulty": "Hard",
+    "topics": "String, Dynamic Programming",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a binary string `binary`. A **subsequence** of `binary` is considered **good** if it is **not empty** and has **no leading zeros** (with the exception of `\"0\"`).\n\nFind the number of **unique good subsequences** of `binary`.\n\n- For example, if `binary = \"001\"`, then all the **good** subsequences are `[\"0\", \"0\", \"1\"]`, so the **unique** good subsequences are `\"0\"` and `\"1\"`. Note that subsequences `\"00\"`, `\"01\"`, and `\"001\"` are not good because they have leading zeros.\n\nReturn *the number of **unique good subsequences** of* `binary`. Since the answer may be very large, return it **modulo** 10<sup>9</sup> + 7.\n\nA **subsequence** is a sequence that can be derived from another sequence by deleting some or no elements without changing the order of the remaining elements.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: binary = \"001\"\nOutput: 2\nExplanation: The good subsequences of binary are [\"0\", \"0\", \"1\"].\nThe unique good subsequences are \"0\" and \"1\".\n```"
+            },
+            {
+                "content": "```\nInput: binary = \"11\"\nOutput: 2\nExplanation: The good subsequences of binary are [\"1\", \"1\", \"11\"].\nThe unique good subsequences are \"1\" and \"11\".\n```"
+            },
+            {
+                "content": "```\nInput: binary = \"101\"\nOutput: 5\nExplanation: The good subsequences of binary are [\"1\", \"0\", \"1\", \"10\", \"11\", \"101\"].\nThe unique good subsequences are \"0\", \"1\", \"10\", \"11\", and \"101\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= binary.length <= 10^5`\n- `binary` consists of only `'0'`s and `'1'`s.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "number_of_unique_good_subsequences",
+    "helpers_run_signature": "(solution_class: type, binary: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.number_of_unique_good_subsequences(binary)",
+    "helpers_assert_name": "number_of_unique_good_subsequences",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_number_of_unique_good_subsequences, run_number_of_unique_good_subsequences\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfUniqueGoodSubsequences",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "number_of_unique_good_subsequences",
+                "signature": "(self, binary: str) -> int",
+                "body": "        # TODO: Implement number_of_unique_good_subsequences\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_number_of_unique_good_subsequences",
+                "signature": "(self, binary: str, expected: int)",
+                "parametrize": "binary, expected",
+                "test_cases": {
+                    "list": [
+                        "('001', 2)",
+                        "('11', 2)",
+                        "('101', 5)",
+                        "('0', 1)",
+                        "('1', 1)",
+                        "('00', 1)",
+                        "('10', 3)",
+                        "('01', 2)",
+                        "('1010', 8)",
+                        "('0000111', 4)",
+                        "('111000', 13)",
+                        "('100110101', 71)",
+                        "('0101010101', 89)",
+                        "('11001100110011', 577)"
+                    ]
+                },
+                "body": "        result = run_number_of_unique_good_subsequences(Solution, binary)\n        assert_number_of_unique_good_subsequences(result, expected)"
+            },
+            {
+                "name": "test_number_of_unique_good_subsequences_near_limits",
+                "signature": "(self, binary: str, expected: int)",
+                "parametrize": "binary, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('1' * 100000, 100000, id='all-ones')",
+                        "pytest.param('0' * 100000, 1, id='all-zeros')",
+                        "pytest.param('1' + '0' * 99999, 100001, id='one-then-zeros')",
+                        "pytest.param('10' * 50000, 879053727, id='alternating')",
+                        "pytest.param('0' * 50000 + '1' * 50000, 50001, id='zeros-then-ones')"
+                    ]
+                },
+                "body": "        result = run_number_of_unique_good_subsequences(Solution, binary)\n        assert_number_of_unique_good_subsequences(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_number_of_unique_good_subsequences, assert_number_of_unique_good_subsequences\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nbinary = '101'\nexpected = 5",
+    "playground_run": "result = run_number_of_unique_good_subsequences(Solution, binary)\nresult",
+    "playground_assert": "assert_number_of_unique_good_subsequences(result, expected)"
+}

@@ -123,7 +123,7 @@ class MyBakebook(
     ci_build = "always"
     bake_manage_content = True
     ci: bool = False
-    problem: str = "maximum_product_of_the_length_of_two_palindromic_substrings"
+    problem: str = "check_if_numbers_are_ascending_in_a_sentence"
 
     def _get_managed_files(self) -> dict[str, ManagedFile]:
         # TODO: give bakelib's template a block above "Read first", then drop this copy

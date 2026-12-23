@@ -1,0 +1,112 @@
+{
+    "problem_name": "stock_price_fluctuation",
+    "solution_class_name": "StockPrice",
+    "problem_number": "2034",
+    "problem_title": "Stock Price Fluctuation",
+    "difficulty": "Medium",
+    "topics": "Hash Table, Design, Heap (Priority Queue), Data Stream, Ordered Set",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a stream of **records** about a particular stock. Each record contains a **timestamp** and the corresponding **price** of the stock at that timestamp.\n\nUnfortunately due to the volatile nature of the stock market, the records do not come in order. Even worse, some records may be incorrect. Another record with the same timestamp may appear later in the stream **correcting** the price of the previous wrong record.\n\nDesign an algorithm that:\n\n- **Updates** the price of the stock at a particular timestamp, **correcting** the price from any previous records at the timestamp.\n- Finds the **latest price** of the stock based on the current records. The **latest price** is the price at the latest timestamp recorded.\n- Finds the **maximum price** the stock has been based on the current records.\n- Finds the **minimum price** the stock has been based on the current records.\n\nImplement the `StockPrice` class:\n\n- `StockPrice()` Initializes the object with no price records.\n- `void update(int timestamp, int price)` Updates the `price` of the stock at the given `timestamp`.\n- `int current()` Returns the **latest price** of the stock.\n- `int maximum()` Returns the **maximum price** of the stock.\n- `int minimum()` Returns the **minimum price** of the stock.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput\n[\"StockPrice\", \"update\", \"update\", \"current\", \"maximum\", \"update\", \"maximum\", \"update\", \"minimum\"]\n[[], [1, 10], [2, 5], [], [], [1, 3], [], [4, 2], []]\nOutput\n[null, null, null, 5, 10, null, 5, null, 2]\n\nExplanation\nStockPrice stockPrice = new StockPrice();\nstockPrice.update(1, 10); // Timestamps are [1] with corresponding prices [10].\nstockPrice.update(2, 5);  // Timestamps are [1,2] with corresponding prices [10,5].\nstockPrice.current();     // return 5, the latest timestamp is 2 with the price being 5.\nstockPrice.maximum();     // return 10, the maximum price is 10 at timestamp 1.\nstockPrice.update(1, 3);  // The previous timestamp 1 had the wrong price, so it is updated to 3.\n                          // Timestamps are [1,2] with corresponding prices [3,5].\nstockPrice.maximum();     // return 5, the maximum price is 5 after the correction.\nstockPrice.update(4, 2);  // Timestamps are [1,2,4] with corresponding prices [3,5,2].\nstockPrice.minimum();     // return 2, the minimum price is 2 at timestamp 4.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= timestamp, price <= 10^9`\n- At most `10^5` calls will be made **in total** to `update`, `current`, `maximum`, and `minimum`.\n- `current`, `maximum`, and `minimum` will be called **only after** `update` has been called **at least once**.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "stock_price_fluctuation",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[int]])",
+    "helpers_run_body": "    stock = None\n    results: list[int | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'StockPrice':\n            stock = solution_class()\n            results.append(None)\n        elif op == 'update' and stock is not None:\n            stock.update(*args)\n            results.append(None)\n        elif stock is not None:\n            results.append(getattr(stock, op)())\n    return results, stock",
+    "helpers_assert_name": "stock_price_fluctuation",
+    "helpers_assert_signature": "(result: list[int | None], expected: list[int | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_stock_price_fluctuation, run_stock_price_fluctuation\nfrom .solution import StockPrice",
+    "test_content": "",
+    "test_class_name": "StockPriceFluctuation",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self) -> None",
+                "body": "        # TODO: Initialize\n        pass"
+            },
+            {
+                "name": "update",
+                "signature": "(self, timestamp: int, price: int) -> None",
+                "body": "        # TODO: Implement update\n        pass"
+            },
+            {
+                "name": "current",
+                "signature": "(self) -> int",
+                "body": "        # TODO: Implement current\n        return 0"
+            },
+            {
+                "name": "maximum",
+                "signature": "(self) -> int",
+                "body": "        # TODO: Implement maximum\n        return 0"
+            },
+            {
+                "name": "minimum",
+                "signature": "(self) -> int",
+                "body": "        # TODO: Implement minimum\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_stock_price_fluctuation",
+                "signature": "(self, operations: list[str], inputs: list[list[int]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['StockPrice', 'update', 'update', 'current', 'maximum', 'update', 'maximum', 'update', 'minimum'], [[], [1, 10], [2, 5], [], [], [1, 3], [], [4, 2], []], [None, None, None, 5, 10, None, 5, None, 2])",
+                        "(['StockPrice', 'update', 'current', 'maximum', 'minimum'], [[], [1, 1], [], [], []], [None, None, 1, 1, 1])",
+                        "(['StockPrice', 'update', 'update', 'current', 'maximum', 'minimum'], [[], [1000000000, 1000000000], [1, 1], [], [], []], [None, None, None, 1000000000, 1000000000, 1])",
+                        "(['StockPrice', 'update', 'update', 'current', 'maximum', 'minimum'], [[], [5, 100], [5, 50], [], [], []], [None, None, None, 50, 50, 50])",
+                        "(['StockPrice', 'update', 'update', 'update', 'current', 'maximum', 'minimum', 'update', 'maximum', 'minimum'], [[], [3, 7], [2, 7], [1, 7], [], [], [], [2, 8], [], []], [None, None, None, None, 7, 7, 7, None, 8, 7])",
+                        "(['StockPrice', 'update', 'update', 'update', 'current', 'maximum', 'minimum', 'update', 'current', 'maximum', 'minimum'], [[], [1, 10], [2, 20], [3, 30], [], [], [], [3, 5], [], [], []], [None, None, None, None, 30, 30, 10, None, 5, 20, 5])",
+                        "(['StockPrice', 'update', 'update', 'update', 'current', 'maximum', 'minimum', 'update', 'current', 'maximum', 'minimum'], [[], [3, 30], [2, 20], [1, 10], [], [], [], [1, 40], [], [], []], [None, None, None, None, 30, 30, 10, None, 30, 40, 20])",
+                        "(['StockPrice', 'update', 'update', 'update', 'maximum', 'minimum', 'update', 'maximum', 'minimum'], [[], [1, 5], [1, 9], [1, 5], [], [], [1, 9], [], []], [None, None, None, None, 5, 5, None, 9, 9])",
+                        "(['StockPrice', 'update', 'update', 'maximum', 'update', 'maximum', 'minimum', 'update', 'maximum', 'minimum', 'current'], [[], [2, 4], [1, 8], [], [1, 1], [], [], [1, 8], [], [], []], [None, None, None, 8, None, 4, 1, None, 8, 4, 4])",
+                        "(['StockPrice', 'update', 'update', 'maximum', 'update', 'current', 'update', 'update', 'update', 'maximum', 'update', 'maximum'], [[], [1, 3], [3, 1], [], [3, 1], [], [1, 1], [3, 1], [1, 4], [], [3, 4], []], [None, None, None, 3, None, 1, None, None, None, 4, None, 4])",
+                        "(['StockPrice', 'update', 'update', 'update', 'minimum', 'current', 'update', 'minimum', 'maximum', 'update', 'current', 'minimum', 'update', 'update', 'update', 'update', 'minimum', 'minimum'], [[], [2, 15], [2, 2], [2, 10], [], [], [5, 11], [], [], [4, 15], [], [], [5, 2], [3, 1], [3, 16], [1, 3], [], []], [None, None, None, None, 10, 10, None, 10, 11, None, 11, 10, None, None, None, None, 2, 2])",
+                        "(['StockPrice', 'update', 'maximum', 'minimum', 'update', 'update', 'update', 'update', 'maximum', 'update', 'maximum', 'minimum', 'update', 'current', 'update', 'maximum', 'maximum', 'update', 'minimum', 'maximum', 'update', 'update', 'minimum', 'minimum', 'current', 'update'], [[], [7, 11], [], [], [1, 80], [1, 50], [2, 92], [1, 18], [], [4, 30], [], [], [2, 82], [], [8, 52], [], [], [5, 73], [], [], [7, 2], [8, 36], [], [], [], [1, 8]], [None, None, 11, 11, None, None, None, None, 92, None, 92, 11, None, 11, None, 82, 82, None, 11, 82, None, None, 2, 2, 36, None])",
+                        "(['StockPrice', 'update', 'minimum', 'update', 'minimum', 'maximum', 'current', 'minimum', 'current', 'update', 'current', 'update', 'minimum', 'minimum', 'update', 'maximum', 'update', 'maximum', 'update', 'update', 'update', 'current', 'minimum', 'update', 'update', 'update', 'maximum', 'minimum', 'update', 'minimum', 'update', 'update'], [[], [3, 29479776], [], [1, 738658], [], [], [], [], [], [4, 185056488], [], [2, 344994745], [], [], [3, 27210255], [], [2, 955112964], [], [1, 899714358], [2, 140774241], [4, 661675930], [], [], [1, 706734921], [1, 841370539], [2, 141712740], [], [], [3, 678282974], [], [1, 436905278], [4, 611377358]], [None, None, 29479776, None, 738658, 29479776, 29479776, 738658, 29479776, None, 185056488, None, 738658, 738658, None, 344994745, None, 955112964, None, None, None, 661675930, 27210255, None, None, None, 841370539, 27210255, None, 141712740, None, None])"
+                    ]
+                },
+                "body": "        result, _ = run_stock_price_fluctuation(StockPrice, operations, inputs)\n        assert_stock_price_fluctuation(result, expected)"
+            },
+            {
+                "name": "test_stock_price_fluctuation_near_limits",
+                "signature": "(self, operations: list[str], inputs: list[list[int]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(\n['StockPrice'] + ['update'] * 99997 + ['current', 'maximum', 'minimum'],\n[[]] + [[i, i] for i in range(1, 99998)] + [[]] * 3,\n[None] * 99998 + [99997, 99997, 1],\n)",
+                        "(\n['StockPrice'] + ['update', 'maximum', 'minimum'] * 33333,\n[[]] + [x for i in range(33333) for x in ([1, 10**9 - i], [], [])],\n[None] + [x for i in range(33333) for x in (None, 10**9 - i, 10**9 - i)],\n)"
+                    ]
+                },
+                "body": "        result, _ = run_stock_price_fluctuation(StockPrice, operations, inputs)\n        assert_stock_price_fluctuation(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_stock_price_fluctuation, assert_stock_price_fluctuation\nfrom solution import StockPrice",
+    "playground_setup": "# Example test case\noperations = ['StockPrice', 'update', 'update', 'current', 'maximum', 'update', 'maximum', 'update', 'minimum']\ninputs = [[], [1, 10], [2, 5], [], [], [1, 3], [], [4, 2], []]\nexpected = [None, None, None, 5, 10, None, 5, None, 2]",
+    "playground_run": "result, stock = run_stock_price_fluctuation(StockPrice, operations, inputs)\nprint(result)\nstock",
+    "playground_assert": "assert_stock_price_fluctuation(result, expected)"
+}

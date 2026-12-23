@@ -1,0 +1,116 @@
+{
+    "problem_name": "check_if_word_can_be_placed_in_crossword",
+    "solution_class_name": "Solution",
+    "problem_number": "2018",
+    "problem_title": "Check if Word Can Be Placed In Crossword",
+    "difficulty": "Medium",
+    "topics": "Array, Matrix, Enumeration",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an `m x n` matrix `board`, representing the **current** state of a crossword puzzle. The crossword contains lowercase English letters (from solved words), `' '` to represent any **empty** cells, and `'#'` to represent any **blocked** cells.\n\nA word can be placed **horizontally** (left to right **or** right to left) or **vertically** (top to bottom **or** bottom to top) in the board if:\n\n- It does not occupy a cell containing the character `'#'`.\n- The cell each letter is placed in must either be `' '` (empty) or **match** the letter already on the `board`.\n- There must not be any empty cells `' '` or other lowercase letters **directly left or right** of the word if the word was placed **horizontally**.\n- There must not be any empty cells `' '` or other lowercase letters **directly above or below** the word if the word was placed **vertically**.\n\nGiven a string `word`, return `true` *if* `word` *can be placed in* `board`*, or* `false` ***otherwise***.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/10/04/crossword-ex1-1.png)\n\n```\nInput: board = [[\"#\", \" \", \"#\"], [\" \", \" \", \"#\"], [\"#\", \"c\", \" \"]], word = \"abc\"\nOutput: true\nExplanation: The word \"abc\" can be placed as shown above (top to bottom).\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/10/04/crossword-ex2-1.png)\n\n```\nInput: board = [[\" \", \"#\", \"a\"], [\" \", \"#\", \"c\"], [\" \", \"#\", \"a\"]], word = \"ac\"\nOutput: false\nExplanation: It is impossible to place the word because there will always be a space/letter above or below it.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2021/10/04/crossword-ex3-1.png)\n\n```\nInput: board = [[\"#\", \" \", \"#\"], [\" \", \" \", \"#\"], [\"#\", \" \", \"c\"]], word = \"ca\"\nOutput: true\nExplanation: The word \"ca\" can be placed as shown above (right to left).\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `m == board.length`\n- `n == board[i].length`\n- `1 <= m * n <= 2 * 10^5`\n- `board[i][j]` will be `' '`, `'#'`, or a lowercase English letter.\n- `1 <= word.length <= max(m, n)`\n- `word` will contain only lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "place_word_in_crossword",
+    "helpers_run_signature": "(solution_class: type, board: list[list[str]], word: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.place_word_in_crossword(board, word)",
+    "helpers_assert_name": "place_word_in_crossword",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_place_word_in_crossword, run_place_word_in_crossword\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CheckIfWordCanBePlacedInCrossword",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "place_word_in_crossword",
+                "signature": "(self, board: list[list[str]], word: str) -> bool",
+                "body": "        # TODO\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_place_word_in_crossword",
+                "signature": "(self, board: list[list[str]], word: str, expected: bool)",
+                "parametrize": "board, word, expected",
+                "test_cases": {
+                    "list": [
+                        "([['#', ' ', '#'], [' ', ' ', '#'], ['#', 'c', ' ']], 'abc', True)",
+                        "([[' ', '#', 'a'], [' ', '#', 'c'], [' ', '#', 'a']], 'ac', False)",
+                        "([['#', ' ', '#'], [' ', ' ', '#'], ['#', ' ', 'c']], 'ca', True)",
+                        "([[' ']], 'a', True)",
+                        "([['#']], 'a', False)",
+                        "([['a']], 'a', True)",
+                        "([['b']], 'a', False)",
+                        "([[' ', ' ', ' ']], 'ab', False)",
+                        "([[' ', ' ', '#', ' ']], 'ab', True)",
+                        "([['c', ' ', 'a']], 'abc', True)",
+                        "([['a', ' ', 'c']], 'abd', False)",
+                        "([[' '], [' '], ['#'], ['z']], 'zz', True)",
+                        "([['a'], [' '], ['#']], 'ba', True)",
+                        "([['#', ' ', ' ', ' ', '#']], 'aaa', True)",
+                        "([['#', ' ', ' ', ' ', '#']], 'aa', False)",
+                        "([['x', 'a'], ['b', 'y']], 'xy', False)",
+                        "([['x', '#'], [' ', 'y']], 'xz', True)",
+                        "([[' ', 'a'], ['b', '#'], [' ', 'a'], ['b', 'b']], 'aa', True)",
+                        "([['a', 'b'], [' ', 'a']], 'a', False)",
+                        "([[' ', ' '], ['a', 'b'], ['b', '#'], ['b', ' ']], 'bbbb', False)",
+                        "([['a', ' ', ' ', '#'], ['#', 'b', 'a', '#']], 'aba', True)",
+                        "([[' ', 'b'], ['b', ' ']], 'b', False)",
+                        "([[' ', ' '], ['#', 'a']], 'ab', True)"
+                    ]
+                },
+                "body": "        result = run_place_word_in_crossword(Solution, board, word)\n        assert_place_word_in_crossword(result, expected)"
+            },
+            {
+                "name": "test_place_word_in_crossword_near_limits",
+                "signature": "(self, board: list[list[str]], word: str, expected: bool)",
+                "parametrize": "board, word, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([[' '] * 200000], 'a' * 200000, True, id='one-long-row')",
+                        "pytest.param([[' '] for _ in range(200000)], 'a' * 199999, False, id='one-long-column-short-word')",
+                        "pytest.param([[' '] * 500 for _ in range(400)], 'a' * 500, True, id='wide-open-grid')",
+                        "pytest.param([['#', ' '] * 250 for _ in range(400)], 'ab', False, id='striped-grid')"
+                    ]
+                },
+                "body": "        result = run_place_word_in_crossword(Solution, board, word)\n        assert_place_word_in_crossword(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_place_word_in_crossword, assert_place_word_in_crossword\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nboard = [['#', ' ', '#'], [' ', ' ', '#'], ['#', 'c', ' ']]\nword = 'abc'\nexpected = True",
+    "playground_run": "result = run_place_word_in_crossword(Solution, board, word)\nresult",
+    "playground_assert": "assert_place_word_in_crossword(result, expected)"
+}

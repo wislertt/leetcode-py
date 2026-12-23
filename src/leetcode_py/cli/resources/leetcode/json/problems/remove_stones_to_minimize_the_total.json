@@ -1,0 +1,107 @@
+{
+    "problem_name": "remove_stones_to_minimize_the_total",
+    "solution_class_name": "Solution",
+    "problem_number": "1962",
+    "problem_title": "Remove Stones to Minimize the Total",
+    "difficulty": "Medium",
+    "topics": "Array, Greedy, Heap (Priority Queue)",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** integer array `piles`, where `piles[i]` represents the number of stones in the i<sup>th</sup> pile, and an integer `k`. You should apply the following operation **exactly** `k` times:\n\n- Choose any `piles[i]` and **remove** `floor(piles[i] / 2)` stones from it.\n\n**Notice** that you can apply the operation on the **same** pile more than once.\n\nReturn *the **minimum** possible total number of stones remaining after applying the* `k` *operations*.\n\n`floor(x)` is the **largest** integer that is **smaller** than or **equal** to `x` (i.e., rounds `x` down).",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: piles = [5,4,9], k = 2\nOutput: 12\nExplanation: Steps of a possible scenario are:\n- Apply the operation on pile 2. The resulting piles are [5,4,5].\n- Apply the operation on pile 0. The resulting piles are [3,4,5].\nThe total number of stones in [3,4,5] is 12.\n```"
+            },
+            {
+                "content": "```\nInput: piles = [4,3,6,7], k = 3\nOutput: 12\nExplanation: Steps of a possible scenario are:\n- Apply the operation on pile 2. The resulting piles are [4,3,3,7].\n- Apply the operation on pile 3. The resulting piles are [4,3,3,4].\n- Apply the operation on pile 0. The resulting piles are [2,3,3,4].\nThe total number of stones in [2,3,3,4] is 12.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= piles.length <= 10^5`\n- `1 <= piles[i] <= 10^4`\n- `1 <= k <= 10^5`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_stone_sum",
+    "helpers_run_signature": "(solution_class: type, piles: list[int], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_stone_sum(piles, k)",
+    "helpers_assert_name": "min_stone_sum",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_stone_sum, run_min_stone_sum\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "RemoveStonesToMinimizeTheTotal",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_stone_sum",
+                "signature": "(self, piles: list[int], k: int) -> int",
+                "body": "        # TODO: Implement min_stone_sum\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_stone_sum",
+                "signature": "(self, piles: list[int], k: int, expected: int)",
+                "parametrize": "piles, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([5, 4, 9], 2, 12)",
+                        "([4, 3, 6, 7], 3, 12)",
+                        "([1], 1, 1)",
+                        "([2], 1, 1)",
+                        "([10000], 1, 5000)",
+                        "([10000], 100000, 1)",
+                        "([1, 1, 1, 1], 5, 4)",
+                        "([7, 7, 7], 3, 12)",
+                        "([1, 2, 3, 4, 5], 3, 10)",
+                        "([9, 8, 7, 6, 5], 4, 21)",
+                        "([100, 1, 1], 4, 9)",
+                        "([3, 3, 3, 3], 10, 4)",
+                        "([7, 21, 49], 3, 31)",
+                        "([47, 5, 7, 12], 3, 30)",
+                        "([44, 25, 42], 4, 45)",
+                        "([23, 23, 39, 16, 34, 53], 7, 81)",
+                        "([36, 57, 4, 8], 5, 29)"
+                    ]
+                },
+                "body": "        result = run_min_stone_sum(Solution, piles, k)\n        assert_min_stone_sum(result, expected)"
+            },
+            {
+                "name": "test_min_stone_sum_near_limits",
+                "signature": "(self, piles: list[int], k: int, expected: int)",
+                "parametrize": "piles, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([10000] * 100000, 100000, 500000000)",
+                        "([1] * 100000, 100000, 100000)",
+                        "(list(range(1, 10001)) * 10, 100000, 208383330)",
+                        "([10000] + [1] * 99999, 100000, 100000)"
+                    ]
+                },
+                "body": "        result = run_min_stone_sum(Solution, piles, k)\n        assert_min_stone_sum(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_stone_sum, assert_min_stone_sum\nfrom solution import Solution",
+    "playground_setup": "# Example test case\npiles = [5, 4, 9]\nk = 2\nexpected = 12",
+    "playground_run": "result = run_min_stone_sum(Solution, piles, k)\nresult",
+    "playground_assert": "assert_min_stone_sum(result, expected)"
+}

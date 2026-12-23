@@ -1,0 +1,108 @@
+{
+    "problem_name": "find_the_middle_index_in_array",
+    "solution_class_name": "Solution",
+    "problem_number": "1991",
+    "problem_title": "Find the Middle Index in Array",
+    "difficulty": "Easy",
+    "topics": "Array, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a **0-indexed** integer array `nums`, find the **leftmost** `middleIndex` (i.e., the smallest amongst all the possible ones).\n\nA `middleIndex` is an index where `nums[0] + nums[1] + ... + nums[middleIndex-1] == nums[middleIndex+1] + nums[middleIndex+2] + ... + nums[nums.length-1]`.\n\nIf `middleIndex == 0`, the left side sum is considered to be `0`. Similarly, if `middleIndex == nums.length - 1`, the right side sum is considered to be `0`.\n\nReturn *the **leftmost*** `middleIndex` *that satisfies the condition, or* `-1` *if there is no such index*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [2,3,-1,8,4]\nOutput: 3\nExplanation: The sum of the numbers before index 3 is: 2 + 3 + -1 = 4\nThe sum of the numbers after index 3 is: 4 = 4\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,-1,4]\nOutput: 2\nExplanation: The sum of the numbers before index 2 is: 1 + -1 = 0\nThe sum of the numbers after index 2 is: 0\n```"
+            },
+            {
+                "content": "```\nInput: nums = [2,5]\nOutput: -1\nExplanation: There is no valid middleIndex.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= nums.length <= 100`\n- `-1000 <= nums[i] <= 1000`",
+    "readme_additional": "**Note:** This question is the same as 724: [Find Pivot Index](https://leetcode.com/problems/find-pivot-index/)",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "find_middle_index",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.find_middle_index(nums)",
+    "helpers_assert_name": "find_middle_index",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_find_middle_index, run_find_middle_index\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindTheMiddleIndexInArray",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "find_middle_index",
+                "signature": "(self, nums: list[int]) -> int",
+                "body": "        # TODO: Implement find_middle_index\n        return -1"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_find_middle_index",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 3, -1, 8, 4], 3)",
+                        "([1, -1, 4], 2)",
+                        "([2, 5], -1)",
+                        "([1], 0)",
+                        "([0], 0)",
+                        "([-1000], 0)",
+                        "([0, 0, 0, 0], 0)",
+                        "([1, 0], 0)",
+                        "([0, 1], 1)",
+                        "([1, 7, 3, 6, 5, 6], 3)",
+                        "([1, 2, 3], -1)",
+                        "([2, 1, -1], 0)",
+                        "([-1, -1, 0, 1, 1, 0], 5)",
+                        "([1, 2, 3, 4, 5, 6], -1)",
+                        "([-7, 1, 5, 2, -4, 3, 0], 3)"
+                    ]
+                },
+                "body": "        result = run_find_middle_index(Solution, nums)\n        assert_find_middle_index(result, expected)"
+            },
+            {
+                "name": "test_find_middle_index_near_limits",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([1000] * 99, 49)",
+                        "([-1000] * 100, -1)",
+                        "([0] * 100, 0)",
+                        "([1000, -1000] * 49 + [1000, 5], -1)"
+                    ]
+                },
+                "body": "        result = run_find_middle_index(Solution, nums)\n        assert_find_middle_index(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_find_middle_index, assert_find_middle_index\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [2, 3, -1, 8, 4]\nexpected = 3",
+    "playground_run": "result = run_find_middle_index(Solution, nums)\nresult",
+    "playground_assert": "assert_find_middle_index(result, expected)"
+}

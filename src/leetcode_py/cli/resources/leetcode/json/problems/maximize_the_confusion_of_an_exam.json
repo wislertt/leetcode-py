@@ -1,0 +1,110 @@
+{
+    "problem_name": "maximize_the_confusion_of_an_exam",
+    "solution_class_name": "Solution",
+    "problem_number": "2024",
+    "problem_title": "Maximize the Confusion of an Exam",
+    "difficulty": "Medium",
+    "topics": "String, Binary Search, Sliding Window, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A teacher is writing a test with `n` true/false questions, with `'T'` denoting true and `'F'` denoting false. He wants to confuse the students by **maximizing** the number of **consecutive** questions with the **same** answer (multiple trues or multiple falses in a row).\n\nYou are given a string `answerKey`, where `answerKey[i]` is the original answer to the i<sup>th</sup> question. In addition, you are given an integer `k`, the maximum number of times you may perform the following operation:\n\n- Change the answer key for any question to `'T'` or `'F'` (i.e., set `answerKey[i]` to `'T'` or `'F'`).\n\nReturn *the **maximum** number of consecutive* `'T'`s or `'F'`s *in the answer key after performing the operation at most* `k` *times*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: answerKey = \"TTFF\", k = 2\nOutput: 4\nExplanation: We can replace both the 'F's with 'T's to make answerKey = \"TTTT\".\nThere are four consecutive 'T's.\n```"
+            },
+            {
+                "content": "```\nInput: answerKey = \"TFFT\", k = 1\nOutput: 3\nExplanation: We can replace the first 'T' with an 'F' to make answerKey = \"FFFT\".\nAlternatively, we can replace the second 'T' with an 'F' to make answerKey = \"TFFF\".\nIn both cases, there are three consecutive 'F's.\n```"
+            },
+            {
+                "content": "```\nInput: answerKey = \"TTFTTFTT\", k = 1\nOutput: 5\nExplanation: We can replace the first 'F' to make answerKey = \"TTTTTFTT\"\nAlternatively, we can replace the second 'F' to make answerKey = \"TTFTTTTT\".\nIn both cases, there are five consecutive 'T's.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == answerKey.length`\n- `1 <= n <= 5 * 10^4`\n- `answerKey[i]` is either `'T'` or `'F'`\n- `1 <= k <= n`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_consecutive_answers",
+    "helpers_run_signature": "(solution_class: type, answer_key: str, k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_consecutive_answers(answer_key, k)",
+    "helpers_assert_name": "max_consecutive_answers",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_consecutive_answers, run_max_consecutive_answers\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximizeTheConfusionOfAnExam",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_consecutive_answers",
+                "signature": "(self, answer_key: str, k: int) -> int",
+                "body": "        # TODO: Implement max_consecutive_answers\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_consecutive_answers",
+                "signature": "(self, answer_key: str, k: int, expected: int)",
+                "parametrize": "answer_key, k, expected",
+                "test_cases": {
+                    "list": [
+                        "('TTFF', 2, 4)",
+                        "('TFFT', 1, 3)",
+                        "('TTFTTFTT', 1, 5)",
+                        "('T', 1, 1)",
+                        "('F', 1, 1)",
+                        "('TF', 1, 2)",
+                        "('TTTTT', 2, 5)",
+                        "('FFFFTTTT', 1, 5)",
+                        "('TFTFTFTF', 1, 3)",
+                        "('TFTFTFTF', 3, 7)",
+                        "('TFTFTFTF', 8, 8)",
+                        "('TTTFFFFFTT', 2, 7)",
+                        "('FFTFFTFFTTTT', 2, 8)",
+                        "('FTFTFFTFFFTF', 2, 8)",
+                        "('FTTFTTFTFFFTTFFFFTFF', 3, 12)",
+                        "('FFTFTTTTTFFFTFTTFFTTFFTFFFFFTTFTTTT', 4, 13)",
+                        "('TTFTFTTTFTFFFFFTTFFFTFTFTTFTTFFTFTTTTTTTTTFTTTTTTTTFTTFTTTTT', 5, 30)"
+                    ]
+                },
+                "body": "        result = run_max_consecutive_answers(Solution, answer_key, k)\n        assert_max_consecutive_answers(result, expected)"
+            },
+            {
+                "name": "test_max_consecutive_answers_near_limits",
+                "signature": "(self, answer_key: str, k: int, expected: int)",
+                "parametrize": "answer_key, k, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('T' * 50000, 1, 50000, id='all-true')",
+                        "pytest.param('TF' * 25000, 1, 3, id='alternating-small-k')",
+                        "pytest.param('TF' * 25000, 25000, 50000, id='alternating-large-k')",
+                        "pytest.param('T' * 25000 + 'F' * 25000, 100, 25100, id='two-blocks')"
+                    ]
+                },
+                "body": "        result = run_max_consecutive_answers(Solution, answer_key, k)\n        assert_max_consecutive_answers(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_consecutive_answers, assert_max_consecutive_answers\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nanswer_key = 'TTFF'\nk = 2\nexpected = 4",
+    "playground_run": "result = run_max_consecutive_answers(Solution, answer_key, k)\nresult",
+    "playground_assert": "assert_max_consecutive_answers(result, expected)"
+}

@@ -1,0 +1,95 @@
+{
+    "problem_name": "minimum_number_of_work_sessions_to_finish_the_tasks",
+    "solution_class_name": "Solution",
+    "problem_number": "1986",
+    "problem_title": "Minimum Number of Work Sessions to Finish the Tasks",
+    "difficulty": "Medium",
+    "topics": "Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There are `n` tasks assigned to you. The task times are represented as an integer array `tasks` of length `n`, where the i<sup>th</sup> task takes `tasks[i]` hours to finish. A **work session** is when you work for **at most** `sessionTime` consecutive hours and then take a break.\n\nYou should finish the given tasks in a way that satisfies the following conditions:\n\n- If you start a task in a work session, you must complete it in the **same** work session.\n- You can start a new task **immediately** after finishing the previous one.\n- You may complete the tasks in **any order**.\n\nGiven `tasks` and `sessionTime`, return *the **minimum** number of **work sessions** needed to finish all the tasks following the conditions above.*\n\nThe tests are generated such that `sessionTime` is **greater** than or **equal** to the **maximum** element in `tasks[i]`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: tasks = [1,2,3], sessionTime = 3\nOutput: 2\nExplanation: You can finish the tasks in two work sessions.\n- First work session: finish the first and the second tasks in 1 + 2 = 3 hours.\n- Second work session: finish the third task in 3 hours.\n```"
+            },
+            {
+                "content": "```\nInput: tasks = [3,1,3,1,1], sessionTime = 8\nOutput: 2\nExplanation: You can finish the tasks in two work sessions.\n- First work session: finish all the tasks except the last one in 3 + 1 + 3 + 1 = 8 hours.\n- Second work session: finish the last task in 1 hour.\n```"
+            },
+            {
+                "content": "```\nInput: tasks = [1,2,3,4,5], sessionTime = 15\nOutput: 1\nExplanation: You can finish all the tasks in one work session.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == tasks.length`\n- `1 <= n <= 14`\n- `1 <= tasks[i] <= 10`\n- `max(tasks[i]) <= sessionTime <= 15`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_sessions",
+    "helpers_run_signature": "(solution_class: type, tasks: list[int], session_time: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_sessions(tasks, session_time)",
+    "helpers_assert_name": "min_sessions",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_sessions, run_min_sessions\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumNumberOfWorkSessionsToFinishTheTasks",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_sessions",
+                "signature": "(self, tasks: list[int], session_time: int) -> int",
+                "body": "        # TODO: Implement min_sessions\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_sessions",
+                "signature": "(self, tasks: list[int], session_time: int, expected: int)",
+                "parametrize": "tasks, session_time, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3], 3, 2)",
+                        "([3, 1, 3, 1, 1], 8, 2)",
+                        "([1, 2, 3, 4, 5], 15, 1)",
+                        "([1], 1, 1)",
+                        "([10], 15, 1)",
+                        "([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 1, 14)",
+                        "([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 14, 1)",
+                        "([10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10], 15, 14)",
+                        "([10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10], 10, 14)",
+                        "([5, 5, 5, 5, 5, 5], 10, 3)",
+                        "([7, 8, 7, 8], 15, 2)",
+                        "([2, 3, 3, 4, 4, 4], 10, 2)",
+                        "([9, 8, 8, 4, 6], 14, 3)",
+                        "([5, 10, 2, 7, 8, 2], 13, 3)",
+                        "([3, 6, 2, 2, 3, 6, 9, 1, 10], 14, 3)",
+                        "([9, 9, 7, 6, 4, 1, 7, 10, 4, 1, 10, 4], 12, 7)",
+                        "([2, 10, 3, 9, 7, 8, 2, 1, 7, 1, 1, 7, 10, 5], 15, 5)"
+                    ]
+                },
+                "body": "        result = run_min_sessions(Solution, tasks, session_time)\n        assert_min_sessions(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_sessions, assert_min_sessions\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntasks = [1, 2, 3]\nsession_time = 3\nexpected = 2",
+    "playground_run": "result = run_min_sessions(Solution, tasks, session_time)\nresult",
+    "playground_assert": "assert_min_sessions(result, expected)"
+}

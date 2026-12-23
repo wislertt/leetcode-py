@@ -290,6 +290,14 @@ UNSCRAPABLE_HANDLED = [
     (1940, "longest-common-subsequence-between-sorted-arrays"),
     (1950, "maximum-of-minimum-values-in-all-subarrays"),
     (1956, "minimum-time-for-k-virus-variants-to-spread"),
+    (1973, "count-nodes-equal-to-sum-of-descendants"),
+    (1983, "widest-pair-of-indices-with-equal-range-sum"),
+    (1989, "maximum-number-of-people-that-can-be-caught-in-tag"),
+    (1999, "smallest-greater-multiple-made-of-two-digits"),
+    (2005, "subtree-removal-game-with-fibonacci-tree"),
+    (2015, "average-height-of-buildings-in-each-segment"),
+    (2031, "count-subarrays-with-more-ones-than-zeros"),
+    (2036, "maximum-alternating-subarray-sum"),
 ]
 
 # Todo queue in discovery order. Move a tuple into UNSCRAPABLE_HANDLED once the
@@ -477,6 +485,16 @@ NON_PYTHON_PROBLEMS = [
     (1939, "users-that-actively-request-confirmation-messages"),
     (1949, "strong-friendship"),
     (1951, "all-the-pairs-with-the-maximum-number-of-common-followers"),
+    (1965, "employees-with-missing-information"),
+    (1972, "first-and-last-call-on-the-same-day"),
+    (1978, "employees-whose-manager-left-the-company"),
+    (1988, "find-cutoff-score-for-each-school"),
+    (1990, "count-the-number-of-experiments"),
+    (2004, "the-number-of-seniors-and-juniors-to-join-the-company"),
+    (2010, "the-number-of-seniors-and-juniors-to-join-the-company-ii"),
+    (2020, "number-of-accounts-that-did-not-stream"),
+    (2026, "low-quality-problems"),
+    (2041, "accepted-candidates-from-the-interviews"),
 ]
 
 

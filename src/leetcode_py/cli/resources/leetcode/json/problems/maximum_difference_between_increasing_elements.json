@@ -1,0 +1,112 @@
+{
+    "problem_name": "maximum_difference_between_increasing_elements",
+    "solution_class_name": "Solution",
+    "problem_number": "2016",
+    "problem_title": "Maximum Difference Between Increasing Elements",
+    "difficulty": "Easy",
+    "topics": "Array",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a **0-indexed** integer array `nums` of size `n`, find the **maximum difference** between `nums[i]` and `nums[j]` (i.e., `nums[j] - nums[i]`), such that `0 <= i < j < n` and `nums[i] < nums[j]`.\n\nReturn *the **maximum difference***. If no such `i` and `j` exists, return `-1`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [7,1,5,4]\nOutput: 4\nExplanation: The maximum difference occurs with i = 1 and j = 2, nums[j] - nums[i] = 5 - 1 = 4.\nNote that with i = 1 and j = 0, the difference nums[j] - nums[i] = 7 - 1 = 6, but i > j, so it is not valid.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [9,4,3,2]\nOutput: -1\nExplanation: There is no i and j such that i < j and nums[i] < nums[j].\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,5,2,10]\nOutput: 9\nExplanation: The maximum difference occurs with i = 0 and j = 3, nums[j] - nums[i] = 10 - 1 = 9.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == nums.length`\n- `2 <= n <= 1000`\n- `1 <= nums[i] <= 10^9`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "maximum_difference",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.maximum_difference(nums)",
+    "helpers_assert_name": "maximum_difference",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_maximum_difference, run_maximum_difference\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumDifferenceBetweenIncreasingElements",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "maximum_difference",
+                "signature": "(self, nums: list[int]) -> int",
+                "body": "        # TODO: Implement maximum_difference\n        return -1"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_maximum_difference",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([7, 1, 5, 4], 4)",
+                        "([9, 4, 3, 2], -1)",
+                        "([1, 5, 2, 10], 9)",
+                        "([1, 2], 1)",
+                        "([2, 1], -1)",
+                        "([5, 5], -1)",
+                        "([3, 3, 3, 3], -1)",
+                        "([1, 1000000000], 999999999)",
+                        "([1000000000, 1], -1)",
+                        "([1, 2, 3, 4, 5], 4)",
+                        "([2, 10, 1, 3], 8)",
+                        "([8, 9, 1, 7], 6)",
+                        "([4, 3, 2, 1, 2], 1)",
+                        "([10, 1, 2, 1, 9, 3], 8)",
+                        "([999, 1, 1000, 2], 999)",
+                        "([71, 33, 88, 91, 11, 38, 17, 10, 63], 58)",
+                        "([13, 39, 18, 20, 42, 27, 45, 27, 31], 32)",
+                        "([64, 58, 91, 41], 33)",
+                        "([94, 81, 72], -1)",
+                        "([35, 78, 99, 85, 5], 64)"
+                    ]
+                },
+                "body": "        result = run_maximum_difference(Solution, nums)\n        assert_maximum_difference(result, expected)"
+            },
+            {
+                "name": "test_maximum_difference_near_limits",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1, 1001)), 999)",
+                        "(list(range(1000, 0, -1)), -1)",
+                        "([1] * 999 + [1000000000], 999999999)"
+                    ]
+                },
+                "body": "        result = run_maximum_difference(Solution, nums)\n        assert_maximum_difference(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_maximum_difference, assert_maximum_difference\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [7, 1, 5, 4]\nexpected = 4",
+    "playground_run": "result = run_maximum_difference(Solution, nums)\nresult",
+    "playground_assert": "assert_maximum_difference(result, expected)"
+}

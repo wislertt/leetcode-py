@@ -1,0 +1,118 @@
+{
+    "problem_name": "stone_game_ix",
+    "solution_class_name": "Solution",
+    "problem_number": "2029",
+    "problem_title": "Stone Game IX",
+    "difficulty": "Medium",
+    "topics": "Array, Math, Greedy, Minimax, Counting, Game Theory, Nim Game, Zero-Sum Game",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Alice and Bob continue their games with stones. There is a row of n stones, and each stone has an associated value. You are given an integer array `stones`, where `stones[i]` is the **value** of the `i`<sup>th</sup> stone.\n\nAlice and Bob take turns, with **Alice** starting first. On each turn, the player may remove any stone from `stones`. The player who removes a stone **loses** if the **sum** of the values of **all removed stones** is divisible by `3`. Bob will win automatically if there are no remaining stones (even if it is Alice's turn).\n\nAssuming both players play **optimally**, return `true` *if Alice wins and* `false` *if Bob wins*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: stones = [2,1]\nOutput: true\nExplanation: The game will be played as follows:\n- Turn 1: Alice can remove either stone.\n- Turn 2: Bob removes the remaining stone.\nThe sum of the removed stones is 1 + 2 = 3 and is divisible by 3. Therefore, Bob loses and Alice wins the game.\n```"
+            },
+            {
+                "content": "```\nInput: stones = [2]\nOutput: false\nExplanation: Alice will remove the only stone, and the sum of the values on the removed stones is 2.\nSince all the stones are removed and the sum of values is not divisible by 3, Bob wins the game.\n```"
+            },
+            {
+                "content": "```\nInput: stones = [5,1,2,4,3]\nOutput: false\nExplanation: Bob will always win. One possible way for Bob to win is shown below:\n- Turn 1: Alice can remove the second stone with value 1. Sum of removed stones = 1.\n- Turn 2: Bob removes the fifth stone with value 3. Sum of removed stones = 1 + 3 = 4.\n- Turn 3: Alices removes the fourth stone with value 4. Sum of removed stones = 1 + 3 + 4 = 8.\n- Turn 4: Bob removes the third stone with value 2. Sum of removed stones = 1 + 3 + 4 + 2 = 10.\n- Turn 5: Alice removes the first stone with value 5. Sum of removed stones = 1 + 3 + 4 + 2 + 5 = 15.\nAlice loses the game because the sum of the removed stones (15) is divisible by 3. Bob wins the game.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= stones.length <= 10^5`\n- `1 <= stones[i] <= 10^4`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "stone_game_ix",
+    "helpers_run_signature": "(solution_class: type, stones: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.stone_game_ix(stones)",
+    "helpers_assert_name": "stone_game_ix",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_stone_game_ix, run_stone_game_ix\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "StoneGameIX",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "stone_game_ix",
+                "signature": "(self, stones: list[int]) -> bool",
+                "body": "        # TODO: Implement stone_game_ix\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_stone_game_ix",
+                "signature": "(self, stones: list[int], expected: bool)",
+                "parametrize": "stones, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 1], True)",
+                        "([2], False)",
+                        "([5, 1, 2, 4, 3], False)",
+                        "([1], False)",
+                        "([3], False)",
+                        "([1, 1], False)",
+                        "([2, 2], False)",
+                        "([1, 1, 1], False)",
+                        "([3, 3, 3], False)",
+                        "([1, 1, 1, 3], True)",
+                        "([2, 2, 2, 2, 3], True)",
+                        "([1, 1, 1, 1, 2, 3], True)",
+                        "([1, 1, 1, 2, 3], False)",
+                        "([1, 2, 3, 3], True)",
+                        "([10000, 9998], True)",
+                        "([10000, 10000, 10000, 10000, 9999], True)",
+                        "([7, 7, 7, 7, 8, 8, 9], False)",
+                        "([20, 3, 20, 17, 2, 12, 15, 17, 4], True)",
+                        "([16, 30, 6, 24, 6, 23, 28, 14, 17, 25], True)",
+                        "([10, 11, 30, 24, 17], True)",
+                        "([26, 15, 13, 27, 16, 18, 8, 9, 21], False)",
+                        "([17, 30, 4], False)",
+                        "([6, 7, 2, 19, 8, 1, 27, 19, 4, 23], True)",
+                        "([10, 9, 18, 22, 28, 29, 25, 25, 19], True)"
+                    ]
+                },
+                "body": "        result = run_stone_game_ix(Solution, stones)\n        assert_stone_game_ix(result, expected)"
+            },
+            {
+                "name": "test_stone_game_ix_near_limits",
+                "signature": "(self, stones: list[int], expected: bool)",
+                "parametrize": "stones, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([10000] * 100000, False)",
+                        "([9999] * 100000, False)",
+                        "([10000, 9998] * 50000, True)",
+                        "([10000] * 99996 + [9998] + [9999] * 3, True)",
+                        "([10000] * 50001 + [9998] * 49999, True)"
+                    ]
+                },
+                "body": "        result = run_stone_game_ix(Solution, stones)\n        assert_stone_game_ix(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_stone_game_ix, assert_stone_game_ix\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nstones = [2, 1]\nexpected = True",
+    "playground_run": "result = run_stone_game_ix(Solution, stones)\nresult",
+    "playground_assert": "assert_stone_game_ix(result, expected)"
+}

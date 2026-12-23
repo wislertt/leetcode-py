@@ -1,0 +1,93 @@
+{
+    "problem_name": "minimum_non_zero_product_of_the_array_elements",
+    "solution_class_name": "Solution",
+    "problem_number": "1969",
+    "problem_title": "Minimum Non-Zero Product of the Array Elements",
+    "difficulty": "Medium",
+    "topics": "Math, Greedy, Recursion",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a positive integer `p`. Consider an array `nums` (**1-indexed**) that consists of the integers in the **inclusive** range <code>[1, 2<sup>p</sup> - 1]</code> in their binary representations. You are allowed to do the following operation **any** number of times:\n\n- Choose two elements `x` and `y` from `nums`.\n- Choose a bit in `x` and swap it with its corresponding bit in `y`. Corresponding bit refers to the bit that is in the **same position** in the other integer.\n\nFor example, if <code>x = 11<u>0</u>1</code> and <code>y = 00<u>1</u>1</code>, after swapping the 2<sup>nd</sup> bit from the right, we have <code>x = 11<u>1</u>1</code> and <code>y = 00<u>0</u>1</code>.\n\nFind the **minimum non-zero** product of `nums` after performing the above operation **any** number of times. Return *this product* ***modulo*** <code>10<sup>9</sup> + 7</code>.\n\n**Note:** The answer should be the minimum product **before** the modulo operation is done.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: p = 1\nOutput: 1\nExplanation: nums = [1].\nThere is only one element, so the product equals that element.\n```"
+            },
+            {
+                "content": "```\nInput: p = 2\nOutput: 6\nExplanation: nums = [01, 10, 11].\nAny swap would either make the product 0 or stay the same.\nThus, the array product of 1 * 2 * 3 = 6 is already minimized.\n```"
+            },
+            {
+                "content": "```\nInput: p = 3\nOutput: 1512\nExplanation: nums = [001, 010, 011, 100, 101, 110, 111]\n- In the first operation we can swap the leftmost bit of the second and fifth elements.\n    - The resulting array is [001, 110, 011, 100, 001, 110, 111].\n- In the second operation we can swap the middle bit of the third and fourth elements.\n    - The resulting array is [001, 110, 001, 110, 001, 110, 111].\nThe array product is 1 * 6 * 1 * 6 * 1 * 6 * 7 = 1512, which is the minimum possible product.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= p <= 60`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_non_zero_product",
+    "helpers_run_signature": "(solution_class: type, p: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_non_zero_product(p)",
+    "helpers_assert_name": "min_non_zero_product",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_non_zero_product, run_min_non_zero_product\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumNonZeroProductOfTheArrayElements",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_non_zero_product",
+                "signature": "(self, p: int) -> int",
+                "body": "        # TODO: Implement min_non_zero_product\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_non_zero_product",
+                "signature": "(self, p: int, expected: int)",
+                "parametrize": "p, expected",
+                "test_cases": {
+                    "list": [
+                        "(1, 1)",
+                        "(2, 6)",
+                        "(3, 1512)",
+                        "(4, 581202553)",
+                        "(5, 202795991)",
+                        "(6, 57405498)",
+                        "(10, 586669277)",
+                        "(16, 539112180)",
+                        "(29, 26450314)",
+                        "(30, 945196305)",
+                        "(31, 138191773)",
+                        "(35, 112322054)",
+                        "(45, 865308368)",
+                        "(59, 926891661)",
+                        "(60, 813987236)"
+                    ]
+                },
+                "body": "        result = run_min_non_zero_product(Solution, p)\n        assert_min_non_zero_product(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_non_zero_product, assert_min_non_zero_product\nfrom solution import Solution",
+    "playground_setup": "# Example test case\np = 3\nexpected = 1512",
+    "playground_run": "result = run_min_non_zero_product(Solution, p)\nresult",
+    "playground_assert": "assert_min_non_zero_product(result, expected)"
+}

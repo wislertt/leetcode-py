@@ -1,0 +1,107 @@
+{
+    "problem_name": "two_out_of_three",
+    "solution_class_name": "Solution",
+    "problem_number": "2032",
+    "problem_title": "Two Out of Three",
+    "difficulty": "Easy",
+    "topics": "Array, Hash Table, Bit Manipulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given three integer arrays `nums1`, `nums2`, and `nums3`, return *a **distinct** array containing all the values that are present in **at least two** out of the three arrays*. You may return the values in **any** order.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums1 = [1,1,3,2], nums2 = [2,3], nums3 = [3]\nOutput: [3,2]\nExplanation: The values that are present in at least two arrays are:\n- 3, in all three arrays.\n- 2, in nums1 and nums2.\n```"
+            },
+            {
+                "content": "```\nInput: nums1 = [3,1], nums2 = [2,3], nums3 = [1,2]\nOutput: [2,3,1]\nExplanation: The values that are present in at least two arrays are:\n- 2, in nums2 and nums3.\n- 3, in nums1 and nums2.\n- 1, in nums1 and nums3.\n```"
+            },
+            {
+                "content": "```\nInput: nums1 = [1,2,2], nums2 = [4,3,3], nums3 = [5]\nOutput: []\nExplanation: No value is present in at least two arrays.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= nums1.length, nums2.length, nums3.length <= 100`\n- `1 <= nums1[i], nums2[j], nums3[k] <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "two_out_of_three",
+    "helpers_run_signature": "(solution_class: type, nums1: list[int], nums2: list[int], nums3: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.two_out_of_three(nums1, nums2, nums3)",
+    "helpers_assert_name": "two_out_of_three",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert sorted(result) == sorted(expected)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_two_out_of_three, run_two_out_of_three\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "TwoOutOfThree",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "two_out_of_three",
+                "signature": "(self, nums1: list[int], nums2: list[int], nums3: list[int]) -> list[int]",
+                "body": "        # TODO: Implement two_out_of_three\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_two_out_of_three",
+                "signature": "(self, nums1: list[int], nums2: list[int], nums3: list[int], expected: list[int])",
+                "parametrize": "nums1, nums2, nums3, expected",
+                "body": "        result = run_two_out_of_three(Solution, nums1, nums2, nums3)\n        assert_two_out_of_three(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([1, 1, 3, 2], [2, 3], [3], [3, 2])",
+                        "([3, 1], [2, 3], [1, 2], [2, 3, 1])",
+                        "([1, 2, 2], [4, 3, 3], [5], [])",
+                        "([1], [1], [1], [1])",
+                        "([1], [2], [3], [])",
+                        "([1], [1], [2], [1])",
+                        "([1], [2], [1], [1])",
+                        "([2], [1], [1], [1])",
+                        "([100], [100], [1], [100])",
+                        "([5, 5, 5], [6], [7], [])",
+                        "([1, 2, 3], [4, 5, 6], [1, 4, 7], [1, 4])",
+                        "([10], [2, 8, 4, 3, 3, 10, 10, 6], [4], [4, 10])",
+                        "([3, 3, 5, 4, 7, 5, 10, 4], [10, 3], [4, 2, 6, 6, 8], [3, 4, 10])",
+                        "([6, 4, 10], [3, 1, 9, 3, 6, 5, 1], [1, 10, 9, 9, 10, 1, 1], [1, 6, 9, 10])",
+                        "([2, 1, 4], [10, 3, 1, 4], [3, 3, 9, 6], [1, 3, 4])",
+                        "([8, 2, 9, 9, 9, 3, 4, 3], [5, 1, 10, 3, 1, 10, 6, 10], [9, 5, 3, 2], [2, 3, 5, 9])"
+                    ]
+                }
+            },
+            {
+                "name": "test_two_out_of_three_near_limits",
+                "signature": "(self, nums1: list[int], nums2: list[int], nums3: list[int], expected: list[int])",
+                "parametrize": "nums1, nums2, nums3, expected",
+                "body": "        result = run_two_out_of_three(Solution, nums1, nums2, nums3)\n        assert_two_out_of_three(result, expected)",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1, 101)), list(range(1, 101)), [1] * 100, list(range(1, 101)))",
+                        "([1] * 100, [2] * 100, [3] * 100, [])"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_two_out_of_three, assert_two_out_of_three\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums1 = [1, 1, 3, 2]\nnums2 = [2, 3]\nnums3 = [3]\nexpected = [3, 2]",
+    "playground_run": "result = run_two_out_of_three(Solution, nums1, nums2, nums3)\nresult",
+    "playground_assert": "assert_two_out_of_three(result, expected)"
+}

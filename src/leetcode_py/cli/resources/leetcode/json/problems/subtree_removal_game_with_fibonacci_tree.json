@@ -1,0 +1,96 @@
+{
+    "problem_name": "subtree_removal_game_with_fibonacci_tree",
+    "solution_class_name": "Solution",
+    "problem_number": "2005",
+    "problem_title": "Subtree Removal Game with Fibonacci Tree",
+    "difficulty": "Hard",
+    "topics": "Math, Dynamic Programming, Tree, Binary Tree, Game Theory, Sprague–Grundy Theorem",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A **Fibonacci** tree is a binary tree created using the order function `order(n)`:\n\n- `order(0)` is the empty tree.\n- `order(1)` is a binary tree with only **one node**.\n- `order(n)` is a binary tree that consists of a root node with the left subtree as `order(n - 2)` and the right subtree as `order(n - 1)`.\n\nAlice and Bob are playing a game with a **Fibonacci** tree with Alice starting first. On each turn, a player selects a node and removes that node **and** its subtree. The player that is forced to delete `root` loses.\n\nGiven the integer `n`, return `true` if Alice wins the game or `false` if Bob wins, assuming both players play optimally.\n\nA subtree of a binary tree `tree` is a tree that consists of a node in `tree` and all of this node's descendants. The tree `tree` could also be considered as a subtree of itself.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/2000-2099/2005.Subtree%20Removal%20Game%20with%20Fibonacci%20Tree/images/image-20210914173520-3.png)\n\n```\nInput: n = 3\nOutput: true\nExplanation:\nAlice takes the node 1 in the right subtree.\nBob takes either the 1 in the left subtree or the 2 in the right subtree.\nAlice takes whichever node Bob doesn't take.\nBob is forced to take the root node 3, so Bob will lose.\nReturn true because Alice wins.\n```"
+            },
+            {
+                "content": "![Example 2](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/2000-2099/2005.Subtree%20Removal%20Game%20with%20Fibonacci%20Tree/images/image-20210914173634-4.png)\n\n```\nInput: n = 1\nOutput: false\nExplanation:\nAlice is forced to take the root node 1, so Alice will lose.\nReturn false because Alice loses.\n```"
+            },
+            {
+                "content": "![Example 3](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/2000-2099/2005.Subtree%20Removal%20Game%20with%20Fibonacci%20Tree/images/image-20210914173425-1.png)\n\n```\nInput: n = 2\nOutput: true\nExplanation:\nAlice takes the node 1.\nBob is forced to take the root node 2, so Bob will lose.\nReturn true because Alice wins.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "find_game_winner",
+    "helpers_run_signature": "(solution_class: type, n: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.find_game_winner(n)",
+    "helpers_assert_name": "find_game_winner",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_find_game_winner, run_find_game_winner\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SubtreeRemovalGameWithFibonacciTree",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "find_game_winner",
+                "signature": "(self, n: int) -> bool",
+                "body": "        # TODO: Implement find_game_winner\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_find_game_winner",
+                "signature": "(self, n: int, expected: bool)",
+                "parametrize": "n, expected",
+                "test_cases": {
+                    "list": [
+                        "(3, True)",
+                        "(1, False)",
+                        "(2, True)",
+                        "(4, True)",
+                        "(5, True)",
+                        "(6, True)",
+                        "(7, False)",
+                        "(8, True)",
+                        "(12, True)",
+                        "(13, False)",
+                        "(14, True)",
+                        "(19, False)",
+                        "(25, False)",
+                        "(31, False)",
+                        "(50, True)",
+                        "(97, False)",
+                        "(99, True)",
+                        "(100, True)"
+                    ]
+                },
+                "body": "        result = run_find_game_winner(Solution, n)\n        assert_find_game_winner(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_find_game_winner, assert_find_game_winner\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 3\nexpected = True",
+    "playground_run": "result = run_find_game_winner(Solution, n)\nresult",
+    "playground_assert": "assert_find_game_winner(result, expected)"
+}
