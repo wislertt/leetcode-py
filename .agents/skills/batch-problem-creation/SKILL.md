@@ -81,7 +81,7 @@ Go on to step 3 when `status` shows nothing running and nothing waiting, and you
 
 Run every gate, in this order.
 
-To give up on a problem after 3.2 has staged it, unstage its folder, JSON file and docs page with `git restore --staged` before `batch.py skip {N}`, which leaves staged files in place. Then take its name out of `tags.json5` and run the gates again from 3.2.
+To give up on a problem after 3.2 has staged it, run `batch.py skip {N}`: it refuses and prints the `git restore --staged` command that unstages its files. Run that command, then the skip again. Then take its name out of `tags.json5` and run the gates again from 3.2.
 
 ### 3.1 Tags
 

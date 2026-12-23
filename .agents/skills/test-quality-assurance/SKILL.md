@@ -110,7 +110,7 @@ uv run python -m leetcode_py.tools.check_test_cases --threshold=12
 **Expected**: Tests may fail if solution is incomplete (returns 0 or placeholder)
 **Action**: This is normal - focus on ty passing, not test results
 **Exception**: if the solution is already implemented (batch flow), failures are real
-defects — fix the JSON test cases or the solution, then re-run the 3 steps
+defects: fix the JSON test cases or the solution, then re-run the 3 steps
 
 ### Issue: pre-commit flags solution.py (B905 / E741 / RUF012 / N806 / ty list invariance)
 

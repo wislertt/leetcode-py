@@ -168,7 +168,7 @@ def test_the_check_names_the_problem_and_the_field(
         "_readme_examples": {"list": [{"content": "ok"}, {"content": "<p>bad"}]},
         "readme_constraints": "ok",
     }
-    (tmp_path / "two_sum.json").write_text(json.dumps(data))
+    (tmp_path / "two_sum.json").write_text(json.dumps(data), encoding="utf-8")
     monkeypatch.setattr(check_descriptions, "PROBLEMS_DIR", tmp_path)
 
     with pytest.raises(SystemExit) as exit_info:

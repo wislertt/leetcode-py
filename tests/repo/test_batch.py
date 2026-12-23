@@ -5,6 +5,7 @@ import os
 import runpy
 import shutil
 import subprocess
+import sys
 from collections.abc import Callable
 from multiprocessing.synchronize import Barrier
 from pathlib import Path
@@ -183,6 +184,21 @@ def test_a_list_has_no_carriage_return_on_windows(
         windows_stdout.flush()
 
     assert printed.getvalue() == b"7 none new waiting problem-7\n"
+
+
+def test_a_prompt_and_the_facts_keep_their_characters_when_the_pipe_is_cp1252(run: Run) -> None:
+    _start(run)
+    _finish(run, _spawn(run, 7), "FAIL", facts="1 ≤ n → wrong")
+    token = _spawn(run, 7)
+
+    for command in (["start", token], ["facts"]):
+        printed = subprocess.run(
+            [sys.executable, batch.__file__, *command],
+            env={**os.environ, "PYTHONIOENCODING": "cp1252"},
+            stdout=subprocess.PIPE,
+            check=True,
+        ).stdout.decode("utf-8")
+        assert "1 ≤ n → wrong" in printed
 
 
 def test_a_passed_problem_leaves_the_queue(run: Run) -> None:
@@ -433,6 +449,31 @@ def test_a_skip_removes_only_what_the_batch_made_for_that_problem(run: Run) -> N
         "problem_99",
         "problem_99.json",
     }
+
+
+def test_a_skip_refuses_staged_files_until_they_are_unstaged(run: Run) -> None:
+    older = _write_page(1).name
+    _commit_all()
+    _start(run)
+    token = _spawn(run, 7)
+    _write(7)
+    _write_page(7)
+    _finish(run, token, "PASS")
+    run("stage")
+    staged = _staged()
+
+    with pytest.raises(SystemExit) as refused:
+        run("skip", 7)
+
+    assert _states(run) == {7: "done"}
+    assert _staged() == staged
+    assert _files() == {older, "problem_7", "problem_7.json", "problem-7.mdx"}
+    unstage = str(refused.value).split("`")[1]
+    assert unstage.startswith("git restore --staged -- ")
+    subprocess.run(unstage.split(), check=True)
+    run("skip", 7)
+    assert _states(run) == {7: "skipped"}
+    assert _files() == {older}
 
 
 @pytest.mark.parametrize("spawned", [True, False])
@@ -1114,7 +1155,6 @@ def test_a_regenerate_that_stops_puts_every_file_back(
 
     def interrupted(*args: object, **kwargs: object) -> None:
         real(*args, **kwargs)
-        # the generator copies its template with copytree too
         if failing == "generate_problem" or args[1] == two_sum:
             raise KeyboardInterrupt
 

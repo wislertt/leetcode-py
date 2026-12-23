@@ -255,23 +255,33 @@ def _refuse_running(problems: list[Problem], attempts: dict[int, list[Attempt]])
 
 
 def _made_by_batch(chosen: list[Problem], attempts: dict[int, list[Attempt]]) -> list[Path]:
-    """Return the files to remove for these problems, a JSON file last because it has the name."""
+    """Return the files to remove for these problems."""
+    paths = _paths_of_batch(chosen, attempts)
+    return [path for path in paths if path.exists() and not _is_tracked(path)]
+
+
+def _paths_of_batch(chosen: list[Problem], attempts: dict[int, list[Attempt]]) -> list[Path]:
+    """Return where the batch writes these problems, a JSON file last because it has the name."""
     kept = {name for tries in attempts.values() for tried in tries for name in tried.existed}
     others = attempts.keys() - {problem.number for problem in chosen}
     kept |= {tried.name for number in others for tried in attempts[number]}
     by_number = _names_by_number()
     paths: list[Path] = []
     for problem in chosen:
-        # with no attempt, whatever is there predates the batch
         names = _names_of(problem, by_number) - kept if attempts[problem.number] else set()
         for name in sorted(names):
             folders = [_backup_of(name), FOLDERS / name]
             paths += [_page_of(name), *folders, PROBLEMS / f"{name}.json"]
-    return [path for path in paths if path.exists() and not _is_tracked(path)]
+    return paths
 
 
 def _is_tracked(path: Path) -> bool:
     return bool(_git("--icase-pathspecs", "ls-files", "--", path.as_posix()))
+
+
+def _is_newly_staged(path: Path) -> bool:
+    added = ("diff", "--cached", "--name-only", "--no-renames", "--diff-filter=A")
+    return bool(_git("--icase-pathspecs", *added, "--", path.as_posix()))
 
 
 def _remove(paths: list[Path]) -> None:
@@ -485,7 +495,6 @@ def finish(token: str, result: str) -> None:
         _check_report(attempt, result)
     names = _names_of(problem, _names_by_number())
     if result == "PASS":
-        # a problem the repo already had passes under its own name
         candidates = sorted(names - set(attempt.existed) or names)
         if len(candidates) != 1:
             found = ", ".join(candidates) or "nothing"
@@ -541,6 +550,12 @@ def skip(number: int) -> None:
         sys.exit(f"#{number} is not in the manifest")
     problem = problems[number]
     _refuse_running([problem], attempts)
+    paths = _paths_of_batch([problem], attempts)
+    if staged := " ".join(path.as_posix() for path in paths if _is_newly_staged(path)):
+        sys.exit(
+            f"#{number} has staged files, so nothing was removed: "
+            f"run `git restore --staged -- {staged}`, then `skip {number}` again"
+        )
     _restore_kept([problem], attempts)
     _remove(_made_by_batch([problem], attempts))
     if not problem.skipped:
@@ -561,7 +576,6 @@ def abandon(confirmed: bool) -> None:
     _restore_kept(list(problems.values()), attempts)
     _refuse_lost_solutions(list(problems.values()), attempts)
     _remove(paths)
-    # without its manifest, a half-removed state cannot make a passed problem look unfinished
     MANIFEST.unlink(missing_ok=True)
     _remove([BATCH])
 
@@ -606,7 +620,6 @@ def _uncommitted(built: Path, folder: Path) -> list[str]:
         and (folder / path.name).exists()
         and not filecmp.cmp(path, folder / path.name, shallow=False)
     ]
-    # `bake nb-to-py` writes the built notebook over this one
     if (folder / "playground.py").exists() and "playground.py" not in replaced:
         replaced.append("playground.py")
     status = ("--icase-pathspecs", "status", "--porcelain", "--ignored", "--")
@@ -617,7 +630,6 @@ def _install(built: Path, folder: Path) -> None:
     """Copy the built files over the folder's, all or none, and never its solution."""
     names = [path.name for path in built.iterdir() if path.name != "solution.py"]
     uncommitted = _uncommitted(built, folder)
-    # outside BATCH, which `abandon` removes
     saved = BATCH.parent / f"{folder.name}-{time.time_ns()}"
     saved.mkdir()
     for name in {*names, *uncommitted}:
@@ -703,7 +715,6 @@ def stage() -> None:
             sys.exit(f"{defect}, so nothing was staged")
         paths += [FOLDERS / name, PROBLEMS / f"{name}.json", _page_of(name)]
     solved = len(paths) // 3
-    # a topic that gets its own catalog page is linked on the older problems' pages too
     paths += map(Path, _git("ls-files", "--modified", "--", PAGES.as_posix()).splitlines())
     found = "\n".join(path.as_posix() for path in paths if path.exists())
     if found:
@@ -757,7 +768,6 @@ def summary(tsv: bool) -> None:
     results = Counter(row.result for row in rows)
     print(f"problems passed: {states['done']}, skipped: {states['skipped']}")
     print(f"attempts failed: {results['FAIL']}, lost: {results['LOST']}")
-    # a LOST attempt ends when somebody noticed, so its end says nothing about the speed
     judged = [row for row in rows if row.result in ("PASS", "FAIL")]
     end = max((row.end or 0 for row in judged), default=0)
     hours = (end - min((row.spawned for row in rows), default=0)) / 3600
@@ -827,7 +837,7 @@ def main(argv: list[str] | None = None) -> None:
     args = _parse_args(argv)
     if isinstance(sys.stdout, io.TextIOWrapper):
         # Git Bash on Windows would read the \r of a CRLF as part of the last field
-        sys.stdout.reconfigure(newline="\n")
+        sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     os.chdir(_git("rev-parse", "--show-toplevel").strip())
     if args.command not in ("claim", "regenerate") and not BATCH.is_dir():
         sys.exit("no batch in this worktree: run `claim` first")
