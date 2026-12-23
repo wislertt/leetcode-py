@@ -284,7 +284,7 @@ L=$(bake lint 2>&1); echo "$L" | grep -cE "❌|failed"; echo "$L" | grep -cE "^F
 In `solution.py`:
 
 - Replace the stub's `# Time: O(?)` and `# Space: O(?)` above the method: they are your complexity comments.
-- In a `re` pattern, `\d` and `\w` in place of `[0-9]` and `[A-Za-z0-9_]`: SonarCloud flags the classes, and `batch.py finish` refuses them.
+- In a `re` pattern, `\d` and `\w` in place of `[0-9]` and `[A-Za-z0-9_]`: SonarCloud flags the classes. Both also match non-ASCII characters, so input not limited to ASCII needs `flags=re.ASCII`.
 - `zip(..., strict=True)` (B905), `itertools.pairwise(xs)` for successive pairs in place of `zip(xs, xs[1:])` (RUF007), and no variable named `l`, `I` or `O` (E741).
 - A constant list on the class is a tuple or a `typing.ClassVar` (RUF012): `BELOW_20: tuple[str, ...] = (...)`.
 - `del` a parameter the solution does not read, and one `extend` for consecutive `append` calls: SonarCloud flags both, and `batch.py finish` refuses them.

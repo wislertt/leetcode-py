@@ -1301,13 +1301,6 @@ def test_the_batch_and_the_catalog_count_problems_in_the_same_files() -> None:
     [
         ("def run(n: int) -> int:\n    return 0\n", "unused-function-parameter"),
         ("out: list[int] = []\nout.append(1)\nout.append(2)\n", "repeated-append"),
-        ('import re\n\nre.findall(r"[0-9]+", "a1")\n', r"solution\.py:3: write"),
-        ('import re\n\nre.sub("[^a-zA-Z0-9_]", "", "a!")\n', r"solution\.py:3: write"),
-        ('import re\n\nre.compile("[^0-9]")\n', r"solution\.py:3: write"),
-        ('import re\n\nre.split(r"[_0-9A-Za-z]+", "a")\n', r"solution\.py:3: write"),
-        ('import re\n\nre.search(r"\\\\[0-9]", "a")\n', r"solution\.py:3: write"),
-        ('import re\n\nre.match(r"\\[0-9][0-9]", "a")\n', r"solution\.py:3: write"),
-        ('import re\n\nre.fullmatch("[0-9]", "1")\n', "needs `flags=re.ASCII`"),
     ],
 )
 def test_a_pass_refuses_what_sonar_flags(run: Run, solution: str, code: str) -> None:
@@ -1325,20 +1318,10 @@ def test_a_pass_refuses_what_sonar_flags(run: Run, solution: str, code: str) -> 
     )
 
 
-@pytest.mark.parametrize(
-    "call",
-    [
-        're.findall("[0-9a-f]+", "[0-9]")',
-        're.escape("[0-9]")',
-        r're.findall(r"\[0-9]", "[0-9]")',
-        r're.findall(r"\\\[0-9]", "a")',
-        're.findall("[a-zA-Z__]", "a")',
-    ],
-)
-def test_a_pass_accepts_what_only_looks_like_a_spelled_out_class(run: Run, call: str) -> None:
+def test_a_pass_leaves_regex_classes_to_sonar_cloud(run: Run) -> None:
     _start(run)
     token = _spawn(run, 7)
-    _write(7, f"import re\n\n{call}\n")
+    _write(7, 'import re\n\nre.findall("[0-9]+", "a1")\n')
 
     assert _finish(run, token, "PASS") == f"{token} PASS\n"
 

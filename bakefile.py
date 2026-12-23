@@ -45,9 +45,22 @@ CONTRIBUTING_INTRO = """\
 Welcome a newcomer, and say which sections are for them.
 {% endeditable %}
 """
-CONTRIBUTING_SETUP = re.compile(
+CONTRIBUTING_SETUP_SECTION = re.compile(
     r"^## Setup and checks\n.*?(?=^## |^\{% hook workflow %\})", re.MULTILINE | re.DOTALL
 )
+CONTRIBUTING_SETUP = """\
+## Setup and checks
+
+- Install the `bake` CLI once, globally: `uv tool install "bakefile[locked]"` or \
+`mise use -g 'pipx:bakefile[extras=locked]'`.
+- Set up the repo: `bake setup-dev`.
+- Quick automated checks (before you commit): `bake lint`.
+- Automated checks (before you open a pull request): `bake lint --all-tiers`, then `bake test`.
+{% hook pre_pr_commands %}
+- Update tools and dependencies: `bake update`.
+- Every other command: `bake --help`.
+
+"""
 CONTRIBUTING_CHECKS = """
 - CI also runs `repo-checks`, on every pull request:
     - `test-reproducibility`, on Linux, macOS and Windows, regenerates `leetcode/` from the JSON \
@@ -110,13 +123,15 @@ def add_contributing_intro(template: ManagedFile) -> ManagedFile:
 
 
 def drop_contributing_setup(template: ManagedFile) -> ManagedFile:
-    source, found = CONTRIBUTING_SETUP.subn("", template.read_template())
-    if not found:
+    source = template.read_template()
+    found = CONTRIBUTING_SETUP_SECTION.search(source)
+    if not found or found[0] != CONTRIBUTING_SETUP:
         raise ManagedContentError(
-            f"template {template.key}: found no 'Setup and checks' section; "
-            "update drop_contributing_setup in bakefile.py"
+            f"template {template.key}: the 'Setup and checks' section is missing or changed; "
+            "carry the change to CONTRIBUTING.md's own setup, then update "
+            "CONTRIBUTING_SETUP in bakefile.py"
         )
-    return ManagedFile.from_text(source)
+    return ManagedFile.from_text(source[: found.start()] + source[found.end() :])
 
 
 class MyBakebook(

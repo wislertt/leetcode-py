@@ -53,14 +53,6 @@ CATALOG = Path("docs/site/catalog")
 COUNT_FILES = ("README.md", "docs/site/index.mdx", "docs/site/getting-started/why-leetcode-py.mdx")
 COUNT = re.compile(r"(?<=problem-count:start).*?(?=problem-count:end)", re.DOTALL)
 STUB = "# TODO: Implement"
-# An odd run of backslashes escapes the bracket; the lookaheads require all four parts of a word
-SPELLED_CLASS = re.compile(
-    r"(?<!\\)(?:\\\\)*"
-    r"\[\^?(?:0-9|(?=[^]]*a-z)(?=[^]]*A-Z)(?=[^]]*0-9)(?=[^]]*_)(?:a-z|A-Z|0-9|_){4})\]"
-)
-TAKES_PATTERN = frozenset(
-    ["compile", "search", "match", "fullmatch", "split", "findall", "finditer", "sub", "subn"]
-)
 STATUS_LINE = re.compile(r"^\W*status\W+(PASS|FAIL)\b", re.MULTILINE)
 FACTS = re.compile(r"^\W*facts\b\W*?:[ *]*(.*)", re.MULTILINE | re.DOTALL)
 EXAMPLES = re.compile(r"^\W*examples\b\W*?:[ *]*(.*)", re.MULTILINE)
@@ -277,30 +269,13 @@ def _sonar_defect(solution: Path) -> str | None:
         check=False,
     )
     if not found.returncode:
-        return _regex_defect(solution)
+        return None
     return (
         f"{found.stdout}{found.stderr}{solution.as_posix()} needs a `del` for each unused "
         "parameter and one `extend` for consecutive `append` calls. When an `append` reads what "
         "the one before it added, do not merge them: compute its value into a name between the "
         "two calls"
     )
-
-
-def _regex_defect(solution: Path) -> str | None:
-    """Refuse a spelled-out digit or word class in a `re` pattern (SonarCloud S6353)."""
-    for node in ast.walk(ast.parse(solution.read_bytes())):
-        match node:
-            case ast.Call(
-                func=ast.Attribute(value=ast.Name(id="re"), attr=function),
-                args=[ast.Constant(value=str(pattern)), *_],
-            ) if function in TAKES_PATTERN and SPELLED_CLASS.search(pattern):
-                return (
-                    f"{solution.as_posix()}:{node.lineno}: write `\\d` for `[0-9]` and `\\w` "
-                    "for `[A-Za-z0-9_]` (`\\D` and `\\W` for the negated ones). `\\d` and `\\w` "
-                    "also match non-ASCII characters, so input not limited to ASCII needs "
-                    "`flags=re.ASCII`"
-                )
-    return None
 
 
 def _refuse_running(problems: list[Problem], attempts: dict[int, list[Attempt]]) -> None:
