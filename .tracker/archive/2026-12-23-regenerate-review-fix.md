@@ -1,3 +1,0 @@
-- **Automated checks**: `batch_format_and_check` in `src/leetcode_py/tools/generator.py` ignores ruff's exit codes, so `bake p-gen` and `lcpy gen` can still report success for Python that does not parse. `batch.py regenerate` now checks this itself.
-- **Navigation**: `bake nb-to-py` overwrites `playground.py` from `playground.ipynb`, so `batch.py regenerate` copies an uncommitted `playground.py` too, though it writes only the notebook.
-- **Read**: `CODING_STANDARDS.md`, `docs/agents/debrief.md`, `docs/agents/steering.md`

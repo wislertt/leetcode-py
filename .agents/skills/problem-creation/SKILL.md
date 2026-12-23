@@ -59,7 +59,7 @@ Required fields for `src/leetcode_py/cli/resources/leetcode/json/problems/{probl
 
 **Every `test_cases` entry is one complete Python tuple literal.** The generator parses it with `ast.literal_eval`, and splits an entry without its own parentheses (`'(H)', 'H'`) into loose values. pytest then stops with `the number of names (2) must be equal to the number of values (3)`.
 
-**Every generated test line fits in 100 characters.** The generator puts each case on its own line, with 16 spaces, quotes and a comma around it, so keep an entry under about 80 characters and assert that in the script that writes the JSON. When a case does not fit, use a shorter one that covers the same thing: `(1000000001, 'One Billion One')` covers the billions. Dropping the spaces after commas can fit a borderline case, but keep the spaces inside string literals, or the expected value changes.
+**Every string with spaces in a case is at most 75 characters.** Assert that in the script that writes the JSON. The case itself can be longer, because `ruff format` wraps it between its elements, but it never splits a string, and a generated line over 100 characters with a space in the overflow fails the lint (E501). Keep every official example whole: write a longer string as adjacent literals, `('One Billion Two Hundred ' 'Thirty Four Million', 1)`. For your own cases, choose a shorter one that covers the same thing: `(1000000001, 'One Billion One')` covers the billions.
 
 **The list has at least 12 cases.** The generator does not warn about fewer, so assert `len(test_cases) >= 12` in the script. To reach 12, generate small random inputs and run the reference over them.
 

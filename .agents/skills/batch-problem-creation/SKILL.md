@@ -43,7 +43,7 @@ When `batch.py status --list` shows an `unscrapable` source, read [`web-flow.md`
 
 ### Spawn
 
-Keep 8 subagents running, or the number the user gives, or as many as your tool allows, if fewer. On every turn, count the ones still running, from your tool's own list when it has one, and spawn the whole deficit at once. Reports arrive late and in clumps, so one spawn per report lets the count sink.
+Keep 8 subagents running, or the number the user gives, or as many as your tool allows, if fewer. Start each one so that its report reaches you while the others still run (in the background, when your tool has that), and refill its slot on that report, not when the group has ended. On every turn, count the ones still running, from your tool's own list when it has one, and spawn the whole deficit at once: reports arrive late and in clumps, so one spawn per report lets the count sink.
 
 Take each number from the `waiting` lines of `batch.py status`, run in the same turn, and never from memory or by counting up (the manifest has gaps). A number that failed is a retry, so read "On each report" before you spawn it.
 
