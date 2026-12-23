@@ -1,0 +1,104 @@
+{
+    "problem_name": "calculate_digit_sum_of_a_string",
+    "solution_class_name": "Solution",
+    "problem_number": "2243",
+    "problem_title": "Calculate Digit Sum of a String",
+    "difficulty": "Easy",
+    "topics": "String, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a string `s` consisting of digits and an integer `k`.\n\nA **round** can be completed if the length of `s` is greater than `k`. In one round, do the following:\n\n1. **Divide** `s` into **consecutive groups** of size `k` such that the first `k` characters are in the first group, the next `k` characters are in the second group, and so on. **Note** that the size of the last group can be smaller than `k`.\n2. **Replace** each group of `s` with a string representing the sum of all its digits. For example, `\"346\"` is replaced with `\"13\"` because `3 + 4 + 6 = 13`.\n3. **Merge** consecutive groups together to form a new string. If the length of the string is greater than `k`, repeat from step `1`.\n\nReturn `s` *after all rounds have been completed*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"11111222223\", k = 3\nOutput: \"135\"\nExplanation:\n- For the first round, we divide s into groups of size 3: \"111\", \"112\", \"222\", and \"23\".\n  Then we calculate the digit sum of each group: 1 + 1 + 1 = 3, 1 + 1 + 2 = 4, 2 + 2 + 2 = 6, and 2 + 3 = 5.\n  So, s becomes \"3\" + \"4\" + \"6\" + \"5\" = \"3465\" after the first round.\n- For the second round, we divide s into \"346\" and \"5\".\n  Then we calculate the digit sum of each group: 3 + 4 + 6 = 13, 5 = 5.\n  So, s becomes \"13\" + \"5\" = \"135\" after second round.\nNow, s.length <= k, so we return \"135\" as the answer.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"00000000\", k = 3\nOutput: \"000\"\nExplanation:\nWe divide s into \"000\", \"000\", and \"00\".\nThen we calculate the digit sum of each group: 0 + 0 + 0 = 0, 0 + 0 + 0 = 0, and 0 + 0 = 0.\ns becomes \"0\" + \"0\" + \"0\" = \"000\", whose length is equal to k, so we return \"000\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 100`\n- `2 <= k <= 100`\n- `s` consists of digits only.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "digit_sum",
+    "helpers_run_signature": "(solution_class: type, s: str, k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.digit_sum(s, k)",
+    "helpers_assert_name": "digit_sum",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_digit_sum, run_digit_sum\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CalculateDigitSumOfAString",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "digit_sum",
+                "signature": "(self, s: str, k: int) -> str",
+                "body": "        # TODO: Implement digit_sum\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_digit_sum",
+                "signature": "(self, s: str, k: int, expected: str)",
+                "parametrize": "s, k, expected",
+                "test_cases": {
+                    "list": [
+                        "('11111222223', 3, '135')",
+                        "('00000000', 3, '000')",
+                        "('1', 2, '1')",
+                        "('99', 2, '99')",
+                        "('999', 2, '99')",
+                        "('123', 3, '123')",
+                        "('1234', 3, '64')",
+                        "('9999999999', 2, '99')",
+                        "('1234567890', 4, '99')",
+                        "('7066662', 5, '258')",
+                        "('241154738888', 2, '14')",
+                        "('99212966161333941361', 6, '157')",
+                        "('187423535176387944364008788152070', 6, '2414')"
+                    ]
+                },
+                "body": "        result = run_digit_sum(Solution, s, k)\n        assert_digit_sum(result, expected)"
+            },
+            {
+                "name": "test_digit_sum_near_limits",
+                "test_decorator": "",
+                "signature": "(self, s: str, k: int, expected: str)",
+                "parametrize": "s, k, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('9' * 100, 2, '99', id=\"all-nines-k2\")",
+                        "pytest.param('9' * 100, 99, '8919', id=\"all-nines-k99\")",
+                        "pytest.param('7' * 100, 100, '7' * 100, id=\"length-equals-k\")",
+                        "pytest.param('0' * 100, 2, '00', id=\"all-zeros-k2\")",
+                        "pytest.param('1234567890' * 10, 3, '108', id=\"repeated-digits-k3\")"
+                    ]
+                },
+                "body": "        result = run_digit_sum(Solution, s, k)\n        assert_digit_sum(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_digit_sum, assert_digit_sum\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = '11111222223'\nk = 3\nexpected = '135'",
+    "playground_run": "result = run_digit_sum(Solution, s, k)\nresult",
+    "playground_assert": "assert_digit_sum(result, expected)"
+}

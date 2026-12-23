@@ -1,0 +1,105 @@
+{
+    "problem_name": "find_closest_number_to_zero",
+    "solution_class_name": "Solution",
+    "problem_number": "2239",
+    "problem_title": "Find Closest Number to Zero",
+    "difficulty": "Easy",
+    "topics": "Array",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an integer array `nums` of size `n`, return *the number with the value **closest** to* `0` *in* `nums`. If there are multiple answers, return *the number with the **largest** value*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [-4,-2,1,4,8]\nOutput: 1\nExplanation:\nThe distance from -4 to 0 is |-4| = 4.\nThe distance from -2 to 0 is |-2| = 2.\nThe distance from 1 to 0 is |1| = 1.\nThe distance from 4 to 0 is |4| = 4.\nThe distance from 8 to 0 is |8| = 8.\nThus, the closest number to 0 in the array is 1.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [2,-1,1]\nOutput: 1\nExplanation: 1 and -1 are both the closest numbers to 0, so 1 being larger is returned.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n <= 1000`\n- <code>-10<sup>5</sup> <= nums[i] <= 10<sup>5</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "find_closest_number",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.find_closest_number(nums)",
+    "helpers_assert_name": "find_closest_number",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_find_closest_number, run_find_closest_number\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindClosestNumberToZero",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "find_closest_number",
+                "signature": "(self, nums: list[int]) -> int",
+                "body": "        # TODO: Implement find_closest_number\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_find_closest_number",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "body": "        result = run_find_closest_number(Solution, nums)\n        assert_find_closest_number(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([-4, -2, 1, 4, 8], 1)",
+                        "([2, -1, 1], 1)",
+                        "([0], 0)",
+                        "([5], 5)",
+                        "([-5], -5)",
+                        "([-1, 1], 1)",
+                        "([1, -1], 1)",
+                        "([-100000, 100000], 100000)",
+                        "([-100000], -100000)",
+                        "([3, 3, 3], 3)",
+                        "([-3, -2, -2, -7], -2)",
+                        "([1, 2, 3, 4, 5], 1)",
+                        "([-5, -4, -3, -2, -1], -1)",
+                        "([10, -10, 7, -8, 9], 7)",
+                        "([6, -2, 4, 0, -9, 2], 0)",
+                        "([-61, 44, -13, 29, 13, -44, 80], 13)"
+                    ]
+                }
+            },
+            {
+                "name": "test_find_closest_number_near_limits",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "body": "        result = run_find_closest_number(Solution, nums)\n        assert_find_closest_number(result, expected)",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([-100000] * 999 + [100000], 100000)",
+                        "([*range(-1000, -1), 999], -2)",
+                        "([100000] * 999 + [0], 0)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_find_closest_number, assert_find_closest_number\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [-4, -2, 1, 4, 8]\nexpected = 1",
+    "playground_run": "result = run_find_closest_number(Solution, nums)\nresult",
+    "playground_assert": "assert_find_closest_number(result, expected)"
+}

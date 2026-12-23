@@ -1,0 +1,102 @@
+{
+    "problem_name": "count_artifacts_that_can_be_extracted",
+    "solution_class_name": "Solution",
+    "problem_number": "2201",
+    "problem_title": "Count Artifacts That Can Be Extracted",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is an `n x n` **0-indexed** grid with some artifacts buried in it. You are given the integer `n` and a **0-indexed** 2D integer array `artifacts` describing the positions of the rectangular artifacts where <code>artifacts[i] = [r1<sub>i</sub>, c1<sub>i</sub>, r2<sub>i</sub>, c2<sub>i</sub>]</code> denotes that the i<sup>th</sup> artifact is buried in the subgrid where:\n\n- <code>(r1<sub>i</sub>, c1<sub>i</sub>)</code> is the coordinate of the **top-left** cell of the i<sup>th</sup> artifact and\n- <code>(r2<sub>i</sub>, c2<sub>i</sub>)</code> is the coordinate of the **bottom-right** cell of the i<sup>th</sup> artifact.\n\nYou will excavate some cells of the grid and remove all the mud from them. If the cell has a part of an artifact buried underneath, it will be uncovered. If all the parts of an artifact are uncovered, you can extract it.\n\nGiven a **0-indexed** 2D integer array `dig` where <code>dig[i] = [r<sub>i</sub>, c<sub>i</sub>]</code> indicates that you will excavate the cell <code>(r<sub>i</sub>, c<sub>i</sub>)</code>, return *the number of artifacts that you can extract*.\n\nThe test cases are generated such that:\n\n- No two artifacts overlap.\n- Each artifact only covers at most `4` cells.\n- The entries of `dig` are unique.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2019/09/16/untitled-diagram.jpg)\n\n```\nInput: n = 2, artifacts = [[0,0,0,0],[0,1,1,1]], dig = [[0,0],[0,1]]\nOutput: 1\nExplanation:\nThe different colors represent different artifacts. Excavated cells are labeled with a 'D' in the grid.\nThere is 1 artifact that can be extracted, namely the red artifact.\nThe blue artifact has one part in cell (1,1) which remains uncovered, so we cannot extract it.\nThus, we return 1.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2019/09/16/untitled-diagram-1.jpg)\n\n```\nInput: n = 2, artifacts = [[0,0,0,0],[0,1,1,1]], dig = [[0,0],[0,1],[1,1]]\nOutput: 2\nExplanation: Both the red and blue artifacts have all parts uncovered (labeled with a 'D') and can be extracted, so we return 2.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n <= 1000`\n- <code>1 <= artifacts.length, dig.length <= min(n<sup>2</sup>, 10<sup>5</sup>)</code>\n- `artifacts[i].length == 4`\n- `dig[i].length == 2`\n- <code>0 <= r1<sub>i</sub>, c1<sub>i</sub>, r2<sub>i</sub>, c2<sub>i</sub>, r<sub>i</sub>, c<sub>i</sub> <= n - 1</code>\n- <code>r1<sub>i</sub> <= r2<sub>i</sub></code>\n- <code>c1<sub>i</sub> <= c2<sub>i</sub></code>\n- No two artifacts will overlap.\n- The number of cells covered by an artifact is **at most** `4`.\n- The entries of `dig` are unique.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "dig_artifacts",
+    "helpers_run_signature": "(solution_class: type, n: int, artifacts: list[list[int]], dig: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.dig_artifacts(n, artifacts, dig)",
+    "helpers_assert_name": "dig_artifacts",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_dig_artifacts, run_dig_artifacts\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CountArtifactsThatCanBeExtracted",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "dig_artifacts",
+                "signature": "(self, n: int, artifacts: list[list[int]], dig: list[list[int]]) -> int",
+                "body": "        # TODO: Implement dig_artifacts\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_dig_artifacts",
+                "signature": "(self, n: int, artifacts: list[list[int]], dig: list[list[int]], expected: int)",
+                "parametrize": "n, artifacts, dig, expected",
+                "test_cases": {
+                    "list": [
+                        "(2, [[0, 0, 0, 0], [0, 1, 1, 1]], [[0, 0], [0, 1]], 1)",
+                        "(2, [[0, 0, 0, 0], [0, 1, 1, 1]], [[0, 0], [0, 1], [1, 1]], 2)",
+                        "(1, [[0, 0, 0, 0]], [[0, 0]], 1)",
+                        "(2, [[0, 0, 1, 1]], [[0, 0], [0, 1], [1, 0]], 0)",
+                        "(2, [[0, 0, 1, 1]], [[1, 1], [1, 0], [0, 1], [0, 0]], 1)",
+                        "(4, [[0, 0, 0, 3]], [[0, 0], [0, 1], [0, 2], [0, 3]], 1)",
+                        "(4, [[0, 3, 3, 3]], [[0, 3], [1, 3], [3, 3]], 0)",
+                        "(3, [[0, 0, 0, 1], [1, 0, 1, 1]], [[2, 2]], 0)",
+                        "(5, [[0, 0, 1, 1], [3, 3, 4, 4]], [[3, 3], [3, 4], [4, 3], [4, 4], [0, 0]], 1)",
+                        "(1000, [[999, 999, 999, 999], [0, 0, 0, 0]], [[999, 999]], 1)",
+                        "(3, [[0, 1, 0, 1], [1, 1, 1, 2], [0, 0, 0, 0]], [[2, 1], [1, 2], [2, 2], [1, 1], [0, 2]], 1)",
+                        "(4, [[3, 3, 3, 3], [0, 2, 2, 2], [1, 3, 1, 3], [3, 0, 3, 1]], [[0, 2], [1, 3], [1, 0], [1, 1], [3, 3], [0, 3], [3, 0], [2, 2], [0, 1], [1, 2], [3, 2], [3, 1], [0, 0]], 4)",
+                        "(3, [[0, 1, 1, 2], [1, 0, 2, 0]], [[0, 1], [0, 2], [2, 2], [1, 2], [1, 0]], 0)",
+                        "(3, [[1, 0, 1, 1], [2, 0, 2, 0], [0, 1, 0, 1]], [[0, 1], [2, 0], [0, 2], [1, 0], [2, 1], [0, 0], [1, 1], [2, 2]], 3)"
+                    ]
+                },
+                "body": "        result = run_dig_artifacts(Solution, n, artifacts, dig)\n        assert_dig_artifacts(result, expected)"
+            },
+            {
+                "name": "test_dig_artifacts_near_limits",
+                "signature": "(self, n: int, artifacts: list[list[int]], dig: list[list[int]], expected: int)",
+                "parametrize": "n, artifacts, dig, expected",
+                "test_cases": {
+                    "list": [
+                        "(1000, [[2 * i, 2 * j, 2 * i + 1, 2 * j + 1] for i in range(50) for j in range(500)], [[r, c] for r in range(100) for c in range(1000)], 25000)",
+                        "(1000, [[2 * i, 2 * j, 2 * i + 1, 2 * j + 1] for i in range(50) for j in range(500)], [[r, c] for r in range(100) for c in range(1000)][:-1], 24999)"
+                    ]
+                },
+                "test_decorator": "",
+                "body": "        result = run_dig_artifacts(Solution, n, artifacts, dig)\n        assert_dig_artifacts(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_dig_artifacts, assert_dig_artifacts\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 2\nartifacts = [[0, 0, 0, 0], [0, 1, 1, 1]]\ndig = [[0, 0], [0, 1]]\nexpected = 1",
+    "playground_run": "result = run_dig_artifacts(Solution, n, artifacts, dig)\nresult",
+    "playground_assert": "assert_dig_artifacts(result, expected)"
+}

@@ -1,0 +1,116 @@
+{
+    "problem_name": "count_collisions_on_a_road",
+    "solution_class_name": "Solution",
+    "problem_number": "2211",
+    "problem_title": "Count Collisions on a Road",
+    "difficulty": "Medium",
+    "topics": "String, Stack, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There are `n` cars on an infinitely long road. The cars are numbered from `0` to `n - 1` from left to right and each car is present at a **unique** point.\n\nYou are given a **0-indexed** string `directions` of length `n`. `directions[i]` can be either `'L'`, `'R'`, or `'S'` denoting whether the <code>i<sup>th</sup></code> car is moving towards the **left**, towards the **right**, or **staying** at its current point respectively. Each moving car has the **same speed**.\n\nThe number of collisions can be calculated as follows:\n\n- When two cars moving in **opposite** directions collide with each other, the number of collisions increases by `2`.\n- When a moving car collides with a stationary car, the number of collisions increases by `1`.\n\nAfter a collision, the cars involved can no longer move and will stay at the point where they collided. Other than that, cars cannot change their state or direction of motion.\n\nReturn *the **total number of collisions** that will happen on the road*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: directions = \"RLRSLL\"\nOutput: 5\nExplanation:\nThe collisions that will happen on the road are:\n- Cars 0 and 1 will collide with each other. Since they are moving in opposite directions, the number of collisions becomes 0 + 2 = 2.\n- Cars 2 and 3 will collide with each other. Since car 3 is stationary, the number of collisions becomes 2 + 1 = 3.\n- Cars 3 and 4 will collide with each other. Since car 3 is stationary, the number of collisions becomes 3 + 1 = 4.\n- Cars 4 and 5 will collide with each other. After car 4 collides with car 3, it will stay at the point of collision and get hit by car 5. The number of collisions becomes 4 + 1 = 5.\nThus, the total number of collisions that will happen on the road is 5.\n```"
+            },
+            {
+                "content": "```\nInput: directions = \"LLRR\"\nOutput: 0\nExplanation:\nNo cars will collide with each other. Thus, the total number of collisions that will happen on the road is 0.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= directions.length <= 10<sup>5</sup></code>\n- `directions[i]` is either `'L'`, `'R'`, or `'S'`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_collisions",
+    "helpers_run_signature": "(solution_class: type, directions: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_collisions(directions)",
+    "helpers_assert_name": "count_collisions",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_collisions, run_count_collisions\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CountCollisionsOnARoad",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_collisions",
+                "signature": "(self, directions: str) -> int",
+                "body": "        # TODO: Implement count_collisions\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_collisions",
+                "signature": "(self, directions: str, expected: int)",
+                "parametrize": "directions, expected",
+                "test_cases": {
+                    "list": [
+                        "('RLRSLL', 5)",
+                        "('LLRR', 0)",
+                        "('S', 0)",
+                        "('L', 0)",
+                        "('R', 0)",
+                        "('RL', 2)",
+                        "('LR', 0)",
+                        "('RS', 1)",
+                        "('SL', 1)",
+                        "('SR', 0)",
+                        "('LS', 0)",
+                        "('SSSS', 0)",
+                        "('RRRR', 0)",
+                        "('LLLL', 0)",
+                        "('RRRL', 4)",
+                        "('RLLL', 4)",
+                        "('RRRS', 3)",
+                        "('SLLL', 3)",
+                        "('LLRSLRR', 2)",
+                        "('RSLRSL', 4)",
+                        "('SLSRLSS', 3)",
+                        "('RRRLRLRLR', 8)",
+                        "('LRSSSRRSSRSS', 4)",
+                        "('LSSLLSSLLSLRLLRR', 8)"
+                    ]
+                },
+                "body": "        result = run_count_collisions(Solution, directions)\n        assert_count_collisions(result, expected)"
+            },
+            {
+                "name": "test_count_collisions_near_limits",
+                "signature": "(self, directions: str, expected: int)",
+                "parametrize": "directions, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('R' * 50000 + 'L' * 50000, 100000, id=\"near-limit-0\")",
+                        "pytest.param('L' * 50000 + 'R' * 50000, 0, id=\"near-limit-1\")",
+                        "pytest.param('S' * 100000, 0, id=\"near-limit-2\")",
+                        "pytest.param('R' * 99999 + 'S', 99999, id=\"near-limit-3\")",
+                        "pytest.param('S' + 'L' * 99999, 99999, id=\"near-limit-4\")",
+                        "pytest.param('RL' * 50000, 100000, id=\"near-limit-5\")"
+                    ]
+                },
+                "body": "        result = run_count_collisions(Solution, directions)\n        assert_count_collisions(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_collisions, assert_count_collisions\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ndirections = 'RLRSLL'\nexpected = 5",
+    "playground_run": "result = run_count_collisions(Solution, directions)\nresult",
+    "playground_assert": "assert_count_collisions(result, expected)"
+}

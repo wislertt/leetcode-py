@@ -1,0 +1,106 @@
+{
+    "problem_name": "maximum_points_in_an_archery_competition",
+    "solution_class_name": "Solution",
+    "problem_number": "2212",
+    "problem_title": "Maximum Points in an Archery Competition",
+    "difficulty": "Medium",
+    "topics": "Array, Backtracking, Bit Manipulation, Enumeration",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Alice and Bob are opponents in an archery competition. The competition has set the following rules:\n\n1. Alice first shoots `numArrows` arrows and then Bob shoots `numArrows` arrows.\n2. The points are then calculated as follows:\n    1. The target has integer scoring sections ranging from `0` to `11` **inclusive**.\n    2. For **each** section of the target with score `k` (in between `0` to `11`), say Alice and Bob have shot <code>a<sub>k</sub></code> and <code>b<sub>k</sub></code> arrows on that section respectively. If <code>a<sub>k</sub> >= b<sub>k</sub></code>, then Alice takes `k` points. If <code>a<sub>k</sub> < b<sub>k</sub></code>, then Bob takes `k` points.\n    3. However, if <code>a<sub>k</sub> == b<sub>k</sub> == 0</code>, then **nobody** takes `k` points.\n\n- For example, if Alice and Bob both shot `2` arrows on the section with score `11`, then Alice takes `11` points. On the other hand, if Alice shot `0` arrows on the section with score `11` and Bob shot `2` arrows on that same section, then Bob takes `11` points.\n\nYou are given the integer `numArrows` and an integer array `aliceArrows` of size `12`, which represents the number of arrows Alice shot on each scoring section from `0` to `11`. Now, Bob wants to **maximize** the total number of points he can obtain.\n\nReturn *the array* `bobArrows` *which represents the number of arrows Bob shot on **each** scoring section from* `0` *to* `11`. The sum of the values in `bobArrows` should equal `numArrows`.\n\nIf there are multiple ways for Bob to earn the maximum total points, return **any** one of them.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2022/02/24/ex1.jpg)\n\n```\nInput: numArrows = 9, aliceArrows = [1,1,0,1,0,0,2,1,0,1,2,0]\nOutput: [0,0,0,0,1,1,0,0,1,2,3,1]\nExplanation: The table above shows how the competition is scored.\nBob earns a total point of 4 + 5 + 8 + 9 + 10 + 11 = 47.\nIt can be shown that Bob cannot obtain a score higher than 47 points.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2022/02/24/ex2new.jpg)\n\n```\nInput: numArrows = 3, aliceArrows = [0,0,1,0,0,0,0,0,0,0,0,2]\nOutput: [0,0,0,0,0,0,0,0,1,1,1,0]\nExplanation: The table above shows how the competition is scored.\nBob earns a total point of 8 + 9 + 10 = 27.\nIt can be shown that Bob cannot obtain a score higher than 27 points.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= numArrows <= 10<sup>5</sup></code>\n- `aliceArrows.length == bobArrows.length == 12`\n- `0 <= aliceArrows[i], bobArrows[i] <= numArrows`\n- `sum(aliceArrows[i]) == numArrows`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "maximum_bob_points",
+    "helpers_run_signature": "(solution_class: type, num_arrows: int, alice_arrows: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.maximum_bob_points(num_arrows, alice_arrows)",
+    "helpers_assert_name": "maximum_bob_points",
+    "helpers_assert_signature": "(\n    result: list[int], num_arrows: int, alice_arrows: list[int], expected: list[int]\n) -> bool",
+    "helpers_assert_body": "    assert len(result) == len(alice_arrows)\n    assert min(result) >= 0\n    assert sum(result) == num_arrows\n    pairs = zip(result, alice_arrows, strict=True)\n    points = sum(k for k, (bob, alice) in enumerate(pairs) if bob > alice)\n    pairs = zip(expected, alice_arrows, strict=True)\n    best = sum(k for k, (bob, alice) in enumerate(pairs) if bob > alice)\n    assert points == best\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_maximum_bob_points, run_maximum_bob_points\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumPointsInAnArcheryCompetition",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "maximum_bob_points",
+                "signature": "(self, num_arrows: int, alice_arrows: list[int]) -> list[int]",
+                "body": "        # TODO: Implement maximum_bob_points\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_maximum_bob_points",
+                "signature": "(self, num_arrows: int, alice_arrows: list[int], expected: list[int])",
+                "parametrize": "num_arrows, alice_arrows, expected",
+                "test_cases": {
+                    "list": [
+                        "(9, [1, 1, 0, 1, 0, 0, 2, 1, 0, 1, 2, 0], [0, 0, 0, 0, 1, 1, 0, 0, 1, 2, 3, 1])",
+                        "(3, [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2], [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0])",
+                        "(1, [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1])",
+                        "(1, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0])",
+                        "(1, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1])",
+                        "(12, [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2])",
+                        "(12, [12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])",
+                        "(7, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7], [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0])",
+                        "(24, [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], [0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3])",
+                        "(66, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], [0, 0, 0, 4, 5, 0, 7, 8, 9, 10, 11, 12])",
+                        "(66, [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0], [0, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1])",
+                        "(30, [0, 0, 0, 0, 0, 0, 5, 5, 5, 5, 5, 5], [1, 1, 1, 1, 1, 1, 0, 0, 6, 6, 6, 6])",
+                        "(5, [0, 0, 0, 2, 0, 1, 1, 0, 1, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1])",
+                        "(17, [1, 2, 1, 0, 1, 0, 2, 1, 2, 3, 2, 2], [0, 0, 0, 1, 0, 1, 0, 2, 3, 4, 3, 3])",
+                        "(40, [2, 5, 2, 2, 2, 5, 3, 3, 5, 2, 5, 4], [0, 0, 0, 3, 3, 6, 4, 4, 6, 3, 6, 5])",
+                        "(100, [9, 7, 5, 8, 8, 10, 7, 10, 10, 6, 9, 11], [6, 0, 6, 9, 9, 11, 8, 11, 11, 7, 10, 12])"
+                    ]
+                },
+                "body": "        result = run_maximum_bob_points(Solution, num_arrows, alice_arrows)\n        assert_maximum_bob_points(result, num_arrows, alice_arrows, expected)"
+            },
+            {
+                "name": "test_maximum_bob_points_near_limits",
+                "signature": "(self, num_arrows: int, alice_arrows: list[int], expected: list[int])",
+                "parametrize": "num_arrows, alice_arrows, expected",
+                "test_cases": {
+                    "list": [
+                        "(100000, [100000, *[0] * 11], [99989, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])",
+                        "(100000, [*[0] * 11, 100000], [99990, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0])",
+                        "(100000, [*[8333] * 11, 8337], [8322, 8334, 8334, 8334, 8334, 8334, 8334, 8334, 8334, 8334, 8334, 8338])",
+                        "(100000, [*[0] * 6, *[16666] * 5, 16670], [16656, 1, 1, 1, 1, 1, 0, 16667, 16667, 16667, 16667, 16671])"
+                    ]
+                },
+                "body": "        result = run_maximum_bob_points(Solution, num_arrows, alice_arrows)\n        assert_maximum_bob_points(result, num_arrows, alice_arrows, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_maximum_bob_points, assert_maximum_bob_points\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnum_arrows = 9\nalice_arrows = [1, 1, 0, 1, 0, 0, 2, 1, 0, 1, 2, 0]\nexpected = [0, 0, 0, 0, 1, 1, 0, 0, 1, 2, 3, 1]",
+    "playground_run": "result = run_maximum_bob_points(Solution, num_arrows, alice_arrows)\nresult",
+    "playground_assert": "assert_maximum_bob_points(result, num_arrows, alice_arrows, expected)"
+}

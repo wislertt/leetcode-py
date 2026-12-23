@@ -1,0 +1,105 @@
+{
+    "problem_name": "find_players_with_zero_or_one_losses",
+    "solution_class_name": "Solution",
+    "problem_number": "2225",
+    "problem_title": "Find Players With Zero or One Losses",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, Sorting, Counting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer array `matches` where <code>matches[i] = [winner<sub>i</sub>, loser<sub>i</sub>]</code> indicates that the player <code>winner<sub>i</sub></code> defeated player <code>loser<sub>i</sub></code> in a match.\n\nReturn *a list* `answer` *of size* `2` *where:*\n\n- `answer[0]` is a list of all players that have **not** lost any matches.\n- `answer[1]` is a list of all players that have lost exactly **one** match.\n\nThe values in the two lists should be returned in **increasing** order.\n\n**Note:**\n\n- You should only consider the players that have played **at least one** match.\n- The testcases will be generated such that **no** two matches will have the **same** outcome.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: matches = [[1,3],[2,3],[3,6],[5,6],[5,7],[4,5],[4,8],[4,9],[10,4],[10,9]]\nOutput: [[1,2,10],[4,5,7,8]]\nExplanation:\nPlayers 1, 2, and 10 have not lost any matches.\nPlayers 4, 5, 7, and 8 each have lost one match.\nPlayers 3, 6, and 9 each have lost two matches.\nThus, answer[0] = [1,2,10] and answer[1] = [4,5,7,8].\n```"
+            },
+            {
+                "content": "```\nInput: matches = [[2,3],[1,3],[5,4],[6,4]]\nOutput: [[1,2,5,6],[]]\nExplanation:\nPlayers 1, 2, 5, and 6 have not lost any matches.\nPlayers 3 and 4 each have lost two matches.\nThus, answer[0] = [1,2,5,6] and answer[1] = [].\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= matches.length <= 10<sup>5</sup></code>\n- `matches[i].length == 2`\n- <code>1 <= winner<sub>i</sub>, loser<sub>i</sub> <= 10<sup>5</sup></code>\n- <code>winner<sub>i</sub> != loser<sub>i</sub></code>\n- All `matches[i]` are **unique**.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "find_winners",
+    "helpers_run_signature": "(solution_class: type, matches: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.find_winners(matches)",
+    "helpers_assert_name": "find_winners",
+    "helpers_assert_signature": "(result: list[list[int]], expected: list[list[int]]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_find_winners, run_find_winners\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindPlayersWithZeroOrOneLosses",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "find_winners",
+                "signature": "(self, matches: list[list[int]]) -> list[list[int]]",
+                "body": "        # TODO: Implement find_winners\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_find_winners",
+                "signature": "(self, matches: list[list[int]], expected: list[list[int]])",
+                "parametrize": "matches, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 3], [2, 3], [3, 6], [5, 6], [5, 7], [4, 5], [4, 8], [4, 9], [10, 4], [10, 9]], [[1, 2, 10], [4, 5, 7, 8]])",
+                        "([[2, 3], [1, 3], [5, 4], [6, 4]], [[1, 2, 5, 6], []])",
+                        "([[1, 2]], [[1], [2]])",
+                        "([[100000, 1]], [[100000], [1]])",
+                        "([[1, 2], [2, 1]], [[], [1, 2]])",
+                        "([[1, 2], [2, 3], [3, 1]], [[], [1, 2, 3]])",
+                        "([[1, 2], [1, 3], [1, 4]], [[1], [2, 3, 4]])",
+                        "([[1, 4], [2, 4], [3, 4]], [[1, 2, 3], []])",
+                        "([[1, 2], [2, 3], [3, 4], [4, 5]], [[1], [2, 3, 4, 5]])",
+                        "([[9, 8], [7, 6], [5, 4], [3, 2]], [[3, 5, 7, 9], [2, 4, 6, 8]])",
+                        "([[1, 2], [1, 3], [2, 3], [2, 1], [3, 1], [3, 2]], [[], []])",
+                        "([[99999, 100000], [100000, 2], [2, 99999], [50000, 2]], [[50000], [99999, 100000]])",
+                        "([[2, 3], [3, 4], [1, 3], [3, 1], [4, 1], [1, 4]], [[2], []])",
+                        "([[1, 5], [4, 1], [1, 2], [4, 6], [7, 1], [7, 4], [7, 8], [8, 6], [7, 3], [4, 5]], [[7], [2, 3, 4, 8]])",
+                        "([[1, 2], [6, 12], [7, 1], [2, 12], [11, 10], [10, 6], [7, 3], [8, 3], [8, 4], [9, 2], [6, 2], [1, 3], [9, 11], [10, 1]], [[7, 8, 9], [4, 6, 10, 11]])"
+                    ]
+                },
+                "body": "        result = run_find_winners(Solution, matches)\n        assert_find_winners(result, expected)"
+            },
+            {
+                "name": "test_find_winners_near_limits",
+                "test_decorator": "",
+                "signature": "(self, matches: list[list[int]], expected: list[list[int]])",
+                "parametrize": "matches, expected",
+                "test_cases": {
+                    "list": [
+                        "([[i, i + 1] for i in range(1, 100000)], [[1], list(range(2, 100001))])",
+                        "([[i, i % 100000 + 1] for i in range(1, 100001)], [[], list(range(1, 100001))])",
+                        "([[1, i] for i in range(100000, 1, -1)], [[1], list(range(2, 100001))])",
+                        "([[i, 100000] for i in range(1, 100000)], [list(range(1, 100000)), []])"
+                    ]
+                },
+                "body": "        result = run_find_winners(Solution, matches)\n        assert_find_winners(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_find_winners, assert_find_winners\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nmatches = [[1, 3], [2, 3], [3, 6], [5, 6], [5, 7], [4, 5], [4, 8], [4, 9], [10, 4], [10, 9]]\nexpected = [[1, 2, 10], [4, 5, 7, 8]]",
+    "playground_run": "result = run_find_winners(Solution, matches)\nresult",
+    "playground_assert": "assert_find_winners(result, expected)"
+}

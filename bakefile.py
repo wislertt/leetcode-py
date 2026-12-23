@@ -154,7 +154,7 @@ class MyBakebook(
     ci_build = "always"
     bake_manage_content = True
     ci: bool = False
-    problem: str = "maximum_split_of_positive_even_integers"
+    problem: str = "calculate_digit_sum_of_a_string"
 
     # Staged template changed: restore CONTRIBUTING.md and bake.lock, `bake mc sync`, edit blocks
     def _get_managed_files(self) -> dict[str, ManagedFile]:

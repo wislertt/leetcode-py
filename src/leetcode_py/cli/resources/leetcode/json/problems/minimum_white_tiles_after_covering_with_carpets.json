@@ -1,0 +1,110 @@
+{
+    "problem_name": "minimum_white_tiles_after_covering_with_carpets",
+    "solution_class_name": "Solution",
+    "problem_number": "2209",
+    "problem_title": "Minimum White Tiles After Covering With Carpets",
+    "difficulty": "Hard",
+    "topics": "String, Dynamic Programming, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed binary** string `floor`, which represents the colors of tiles on a floor:\n\n- `floor[i] = '0'` denotes that the i<sup>th</sup> tile of the floor is colored **black**.\n- On the other hand, `floor[i] = '1'` denotes that the i<sup>th</sup> tile of the floor is colored **white**.\n\nYou are also given `numCarpets` and `carpetLen`. You have `numCarpets` **black** carpets, each of length `carpetLen` tiles. Cover the tiles with the given carpets such that the number of **white** tiles still visible is **minimum**. Carpets may overlap one another.\n\nReturn *the **minimum** number of white tiles still visible.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2022/02/10/ex1-1.png)\n\n```\nInput: floor = \"10110101\", numCarpets = 2, carpetLen = 2\nOutput: 2\nExplanation:\nThe figure above shows one way of covering the tiles with the carpets such that only 2 white tiles are visible.\nNo other way of covering the tiles with the carpets can leave less than 2 white tiles visible.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2022/02/10/ex2.png)\n\n```\nInput: floor = \"11111\", numCarpets = 2, carpetLen = 3\nOutput: 0\nExplanation:\nThe figure above shows one way of covering the tiles with the carpets such that no white tiles are visible.\nNote that the carpets are able to overlap one another.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= carpetLen <= floor.length <= 1000`\n- `floor[i]` is either `'0'` or `'1'`.\n- `1 <= numCarpets <= 1000`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_white_tiles",
+    "helpers_run_signature": "(solution_class: type, floor: str, num_carpets: int, carpet_len: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_white_tiles(floor, num_carpets, carpet_len)",
+    "helpers_assert_name": "minimum_white_tiles",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_white_tiles, run_minimum_white_tiles\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumWhiteTilesAfterCoveringWithCarpets",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_white_tiles",
+                "signature": "(self, floor: str, num_carpets: int, carpet_len: int) -> int",
+                "body": "        # TODO: Implement minimum_white_tiles\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_white_tiles",
+                "signature": "(self, floor: str, num_carpets: int, carpet_len: int, expected: int)",
+                "parametrize": "floor, num_carpets, carpet_len, expected",
+                "test_cases": {
+                    "list": [
+                        "('10110101', 2, 2, 2)",
+                        "('11111', 2, 3, 0)",
+                        "('0', 1, 1, 0)",
+                        "('1', 1, 1, 0)",
+                        "('11', 1, 1, 1)",
+                        "('0000000', 2, 2, 0)",
+                        "('1111111', 2, 3, 1)",
+                        "('1001001001', 3, 1, 1)",
+                        "('1110000111', 2, 3, 0)",
+                        "('0111001110', 1, 3, 3)",
+                        "('1101111011', 2, 4, 2)",
+                        "('101010101010', 3, 3, 0)",
+                        "('11011000111011', 3, 2, 3)",
+                        "('1010101', 1000, 1, 0)",
+                        "('11000101', 2, 2, 1)",
+                        "('0010011011', 3, 2, 0)",
+                        "('00110100', 3, 2, 0)",
+                        "('00110000110', 2, 1, 2)"
+                    ]
+                },
+                "body": "        result = run_minimum_white_tiles(Solution, floor, num_carpets, carpet_len)\n        assert_minimum_white_tiles(result, expected)"
+            },
+            {
+                "name": "test_minimum_white_tiles_near_limits",
+                "signature": "(self, floor: str, num_carpets: int, carpet_len: int, expected: int)",
+                "parametrize": "floor, num_carpets, carpet_len, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('1' * 1000, 1, 1000, 0, id=\"one-long-carpet\")",
+                        "pytest.param('1' * 1000, 999, 1, 1, id=\"one-tile-short\")",
+                        "pytest.param('1' * 1000, 1000, 1000, 0, id=\"max-carpets\")",
+                        "pytest.param('10' * 500, 250, 2, 250, id=\"alternating\")",
+                        "pytest.param('0' * 999 + '1', 1, 1, 0, id=\"single-white-at-end\")",
+                        "pytest.param(('1' * 10 + '0' * 10) * 50, 25, 10, 250, id=\"blocks\")"
+                    ]
+                },
+                "body": "        result = run_minimum_white_tiles(Solution, floor, num_carpets, carpet_len)\n        assert_minimum_white_tiles(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_white_tiles, assert_minimum_white_tiles\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nfloor = '10110101'\nnum_carpets = 2\ncarpet_len = 2\nexpected = 2",
+    "playground_run": "result = run_minimum_white_tiles(Solution, floor, num_carpets, carpet_len)\nresult",
+    "playground_assert": "assert_minimum_white_tiles(result, expected)"
+}

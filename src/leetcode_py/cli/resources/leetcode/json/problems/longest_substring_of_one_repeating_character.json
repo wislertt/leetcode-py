@@ -1,0 +1,104 @@
+{
+    "problem_name": "longest_substring_of_one_repeating_character",
+    "solution_class_name": "Solution",
+    "problem_number": "2213",
+    "problem_title": "Longest Substring of One Repeating Character",
+    "difficulty": "Hard",
+    "topics": "Array, String, Segment Tree, Ordered Set",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** string `s`. You are also given a **0-indexed** string `queryCharacters` of length `k` and a **0-indexed** array of integer **indices** `queryIndices` of length `k`, both of which are used to describe `k` queries.\n\nThe i<sup>th</sup> query updates the character in `s` at index `queryIndices[i]` to the character `queryCharacters[i]`.\n\nReturn *an array* `lengths` *of length* `k` *where* `lengths[i]` *is the **length** of the **longest substring** of* `s` *consisting of **only one repeating** character **after** the* i<sup>th</sup> *query is performed.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"babacc\", queryCharacters = \"bcb\", queryIndices = [1,3,3]\nOutput: [3,3,4]\nExplanation:\n- 1st query updates s = \"bbbacc\". The longest substring consisting of one repeating character is \"bbb\" with length 3.\n- 2nd query updates s = \"bbbccc\".\n  The longest substring consisting of one repeating character can be \"bbb\" or \"ccc\" with length 3.\n- 3rd query updates s = \"bbbbcc\". The longest substring consisting of one repeating character is \"bbbb\" with length 4.\nThus, we return [3,3,4].\n```"
+            },
+            {
+                "content": "```\nInput: s = \"abyzz\", queryCharacters = \"aa\", queryIndices = [2,1]\nOutput: [2,3]\nExplanation:\n- 1st query updates s = \"abazz\". The longest substring consisting of one repeating character is \"zz\" with length 2.\n- 2nd query updates s = \"aaazz\". The longest substring consisting of one repeating character is \"aaa\" with length 3.\nThus, we return [2,3].\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= s.length <= 10<sup>5</sup></code>\n- `s` consists of lowercase English letters.\n- `k == queryCharacters.length == queryIndices.length`\n- <code>1 <= k <= 10<sup>5</sup></code>\n- `queryCharacters` consists of lowercase English letters.\n- `0 <= queryIndices[i] < s.length`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "longest_repeating",
+    "helpers_run_signature": "(solution_class: type, s: str, query_characters: str, query_indices: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.longest_repeating(s, query_characters, query_indices)",
+    "helpers_assert_name": "longest_repeating",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_longest_repeating, run_longest_repeating\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "LongestSubstringOfOneRepeatingCharacter",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "longest_repeating",
+                "signature": "(self, s: str, query_characters: str, query_indices: list[int]) -> list[int]",
+                "body": "        # TODO: Implement longest_repeating\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_longest_repeating",
+                "signature": "(self, s: str, query_characters: str, query_indices: list[int], expected: list[int])",
+                "parametrize": "s, query_characters, query_indices, expected",
+                "test_cases": {
+                    "list": [
+                        "('babacc', 'bcb', [1, 3, 3], [3, 3, 4])",
+                        "('abyzz', 'aa', [2, 1], [2, 3])",
+                        "('a', 'b', [0], [1])",
+                        "('aaaaa', 'b', [2], [2])",
+                        "('aabaa', 'a', [2], [5])",
+                        "('aaaaa', 'aaa', [0, 2, 4], [5, 5, 5])",
+                        "('abcde', 'aaaa', [1, 2, 3, 4], [2, 3, 4, 5])",
+                        "('zzzzzz', 'abc', [0, 5, 3], [5, 4, 2])",
+                        "('abababa', 'aaa', [1, 5, 3], [3, 3, 7])",
+                        "('abc', 'zzz', [1, 1, 1], [1, 1, 1])",
+                        "('bb', 'abab', [1, 1, 0, 1], [1, 2, 1, 1])",
+                        "('aabbaab', 'bbbbabaa', [3, 3, 2, 4, 0, 4, 4, 5], [2, 2, 2, 3, 3, 3, 2, 2])",
+                        "('bbcabbcb', 'caccaccb', [7, 0, 0, 5, 2, 6, 7, 5], [2, 2, 2, 3, 3, 3, 3, 2])",
+                        "('bbbbaababbbba', 'abbaaaabab', [0, 12, 8, 11, 2, 6, 10, 10, 6, 5], [4, 5, 5, 3, 3, 4, 4, 4, 4, 3])",
+                        "('caabbbbccaaaaaaac', 'bbabbcaabc', [14, 15, 15, 14, 4, 14, 15, 16, 2, 9], [5, 5, 5, 5, 5, 5, 5, 5, 5, 5])"
+                    ]
+                },
+                "body": "        result = run_longest_repeating(Solution, s, query_characters, query_indices)\n        assert_longest_repeating(result, expected)"
+            },
+            {
+                "name": "test_longest_repeating_near_limits",
+                "signature": "(self, s: str, query_characters: str, query_indices: list[int], expected: list[int])",
+                "parametrize": "s, query_characters, query_indices, expected",
+                "test_cases": {
+                    "list": [
+                        "('a' * 100000, 'a' * 100000, list(range(100000)), [100000] * 100000)",
+                        "('ab' * 50000, 'a' * 50000, list(range(1, 100000, 2)), [*range(3, 100000, 2), 100000])",
+                        "('a' * 100000, 'bab', [50000, 50000, 99999], [50000, 100000, 99999])"
+                    ]
+                },
+                "body": "        result = run_longest_repeating(Solution, s, query_characters, query_indices)\n        assert_longest_repeating(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_longest_repeating, assert_longest_repeating\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'babacc'\nquery_characters = 'bcb'\nquery_indices = [1, 3, 3]\nexpected = [3, 3, 4]",
+    "playground_run": "result = run_longest_repeating(Solution, s, query_characters, query_indices)\nresult",
+    "playground_assert": "assert_longest_repeating(result, expected)"
+}

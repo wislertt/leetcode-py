@@ -316,6 +316,14 @@ UNSCRAPABLE_HANDLED = [
     (2158, "amount-of-new-area-painted-each-day"),
     (2168, "unique-substrings-with-equal-digit-frequency"),
     (2174, "remove-all-ones-with-row-and-column-flips-ii"),
+    (2184, "number-of-ways-to-build-sturdy-brick-wall"),
+    (2189, "number-of-ways-to-build-house-of-cards"),
+    (2198, "number-of-single-divisor-triplets"),
+    (2204, "distance-to-a-cycle-in-undirected-graph"),
+    (2214, "minimum-health-to-beat-game"),
+    (2219, "maximum-sum-score-of-array"),
+    (2229, "check-if-an-array-is-consecutive"),
+    (2237, "count-positions-on-street-with-required-brightness"),
 ]
 
 # Todo queue in discovery order. Move a tuple into UNSCRAPABLE_HANDLED once the
@@ -525,6 +533,11 @@ NON_PYTHON_PROBLEMS = [
     (2159, "order-two-columns-independently"),
     (2173, "longest-winning-streak"),
     (2175, "the-change-in-global-rankings"),
+    (2199, "finding-the-topic-of-each-post"),
+    (2205, "the-number-of-users-that-are-eligible-for-discount"),
+    (2228, "users-with-two-purchases-within-seven-days"),
+    (2230, "the-users-that-are-eligible-for-discount"),
+    (2238, "number-of-times-a-driver-was-a-passenger"),
 ]
 
 

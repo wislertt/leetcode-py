@@ -1,0 +1,101 @@
+{
+    "problem_name": "encrypt_and_decrypt_strings",
+    "solution_class_name": "Encrypter",
+    "problem_number": "2227",
+    "problem_title": "Encrypt and Decrypt Strings",
+    "difficulty": "Hard",
+    "topics": "Array, Hash Table, String, Design, Trie",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a character array `keys` containing **unique** characters and a string array `values` containing strings of length 2. You are also given another string array `dictionary` that contains all permitted original strings after decryption. You should implement a data structure that can encrypt or decrypt a **0-indexed** string.\n\nA string is **encrypted** with the following process:\n\n1. For each character `c` in the string, we find the index `i` satisfying `keys[i] == c` in `keys`.\n2. Replace `c` with `values[i]` in the string.\n\nNote that in case a character of the string is **not present** in `keys`, the encryption process cannot be carried out, and an empty string `\"\"` is returned.\n\nA string is **decrypted** with the following process:\n\n1. For each substring `s` of length 2 occurring at an even index in the string, we find an `i` such that `values[i] == s`. If there are multiple valid `i`, we choose **any** one of them. This means a string could have multiple possible strings it can decrypt to.\n2. Replace `s` with `keys[i]` in the string.\n\nImplement the `Encrypter` class:\n\n- `Encrypter(keys, values, dictionary)` Initializes the `Encrypter` class with `keys`, `values`, and `dictionary`.\n- `encrypt(word1)` Encrypts `word1` with the encryption process described above and returns the encrypted string.\n- `decrypt(word2)` Returns the number of possible strings `word2` could decrypt to that also appear in `dictionary`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput\n[\"Encrypter\", \"encrypt\", \"decrypt\"]\n[[['a', 'b', 'c', 'd'], [\"ei\", \"zf\", \"ei\", \"am\"], [\"abcd\", \"acbd\", \"adbc\", \"badc\", \"dacb\", \"cadb\", \"cbda\", \"abad\"]], [\"abcd\"], [\"eizfeiam\"]]\nOutput\n[null, \"eizfeiam\", 2]\nExplanation: Encrypter encrypter = new Encrypter([['a', 'b', 'c', 'd'], [\"ei\", \"zf\", \"ei\", \"am\"], [\"abcd\", \"acbd\", \"adbc\", \"badc\", \"dacb\", \"cadb\", \"cbda\", \"abad\"]);\nencrypter.encrypt(\"abcd\"); // return \"eizfeiam\".\n                           // 'a' maps to \"ei\", 'b' maps to \"zf\", 'c' maps to \"ei\", and 'd' maps to \"am\".\nencrypter.decrypt(\"eizfeiam\"); // return 2.\n                              // \"ei\" can map to 'a' or 'c', \"zf\" maps to 'b', and \"am\" maps to 'd'.\n                              // Thus, the possible strings after decryption are \"abad\", \"cbad\", \"abcd\", and \"cbcd\".\n                              // 2 of those strings, \"abad\" and \"abcd\", appear in dictionary, so the answer is 2.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= keys.length == values.length <= 26`\n- `values[i].length == 2`\n- `1 <= dictionary.length <= 100`\n- `1 <= dictionary[i].length <= 100`\n- All `keys[i]` and `dictionary[i]` are **unique**.\n- `1 <= word1.length <= 2000`\n- `2 <= word2.length <= 200`\n- All `word1[i]` appear in `keys`.\n- `word2.length` is even.\n- `keys`, `values[i]`, `dictionary[i]`, `word1`, and `word2` only contain lowercase English letters.\n- At most `200` calls will be made to `encrypt` and `decrypt` **in total**.",
+    "readme_additional": "",
+    "helpers_imports": "from typing import Any",
+    "helpers_content": "",
+    "helpers_run_name": "encrypter",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[Any]])",
+    "helpers_run_body": "    encrypter = None\n    results: list[str | int | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'Encrypter':\n            encrypter = solution_class(*args)\n            results.append(None)\n        elif op == 'encrypt' and encrypter is not None:\n            results.append(encrypter.encrypt(*args))\n        elif op == 'decrypt' and encrypter is not None:\n            results.append(encrypter.decrypt(*args))\n    return results, encrypter",
+    "helpers_assert_name": "encrypter",
+    "helpers_assert_signature": "(result: list[str | int | None], expected: list[str | int | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "from typing import Any\n\nimport pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_encrypter, run_encrypter\nfrom .solution import Encrypter",
+    "test_content": "",
+    "test_class_name": "EncryptAndDecryptStrings",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, keys: list[str], values: list[str], dictionary: list[str]) -> None",
+                "body": "        # TODO: Initialize\n        pass"
+            },
+            {
+                "name": "encrypt",
+                "signature": "(self, word1: str) -> str",
+                "body": "        # TODO: Implement encrypt\n        return ''"
+            },
+            {
+                "name": "decrypt",
+                "signature": "(self, word2: str) -> int",
+                "body": "        # TODO: Implement decrypt\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_encrypter",
+                "signature": "(self, operations: list[str], inputs: list[list[Any]], expected: list[str | int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['Encrypter', 'encrypt', 'decrypt'], [[['a', 'b', 'c', 'd'], ['ei', 'zf', 'ei', 'am'], ['abcd', 'acbd', 'adbc', 'badc', 'dacb', 'cadb', 'cbda', 'abad']], ['abcd'], ['eizfeiam']], [None, 'eizfeiam', 2])",
+                        "(['Encrypter', 'encrypt', 'decrypt', 'decrypt'], [[['a'], ['zz'], ['a']], ['a'], ['zz'], ['aa']], [None, 'zz', 1, 0])",
+                        "(['Encrypter', 'encrypt', 'decrypt', 'decrypt', 'decrypt'], [[['a'], ['ab'], ['a', 'aa', 'aaa']], ['aaa'], ['ab'], ['abab'], ['ababababab']], [None, 'ababab', 1, 1, 0])",
+                        "(['Encrypter', 'encrypt', 'decrypt', 'decrypt'], [[['a', 'b'], ['cd', 'cd'], ['aa', 'ab', 'ba', 'bb']], ['ab'], ['cdcd'], ['cd']], [None, 'cdcd', 4, 0])",
+                        "(['Encrypter', 'decrypt', 'decrypt', 'decrypt', 'encrypt'], [[['a', 'b'], ['xy', 'yx'], ['ab', 'ba']], ['xyyx'], ['yxxy'], ['xyxy'], ['ba']], [None, 1, 1, 0, 'yxxy'])",
+                        "(['Encrypter', 'decrypt', 'decrypt', 'decrypt', 'encrypt'], [[['a', 'b'], ['aa', 'bb'], ['az', 'ab', 'z']], ['aabb'], ['aaaa'], ['bb'], ['ba']], [None, 1, 0, 0, 'bbaa'])",
+                        "(['Encrypter', 'decrypt', 'decrypt', 'decrypt'], [[['a', 'b', 'c'], ['ab', 'ba', 'aa'], ['abc', 'cab']], ['abbaaa'], ['baab'], ['aaabba']], [None, 1, 0, 1])",
+                        "(['Encrypter', 'encrypt', 'encrypt', 'decrypt'], [[['x', 'y', 'z'], ['qq', 'rr', 'ss'], ['xyz', 'zyx', 'xxx']], ['zzz'], ['xyz'], ['ssrrqq']], [None, 'ssssss', 'qqrrss', 1])",
+                        "(['Encrypter', 'decrypt', 'decrypt', 'decrypt', 'decrypt', 'decrypt'], [[['a', 'b', 'c', 'd'], ['ab', 'ab', 'ab', 'ba'], ['b', 'dca', 'ad', 'd', 'cc', 'a', 'bc']], ['ab'], ['ab'], ['abab'], ['abab'], ['abba']], [None, 2, 2, 2, 2, 1])",
+                        "(['Encrypter', 'decrypt', 'decrypt', 'decrypt', 'encrypt', 'decrypt', 'decrypt'], [[['a', 'b'], ['aa', 'ab'], ['b', 'bb', 'ab', 'a', 'bba', 'bbb', 'ba']], ['aaabaa'], ['aa'], ['aaabab'], ['ab'], ['abaaaa'], ['aaab']], [None, 0, 1, 0, 'aaab', 0, 1])",
+                        "(['Encrypter', 'encrypt', 'encrypt', 'decrypt'], [[['a', 'b', 'c'], ['ba', 'ba', 'ba'], ['a', 'bb', 'b', 'ba', 'acb', 'c', 'cab']], ['baa'], ['bc'], ['bababa']], [None, 'bababa', 'baba', 2])",
+                        "(['Encrypter', 'decrypt', 'decrypt', 'encrypt', 'decrypt'], [[['a', 'b', 'c', 'd'], ['ba', 'ab', 'ab', 'ba'], ['ba', 'c', 'b', 'acc', 'd', 'db', 'dca']], ['ab'], ['ba'], ['d'], ['babaab']], [None, 2, 1, 'ba', 0])"
+                    ]
+                },
+                "body": "        result, _ = run_encrypter(Encrypter, operations, inputs)\n        assert_encrypter(result, expected)"
+            },
+            {
+                "name": "test_encrypter_near_limits",
+                "signature": "(self, operations: list[str], inputs: list[list[Any]], expected: list[str | int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['Encrypter', 'decrypt', 'decrypt'], [[[*'abcdefghijklmnopqrstuvwxyz'], ['aa'] * 26, [chr(97 + i // 26) + chr(97 + i % 26) + 'a' * 98 for i in range(100)]], ['a' * 200], ['b' * 200]], [None, 100, 0])",
+                        "(['Encrypter', *['encrypt'] * 100, *['decrypt'] * 100], [[[*'abcdefghijklmnopqrstuvwxyz'], [c + c for c in 'abcdefghijklmnopqrstuvwxyz'], ['z' * 100, 'a' * 100]], *[['z' * 2000]] * 100, *[['z' * 200]] * 100], [None, *['z' * 4000] * 100, *[1] * 100])"
+                    ]
+                },
+                "body": "        result, _ = run_encrypter(Encrypter, operations, inputs)\n        assert_encrypter(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_encrypter, assert_encrypter\nfrom solution import Encrypter",
+    "playground_setup": "# Example test case\noperations = ['Encrypter', 'encrypt', 'decrypt']\ninputs = [[['a', 'b', 'c', 'd'], ['ei', 'zf', 'ei', 'am'], ['abcd', 'acbd', 'adbc', 'badc', 'dacb', 'cadb', 'cbda', 'abad']], ['abcd'], ['eizfeiam']]\nexpected = [None, 'eizfeiam', 2]",
+    "playground_run": "result, encrypter = run_encrypter(Encrypter, operations, inputs)\nprint(result)\nencrypter",
+    "playground_assert": "assert_encrypter(result, expected)"
+}

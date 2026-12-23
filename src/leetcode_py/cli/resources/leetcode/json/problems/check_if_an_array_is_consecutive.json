@@ -1,0 +1,113 @@
+{
+    "problem_name": "check_if_an_array_is_consecutive",
+    "solution_class_name": "Solution",
+    "problem_number": "2229",
+    "problem_title": "Check if an Array Is Consecutive",
+    "difficulty": "Easy",
+    "topics": "Array, Hash Table, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an integer array `nums`, return `true` *if* `nums` *is **consecutive**, otherwise return* `false`*.*\n\nAn array is **consecutive** if it contains every number in the range `[x, x + n - 1]` (**inclusive**), where `x` is the minimum number in the array and `n` is the length of the array.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [1,3,4,2]\nOutput: true\nExplanation: The minimum value is 1 and the length of nums is 4.\nAll of the values in the range [x, x + n - 1] = [1, 1 + 4 - 1] = [1, 4] = (1, 2, 3, 4) occur in nums.\nTherefore, nums is consecutive.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,3]\nOutput: false\nExplanation: The minimum value is 1 and the length of nums is 2.\nThe value 2 in the range [x, x + n - 1] = [1, 1 + 2 - 1] = [1, 2] = (1, 2) does not occur in nums.\nTherefore, nums is not consecutive.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [3,5,4]\nOutput: true\nExplanation: The minimum value is 3 and the length of nums is 3.\nAll of the values in the range [x, x + n - 1] = [3, 3 + 3 - 1] = [3, 5] = (3, 4, 5) occur in nums.\nTherefore, nums is consecutive.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= nums.length <= 10<sup>5</sup></code>\n- <code>0 <= nums[i] <= 10<sup>5</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "is_consecutive",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.is_consecutive(nums)",
+    "helpers_assert_name": "is_consecutive",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_is_consecutive, run_is_consecutive\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CheckIfAnArrayIsConsecutive",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "is_consecutive",
+                "signature": "(self, nums: list[int]) -> bool",
+                "body": "        # TODO: Implement is_consecutive\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_is_consecutive",
+                "signature": "(self, nums: list[int], expected: bool)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 3, 4, 2], True)",
+                        "([1, 3], False)",
+                        "([3, 5, 4], True)",
+                        "([0], True)",
+                        "([100000], True)",
+                        "([7, 7], False)",
+                        "([1, 2, 2, 4], False)",
+                        "([1, 2, 3, 4, 5], True)",
+                        "([5, 4, 3, 2, 1], True)",
+                        "([0, 100000], False)",
+                        "([99998, 100000, 99999], True)",
+                        "([2, 2, 2], False)",
+                        "([0, 2, 1, 3, 5], False)",
+                        "([10, 12, 11, 13, 10], False)",
+                        "([38, 34, 33, 38, 36], False)",
+                        "([20, 21, 20], False)",
+                        "([7, 3, 6, 3], False)",
+                        "([39, 41, 40, 42, 43], True)",
+                        "([45, 40, 45, 43, 44], False)"
+                    ]
+                },
+                "body": "        result = run_is_consecutive(Solution, nums)\n        assert_is_consecutive(result, expected)"
+            },
+            {
+                "name": "test_is_consecutive_near_limits",
+                "signature": "(self, nums: list[int], expected: bool)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "(list(range(100000)), True)",
+                        "(list(range(100000, 0, -1)), True)",
+                        "([*range(99999), 0], False)",
+                        "([*range(99999), 100000], False)",
+                        "([100000] * 100000, False)"
+                    ]
+                },
+                "body": "        result = run_is_consecutive(Solution, nums)\n        assert_is_consecutive(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_is_consecutive, assert_is_consecutive\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [1, 3, 4, 2]\nexpected = True",
+    "playground_run": "result = run_is_consecutive(Solution, nums)\nresult",
+    "playground_assert": "assert_is_consecutive(result, expected)"
+}

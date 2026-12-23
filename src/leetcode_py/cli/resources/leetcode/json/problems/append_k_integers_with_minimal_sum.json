@@ -1,0 +1,105 @@
+{
+    "problem_name": "append_k_integers_with_minimal_sum",
+    "solution_class_name": "Solution",
+    "problem_number": "2195",
+    "problem_title": "Append K Integers With Minimal Sum",
+    "difficulty": "Medium",
+    "topics": "Array, Math, Greedy, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer array `nums` and an integer `k`. Append `k` **unique positive** integers that do **not** appear in `nums` to `nums` such that the resulting total sum is **minimum**.\n\nReturn *the sum of the* `k` *integers appended to* `nums`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [1,4,25,10,25], k = 2\nOutput: 5\nExplanation: The two unique positive integers that do not appear in nums which we append are 2 and 3.\nThe resulting sum of nums is 1 + 4 + 25 + 10 + 25 + 2 + 3 = 70, which is the minimum.\nThe sum of the two integers appended is 2 + 3 = 5, so we return 5.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [5,6], k = 6\nOutput: 25\nExplanation: The six unique positive integers that do not appear in nums which we append are 1, 2, 3, 4, 7, and 8.\nThe resulting sum of nums is 5 + 6 + 1 + 2 + 3 + 4 + 7 + 8 = 36, which is the minimum.\nThe sum of the six integers appended is 1 + 2 + 3 + 4 + 7 + 8 = 25, so we return 25.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= nums.length <= 10<sup>5</sup></code>\n- <code>1 <= nums[i] <= 10<sup>9</sup></code>\n- <code>1 <= k <= 10<sup>8</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimal_k_sum",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimal_k_sum(nums, k)",
+    "helpers_assert_name": "minimal_k_sum",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\n\nfrom .helpers import assert_minimal_k_sum, run_minimal_k_sum\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "AppendKIntegersWithMinimalSum",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimal_k_sum",
+                "signature": "(self, nums: list[int], k: int) -> int",
+                "body": "        # TODO: Implement minimal_k_sum\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimal_k_sum",
+                "signature": "(self, nums: list[int], k: int, expected: int)",
+                "parametrize": "nums, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 4, 25, 10, 25], 2, 5)",
+                        "([5, 6], 6, 25)",
+                        "([1], 1, 2)",
+                        "([2], 1, 1)",
+                        "([1000000000], 1, 1)",
+                        "([1, 2, 3], 3, 15)",
+                        "([3, 3, 3], 4, 12)",
+                        "([2, 4, 6, 8], 4, 16)",
+                        "([4, 3, 2], 2, 6)",
+                        "([4, 13, 5, 11, 5, 15], 14, 142)",
+                        "([23, 27, 10, 29, 9, 23, 5, 30], 15, 147)",
+                        "([22, 8, 15, 26, 1, 16, 4, 25, 12], 11, 97)",
+                        "([11, 13, 23], 2, 3)",
+                        "([24, 4, 23, 10, 8, 20, 25, 15, 17], 10, 69)",
+                        "([30, 26, 4, 20], 12, 87)"
+                    ]
+                },
+                "body": "        result = run_minimal_k_sum(Solution, nums, k)\n        assert_minimal_k_sum(result, expected)"
+            },
+            {
+                "name": "test_minimal_k_sum_near_limits",
+                "signature": "(self, nums: list[int], k: int, expected: int)",
+                "parametrize": "nums, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([1], 10**8, 5000000150000000)",
+                        "([10**9] * 100_000, 10**8, 5000000050000000)",
+                        "(list(range(1, 100_001)), 10**8, 5010000050000000)",
+                        "(list(range(2, 200_001, 2)), 10**8, 5009995049950000)"
+                    ]
+                },
+                "body": "        result = run_minimal_k_sum(Solution, nums, k)\n        assert_minimal_k_sum(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimal_k_sum, assert_minimal_k_sum\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [1, 4, 25, 10, 25]\nk = 2\nexpected = 5",
+    "playground_run": "result = run_minimal_k_sum(Solution, nums, k)\nresult",
+    "playground_assert": "assert_minimal_k_sum(result, expected)"
+}

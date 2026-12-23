@@ -56,7 +56,7 @@ On Windows, use `py -m venv .venv`, then `.venv\Scripts\activate`. For `uv`, see
 
 ## 🗂️ Collections
 
-<!-- problem-count:start -->2120<!-- problem-count:end --> problems, ready to generate, across seven complete collections. Browse them all in the [catalog](https://leetcode-py.wisl.dev/catalog):
+<!-- problem-count:start -->2170<!-- problem-count:end --> problems, ready to generate, across seven complete collections. Browse them all in the [catalog](https://leetcode-py.wisl.dev/catalog):
 
 | Collection                                                           | What it is                                                  |
 | -------------------------------------------------------------------- | ----------------------------------------------------------- |

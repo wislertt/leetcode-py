@@ -1,0 +1,103 @@
+{
+    "problem_name": "count_good_triplets_in_an_array",
+    "solution_class_name": "Solution",
+    "problem_number": "2179",
+    "problem_title": "Count Good Triplets in an Array",
+    "difficulty": "Hard",
+    "topics": "Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given two **0-indexed** arrays `nums1` and `nums2` of length `n`, both of which are **permutations** of `[0, 1, ..., n - 1]`.\n\nA **good triplet** is a set of `3` **distinct** values which are present in **increasing order** by position both in `nums1` and `nums2`. In other words, if we consider pos1<sub>v</sub> as the index of the value `v` in `nums1` and pos2<sub>v</sub> as the index of the value `v` in `nums2`, then a good triplet will be a set `(x, y, z)` where `0 <= x, y, z <= n - 1`, such that <code>pos1<sub>x</sub> < pos1<sub>y</sub> < pos1<sub>z</sub></code> and <code>pos2<sub>x</sub> < pos2<sub>y</sub> < pos2<sub>z</sub></code>.\n\nReturn *the **total number** of good triplets*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums1 = [2,0,1,3], nums2 = [0,1,2,3]\nOutput: 1\nExplanation: There are 4 triplets (x,y,z) such that pos1x < pos1y < pos1z. They are (2,0,1), (2,0,3), (2,1,3), and (0,1,3). Out of those triplets, only the triplet (0,1,3) satisfies pos2x < pos2y < pos2z. Hence, there is only 1 good triplet.\n```"
+            },
+            {
+                "content": "```\nInput: nums1 = [4,0,1,3,2], nums2 = [4,1,0,2,3]\nOutput: 4\nExplanation: The 4 good triplets are (4,0,3), (4,0,2), (4,1,3), and (4,1,2).\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == nums1.length == nums2.length`\n- <code>3 <= n <= 10<sup>5</sup></code>\n- `0 <= nums1[i], nums2[i] <= n - 1`\n- `nums1` and `nums2` are permutations of `[0, 1, ..., n - 1]`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "good_triplets",
+    "helpers_run_signature": "(solution_class: type, nums1: list[int], nums2: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.good_triplets(nums1, nums2)",
+    "helpers_assert_name": "good_triplets",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_good_triplets, run_good_triplets\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CountGoodTripletsInAnArray",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "good_triplets",
+                "signature": "(self, nums1: list[int], nums2: list[int]) -> int",
+                "body": "        # TODO: Implement good_triplets\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_good_triplets",
+                "signature": "(self, nums1: list[int], nums2: list[int], expected: int)",
+                "parametrize": "nums1, nums2, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 0, 1, 3], [0, 1, 2, 3], 1)",
+                        "([4, 0, 1, 3, 2], [4, 1, 0, 2, 3], 4)",
+                        "([0, 1, 2], [0, 1, 2], 1)",
+                        "([0, 1, 2], [2, 1, 0], 0)",
+                        "([2, 1, 0], [2, 1, 0], 1)",
+                        "([0, 1, 2], [1, 0, 2], 0)",
+                        "([0, 1, 2, 3, 4], [0, 1, 2, 3, 4], 10)",
+                        "([0, 1, 2, 3, 4], [4, 3, 2, 1, 0], 0)",
+                        "([2, 1, 3, 0], [1, 2, 0, 3], 0)",
+                        "([2, 5, 3, 0, 4, 1], [5, 1, 0, 3, 4, 2], 2)",
+                        "([1, 0, 2, 3, 6, 4, 5], [4, 5, 1, 6, 3, 2, 0], 0)",
+                        "([1, 0, 6, 7, 3, 5, 4, 2], [1, 0, 3, 6, 2, 5, 7, 4], 27)",
+                        "([7, 6, 4, 3, 1, 8, 0, 5, 9, 2], [5, 8, 9, 7, 0, 6, 1, 3, 2, 4], 12)",
+                        "([6, 0, 3, 7, 4, 2, 11, 1, 5, 10, 8, 9], [3, 6, 8, 11, 2, 0, 5, 7, 9, 10, 1, 4], 46)"
+                    ]
+                },
+                "body": "        result = run_good_triplets(Solution, nums1, nums2)\n        assert_good_triplets(result, expected)"
+            },
+            {
+                "name": "test_good_triplets_near_limits",
+                "signature": "(self, nums1: list[int], nums2: list[int], expected: int)",
+                "parametrize": "nums1, nums2, expected",
+                "test_cases": {
+                    "list": [
+                        "(list(range(100000)), list(range(100000)), 166661666700000)",
+                        "(list(range(100000)), list(range(99999, -1, -1)), 0)",
+                        "(list(range(100000)), [*range(1, 100000), 0], 166656666849999)"
+                    ]
+                },
+                "body": "        result = run_good_triplets(Solution, nums1, nums2)\n        assert_good_triplets(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_good_triplets, assert_good_triplets\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums1 = [2, 0, 1, 3]\nnums2 = [0, 1, 2, 3]\nexpected = 1",
+    "playground_run": "result = run_good_triplets(Solution, nums1, nums2)\nresult",
+    "playground_assert": "assert_good_triplets(result, expected)"
+}

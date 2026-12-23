@@ -1,0 +1,105 @@
+{
+    "problem_name": "minimum_operations_to_halve_array_sum",
+    "solution_class_name": "Solution",
+    "problem_number": "2208",
+    "problem_title": "Minimum Operations to Halve Array Sum",
+    "difficulty": "Medium",
+    "topics": "Array, Greedy, Heap (Priority Queue)",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array `nums` of positive integers. In one operation, you can choose **any** number from `nums` and reduce it to **exactly** half the number. (Note that you may choose this reduced number in future operations.)\n\nReturn *the **minimum** number of operations to reduce the sum of* `nums` *by **at least** half.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [5,19,8,1]\nOutput: 3\nExplanation: The initial sum of nums is equal to 5 + 19 + 8 + 1 = 33.\nThe following is one of the ways to reduce the sum by at least half:\nPick the number 19 and reduce it to 9.5.\nPick the number 9.5 and reduce it to 4.75.\nPick the number 8 and reduce it to 4.\nThe final array is [5, 4.75, 4, 1] with a total sum of 5 + 4.75 + 4 + 1 = 14.75.\nThe sum of nums has been reduced by 33 - 14.75 = 18.25, which is at least half of the initial sum, 18.25 >= 33/2 = 16.5.\nOverall, 3 operations were used so we return 3.\nIt can be shown that we cannot reduce the sum by at least half in less than 3 operations.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [3,8,20]\nOutput: 3\nExplanation: The initial sum of nums is equal to 3 + 8 + 20 = 31.\nThe following is one of the ways to reduce the sum by at least half:\nPick the number 20 and reduce it to 10.\nPick the number 10 and reduce it to 5.\nPick the number 3 and reduce it to 1.5.\nThe final array is [1.5, 8, 5] with a total sum of 1.5 + 8 + 5 = 14.5.\nThe sum of nums has been reduced by 31 - 14.5 = 16.5, which is at least half of the initial sum, 16.5 >= 31/2 = 15.5.\nOverall, 3 operations were used so we return 3.\nIt can be shown that we cannot reduce the sum by at least half in less than 3 operations.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= nums.length <= 10<sup>5</sup></code>\n- <code>1 <= nums[i] <= 10<sup>7</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "halve_array",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.halve_array(nums)",
+    "helpers_assert_name": "halve_array",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_halve_array, run_halve_array\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumOperationsToHalveArraySum",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "halve_array",
+                "signature": "(self, nums: list[int]) -> int",
+                "body": "        # TODO: Implement halve_array\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_halve_array",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([5, 19, 8, 1], 3)",
+                        "([3, 8, 20], 3)",
+                        "([1], 1)",
+                        "([10000000], 1)",
+                        "([1, 1], 2)",
+                        "([1, 1, 1, 1, 1], 5)",
+                        "([100, 1, 1, 1], 2)",
+                        "([6, 6, 6], 3)",
+                        "([1, 2, 3, 4, 5], 5)",
+                        "([64, 32, 16, 8, 4, 2, 1], 3)",
+                        "([10000000, 1, 10000000], 3)",
+                        "([8, 49, 14, 2], 2)",
+                        "([14, 30, 4, 11, 44], 4)",
+                        "([14, 46, 46, 6, 8, 50], 5)",
+                        "([2, 30, 21, 39, 40, 37], 6)"
+                    ]
+                },
+                "body": "        result = run_halve_array(Solution, nums)\n        assert_halve_array(result, expected)"
+            },
+            {
+                "name": "test_halve_array_near_limits",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([10000000] * 100000, 100000)",
+                        "([1] * 100000, 100000)",
+                        "([10000000, *[1] * 99999], 2)",
+                        "(list(range(1, 100001)), 77526)"
+                    ]
+                },
+                "body": "        result = run_halve_array(Solution, nums)\n        assert_halve_array(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_halve_array, assert_halve_array\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [5, 19, 8, 1]\nexpected = 3",
+    "playground_run": "result = run_halve_array(Solution, nums)\nresult",
+    "playground_assert": "assert_halve_array(result, expected)"
+}

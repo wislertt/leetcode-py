@@ -1,0 +1,98 @@
+{
+    "problem_name": "count_hills_and_valleys_in_an_array",
+    "solution_class_name": "Solution",
+    "problem_number": "2210",
+    "problem_title": "Count Hills and Valleys in an Array",
+    "difficulty": "Easy",
+    "topics": "Array",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** integer array `nums`. An index `i` is part of a **hill** in `nums` if the closest non-equal neighbors of `i` are smaller than `nums[i]`. Similarly, an index `i` is part of a **valley** in `nums` if the closest non-equal neighbors of `i` are larger than `nums[i]`. Adjacent indices `i` and `j` are part of the **same** hill or valley if `nums[i] == nums[j]`.\n\nNote that for an index to be part of a hill or valley, it must have a non-equal neighbor on **both** the left and right of the index.\n\nReturn *the number of hills and valleys in* `nums`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [2,4,1,1,6,5]\nOutput: 3\nExplanation:\nAt index 0: There is no non-equal neighbor of 2 on the left, so index 0 is neither a hill nor a valley.\nAt index 1: The closest non-equal neighbors of 4 are 2 and 1. Since 4 > 2 and 4 > 1, index 1 is a hill.\nAt index 2: The closest non-equal neighbors of 1 are 4 and 6. Since 1 < 4 and 1 < 6, index 2 is a valley.\nAt index 3: The closest non-equal neighbors of 1 are 4 and 6. Since 1 < 4 and 1 < 6, index 3 is a valley, but note that it is part of the same valley as index 2.\nAt index 4: The closest non-equal neighbors of 6 are 1 and 5. Since 6 > 1 and 6 > 5, index 4 is a hill.\nAt index 5: There is no non-equal neighbor of 5 on the right, so index 5 is neither a hill nor a valley.\nThere are 3 hills and valleys so we return 3.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [6,6,5,5,4,1]\nOutput: 0\nExplanation:\nAt index 0: There is no non-equal neighbor of 6 on the left, so index 0 is neither a hill nor a valley.\nAt index 1: There is no non-equal neighbor of 6 on the left, so index 1 is neither a hill nor a valley.\nAt index 2: The closest non-equal neighbors of 5 are 6 and 4. Since 5 < 6 and 5 > 4, index 2 is neither a hill nor a valley.\nAt index 3: The closest non-equal neighbors of 5 are 6 and 4. Since 5 < 6 and 5 > 4, index 3 is neither a hill nor a valley.\nAt index 4: The closest non-equal neighbors of 4 are 5 and 1. Since 4 < 5 and 4 > 1, index 4 is neither a hill nor a valley.\nAt index 5: There is no non-equal neighbor of 1 on the right, so index 5 is neither a hill nor a valley.\nThere are 0 hills and valleys so we return 0.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `3 <= nums.length <= 100`\n- `1 <= nums[i] <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_hill_valley",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_hill_valley(nums)",
+    "helpers_assert_name": "count_hill_valley",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_hill_valley, run_count_hill_valley\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CountHillsAndValleysInAnArray",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_hill_valley",
+                "signature": "(self, nums: list[int]) -> int",
+                "body": "        # TODO: Implement count_hill_valley\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_hill_valley",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 4, 1, 1, 6, 5], 3)",
+                        "([6, 6, 5, 5, 4, 1], 0)",
+                        "([1, 2, 3], 0)",
+                        "([1, 3, 1], 1)",
+                        "([3, 1, 3], 1)",
+                        "([5, 5, 5], 0)",
+                        "([1, 1, 2], 0)",
+                        "([1, 2, 2, 1], 1)",
+                        "([100, 1, 1, 1, 100], 1)",
+                        "([1, 2, 3, 4, 5], 0)",
+                        "([5, 4, 3, 2, 1], 0)",
+                        "([1, 100, 1, 100, 1], 3)",
+                        "([2, 2, 1, 1, 2, 2, 3, 3, 2, 2], 2)"
+                    ]
+                },
+                "body": "        result = run_count_hill_valley(Solution, nums)\n        assert_count_hill_valley(result, expected)"
+            },
+            {
+                "name": "test_count_hill_valley_near_limits",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": ["([1, 100] * 50, 98)", "([50] * 100, 0)", "(list(range(1, 101)), 0)"]
+                },
+                "body": "        result = run_count_hill_valley(Solution, nums)\n        assert_count_hill_valley(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_hill_valley, assert_count_hill_valley\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [2, 4, 1, 1, 6, 5]\nexpected = 3",
+    "playground_run": "result = run_count_hill_valley(Solution, nums)\nresult",
+    "playground_assert": "assert_count_hill_valley(result, expected)"
+}

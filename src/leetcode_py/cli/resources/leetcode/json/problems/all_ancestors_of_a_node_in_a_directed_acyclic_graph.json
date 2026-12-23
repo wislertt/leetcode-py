@@ -1,0 +1,102 @@
+{
+    "problem_name": "all_ancestors_of_a_node_in_a_directed_acyclic_graph",
+    "solution_class_name": "Solution",
+    "problem_number": "2192",
+    "problem_title": "All Ancestors of a Node in a Directed Acyclic Graph",
+    "difficulty": "Medium",
+    "topics": "Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a positive integer `n` representing the number of nodes of a **Directed Acyclic Graph** (DAG). The nodes are numbered from `0` to `n - 1` (**inclusive**).\n\nYou are also given a 2D integer array `edges`, where <code>edges[i] = [from<sub>i</sub>, to<sub>i</sub>]</code> denotes that there is a **unidirectional** edge from <code>from<sub>i</sub></code> to <code>to<sub>i</sub></code> in the graph.\n\nReturn *a list* `answer`*, where* `answer[i]` *is the **list of ancestors** of the* i<sup>th</sup> *node, sorted in **ascending order***.\n\nA node `u` is an **ancestor** of another node `v` if `u` can reach `v` via a set of edges.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2019/12/12/e1.png)\n\n```\nInput: n = 8, edgeList = [[0,3],[0,4],[1,3],[2,4],[2,7],[3,5],[3,6],[3,7],[4,6]]\nOutput: [[],[],[],[0,1],[0,2],[0,1,3],[0,1,2,3,4],[0,1,2,3]]\nExplanation:\nThe above diagram represents the input graph.\n- Nodes 0, 1, and 2 do not have any ancestors.\n- Node 3 has two ancestors 0 and 1.\n- Node 4 has two ancestors 0 and 2.\n- Node 5 has three ancestors 0, 1, and 3.\n- Node 6 has five ancestors 0, 1, 2, 3, and 4.\n- Node 7 has four ancestors 0, 1, 2, and 3.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2019/12/12/e2.png)\n\n```\nInput: n = 5, edgeList = [[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]]\nOutput: [[],[0],[0,1],[0,1,2],[0,1,2,3]]\nExplanation:\nThe above diagram represents the input graph.\n- Node 0 does not have any ancestor.\n- Node 1 has one ancestor 0.\n- Node 2 has two ancestors 0 and 1.\n- Node 3 has three ancestors 0, 1, and 2.\n- Node 4 has four ancestors 0, 1, 2, and 3.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n <= 1000`\n- `0 <= edges.length <= min(2000, n * (n - 1) / 2)`\n- `edges[i].length == 2`\n- <code>0 <= from<sub>i</sub>, to<sub>i</sub> <= n - 1</code>\n- <code>from<sub>i</sub> != to<sub>i</sub></code>\n- There are no duplicate edges.\n- The graph is **directed** and **acyclic**.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "get_ancestors",
+    "helpers_run_signature": "(solution_class: type, n: int, edges: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.get_ancestors(n, edges)",
+    "helpers_assert_name": "get_ancestors",
+    "helpers_assert_signature": "(result: list[list[int]], expected: list[list[int]]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_get_ancestors, run_get_ancestors\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "AllAncestorsOfANodeInADirectedAcyclicGraph",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "get_ancestors",
+                "signature": "(self, n: int, edges: list[list[int]]) -> list[list[int]]",
+                "body": "        # TODO: Implement get_ancestors\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_get_ancestors",
+                "signature": "(self, n: int, edges: list[list[int]], expected: list[list[int]])",
+                "parametrize": "n, edges, expected",
+                "test_cases": {
+                    "list": [
+                        "(8, [[0, 3], [0, 4], [1, 3], [2, 4], [2, 7], [3, 5], [3, 6], [3, 7], [4, 6]], [[], [], [], [0, 1], [0, 2], [0, 1, 3], [0, 1, 2, 3, 4], [0, 1, 2, 3]])",
+                        "(5, [[0, 1], [0, 2], [0, 3], [0, 4], [1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]], [[], [0], [0, 1], [0, 1, 2], [0, 1, 2, 3]])",
+                        "(1, [], [[]])",
+                        "(2, [], [[], []])",
+                        "(2, [[1, 0]], [[1], []])",
+                        "(4, [[0, 1], [1, 2], [2, 3]], [[], [0], [0, 1], [0, 1, 2]])",
+                        "(4, [[3, 2], [2, 1], [1, 0]], [[1, 2, 3], [2, 3], [3], []])",
+                        "(4, [[0, 1], [0, 2], [1, 3], [2, 3]], [[], [0], [0], [0, 1, 2]])",
+                        "(5, [[0, 4], [1, 4], [2, 4], [3, 4]], [[], [], [], [], [0, 1, 2, 3]])",
+                        "(5, [[4, 0], [4, 1], [4, 2], [4, 3]], [[4], [4], [4], [4], []])",
+                        "(6, [[0, 1], [2, 3], [4, 5]], [[], [0], [], [2], [], [4]])",
+                        "(5, [[1, 4], [0, 3], [1, 0], [1, 3], [2, 1], [0, 4]], [[1, 2], [2], [], [0, 1, 2], [0, 1, 2]])",
+                        "(6, [[1, 3], [3, 4], [5, 3], [0, 4], [1, 2], [5, 2], [1, 0]], [[1], [], [1, 5], [1, 5], [0, 1, 3, 5], []])",
+                        "(7, [[3, 5], [3, 4], [5, 0], [2, 4], [3, 0], [2, 1], [1, 4], [2, 6]], [[3, 5], [2], [], [], [1, 2, 3], [3], [2]])"
+                    ]
+                },
+                "body": "        result = run_get_ancestors(Solution, n, edges)\n        assert_get_ancestors(result, expected)"
+            },
+            {
+                "name": "test_get_ancestors_near_limits",
+                "signature": "(self, n: int, edges: list[list[int]], expected: list[list[int]])",
+                "parametrize": "n, edges, expected",
+                "test_cases": {
+                    "list": [
+                        "(1000, [[i, i + 1] for i in range(999)], [list(range(i)) for i in range(1000)])",
+                        "(1000, [[i, 999] for i in range(999)], [*[[] for _ in range(999)], list(range(999))])"
+                    ]
+                },
+                "body": "        result = run_get_ancestors(Solution, n, edges)\n        assert_get_ancestors(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_get_ancestors, assert_get_ancestors\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 8\nedges = [[0, 3], [0, 4], [1, 3], [2, 4], [2, 7], [3, 5], [3, 6], [3, 7], [4, 6]]\nexpected = [[], [], [], [0, 1], [0, 2], [0, 1, 3], [0, 1, 2, 3, 4], [0, 1, 2, 3]]",
+    "playground_run": "result = run_get_ancestors(Solution, n, edges)\nresult",
+    "playground_assert": "assert_get_ancestors(result, expected)"
+}
