@@ -1,0 +1,106 @@
+{
+    "problem_name": "allocate_mailboxes",
+    "solution_class_name": "Solution",
+    "problem_number": "1478",
+    "problem_title": "Allocate Mailboxes",
+    "difficulty": "Hard",
+    "topics": "Array, Math, Dynamic Programming, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given the array `houses` where `houses[i]` is the location of the `i`<sup>th</sup> house along a street and an integer `k`, allocate `k` mailboxes in the street.\n\nReturn *the **minimum** total distance between each house and its nearest mailbox*.\n\nThe test cases are generated so that the answer fits in a 32-bit integer.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/05/07/sample_11_1816.png)\n\n```\nInput: houses = [1,4,8,10,20], k = 3\nOutput: 5\nExplanation: Allocate mailboxes in position 3, 9 and 20.\nMinimum total distance from each house to nearest mailboxes is |3-1| + |4-3| + |9-8| + |10-9| + |20-20| = 5\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/05/07/sample_2_1816.png)\n\n```\nInput: houses = [2,3,5,12,18], k = 2\nOutput: 9\nExplanation: Allocate mailboxes in position 3 and 14.\nMinimum total distance from each house to nearest mailboxes is |2-3| + |3-3| + |5-3| + |12-14| + |18-14| = 9.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= k <= houses.length <= 100`\n- `1 <= houses[i] <= 10^4`\n- All the integers of `houses` are **unique**.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_distance",
+    "helpers_run_signature": "(solution_class: type, houses: list[int], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_distance(houses, k)",
+    "helpers_assert_name": "min_distance",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_distance, run_min_distance\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "AllocateMailboxes",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_distance",
+                "signature": "(self, houses: list[int], k: int) -> int",
+                "body": "        # TODO: Implement min_distance\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_distance",
+                "signature": "(self, houses: list[int], k: int, expected: int)",
+                "parametrize": "houses, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 4, 8, 10, 20], 3, 5)",
+                        "([2, 3, 5, 12, 18], 2, 9)",
+                        "([7], 1, 0)",
+                        "([1, 10000], 1, 9999)",
+                        "([1, 10000], 2, 0)",
+                        "([20, 8, 1, 10, 4], 3, 5)",
+                        "([18, 3, 12, 2, 5], 1, 25)",
+                        "([1, 2, 3], 1, 2)",
+                        "([1, 2, 3, 4], 2, 2)",
+                        "([7, 4, 6, 1], 1, 8)",
+                        "([1, 2, 3, 100, 101, 102], 2, 4)",
+                        "([1, 50, 100, 150, 200], 5, 0)",
+                        "([1, 2, 3, 50, 51, 52, 1000, 1001, 1002], 3, 6)",
+                        "([15, 1, 27, 9, 33, 4, 21, 40, 12, 6], 4, 23)",
+                        "([100, 7, 56, 3, 89, 41, 2, 77, 65, 30, 18, 95], 5, 48)"
+                    ]
+                },
+                "body": "        result = run_min_distance(Solution, houses, k)\n        assert_min_distance(result, expected)"
+            },
+            {
+                "name": "test_min_distance_near_limits",
+                "signature": "(self, houses: list[int], k: int, expected: int)",
+                "parametrize": "houses, k, expected",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1, 101)), 1, 2500)",
+                        "(list(range(1, 101)), 50, 50)",
+                        "(list(range(1, 101)), 100, 0)",
+                        "(list(range(10000, 0, -101)), 1, 252500)",
+                        "(list(range(1, 10001, 101)), 50, 5050)"
+                    ]
+                },
+                "body": "        result = run_min_distance(Solution, houses, k)\n        assert_min_distance(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_distance, assert_min_distance\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nhouses = [1, 4, 8, 10, 20]\nk = 3\nexpected = 5",
+    "playground_run": "result = run_min_distance(Solution, houses, k)\nresult",
+    "playground_assert": "assert_min_distance(result, expected)"
+}

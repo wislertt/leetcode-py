@@ -1,0 +1,110 @@
+{
+    "problem_name": "minimum_number_of_days_to_make_m_bouquets",
+    "solution_class_name": "Solution",
+    "problem_number": "1482",
+    "problem_title": "Minimum Number of Days to Make m Bouquets",
+    "difficulty": "Medium",
+    "topics": "Array, Binary Search",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer array `bloomDay`, an integer `m` and an integer `k`.\n\nYou want to make `m` bouquets. To make a bouquet, you need to use `k` **adjacent flowers** from the garden.\n\nThe garden consists of `n` flowers, the i<sup>th</sup> flower will bloom in the `bloomDay[i]` and then can be used in **exactly one** bouquet.\n\nReturn the **minimum** number of days you need to wait to be able to make `m` bouquets from the garden. If it is impossible to make `m` bouquets return `-1`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: bloomDay = [1,10,3,10,2], m = 3, k = 1\nOutput: 3\nExplanation: Let us see what happened in the first three days. x means flower bloomed and _ means flower did not bloom in the garden.\nWe need 3 bouquets each should contain 1 flower.\nAfter day 1: [x, _, _, _, _]   // we can only make one bouquet.\nAfter day 2: [x, _, _, _, x]   // we can only make two bouquets.\nAfter day 3: [x, _, x, _, x]   // we can make 3 bouquets. The answer is 3.\n```"
+            },
+            {
+                "content": "```\nInput: bloomDay = [1,10,3,10,2], m = 3, k = 2\nOutput: -1\nExplanation: We need 3 bouquets each has 2 flowers, that means we need 6 flowers. We only have 5 flowers so it is impossible to get the needed bouquets and we return -1.\n```"
+            },
+            {
+                "content": "```\nInput: bloomDay = [7,7,7,7,12,7,7], m = 2, k = 3\nOutput: 12\nExplanation: We need 2 bouquets each should have 3 flowers.\nHere is the garden after the 7 and 12 days:\nAfter day 7: [x, x, x, x, _, x, x]\nWe can make one bouquet of the first three flowers that bloomed. We cannot make another bouquet from the last three flowers that bloomed because they are not adjacent.\nAfter day 12: [x, x, x, x, x, x, x]\nIt is obvious that we can make two bouquets in different ways.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `bloomDay.length == n`\n- <code>1 <= n <= 10<sup>5</sup></code>\n- <code>1 <= bloomDay[i] <= 10<sup>9</sup></code>\n- <code>1 <= m <= 10<sup>6</sup></code>\n- `1 <= k <= n`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_days",
+    "helpers_run_signature": "(solution_class: type, bloom_day: list[int], m: int, k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_days(bloom_day, m, k)",
+    "helpers_assert_name": "min_days",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_days, run_min_days\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumNumberOfDaysToMakeMBouquets",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_days",
+                "signature": "(self, bloom_day: list[int], m: int, k: int) -> int",
+                "body": "        # TODO: Implement min_days\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_days",
+                "signature": "(self, bloom_day: list[int], m: int, k: int, expected: int)",
+                "parametrize": "bloom_day, m, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 10, 3, 10, 2], 3, 1, 3)",
+                        "([1, 10, 3, 10, 2], 3, 2, -1)",
+                        "([7, 7, 7, 7, 12, 7, 7], 2, 3, 12)",
+                        "([5], 1, 1, 5)",
+                        "([5], 2, 1, -1)",
+                        "([1000000000, 1000000000], 1, 1, 1000000000)",
+                        "([1000000000, 1000000000], 1, 2, 1000000000)",
+                        "([1, 2, 3, 4, 5], 1, 5, 5)",
+                        "([5, 4, 3, 2, 1], 2, 2, 4)",
+                        "([4, 4, 4, 4], 4, 1, 4)",
+                        "([1, 10, 2, 9, 3, 8, 4, 7, 5, 6], 4, 2, 9)",
+                        "([1, 2, 4, 9, 3, 4, 1], 2, 2, 4)",
+                        "([3, 1, 4], 1000000, 1, -1)",
+                        "([13, 4, 6, 8, 13, 15], 3, 3, -1)",
+                        "([9, 12, 1, 3, 19, 11, 19], 1, 1, 1)",
+                        "([17, 16, 15, 14, 17, 1, 9, 3, 3, 6, 19], 3, 2, 15)",
+                        "([5, 14, 1, 11, 5, 16, 16, 13], 1, 2, 11)"
+                    ]
+                },
+                "body": "        result = run_min_days(Solution, bloom_day, m, k)\n        assert_min_days(result, expected)"
+            },
+            {
+                "name": "test_min_days_near_limits",
+                "signature": "(self, bloom_day: list[int], m: int, k: int, expected: int)",
+                "parametrize": "bloom_day, m, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([1] * 100000, 100000, 1, 1)",
+                        "([10**9] * 100000, 1, 100000, 10**9)",
+                        "(list(range(1, 100001)), 50000, 2, 100000)",
+                        "([1] * 100000, 10**6, 1, -1)"
+                    ]
+                },
+                "body": "        result = run_min_days(Solution, bloom_day, m, k)\n        assert_min_days(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_days, assert_min_days\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nbloom_day = [1, 10, 3, 10, 2]\nm = 3\nk = 1\nexpected = 3",
+    "playground_run": "result = run_min_days(Solution, bloom_day, m, k)\nresult",
+    "playground_assert": "assert_min_days(result, expected)"
+}

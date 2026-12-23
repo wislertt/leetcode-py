@@ -1,0 +1,106 @@
+{
+    "problem_name": "people_whose_list_of_favorite_companies_is_not_a_subset_of_another_list",
+    "solution_class_name": "Solution",
+    "problem_number": "1452",
+    "problem_title": "People Whose List of Favorite Companies Is Not a Subset of Another List",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given the array `favoriteCompanies` where `favoriteCompanies[i]` is the list of favorites companies for the `ith` person (**indexed from 0**).\n\n*Return the indices of people whose list of favorite companies is not a **subset** of any other list of favorites companies*. You must return the indices in increasing order.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: favoriteCompanies = [[\"leetcode\",\"google\",\"facebook\"],[\"google\",\"microsoft\"],[\"google\",\"facebook\"],[\"google\"],[\"amazon\"]]\nOutput: [0,1,4]\nExplanation: Person with index=2 has favoriteCompanies[2]=[\"google\",\"facebook\"] which is a subset of favoriteCompanies[0]=[\"leetcode\",\"google\",\"facebook\"] corresponding to the person with index 0.\nPerson with index=3 has favoriteCompanies[3]=[\"google\"] which is a subset of favoriteCompanies[0]=[\"leetcode\",\"google\",\"facebook\"] and favoriteCompanies[1]=[\"google\",\"microsoft\"].\nOther lists of favorite companies are not a subset of another list, therefore, the answer is [0,1,4].\n```"
+            },
+            {
+                "content": "```\nInput: favoriteCompanies = [[\"leetcode\",\"google\",\"facebook\"],[\"leetcode\",\"amazon\"],[\"facebook\",\"google\"]]\nOutput: [0,1]\nExplanation: In this case favoriteCompanies[2]=[\"facebook\",\"google\"] is a subset of favoriteCompanies[0]=[\"leetcode\",\"google\",\"facebook\"], therefore, the answer is [0,1].\n```"
+            },
+            {
+                "content": "```\nInput: favoriteCompanies = [[\"leetcode\"],[\"google\"],[\"facebook\"],[\"amazon\"]]\nOutput: [0,1,2,3]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= favoriteCompanies.length <= 100`\n- `1 <= favoriteCompanies[i].length <= 500`\n- `1 <= favoriteCompanies[i][j].length <= 20`\n- All strings in `favoriteCompanies[i]` are **distinct**.\n- All lists of favorite companies are **distinct**, that is, If we sort alphabetically each list then `favoriteCompanies[i] != favoriteCompanies[j].`\n- All strings consist of lowercase English letters only.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "people_indexes",
+    "helpers_run_signature": "(solution_class: type, favorite_companies: list[list[str]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.people_indexes(favorite_companies)",
+    "helpers_assert_name": "people_indexes",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_people_indexes, run_people_indexes\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "PeopleWhoseListOfFavoriteCompaniesIsNotASubsetOfAnotherList",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "people_indexes",
+                "signature": "(self, favorite_companies: list[list[str]]) -> list[int]",
+                "body": "        # TODO: Implement people_indexes\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_people_indexes",
+                "signature": "(self, favorite_companies: list[list[str]], expected: list[int])",
+                "parametrize": "favorite_companies, expected",
+                "test_cases": {
+                    "list": [
+                        "([['leetcode', 'google', 'facebook'], ['google', 'microsoft'], ['google', 'facebook'], ['google'], ['amazon']], [0, 1, 4])",
+                        "([['leetcode', 'google', 'facebook'], ['leetcode', 'amazon'], ['facebook', 'google']], [0, 1])",
+                        "([['leetcode'], ['google'], ['facebook'], ['amazon']], [0, 1, 2, 3])",
+                        "([['a']], [0])",
+                        "([['a'], ['a', 'b']], [1])",
+                        "([['a', 'b'], ['b']], [0])",
+                        "([['a'], ['a', 'b'], ['a', 'b', 'c'], ['a', 'b', 'c', 'd']], [3])",
+                        "([['a', 'b'], ['b', 'c'], ['c', 'a']], [0, 1, 2])",
+                        "([['a', 'b'], ['c', 'd'], ['a', 'c'], ['a', 'b', 'c', 'd']], [3])",
+                        "([['zzzzzzzzzzzzzzzzzzzz'], ['zzzzzzzzzzzzzzzzzzz'], ['zzzzzzzzzzzzzzzzzzzz', 'zzzzzzzzzzzzzzzzzzz']], [2])",
+                        "([['ab', 'c'], ['a', 'bc'], ['abc']], [0, 1, 2])",
+                        "([['d', 'a', 'b'], ['e', 'c', 'd', 'a'], ['e', 'a'], ['b', 'd', 'c'], ['e'], ['d', 'b', 'c', 'a'], ['e', 'd', 'a'], ['b', 'a']], [1, 5])",
+                        "([['c', 'd'], ['b', 'd', 'a'], ['a', 'b', 'e', 'c'], ['c', 'a']], [0, 1, 2])",
+                        "([['a', 'c', 'b'], ['e', 'd', 'b', 'c'], ['e', 'c'], ['c', 'b', 'd'], ['d', 'e', 'c']], [0, 1])",
+                        "([['a', 'd'], ['b'], ['e', 'c', 'd', 'b'], ['c', 'b', 'd'], ['d', 'c']], [0, 2])"
+                    ]
+                },
+                "body": "        result = run_people_indexes(Solution, favorite_companies)\n        assert_people_indexes(result, expected)"
+            },
+            {
+                "name": "test_people_indexes_near_limits",
+                "signature": "(self, favorite_companies: list[list[str]], expected: list[int])",
+                "parametrize": "favorite_companies, expected",
+                "test_cases": {
+                    "list": [
+                        "([['c' + chr(97 + j // 26) + chr(97 + j % 26) for j in range(500 - i)] for i in range(100)], [0])",
+                        "([['u' + chr(97 + i // 26) + chr(97 + i % 26), *('s' + chr(97 + j // 26) + chr(97 + j % 26) for j in range(499))] for i in range(100)], list(range(100)))"
+                    ]
+                },
+                "body": "        result = run_people_indexes(Solution, favorite_companies)\n        assert_people_indexes(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_people_indexes, assert_people_indexes\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nfavorite_companies = [\n    ['leetcode', 'google', 'facebook'],\n    ['google', 'microsoft'],\n    ['google', 'facebook'],\n    ['google'],\n    ['amazon'],\n]\nexpected = [0, 1, 4]",
+    "playground_run": "result = run_people_indexes(Solution, favorite_companies)\nresult",
+    "playground_assert": "assert_people_indexes(result, expected)"
+}

@@ -1,0 +1,108 @@
+{
+    "problem_name": "maximum_area_of_a_piece_of_cake_after_horizontal_and_vertical_cuts",
+    "solution_class_name": "Solution",
+    "problem_number": "1465",
+    "problem_title": "Maximum Area of a Piece of Cake After Horizontal and Vertical Cuts",
+    "difficulty": "Medium",
+    "topics": "Array, Greedy, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a rectangular cake of size `h x w` and two arrays of integers `horizontalCuts` and `verticalCuts` where:\n\n- `horizontalCuts[i]` is the distance from the top of the rectangular cake to the i<sup>th</sup> horizontal cut and similarly, and\n- `verticalCuts[j]` is the distance from the left of the rectangular cake to the j<sup>th</sup> vertical cut.\n\nReturn *the maximum area of a piece of cake after you cut at each horizontal and vertical position provided in the arrays* `horizontalCuts` *and* `verticalCuts`. Since the answer can be a large number, return this **modulo** 10<sup>9</sup> + 7.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/05/14/leetcode_max_area_2.png)\n\n```\nInput: h = 5, w = 4, horizontalCuts = [1,2,4], verticalCuts = [1,3]\nOutput: 4\nExplanation: The figure above represents the given rectangular cake. Red lines are the horizontal and vertical cuts. After you cut the cake, the green piece of cake has the maximum area.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/05/14/leetcode_max_area_3.png)\n\n```\nInput: h = 5, w = 4, horizontalCuts = [3,1], verticalCuts = [1]\nOutput: 6\nExplanation: The figure above represents the given rectangular cake. Red lines are the horizontal and vertical cuts. After you cut the cake, the green and yellow pieces of cake have the maximum area.\n```"
+            },
+            {
+                "content": "```\nInput: h = 5, w = 4, horizontalCuts = [3], verticalCuts = [3]\nOutput: 9\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>2 <= h, w <= 10<sup>9</sup></code>\n- <code>1 <= horizontalCuts.length <= min(h - 1, 10<sup>5</sup>)</code>\n- <code>1 <= verticalCuts.length <= min(w - 1, 10<sup>5</sup>)</code>\n- `1 <= horizontalCuts[i] < h`\n- `1 <= verticalCuts[i] < w`\n- All the elements in `horizontalCuts` are distinct.\n- All the elements in `verticalCuts` are distinct.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_area",
+    "helpers_run_signature": "(solution_class: type, h: int, w: int, horizontal_cuts: list[int], vertical_cuts: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_area(h, w, horizontal_cuts, vertical_cuts)",
+    "helpers_assert_name": "max_area",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_area, run_max_area\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumAreaOfAPieceOfCakeAfterHorizontalAndVerticalCuts",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_area",
+                "signature": "(self, h: int, w: int, horizontal_cuts: list[int], vertical_cuts: list[int]) -> int",
+                "body": "        # TODO: Implement max_area\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_area",
+                "signature": "(self, h: int, w: int, horizontal_cuts: list[int], vertical_cuts: list[int], expected: int)",
+                "parametrize": "h, w, horizontal_cuts, vertical_cuts, expected",
+                "test_cases": {
+                    "list": [
+                        "(5, 4, [1, 2, 4], [1, 3], 4)",
+                        "(5, 4, [3, 1], [1], 6)",
+                        "(5, 4, [3], [3], 9)",
+                        "(2, 2, [1], [1], 1)",
+                        "(10, 10, [5], [5], 25)",
+                        "(8, 8, [1, 2, 3, 4, 5, 6, 7], [1, 2, 3, 4, 5, 6, 7], 1)",
+                        "(1000000000, 1000000000, [1], [1], 64)",
+                        "(1000000000, 1000000000, [999999999], [500000000], 28)",
+                        "(1000000000, 2, [500000000], [1], 500000000)",
+                        "(10, 7, [7, 8, 9, 5, 4], [5, 1], 16)",
+                        "(19, 9, [16, 17, 1, 10], [1, 2, 4, 6, 8, 3], 18)",
+                        "(27, 25, [6, 14], [15], 195)",
+                        "(16, 18, [6, 4], [17], 170)",
+                        "(3, 22, [1], [10, 14, 17], 20)",
+                        "(4, 18, [3], [13, 14], 39)",
+                        "(17, 6, [14, 8, 15], [2, 5, 1, 4, 3], 8)"
+                    ]
+                },
+                "body": "        result = run_max_area(Solution, h, w, horizontal_cuts, vertical_cuts)\n        assert_max_area(result, expected)"
+            },
+            {
+                "name": "test_max_area_near_limits",
+                "test_decorator": "",
+                "signature": "(self, h: int, w: int, horizontal_cuts: list[int], vertical_cuts: list[int], expected: int)",
+                "parametrize": "h, w, horizontal_cuts, vertical_cuts, expected",
+                "test_cases": {
+                    "list": [
+                        "(1000000000, 1000000000, list(range(1, 100001)), list(range(1, 100001)), 1399979)",
+                        "(100001, 100001, list(range(1, 100001)), list(range(100000, 0, -1)), 1)",
+                        "(1000000000, 1000000000, list(range(5000, 500000001, 5000)), list(range(999995000, 0, -10000)), 999965007)"
+                    ]
+                },
+                "body": "        result = run_max_area(Solution, h, w, horizontal_cuts, vertical_cuts)\n        assert_max_area(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_area, assert_max_area\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nh = 5\nw = 4\nhorizontal_cuts = [1, 2, 4]\nvertical_cuts = [1, 3]\nexpected = 4",
+    "playground_run": "result = run_max_area(Solution, h, w, horizontal_cuts, vertical_cuts)\nresult",
+    "playground_assert": "assert_max_area(result, expected)"
+}

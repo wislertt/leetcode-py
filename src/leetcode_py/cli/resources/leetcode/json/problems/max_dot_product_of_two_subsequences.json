@@ -1,0 +1,109 @@
+{
+    "problem_name": "max_dot_product_of_two_subsequences",
+    "solution_class_name": "Solution",
+    "problem_number": "1458",
+    "problem_title": "Max Dot Product of Two Subsequences",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming, Longest Common Subsequence",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given two arrays `nums1` and `nums2`.\n\nReturn the maximum dot product between **non-empty** subsequences of `nums1` and `nums2` with the same length.\n\nA subsequence of an array is a new array which is formed from the original array by deleting some (can be none) of the characters without disturbing the relative positions of the remaining characters. (ie, `[2,3,5]` is a subsequence of `[1,2,3,4,5]` while `[1,5,3]` is not).",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums1 = [2,1,-2,5], nums2 = [3,0,-6]\nOutput: 18\nExplanation: Take subsequence [2,-2] from nums1 and subsequence [3,-6] from nums2.\nTheir dot product is (2*3 + (-2)*(-6)) = 18.\n```"
+            },
+            {
+                "content": "```\nInput: nums1 = [3,-2], nums2 = [2,-6,7]\nOutput: 21\nExplanation: Take subsequence [3] from nums1 and subsequence [7] from nums2.\nTheir dot product is (3*7) = 21.\n```"
+            },
+            {
+                "content": "```\nInput: nums1 = [-1,-1], nums2 = [1,1]\nOutput: -1\nExplanation: Take subsequence [-1] from nums1 and subsequence [1] from nums2.\nTheir dot product is -1.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= nums1.length, nums2.length <= 500`\n- `-1000 <= nums1[i], nums2[i] <= 1000`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_dot_product",
+    "helpers_run_signature": "(solution_class: type, nums1: list[int], nums2: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_dot_product(nums1, nums2)",
+    "helpers_assert_name": "max_dot_product",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_dot_product, run_max_dot_product\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaxDotProductOfTwoSubsequences",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_dot_product",
+                "signature": "(self, nums1: list[int], nums2: list[int]) -> int",
+                "body": "        # TODO: Implement max_dot_product\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_dot_product",
+                "signature": "(self, nums1: list[int], nums2: list[int], expected: int)",
+                "parametrize": "nums1, nums2, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 1, -2, 5], [3, 0, -6], 18)",
+                        "([3, -2], [2, -6, 7], 21)",
+                        "([-1, -1], [1, 1], -1)",
+                        "([5], [4], 20)",
+                        "([-1000], [1000], -1000000)",
+                        "([-1000], [-1000], 1000000)",
+                        "([0], [0], 0)",
+                        "([-3, -8], [2, 10], -6)",
+                        "([1, 2, 3], [1, 2, 3], 14)",
+                        "([4, 4, 4], [4, 4], 32)",
+                        "([-5, -1, -2], [-3, -4], 23)",
+                        "([0, -2, 0], [3, 3], 0)",
+                        "([-10, 20, 10, 7], [17, -19, 6, -11, 2, 2], 414)",
+                        "([-15, -11, -18, 4], [8, 17, -12, 3, 6, 5, -18], 504)",
+                        "([-12, 4, 20, 18, 15], [16, -15, -8, -5, 3], 374)",
+                        "([-5, -12, 4, -13, -20, -10, 4], [-8, 8, -13], 388)",
+                        "([-15, 2, 20, -12], [-19, 3, -12, 12], 531)",
+                        "([4, 10, 19, 19, 15, -9, 0], [-18, 3, 11, 5], 341)"
+                    ]
+                },
+                "body": "        result = run_max_dot_product(Solution, nums1, nums2)\n        assert_max_dot_product(result, expected)"
+            },
+            {
+                "name": "test_max_dot_product_near_limits",
+                "signature": "(self, nums1: list[int], nums2: list[int], expected: int)",
+                "parametrize": "nums1, nums2, expected",
+                "test_cases": {
+                    "list": [
+                        "([1000] * 500, [1000] * 500, 500000000)",
+                        "([-1000] * 500, [1000] * 500, -1000000)"
+                    ]
+                },
+                "body": "        result = run_max_dot_product(Solution, nums1, nums2)\n        assert_max_dot_product(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_dot_product, assert_max_dot_product\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums1 = [2, 1, -2, 5]\nnums2 = [3, 0, -6]\nexpected = 18",
+    "playground_run": "result = run_max_dot_product(Solution, nums1, nums2)\nresult",
+    "playground_assert": "assert_max_dot_product(result, expected)"
+}

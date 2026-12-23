@@ -1,0 +1,105 @@
+{
+    "problem_name": "subrectangle_queries",
+    "solution_class_name": "SubrectangleQueries",
+    "problem_number": "1476",
+    "problem_title": "Subrectangle Queries",
+    "difficulty": "Medium",
+    "topics": "Array, Design, Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Implement the class `SubrectangleQueries` which receives a `rows x cols` rectangle as a matrix of integers in the constructor and supports two methods:\n\n1. `updateSubrectangle(int row1, int col1, int row2, int col2, int newValue)`\n\n   Updates all values with `newValue` in the subrectangle whose upper left coordinate is `(row1,col1)` and bottom right coordinate is `(row2,col2)`.\n\n2. `getValue(int row, int col)`\n\n   Returns the current value of the coordinate `(row,col)` from the rectangle.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput\n[\"SubrectangleQueries\",\"getValue\",\"updateSubrectangle\",\"getValue\",\"getValue\",\"updateSubrectangle\",\"getValue\",\"getValue\"]\n[[[[1,2,1],[4,3,4],[3,2,1],[1,1,1]]],[0,2],[0,0,3,2,5],[0,2],[3,1],[3,0,3,2,10],[3,1],[0,2]]\nOutput\n[null,1,null,5,5,null,10,5]\n\nExplanation\nSubrectangleQueries subrectangleQueries = new SubrectangleQueries([[1,2,1],[4,3,4],[3,2,1],[1,1,1]]);\n// The initial rectangle (4x3) looks like:\n// 1 2 1\n// 4 3 4\n// 3 2 1\n// 1 1 1\nsubrectangleQueries.getValue(0, 2); // return 1\nsubrectangleQueries.updateSubrectangle(0, 0, 3, 2, 5);\n// After this update the rectangle looks like:\n// 5 5 5\n// 5 5 5\n// 5 5 5\n// 5 5 5\nsubrectangleQueries.getValue(0, 2); // return 5\nsubrectangleQueries.getValue(3, 1); // return 5\nsubrectangleQueries.updateSubrectangle(3, 0, 3, 2, 10);\n// After this update the rectangle looks like:\n// 5   5   5\n// 5   5   5\n// 5   5   5\n// 10  10  10\nsubrectangleQueries.getValue(3, 1); // return 10\nsubrectangleQueries.getValue(0, 2); // return 5\n```"
+            },
+            {
+                "content": "```\nInput\n[\"SubrectangleQueries\",\"getValue\",\"updateSubrectangle\",\"getValue\",\"getValue\",\"updateSubrectangle\",\"getValue\"]\n[[[[1,1,1],[2,2,2],[3,3,3]]],[0,0],[0,0,2,2,100],[0,0],[2,2],[1,1,2,2,20],[2,2]]\nOutput\n[null,1,null,100,100,null,20]\n\nExplanation\nSubrectangleQueries subrectangleQueries = new SubrectangleQueries([[1,1,1],[2,2,2],[3,3,3]]);\nsubrectangleQueries.getValue(0, 0); // return 1\nsubrectangleQueries.updateSubrectangle(0, 0, 2, 2, 100);\nsubrectangleQueries.getValue(0, 0); // return 100\nsubrectangleQueries.getValue(2, 2); // return 100\nsubrectangleQueries.updateSubrectangle(1, 1, 2, 2, 20);\nsubrectangleQueries.getValue(2, 2); // return 20\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- There will be at most `500` operations considering both methods: `updateSubrectangle` and `getValue`.\n- `1 <= rows, cols <= 100`\n- `rows == rectangle.length`\n- `cols == rectangle[i].length`\n- `0 <= row1 <= row2 < rows`\n- `0 <= col1 <= col2 < cols`\n- `1 <= newValue, rectangle[i][j] <= 10^9`\n- `0 <= row < rows`\n- `0 <= col < cols`",
+    "readme_additional": "",
+    "helpers_imports": "from typing import Any",
+    "helpers_content": "",
+    "helpers_run_name": "subrectangle_queries",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[Any]])",
+    "helpers_run_body": "    queries = None\n    results: list[int | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'SubrectangleQueries':\n            queries = solution_class(*args)\n            results.append(None)\n        elif op == 'update_subrectangle' and queries is not None:\n            queries.update_subrectangle(*args)\n            results.append(None)\n        elif op == 'get_value' and queries is not None:\n            results.append(queries.get_value(*args))\n    return results, queries",
+    "helpers_assert_name": "subrectangle_queries",
+    "helpers_assert_signature": "(result: list[int | None], expected: list[int | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "from typing import Any\n\nimport pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_subrectangle_queries, run_subrectangle_queries\nfrom .solution import SubrectangleQueries",
+    "test_content": "",
+    "test_class_name": "SubrectangleQueries",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, rectangle: list[list[int]]) -> None",
+                "body": "        # TODO: Initialize\n        pass"
+            },
+            {
+                "name": "update_subrectangle",
+                "signature": "(self, row1: int, col1: int, row2: int, col2: int, new_value: int) -> None",
+                "body": "        # TODO: Implement update_subrectangle\n        pass"
+            },
+            {
+                "name": "get_value",
+                "signature": "(self, row: int, col: int) -> int",
+                "body": "        # TODO: Implement get_value\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_subrectangle_queries",
+                "signature": "(self, operations: list[str], inputs: list[list[Any]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['SubrectangleQueries', 'get_value', 'update_subrectangle', 'get_value', 'get_value', 'update_subrectangle', 'get_value', 'get_value'], [[[[1, 2, 1], [4, 3, 4], [3, 2, 1], [1, 1, 1]]], [0, 2], [0, 0, 3, 2, 5], [0, 2], [3, 1], [3, 0, 3, 2, 10], [3, 1], [0, 2]], [None, 1, None, 5, 5, None, 10, 5])",
+                        "(['SubrectangleQueries', 'get_value', 'update_subrectangle', 'get_value', 'get_value', 'update_subrectangle', 'get_value'], [[[[1, 1, 1], [2, 2, 2], [3, 3, 3]]], [0, 0], [0, 0, 2, 2, 100], [0, 0], [2, 2], [1, 1, 2, 2, 20], [2, 2]], [None, 1, None, 100, 100, None, 20])",
+                        "(['SubrectangleQueries', 'get_value'], [[[[7]]], [0, 0]], [None, 7])",
+                        "(['SubrectangleQueries', 'update_subrectangle', 'get_value'], [[[[1]]], [0, 0, 0, 0, 1000000000], [0, 0]], [None, None, 1000000000])",
+                        "(['SubrectangleQueries', 'update_subrectangle', 'get_value', 'get_value', 'get_value', 'get_value'], [[[[1, 2], [3, 4]]], [0, 0, 0, 0, 9], [0, 0], [0, 1], [1, 0], [1, 1]], [None, None, 9, 2, 3, 4])",
+                        "(['SubrectangleQueries', 'update_subrectangle', 'update_subrectangle', 'get_value', 'get_value'], [[[[1, 2], [3, 4]]], [0, 0, 1, 1, 8], [0, 0, 1, 1, 6], [0, 0], [1, 1]], [None, None, None, 6, 6])",
+                        "(['SubrectangleQueries', 'update_subrectangle', 'update_subrectangle', 'get_value', 'get_value', 'get_value', 'get_value'], [[[[1, 2], [3, 4]]], [0, 0, 0, 1, 5], [0, 1, 1, 1, 6], [0, 0], [0, 1], [1, 0], [1, 1]], [None, None, None, 5, 6, 3, 6])",
+                        "(['SubrectangleQueries', 'update_subrectangle', 'get_value', 'get_value', 'get_value', 'get_value'], [[[[1, 2, 3, 4, 5]]], [0, 1, 0, 3, 9], [0, 0], [0, 1], [0, 3], [0, 4]], [None, None, 1, 9, 9, 5])",
+                        "(['SubrectangleQueries', 'update_subrectangle', 'get_value', 'get_value', 'get_value', 'get_value'], [[[[1], [2], [3], [4]]], [1, 0, 2, 0, 7], [0, 0], [1, 0], [2, 0], [3, 0]], [None, None, 1, 7, 7, 4])",
+                        "(['SubrectangleQueries', 'get_value', 'update_subrectangle', 'get_value', 'get_value'], [[[[5, 5], [5, 5]]], [1, 1], [1, 1, 1, 1, 5], [1, 1], [0, 0]], [None, 5, None, 5, 5])",
+                        "(['SubrectangleQueries', 'update_subrectangle', 'get_value', 'update_subrectangle', 'get_value', 'update_subrectangle', 'get_value', 'update_subrectangle', 'get_value'], [[[[9, 1, 4], [6, 3, 7], [3, 2, 5]]], [1, 2, 1, 2, 37], [1, 1], [0, 0, 1, 0, 79], [1, 1], [0, 0, 2, 0, 78], [0, 1], [1, 0, 1, 0, 77], [2, 1]], [None, None, 3, None, 3, None, 1, None, 2])",
+                        "(['SubrectangleQueries', 'update_subrectangle', 'get_value', 'update_subrectangle', 'get_value', 'update_subrectangle', 'get_value', 'update_subrectangle', 'get_value'], [[[[6, 4, 9, 9, 3], [4, 4, 3, 6, 8], [6, 8, 7, 4, 6], [7, 7, 3, 1, 1]]], [0, 3, 3, 3, 75], [3, 2], [0, 0, 1, 0, 64], [1, 2], [3, 2, 3, 3, 67], [0, 0], [3, 2, 3, 4, 55], [3, 0]], [None, None, 3, None, 3, None, 64, None, 7])",
+                        "(['SubrectangleQueries', 'update_subrectangle', 'get_value', 'update_subrectangle', 'get_value', 'update_subrectangle', 'get_value', 'update_subrectangle', 'get_value'], [[[[6, 2, 7, 1], [4, 9, 9, 3], [1, 8, 4, 8], [5, 8, 8, 2], [4, 7, 8, 7]]], [0, 0, 2, 1, 92], [3, 0], [2, 0, 3, 3, 42], [0, 1], [0, 0, 3, 0, 90], [0, 2], [3, 0, 4, 3, 22], [4, 0]], [None, None, 5, None, 92, None, 7, None, 22])",
+                        "(['SubrectangleQueries', 'update_subrectangle', 'get_value', 'update_subrectangle', 'get_value', 'update_subrectangle', 'get_value', 'update_subrectangle', 'get_value'], [[[[4, 1, 9, 8, 1, 7], [4, 1, 3, 2, 4, 2], [9, 8, 9, 1, 9, 6], [2, 4, 8, 6, 3, 8], [8, 7, 6, 4, 5, 8], [6, 1, 5, 6, 5, 5]]], [2, 2, 5, 4, 50], [1, 4], [0, 0, 5, 5, 46], [3, 4], [0, 0, 2, 1, 31], [2, 2], [2, 2, 2, 4, 79], [3, 3]], [None, None, 4, None, 46, None, 46, None, 46])"
+                    ]
+                },
+                "body": "        result, _ = run_subrectangle_queries(SubrectangleQueries, operations, inputs)\n        assert_subrectangle_queries(result, expected)"
+            },
+            {
+                "name": "test_subrectangle_queries_near_limits",
+                "signature": "(self, operations: list[str], inputs: list[list[Any]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['SubrectangleQueries', *['update_subrectangle', 'get_value'] * 250], [[[[1] * 100 for _ in range(100)]], *[[0, 0, 99, 99, 10**9], [99, 99]] * 250], [None, *[None, 10**9] * 250])"
+                    ]
+                },
+                "body": "        result, _ = run_subrectangle_queries(SubrectangleQueries, operations, inputs)\n        assert_subrectangle_queries(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_subrectangle_queries, assert_subrectangle_queries\nfrom solution import SubrectangleQueries",
+    "playground_setup": "# Example test case\noperations = ['SubrectangleQueries', 'get_value', 'update_subrectangle', 'get_value', 'get_value', 'update_subrectangle', 'get_value']\ninputs = [[[[1, 1, 1], [2, 2, 2], [3, 3, 3]]], [0, 0], [0, 0, 2, 2, 100], [0, 0], [2, 2], [1, 1, 2, 2, 20], [2, 2]]\nexpected = [None, 1, None, 100, 100, None, 20]",
+    "playground_run": "result, queries = run_subrectangle_queries(SubrectangleQueries, operations, inputs)\nprint(result)\nqueries",
+    "playground_assert": "assert_subrectangle_queries(result, expected)"
+}

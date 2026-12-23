@@ -1,0 +1,105 @@
+{
+    "problem_name": "rearrange_words_in_a_sentence",
+    "solution_class_name": "Solution",
+    "problem_number": "1451",
+    "problem_title": "Rearrange Words in a Sentence",
+    "difficulty": "Medium",
+    "topics": "String, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a sentence `text` (a *sentence* is a string of space-separated words) in the following format:\n\n- First letter is in upper case.\n- Each word in `text` are separated by a single space.\n\nYour task is to rearrange the words in text such that all words are rearranged in an increasing order of their lengths. If two words have the same length, arrange them in their original order.\n\nReturn the new text following the format shown above.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: text = \"Leetcode is cool\"\nOutput: \"Is cool leetcode\"\nExplanation: There are 3 words, \"Leetcode\" of length 8, \"is\" of length 2 and \"cool\" of length 4.\nOutput is ordered by length and the new first word starts with capital letter.\n```"
+            },
+            {
+                "content": "```\nInput: text = \"Keep calm and code on\"\nOutput: \"On and keep calm code\"\nExplanation: Output is ordered as follows:\n\"On\" 2 letters.\n\"and\" 3 letters.\n\"keep\" 4 letters in case of tie order by position in original text.\n\"calm\" 4 letters.\n\"code\" 4 letters.\n```"
+            },
+            {
+                "content": "```\nInput: text = \"To be or not to be\"\nOutput: \"To be or to be not\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `text` begins with a capital letter and then contains lowercase letters and single space between words.\n- `1 <= text.length <= 10^5`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "arrange_words",
+    "helpers_run_signature": "(solution_class: type, text: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.arrange_words(text)",
+    "helpers_assert_name": "arrange_words",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_arrange_words, run_arrange_words\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "RearrangeWordsInASentence",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "arrange_words",
+                "signature": "(self, text: str) -> str",
+                "body": "        # TODO: Implement arrange_words\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_arrange_words",
+                "signature": "(self, text: str, expected: str)",
+                "parametrize": "text, expected",
+                "test_cases": {
+                    "list": [
+                        "('Leetcode is cool', 'Is cool leetcode')",
+                        "('Keep calm and code on', 'On and keep calm code')",
+                        "('To be or not to be', 'To be or to be not')",
+                        "('A', 'A')",
+                        "('Hello', 'Hello')",
+                        "('Ab c', 'C ab')",
+                        "('Aa bb cc', 'Aa bb cc')",
+                        "('Zz yy x', 'X zz yy')",
+                        "('I am a student of this school', 'I a am of this school student')",
+                        "('Ccc bb a', 'A bb ccc')",
+                        "('A bb ccc dddd', 'A bb ccc dddd')",
+                        "('Same same same', 'Same same same')",
+                        "('Bab ca bbc bbcbc acbba aacc', 'Ca bab bbc aacc bbcbc acbba')",
+                        "('Ccac bacb cacc babc a bab abbb ca ab', 'A ca ab bab ccac bacb cacc babc abbb')"
+                    ]
+                },
+                "body": "        result = run_arrange_words(Solution, text)\n        assert_arrange_words(result, expected)"
+            },
+            {
+                "name": "test_arrange_words_near_limits",
+                "signature": "(self, text: str, expected: str)",
+                "parametrize": "text, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('A' + 'a' * 99999, 'A' + 'a' * 99999, id='one-long-word')",
+                        "pytest.param('Aaa' + ' b' * 49998, 'B' + ' b' * 49997 + ' aaa', id='many-words')"
+                    ]
+                },
+                "body": "        result = run_arrange_words(Solution, text)\n        assert_arrange_words(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_arrange_words, assert_arrange_words\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntext = 'Leetcode is cool'\nexpected = 'Is cool leetcode'",
+    "playground_run": "result = run_arrange_words(Solution, text)\nresult",
+    "playground_assert": "assert_arrange_words(result, expected)"
+}

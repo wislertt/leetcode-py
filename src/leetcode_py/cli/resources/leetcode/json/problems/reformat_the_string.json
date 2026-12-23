@@ -1,0 +1,108 @@
+{
+    "problem_name": "reformat_the_string",
+    "solution_class_name": "Solution",
+    "problem_number": "1417",
+    "problem_title": "Reformat The String",
+    "difficulty": "Easy",
+    "topics": "String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an alphanumeric string `s`. (**Alphanumeric string** is a string consisting of lowercase English letters and digits).\n\nYou have to find a permutation of the string where no letter is followed by another letter and no digit is followed by another digit. That is, no two adjacent characters have the same type.\n\nReturn *the reformatted string* or return **an empty string** if it is impossible to reformat the string.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"a0b1c2\"\nOutput: \"0a1b2c\"\nExplanation: No two adjacent characters have the same type in \"0a1b2c\". \"a0b1c2\", \"0a1b2c\", \"0c2a1b\" are also valid permutations.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"leetcode\"\nOutput: \"\"\nExplanation: \"leetcode\" has only characters so we cannot separate them by digits.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"1229857369\"\nOutput: \"\"\nExplanation: \"1229857369\" has only digits so we cannot separate them by characters.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 500`\n- `s` consists of only lowercase English letters and/or digits.",
+    "readme_additional": "",
+    "helpers_imports": "from collections import Counter\nfrom itertools import pairwise",
+    "helpers_content": "",
+    "helpers_run_name": "reformat",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.reformat(s)",
+    "helpers_assert_name": "reformat",
+    "helpers_assert_signature": "(result: str, s: str, expected: str) -> bool",
+    "helpers_assert_body": "    if not expected:\n        assert result == ''\n        return True\n    assert Counter(result) == Counter(s)\n    assert all(a.isdigit() != b.isdigit() for a, b in pairwise(result))\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_reformat, run_reformat\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ReformatTheString",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "reformat",
+                "signature": "(self, s: str) -> str",
+                "body": "        # TODO: Implement reformat\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_reformat",
+                "signature": "(self, s: str, expected: str)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('a0b1c2', '0a1b2c')",
+                        "('leetcode', '')",
+                        "('1229857369', '')",
+                        "('covid2019', 'c2o0v1i9d')",
+                        "('ab123', '1a2b3')",
+                        "('a', 'a')",
+                        "('7', '7')",
+                        "('a1', 'a1')",
+                        "('1a', 'a1')",
+                        "('ab', '')",
+                        "('12', '')",
+                        "('abc1', '')",
+                        "('a123', '')",
+                        "('abc12', 'a1b2c')",
+                        "('aa00', 'a0a0')",
+                        "('zzzz999', 'z9z9z9z')"
+                    ]
+                },
+                "body": "        result = run_reformat(Solution, s)\n        assert_reformat(result, s, expected)"
+            },
+            {
+                "name": "test_reformat_near_limits",
+                "signature": "(self, s: str, expected: str)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('a' * 250 + '1' * 250, 'a1' * 250)",
+                        "('a' * 251 + '1' * 249, '')",
+                        "('z' * 500, '')"
+                    ]
+                },
+                "body": "        result = run_reformat(Solution, s)\n        assert_reformat(result, s, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_reformat, assert_reformat\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'a0b1c2'\nexpected = '0a1b2c'",
+    "playground_run": "result = run_reformat(Solution, s)\nresult",
+    "playground_assert": "assert_reformat(result, s, expected)"
+}

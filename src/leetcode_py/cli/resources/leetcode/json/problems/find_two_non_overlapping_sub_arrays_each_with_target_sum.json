@@ -1,0 +1,112 @@
+{
+    "problem_name": "find_two_non_overlapping_sub_arrays_each_with_target_sum",
+    "solution_class_name": "Solution",
+    "problem_number": "1477",
+    "problem_title": "Find Two Non-overlapping Sub-arrays Each With Target Sum",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, Binary Search, Dynamic Programming, Sliding Window",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array of integers `arr` and an integer `target`.\n\nYou have to find **two non-overlapping sub-arrays** of `arr` each with a sum equal `target`. There can be multiple answers so you have to find an answer where the sum of the lengths of the two sub-arrays is **minimum**.\n\nReturn the **minimum** sum of the lengths of the two required sub-arrays, or return `-1` if you cannot find such two sub-arrays.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: arr = [3,2,2,4,3], target = 3\nOutput: 2\nExplanation: Only two sub-arrays have sum = 3 ([3] and [3]). The sum of their lengths is 2.\n```"
+            },
+            {
+                "content": "```\nInput: arr = [7,3,4,7], target = 7\nOutput: 2\nExplanation: Although we have three non-overlapping sub-arrays of sum = 7 ([7], [3,4] and [7]), but we will choose the first and third sub-arrays as the sum of their lengths is 2.\n```"
+            },
+            {
+                "content": "```\nInput: arr = [4,3,2,6,2,3,4], target = 6\nOutput: -1\nExplanation: We have only one sub-array of sum = 6.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= arr.length <= 10<sup>5</sup></code>\n- `1 <= arr[i] <= 1000`\n- <code>1 <= target <= 10<sup>8</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_sum_of_lengths",
+    "helpers_run_signature": "(solution_class: type, arr: list[int], target: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_sum_of_lengths(arr, target)",
+    "helpers_assert_name": "min_sum_of_lengths",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_sum_of_lengths, run_min_sum_of_lengths\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindTwoNonOverlappingSubArraysEachWithTargetSum",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_sum_of_lengths",
+                "signature": "(self, arr: list[int], target: int) -> int",
+                "body": "        # TODO: Implement min_sum_of_lengths\n        return -1"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_sum_of_lengths",
+                "signature": "(self, arr: list[int], target: int, expected: int)",
+                "parametrize": "arr, target, expected",
+                "body": "        result = run_min_sum_of_lengths(Solution, arr, target)\n        assert_min_sum_of_lengths(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([3, 2, 2, 4, 3], 3, 2)",
+                        "([7, 3, 4, 7], 7, 2)",
+                        "([4, 3, 2, 6, 2, 3, 4], 6, -1)",
+                        "([1], 1, -1)",
+                        "([5], 4, -1)",
+                        "([1, 1], 1, 2)",
+                        "([3, 1, 1, 1, 5, 1, 2, 1], 3, 3)",
+                        "([1, 6, 1], 7, -1)",
+                        "([1, 1, 1, 2, 2, 2, 4, 4], 6, 6)",
+                        "([2, 1, 3, 3, 2, 3, 1], 6, 5)",
+                        "([1000, 1000], 1000, 2)",
+                        "([1, 2, 3, 4, 5, 6], 100, -1)",
+                        "([4, 2, 4, 4, 3, 2, 1, 1, 1, 4, 4, 2, 3], 5, 4)",
+                        "([2, 3, 1, 1, 2, 3, 3, 2], 3, 2)",
+                        "([3, 2, 3, 1, 4, 3, 2, 4], 5, 4)",
+                        "([3, 2, 1, 2, 2, 3, 3, 1, 4, 4, 3, 2, 2], 6, 5)",
+                        "([2, 3, 2, 1, 1, 2], 5, -1)",
+                        "([1, 3, 1, 1, 1, 1, 1, 1, 3], 8, -1)"
+                    ]
+                }
+            },
+            {
+                "name": "test_min_sum_of_lengths_near_limits",
+                "test_decorator": "",
+                "signature": "(self, arr: list[int], target: int, expected: int)",
+                "parametrize": "arr, target, expected",
+                "body": "        result = run_min_sum_of_lengths(Solution, arr, target)\n        assert_min_sum_of_lengths(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([1] * 100000, 1, 2)",
+                        "([1] * 100000, 50000, 100000)",
+                        "([1] * 100000, 50001, -1)",
+                        "([1000] * 100000, 100000000, -1)",
+                        "([1000] * 100000, 50000000, 100000)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_sum_of_lengths, assert_min_sum_of_lengths\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narr = [3, 2, 2, 4, 3]\ntarget = 3\nexpected = 2",
+    "playground_run": "result = run_min_sum_of_lengths(Solution, arr, target)\nresult",
+    "playground_assert": "assert_min_sum_of_lengths(result, expected)"
+}

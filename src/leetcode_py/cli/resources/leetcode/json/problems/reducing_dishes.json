@@ -1,0 +1,109 @@
+{
+    "problem_name": "reducing_dishes",
+    "solution_class_name": "Solution",
+    "problem_number": "1402",
+    "problem_title": "Reducing Dishes",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming, Greedy, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A chef has collected data on the `satisfaction` level of his `n` dishes. Chef can cook any dish in 1 unit of time.\n\n**Like-time coefficient** of a dish is defined as the time taken to cook that dish including previous dishes multiplied by its satisfaction level i.e. `time[i] * satisfaction[i]`.\n\nReturn the maximum sum of **like-time coefficient** that the chef can obtain after preparing some amount of dishes.\n\nDishes can be prepared in **any** order and the chef can discard some dishes to get this maximum value.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: satisfaction = [-1,-8,0,5,-9]\nOutput: 14\nExplanation: After removing the second and last dish, the maximum total like-time coefficient is\n(-1*1 + 0*2 + 5*3 = 14). Each dish is prepared in one unit of time.\n```"
+            },
+            {
+                "content": "```\nInput: satisfaction = [4,3,2]\nOutput: 20\nExplanation: Dishes can be prepared in any order, (2*1 + 3*2 + 4*3 = 20)\n```"
+            },
+            {
+                "content": "```\nInput: satisfaction = [-1,-4,-5]\nOutput: 0\nExplanation: People do not like the dishes. No dish is prepared.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == satisfaction.length`\n- `1 <= n <= 500`\n- `-1000 <= satisfaction[i] <= 1000`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_satisfaction",
+    "helpers_run_signature": "(solution_class: type, satisfaction: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_satisfaction(satisfaction)",
+    "helpers_assert_name": "max_satisfaction",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_satisfaction, run_max_satisfaction\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ReducingDishes",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_satisfaction",
+                "signature": "(self, satisfaction: list[int]) -> int",
+                "body": "        # TODO: Implement max_satisfaction\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_satisfaction",
+                "signature": "(self, satisfaction: list[int], expected: int)",
+                "parametrize": "satisfaction, expected",
+                "test_cases": {
+                    "list": [
+                        "([-1, -8, 0, 5, -9], 14)",
+                        "([4, 3, 2], 20)",
+                        "([-1, -4, -5], 0)",
+                        "([5], 5)",
+                        "([-5], 0)",
+                        "([0], 0)",
+                        "([1000], 1000)",
+                        "([-1000], 0)",
+                        "([0, 0, 0], 0)",
+                        "([2, 2, 2], 12)",
+                        "([-1, 1], 1)",
+                        "([-2, 5, -1, 3], 25)",
+                        "([1, 2, 3, 4, 5], 55)",
+                        "([-3, -2, -1, 10], 30)",
+                        "([19, -19, 12, -18, 2, 17], 198)",
+                        "([-17, -4, 11, -4, -5, 17, -17, -13], 106)",
+                        "([20, -10, -19, -8, 17, -7, 14, 6, 1, 12], 499)"
+                    ]
+                },
+                "body": "        result = run_max_satisfaction(Solution, satisfaction)\n        assert_max_satisfaction(result, expected)"
+            },
+            {
+                "name": "test_max_satisfaction_near_limits",
+                "signature": "(self, satisfaction: list[int], expected: int)",
+                "parametrize": "satisfaction, expected",
+                "test_cases": {
+                    "list": [
+                        "([1000] * 500, 125250000)",
+                        "([-1000] * 500, 0)",
+                        "([-1000] * 250 + [1000] * 250, 62500000)"
+                    ]
+                },
+                "body": "        result = run_max_satisfaction(Solution, satisfaction)\n        assert_max_satisfaction(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_satisfaction, assert_max_satisfaction\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nsatisfaction = [-1, -8, 0, 5, -9]\nexpected = 14",
+    "playground_run": "result = run_max_satisfaction(Solution, satisfaction)\nresult",
+    "playground_assert": "assert_max_satisfaction(result, expected)"
+}

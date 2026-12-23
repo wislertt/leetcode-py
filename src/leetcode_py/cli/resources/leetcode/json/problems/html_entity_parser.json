@@ -1,0 +1,106 @@
+{
+    "problem_name": "html_entity_parser",
+    "solution_class_name": "Solution",
+    "problem_number": "1410",
+    "problem_title": "HTML Entity Parser",
+    "difficulty": "Medium",
+    "topics": "Hash Table, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "**HTML entity parser** is the parser that takes HTML code as input and replace all the entities of the special characters by the characters itself.\n\nThe special characters and their entities for HTML are:\n\n- **Quotation Mark:** the entity is `&quot;` and symbol character is `\"`.\n- **Single Quote Mark:** the entity is `&apos;` and symbol character is `'`.\n- **Ampersand:** the entity is `&amp;` and symbol character is `&`.\n- **Greater Than Sign:** the entity is `&gt;` and symbol character is `>`.\n- **Less Than Sign:** the entity is `&lt;` and symbol character is `<`.\n- **Slash:** the entity is `&frasl;` and symbol character is `/`.\n\nGiven the input `text` string to the HTML parser, you have to implement the entity parser.\n\nReturn *the text after replacing the entities by the special characters*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: text = \"&amp; is an HTML entity but &ambassador; is not.\"\nOutput: \"& is an HTML entity but &ambassador; is not.\"\nExplanation: The parser will replace the &amp; entity by &\n```"
+            },
+            {
+                "content": "```\nInput: text = \"and I quote: &quot;...&quot;\"\nOutput: \"and I quote: \\\"...\\\"\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= text.length <= 10^5`\n- The string may contain any possible characters out of all the 256 ASCII characters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "entity_parser",
+    "helpers_run_signature": "(solution_class: type, text: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.entity_parser(text)",
+    "helpers_assert_name": "entity_parser",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_entity_parser, run_entity_parser\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "HTMLEntityParser",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "entity_parser",
+                "signature": "(self, text: str) -> str",
+                "body": "        # TODO: Implement entity_parser\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_entity_parser",
+                "signature": "(self, text: str, expected: str)",
+                "parametrize": "text, expected",
+                "test_cases": {
+                    "list": [
+                        "('&amp; is an HTML entity but &ambassador; is not.', '& is an HTML entity but &ambassador; is not.')",
+                        "('and I quote: &quot;...&quot;', 'and I quote: \"...\"')",
+                        "('Stay home! Practice on Leetcode :)', 'Stay home! Practice on Leetcode :)')",
+                        "('x &gt; y &amp;&amp; x &lt; y is always false', 'x > y && x < y is always false')",
+                        "('leetcode.com&frasl;problemset&frasl;all', 'leetcode.com/problemset/all')",
+                        "('&apos;hello&apos;', \"'hello'\")",
+                        "('&amp;gt;', '&gt;')",
+                        "('&amp;amp;amp;', '&amp;amp;')",
+                        "('&&gt;', '&>')",
+                        "('&quot&quot;', '&quot\"')",
+                        "('a', 'a')",
+                        "('&', '&')",
+                        "('&;', '&;')",
+                        "('&AMP; &Lt;', '&AMP; &Lt;')",
+                        "('&amp &lt &gt', '&amp &lt &gt')",
+                        "('&quot;&apos;&amp;&gt;&lt;&frasl;', '\"\\'&></')"
+                    ]
+                },
+                "body": "        result = run_entity_parser(Solution, text)\n        assert_entity_parser(result, expected)"
+            },
+            {
+                "name": "test_entity_parser_near_limits",
+                "signature": "(self, text: str, expected: str)",
+                "parametrize": "text, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 100000, 'a' * 100000, id='all-letters')",
+                        "pytest.param('&' * 100000, '&' * 100000, id='all-ampersands')",
+                        "pytest.param('&gt;' * 25000, '>' * 25000, id='all-entities')",
+                        "pytest.param('&amp;' * 20000, '&' * 20000, id='all-amp')"
+                    ]
+                },
+                "body": "        result = run_entity_parser(Solution, text)\n        assert_entity_parser(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_entity_parser, assert_entity_parser\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntext = 'and I quote: &quot;...&quot;'\nexpected = 'and I quote: \"...\"'",
+    "playground_run": "result = run_entity_parser(Solution, text)\nresult",
+    "playground_assert": "assert_entity_parser(result, expected)"
+}

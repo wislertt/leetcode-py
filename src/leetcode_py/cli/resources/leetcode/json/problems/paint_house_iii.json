@@ -1,0 +1,108 @@
+{
+    "problem_name": "paint_house_iii",
+    "solution_class_name": "Solution",
+    "problem_number": "1473",
+    "problem_title": "Paint House III",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is a row of `m` houses in a small city, each house must be painted with one of the `n` colors (labeled from `1` to `n`), some houses that have been painted last summer should not be painted again.\n\nA neighborhood is a maximal group of continuous houses that are painted with the same color.\n\n- For example: `houses = [1,2,2,3,3,2,1,1]` contains `5` neighborhoods `[{1}, {2,2}, {3,3}, {2}, {1,1}]`.\n\nGiven an array `houses`, an `m x n` matrix `cost` and an integer `target` where:\n\n- `houses[i]`: is the color of the house `i`, and `0` if the house is not painted yet.\n- `cost[i][j]`: is the cost of paint the house `i` with the color `j + 1`.\n\nReturn *the minimum cost of painting all the remaining houses in such a way that there are exactly* `target` *neighborhoods*. If it is not possible, return `-1`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: houses = [0,0,0,0,0], cost = [[1,10],[10,1],[10,1],[1,10],[5,1]], m = 5, n = 2, target = 3\nOutput: 9\nExplanation: Paint houses of this way [1,2,2,1,1]\nThis array contains target = 3 neighborhoods, [{1}, {2,2}, {1,1}].\nCost of paint all houses (1 + 1 + 1 + 1 + 5) = 9.\n```"
+            },
+            {
+                "content": "```\nInput: houses = [0,2,1,2,0], cost = [[1,10],[10,1],[10,1],[1,10],[5,1]], m = 5, n = 2, target = 3\nOutput: 11\nExplanation: Some houses are already painted, Paint the houses of this way [2,2,1,2,2]\nThis array contains target = 3 neighborhoods, [{2,2}, {1}, {2,2}].\nCost of paint the first and last house (10 + 1) = 11.\n```"
+            },
+            {
+                "content": "```\nInput: houses = [3,1,2,3], cost = [[1,1,1],[1,1,1],[1,1,1],[1,1,1]], m = 4, n = 3, target = 3\nOutput: -1\nExplanation: Houses are already painted with a total of 4 neighborhoods [{3},{1},{2},{3}] different of target = 3.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `m == houses.length == cost.length`\n- `n == cost[i].length`\n- `1 <= m <= 100`\n- `1 <= n <= 20`\n- `1 <= target <= m`\n- `0 <= houses[i] <= n`\n- <code>1 <= cost[i][j] <= 10<sup>4</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_cost",
+    "helpers_run_signature": "(solution_class: type, houses: list[int], cost: list[list[int]], m: int, n: int, target: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_cost(houses, cost, m, n, target)",
+    "helpers_assert_name": "min_cost",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_cost, run_min_cost\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "PaintHouseIII",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_cost",
+                "signature": "(self, houses: list[int], cost: list[list[int]], m: int, n: int, target: int) -> int",
+                "body": "        # TODO: Implement min_cost\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_cost",
+                "signature": "(self, houses: list[int], cost: list[list[int]], m: int, n: int, target: int, expected: int)",
+                "parametrize": "houses, cost, m, n, target, expected",
+                "body": "        result = run_min_cost(Solution, houses, cost, m, n, target)\n        assert_min_cost(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([0, 0, 0, 0, 0], [[1, 10], [10, 1], [10, 1], [1, 10], [5, 1]], 5, 2, 3, 9)",
+                        "([0, 2, 1, 2, 0], [[1, 10], [10, 1], [10, 1], [1, 10], [5, 1]], 5, 2, 3, 11)",
+                        "([3, 1, 2, 3], [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]], 4, 3, 3, -1)",
+                        "([0], [[7, 3, 5]], 1, 3, 1, 3)",
+                        "([2], [[7, 3, 5]], 1, 3, 1, 0)",
+                        "([0, 0, 0], [[1], [2], [3]], 3, 1, 1, 6)",
+                        "([0, 0, 0], [[1], [2], [3]], 3, 1, 2, -1)",
+                        "([1, 2, 1], [[4, 4], [4, 4], [4, 4]], 3, 2, 3, 0)",
+                        "([0, 0, 0, 0], [[1, 5], [1, 5], [1, 5], [1, 5]], 4, 2, 4, 12)",
+                        "([2, 0, 0, 2], [[9, 1], [3, 8], [3, 8], [9, 1]], 4, 2, 1, 16)",
+                        "([0, 0, 0, 1], [[1, 19], [8, 10], [7, 1], [2, 16]], 4, 2, 3, 10)",
+                        "([0, 0, 1, 0, 0, 0, 2], [[11, 2], [15, 16], [8, 6], [16, 16], [18, 14], [19, 15], [1, 14]], 7, 2, 5, 66)",
+                        "([2, 0, 0, 0, 0, 0], [[8, 1], [17, 19], [19, 4], [6, 1], [18, 20], [1, 13]], 6, 2, 3, 55)",
+                        "([1, 0, 0, 1], [[2, 5], [15, 12], [17, 9], [7, 3]], 4, 2, 3, 21)"
+                    ]
+                }
+            },
+            {
+                "name": "test_min_cost_near_limits",
+                "signature": "(self, houses: list[int], cost: list[list[int]], m: int, n: int, target: int, expected: int)",
+                "parametrize": "houses, cost, m, n, target, expected",
+                "body": "        result = run_min_cost(Solution, houses, cost, m, n, target)\n        assert_min_cost(result, expected)",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([0] * 100, [[1] * 20] * 100, 100, 20, 100, 100)",
+                        "([0] * 100, [[10000] * 20] * 100, 100, 20, 1, 1000000)",
+                        "([1] * 100, [[10000] * 20] * 100, 100, 20, 1, 0)",
+                        "([20] * 100, [[1] * 20] * 100, 100, 20, 100, -1)",
+                        "([0] * 100, [list(range(1, 21))] * 100, 100, 20, 50, 125)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_cost, assert_min_cost\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nhouses = [0, 0, 0, 0, 0]\ncost = [[1, 10], [10, 1], [10, 1], [1, 10], [5, 1]]\nm = 5\nn = 2\ntarget = 3\nexpected = 9",
+    "playground_run": "result = run_min_cost(Solution, houses, cost, m, n, target)\nresult",
+    "playground_assert": "assert_min_cost(result, expected)"
+}

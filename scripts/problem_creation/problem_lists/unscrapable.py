@@ -241,6 +241,9 @@ UNSCRAPABLE_HANDLED = [
     (1256, "encode-number"),
     (1257, "smallest-common-region"),
     (1271, "hexspeak"),
+    (1430, "check-if-a-string-is-a-valid-sequence-from-root-to-leaves-path-in-a-binary-tree"),
+    (1469, "find-all-the-lonely-nodes"),
+    (1485, "clone-binary-tree-with-random-pointer"),
 ]
 
 # Todo queue in discovery order. Move a tuple into UNSCRAPABLE_HANDLED once the
@@ -357,6 +360,19 @@ NON_PYTHON_PROBLEMS = [
     (1369, "get-the-second-most-recent-activity"),
     (1378, "replace-employee-id-with-the-unique-identifier"),
     (1384, "total-sales-amount-by-year"),
+    (1393, "capital-gainloss"),
+    (1398, "customers-who-bought-products-a-and-b-but-not-c"),
+    (1407, "top-travellers"),
+    (1412, "find-the-quiet-students-in-all-exams"),
+    (1421, "npv-queries"),
+    (1435, "create-a-session-bar-chart"),
+    (1440, "evaluate-boolean-expression"),
+    (1445, "apples-oranges"),
+    (1454, "active-users"),
+    (1459, "rectangles-area"),
+    (1468, "calculate-salaries"),
+    (1479, "sales-by-day-of-the-week"),
+    (1484, "group-sold-products-by-the-date"),
 ]
 
 

@@ -1,0 +1,97 @@
+{
+    "problem_name": "circle_and_rectangle_overlapping",
+    "solution_class_name": "Solution",
+    "problem_number": "1401",
+    "problem_title": "Circle and Rectangle Overlapping",
+    "difficulty": "Medium",
+    "topics": "Math, Geometry",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a circle represented by its radius `radius` and center coordinates `(xCenter, yCenter)`. You are also given an axis-aligned rectangle represented by `(x1, y1, x2, y2)`, where `(x1, y1)` is the bottom-left corner and `(x2, y2)` is the top-right corner of the rectangle.\n\nReturn `true` if the circle and rectangle overlap; otherwise, return `false`.\n\nTwo shapes overlap if they share at least one point. Points on the boundaries are included, so touching at a single point also counts as overlapping.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/02/20/sample_4_1728.png)\n\n```\nInput: radius = 1, xCenter = 0, yCenter = 0, x1 = 1, y1 = -1, x2 = 3, y2 = 1\nOutput: true\nExplanation: The circle is centered at (0, 0) with radius 1, and the rectangle extends from (1, -1) to (3, 1).\nThe circle and rectangle touch at the point (1, 0), which lies on the circle's boundary and the rectangle's left edge.\nSince they share at least one point, they overlap. Therefore, return true.\n```"
+            },
+            {
+                "content": "```\nInput: radius = 1, xCenter = 1, yCenter = 1, x1 = 1, y1 = -3, x2 = 2, y2 = -1\nOutput: false\nExplanation: The circle is centered at (1, 1) with radius 1, while the rectangle extends from (1, -3) to (2, -1).\nThe closest point on the rectangle to the circle's center is (1, -1). The distance between these points is 2, which is greater than the circle's radius of 1.\nSince the circle cannot reach the rectangle, they do not overlap. Therefore, return false.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2020/02/20/sample_2_1728.png)\n\n```\nInput: radius = 1, xCenter = 0, yCenter = 0, x1 = -1, y1 = 0, x2 = 0, y2 = 1\nOutput: true\nExplanation: The circle is centered at (0, 0) with radius 1, and the rectangle extends from (-1, 0) to (0, 1).\nThe point (0, 0) is both the center of the circle and the bottom-right corner of the rectangle.\nSince this point belongs to both shapes, they overlap. Therefore, return true.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= radius <= 2000`\n- <code>-10<sup>4</sup> <= xCenter, yCenter <= 10<sup>4</sup></code>\n- <code>-10<sup>4</sup> <= x1 < x2 <= 10<sup>4</sup></code>\n- <code>-10<sup>4</sup> <= y1 < y2 <= 10<sup>4</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "check_overlap",
+    "helpers_run_signature": "(solution_class: type, radius: int, x_center: int, y_center: int, x1: int, y1: int, x2: int, y2: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.check_overlap(radius, x_center, y_center, x1, y1, x2, y2)",
+    "helpers_assert_name": "check_overlap",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_check_overlap, run_check_overlap\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CircleAndRectangleOverlapping",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "check_overlap",
+                "signature": "(self, radius: int, x_center: int, y_center: int, x1: int, y1: int, x2: int, y2: int) -> bool",
+                "body": "        # TODO: Implement check_overlap\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_check_overlap",
+                "signature": "(self, radius: int, x_center: int, y_center: int, x1: int, y1: int, x2: int, y2: int, expected: bool)",
+                "parametrize": "radius, x_center, y_center, x1, y1, x2, y2, expected",
+                "test_cases": {
+                    "list": [
+                        "(1, 0, 0, 1, -1, 3, 1, True)",
+                        "(1, 1, 1, 1, -3, 2, -1, False)",
+                        "(1, 0, 0, -1, 0, 0, 1, True)",
+                        "(1, 0, 0, -1, -1, 1, 1, True)",
+                        "(1, 0, 0, -5, -5, 5, 5, True)",
+                        "(10, 0, 0, -1, -1, 1, 1, True)",
+                        "(1, 0, 0, 1, 1, 2, 2, False)",
+                        "(2, 0, 0, 1, 1, 3, 3, True)",
+                        "(5, 0, 0, 3, 4, 6, 8, True)",
+                        "(5, 0, 0, 4, 4, 6, 8, False)",
+                        "(1, 0, 0, -1, 1, 1, 2, True)",
+                        "(1, 0, 0, -3, -1, -2, 1, False)",
+                        "(3, 0, 5, -10, -2, 10, 2, True)",
+                        "(2, 0, 5, -10, -2, 10, 2, False)",
+                        "(2000, -10000, -10000, 9999, 9999, 10000, 10000, False)",
+                        "(2000, 10000, 10000, -10000, -10000, 10000, 10000, True)",
+                        "(2000, -10000, 0, -8000, -1, 10000, 1, True)",
+                        "(2000, -10000, 0, -7999, -1, 10000, 1, False)",
+                        "(1, 10000, -10000, -10000, 9999, -9999, 10000, False)"
+                    ]
+                },
+                "body": "        result = run_check_overlap(Solution, radius, x_center, y_center, x1, y1, x2, y2)\n        assert_check_overlap(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_check_overlap, assert_check_overlap\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nradius = 1\nx_center = 0\ny_center = 0\nx1 = 1\ny1 = -1\nx2 = 3\ny2 = 1\nexpected = True",
+    "playground_run": "result = run_check_overlap(Solution, radius, x_center, y_center, x1, y1, x2, y2)\nresult",
+    "playground_assert": "assert_check_overlap(result, expected)"
+}

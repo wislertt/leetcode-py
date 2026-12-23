@@ -1,0 +1,108 @@
+{
+    "problem_name": "check_if_a_string_can_break_another_string",
+    "solution_class_name": "Solution",
+    "problem_number": "1433",
+    "problem_title": "Check If a String Can Break Another String",
+    "difficulty": "Medium",
+    "topics": "String, Greedy, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given two strings: `s1` and `s2` with the same size, check if some permutation of string `s1` can break some permutation of string `s2` or vice-versa. In other words `s2` can break `s1` or vice-versa.\n\nA string `x` can break string `y` (both of size `n`) if `x[i] >= y[i]` (in alphabetical order) for all `i` between `0` and `n-1`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s1 = \"abc\", s2 = \"xya\"\nOutput: true\nExplanation: \"ayx\" is a permutation of s2=\"xya\" which can break to string \"abc\" which is a permutation of s1=\"abc\".\n```"
+            },
+            {
+                "content": "```\nInput: s1 = \"abe\", s2 = \"acd\"\nOutput: false\nExplanation: All permutations for s1=\"abe\" are: \"abe\", \"aeb\", \"bae\", \"bea\", \"eab\" and \"eba\" and all permutation for s2=\"acd\" are: \"acd\", \"adc\", \"cad\", \"cda\", \"dac\" and \"dca\". However, there is not any permutation from s1 which can break some permutation from s2 and vice-versa.\n```"
+            },
+            {
+                "content": "```\nInput: s1 = \"leetcodee\", s2 = \"interview\"\nOutput: true\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `s1.length == n`\n- `s2.length == n`\n- `1 <= n <= 10^5`\n- All strings consist of lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "check_if_can_break",
+    "helpers_run_signature": "(solution_class: type, s1: str, s2: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.check_if_can_break(s1, s2)",
+    "helpers_assert_name": "check_if_can_break",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_check_if_can_break, run_check_if_can_break\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CheckIfAStringCanBreakAnotherString",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "check_if_can_break",
+                "signature": "(self, s1: str, s2: str) -> bool",
+                "body": "        # TODO: Implement check_if_can_break\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_check_if_can_break",
+                "signature": "(self, s1: str, s2: str, expected: bool)",
+                "parametrize": "s1, s2, expected",
+                "test_cases": {
+                    "list": [
+                        "('abc', 'xya', True)",
+                        "('abe', 'acd', False)",
+                        "('leetcodee', 'interview', True)",
+                        "('a', 'a', True)",
+                        "('a', 'z', True)",
+                        "('z', 'a', True)",
+                        "('abc', 'abc', True)",
+                        "('cba', 'abc', True)",
+                        "('az', 'by', False)",
+                        "('by', 'az', False)",
+                        "('aaaa', 'aaab', True)",
+                        "('aabb', 'abab', True)",
+                        "('aacc', 'bbbb', False)",
+                        "('yopumzgd', 'pamntyya', True)",
+                        "('qwerty', 'asdfgh', True)"
+                    ]
+                },
+                "body": "        result = run_check_if_can_break(Solution, s1, s2)\n        assert_check_if_can_break(result, expected)"
+            },
+            {
+                "name": "test_check_if_can_break_near_limits",
+                "signature": "(self, s1: str, s2: str, expected: bool)",
+                "parametrize": "s1, s2, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 100000, 'z' * 100000, True, id=\"all-a-all-z\")",
+                        "pytest.param('ab' * 50000, 'ba' * 50000, True, id=\"same-letters\")",
+                        "pytest.param('a' * 50000 + 'z' * 50000, 'm' * 100000, False, id=\"crossing\")",
+                        "pytest.param('z' * 99999 + 'a', 'y' * 99999 + 'b', False, id=\"one-letter-off\")"
+                    ]
+                },
+                "body": "        result = run_check_if_can_break(Solution, s1, s2)\n        assert_check_if_can_break(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_check_if_can_break, assert_check_if_can_break\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns1 = 'abc'\ns2 = 'xya'\nexpected = True",
+    "playground_run": "result = run_check_if_can_break(Solution, s1, s2)\nresult",
+    "playground_assert": "assert_check_if_can_break(result, expected)"
+}
