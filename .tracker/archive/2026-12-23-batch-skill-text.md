@@ -1,3 +1,0 @@
-- **Stale steering**: "Scrape output truncation" in `.agents/skills/problem-creation/SKILL.md` tells a batch subagent to scrape to `/tmp/scrape.json`. The batch prompt gives it a saved statement and forbids both. The line is unchanged.
-- **Automated checks**: `scripts/problem_creation/batch.py` clears a lost subagent's `_backup` folder only for a problem the batch created. For a problem the repo already had, the folder stays, so step 3.1 of the batch skill still looks for one.
-- **Read**: `docs/agents/steering.md`, `docs/agents/issue-tracker.md`, `docs/agents/debrief.md`, `CODING_STANDARDS.md`

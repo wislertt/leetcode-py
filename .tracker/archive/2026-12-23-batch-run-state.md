@@ -1,6 +1,0 @@
-- **Stale steering**: `.agents/skills/batch-problem-creation/SKILL.md` and its `web-flow.md` kept all batch state in `/tmp`, which some agent hosts may not write to and which every worktree shared. It is now `.scratch/batch` in the worktree, passed to each subagent as an absolute path.
-- **Automated checks**: `pre-commit run -a` skips untracked files, and the gitleaks hook reads only staged content, so step 3.2 of the batch skill checked no new problem. It now stages the batch's folders first; `git add -N` would not be enough for gitleaks.
-- **Stale steering**: in step 1 of the batch skill, a number LeetCode does not have took a slot in every `next_problem.py --take`, and a first take of only such numbers read as an empty pool. The manifest now keeps a `NOT_FOUND` line and takes one more number for each.
-- **Stale steering**: `.agents/skills/consistency-fix/SKILL.md` still copies solutions to `/tmp`. The batch skill tells its reader to use the state folder instead; the skill itself is unchanged.
-- **Repeated work**: the batch skill's shell blocks were extracted by hand and run against fake scrapes in a clone, because no test covers them (`.tracker/backlog/batch-run-script.md`).
-- **Read**: `CODING_STANDARDS.md`, `docs/agents/debrief.md`, `docs/agents/steering.md`, `docs/agents/issue-tracker.md`

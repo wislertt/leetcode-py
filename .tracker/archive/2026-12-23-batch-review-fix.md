@@ -1,4 +1,0 @@
-- **Stale steering**: step 3.1 of `.agents/skills/batch-problem-creation/SKILL.md` deleted every `leetcode/*_backup`, a contributor's own included, and nothing told the orchestrator to stop late subagents before the gates. Both are fixed in the skill.
-- **Automated checks**: `scripts/problem_creation/batch.py claim` now refuses a working tree with uncommitted changes. It cannot see work that git ignores, or edits made after the claim.
-- **Stale steering**: `AGENTS.md` and `docs/agents/debrief.md` ask every session for a debrief, but "Tickets" in `CONTRIBUTING.md` says a contribution needs no `.tracker/` file. The batch skill now follows `CONTRIBUTING.md`. The two managed files are unchanged.
-- **Read**: `CODING_STANDARDS.md`, `CONTRIBUTING.md`, `docs/agents/debrief.md`, `docs/agents/steering.md`, `docs/agents/issue-tracker.md`, `docs/agents/pstack/comment-sicko.md`
