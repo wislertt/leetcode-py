@@ -31,6 +31,9 @@ LEETCODE_BASE = "https://leetcode.com/problems"
 TITLE_SUFFIXES = (" Python Solution with Tests", " Python Solution")
 DESCRIPTION_LIMIT = 120  # keeps 307 entries under the llms.txt 100k cap
 
+CODE = re.compile(r"```.*?```|`[^`\n]*`", re.DOTALL)
+PASSED_TAG = re.compile(r"</?(?:sup|sub|u|code)>")  # check_descriptions.py keeps them paired
+
 
 def kebab(name: str) -> str:
     return name.replace("_", "-")
@@ -44,13 +47,14 @@ def strip_trailing_ws(text: str) -> str:
 
 
 def mdx_escape(text: str) -> str:
-    """Escape JSX-significant characters (<, {, }) so raw MDX compiles.
+    """Escape JSX-significant characters (<, {, }) so raw MDX compiles, except
+    in the few tags Markdown has no form for (PASSED_TAG).
 
     Fenced blocks and inline code spans stay verbatim: character references
     like &lt; render literally inside code, not as the character."""
-    parts = re.split(r"(```.*?```|`[^`\n]*`)", text, flags=re.DOTALL)
+    parts = re.split(f"({CODE.pattern}|{PASSED_TAG.pattern})", text, flags=re.DOTALL)
     for i, part in enumerate(parts):
-        if part.startswith("`"):
+        if i % 2:
             continue
         parts[i] = part.replace("{", "&#123;").replace("}", "&#125;").replace("<", "&lt;")
     return "".join(parts)
@@ -133,7 +137,7 @@ def validate_mdx(content: str) -> None:
             continue
         if in_fence or line.lstrip().startswith("{/*"):
             continue
-        prose = re.sub(r"`[^`]*`", "", line)
+        prose = PASSED_TAG.sub("", re.sub(r"`[^`]*`", "", line))
         assert "<" not in prose and "{" not in prose and "}" not in prose, (
             f"unescaped JSX character in: {line}"
         )
