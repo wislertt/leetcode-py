@@ -26,7 +26,8 @@ ENTITY = re.compile(r"&#?\w+;")
 CODE_MARKUP = re.compile(rf"{TAG}|{COMMENT}", re.DOTALL)
 PROSE_MARKUP = re.compile(rf"{TAG}|{COMMENT}|{AUTOLINK}|<\?", re.DOTALL)
 
-TYPE_OR_PLACEHOLDER = r"<(?:[A-Z][a-z]\w*|[TKVE]|bool|char|double|float|int|long|string|key)>"
+TYPE_NAME = "bool|byte|char|double|float|int|integer|long|number|short|str|string"
+TYPE_OR_PLACEHOLDER = rf"<(?:[A-Z][a-z]\w*|[TKVE]|{TYPE_NAME}|key)>"
 COMPARISON = r"<\w+ (?:and|or) [\w ]+>"
 ACCEPTED_IN_CODE = re.compile(rf"{TYPE_OR_PLACEHOLDER}|{COMPARISON}")
 
@@ -55,7 +56,8 @@ PROBLEMS_ABOUT_MARKUP = {
 USE_MARKDOWN = "write it in Markdown, or put it in backticks if it is code"
 USE_CODE_TAG = (
     "backticks show it as written, use <code>x<sub>i</sub></code>, or plain text in a fence. "
-    "For a type or placeholder, add its name to TYPE_OR_PLACEHOLDER in check_descriptions.py"
+    "For a type or placeholder this check does not know, reword it or name it in your report, "
+    "and leave this script as it is"
 )
 USE_CHARACTER = "code shows an entity as written, type the character"
 SHOWN_ENTITY = "the page would show this entity as written, type the character"
@@ -65,8 +67,9 @@ CROSSED = (
     "the text up to its closing tag holds half of an emphasis, use a whole one, or \\* for a *"
 )
 UNREADABLE_MARK = (
-    "put code in single backticks or a ``` fence whose lines keep its indent, "
-    "and write &, <, { and } with no backslash or URL before them"
+    "put code in single backticks on one line, or a ``` fence whose lines keep its indent; "
+    "in a table, write | inside code as \\|; "
+    "write &, <, { and } with no backslash or URL before them"
 )
 STARTS_JAVASCRIPT = "the docs site runs a line that starts with this word as code, reword it"
 

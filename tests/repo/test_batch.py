@@ -229,6 +229,17 @@ def test_a_retry_clears_the_backup_and_keeps_the_newest_solution(
     assert [path.read_text(encoding="utf-8") for path in saved] == ["old"]
 
 
+def test_a_refused_abandon_says_how_to_restore_a_problem_from_before_the_batch(run: Run) -> None:
+    solution = _write(7, "old") / "solution.py"
+    _commit_all()
+    _start(run)
+    _pass(run, 7)
+    solution.unlink()
+
+    with pytest.raises(SystemExit, match=r"`git restore leetcode/problem_7/solution\.py`"):
+        run("abandon", "--yes")
+
+
 def test_a_pass_clears_the_backup_of_its_own_worker(run: Run) -> None:
     _start(run)
     token = _spawn(run, 7)
@@ -903,6 +914,17 @@ def test_a_regenerate_with_a_broken_statement_changes_nothing(run: Run) -> None:
         run("regenerate", "two_sum")
 
     assert (folder / "test_solution.py").read_text(encoding="utf-8") == "old tests"
+
+
+def test_a_regenerate_without_a_solution_creates_nothing(run: Run) -> None:
+    _start(run)
+    (_write_two_sum() / "solution.py").unlink()
+    before = _files()
+
+    with pytest.raises(SystemExit, match=r"solution\.py is missing, so nothing was generated"):
+        run("regenerate", "two_sum")
+
+    assert _files() == before
 
 
 def test_the_batch_and_the_catalog_count_problems_in_the_same_files() -> None:

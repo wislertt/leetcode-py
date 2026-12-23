@@ -491,12 +491,15 @@ def _refuse_lost_solutions(problems: list[Problem], attempts: dict[int, list[Att
         if _state(problem, tries) == "done":
             names.add(tries[-1].name)
         for name in sorted(names):
-            solution = FOLDERS / name / "solution.py"
-            if _is_stub(solution):
+            solution = (FOLDERS / name / "solution.py").as_posix()
+            if name in tries[0].existed:
+                way_out = f"`git restore {solution}` brings back the one from before this batch"
+            else:
+                way_out = f"or run `skip {problem.number}` to give up on the problem"
+            if _is_stub(Path(solution)):
                 sys.exit(
-                    f"{solution.as_posix()} is missing or a stub, so nothing was removed: restore "
-                    f"it (look for a copy in {BATCH.as_posix()}), or run `skip {problem.number}` "
-                    "to give up on a problem this batch made"
+                    f"{solution} is missing or a stub, so nothing was removed: restore it "
+                    f"(look for a copy in {BATCH.as_posix()}), {way_out}"
                 )
 
 
@@ -538,6 +541,12 @@ def abandon(confirmed: bool) -> None:
 
 def regenerate(name: str) -> None:
     """Build the files beside the solution first, so no moment leaves a stub in its place."""
+    solution = FOLDERS / name / "solution.py"
+    if not solution.exists():
+        sys.exit(
+            f"{solution.as_posix()} is missing, so nothing was generated: check the name, or "
+            "restore the solution first"
+        )
     with tempfile.TemporaryDirectory(dir=BATCH) as built:
         try:
             generate_problem(PROBLEMS / f"{name}.json", get_template_path(), Path(built))

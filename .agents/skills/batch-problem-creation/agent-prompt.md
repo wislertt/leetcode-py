@@ -28,10 +28,13 @@ Read each file in a call of its own, because the output of one call can be cut o
     - In place of `bake lint`, run these:
 
         ```bash
+        uv run python scripts/check_descriptions.py <name>
         uv run ruff check --extend-select ERA001 leetcode/<name>
         uv run ruff format --check leetcode/<name>
         uv run ty check --error-on-warning leetcode/<name>
         ```
+
+        When the first one refuses a type name, reword the text. If no other word fits, leave the script as it is, report FAIL and name the type under `facts`.
 
     - Leave the `_backup` folder of its last step where it is, because step 6 here clears it. Remove it yourself only to run the chain again, once `solution.py` holds your solution.
 

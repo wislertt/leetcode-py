@@ -51,6 +51,7 @@ def test_a_page_escapes_what_mdx_would_read_as_jsx(text: str, expected: str) -> 
         "[<u>1</u>,2]",
         "Tom&#39;s 1 &lt;= n",
         "`a<b and c>d` and `while x<y or done>0`",
+        "`List<byte>`, `List<short>`, `list<str>`, `Array<number>` and `List<integer>`",
         "`List<?> a`, `vector<string> b` and `Map<String, List<Integer>> c`",
         "<u>**Email address:**</u> *the* <code>i<sup>th</sup></code> *item*",
         "<code>snake_case * a<sub>i</sub></code>",
@@ -131,6 +132,20 @@ def test_a_tag_pair_that_leaves_its_line_cell_emphasis_or_link_is_refused(
 )
 def test_code_and_prose_outside_the_accepted_forms_are_refused(text: str, found: list[str]) -> None:
     assert found_in(text) == found
+
+
+def test_an_unknown_type_name_is_left_to_the_writer_not_to_the_script() -> None:
+    [error] = check_descriptions.find_errors("`List<decimal>`")
+
+    assert "reword it or name it in your report" in error
+
+
+@pytest.mark.parametrize("text", ["| a | b |\n|---|---|\n| `x|y` | c |", "a `b\nc` d"])
+def test_a_split_code_span_is_told_how_to_stay_whole(text: str) -> None:
+    error = check_descriptions.find_errors(text)[0]
+
+    assert "on one line" in error
+    assert "in a table, write | inside code as \\|" in error
 
 
 @pytest.mark.parametrize("word", ["import", "export"])
