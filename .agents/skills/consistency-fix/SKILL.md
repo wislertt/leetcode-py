@@ -35,7 +35,7 @@ oxfmt "leetcode/{problem}/README.md"                                   # once pe
 bake nb-to-py                                                          # once, at the end
 ```
 
-- `regenerate` keeps `solution.py`, where `bake p-gen -f` replaces it with a stub. When it replaces uncommitted changes, it names the folder that holds a copy.
+- "Problem folders" in `CODING_STANDARDS.md` says why the command is `regenerate`. When it replaces uncommitted changes, it names the folder that holds a copy.
 - `oxfmt` alone misses drift inside a code fence, which it leaves as it is.
 - `bake nb-to-py` turns the generated `playground.ipynb` into `playground.py`. When only `jupytext_version` changed there, restore the file with `git restore`: the check ignores that line.
 

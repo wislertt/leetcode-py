@@ -52,13 +52,12 @@ Done when it lists `README.md` alone, or with a `playground.py` whose only chang
 ### 3. What NOT to Do
 
 - **NEVER edit cookiecutter templates** (`{{cookiecutter.problem_name}}/` files)
-- **NEVER run `bake p-gen -f` or `lcpy gen --force` on a solved problem** - they overwrite `solution.py` with a stub; use `batch.py regenerate`
+- **NEVER run `bake p-gen -f` or `lcpy gen --force` on a solved problem** - rebuild it by "Problem folders" in `CODING_STANDARDS.md`
 - **NEVER modify helpers.py manually** - let regeneration handle it
 - **NEVER assume tests will pass** - they may fail if solution is incomplete
 
 ### 4. What to Do
 
-- **ALWAYS use `batch.py regenerate {problem_name}`** (Step 1) for regeneration
 - **ALWAYS verify ty passes** before considering task complete
 
 ## Test Case Standards

@@ -241,6 +241,10 @@ def _settle_backups(names: Iterable[str], old_backups: list[str]) -> None:
             _settle_backup(name)
 
 
+def _test_command(name: str) -> str:
+    return f"bake p-test -p {name} > .scratch/batch/{name}_test.log 2>&1"
+
+
 def _defect(name: str) -> str | None:
     folder = FOLDERS / name
     if not re.fullmatch(r"[a-z][a-z0-9_]*", name):
@@ -270,7 +274,7 @@ def _sonar_defect(solution: Path) -> str | None:
         f"{found.stdout}{found.stderr}{solution.as_posix()} needs a `del` for each unused "
         "parameter and one `extend` for consecutive `append` calls. When an `append` reads what "
         "the one before it added, do not merge them: compute its value into a name between the "
-        f"two calls. After the fix, rerun `bake p-test -p {solution.parent.name}`"
+        "two calls"
     )
 
 
@@ -530,7 +534,10 @@ def finish(token: str, result: str) -> None:
     if result != "LOST":
         _settle_backups(names, attempt.old_backups)
     if result == "PASS" and (defect := _defect(attempt.name)):
-        sys.exit(f"{defect}: fix it, then log PASS again")
+        sys.exit(
+            f"{defect}. Fix the file, rerun its tests with `{_test_command(attempt.name)}`, "
+            "and once they pass, log PASS again"
+        )
     _write_result(attempt, result)
     print(f"{token} {result}")
 
@@ -825,7 +832,10 @@ def stage() -> None:
             sys.exit(f"#{number} is {state}, so nothing was staged")
         name = attempts[number][-1].name
         if defect := _defect(name):
-            sys.exit(f"{defect}, so nothing was staged")
+            sys.exit(
+                f"{defect}. Nothing was staged. Fix the file, rerun its tests with "
+                f"`{_test_command(name)}`, and once they pass, run `stage` again"
+            )
         paths += [FOLDERS / name, PROBLEMS / f"{name}.json", _page_of(name)]
     solved = len(paths) // 3
     paths += map(Path, _git("ls-files", "--modified", "--", PAGES.as_posix()).splitlines())

@@ -1242,8 +1242,14 @@ def test_a_pass_refuses_what_sonar_flags(run: Run, solution: str, code: str) -> 
     token = _spawn(run, 7)
     _write(7, solution)
 
-    with pytest.raises(SystemExit, match=code):
+    with pytest.raises(SystemExit, match=code) as refused:
         _finish(run, token, "PASS")
+
+    assert str(refused.value).endswith(
+        "Fix the file, rerun its tests with "
+        "`bake p-test -p problem_7 > .scratch/batch/problem_7_test.log 2>&1`, "
+        "and once they pass, log PASS again"
+    )
 
 
 TAGS = Path("src/leetcode_py/cli/resources/leetcode/json/tags.json5")
