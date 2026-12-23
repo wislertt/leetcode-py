@@ -1,0 +1,94 @@
+{
+    "problem_name": "number_of_valid_move_combinations_on_chessboard",
+    "solution_class_name": "Solution",
+    "problem_number": "2056",
+    "problem_title": "Number of Valid Move Combinations On Chessboard",
+    "difficulty": "Hard",
+    "topics": "Array, String, Backtracking, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is an `8 x 8` chessboard containing `n` pieces (rooks, queens, or bishops). You are given a string array `pieces` of length `n`, where `pieces[i]` describes the type (rook, queen, or bishop) of the i<sup>th</sup> piece. In addition, you are given a 2D integer array `positions` also of length `n`, where <code>positions[i] = [r<sub>i</sub>, c<sub>i</sub>]</code> indicates that the i<sup>th</sup> piece is currently at the **1-based** coordinate <code>(r<sub>i</sub>, c<sub>i</sub>)</code> on the chessboard.\n\nWhen making a **move** for a piece, you choose a **destination** square that the piece will travel toward and stop on.\n\n- A rook can only travel **horizontally or vertically** from `(r, c)` to the direction of `(r+1, c)`, `(r-1, c)`, `(r, c+1)`, or `(r, c-1)`.\n- A queen can only travel **horizontally, vertically, or diagonally** from `(r, c)` to the direction of `(r+1, c)`, `(r-1, c)`, `(r, c+1)`, `(r, c-1)`, `(r+1, c+1)`, `(r+1, c-1)`, `(r-1, c+1)`, `(r-1, c-1)`.\n- A bishop can only travel **diagonally** from `(r, c)` to the direction of `(r+1, c+1)`, `(r+1, c-1)`, `(r-1, c+1)`, `(r-1, c-1)`.\n\nYou must make a **move** for every piece on the board simultaneously. A **move combination** consists of all the **moves** performed on all the given pieces. Every second, each piece will instantaneously travel **one square** towards their destination if they are not already at it. All pieces start traveling at the 0<sup>th</sup> second. A move combination is **invalid** if, at a given time, **two or more** pieces occupy the same square.\n\nReturn *the number of **valid** move combinations*.\n\n**Notes:**\n\n- **No two pieces** will start in the **same** square.\n- You may choose the square a piece is already on as its **destination**.\n- If two pieces are **directly adjacent** to each other, it is valid for them to **move past each other** and swap positions in one second.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/09/23/a1.png)\n\n```\nInput: pieces = [\"rook\"], positions = [[1,1]]\nOutput: 15\nExplanation: The image above shows the possible squares the piece can move to.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/09/23/a2.png)\n\n```\nInput: pieces = [\"queen\"], positions = [[1,1]]\nOutput: 22\nExplanation: The image above shows the possible squares the piece can move to.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2021/09/23/a3.png)\n\n```\nInput: pieces = [\"bishop\"], positions = [[4,3]]\nOutput: 12\nExplanation: The image above shows the possible squares the piece can move to.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == pieces.length`\n- `n == positions.length`\n- `1 <= n <= 4`\n- `pieces` only contains the strings `\"rook\"`, `\"queen\"`, and `\"bishop\"`.\n- There will be at most one queen on the chessboard.\n- <code>1 <= r<sub>i</sub>, c<sub>i</sub> <= 8</code>\n- Each `positions[i]` is distinct.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_combinations",
+    "helpers_run_signature": "(solution_class: type, pieces: list[str], positions: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_combinations(pieces, positions)",
+    "helpers_assert_name": "count_combinations",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_combinations, run_count_combinations\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfValidMoveCombinationsOnChessboard",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_combinations",
+                "signature": "(self, pieces: list[str], positions: list[list[int]]) -> int",
+                "body": "        # TODO: Implement count_combinations\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_combinations",
+                "signature": "(self, pieces: list[str], positions: list[list[int]], expected: int)",
+                "parametrize": "pieces, positions, expected",
+                "test_cases": {
+                    "list": [
+                        "(['rook'], [[1, 1]], 15)",
+                        "(['queen'], [[1, 1]], 22)",
+                        "(['bishop'], [[4, 3]], 12)",
+                        "(['rook'], [[4, 4]], 15)",
+                        "(['queen'], [[4, 4]], 28)",
+                        "(['bishop'], [[1, 1]], 8)",
+                        "(['bishop'], [[8, 1]], 8)",
+                        "(['rook', 'rook'], [[1, 1], [8, 8]], 223)",
+                        "(['rook', 'rook'], [[1, 1], [1, 2]], 196)",
+                        "(['bishop', 'bishop'], [[1, 1], [1, 2]], 64)",
+                        "(['queen', 'bishop'], [[5, 7], [3, 4]], 281)",
+                        "(['queen', 'rook'], [[4, 4], [4, 5]], 375)",
+                        "(['rook', 'bishop', 'queen'], [[1, 1], [8, 8], [4, 5]], 3135)",
+                        "(['bishop', 'bishop', 'bishop'], [[2, 2], [2, 4], [2, 6]], 540)",
+                        "(['rook', 'rook', 'rook', 'rook'], [[1, 1], [1, 8], [8, 1], [8, 8]], 33009)",
+                        "(['queen', 'rook', 'rook', 'bishop'], [[4, 4], [4, 5], [5, 4], [5, 5]], 40824)"
+                    ]
+                },
+                "body": "        result = run_count_combinations(Solution, pieces, positions)\n        assert_count_combinations(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_combinations, assert_count_combinations\nfrom solution import Solution",
+    "playground_setup": "# Example test case\npieces = ['rook']\npositions = [[1, 1]]\nexpected = 15",
+    "playground_run": "result = run_count_combinations(Solution, pieces, positions)\nresult",
+    "playground_assert": "assert_count_combinations(result, expected)"
+}

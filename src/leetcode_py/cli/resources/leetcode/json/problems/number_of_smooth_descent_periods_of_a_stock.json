@@ -1,0 +1,108 @@
+{
+    "problem_name": "number_of_smooth_descent_periods_of_a_stock",
+    "solution_class_name": "Solution",
+    "problem_number": "2110",
+    "problem_title": "Number of Smooth Descent Periods of a Stock",
+    "difficulty": "Medium",
+    "topics": "Array, Math, Two Pointers, Dynamic Programming, Sliding Window",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer array `prices` representing the daily price history of a stock, where `prices[i]` is the stock price on the i<sup>th</sup> day.\n\nA **smooth descent period** of a stock consists of **one or more contiguous** days such that the price on each day is **lower** than the price on the **preceding day** by **exactly** `1`. The first day of the period is exempted from this rule.\n\nReturn *the number of **smooth descent periods***.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: prices = [3,2,1,4]\nOutput: 7\nExplanation: There are 7 smooth descent periods:\n[3], [2], [1], [4], [3,2], [2,1], and [3,2,1]\nNote that a period with one day is a smooth descent period by the definition.\n```"
+            },
+            {
+                "content": "```\nInput: prices = [8,6,7,7]\nOutput: 4\nExplanation: There are 4 smooth descent periods: [8], [6], [7], and [7]\nNote that [8,6] is not a smooth descent period as 8 - 6 != 1.\n```"
+            },
+            {
+                "content": "```\nInput: prices = [1]\nOutput: 1\nExplanation: There is 1 smooth descent period: [1]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= prices.length <= 10^5`\n- `1 <= prices[i] <= 10^5`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "get_descent_periods",
+    "helpers_run_signature": "(solution_class: type, prices: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.get_descent_periods(prices)",
+    "helpers_assert_name": "get_descent_periods",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_get_descent_periods, run_get_descent_periods\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfSmoothDescentPeriodsOfAStock",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "get_descent_periods",
+                "signature": "(self, prices: list[int]) -> int",
+                "body": "        # TODO: Implement get_descent_periods\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_get_descent_periods",
+                "signature": "(self, prices: list[int], expected: int)",
+                "parametrize": "prices, expected",
+                "test_cases": {
+                    "list": [
+                        "([3, 2, 1, 4], 7)",
+                        "([8, 6, 7, 7], 4)",
+                        "([1], 1)",
+                        "([100000], 1)",
+                        "([2, 1], 3)",
+                        "([1, 2], 2)",
+                        "([5, 5, 5, 5], 4)",
+                        "([1, 2, 3, 4, 5], 5)",
+                        "([5, 4, 3, 2, 1], 15)",
+                        "([10, 8, 6, 4], 4)",
+                        "([5, 4, 3, 5, 4, 3, 2], 16)",
+                        "([100000, 99999, 99998, 1, 100000], 8)",
+                        "([12, 11, 10, 9, 8, 7, 6, 5, 4, 3], 55)",
+                        "([1, 2, 4, 4, 2, 4, 2, 1], 9)",
+                        "([1, 3, 3, 1, 2, 4, 1, 4, 4, 3, 2, 1], 18)",
+                        "([1, 3, 4, 2, 4, 1, 3, 4, 3, 4, 2, 4, 3, 3, 2, 1], 21)"
+                    ]
+                },
+                "body": "        result = run_get_descent_periods(Solution, prices)\n        assert_get_descent_periods(result, expected)"
+            },
+            {
+                "name": "test_get_descent_periods_near_limits",
+                "signature": "(self, prices: list[int], expected: int)",
+                "parametrize": "prices, expected",
+                "test_cases": {
+                    "list": [
+                        "(list(range(100000, 0, -1)), 5000050000)",
+                        "([100000] * 100000, 100000)",
+                        "([2, 1] * 50000, 150000)"
+                    ]
+                },
+                "body": "        result = run_get_descent_periods(Solution, prices)\n        assert_get_descent_periods(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_get_descent_periods, assert_get_descent_periods\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nprices = [3, 2, 1, 4]\nexpected = 7",
+    "playground_run": "result = run_get_descent_periods(Solution, prices)\nresult",
+    "playground_assert": "assert_get_descent_periods(result, expected)"
+}

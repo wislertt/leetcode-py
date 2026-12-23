@@ -1,0 +1,106 @@
+{
+    "problem_name": "rings_and_rods",
+    "solution_class_name": "Solution",
+    "problem_number": "2103",
+    "problem_title": "Rings and Rods",
+    "difficulty": "Easy",
+    "topics": "Hash Table, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There are `n` rings and each ring is either red, green, or blue. The rings are distributed **across ten rods** labeled from `0` to `9`.\n\nYou are given a string `rings` of length `2n` that describes the `n` rings that are placed onto the rods. Every two characters in `rings` forms a **color-position pair** that is used to describe each ring where:\n\n- The **first** character of the i<sup>th</sup> pair denotes the i<sup>th</sup> ring's **color** (`'R'`, `'G'`, `'B'`).\n- The **second** character of the i<sup>th</sup> pair denotes the **rod** that the i<sup>th</sup> ring is placed on (`'0'` to `'9'`).\n\nFor example, `\"R3G2B1\"` describes `n == 3` rings: a red ring placed onto the rod labeled 3, a green ring placed onto the rod labeled 2, and a blue ring placed onto the rod labeled 1.\n\nReturn *the number of rods that have **all three colors** of rings on them.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/11/23/ex1final.png)\n\n```\nInput: rings = \"B0B6G0R6R0R6G9\"\nOutput: 1\nExplanation: \n- The rod labeled 0 holds 3 rings with all colors: red, green, and blue.\n- The rod labeled 6 holds 3 rings, but it only has red and blue.\n- The rod labeled 9 holds only a green ring.\nThus, the number of rods with all three colors is 1.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/11/23/ex2final.png)\n\n```\nInput: rings = \"B0R0G0R9R0B0G0\"\nOutput: 1\nExplanation: \n- The rod labeled 0 holds 6 rings with all colors: red, green, and blue.\n- The rod labeled 9 holds only a red ring.\nThus, the number of rods with all three colors is 1.\n```"
+            },
+            {
+                "content": "```\nInput: rings = \"G4\"\nOutput: 0\nExplanation: Only one ring is given. Thus, no rods have all three colors.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `rings.length == 2 * n`\n- `1 <= n <= 100`\n- `rings[i]` where `i` is **even** is either `'R'`, `'G'`, or `'B'` (**0-indexed**).\n- `rings[i]` where `i` is **odd** is a digit from `'0'` to `'9'` (**0-indexed**).",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_points",
+    "helpers_run_signature": "(solution_class: type, rings: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_points(rings)",
+    "helpers_assert_name": "count_points",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_points, run_count_points\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "RingsAndRods",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_points",
+                "signature": "(self, rings: str) -> int",
+                "body": "        # TODO: Implement count_points\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_points",
+                "signature": "(self, rings: str, expected: int)",
+                "parametrize": "rings, expected",
+                "test_cases": {
+                    "list": [
+                        "('B0B6G0R6R0R6G9', 1)",
+                        "('B0R0G0R9R0B0G0', 1)",
+                        "('G4', 0)",
+                        "('R0', 0)",
+                        "('R5G5', 0)",
+                        "('R5G5B5', 1)",
+                        "('R1R1R1G1G1G1', 0)",
+                        "('R0G1B2', 0)",
+                        "('B9G9R9', 1)",
+                        "('R3G2B1', 0)",
+                        "('R0G0B0R1G1B1', 2)",
+                        "('R0G0B0R1G1B1R2G2B2R3G3B3R4G4B4R5G5B5R6G6B6R7G7B7R8G8B8R9G9B9', 10)",
+                        "('R2R3R2G0B3G1', 0)",
+                        "('R0R0G3G2B1B3G1R0B3G2R2B2', 1)",
+                        "('G1R3B1G2B0B0R3G2B3R3B2R2G1B1B3B3G3R2G0G0', 2)"
+                    ]
+                },
+                "body": "        result = run_count_points(Solution, rings)\n        assert_count_points(result, expected)"
+            },
+            {
+                "name": "test_count_points_near_limits",
+                "signature": "(self, rings: str, expected: int)",
+                "parametrize": "rings, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('R0' * 100, 0, id='one-color-one-rod')",
+                        "pytest.param('R7G7B7' * 33 + 'R7', 1, id='all-on-one-rod')"
+                    ]
+                },
+                "body": "        result = run_count_points(Solution, rings)\n        assert_count_points(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_points, assert_count_points\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nrings = 'B0B6G0R6R0R6G9'\nexpected = 1",
+    "playground_run": "result = run_count_points(Solution, rings)\nresult",
+    "playground_assert": "assert_count_points(result, expected)"
+}

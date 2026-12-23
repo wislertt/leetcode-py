@@ -1,0 +1,109 @@
+{
+    "problem_name": "substrings_that_begin_and_end_with_the_same_letter",
+    "solution_class_name": "Solution",
+    "problem_number": "2083",
+    "problem_title": "Substrings That Begin and End With the Same Letter",
+    "difficulty": "Medium",
+    "topics": "Hash Table, Math, String, Counting, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** string `s` consisting of only lowercase English letters. Return *the number of **substrings** in* `s` *that begin and end with the **same** character.*\n\nA **substring** is a contiguous non-empty sequence of characters within a string.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"abcba\"\nOutput: 7\nExplanation: The substrings of length 1 that start and end with the same letter are: \"a\", \"b\", \"c\", \"b\", and \"a\".\nThe substring of length 3 that starts and ends with the same letter is: \"bcb\".\nThe substring of length 5 that starts and ends with the same letter is: \"abcba\".\n```"
+            },
+            {
+                "content": "```\nInput: s = \"abacad\"\nOutput: 9\nExplanation: The substrings of length 1 that start and end with the same letter are: \"a\", \"b\", \"a\", \"c\", \"a\", and \"d\".\nThe substrings of length 3 that start and end with the same letter are: \"aba\" and \"aca\".\nThe substring of length 5 that starts and ends with the same letter is: \"abaca\".\n```"
+            },
+            {
+                "content": "```\nInput: s = \"a\"\nOutput: 1\nExplanation: The substring of length 1 that starts and ends with the same letter is: \"a\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 10^5`\n- `s` consists only of lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "number_of_substrings",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.number_of_substrings(s)",
+    "helpers_assert_name": "number_of_substrings",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_number_of_substrings, run_number_of_substrings\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SubstringsThatBeginAndEndWithTheSameLetter",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "number_of_substrings",
+                "signature": "(self, s: str) -> int",
+                "body": "        # TODO: Implement number_of_substrings\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_number_of_substrings",
+                "signature": "(self, s: str, expected: int)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('abcba', 7)",
+                        "('abacad', 9)",
+                        "('a', 1)",
+                        "('z', 1)",
+                        "('aa', 3)",
+                        "('ab', 2)",
+                        "('aba', 4)",
+                        "('abc', 3)",
+                        "('aaaaa', 15)",
+                        "('aabb', 6)",
+                        "('abab', 6)",
+                        "('zzyzz', 11)",
+                        "('abcdefghijklmnopqrstuvwxyz', 26)",
+                        "('mississippi', 24)",
+                        "('aaabbbaa', 21)",
+                        "('babcacbababbcaa', 48)",
+                        "('edcddbddbbdbdbedbeeeccbcedbddb', 142)",
+                        "('msogkwxqlgbpvplgsqlsjktqbydframruezzvalhzkaueyejmglmjidsfuhl', 122)"
+                    ]
+                },
+                "body": "        result = run_number_of_substrings(Solution, s)\n        assert_number_of_substrings(result, expected)"
+            },
+            {
+                "name": "test_number_of_substrings_near_limits",
+                "signature": "(self, s: str, expected: int)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 100000, 5000050000, id='all-a')",
+                        "pytest.param('ab' * 50000, 2500050000, id='alternating-ab')"
+                    ]
+                },
+                "body": "        result = run_number_of_substrings(Solution, s)\n        assert_number_of_substrings(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_number_of_substrings, assert_number_of_substrings\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'abcba'\nexpected = 7",
+    "playground_run": "result = run_number_of_substrings(Solution, s)\nresult",
+    "playground_assert": "assert_number_of_substrings(result, expected)"
+}

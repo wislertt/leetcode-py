@@ -1,0 +1,97 @@
+{
+    "problem_name": "check_if_an_original_string_exists_given_two_encoded_strings",
+    "solution_class_name": "Solution",
+    "problem_number": "2060",
+    "problem_title": "Check if an Original String Exists Given Two Encoded Strings",
+    "difficulty": "Hard",
+    "topics": "String, Dynamic Programming",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "An original string, consisting of lowercase English letters, can be encoded by the following steps:\n\n- Arbitrarily **split** it into a **sequence** of some number of **non-empty** substrings.\n- Arbitrarily choose some elements (possibly none) of the sequence, and **replace** each with **its length** (as a numeric string).\n- **Concatenate** the sequence as the encoded string.\n\nFor example, **one way** to encode an original string `\"abcdefghijklmnop\"` might be:\n\n- Split it as a sequence: `[\"ab\", \"cdefghijklmn\", \"o\", \"p\"]`.\n- Choose the second and third elements to be replaced by their lengths, respectively. The sequence becomes `[\"ab\", \"12\", \"1\", \"p\"]`.\n- Concatenate the elements of the sequence to get the encoded string: `\"ab121p\"`.\n\nGiven two encoded strings `s1` and `s2`, consisting of lowercase English letters and digits `1-9` (inclusive), return `true` *if there exists an original string that could be encoded as **both*** `s1` *and* `s2`*. Otherwise, return* `false`.\n\n**Note**: The test cases are generated such that the number of consecutive digits in `s1` and `s2` does not exceed `3`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s1 = \"internationalization\", s2 = \"i18n\"\nOutput: true\nExplanation: It is possible that \"internationalization\" was the original string.\n- \"internationalization\"\n  -> Split:       [\"internationalization\"]\n  -> Do not replace any element\n  -> Concatenate:  \"internationalization\", which is s1.\n- \"internationalization\"\n  -> Split:       [\"i\", \"nternationalizatio\", \"n\"]\n  -> Replace:     [\"i\", \"18\",                 \"n\"]\n  -> Concatenate:  \"i18n\", which is s2\n```"
+            },
+            {
+                "content": "```\nInput: s1 = \"l123e\", s2 = \"44\"\nOutput: true\nExplanation: It is possible that \"leetcode\" was the original string.\n- \"leetcode\"\n  -> Split:      [\"l\", \"e\", \"et\", \"cod\", \"e\"]\n  -> Replace:    [\"l\", \"1\", \"2\",  \"3\",   \"e\"]\n  -> Concatenate: \"l123e\", which is s1.\n- \"leetcode\"\n  -> Split:      [\"leet\", \"code\"]\n  -> Replace:    [\"4\",    \"4\"]\n  -> Concatenate: \"44\", which is s2.\n```"
+            },
+            {
+                "content": "```\nInput: s1 = \"a5b\", s2 = \"c5b\"\nOutput: false\nExplanation: It is impossible.\n- The original string encoded as s1 must start with the letter 'a'.\n- The original string encoded as s2 must start with the letter 'c'.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s1.length, s2.length <= 40`\n- `s1` and `s2` consist of digits `1-9` (inclusive), and lowercase English letters only.\n- The number of consecutive digits in `s1` and `s2` does not exceed `3`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "possibly_equals",
+    "helpers_run_signature": "(solution_class: type, s1: str, s2: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.possibly_equals(s1, s2)",
+    "helpers_assert_name": "possibly_equals",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_possibly_equals, run_possibly_equals\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CheckIfAnOriginalStringExistsGivenTwoEncodedStrings",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "possibly_equals",
+                "signature": "(self, s1: str, s2: str) -> bool",
+                "body": "        # TODO: Implement possibly_equals\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_possibly_equals",
+                "signature": "(self, s1: str, s2: str, expected: bool)",
+                "parametrize": "s1, s2, expected",
+                "test_cases": {
+                    "list": [
+                        "('internationalization', 'i18n', True)",
+                        "('l123e', '44', True)",
+                        "('a5b', 'c5b', False)",
+                        "('a', 'a', True)",
+                        "('a', 'b', False)",
+                        "('a', '1', True)",
+                        "('a', '2', False)",
+                        "('ab', '2', True)",
+                        "('abc', 'a1c', True)",
+                        "('abc', 'a1d', False)",
+                        "('12', '12', True)",
+                        "('112s', 'g841', True)",
+                        "('ab', 'a2', False)",
+                        "('98u8v8v8v89u888u998v88u98v88u9v99u989v8u', '9v898u98v888v89v998u98v9v888u9v899v998u9', False)",
+                        "('999a999a999a999a999a999a999a999a999a999a', '999b999b999b999b999b999b999b999b999b999b', False)",
+                        "('abababababababababababababababababababab', 'abababababababababababababababababababab', True)",
+                        "('abababababababababababababababababababab', 'babababababababababababababababababababa', False)",
+                        "('999z', '499a499z', True)",
+                        "('999a999a999a999a999a999a999a999a999a999a', 'a999a999a999a999a999a999a999a999a999a999', True)"
+                    ]
+                },
+                "body": "        result = run_possibly_equals(Solution, s1, s2)\n        assert_possibly_equals(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_possibly_equals, assert_possibly_equals\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns1 = 'internationalization'\ns2 = 'i18n'\nexpected = True",
+    "playground_run": "result = run_possibly_equals(Solution, s1, s2)\nresult",
+    "playground_assert": "assert_possibly_equals(result, expected)"
+}

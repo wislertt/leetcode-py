@@ -1,0 +1,109 @@
+{
+    "problem_name": "simple_bank_system",
+    "solution_class_name": "Bank",
+    "problem_number": "2043",
+    "problem_title": "Simple Bank System",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, Design, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You have been tasked with writing a program for a popular bank that will automate all its incoming transactions (transfer, deposit, and withdraw). The bank has `n` accounts numbered from `1` to `n`. The initial balance of each account is stored in a **0-indexed** integer array `balance`, with the `(i + 1)`<sup>th</sup> account having an initial balance of `balance[i]`.\n\nExecute all the **valid** transactions. A transaction is **valid** if:\n\n- The given account number(s) are between `1` and `n`, and\n- The amount of money withdrawn or transferred from is **less than or equal** to the balance of the account.\n\nImplement the `Bank` class:\n\n- `Bank(long[] balance)` Initializes the object with the **0-indexed** integer array `balance`.\n- `boolean transfer(int account1, int account2, long money)` Transfers `money` dollars from the account numbered `account1` to the account numbered `account2`. Return `true` if the transaction was successful, `false` otherwise.\n- `boolean deposit(int account, long money)` Deposit `money` dollars into the account numbered `account`. Return `true` if the transaction was successful, `false` otherwise.\n- `boolean withdraw(int account, long money)` Withdraw `money` dollars from the account numbered `account`. Return `true` if the transaction was successful, `false` otherwise.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput\n[\"Bank\", \"withdraw\", \"transfer\", \"deposit\", \"transfer\", \"withdraw\"]\n[[[10, 100, 20, 50, 30]], [3, 10], [5, 1, 20], [5, 20], [3, 4, 15], [10, 50]]\nOutput\n[null, true, true, true, false, false]\n\nExplanation\nBank bank = new Bank([10, 100, 20, 50, 30]);\nbank.withdraw(3, 10);    // return true, account 3 has a balance of $20, so it is valid to withdraw $10.\n                         // Account 3 has $20 - $10 = $10.\nbank.transfer(5, 1, 20); // return true, account 5 has a balance of $30, so it is valid to transfer $20.\n                         // Account 5 has $30 - $20 = $10, and account 1 has $10 + $20 = $30.\nbank.deposit(5, 20);     // return true, it is valid to deposit $20 to account 5.\n                         // Account 5 has $10 + $20 = $30.\nbank.transfer(3, 4, 15); // return false, the current balance of account 3 is $10,\n                         // so it is invalid to transfer $15 from it.\nbank.withdraw(10, 50);   // return false, it is invalid because account 10 does not exist.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == balance.length`\n- `1 <= n, account, account1, account2 <= 10^5`\n- `0 <= balance[i], money <= 10^12`\n- At most `10^4` calls will be made to **each** function `transfer`, `deposit`, `withdraw`.",
+    "readme_additional": "",
+    "helpers_imports": "from typing import Any",
+    "helpers_content": "",
+    "helpers_run_name": "bank",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[Any]])",
+    "helpers_run_body": "    bank = None\n    results: list[bool | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'Bank':\n            bank = solution_class(*args)\n            results.append(None)\n        elif bank is not None:\n            results.append(getattr(bank, op)(*args))\n    return results, bank",
+    "helpers_assert_name": "bank",
+    "helpers_assert_signature": "(result: list[bool | None], expected: list[bool | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "from typing import Any\n\nimport pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_bank, run_bank\nfrom .solution import Bank",
+    "test_content": "",
+    "test_class_name": "SimpleBankSystem",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, balance: list[int]) -> None",
+                "body": "        # TODO: Initialize the bank\n        pass"
+            },
+            {
+                "name": "transfer",
+                "signature": "(self, account1: int, account2: int, money: int) -> bool",
+                "body": "        # TODO: Implement transfer\n        return False"
+            },
+            {
+                "name": "deposit",
+                "signature": "(self, account: int, money: int) -> bool",
+                "body": "        # TODO: Implement deposit\n        return False"
+            },
+            {
+                "name": "withdraw",
+                "signature": "(self, account: int, money: int) -> bool",
+                "body": "        # TODO: Implement withdraw\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_bank",
+                "signature": "(self, operations: list[str], inputs: list[list[Any]], expected: list[bool | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['Bank', 'withdraw', 'transfer', 'deposit', 'transfer', 'withdraw'], [[[10, 100, 20, 50, 30]], [3, 10], [5, 1, 20], [5, 20], [3, 4, 15], [10, 50]], [None, True, True, True, False, False])",
+                        "(['Bank'], [[[0]]], [None])",
+                        "(['Bank', 'withdraw', 'withdraw', 'deposit', 'withdraw', 'withdraw'], [[[0]], [1, 0], [1, 1], [1, 1], [1, 1], [1, 1]], [None, True, False, True, True, False])",
+                        "(['Bank', 'withdraw', 'withdraw'], [[[5]], [1, 5], [1, 1]], [None, True, False])",
+                        "(['Bank', 'withdraw', 'withdraw'], [[[5]], [1, 6], [1, 5]], [None, False, True])",
+                        "(['Bank', 'deposit', 'withdraw', 'transfer', 'transfer', 'withdraw'], [[[5]], [2, 1], [2, 0], [1, 2, 1], [2, 1, 0], [1, 5]], [None, False, False, False, False, True])",
+                        "(['Bank', 'transfer', 'transfer', 'withdraw', 'withdraw'], [[[7]], [1, 1, 7], [1, 1, 8], [1, 7], [1, 1]], [None, True, False, True, False])",
+                        "(['Bank', 'transfer', 'withdraw', 'withdraw'], [[[10, 0]], [1, 2, 10], [1, 1], [2, 10]], [None, True, False, True])",
+                        "(['Bank', 'transfer', 'withdraw'], [[[10, 0]], [1, 3, 5], [1, 10]], [None, False, True])",
+                        "(['Bank', 'transfer', 'withdraw', 'withdraw'], [[[4, 4]], [2, 1, 5], [1, 4], [2, 4]], [None, False, True, True])",
+                        "(['Bank', 'transfer', 'withdraw', 'withdraw', 'withdraw'], [[[1000000000000, 1000000000000]], [1, 2, 1000000000000], [2, 1000000000000], [2, 1000000000000], [2, 1]], [None, True, True, True, False])",
+                        "(['Bank', 'deposit', 'withdraw', 'deposit', 'withdraw'], [[[1, 2, 3]], [100000, 5], [4, 0], [3, 0], [3, 3]], [None, False, False, True, True])",
+                        "(['Bank', 'transfer', 'transfer', 'transfer', 'deposit', 'transfer', 'deposit', 'withdraw', 'transfer'], [[[23, 23, 17]], [2, 4, 4], [4, 3, 29], [2, 4, 11], [3, 30], [1, 4, 8], [3, 14], [1, 25], [1, 3, 21]], [None, False, False, False, True, False, True, False, True])",
+                        "(['Bank', 'deposit', 'transfer', 'deposit', 'withdraw', 'withdraw', 'transfer', 'deposit', 'deposit'], [[[3, 28]], [2, 17], [1, 2, 28], [2, 26], [2, 23], [1, 3], [2, 2, 20], [2, 4], [1, 24]], [None, True, False, True, True, True, True, True, True])",
+                        "(['Bank', 'deposit', 'transfer', 'deposit', 'withdraw', 'deposit', 'transfer', 'withdraw', 'deposit'], [[[10, 24]], [3, 18], [2, 3, 8], [1, 19], [2, 17], [2, 23], [3, 1, 15], [2, 30], [1, 10]], [None, False, False, True, True, True, False, True, True])",
+                        "(['Bank', 'deposit', 'withdraw', 'transfer', 'transfer', 'transfer', 'transfer', 'withdraw', 'withdraw'], [[[24, 6, 16]], [2, 12], [4, 15], [2, 4, 21], [3, 1, 9], [1, 4, 26], [4, 4, 14], [2, 26], [1, 5]], [None, True, False, False, True, False, False, False, True])"
+                    ]
+                },
+                "body": "        result, _ = run_bank(Bank, operations, inputs)\n        assert_bank(result, expected)"
+            },
+            {
+                "name": "test_bank_near_limits",
+                "test_decorator": "",
+                "signature": "(self, operations: list[str], inputs: list[list[Any]], expected: list[bool | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['Bank'] + ['deposit', 'transfer', 'withdraw'] * 10000, [[[10**12] * 100000]] + [[100000, 10**12], [100000, 1, 10**12], [1, 10**12]] * 10000, [None] + [True, True, True] * 10000)"
+                    ]
+                },
+                "body": "        result, _ = run_bank(Bank, operations, inputs)\n        assert_bank(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_bank, assert_bank\nfrom solution import Bank",
+    "playground_setup": "# Example test case\noperations = ['Bank', 'withdraw', 'transfer', 'deposit', 'transfer', 'withdraw']\ninputs = [[[10, 100, 20, 50, 30]], [3, 10], [5, 1, 20], [5, 20], [3, 4, 15], [10, 50]]\nexpected = [None, True, True, True, False, False]",
+    "playground_run": "result, bank = run_bank(Bank, operations, inputs)\nprint(result)\nbank",
+    "playground_assert": "assert_bank(result, expected)"
+}

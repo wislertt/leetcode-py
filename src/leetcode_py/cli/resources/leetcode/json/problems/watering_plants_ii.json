@@ -1,0 +1,112 @@
+{
+    "problem_name": "watering_plants_ii",
+    "solution_class_name": "Solution",
+    "problem_number": "2105",
+    "problem_title": "Watering Plants II",
+    "difficulty": "Medium",
+    "topics": "Array, Two Pointers, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Alice and Bob want to water `n` plants in their garden. The plants are arranged in a row and are labeled from `0` to `n - 1` from left to right where the i<sup>th</sup> plant is located at `x = i`.\n\nEach plant needs a specific amount of water. Alice and Bob have a watering can each, **initially full**. They water the plants in the following way:\n\n- Alice waters the plants in order from **left to right**, starting from the 0<sup>th</sup> plant. Bob waters the plants in order from **right to left**, starting from the (n - 1)<sup>th</sup> plant. They begin watering the plants **simultaneously**.\n- It takes the same amount of time to water each plant regardless of how much water it needs.\n- Alice/Bob **must** water the plant if they have enough in their can to **fully** water it. Otherwise, they **first** refill their can (instantaneously) then water the plant.\n- In case both Alice and Bob reach the same plant, the one with **more** water currently in his/her watering can should water this plant. If they have the same amount of water, then Alice should water this plant.\n\nGiven a **0-indexed** integer array `plants` of `n` integers, where `plants[i]` is the amount of water the i<sup>th</sup> plant needs, and two integers `capacityA` and `capacityB` representing the capacities of Alice's and Bob's watering cans respectively, return *the **number of times** they have to refill to water all the plants*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: plants = [2,2,3,3], capacityA = 5, capacityB = 5\nOutput: 1\nExplanation:\n- Initially, Alice and Bob have 5 units of water each in their watering cans.\n- Alice waters plant 0, Bob waters plant 3.\n- Alice and Bob now have 3 units and 2 units of water respectively.\n- Alice has enough water for plant 1, so she waters it. Bob does not have enough water for plant 2, so he refills his can then waters it.\nSo, the total number of times they have to refill to water all the plants is 0 + 0 + 1 + 0 = 1.\n```"
+            },
+            {
+                "content": "```\nInput: plants = [2,2,3,3], capacityA = 3, capacityB = 4\nOutput: 2\nExplanation:\n- Initially, Alice and Bob have 3 units and 4 units of water in their watering cans respectively.\n- Alice waters plant 0, Bob waters plant 3.\n- Alice and Bob now have 1 unit of water each, and need to water plants 1 and 2 respectively.\n- Since neither of them have enough water for their current plants, they refill their cans and then water the plants.\nSo, the total number of times they have to refill to water all the plants is 0 + 1 + 1 + 0 = 2.\n```"
+            },
+            {
+                "content": "```\nInput: plants = [5], capacityA = 10, capacityB = 8\nOutput: 0\nExplanation:\n- There is only one plant.\n- Alice's watering can has 10 units of water, whereas Bob's can has 8 units. Since Alice has more water in her can, she waters this plant.\nSo, the total number of times they have to refill is 0.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == plants.length`\n- <code>1 <= n <= 10<sup>5</sup></code>\n- <code>1 <= plants[i] <= 10<sup>6</sup></code>\n- <code>max(plants[i]) <= capacityA, capacityB <= 10<sup>9</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_refill",
+    "helpers_run_signature": "(solution_class: type, plants: list[int], capacity_a: int, capacity_b: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_refill(plants, capacity_a, capacity_b)",
+    "helpers_assert_name": "minimum_refill",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_refill, run_minimum_refill\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "WateringPlantsII",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_refill",
+                "signature": "(self, plants: list[int], capacity_a: int, capacity_b: int) -> int",
+                "body": "        # TODO: Implement minimum_refill\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_refill",
+                "signature": "(self, plants: list[int], capacity_a: int, capacity_b: int, expected: int)",
+                "parametrize": "plants, capacity_a, capacity_b, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 2, 3, 3], 5, 5, 1)",
+                        "([2, 2, 3, 3], 3, 4, 2)",
+                        "([5], 10, 8, 0)",
+                        "([5], 5, 5, 0)",
+                        "([1], 1, 1, 0)",
+                        "([1, 1], 1, 1, 0)",
+                        "([1, 1, 1], 1, 1, 1)",
+                        "([3, 3, 3], 6, 5, 0)",
+                        "([3, 3, 3], 5, 6, 0)",
+                        "([3, 3, 3], 5, 5, 1)",
+                        "([1, 2, 4, 4, 5], 6, 5, 2)",
+                        "([2, 2, 5, 2, 2], 5, 5, 1)",
+                        "([1, 2, 3, 4, 5, 6], 6, 6, 2)",
+                        "([6, 5, 4, 3, 2, 1], 6, 6, 2)",
+                        "([7, 7, 7, 7, 7, 7, 7], 7, 7, 5)",
+                        "([1000000, 1000000], 1000000000, 1000000000, 0)",
+                        "([7, 1, 7, 8, 2, 2], 15, 8, 1)",
+                        "([1, 5, 7, 9, 6], 15, 13, 1)",
+                        "([1, 4, 1, 7, 8], 8, 8, 1)",
+                        "([8, 6, 2, 5], 8, 13, 1)"
+                    ]
+                },
+                "body": "        result = run_minimum_refill(Solution, plants, capacity_a, capacity_b)\n        assert_minimum_refill(result, expected)"
+            },
+            {
+                "name": "test_minimum_refill_near_limits",
+                "signature": "(self, plants: list[int], capacity_a: int, capacity_b: int, expected: int)",
+                "parametrize": "plants, capacity_a, capacity_b, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([1] * 100000, 1, 1, 99998)",
+                        "([10**6] * 99999, 10**6, 10**6, 99997)",
+                        "([10**6] * 100000, 10**9, 10**9, 98)"
+                    ]
+                },
+                "body": "        result = run_minimum_refill(Solution, plants, capacity_a, capacity_b)\n        assert_minimum_refill(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_refill, assert_minimum_refill\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nplants = [2, 2, 3, 3]\ncapacity_a = 5\ncapacity_b = 5\nexpected = 1",
+    "playground_run": "result = run_minimum_refill(Solution, plants, capacity_a, capacity_b)\nresult",
+    "playground_assert": "assert_minimum_refill(result, expected)"
+}

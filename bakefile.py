@@ -123,7 +123,7 @@ class MyBakebook(
     ci_build = "always"
     bake_manage_content = True
     ci: bool = False
-    problem: str = "check_if_numbers_are_ascending_in_a_sentence"
+    problem: str = "number_of_smooth_descent_periods_of_a_stock"
 
     def _get_managed_files(self) -> dict[str, ManagedFile]:
         # TODO: give bakelib's template a block above "Read first", then drop this copy

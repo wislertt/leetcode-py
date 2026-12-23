@@ -1,0 +1,109 @@
+{
+    "problem_name": "walking_robot_simulation_ii",
+    "solution_class_name": "Robot",
+    "problem_number": "2069",
+    "problem_title": "Walking Robot Simulation II",
+    "difficulty": "Medium",
+    "topics": "Design, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A `width x height` grid is on an XY-plane with the **bottom-left** cell at `(0, 0)` and the **top-right** cell at `(width - 1, height - 1)`. The grid is aligned with the four cardinal directions (`\"North\"`, `\"East\"`, `\"South\"`, and `\"West\"`). A robot is **initially** at cell `(0, 0)` facing direction `\"East\"`.\n\nThe robot can be instructed to move for a specific number of **steps**. For each step, it does the following.\n\n1. Attempts to move **forward one** cell in the direction it is facing.\n2. If the cell the robot is **moving to** is **out of bounds**, the robot instead **turns** 90 degrees **counterclockwise** and retries the step.\n\nAfter the robot finishes moving the number of steps required, it stops and awaits the next instruction.\n\nImplement the `Robot` class:\n\n- `Robot(int width, int height)` Initializes the `width x height` grid with the robot at `(0, 0)` facing `\"East\"`.\n- `void step(int num)` Instructs the robot to move forward `num` steps.\n- `int[] getPos()` Returns the current cell the robot is at, as an array of length 2, `[x, y]`.\n- `String getDir()` Returns the current direction of the robot, `\"North\"`, `\"East\"`, `\"South\"`, or `\"West\"`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/10/09/example-1.png)\n\n```\nInput\n[\"Robot\", \"step\", \"step\", \"getPos\", \"getDir\", \"step\", \"step\", \"step\", \"getPos\", \"getDir\"]\n[[6, 3], [2], [2], [], [], [2], [1], [4], [], []]\nOutput\n[null, null, null, [4, 0], \"East\", null, null, null, [1, 2], \"West\"]\n\nExplanation\nRobot robot = new Robot(6, 3); // Initialize the grid and the robot at (0, 0) facing East.\nrobot.step(2);  // It moves two steps East to (2, 0), and faces East.\nrobot.step(2);  // It moves two steps East to (4, 0), and faces East.\nrobot.getPos(); // return [4, 0]\nrobot.getDir(); // return \"East\"\nrobot.step(2);  // It moves one step East to (5, 0), and faces East.\n                // Moving the next step East would be out of bounds, so it turns and faces North.\n                // Then, it moves one step North to (5, 1), and faces North.\nrobot.step(1);  // It moves one step North to (5, 2), and faces North (not West).\nrobot.step(4);  // Moving the next step North would be out of bounds, so it turns and faces West.\n                // Then, it moves four steps West to (1, 2), and faces West.\nrobot.getPos(); // return [1, 2]\nrobot.getDir(); // return \"West\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= width, height <= 100`\n- `1 <= num <= 10^5`\n- At most `10^4` calls **in total** will be made to `step`, `getPos`, and `getDir`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "robot",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[int]])",
+    "helpers_run_body": "    robot = None\n    results: list[list[int] | str | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'Robot':\n            robot = solution_class(*args)\n            results.append(None)\n        elif op == 'step' and robot is not None:\n            robot.step(*args)\n            results.append(None)\n        elif op == 'getPos' and robot is not None:\n            results.append(robot.get_pos())\n        elif op == 'getDir' and robot is not None:\n            results.append(robot.get_dir())\n    return results, robot",
+    "helpers_assert_name": "robot",
+    "helpers_assert_signature": "(result: list[list[int] | str | None], expected: list[list[int] | str | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_robot, run_robot\nfrom .solution import Robot",
+    "test_content": "",
+    "test_class_name": "WalkingRobotSimulationII",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, width: int, height: int) -> None",
+                "body": "        # TODO: Initialize\n        pass"
+            },
+            {
+                "name": "step",
+                "signature": "(self, num: int) -> None",
+                "body": "        # TODO: Implement step\n        pass"
+            },
+            {
+                "name": "get_pos",
+                "signature": "(self) -> list[int]",
+                "body": "        # TODO: Implement get_pos\n        return []"
+            },
+            {
+                "name": "get_dir",
+                "signature": "(self) -> str",
+                "body": "        # TODO: Implement get_dir\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_robot",
+                "signature": "(self, operations: list[str], inputs: list[list[int]], expected: list[list[int] | str | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['Robot', 'step', 'step', 'getPos', 'getDir', 'step', 'step', 'step', 'getPos', 'getDir'], [[6, 3], [2], [2], [], [], [2], [1], [4], [], []], [None, None, None, [4, 0], 'East', None, None, None, [1, 2], 'West'])",
+                        "(['Robot', 'getPos', 'getDir'], [[6, 3], [], []], [None, [0, 0], 'East'])",
+                        "(['Robot', 'step', 'getPos', 'getDir', 'step', 'getPos', 'getDir', 'step', 'getPos', 'getDir', 'step', 'getPos', 'getDir'], [[2, 2], [1], [], [], [1], [], [], [1], [], [], [1], [], []], [None, None, [1, 0], 'East', None, [1, 1], 'North', None, [0, 1], 'West', None, [0, 0], 'South'])",
+                        "(['Robot', 'step', 'getPos', 'getDir'], [[2, 2], [4], [], []], [None, None, [0, 0], 'South'])",
+                        "(['Robot', 'step', 'getPos', 'getDir', 'step', 'getPos', 'getDir'], [[6, 3], [14], [], [], [14], [], []], [None, None, [0, 0], 'South', None, [0, 0], 'South'])",
+                        "(['Robot', 'step', 'getPos', 'getDir', 'step', 'getPos', 'getDir'], [[6, 3], [5], [], [], [1], [], []], [None, None, [5, 0], 'East', None, [5, 1], 'North'])",
+                        "(['Robot', 'step', 'getPos', 'getDir', 'step', 'getPos', 'getDir'], [[6, 3], [7], [], [], [1], [], []], [None, None, [5, 2], 'North', None, [4, 2], 'West'])",
+                        "(['Robot', 'step', 'getPos', 'getDir', 'step', 'getPos', 'getDir', 'step', 'getPos', 'getDir'], [[6, 3], [12], [], [], [1], [], [], [1], [], []], [None, None, [0, 2], 'West', None, [0, 1], 'South', None, [0, 0], 'South'])",
+                        "(['Robot', 'step', 'getPos', 'getDir', 'step', 'getPos', 'getDir', 'step', 'getPos', 'getDir'], [[2, 100], [1], [], [], [99], [], [], [1], [], []], [None, None, [1, 0], 'East', None, [1, 99], 'North', None, [0, 99], 'West'])",
+                        "(['Robot', 'step', 'getPos', 'getDir', 'step', 'getPos', 'getDir', 'step', 'getPos', 'getDir'], [[100, 2], [99], [], [], [1], [], [], [100], [], []], [None, None, [99, 0], 'East', None, [99, 1], 'North', None, [0, 0], 'South'])",
+                        "(['Robot', 'step', 'getPos', 'getDir'], [[100, 100], [100000], [], []], [None, None, [89, 99], 'West'])",
+                        "(['Robot', 'step', 'step', 'step', 'getPos', 'getDir'], [[3, 3], [8], [8], [8], [], []], [None, None, None, None, [0, 0], 'South'])",
+                        "(['Robot', 'getPos', 'getDir', 'getPos', 'getDir', 'step', 'step', 'step', 'step', 'step', 'getPos', 'getDir', 'getPos', 'getDir'], [[4, 7], [], [], [], [], [9], [19], [11], [18], [9], [], [], [], []], [None, [0, 0], 'East', [0, 0], 'East', None, None, None, None, None, [0, 6], 'West', [0, 6], 'West'])",
+                        "(['Robot', 'step', 'step', 'step', 'getPos', 'getDir', 'step', 'step', 'getPos', 'getDir', 'getPos', 'getDir', 'getPos', 'getDir'], [[4, 5], [5], [20], [22], [], [], [23], [28], [], [], [], [], [], []], [None, None, None, None, [3, 2], 'North', None, None, [0, 0], 'South', [0, 0], 'South', [0, 0], 'South'])",
+                        "(['Robot', 'step', 'getPos', 'getDir', 'step', 'getPos', 'getDir', 'step', 'step', 'step', 'getPos', 'getDir', 'getPos', 'getDir'], [[4, 5], [2], [], [], [3], [], [], [8], [26], [3], [], [], [], []], [None, None, [2, 0], 'East', None, [3, 2], 'North', None, None, None, [0, 0], 'South', [0, 0], 'South'])",
+                        "(['Robot', 'step', 'step', 'getPos', 'getDir', 'step', 'step', 'step', 'step', 'step', 'getPos', 'getDir'], [[4, 2], [30], [13], [], [], [2], [26], [29], [19], [11], [], []], [None, None, None, [3, 0], 'East', None, None, None, None, None, [2, 0], 'East'])"
+                    ]
+                },
+                "body": "        result, _ = run_robot(Robot, operations, inputs)\n        assert_robot(result, expected)"
+            },
+            {
+                "name": "test_robot_near_limits",
+                "test_decorator": "",
+                "signature": "(self, operations: list[str], inputs: list[list[int]], expected: list[list[int] | str | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['Robot'] + ['step'] * 9998 + ['getPos', 'getDir'], [[100, 100]] + [[100000]] * 9998 + [[], []], [None] * 9999 + [[99, 89], 'North'])"
+                    ]
+                },
+                "body": "        result, _ = run_robot(Robot, operations, inputs)\n        assert_robot(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_robot, assert_robot\nfrom solution import Robot",
+    "playground_setup": "# Example test case\noperations = ['Robot', 'step', 'step', 'getPos', 'getDir', 'step', 'step', 'step', 'getPos', 'getDir']\ninputs = [[6, 3], [2], [2], [], [], [2], [1], [4], [], []]\nexpected = [None, None, None, [4, 0], 'East', None, None, None, [1, 2], 'West']",
+    "playground_run": "result, robot = run_robot(Robot, operations, inputs)\nprint(result)\nrobot",
+    "playground_assert": "assert_robot(result, expected)"
+}

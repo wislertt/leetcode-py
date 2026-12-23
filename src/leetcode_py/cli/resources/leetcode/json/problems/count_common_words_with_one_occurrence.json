@@ -1,0 +1,107 @@
+{
+    "problem_name": "count_common_words_with_one_occurrence",
+    "solution_class_name": "Solution",
+    "problem_number": "2085",
+    "problem_title": "Count Common Words With One Occurrence",
+    "difficulty": "Easy",
+    "topics": "Array, Hash Table, String, Counting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given two string arrays `words1` and `words2`, return *the number of strings that appear **exactly once** in **each** of the two arrays.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: words1 = [\"leetcode\",\"is\",\"amazing\",\"as\",\"is\"], words2 = [\"amazing\",\"leetcode\",\"is\"]\nOutput: 2\nExplanation:\n- \"leetcode\" appears exactly once in each of the two arrays. We count this string.\n- \"amazing\" appears exactly once in each of the two arrays. We count this string.\n- \"is\" appears in each of the two arrays, but there are 2 occurrences of it in words1. We do not count this string.\n- \"as\" appears once in words1, but does not appear in words2. We do not count this string.\nThus, there are 2 strings that appear exactly once in each of the two arrays.\n```"
+            },
+            {
+                "content": "```\nInput: words1 = [\"b\",\"bb\",\"bbb\"], words2 = [\"a\",\"aa\",\"aaa\"]\nOutput: 0\nExplanation: There are no strings that appear in each of the two arrays.\n```"
+            },
+            {
+                "content": "```\nInput: words1 = [\"a\",\"ab\"], words2 = [\"a\",\"a\",\"a\",\"ab\"]\nOutput: 1\nExplanation: The only string that appears exactly once in each of the two arrays is \"ab\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= words1.length, words2.length <= 1000`\n- `1 <= words1[i].length, words2[j].length <= 30`\n- `words1[i]` and `words2[j]` consists only of lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_words",
+    "helpers_run_signature": "(solution_class: type, words1: list[str], words2: list[str])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_words(words1, words2)",
+    "helpers_assert_name": "count_words",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_words, run_count_words\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CountCommonWordsWithOneOccurrence",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_words",
+                "signature": "(self, words1: list[str], words2: list[str]) -> int",
+                "body": "        # TODO: Implement count_words\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_words",
+                "signature": "(self, words1: list[str], words2: list[str], expected: int)",
+                "parametrize": "words1, words2, expected",
+                "test_cases": {
+                    "list": [
+                        "(['leetcode', 'is', 'amazing', 'as', 'is'], ['amazing', 'leetcode', 'is'], 2)",
+                        "(['b', 'bb', 'bbb'], ['a', 'aa', 'aaa'], 0)",
+                        "(['a', 'ab'], ['a', 'a', 'a', 'ab'], 1)",
+                        "(['a'], ['a'], 1)",
+                        "(['a'], ['b'], 0)",
+                        "(['a', 'a'], ['a'], 0)",
+                        "(['a'], ['a', 'a'], 0)",
+                        "(['a', 'a'], ['a', 'a'], 0)",
+                        "(['a', 'b', 'c'], ['c', 'b', 'a'], 3)",
+                        "(['ab', 'abc'], ['a', 'abcd'], 0)",
+                        "(['zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', 'y'], ['y', 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'], 2)",
+                        "(['y', 'y'], ['x', 'x', 'x'], 0)",
+                        "(['y', 'y', 'x', 'yz', 'z', 'xy'], ['y', 'x', 'z'], 2)",
+                        "(['x', 'z', 'yz', 'x', 'yz'], ['xy', 'yz'], 0)",
+                        "(['yz', 'y', 'yz', 'z', 'y', 'x'], ['y', 'x', 'x', 'yz', 'yz', 'xy'], 0)",
+                        "(['z', 'xy', 'x', 'x'], ['y', 'y'], 0)"
+                    ]
+                },
+                "body": "        result = run_count_words(Solution, words1, words2)\n        assert_count_words(result, expected)"
+            },
+            {
+                "name": "test_count_words_near_limits",
+                "signature": "(self, words1: list[str], words2: list[str], expected: int)",
+                "parametrize": "words1, words2, expected",
+                "test_cases": {
+                    "list": [
+                        "([f'{chr(97 + i // 26)}{chr(97 + i % 26)}' for i in range(676)], [f'{chr(97 + i // 26)}{chr(97 + i % 26)}' for i in range(676)], 676)",
+                        "(['a'] * 1000, ['a'] * 1000, 0)"
+                    ]
+                },
+                "body": "        result = run_count_words(Solution, words1, words2)\n        assert_count_words(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_words, assert_count_words\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nwords1 = ['leetcode', 'is', 'amazing', 'as', 'is']\nwords2 = ['amazing', 'leetcode', 'is']\nexpected = 2",
+    "playground_run": "result = run_count_words(Solution, words1, words2)\nresult",
+    "playground_assert": "assert_count_words(result, expected)"
+}

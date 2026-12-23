@@ -1,0 +1,109 @@
+{
+    "problem_name": "count_fertile_pyramids_in_a_land",
+    "solution_class_name": "Solution",
+    "problem_number": "2088",
+    "problem_title": "Count Fertile Pyramids in a Land",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming, Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A farmer has a **rectangular grid** of land with `m` rows and `n` columns that can be divided into unit cells. Each cell is either **fertile** (represented by a `1`) or **barren** (represented by a `0`). All cells outside the grid are considered barren.\n\nA **pyramidal plot** of land can be defined as a set of cells with the following criteria:\n\n1. The number of cells in the set has to be **greater than** `1` and all cells must be **fertile**.\n2. The **apex** of a pyramid is the **topmost** cell of the pyramid. The **height** of a pyramid is the number of rows it covers. Let `(r, c)` be the apex of the pyramid, and its height be `h`. Then, the plot comprises of cells `(i, j)` where `r <= i <= r + h - 1` **and** `c - (i - r) <= j <= c + (i - r)`.\n\nAn **inverse pyramidal plot** of land can be defined as a set of cells with similar criteria:\n\n1. The number of cells in the set has to be **greater than** `1` and all cells must be **fertile**.\n2. The **apex** of an inverse pyramid is the **bottommost** cell of the inverse pyramid. The **height** of an inverse pyramid is the number of rows it covers. Let `(r, c)` be the apex of the pyramid, and its height be `h`. Then, the plot comprises of cells `(i, j)` where `r - h + 1 <= i <= r` **and** `c - (r - i) <= j <= c + (r - i)`.\n\nSome examples of valid and invalid pyramidal (and inverse pyramidal) plots are shown below. Black cells indicate fertile cells.\n\n![Valid and invalid plots](https://assets.leetcode.com/uploads/2021/11/08/image.png)\n\nGiven a **0-indexed** `m x n` binary matrix `grid` representing the farmland, return the **total number** of pyramidal and inverse pyramidal plots that can be found in `grid`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/12/22/1.JPG)\n\n```\nInput: grid = [[0,1,1,0],[1,1,1,1]]\nOutput: 2\nExplanation: The 2 possible pyramidal plots are shown in blue and red respectively.\nThere are no inverse pyramidal plots in this grid.\nHence total number of pyramidal and inverse pyramidal plots is 2 + 0 = 2.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/12/22/2.JPG)\n\n```\nInput: grid = [[1,1,1],[1,1,1]]\nOutput: 2\nExplanation: The pyramidal plot is shown in blue, and the inverse pyramidal plot is shown in red.\nHence the total number of plots is 1 + 1 = 2.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2021/12/22/3.JPG)\n\n```\nInput: grid = [[1,1,1,1,0],[1,1,1,1,1],[1,1,1,1,1],[0,1,0,0,1]]\nOutput: 13\nExplanation: There are 7 pyramidal plots, 3 of which are shown in the 2nd and 3rd figures.\nThere are 6 inverse pyramidal plots, 2 of which are shown in the last figure.\nThe total number of plots is 7 + 6 = 13.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `m == grid.length`\n- `n == grid[i].length`\n- `1 <= m, n <= 1000`\n- `1 <= m * n <= 10^5`\n- `grid[i][j]` is either `0` or `1`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_pyramids",
+    "helpers_run_signature": "(solution_class: type, grid: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_pyramids(grid)",
+    "helpers_assert_name": "count_pyramids",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_pyramids, run_count_pyramids\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CountFertilePyramidsInALand",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_pyramids",
+                "signature": "(self, grid: list[list[int]]) -> int",
+                "body": "        # TODO: Implement count_pyramids\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_pyramids",
+                "signature": "(self, grid: list[list[int]], expected: int)",
+                "parametrize": "grid, expected",
+                "test_cases": {
+                    "list": [
+                        "([[0, 1, 1, 0], [1, 1, 1, 1]], 2)",
+                        "([[1, 1, 1], [1, 1, 1]], 2)",
+                        "([[1, 1, 1, 1, 0], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [0, 1, 0, 0, 1]], 13)",
+                        "([[0]], 0)",
+                        "([[1]], 0)",
+                        "([[1, 1, 1, 1, 1]], 0)",
+                        "([[1], [1], [1]], 0)",
+                        "([[0, 0, 0], [0, 0, 0]], 0)",
+                        "([[0, 1, 0], [1, 1, 1]], 1)",
+                        "([[1, 1, 1], [0, 1, 0]], 1)",
+                        "([[0, 0, 1, 0, 0], [0, 1, 1, 1, 0], [1, 1, 1, 1, 1]], 6)",
+                        "([[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]], 30)",
+                        "([[1, 0, 1], [1, 1, 1]], 0)",
+                        "([[1, 1, 0, 0], [1, 1, 1, 0], [1, 1, 1, 0]], 3)",
+                        "([[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 0]], 20)",
+                        "([[1, 0, 1, 0, 1], [1, 1, 1, 1, 0], [1, 1, 1, 1, 1], [0, 1, 1, 0, 1], [0, 1, 1, 1, 1]], 10)"
+                    ]
+                },
+                "body": "        result = run_count_pyramids(Solution, grid)\n        assert_count_pyramids(result, expected)"
+            },
+            {
+                "name": "test_count_pyramids_near_limits",
+                "test_decorator": "",
+                "signature": "(self, grid: list[list[int]], expected: int)",
+                "parametrize": "grid, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([[1] * 1000 for _ in range(100)], 9233400, id='wide-all-fertile')",
+                        "pytest.param([[1] * 100 for _ in range(1000)], 4816700, id='tall-all-fertile')",
+                        "pytest.param([[0] * 1000 for _ in range(100)], 0, id='all-barren')",
+                        "pytest.param([[1] * 316 for _ in range(316)], 13047956, id='square-all-fertile')"
+                    ]
+                },
+                "body": "        result = run_count_pyramids(Solution, grid)\n        assert_count_pyramids(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_pyramids, assert_count_pyramids\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ngrid = [[0, 1, 1, 0], [1, 1, 1, 1]]\nexpected = 2",
+    "playground_run": "result = run_count_pyramids(Solution, grid)\nresult",
+    "playground_assert": "assert_count_pyramids(result, expected)"
+}

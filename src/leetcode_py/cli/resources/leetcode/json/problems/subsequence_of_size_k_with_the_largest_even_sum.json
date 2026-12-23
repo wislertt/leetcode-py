@@ -1,0 +1,117 @@
+{
+    "problem_name": "subsequence_of_size_k_with_the_largest_even_sum",
+    "solution_class_name": "Solution",
+    "problem_number": "2098",
+    "problem_title": "Subsequence of Size K With the Largest Even Sum",
+    "difficulty": "Medium",
+    "topics": "Array, Greedy, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer array `nums` and an integer `k`. Find the **largest even sum** of any subsequence of `nums` that has a length of `k`.\n\nReturn *this sum, or* `-1` *if such a sum does not exist*.\n\nA **subsequence** is an array that can be derived from another array by deleting some or no elements without changing the order of the remaining elements.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [4,1,5,3,1], k = 3\nOutput: 12\nExplanation: The subsequence with the largest possible even sum is [4,5,3]. It has a sum of 4 + 5 + 3 = 12.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [4,6,2], k = 3\nOutput: 12\nExplanation: The subsequence with the largest possible even sum is [4,6,2]. It has a sum of 4 + 6 + 2 = 12.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,3,5], k = 1\nOutput: -1\nExplanation: No subsequence of nums with length 1 has an even sum.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= nums.length <= 10^5`\n- `0 <= nums[i] <= 10^5`\n- `1 <= k <= nums.length`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "largest_even_sum",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.largest_even_sum(nums, k)",
+    "helpers_assert_name": "largest_even_sum",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_largest_even_sum, run_largest_even_sum\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SubsequenceOfSizeKWithTheLargestEvenSum",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "largest_even_sum",
+                "signature": "(self, nums: list[int], k: int) -> int",
+                "body": "        # TODO: Implement largest_even_sum\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_largest_even_sum",
+                "signature": "(self, nums: list[int], k: int, expected: int)",
+                "parametrize": "nums, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([4, 1, 5, 3, 1], 3, 12)",
+                        "([4, 6, 2], 3, 12)",
+                        "([1, 3, 5], 1, -1)",
+                        "([0], 1, 0)",
+                        "([1], 1, -1)",
+                        "([100000], 1, 100000)",
+                        "([1, 3], 2, 4)",
+                        "([1, 2], 2, -1)",
+                        "([2, 3, 5], 2, 8)",
+                        "([9, 8, 6], 2, 14)",
+                        "([9, 7, 4, 2], 1, 4)",
+                        "([5, 5, 4, 1], 2, 10)",
+                        "([10, 9, 8, 7, 1], 3, 26)",
+                        "([100000, 99999, 2, 1], 2, 100002)",
+                        "([7, 7, 7, 7], 3, -1)",
+                        "([0, 0, 0, 1], 4, -1)",
+                        "([28, 23, 19, 18, 17, 3], 1, 28)",
+                        "([22, 12, 17, 6, 11, 1], 5, 68)",
+                        "([6, 17, 4, 12], 1, 12)",
+                        "([27, 5, 20, 29, 25, 1, 15, 30, 11, 11], 5, 126)",
+                        "([9, 7, 22, 19], 2, 28)",
+                        "([0, 8, 8], 2, 16)",
+                        "([8, 6, 12, 5, 17, 26, 21, 12], 4, 76)",
+                        "([18, 10, 22, 18, 8, 15], 6, -1)"
+                    ]
+                },
+                "body": "        result = run_largest_even_sum(Solution, nums, k)\n        assert_largest_even_sum(result, expected)"
+            },
+            {
+                "name": "test_largest_even_sum_near_limits",
+                "signature": "(self, nums: list[int], k: int, expected: int)",
+                "parametrize": "nums, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([100000] * 100000, 100000, 10000000000)",
+                        "([99999] * 100000, 99999, -1)",
+                        "([99999] * 100000, 100000, 9999900000)",
+                        "([100000] * 50000 + [99999] * 50000, 50001, 5000099998)"
+                    ]
+                },
+                "body": "        result = run_largest_even_sum(Solution, nums, k)\n        assert_largest_even_sum(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_largest_even_sum, assert_largest_even_sum\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [4, 1, 5, 3, 1]\nk = 3\nexpected = 12",
+    "playground_run": "result = run_largest_even_sum(Solution, nums, k)\nresult",
+    "playground_assert": "assert_largest_even_sum(result, expected)"
+}

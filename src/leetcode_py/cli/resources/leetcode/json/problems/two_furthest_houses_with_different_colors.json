@@ -1,0 +1,96 @@
+{
+    "problem_name": "two_furthest_houses_with_different_colors",
+    "solution_class_name": "Solution",
+    "problem_number": "2078",
+    "problem_title": "Two Furthest Houses With Different Colors",
+    "difficulty": "Easy",
+    "topics": "Array, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There are `n` houses evenly lined up on the street, and each house is beautifully painted. You are given a **0-indexed** integer array `colors` of length `n`, where `colors[i]` represents the color of the i<sup>th</sup> house.\n\nReturn *the **maximum** distance between **two** houses with **different** colors*.\n\nThe distance between the i<sup>th</sup> and j<sup>th</sup> houses is `abs(i - j)`, where `abs(x)` is the **absolute value** of `x`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/10/31/eg1.png)\n\n```\nInput: colors = [1,1,1,6,1,1,1]\nOutput: 3\nExplanation: In the above image, color 1 is blue, and color 6 is red.\nThe furthest two houses with different colors are house 0 and house 3.\nHouse 0 has color 1, and house 3 has color 6. The distance between them is abs(0 - 3) = 3.\nNote that houses 3 and 6 can also produce the optimal answer.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/10/31/eg2.png)\n\n```\nInput: colors = [1,8,3,8,3]\nOutput: 4\nExplanation: In the above image, color 1 is blue, color 8 is yellow, and color 3 is green.\nThe furthest two houses with different colors are house 0 and house 4.\nHouse 0 has color 1, and house 4 has color 3. The distance between them is abs(0 - 4) = 4.\n```"
+            },
+            {
+                "content": "```\nInput: colors = [0,1]\nOutput: 1\nExplanation: The furthest two houses with different colors are house 0 and house 1.\nHouse 0 has color 0, and house 1 has color 1. The distance between them is abs(0 - 1) = 1.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == colors.length`\n- `2 <= n <= 100`\n- `0 <= colors[i] <= 100`\n- Test data are generated such that **at least** two houses have different colors.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_distance",
+    "helpers_run_signature": "(solution_class: type, colors: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_distance(colors)",
+    "helpers_assert_name": "max_distance",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_distance, run_max_distance\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "TwoFurthestHousesWithDifferentColors",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_distance",
+                "signature": "(self, colors: list[int]) -> int",
+                "body": "        # TODO: Implement max_distance\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_distance",
+                "signature": "(self, colors: list[int], expected: int)",
+                "parametrize": "colors, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 1, 1, 6, 1, 1, 1], 3)",
+                        "([1, 8, 3, 8, 3], 4)",
+                        "([0, 1], 1)",
+                        "([100, 0], 1)",
+                        "([2, 2, 3], 2)",
+                        "([3, 2, 2], 2)",
+                        "([5, 5, 5, 5, 9], 4)",
+                        "([9, 5, 5, 5, 5], 4)",
+                        "([4, 4, 7, 4, 4], 2)",
+                        "([4, 7, 7, 7, 4], 3)",
+                        "([1, 2, 3, 4, 5], 4)",
+                        "([1, 1, 2, 2, 3, 3], 5)",
+                        "([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100], 99)",
+                        "([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 99)",
+                        "([1, 0], 1)",
+                        "([2, 2, 2, 0, 2, 2, 1, 0, 3], 8)",
+                        "([1, 3, 2, 2], 3)",
+                        "([1, 0, 2, 0, 2, 1, 2, 1, 0], 8)"
+                    ]
+                },
+                "body": "        result = run_max_distance(Solution, colors)\n        assert_max_distance(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_distance, assert_max_distance\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ncolors = [1, 1, 1, 6, 1, 1, 1]\nexpected = 3",
+    "playground_run": "result = run_max_distance(Solution, colors)\nresult",
+    "playground_assert": "assert_max_distance(result, expected)"
+}

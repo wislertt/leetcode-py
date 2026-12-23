@@ -1,0 +1,114 @@
+{
+    "problem_name": "decode_the_slanted_ciphertext",
+    "solution_class_name": "Solution",
+    "problem_number": "2075",
+    "problem_title": "Decode the Slanted Ciphertext",
+    "difficulty": "Medium",
+    "topics": "String, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A string `originalText` is encoded using a **slanted transposition cipher** to a string `encodedText` with the help of a matrix having a **fixed number of rows** `rows`.\n\n`originalText` is placed first in a top-left to bottom-right manner.\n\n![Fill order](https://assets.leetcode.com/uploads/2021/11/07/exa11.png)\n\nThe blue cells are filled first, followed by the red cells, then the yellow cells, and so on, until we reach the end of `originalText`. The arrow indicates the order in which the cells are filled. All empty cells are filled with `' '`. The number of columns is chosen such that the rightmost column will **not be empty** after filling in `originalText`.\n\n`encodedText` is then formed by appending all characters of the matrix in a row-wise fashion.\n\n![Read order](https://assets.leetcode.com/uploads/2021/11/07/exa12.png)\n\nThe characters in the blue cells are appended first to `encodedText`, then the red cells, and so on, and finally the yellow cells. The arrow indicates the order in which the cells are accessed.\n\nFor example, if `originalText = \"cipher\"` and `rows = 3`, then we encode it in the following manner:\n\n![Encoding of cipher](https://assets.leetcode.com/uploads/2021/10/25/desc2.png)\n\nThe blue arrows depict how `originalText` is placed in the matrix, and the red arrows denote the order in which `encodedText` is formed. In the above example, `encodedText = \"ch   ie   pr\"`.\n\nGiven the encoded string `encodedText` and number of rows `rows`, return *the original string* `originalText`.\n\n**Note:** `originalText` **does not** have any trailing spaces `' '`. The test cases are generated such that there is only one possible `originalText`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: encodedText = \"ch   ie   pr\", rows = 3\nOutput: \"cipher\"\nExplanation: This is the same example described in the problem description.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/10/26/exam1.png)\n\n```\nInput: encodedText = \"iveo    eed   l te   olc\", rows = 4\nOutput: \"i love leetcode\"\nExplanation: The figure above denotes the matrix that was used to encode originalText.\nThe blue arrows show how we can find originalText from encodedText.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2021/10/26/eg2.png)\n\n```\nInput: encodedText = \"coding\", rows = 1\nOutput: \"coding\"\nExplanation: Since there is only 1 row, both originalText and encodedText are the same.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `0 <= encodedText.length <= 10^6`\n- `encodedText` consists of lowercase English letters and `' '` only.\n- `encodedText` is a valid encoding of some `originalText` that **does not** have trailing spaces.\n- `1 <= rows <= 1000`\n- The testcases are generated such that there is **only one** possible `originalText`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "decode_ciphertext",
+    "helpers_run_signature": "(solution_class: type, encoded_text: str, rows: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.decode_ciphertext(encoded_text, rows)",
+    "helpers_assert_name": "decode_ciphertext",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_decode_ciphertext, run_decode_ciphertext\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DecodeTheSlantedCiphertext",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "decode_ciphertext",
+                "signature": "(self, encoded_text: str, rows: int) -> str",
+                "body": "        # TODO: Implement decode_ciphertext\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_decode_ciphertext",
+                "signature": "(self, encoded_text: str, rows: int, expected: str)",
+                "parametrize": "encoded_text, rows, expected",
+                "test_cases": {
+                    "list": [
+                        "('ch   ie   pr', 3, 'cipher')",
+                        "('iveo    eed   l te   olc', 4, 'i love leetcode')",
+                        "('coding', 1, 'coding')",
+                        "('', 1, '')",
+                        "('', 5, '')",
+                        "('a', 1, 'a')",
+                        "('a ', 2, 'a')",
+                        "('a  b', 2, 'ab')",
+                        "('ac b', 2, 'abc')",
+                        "('adg   beh   cfi', 3, 'abcdefghi')",
+                        "('   a', 2, ' a')",
+                        "('     c  b', 3, '  b c')",
+                        "('a      cd   b       ', 4, 'a b  c   d')",
+                        "('zzz    zzz    zz     zz     zz', 5, 'zzzzzzzzzzzz')",
+                        "(('a     b     c     d     e                                             ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                                                                      ' '                              '), 1000, 'abcde')",
+                        "('hlowrd el ol', 2, 'hello world')",
+                        "('deaa    dbaab   edeeb', 3, 'ddeebdaaeaae bb')",
+                        "('cddcadaa  ebecc bc', 2, 'cedbdeccacd abac')",
+                        "('dec     c d      e      ebc     cbe', 5, 'dc ece ebbcd ce')",
+                        "('dc   ab   db   a', 4, 'dadacbb')",
+                        "('ca     e    b            ', 5, 'c b  ae')"
+                    ]
+                },
+                "body": "        result = run_decode_ciphertext(Solution, encoded_text, rows)\n        assert_decode_ciphertext(result, expected)"
+            },
+            {
+                "name": "test_decode_ciphertext_near_limits",
+                "signature": "(self, encoded_text: str, rows: int, expected: str)",
+                "parametrize": "encoded_text, rows, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 1000000, 1, 'a' * 1000000, id='one-row')",
+                        "pytest.param('b' * 499999 + '  ' + 'b' * 499999, 2, 'b' * 999998, id='two-rows')",
+                        "pytest.param(''.join(' ' * i + 'b' + ' ' * (999 - i) for i in range(1000)), 1000, 'b' * 1000, id='max-rows')",
+                        "pytest.param(' ' * 999999 + 'c', 1, ' ' * 999999 + 'c', id='leading-spaces')"
+                    ]
+                },
+                "body": "        result = run_decode_ciphertext(Solution, encoded_text, rows)\n        assert_decode_ciphertext(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_decode_ciphertext, assert_decode_ciphertext\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nencoded_text = 'ch   ie   pr'\nrows = 3\nexpected = 'cipher'",
+    "playground_run": "result = run_decode_ciphertext(Solution, encoded_text, rows)\nresult",
+    "playground_assert": "assert_decode_ciphertext(result, expected)"
+}

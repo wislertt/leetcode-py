@@ -1,0 +1,109 @@
+{
+    "problem_name": "watering_plants",
+    "solution_class_name": "Solution",
+    "problem_number": "2079",
+    "problem_title": "Watering Plants",
+    "difficulty": "Medium",
+    "topics": "Array, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You want to water `n` plants in your garden with a watering can. The plants are arranged in a row and are labeled from `0` to `n - 1` from left to right where the `i`<sup>th</sup> plant is located at `x = i`. There is a river at `x = -1` that you can refill your watering can at.\n\nEach plant needs a specific amount of water. You will water the plants in the following way:\n\n- Water the plants in order from left to right.\n- After watering the current plant, if you do not have enough water to **completely** water the next plant, return to the river to fully refill the watering can.\n- You **cannot** refill the watering can early.\n\nYou are initially at the river (i.e., `x = -1`). It takes **one step** to move **one unit** on the x-axis.\n\nGiven a **0-indexed** integer array `plants` of `n` integers, where `plants[i]` is the amount of water the `i`<sup>th</sup> plant needs, and an integer `capacity` representing the watering can capacity, return *the **number of steps** needed to water all the plants*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: plants = [2,2,3,3], capacity = 5\nOutput: 14\nExplanation: Start at the river with a full watering can:\n- Walk to plant 0 (1 step) and water it. Watering can has 3 units of water.\n- Walk to plant 1 (1 step) and water it. Watering can has 1 unit of water.\n- Since you cannot completely water plant 2, walk back to the river to refill (2 steps).\n- Walk to plant 2 (3 steps) and water it. Watering can has 2 units of water.\n- Since you cannot completely water plant 3, walk back to the river to refill (3 steps).\n- Walk to plant 3 (4 steps) and water it.\nSteps needed = 1 + 1 + 2 + 3 + 3 + 4 = 14.\n```"
+            },
+            {
+                "content": "```\nInput: plants = [1,1,1,4,2,3], capacity = 4\nOutput: 30\nExplanation: Start at the river with a full watering can:\n- Water plants 0, 1, and 2 (3 steps). Return to river (3 steps).\n- Water plant 3 (4 steps). Return to river (4 steps).\n- Water plant 4 (5 steps). Return to river (5 steps).\n- Water plant 5 (6 steps).\nSteps needed = 3 + 3 + 4 + 4 + 5 + 5 + 6 = 30.\n```"
+            },
+            {
+                "content": "```\nInput: plants = [7,7,7,7,7,7,7], capacity = 8\nOutput: 49\nExplanation: You have to refill before watering each plant.\nSteps needed = 1 + 1 + 2 + 2 + 3 + 3 + 4 + 4 + 5 + 5 + 6 + 6 + 7 = 49.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == plants.length`\n- `1 <= n <= 1000`\n- <code>1 <= plants[i] <= 10<sup>6</sup></code>\n- <code>max(plants[i]) <= capacity <= 10<sup>9</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "watering_plants",
+    "helpers_run_signature": "(solution_class: type, plants: list[int], capacity: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.watering_plants(plants, capacity)",
+    "helpers_assert_name": "watering_plants",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_watering_plants, run_watering_plants\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "WateringPlants",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "watering_plants",
+                "signature": "(self, plants: list[int], capacity: int) -> int",
+                "body": "        # TODO: Implement watering_plants\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_watering_plants",
+                "signature": "(self, plants: list[int], capacity: int, expected: int)",
+                "parametrize": "plants, capacity, expected",
+                "body": "        result = run_watering_plants(Solution, plants, capacity)\n        assert_watering_plants(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([2, 2, 3, 3], 5, 14)",
+                        "([1, 1, 1, 4, 2, 3], 4, 30)",
+                        "([7, 7, 7, 7, 7, 7, 7], 8, 49)",
+                        "([1], 1, 1)",
+                        "([1000000], 1000000000, 1)",
+                        "([1, 1], 1, 4)",
+                        "([1, 1], 2, 2)",
+                        "([3, 2, 1], 6, 3)",
+                        "([3, 2, 1], 5, 7)",
+                        "([1, 2, 3, 4, 5], 5, 23)",
+                        "([5, 4, 3, 2, 1], 5, 19)",
+                        "([2, 4, 5, 1, 2], 6, 17)",
+                        "([4, 4, 3, 7, 4, 9, 4, 1], 12, 36)",
+                        "([9, 6, 1, 7, 3], 12, 13)",
+                        "([3, 8, 5, 6, 8, 3], 11, 18)",
+                        "([4, 7, 8, 3, 8, 6], 11, 28)",
+                        "([8, 8, 3, 3, 7, 9, 8, 9], 15, 54)"
+                    ]
+                }
+            },
+            {
+                "name": "test_watering_plants_near_limits",
+                "signature": "(self, plants: list[int], capacity: int, expected: int)",
+                "parametrize": "plants, capacity, expected",
+                "body": "        result = run_watering_plants(Solution, plants, capacity)\n        assert_watering_plants(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([1000000] * 1000, 1000000, 1000000)",
+                        "([1000000] * 1000, 1000000000, 1000)",
+                        "([1] * 1000, 1, 1000000)"
+                    ]
+                },
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_watering_plants, assert_watering_plants\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nplants = [2, 2, 3, 3]\ncapacity = 5\nexpected = 14",
+    "playground_run": "result = run_watering_plants(Solution, plants, capacity)\nresult",
+    "playground_assert": "assert_watering_plants(result, expected)"
+}

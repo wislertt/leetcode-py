@@ -298,6 +298,15 @@ UNSCRAPABLE_HANDLED = [
     (2015, "average-height-of-buildings-in-each-segment"),
     (2031, "count-subarrays-with-more-ones-than-zeros"),
     (2036, "maximum-alternating-subarray-sum"),
+    (2046, "sort-linked-list-already-sorted-using-absolute-values"),
+    (2052, "minimum-cost-to-separate-sentence-into-rows"),
+    (2061, "number-of-spaces-cleaning-robot-cleaned"),
+    (2067, "number-of-equal-count-substrings"),
+    (2077, "paths-in-maze-that-lead-to-same-room"),
+    (2083, "substrings-that-begin-and-end-with-the-same-letter"),
+    (2093, "minimum-cost-to-reach-city-with-discounts"),
+    (2098, "subsequence-of-size-k-with-the-largest-even-sum"),
+    (2107, "number-of-unique-flavors-after-sharing-k-candies"),
 ]
 
 # Todo queue in discovery order. Move a tuple into UNSCRAPABLE_HANDLED once the
@@ -495,6 +504,11 @@ NON_PYTHON_PROBLEMS = [
     (2020, "number-of-accounts-that-did-not-stream"),
     (2026, "low-quality-problems"),
     (2041, "accepted-candidates-from-the-interviews"),
+    (2051, "the-category-of-each-member-in-the-store"),
+    (2066, "account-balance"),
+    (2072, "the-winner-university"),
+    (2082, "the-number-of-rich-customers"),
+    (2084, "drop-type-1-orders-for-customers-with-type-0-orders"),
 ]
 
 

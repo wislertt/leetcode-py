@@ -1,0 +1,112 @@
+{
+    "problem_name": "reverse_nodes_in_even_length_groups",
+    "solution_class_name": "Solution",
+    "problem_number": "2074",
+    "problem_title": "Reverse Nodes in Even Length Groups",
+    "difficulty": "Medium",
+    "topics": "Linked List",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given the `head` of a linked list.\n\nThe nodes in the linked list are **sequentially** assigned to **non-empty** groups whose lengths form the sequence of the natural numbers (`1, 2, 3, 4, ...`). The **length** of a group is the number of nodes assigned to it. In other words,\n\n- The 1<sup>st</sup> node is assigned to the first group.\n- The 2<sup>nd</sup> and the 3<sup>rd</sup> nodes are assigned to the second group.\n- The 4<sup>th</sup>, 5<sup>th</sup>, and 6<sup>th</sup> nodes are assigned to the third group, and so on.\n\nNote that the length of the last group may be less than or equal to `1 + the length of the second to last group`.\n\n**Reverse** the nodes in each group with an **even** length, and return *the* `head` *of the modified linked list*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/10/25/eg1.png)\n\n```\nInput: head = [5,2,6,3,9,1,7,3,8,4]\nOutput: [5,6,2,3,9,1,4,8,3,7]\nExplanation:\n- The length of the first group is 1, which is odd, hence no reversal occurs.\n- The length of the second group is 2, which is even, hence the nodes are reversed.\n- The length of the third group is 3, which is odd, hence no reversal occurs.\n- The length of the last group is 4, which is even, hence the nodes are reversed.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/10/25/eg2.png)\n\n```\nInput: head = [1,1,0,6]\nOutput: [1,0,1,6]\nExplanation:\n- The length of the first group is 1. No reversal occurs.\n- The length of the second group is 2. The nodes are reversed.\n- The length of the last group is 1. No reversal occurs.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2021/11/17/ex3.png)\n\n```\nInput: head = [1,1,0,6,5]\nOutput: [1,0,1,5,6]\nExplanation:\n- The length of the first group is 1. No reversal occurs.\n- The length of the second group is 2. The nodes are reversed.\n- The length of the last group is 2. The nodes are reversed.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The number of nodes in the list is in the range `[1, 10^5]`.\n- `0 <= Node.val <= 10^5`",
+    "readme_additional": "",
+    "helpers_imports": "from leetcode_py import ListNode",
+    "helpers_content": "",
+    "helpers_run_name": "reverse_even_length_groups",
+    "helpers_run_signature": "(solution_class: type, head_vals: list[int])",
+    "helpers_run_body": "    head = ListNode.from_list(head_vals)\n    implementation = solution_class()\n    return implementation.reverse_even_length_groups(head)",
+    "helpers_assert_name": "reverse_even_length_groups",
+    "helpers_assert_signature": "(result: ListNode[int] | None, expected_vals: list[int]) -> bool",
+    "helpers_assert_body": "    assert result is not None\n    assert result.to_list(max_length=len(expected_vals) + 1) == expected_vals\n    return True",
+    "solution_imports": "from leetcode_py import ListNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_reverse_even_length_groups, run_reverse_even_length_groups\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ReverseNodesInEvenLengthGroups",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "reverse_even_length_groups",
+                "signature": "(self, head: ListNode[int] | None) -> ListNode[int] | None",
+                "body": "        # TODO: Implement reverse_even_length_groups\n        return None"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_reverse_even_length_groups",
+                "signature": "(self, head_vals: list[int], expected_vals: list[int])",
+                "parametrize": "head_vals, expected_vals",
+                "test_cases": {
+                    "list": [
+                        "([5, 2, 6, 3, 9, 1, 7, 3, 8, 4], [5, 6, 2, 3, 9, 1, 4, 8, 3, 7])",
+                        "([1, 1, 0, 6], [1, 0, 1, 6])",
+                        "([1, 1, 0, 6, 5], [1, 0, 1, 5, 6])",
+                        "([0], [0])",
+                        "([100000], [100000])",
+                        "([1, 2], [1, 2])",
+                        "([1, 2, 3], [1, 3, 2])",
+                        "([4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4])",
+                        "([1, 2, 3, 4], [1, 3, 2, 4])",
+                        "([1, 2, 3, 4, 5], [1, 3, 2, 5, 4])",
+                        "([1, 2, 3, 4, 5, 6], [1, 3, 2, 4, 5, 6])",
+                        "([1, 2, 3, 4, 5, 6, 7, 8], [1, 3, 2, 4, 5, 6, 8, 7])",
+                        "([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [1, 3, 2, 4, 5, 6, 10, 9, 8, 7])",
+                        "([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], [1, 3, 2, 4, 5, 6, 10, 9, 8, 7, 11])",
+                        "([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], [1, 3, 2, 4, 5, 6, 10, 9, 8, 7, 11, 12, 13, 14, 15])",
+                        "([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], [1, 3, 2, 4, 5, 6, 10, 9, 8, 7, 11, 12, 13, 14, 15, 21, 20, 19, 18, 17, 16])",
+                        "([85914, 34823, 32029, 68768, 28947, 5889, 89329], [85914, 32029, 34823, 68768, 28947, 5889, 89329])",
+                        "([83744, 77759, 45684, 3094, 16545, 28376, 80162, 2784, 59417], [83744, 45684, 77759, 3094, 16545, 28376, 80162, 2784, 59417])",
+                        "([78078, 11935, 40746, 71067, 36343, 10245, 81887, 70925, 28306, 20379, 6541, 46289, 15685, 85010], [78078, 40746, 11935, 71067, 36343, 10245, 20379, 28306, 70925, 81887, 85010, 15685, 46289, 6541])",
+                        "([54854, 16300, 39679, 68825, 68529, 44186, 64136, 76893, 24542, 43923, 25503, 233, 32020, 35060, 35148, 76892, 67342, 35248, 37084, 24723, 86829, 88426, 80727, 10560, 42889, 21477, 59943, 42650, 70388, 31984], [54854, 39679, 16300, 68825, 68529, 44186, 43923, 24542, 76893, 64136, 25503, 233, 32020, 35060, 35148, 86829, 24723, 37084, 35248, 67342, 76892, 88426, 80727, 10560, 42889, 21477, 59943, 42650, 31984, 70388])"
+                    ]
+                },
+                "body": "        result = run_reverse_even_length_groups(Solution, head_vals)\n        assert_reverse_even_length_groups(result, expected_vals)"
+            },
+            {
+                "name": "test_reverse_even_length_groups_near_limits",
+                "signature": "(self, head_vals: list[int], expected_vals: list[int])",
+                "parametrize": "head_vals, expected_vals",
+                "test_cases": {
+                    "list": [
+                        "([0] * 99681 + list(range(318)), [0] * 99681 + list(range(317, -1, -1)))",
+                        "([0] * 99681 + list(range(319)), [0] * 99681 + list(range(319)))",
+                        "([100000] * 100000, [100000] * 100000)"
+                    ]
+                },
+                "body": "        result = run_reverse_even_length_groups(Solution, head_vals)\n        assert_reverse_even_length_groups(result, expected_vals)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_reverse_even_length_groups, assert_reverse_even_length_groups\nfrom solution import Solution\nfrom leetcode_py import ListNode",
+    "playground_setup": "# Example test case\nhead_vals = [5, 2, 6, 3, 9, 1, 7, 3, 8, 4]\nexpected_vals = [5, 6, 2, 3, 9, 1, 4, 8, 3, 7]",
+    "playground_run": "result = run_reverse_even_length_groups(Solution, head_vals)\nresult",
+    "playground_assert": "assert_reverse_even_length_groups(result, expected_vals)"
+}
