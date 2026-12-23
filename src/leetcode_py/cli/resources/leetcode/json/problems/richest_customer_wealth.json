@@ -1,0 +1,105 @@
+{
+    "problem_name": "richest_customer_wealth",
+    "solution_class_name": "Solution",
+    "problem_number": "1672",
+    "problem_title": "Richest Customer Wealth",
+    "difficulty": "Easy",
+    "topics": "Array, Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an `m x n` integer grid `accounts` where `accounts[i][j]` is the amount of money the i<sup>th</sup> customer has in the j<sup>th</sup> bank. Return the **wealth** that the richest customer has.\n\nA customer's **wealth** is the amount of money they have in all their bank accounts. The richest customer is the customer that has the maximum **wealth**.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: accounts = [[1,2,3],[3,2,1]]\nOutput: 6\nExplanation:\n1st customer has wealth = 1 + 2 + 3 = 6\n2nd customer has wealth = 3 + 2 + 1 = 6\nBoth customers are considered the richest with a wealth of 6 each, so return 6.\n```"
+            },
+            {
+                "content": "```\nInput: accounts = [[1,5],[7,3],[3,5]]\nOutput: 10\nExplanation:\n1st customer has wealth = 6\n2nd customer has wealth = 10\n3rd customer has wealth = 8\nThe 2nd customer is the richest with a wealth of 10.\n```"
+            },
+            {
+                "content": "```\nInput: accounts = [[2,8,7],[7,1,3],[1,9,5]]\nOutput: 17\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `m == accounts.length`\n- `n == accounts[i].length`\n- `1 <= m, n <= 50`\n- `1 <= accounts[i][j] <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "maximum_wealth",
+    "helpers_run_signature": "(solution_class: type, accounts: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.maximum_wealth(accounts)",
+    "helpers_assert_name": "maximum_wealth",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_maximum_wealth, run_maximum_wealth\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "RichestCustomerWealth",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "maximum_wealth",
+                "signature": "(self, accounts: list[list[int]]) -> int",
+                "body": "        # TODO: Implement maximum_wealth\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_maximum_wealth",
+                "signature": "(self, accounts: list[list[int]], expected: int)",
+                "parametrize": "accounts, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 2, 3], [3, 2, 1]], 6)",
+                        "([[1, 5], [7, 3], [3, 5]], 10)",
+                        "([[2, 8, 7], [7, 1, 3], [1, 9, 5]], 17)",
+                        "([[1]], 1)",
+                        "([[100]], 100)",
+                        "([[1, 2, 3, 4, 5]], 15)",
+                        "([[4], [9], [2]], 9)",
+                        "([[5, 5], [5, 5], [5, 5]], 10)",
+                        "([[1, 1], [2, 2], [3, 3], [4, 4]], 8)",
+                        "([[10, 1, 1], [3, 3, 3], [1, 1, 1]], 12)",
+                        "([[69, 37, 27, 65], [69, 97, 5, 3], [67, 11, 44, 10]], 198)",
+                        "([[79, 90, 86], [90, 42, 55], [40, 12, 62], [27, 88, 11], [45, 71, 52]], 255)",
+                        "([[62, 30, 86, 85, 89, 78], [26, 91, 41, 67, 37, 76], [46, 24, 3, 41, 25, 53], [35, 34, 44, 20, 8, 87], [64, 86, 47, 40, 67, 91], [70, 40, 40, 47, 69, 89]], 430)"
+                    ]
+                },
+                "body": "        result = run_maximum_wealth(Solution, accounts)\n        assert_maximum_wealth(result, expected)"
+            },
+            {
+                "name": "test_maximum_wealth_near_limits",
+                "signature": "(self, accounts: list[list[int]], expected: int)",
+                "parametrize": "accounts, expected",
+                "test_cases": {
+                    "list": [
+                        "([[100] * 50 for _ in range(50)], 5000)",
+                        "([[1] * 50 for _ in range(50)], 50)",
+                        "([[1] * 50 for _ in range(49)] + [[100] * 50], 5000)"
+                    ]
+                },
+                "body": "        result = run_maximum_wealth(Solution, accounts)\n        assert_maximum_wealth(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_maximum_wealth, assert_maximum_wealth\nfrom solution import Solution",
+    "playground_setup": "# Example test case\naccounts = [[1, 2, 3], [3, 2, 1]]\nexpected = 6",
+    "playground_run": "result = run_maximum_wealth(Solution, accounts)\nresult",
+    "playground_assert": "assert_maximum_wealth(result, expected)"
+}

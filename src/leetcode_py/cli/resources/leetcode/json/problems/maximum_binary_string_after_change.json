@@ -1,0 +1,108 @@
+{
+    "problem_name": "maximum_binary_string_after_change",
+    "solution_class_name": "Solution",
+    "problem_number": "1702",
+    "problem_title": "Maximum Binary String After Change",
+    "difficulty": "Medium",
+    "topics": "String, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a binary string `binary` consisting of only `0`'s or `1`'s. You can apply each of the following operations any number of times:\n\n- Operation 1: If the number contains the substring `\"00\"`, you can replace it with `\"10\"`.\n    - For example, <code>\"<u>00</u>010\" -> \"<u>10</u>010\"</code>\n- Operation 2: If the number contains the substring `\"10\"`, you can replace it with `\"01\"`.\n    - For example, <code>\"000<u>10</u>\" -> \"000<u>01</u>\"</code>\n\n*Return the **maximum binary string** you can obtain after any number of operations. Binary string `x` is greater than binary string `y` if `x`'s decimal representation is greater than `y`'s decimal representation.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: binary = \"000110\"\nOutput: \"111011\"\nExplanation: A valid transformation sequence can be:\n\"000110\" -> \"000101\"\n\"000101\" -> \"100101\"\n\"100101\" -> \"110101\"\n\"110101\" -> \"110011\"\n\"110011\" -> \"111011\"\n```"
+            },
+            {
+                "content": "```\nInput: binary = \"01\"\nOutput: \"01\"\nExplanation: \"01\" cannot be transformed any further.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= binary.length <= 10^5`\n- `binary` consist of `'0'` and `'1'`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "maximum_binary_string",
+    "helpers_run_signature": "(solution_class: type, binary: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.maximum_binary_string(binary)",
+    "helpers_assert_name": "maximum_binary_string",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_maximum_binary_string, run_maximum_binary_string\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumBinaryStringAfterChange",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "maximum_binary_string",
+                "signature": "(self, binary: str) -> str",
+                "body": "        # TODO: Implement maximum_binary_string\n        return \"\""
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_maximum_binary_string",
+                "signature": "(self, binary: str, expected: str)",
+                "parametrize": "binary, expected",
+                "test_cases": {
+                    "list": [
+                        "('000110', '111011')",
+                        "('01', '01')",
+                        "('1', '1')",
+                        "('0', '0')",
+                        "('00', '10')",
+                        "('10', '10')",
+                        "('11', '11')",
+                        "('11111', '11111')",
+                        "('00000', '11110')",
+                        "('1100', '1110')",
+                        "('0111', '0111')",
+                        "('1010101', '1110111')",
+                        "('111000', '111110')",
+                        "('000111', '110111')",
+                        "('1101101011', '1111011111')",
+                        "('10100011', '11110111')",
+                        "('01101110010', '11110111111')",
+                        "('00001010101001', '11111111011111')"
+                    ]
+                },
+                "body": "        result = run_maximum_binary_string(Solution, binary)\n        assert_maximum_binary_string(result, expected)"
+            },
+            {
+                "name": "test_maximum_binary_string_near_limits",
+                "signature": "(self, binary: str, expected: str)",
+                "parametrize": "binary, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('0' * 100000, '1' * 99999 + '0', id=\"all-zeros\")",
+                        "pytest.param('1' * 100000, '1' * 100000, id=\"all-ones\")",
+                        "pytest.param('10' * 50000, '1' * 50000 + '0' + '1' * 49999, id=\"alternating\")",
+                        "pytest.param('1' * 99999 + '0', '1' * 99999 + '0', id=\"last-zero\")"
+                    ]
+                },
+                "body": "        result = run_maximum_binary_string(Solution, binary)\n        assert_maximum_binary_string(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_maximum_binary_string, assert_maximum_binary_string\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nbinary = '000110'\nexpected = '111011'",
+    "playground_run": "result = run_maximum_binary_string(Solution, binary)\nresult",
+    "playground_assert": "assert_maximum_binary_string(result, expected)"
+}

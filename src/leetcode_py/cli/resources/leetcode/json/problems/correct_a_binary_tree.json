@@ -1,0 +1,105 @@
+{
+    "problem_name": "correct_a_binary_tree",
+    "solution_class_name": "Solution",
+    "problem_number": "1660",
+    "problem_title": "Correct a Binary Tree",
+    "difficulty": "Medium",
+    "topics": "Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You have a binary tree with a small defect. There is **exactly one** invalid node where its right child incorrectly points to another node at the **same depth** but to the **invalid node's right**.\n\nGiven the root of the binary tree with this defect, `root`, return *the root of the binary tree after **removing** this invalid node **and every node underneath it** (minus the node it incorrectly points to).*\n\n**Custom testing:**\n\nThe test input is read as 3 lines:\n\n- `TreeNode root`\n- `int fromNode` (**not available to** `correctBinaryTree`)\n- `int toNode` (**not available to** `correctBinaryTree`)\n\nAfter the binary tree rooted at `root` is parsed, the `TreeNode` with value of `fromNode` will have its right child pointer pointing to the `TreeNode` with a value of `toNode`. Then, `root` is passed to `correctBinaryTree`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/10/22/ex1v2.png)\n\n```\nInput: root = [1,2,3], fromNode = 2, toNode = 3\nOutput: [1,null,3]\nExplanation: The node with value 2 is invalid, so remove it.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/10/22/ex2v3.png)\n\n```\nInput: root = [8,3,1,7,null,9,4,2,null,null,null,5,6], fromNode = 7, toNode = 4\nOutput: [8,3,1,null,null,9,4,null,null,5,6]\nExplanation: The node with value 7 is invalid, so remove it and the node underneath it, node 2.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The number of nodes in the tree is in the range `[3, 10^4]`.\n- `-10^9 <= Node.val <= 10^9`\n- All `Node.val` are **unique**.\n- `fromNode != toNode`\n- `fromNode` and `toNode` will exist in the tree and will be on the same depth.\n- `toNode` is to the **right** of `fromNode`.\n- `fromNode.right` is `null` in the initial tree from the test data.",
+    "readme_additional": "",
+    "helpers_imports": "from leetcode_py import TreeNode",
+    "helpers_content": "",
+    "helpers_run_name": "correct_binary_tree",
+    "helpers_run_signature": "(solution_class: type, root_list: list[int | None], from_node: int, to_node: int)",
+    "helpers_run_body": "    root = TreeNode[int].from_list(root_list)\n    assert root is not None\n    nodes = [root]\n    for node in nodes:\n        nodes.extend(child for child in (node.left, node.right) if child is not None)\n    by_val = {node.val: node for node in nodes}\n    by_val[from_node].right = by_val[to_node]\n    implementation = solution_class()\n    return implementation.correct_binary_tree(root)",
+    "helpers_assert_name": "correct_binary_tree",
+    "helpers_assert_signature": "(result: TreeNode[int] | None, expected_list: list[int | None]) -> bool",
+    "helpers_assert_body": "    assert result is not None\n    assert result.to_list() == expected_list\n    return True",
+    "solution_imports": "from leetcode_py import TreeNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_correct_binary_tree, run_correct_binary_tree\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CorrectABinaryTree",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "correct_binary_tree",
+                "signature": "(self, root: TreeNode[int] | None) -> TreeNode[int] | None",
+                "body": "        # TODO: Implement correct_binary_tree\n        return None"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_correct_binary_tree",
+                "signature": "(self, root_list: list[int | None], from_node: int, to_node: int, expected_list: list[int | None])",
+                "parametrize": "root_list, from_node, to_node, expected_list",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3], 2, 3, [1, None, 3])",
+                        "([8, 3, 1, 7, None, 9, 4, 2, None, None, None, 5, 6], 7, 4, [8, 3, 1, None, None, 9, 4, None, None, 5, 6])",
+                        "([1, 2, 3, 4, None, None, 5], 4, 5, [1, 2, 3, None, None, None, 5])",
+                        "([0, -1, 1, None, None, -2, 2], -1, 1, [0, None, 1, -2, 2])",
+                        "([1000000000, -1000000000, 0], -1000000000, 0, [1000000000, None, 0])",
+                        "([1, 2, 3, None, None, 4, 5], 2, 3, [1, None, 3, 4, 5])",
+                        "([1, 2, 3, 4, None, 5, 6, 7, None, 8], 4, 6, [1, 2, 3, None, None, 5, 6, 8])",
+                        "([5, 4, 6, 3, None, None, 7, 2, None, None, 8], 2, 8, [5, 4, 6, 3, None, None, 7, None, None, None, 8])",
+                        "([10, -21, -11, None, None, -44, 73, None, None, 47], -21, -11, [10, None, -11, -44, 73, None, None, 47])",
+                        "([11, 86, 80, 49, -33, None, None, None, None, 28], 49, -33, [11, 86, 80, None, -33, None, None, 28])",
+                        "([56, -16, -10, None, 54, None, -39, -47, None, 75, None, None, None, None, 58], 54, -39, [56, -16, -10, None, None, None, -39, 75, None, None, 58])",
+                        "([21, 91, -28, -40, -1, None, -35, None, None, None, None, -11], -40, -35, [21, 91, -28, None, -1, None, -35, None, None, -11])",
+                        "([28, -7, 70, 47, None, -27, -47, -22, -42, None, None, None, None, None, None, None, 72], -27, -47, [28, -7, 70, 47, None, None, -47, -22, -42, None, None, None, None, None, 72])",
+                        "([-16, 62, -45, -44, 1, 71, 12, None, None, None, None, None, None, 99], 1, 12, [-16, 62, -45, -44, None, 71, 12, None, None, None, None, 99])",
+                        "([97, 31, -20, None, None, None, -48, None, 78], 31, -20, [97, None, -20, None, -48, None, 78])",
+                        "([-2, -4, 82, 1, 52, 81, 60, 50, 53, None, None, None, None, 73, 88, None, None, 33, 93, None, None, None, 49], 52, 60, [-2, -4, 82, 1, None, 81, 60, 50, 53, None, None, 73, 88, None, None, 33, 93, None, None, None, 49])"
+                    ]
+                },
+                "body": "        result = run_correct_binary_tree(Solution, root_list, from_node, to_node)\n        assert_correct_binary_tree(result, expected_list)"
+            },
+            {
+                "name": "test_correct_binary_tree_near_limits",
+                "test_decorator": "",
+                "signature": "(self, root_list: list[int | None], from_node: int, to_node: int, expected_list: list[int | None])",
+                "parametrize": "root_list, from_node, to_node, expected_list",
+                "test_cases": {
+                    "list": [
+                        "([0, 1, 2, *[v for i in range(3, 10000) for v in (i, None)]], 9997, 9998, [0, 1, 2, *[v for i in range(3, 9997) for v in (i, None)], None, None, 9998])",
+                        "([0, 1, 2, *[v for i in range(3, 10000) for v in (i, None)]], 1, 2, [0, None, 2, *[v for i in range(4, 9999, 2) for v in (i, None)][:-1]])",
+                        "(list(range(1, 10001)), 5000, 5001, [*range(1, 5000), None, *range(5001, 10000)])"
+                    ]
+                },
+                "body": "        result = run_correct_binary_tree(Solution, root_list, from_node, to_node)\n        assert_correct_binary_tree(result, expected_list)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_correct_binary_tree, assert_correct_binary_tree\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nroot_list: list[int | None] = [1, 2, 3]\nfrom_node = 2\nto_node = 3\nexpected_list: list[int | None] = [1, None, 3]",
+    "playground_run": "result = run_correct_binary_tree(Solution, root_list, from_node, to_node)\nresult",
+    "playground_assert": "assert_correct_binary_tree(result, expected_list)"
+}

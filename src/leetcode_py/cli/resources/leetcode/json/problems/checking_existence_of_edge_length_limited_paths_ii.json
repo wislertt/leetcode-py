@@ -1,0 +1,100 @@
+{
+    "problem_name": "checking_existence_of_edge_length_limited_paths_ii",
+    "solution_class_name": "DistanceLimitedPathsExist",
+    "problem_number": "1724",
+    "problem_title": "Checking Existence of Edge Length Limited Paths II",
+    "difficulty": "Hard",
+    "topics": "Depth-First Search, Union-Find, Graph Theory, Design, Sorting, Heap (Priority Queue), Minimum Spanning Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "An undirected graph of `n` nodes is defined by `edgeList`, where <code>edgeList[i] = [u<sub>i</sub>, v<sub>i</sub>, dis<sub>i</sub>]</code> denotes an edge between nodes u<sub>i</sub> and v<sub>i</sub> with distance dis<sub>i</sub>. Note that there may be **multiple** edges between two nodes, and the graph may not be connected.\n\nImplement the `DistanceLimitedPathsExist` class:\n\n- `DistanceLimitedPathsExist(int n, int[][] edgeList)` Initializes the class with an undirected graph.\n- `boolean query(int p, int q, int limit)` Returns `true` if there exists a path from `p` to `q` such that each edge on the path has a distance **strictly less than** `limit`, and otherwise `false`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1700-1799/1724.Checking%20Existence%20of%20Edge%20Length%20Limited%20Paths%20II/images/messed.png)\n\n```\nInput\n[\"DistanceLimitedPathsExist\", \"query\", \"query\", \"query\", \"query\"]\n[[6, [[0, 2, 4], [0, 3, 2], [1, 2, 3], [2, 3, 1], [4, 5, 5]]], [2, 3, 2], [1, 3, 3], [2, 0, 3], [0, 5, 6]]\nOutput\n[null, true, false, true, false]\n\nExplanation\nDistanceLimitedPathsExist distanceLimitedPathsExist = new DistanceLimitedPathsExist(6, [[0, 2, 4], [0, 3, 2], [1, 2, 3], [2, 3, 1], [4, 5, 5]]);\ndistanceLimitedPathsExist.query(2, 3, 2); // return true. There is an edge from 2 to 3 of distance 1, which is less than 2.\ndistanceLimitedPathsExist.query(1, 3, 3); // return false. There is no way to go from 1 to 3 with distances strictly less than 3.\ndistanceLimitedPathsExist.query(2, 0, 3); // return true. There is a way to go from 2 to 0 with distance < 3: travel from 2 to 3 to 0.\ndistanceLimitedPathsExist.query(0, 5, 6); // return false. There are no paths from 0 to 5.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>2 <= n <= 10<sup>4</sup></code>\n- <code>0 <= edgeList.length <= 10<sup>4</sup></code>\n- `edgeList[i].length == 3`\n- <code>0 <= u<sub>i</sub>, v<sub>i</sub>, p, q <= n-1</code>\n- <code>u<sub>i</sub> != v<sub>i</sub></code>\n- `p != q`\n- <code>1 <= dis<sub>i</sub>, limit <= 10<sup>9</sup></code>\n- At most <code>10<sup>4</sup></code> calls will be made to `query`.",
+    "readme_additional": "",
+    "helpers_imports": "from typing import Any",
+    "helpers_content": "",
+    "helpers_run_name": "distance_limited_paths",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[Any]])",
+    "helpers_run_body": "    paths = None\n    results: list[bool | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'DistanceLimitedPathsExist':\n            paths = solution_class(*args)\n            results.append(None)\n        elif op == 'query' and paths is not None:\n            results.append(paths.query(*args))\n    return results, paths",
+    "helpers_assert_name": "distance_limited_paths",
+    "helpers_assert_signature": "(result: list[bool | None], expected: list[bool | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom typing import Any\nfrom leetcode_py import logged_test\nfrom .helpers import assert_distance_limited_paths, run_distance_limited_paths\nfrom .solution import DistanceLimitedPathsExist",
+    "test_content": "",
+    "test_class_name": "CheckingExistenceOfEdgeLengthLimitedPathsII",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, n: int, edge_list: list[list[int]]) -> None",
+                "body": "        # TODO: Initialize the graph\n        pass"
+            },
+            {
+                "name": "query",
+                "signature": "(self, p: int, q: int, limit: int) -> bool",
+                "body": "        # TODO: Implement query\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_distance_limited_paths",
+                "signature": "(self, operations: list[str], inputs: list[list[Any]], expected: list[bool | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['DistanceLimitedPathsExist', 'query', 'query', 'query', 'query'], [[6, [[0, 2, 4], [0, 3, 2], [1, 2, 3], [2, 3, 1], [4, 5, 5]]], [2, 3, 2], [1, 3, 3], [2, 0, 3], [0, 5, 6]], [None, True, False, True, False])",
+                        "(['DistanceLimitedPathsExist', 'query', 'query'], [[2, []], [0, 1, 1], [1, 0, 1000000000]], [None, False, False])",
+                        "(['DistanceLimitedPathsExist', 'query', 'query', 'query'], [[2, [[0, 1, 1]]], [0, 1, 1], [0, 1, 2], [1, 0, 2]], [None, False, True, True])",
+                        "(['DistanceLimitedPathsExist', 'query'], [[2, [[1, 0, 1000000000]]], [0, 1, 1000000000]], [None, False])",
+                        "(['DistanceLimitedPathsExist', 'query', 'query'], [[2, [[0, 1, 999999999]]], [0, 1, 1000000000], [0, 1, 999999999]], [None, True, False])",
+                        "(['DistanceLimitedPathsExist', 'query', 'query'], [[2, [[0, 1, 9], [0, 1, 3], [1, 0, 7]]], [0, 1, 3], [0, 1, 4]], [None, False, True])",
+                        "(['DistanceLimitedPathsExist', 'query', 'query', 'query', 'query'], [[4, [[0, 1, 1], [1, 2, 2], [2, 3, 3]]], [0, 3, 4], [0, 3, 3], [0, 2, 3], [0, 2, 2]], [None, True, False, True, False])",
+                        "(['DistanceLimitedPathsExist', 'query', 'query', 'query', 'query'], [[6, [[0, 1, 4], [1, 2, 4], [3, 4, 4], [4, 5, 4]]], [0, 2, 5], [0, 2, 4], [2, 3, 100], [3, 5, 5]], [None, True, False, False, True])",
+                        "(['DistanceLimitedPathsExist', 'query', 'query', 'query', 'query'], [[5, [[0, 1, 8], [0, 2, 6], [0, 3, 4], [0, 4, 2]]], [4, 3, 5], [4, 1, 8], [4, 1, 9], [1, 2, 9]], [None, True, False, True, True])",
+                        "(['DistanceLimitedPathsExist', 'query', 'query', 'query', 'query'], [[4, [[0, 1, 2], [2, 3, 2], [1, 2, 9]]], [0, 3, 9], [0, 3, 10], [0, 1, 3], [1, 2, 3]], [None, False, True, True, False])",
+                        "(['DistanceLimitedPathsExist'], [[3, [[0, 1, 5]]]], [None])",
+                        "(['DistanceLimitedPathsExist', 'query', 'query', 'query', 'query', 'query'], [[4, [[0, 1, 16], [0, 2, 8], [1, 2, 1], [2, 3, 16]]], [0, 2, 17], [0, 1, 4], [1, 2, 13], [0, 3, 3], [2, 0, 6]], [None, True, False, True, False, False])",
+                        "(['DistanceLimitedPathsExist', 'query', 'query', 'query', 'query', 'query', 'query'], [[5, [[0, 1, 19], [2, 1, 2], [1, 0, 3], [3, 1, 9], [3, 4, 12], [0, 4, 14]]], [4, 3, 20], [2, 3, 20], [4, 3, 20], [4, 2, 13], [3, 4, 14], [0, 3, 15]], [None, True, True, True, True, True, True])",
+                        "(['DistanceLimitedPathsExist', 'query', 'query', 'query', 'query', 'query', 'query'], [[6, [[5, 0, 9], [4, 5, 11], [4, 1, 7], [1, 5, 14], [1, 5, 14], [4, 2, 4]]], [0, 4, 10], [0, 2, 12], [1, 5, 12], [2, 0, 15], [3, 0, 12], [4, 5, 22]], [None, False, True, True, True, False, True])",
+                        "(['DistanceLimitedPathsExist', 'query', 'query', 'query', 'query', 'query', 'query'], [[8, [[7, 1, 1], [3, 6, 6], [7, 4, 7], [5, 7, 9], [0, 4, 9], [7, 5, 5], [4, 5, 4], [5, 7, 15]]], [2, 7, 3], [3, 0, 22], [0, 5, 7], [3, 7, 12], [7, 2, 19], [0, 4, 8]], [None, False, False, False, False, False, False])",
+                        "(['DistanceLimitedPathsExist', 'query', 'query', 'query', 'query', 'query', 'query'], [[10, [[4, 2, 7], [4, 2, 7], [2, 3, 12], [1, 3, 19], [1, 7, 7], [0, 3, 10], [8, 0, 17], [2, 5, 19], [7, 6, 7], [1, 7, 16], [5, 7, 16], [1, 8, 19]]], [4, 8, 1], [5, 8, 2], [1, 6, 6], [8, 2, 2], [7, 4, 9], [9, 2, 6]], [None, False, False, False, False, False, False])"
+                    ]
+                },
+                "body": "        result, _ = run_distance_limited_paths(DistanceLimitedPathsExist, operations, inputs)\n        assert_distance_limited_paths(result, expected)"
+            },
+            {
+                "name": "test_distance_limited_paths_near_limits",
+                "signature": "(self, operations: list[str], inputs: list[list[Any]], expected: list[bool | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(['DistanceLimitedPathsExist'] + ['query'] * 9999, [[10000, [[i, i + 1, i + 1] for i in range(9999)]]] + [[0, i, i + i % 2] for i in range(1, 10000)], [None] + [i % 2 == 1 for i in range(1, 10000)], id=\"long-chain\")",
+                        "pytest.param(['DistanceLimitedPathsExist'] + ['query'] * 10000, [[10000, [[0, i % 9999 + 1, 10**9 - (i % 9999 + 1) % 2] for i in range(10000)]]] + [[1, i % 9998 + 2, 10**9] for i in range(10000)], [None] + [i % 2 == 1 for i in range(10000)], id=\"big-star\")"
+                    ]
+                },
+                "body": "        result, _ = run_distance_limited_paths(DistanceLimitedPathsExist, operations, inputs)\n        assert_distance_limited_paths(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_distance_limited_paths, assert_distance_limited_paths\nfrom solution import DistanceLimitedPathsExist",
+    "playground_setup": "# Example test case\noperations = ['DistanceLimitedPathsExist', 'query', 'query', 'query', 'query']\ninputs = [[6, [[0, 2, 4], [0, 3, 2], [1, 2, 3], [2, 3, 1], [4, 5, 5]]], [2, 3, 2], [1, 3, 3], [2, 0, 3], [0, 5, 6]]\nexpected = [None, True, False, True, False]",
+    "playground_run": "result, paths = run_distance_limited_paths(DistanceLimitedPathsExist, operations, inputs)\nprint(result)\npaths",
+    "playground_assert": "assert_distance_limited_paths(result, expected)"
+}

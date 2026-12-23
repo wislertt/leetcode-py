@@ -1,0 +1,108 @@
+{
+    "problem_name": "reformat_phone_number",
+    "solution_class_name": "Solution",
+    "problem_number": "1694",
+    "problem_title": "Reformat Phone Number",
+    "difficulty": "Easy",
+    "topics": "String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a phone number as a string `number`. `number` consists of digits, spaces `' '`, and/or dashes `'-'`.\n\nYou would like to reformat the phone number in a certain manner. Firstly, **remove** all spaces and dashes. Then, **group** the digits from left to right into blocks of length 3 **until** there are 4 or fewer digits. The final digits are then grouped as follows:\n\n- 2 digits: A single block of length 2.\n- 3 digits: A single block of length 3.\n- 4 digits: Two blocks of length 2 each.\n\nThe blocks are then joined by dashes. Notice that the reformatting process should **never** produce any blocks of length 1 and produce **at most** two blocks of length 2.\n\nReturn *the phone number after formatting.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: number = \"1-23-45 6\"\nOutput: \"123-456\"\nExplanation: The digits are \"123456\".\nStep 1: There are more than 4 digits, so group the next 3 digits. The 1st block is \"123\".\nStep 2: There are 3 digits remaining, so put them in a single block of length 3. The 2nd block is \"456\".\nJoining the blocks gives \"123-456\".\n```"
+            },
+            {
+                "content": "```\nInput: number = \"123 4-567\"\nOutput: \"123-45-67\"\nExplanation: The digits are \"1234567\".\nStep 1: There are more than 4 digits, so group the next 3 digits. The 1st block is \"123\".\nStep 2: There are 4 digits left, so split them into two blocks of length 2. The blocks are \"45\" and \"67\".\nJoining the blocks gives \"123-45-67\".\n```"
+            },
+            {
+                "content": "```\nInput: number = \"123 4-5678\"\nOutput: \"123-456-78\"\nExplanation: The digits are \"12345678\".\nStep 1: The 1st block is \"123\".\nStep 2: The 2nd block is \"456\".\nStep 3: There are 2 digits left, so put them in a single block of length 2. The 3rd block is \"78\".\nJoining the blocks gives \"123-456-78\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= number.length <= 100`\n- `number` consists of digits and the characters `'-'` and `' '`.\n- There are at least **two** digits in `number`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "reformat_number",
+    "helpers_run_signature": "(solution_class: type, number: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.reformat_number(number)",
+    "helpers_assert_name": "reformat_number",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_reformat_number, run_reformat_number\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ReformatPhoneNumber",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "reformat_number",
+                "signature": "(self, number: str) -> str",
+                "body": "        # TODO: Implement reformat_number\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "signature": "(self, number: str, expected: str)",
+                "parametrize": "number, expected",
+                "body": "        result = run_reformat_number(Solution, number)\n        assert_reformat_number(result, expected)",
+                "name": "test_reformat_number",
+                "test_cases": {
+                    "list": [
+                        "('1-23-45 6', '123-456')",
+                        "('123 4-567', '123-45-67')",
+                        "('123 4-5678', '123-456-78')",
+                        "('12', '12')",
+                        "('123', '123')",
+                        "('1234', '12-34')",
+                        "('12345', '123-45')",
+                        "('--17-5 229 35-39475 ', '175-229-353-94-75')",
+                        "('1 - 2', '12')",
+                        "('  0-0  0 ', '000')",
+                        "('9-8-7-6', '98-76')",
+                        "('000000', '000-000')",
+                        "('0000000', '000-00-00')",
+                        "('5555-5555-55', '555-555-55-55')",
+                        "('9876543210', '987-654-32-10')"
+                    ]
+                }
+            },
+            {
+                "signature": "(self, number: str, expected: str)",
+                "parametrize": "number, expected",
+                "body": "        result = run_reformat_number(Solution, number)\n        assert_reformat_number(result, expected)",
+                "name": "test_reformat_number_near_limits",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "('1' * 100, '111-' * 32 + '11-11')",
+                        "('123' * 33, '123-' * 32 + '123')",
+                        "('7' * 98, '777-' * 32 + '77')",
+                        "('4' + ' -' * 49 + '2', '42')"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_reformat_number, assert_reformat_number\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnumber = '1-23-45 6'\nexpected = '123-456'",
+    "playground_run": "result = run_reformat_number(Solution, number)\nresult",
+    "playground_assert": "assert_reformat_number(result, expected)"
+}

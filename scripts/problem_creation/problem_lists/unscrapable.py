@@ -257,6 +257,15 @@ UNSCRAPABLE_HANDLED = [
     (1628, "design-an-expression-tree-with-evaluate-function"),
     (1634, "add-two-polynomials-represented-as-linked-lists"),
     (1644, "lowest-common-ancestor-of-a-binary-tree-ii"),
+    (1660, "correct-a-binary-tree"),
+    (1666, "change-the-root-of-a-binary-tree"),
+    (1676, "lowest-common-ancestor-of-a-binary-tree-iv"),
+    (1682, "longest-palindromic-subsequence-ii"),
+    (1692, "count-ways-to-distribute-candies"),
+    (1698, "number-of-distinct-substrings-in-a-string"),
+    (1708, "largest-subarray-length-k"),
+    (1714, "sum-of-special-evenly-spaced-elements-in-array"),
+    (1724, "checking-existence-of-edge-length-limited-paths-ii"),
 ]
 
 # Todo queue in discovery order. Move a tuple into UNSCRAPABLE_HANDLED once the
@@ -407,6 +416,16 @@ NON_PYTHON_PROBLEMS = [
     (1635, "hopper-company-queries-i"),
     (1645, "hopper-company-queries-ii"),
     (1651, "hopper-company-queries-iii"),
+    (1661, "average-time-of-process-per-machine"),
+    (1667, "fix-names-in-a-table"),
+    (1677, "products-worth-over-invoices"),
+    (1683, "invalid-tweets"),
+    (1693, "daily-leads-and-partners"),
+    (1699, "number-of-calls-between-two-persons"),
+    (1709, "biggest-window-between-visits"),
+    (1715, "count-apples-and-oranges"),
+    (1729, "find-followers-count"),
+    (1731, "the-number-of-employees-which-report-to-each-employee"),
 ]
 
 

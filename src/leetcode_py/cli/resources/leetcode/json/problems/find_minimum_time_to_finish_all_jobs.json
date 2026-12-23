@@ -1,0 +1,93 @@
+{
+    "problem_name": "find_minimum_time_to_finish_all_jobs",
+    "solution_class_name": "Solution",
+    "problem_number": "1723",
+    "problem_title": "Find Minimum Time to Finish All Jobs",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer array `jobs`, where `jobs[i]` is the amount of time it takes to complete the `i`<sup>th</sup> job.\n\nThere are `k` workers that you can assign jobs to. Each job should be assigned to **exactly** one worker. The **working time** of a worker is the sum of the time it takes to complete all jobs assigned to them. Your goal is to devise an optimal assignment such that the **maximum working time** of any worker is **minimized**.\n\n*Return the **minimum** possible **maximum working time** of any assignment.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: jobs = [3,2,3], k = 3\nOutput: 3\nExplanation: By assigning each person one job, the maximum time is 3.\n```"
+            },
+            {
+                "content": "```\nInput: jobs = [1,2,4,7,8], k = 2\nOutput: 11\nExplanation: Assign the jobs the following way:\nWorker 1: 1, 2, 8 (working time = 1 + 2 + 8 = 11)\nWorker 2: 4, 7 (working time = 4 + 7 = 11)\nThe maximum working time is 11.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= k <= jobs.length <= 12`\n- <code>1 <= jobs[i] <= 10<sup>7</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_time_required",
+    "helpers_run_signature": "(solution_class: type, jobs: list[int], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_time_required(jobs, k)",
+    "helpers_assert_name": "minimum_time_required",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_time_required, run_minimum_time_required\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindMinimumTimeToFinishAllJobs",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_time_required",
+                "signature": "(self, jobs: list[int], k: int) -> int",
+                "body": "        # TODO: Implement minimum_time_required\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_time_required",
+                "signature": "(self, jobs: list[int], k: int, expected: int)",
+                "parametrize": "jobs, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([3, 2, 3], 3, 3)",
+                        "([1, 2, 4, 7, 8], 2, 11)",
+                        "([5], 1, 5)",
+                        "([1, 2, 3, 4], 1, 10)",
+                        "([9, 9], 2, 9)",
+                        "([4, 4, 4, 4, 4, 4], 3, 8)",
+                        "([1, 2, 3, 4, 5, 6], 3, 7)",
+                        "([7, 7, 6, 6, 5, 4, 4, 3], 3, 14)",
+                        "([10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000], 1, 120000000)",
+                        "([10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000], 5, 30000000)",
+                        "([10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000], 12, 10000000)",
+                        "([100, 1, 1, 1, 1, 1], 2, 100)",
+                        "([5, 5, 4, 4, 3, 3, 3, 3], 2, 15)",
+                        "([254, 256, 256, 254, 251, 256, 254, 253, 255, 251, 251, 255], 10, 504)",
+                        "([18, 47, 14, 10, 6, 23, 19], 3, 47)",
+                        "([705, 688, 761, 723, 40, 756, 661, 895, 366, 238], 4, 1499)",
+                        "([6569636, 4432399, 7937972, 5922856, 598396, 7648674, 2904888, 5433089, 7189754, 4648794, 3669493, 7706775], 3, 21567603)",
+                        "([3766682, 6070463, 2110113, 7209497, 8734325, 403344, 4609831, 9380740, 841027, 4523531, 2536245, 1806431], 6, 9380740)"
+                    ]
+                },
+                "body": "        result = run_minimum_time_required(Solution, jobs, k)\n        assert_minimum_time_required(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_time_required, assert_minimum_time_required\nfrom solution import Solution",
+    "playground_setup": "# Example test case\njobs = [1, 2, 4, 7, 8]\nk = 2\nexpected = 11",
+    "playground_run": "result = run_minimum_time_required(Solution, jobs, k)\nresult",
+    "playground_assert": "assert_minimum_time_required(result, expected)"
+}

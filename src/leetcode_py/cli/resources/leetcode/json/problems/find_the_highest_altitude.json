@@ -1,0 +1,105 @@
+{
+    "problem_name": "find_the_highest_altitude",
+    "solution_class_name": "Solution",
+    "problem_number": "1732",
+    "problem_title": "Find the Highest Altitude",
+    "difficulty": "Easy",
+    "topics": "Array, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is a biker going on a road trip. The road trip consists of `n + 1` points at various altitudes. The biker starts his trip on point `0` with altitude equal `0`.\n\nYou are given an integer array `gain` of length `n` where `gain[i]` is the **net gain in altitude** between points `i` and `i + 1` for all (`0 <= i < n`). Return *the **highest altitude** of a point.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: gain = [-5,1,5,0,-7]\nOutput: 1\nExplanation: The altitudes are [0,-5,-4,1,1,-6]. The highest is 1.\n```"
+            },
+            {
+                "content": "```\nInput: gain = [-4,-3,-2,-1,4,3,2]\nOutput: 0\nExplanation: The altitudes are [0,-4,-7,-9,-10,-6,-3,-1]. The highest is 0.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == gain.length`\n- `1 <= n <= 100`\n- `-100 <= gain[i] <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "largest_altitude",
+    "helpers_run_signature": "(solution_class: type, gain: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.largest_altitude(gain)",
+    "helpers_assert_name": "largest_altitude",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_largest_altitude, run_largest_altitude\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindTheHighestAltitude",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "largest_altitude",
+                "signature": "(self, gain: list[int]) -> int",
+                "body": "        # TODO: Implement largest_altitude\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_largest_altitude",
+                "signature": "(self, gain: list[int], expected: int)",
+                "parametrize": "gain, expected",
+                "test_cases": {
+                    "list": [
+                        "([-5, 1, 5, 0, -7], 1)",
+                        "([-4, -3, -2, -1, 4, 3, 2], 0)",
+                        "([1], 1)",
+                        "([-1], 0)",
+                        "([0], 0)",
+                        "([100], 100)",
+                        "([-100], 0)",
+                        "([0, 0, 0, 0], 0)",
+                        "([1, 2, 3, 4, 5], 15)",
+                        "([-1, -2, -3], 0)",
+                        "([5, 5, -5, -5], 10)",
+                        "([10, -20, 15], 10)",
+                        "([-50, 100, -100, 60], 50)",
+                        "([-37, -70, 36, -22, -16, 77], 0)",
+                        "([2, 16, 54, -64, 23, 58, -10, -8, -17], 89)",
+                        "([3, 1, 58, -96, -83, 50, -42, -31, -58, -65, -24, -36], 62)"
+                    ]
+                },
+                "body": "        result = run_largest_altitude(Solution, gain)\n        assert_largest_altitude(result, expected)"
+            },
+            {
+                "name": "test_largest_altitude_near_limits",
+                "signature": "(self, gain: list[int], expected: int)",
+                "parametrize": "gain, expected",
+                "test_cases": {
+                    "list": [
+                        "([100] * 100, 10000)",
+                        "([-100] * 100, 0)",
+                        "([100] * 50 + [-100] * 50, 5000)"
+                    ]
+                },
+                "body": "        result = run_largest_altitude(Solution, gain)\n        assert_largest_altitude(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_largest_altitude, assert_largest_altitude\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ngain = [-5, 1, 5, 0, -7]\nexpected = 1",
+    "playground_run": "result = run_largest_altitude(Solution, gain)\nresult",
+    "playground_assert": "assert_largest_altitude(result, expected)"
+}

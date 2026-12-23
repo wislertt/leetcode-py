@@ -1,0 +1,107 @@
+{
+    "problem_name": "largest_subarray_length_k",
+    "solution_class_name": "Solution",
+    "problem_number": "1708",
+    "problem_title": "Largest Subarray Length K",
+    "difficulty": "Easy",
+    "topics": "Array, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "An array `A` is larger than some array `B` if for the first index `i` where `A[i] != B[i]`, `A[i] > B[i]`.\n\nFor example, consider `0`-indexing:\n\n- `[1,3,2,4] > [1,2,2,4]`, since at index `1`, `3 > 2`.\n- `[1,4,4,4] < [2,1,1,1]`, since at index `0`, `1 < 2`.\n\nA subarray is a contiguous subsequence of the array.\n\nGiven an integer array `nums` of **distinct** integers, return the **largest** subarray of `nums` of length `k`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [1,4,5,2,3], k = 3\nOutput: [5,2,3]\nExplanation: The subarrays of size 3 are: [1,4,5], [4,5,2], and [5,2,3].\nOf these, [5,2,3] is the largest.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,4,5,2,3], k = 4\nOutput: [4,5,2,3]\nExplanation: The subarrays of size 4 are: [1,4,5,2], and [4,5,2,3].\nOf these, [4,5,2,3] is the largest.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,4,5,2,3], k = 1\nOutput: [5]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= k <= nums.length <= 10^5`\n- `1 <= nums[i] <= 10^9`\n- All the integers of `nums` are **unique**.",
+    "readme_additional": "**Follow up:** What if the integers in `nums` are not distinct?",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "largest_subarray",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.largest_subarray(nums, k)",
+    "helpers_assert_name": "largest_subarray",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_largest_subarray, run_largest_subarray\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "LargestSubarrayLengthK",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "largest_subarray",
+                "signature": "(self, nums: list[int], k: int) -> list[int]",
+                "body": "        # TODO: Implement largest_subarray\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_largest_subarray",
+                "signature": "(self, nums: list[int], k: int, expected: list[int])",
+                "parametrize": "nums, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 4, 5, 2, 3], 3, [5, 2, 3])",
+                        "([1, 4, 5, 2, 3], 4, [4, 5, 2, 3])",
+                        "([1, 4, 5, 2, 3], 1, [5])",
+                        "([1, 4, 5, 2, 3], 5, [1, 4, 5, 2, 3])",
+                        "([7], 1, [7])",
+                        "([2, 1], 1, [2])",
+                        "([1, 2], 2, [1, 2])",
+                        "([1, 2, 3, 4, 5], 2, [4, 5])",
+                        "([5, 4, 3, 2, 1], 2, [5, 4])",
+                        "([3, 1, 2, 9], 2, [3, 1])",
+                        "([9, 1, 2, 3], 4, [9, 1, 2, 3])",
+                        "([1000000000, 1, 999999999], 2, [1000000000, 1])",
+                        "([2, 8, 3, 7, 4, 6, 5], 3, [8, 3, 7])",
+                        "([41, 15, 57, 2, 82, 40, 5, 74], 7, [41, 15, 57, 2, 82, 40, 5])",
+                        "([25, 38, 57, 87, 32, 42, 48, 89, 17, 95], 2, [89, 17])",
+                        "([8, 34, 75, 76, 1, 40, 52, 73, 90, 31, 59, 14], 4, [90, 31, 59, 14])"
+                    ]
+                },
+                "body": "        result = run_largest_subarray(Solution, nums, k)\n        assert_largest_subarray(result, expected)"
+            },
+            {
+                "name": "test_largest_subarray_near_limits",
+                "signature": "(self, nums: list[int], k: int, expected: list[int])",
+                "parametrize": "nums, k, expected",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1, 100001)), 50000, list(range(50001, 100001)))",
+                        "(list(range(100000, 0, -1)), 100000, list(range(100000, 0, -1)))"
+                    ]
+                },
+                "body": "        result = run_largest_subarray(Solution, nums, k)\n        assert_largest_subarray(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_largest_subarray, assert_largest_subarray\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [1, 4, 5, 2, 3]\nk = 3\nexpected = [5, 2, 3]",
+    "playground_run": "result = run_largest_subarray(Solution, nums, k)\nresult",
+    "playground_assert": "assert_largest_subarray(result, expected)"
+}

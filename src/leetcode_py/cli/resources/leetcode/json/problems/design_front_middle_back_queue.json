@@ -1,0 +1,125 @@
+{
+    "problem_name": "design_front_middle_back_queue",
+    "solution_class_name": "FrontMiddleBackQueue",
+    "problem_number": "1670",
+    "problem_title": "Design Front Middle Back Queue",
+    "difficulty": "Medium",
+    "topics": "Array, Linked List, Design, Queue, Doubly-Linked List, Data Stream",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Design a queue that supports `push` and `pop` operations in the front, middle, and back.\n\nImplement the `FrontMiddleBackQueue` class:\n\n- `FrontMiddleBackQueue()` Initializes the queue.\n- `void pushFront(int val)` Adds `val` to the **front** of the queue.\n- `void pushMiddle(int val)` Adds `val` to the **middle** of the queue.\n- `void pushBack(int val)` Adds `val` to the **back** of the queue.\n- `int popFront()` Removes the **front** element of the queue and returns it. If the queue is empty, return `-1`.\n- `int popMiddle()` Removes the **middle** element of the queue and returns it. If the queue is empty, return `-1`.\n- `int popBack()` Removes the **back** element of the queue and returns it. If the queue is empty, return `-1`.\n\n**Notice** that when there are **two** middle position choices, the operation is performed on the **frontmost** middle position choice. For example:\n\n- Pushing `6` into the middle of `[1, 2, 3, 4, 5]` results in <code>[1, 2, <u>6</u>, 3, 4, 5]</code>.\n- Popping the middle from <code>[1, 2, <u>3</u>, 4, 5, 6]</code> returns `3` and results in `[1, 2, 4, 5, 6]`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput:\n[\"FrontMiddleBackQueue\", \"pushFront\", \"pushBack\", \"pushMiddle\", \"pushMiddle\", \"popFront\", \"popMiddle\", \"popMiddle\", \"popBack\", \"popFront\"]\n[[], [1], [2], [3], [4], [], [], [], [], []]\nOutput:\n[null, null, null, null, null, 1, 3, 4, 2, -1]\nExplanation:\nFrontMiddleBackQueue q = new FrontMiddleBackQueue();\nq.pushFront(1);   // [1]\nq.pushBack(2);    // [1, 2]\nq.pushMiddle(3);  // [1, 3, 2]\nq.pushMiddle(4);  // [1, 4, 3, 2]\nq.popFront();     // return 1 -> [4, 3, 2]\nq.popMiddle();    // return 3 -> [4, 2]\nq.popMiddle();    // return 4 -> [2]\nq.popBack();      // return 2 -> []\nq.popFront();     // return -1 -> [] (The queue is empty)\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= val <= 10<sup>9</sup></code>\n- At most `1000` calls will be made to `pushFront`, `pushMiddle`, `pushBack`, `popFront`, `popMiddle`, and `popBack`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "front_middle_back_queue",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[int]])",
+    "helpers_run_body": "    queue = None\n    results: list[int | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'FrontMiddleBackQueue':\n            queue = solution_class()\n            results.append(None)\n        else:\n            results.append(getattr(queue, op)(*args))\n    return results, queue",
+    "helpers_assert_name": "front_middle_back_queue",
+    "helpers_assert_signature": "(result: list[int | None], expected: list[int | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_front_middle_back_queue, run_front_middle_back_queue\nfrom .solution import FrontMiddleBackQueue",
+    "test_content": "",
+    "test_class_name": "DesignFrontMiddleBackQueue",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self) -> None",
+                "body": "        # TODO: Initialize queue\n        pass"
+            },
+            {
+                "name": "push_front",
+                "signature": "(self, val: int) -> None",
+                "body": "        # TODO: Implement push_front\n        pass"
+            },
+            {
+                "name": "push_middle",
+                "signature": "(self, val: int) -> None",
+                "body": "        # TODO: Implement push_middle\n        pass"
+            },
+            {
+                "name": "push_back",
+                "signature": "(self, val: int) -> None",
+                "body": "        # TODO: Implement push_back\n        pass"
+            },
+            {
+                "name": "pop_front",
+                "signature": "(self) -> int",
+                "body": "        # TODO: Implement pop_front\n        return -1"
+            },
+            {
+                "name": "pop_middle",
+                "signature": "(self) -> int",
+                "body": "        # TODO: Implement pop_middle\n        return -1"
+            },
+            {
+                "name": "pop_back",
+                "signature": "(self) -> int",
+                "body": "        # TODO: Implement pop_back\n        return -1"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_front_middle_back_queue",
+                "signature": "(self, operations: list[str], inputs: list[list[int]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['FrontMiddleBackQueue', 'push_front', 'push_back', 'push_middle', 'push_middle', 'pop_front', 'pop_middle', 'pop_middle', 'pop_back', 'pop_front'], [[], [1], [2], [3], [4], [], [], [], [], []], [None, None, None, None, None, 1, 3, 4, 2, -1])",
+                        "(['FrontMiddleBackQueue', 'pop_front', 'pop_middle', 'pop_back'], [[], [], [], []], [None, -1, -1, -1])",
+                        "(['FrontMiddleBackQueue', 'push_middle', 'pop_middle', 'pop_middle'], [[], [7], [], []], [None, None, 7, -1])",
+                        "(['FrontMiddleBackQueue', 'push_front', 'pop_back', 'pop_back'], [[], [1], [], []], [None, None, 1, -1])",
+                        "(['FrontMiddleBackQueue', 'push_back', 'pop_front', 'pop_front'], [[], [1000000000], [], []], [None, None, 1000000000, -1])",
+                        "(['FrontMiddleBackQueue', 'push_back', 'push_back', 'push_back', 'push_back', 'push_back', 'push_middle', 'pop_front', 'pop_front', 'pop_front', 'pop_front', 'pop_front', 'pop_front'], [[], [1], [2], [3], [4], [5], [6], [], [], [], [], [], []], [None, None, None, None, None, None, None, 1, 2, 6, 3, 4, 5])",
+                        "(['FrontMiddleBackQueue', 'push_back', 'push_back', 'push_back', 'push_back', 'push_back', 'push_back', 'pop_middle', 'pop_front', 'pop_front', 'pop_front', 'pop_front', 'pop_front'], [[], [1], [2], [3], [4], [5], [6], [], [], [], [], [], []], [None, None, None, None, None, None, None, 3, 1, 2, 4, 5, 6])",
+                        "(['FrontMiddleBackQueue', 'push_middle', 'push_middle', 'push_middle', 'push_middle', 'push_middle', 'pop_front', 'pop_front', 'pop_front', 'pop_front', 'pop_front'], [[], [1], [2], [3], [4], [5], [], [], [], [], []], [None, None, None, None, None, None, 2, 4, 5, 3, 1])",
+                        "(['FrontMiddleBackQueue', 'push_front', 'push_front', 'push_front', 'push_front', 'pop_back', 'pop_back', 'pop_back', 'pop_back'], [[], [1], [2], [3], [4], [], [], [], []], [None, None, None, None, None, 1, 2, 3, 4])",
+                        "(['FrontMiddleBackQueue', 'push_back', 'push_back', 'push_middle', 'pop_middle', 'pop_middle', 'pop_middle', 'pop_middle'], [[], [5], [5], [5], [], [], [], []], [None, None, None, None, 5, 5, 5, -1])",
+                        "(['FrontMiddleBackQueue', 'push_front', 'push_front', 'push_front', 'pop_middle', 'pop_middle', 'pop_middle', 'push_middle', 'pop_middle'], [[], [1], [2], [3], [], [], [], [9], []], [None, None, None, None, 2, 3, 1, None, 9])",
+                        "(['FrontMiddleBackQueue', 'push_back', 'pop_front', 'push_middle', 'push_front', 'pop_back', 'push_back', 'pop_middle', 'pop_middle', 'pop_middle'], [[], [1], [], [2], [3], [], [4], [], [], []], [None, None, 1, None, None, 2, None, 3, 4, -1])",
+                        "(['FrontMiddleBackQueue', 'pop_front', 'pop_front', 'pop_middle', 'pop_front', 'push_middle', 'push_middle', 'pop_front', 'pop_front', 'pop_middle', 'pop_middle', 'push_front', 'pop_middle'], [[], [], [], [], [], [3], [40], [], [], [], [], [7], []], [None, -1, -1, -1, -1, None, None, 40, 3, -1, -1, None, 7])",
+                        "(['FrontMiddleBackQueue', 'push_front', 'push_front', 'pop_back', 'push_back', 'pop_front', 'pop_back', 'push_back', 'pop_front', 'pop_back', 'push_middle', 'pop_front', 'push_back', 'push_middle', 'pop_front', 'push_back', 'push_front', 'push_back', 'push_front', 'pop_middle', 'push_back'], [[], [86], [8], [], [94], [], [], [59], [], [], [26], [], [63], [97], [], [98], [61], [80], [63], [], [77]], [None, None, None, 86, None, 8, 94, None, 59, -1, None, 26, None, None, 97, None, None, None, None, 63, None])",
+                        "(['FrontMiddleBackQueue', 'push_front', 'push_back', 'pop_middle', 'push_middle', 'pop_front', 'pop_back', 'push_front', 'pop_middle', 'pop_front', 'push_front', 'pop_back', 'push_middle', 'push_middle', 'pop_front', 'pop_middle', 'push_front', 'push_back', 'push_back', 'push_front', 'push_front', 'push_front', 'pop_middle', 'pop_back', 'push_middle', 'pop_front', 'push_middle', 'pop_back', 'push_middle', 'push_middle', 'pop_front'], [[], [29], [19], [], [51], [], [], [40], [], [], [35], [], [46], [13], [], [], [48], [26], [98], [100], [76], [23], [], [], [35], [], [85], [], [5], [73], []], [None, None, None, 29, None, 51, 19, None, 40, -1, None, 35, None, None, 13, 46, None, None, None, None, None, None, 100, 98, None, 23, None, 26, None, None, 76])",
+                        "(['FrontMiddleBackQueue', 'pop_front', 'pop_middle', 'push_front', 'pop_front', 'push_front', 'push_front', 'pop_middle', 'pop_middle', 'pop_front', 'push_middle', 'push_front', 'push_back', 'pop_middle', 'push_front', 'pop_middle', 'push_front', 'pop_back', 'push_front', 'pop_back', 'push_middle', 'push_front', 'push_middle', 'pop_back', 'pop_back', 'push_front', 'pop_front', 'push_middle', 'pop_middle', 'pop_middle', 'pop_back', 'push_back', 'pop_back', 'pop_front', 'pop_middle', 'push_front', 'pop_back', 'pop_front', 'push_middle', 'push_middle', 'pop_front'], [[], [], [], [13], [], [61], [80], [], [], [], [37], [42], [7], [], [17], [], [92], [], [54], [], [81], [26], [90], [], [], [24], [], [92], [], [], [], [4], [], [], [], [45], [], [], [94], [13], []], [None, -1, -1, None, 13, None, None, 80, 61, -1, None, None, None, 37, None, 42, None, 7, None, 17, None, None, None, 92, 81, None, 24, None, 92, 54, 90, None, 4, 26, -1, None, 45, -1, None, None, 13])"
+                    ]
+                },
+                "body": "        result, _ = run_front_middle_back_queue(FrontMiddleBackQueue, operations, inputs)\n        assert_front_middle_back_queue(result, expected)"
+            },
+            {
+                "name": "test_front_middle_back_queue_near_limits",
+                "signature": "(self, operations: list[str], inputs: list[list[int]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['FrontMiddleBackQueue', *['push_middle'] * 500, *['pop_middle'] * 500], [[], *[[10**9]] * 500, *[[]] * 500], [*[None] * 501, *[10**9] * 500])",
+                        "(['FrontMiddleBackQueue', *['push_back'] * 500, *['pop_front'] * 500], [[], *[[1]] * 500, *[[]] * 500], [*[None] * 501, *[1] * 500])"
+                    ]
+                },
+                "body": "        result, _ = run_front_middle_back_queue(FrontMiddleBackQueue, operations, inputs)\n        assert_front_middle_back_queue(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_front_middle_back_queue, assert_front_middle_back_queue\nfrom solution import FrontMiddleBackQueue",
+    "playground_setup": "# Example test case\noperations = ['FrontMiddleBackQueue', 'push_front', 'push_back', 'push_middle', 'push_middle', 'pop_front', 'pop_middle', 'pop_middle', 'pop_back', 'pop_front']\ninputs = [[], [1], [2], [3], [4], [], [], [], [], []]\nexpected = [None, None, None, None, None, 1, 3, 4, 2, -1]",
+    "playground_run": "result, queue = run_front_middle_back_queue(FrontMiddleBackQueue, operations, inputs)\nprint(result)\nqueue",
+    "playground_assert": "assert_front_middle_back_queue(result, expected)"
+}

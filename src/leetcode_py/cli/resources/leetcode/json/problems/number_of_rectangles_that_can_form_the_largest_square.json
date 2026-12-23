@@ -1,0 +1,104 @@
+{
+    "problem_name": "number_of_rectangles_that_can_form_the_largest_square",
+    "solution_class_name": "Solution",
+    "problem_number": "1725",
+    "problem_title": "Number Of Rectangles That Can Form The Largest Square",
+    "difficulty": "Easy",
+    "topics": "Array",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array `rectangles` where <code>rectangles[i] = [l<sub>i</sub>, w<sub>i</sub>]</code> represents the `i`<sup>th</sup> rectangle of length <code>l<sub>i</sub></code> and width <code>w<sub>i</sub></code>.\n\nYou can cut the `i`<sup>th</sup> rectangle to form a square with a side length of `k` if both <code>k <= l<sub>i</sub></code> and <code>k <= w<sub>i</sub></code>. For example, if you have a rectangle `[4,6]`, you can cut it to get a square with a side length of at most `4`.\n\nLet `maxLen` be the side length of the **largest** square you can obtain from any of the given rectangles.\n\nReturn *the **number** of rectangles that can make a square with a side length of* `maxLen`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: rectangles = [[5,8],[3,9],[5,12],[16,5]]\nOutput: 3\nExplanation: The largest squares you can get from each rectangle are of lengths [5,3,5,5].\nThe largest possible square is of length 5, and you can get it out of 3 rectangles.\n```"
+            },
+            {
+                "content": "```\nInput: rectangles = [[2,3],[3,7],[4,3],[3,7]]\nOutput: 3\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= rectangles.length <= 1000`\n- `rectangles[i].length == 2`\n- <code>1 <= l<sub>i</sub>, w<sub>i</sub> <= 10<sup>9</sup></code>\n- <code>l<sub>i</sub> != w<sub>i</sub></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_good_rectangles",
+    "helpers_run_signature": "(solution_class: type, rectangles: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_good_rectangles(rectangles)",
+    "helpers_assert_name": "count_good_rectangles",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_good_rectangles, run_count_good_rectangles\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfRectanglesThatCanFormTheLargestSquare",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_good_rectangles",
+                "signature": "(self, rectangles: list[list[int]]) -> int",
+                "body": "        # TODO: Implement count_good_rectangles\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_good_rectangles",
+                "signature": "(self, rectangles: list[list[int]], expected: int)",
+                "parametrize": "rectangles, expected",
+                "test_cases": {
+                    "list": [
+                        "([[5, 8], [3, 9], [5, 12], [16, 5]], 3)",
+                        "([[2, 3], [3, 7], [4, 3], [3, 7]], 3)",
+                        "([[1, 2]], 1)",
+                        "([[2, 1]], 1)",
+                        "([[1, 2], [2, 1], [1, 3]], 3)",
+                        "([[1, 1000000000], [1000000000, 1]], 2)",
+                        "([[1000000000, 999999999]], 1)",
+                        "([[2, 3], [4, 5], [6, 7]], 1)",
+                        "([[6, 7], [4, 5], [2, 3]], 1)",
+                        "([[5, 6], [5, 6], [5, 6], [5, 6]], 4)",
+                        "([[100, 1], [2, 3], [3, 2]], 2)",
+                        "([[4, 9], [9, 4], [3, 100], [100, 3]], 2)",
+                        "([[3, 1], [1, 5], [1, 5], [2, 1], [3, 5]], 1)",
+                        "([[1, 4], [8, 1], [7, 2], [6, 2], [6, 7], [7, 1], [3, 6], [7, 6], [7, 1], [3, 8]], 2)",
+                        "([[9, 2], [10, 7], [7, 1], [9, 6], [4, 8], [1, 4], [7, 4], [2, 9], [9, 4], [10, 1], [8, 5], [8, 4], [3, 9], [8, 9], [10, 8]], 2)"
+                    ]
+                },
+                "body": "        result = run_count_good_rectangles(Solution, rectangles)\n        assert_count_good_rectangles(result, expected)"
+            },
+            {
+                "name": "test_count_good_rectangles_near_limits",
+                "test_decorator": "",
+                "signature": "(self, rectangles: list[list[int]], expected: int)",
+                "parametrize": "rectangles, expected",
+                "test_cases": {
+                    "list": [
+                        "([[10**9, 10**9 - 1] for _ in range(1000)], 1000)",
+                        "([[i, i + 1] for i in range(1, 1001)], 1)",
+                        "([[1, i] for i in range(2, 1002)], 1000)"
+                    ]
+                },
+                "body": "        result = run_count_good_rectangles(Solution, rectangles)\n        assert_count_good_rectangles(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_good_rectangles, assert_count_good_rectangles\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nrectangles = [[5, 8], [3, 9], [5, 12], [16, 5]]\nexpected = 3",
+    "playground_run": "result = run_count_good_rectangles(Solution, rectangles)\nresult",
+    "playground_assert": "assert_count_good_rectangles(result, expected)"
+}

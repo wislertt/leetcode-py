@@ -1,0 +1,110 @@
+{
+    "problem_name": "determine_if_string_halves_are_alike",
+    "solution_class_name": "Solution",
+    "problem_number": "1704",
+    "problem_title": "Determine if String Halves Are Alike",
+    "difficulty": "Easy",
+    "topics": "String, Counting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a string `s` of even length. Split this string into two halves of equal lengths, and let `a` be the first half and `b` be the second half.\n\nTwo strings are **alike** if they have the same number of vowels (`'a'`, `'e'`, `'i'`, `'o'`, `'u'`, `'A'`, `'E'`, `'I'`, `'O'`, `'U'`). Notice that `s` contains uppercase and lowercase letters.\n\nReturn `true` *if* `a` *and* `b` *are **alike***. Otherwise, return `false`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"book\"\nOutput: true\nExplanation: a = \"bo\" and b = \"ok\". a has 1 vowel and b has 1 vowel. Therefore, they are alike.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"textbook\"\nOutput: false\nExplanation: a = \"text\" and b = \"book\". a has 1 vowel whereas b has 2. Therefore, they are not alike.\nNotice that the vowel o is counted twice.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= s.length <= 1000`\n- `s.length` is even.\n- `s` consists of **uppercase and lowercase** letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "halves_are_alike",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.halves_are_alike(s)",
+    "helpers_assert_name": "halves_are_alike",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_halves_are_alike, run_halves_are_alike\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DetermineIfStringHalvesAreAlike",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "halves_are_alike",
+                "signature": "(self, s: str) -> bool",
+                "body": "        # TODO: Implement halves_are_alike\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_halves_are_alike",
+                "signature": "(self, s: str, expected: bool)",
+                "parametrize": "s, expected",
+                "body": "        result = run_halves_are_alike(Solution, s)\n        assert_halves_are_alike(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "('book', True)",
+                        "('textbook', False)",
+                        "('ab', False)",
+                        "('bc', True)",
+                        "('ae', True)",
+                        "('AE', True)",
+                        "('aA', True)",
+                        "('xY', True)",
+                        "('Uo', True)",
+                        "('yw', True)",
+                        "('aeiouAEIOU', True)",
+                        "('aaaabbbb', False)",
+                        "('abab', True)",
+                        "('MerryChristmas', False)",
+                        "('AbCdEfGh', True)",
+                        "('bcdfaeio', False)",
+                        "('OcobeyybxEii', True)",
+                        "('oeObbueabIeecoZeEZOi', True)",
+                        "('IIAcbxIbOOyxZIoybxeEbZZbEobOai', False)"
+                    ]
+                }
+            },
+            {
+                "name": "test_halves_are_alike_near_limits",
+                "test_decorator": "",
+                "signature": "(self, s: str, expected: bool)",
+                "parametrize": "s, expected",
+                "body": "        result = run_halves_are_alike(Solution, s)\n        assert_halves_are_alike(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 1000, True, id=\"all-vowels\")",
+                        "pytest.param('b' * 1000, True, id=\"all-consonants\")",
+                        "pytest.param('a' * 500 + 'b' * 500, False, id=\"vowels-first-half\")",
+                        "pytest.param('b' * 499 + 'aE' + 'b' * 499, True, id=\"one-each-side-of-middle\")",
+                        "pytest.param('a' * 500 + 'E' * 499 + 'z', False, id=\"one-short\")"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_halves_are_alike, assert_halves_are_alike\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'book'\nexpected = True",
+    "playground_run": "result = run_halves_are_alike(Solution, s)\nresult",
+    "playground_assert": "assert_halves_are_alike(result, expected)"
+}

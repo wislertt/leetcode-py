@@ -1,0 +1,110 @@
+{
+    "problem_name": "minimum_initial_energy_to_finish_tasks",
+    "solution_class_name": "Solution",
+    "problem_number": "1665",
+    "problem_title": "Minimum Initial Energy to Finish Tasks",
+    "difficulty": "Hard",
+    "topics": "Array, Greedy, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array `tasks` where <code>tasks[i] = [actual<sub>i</sub>, minimum<sub>i</sub>]</code>:\n\n- <code>actual<sub>i</sub></code> is the actual amount of energy you **spend to finish** the i<sup>th</sup> task.\n- <code>minimum<sub>i</sub></code> is the **minimum** amount of energy you **require to begin** the i<sup>th</sup> task.\n\nFor example, if the task is `[10, 12]` and your current energy is 11, you cannot start this task. However, if your current energy is 13, you can complete this task, and your energy will be 3 after finishing it.\n\nYou can finish the tasks in **any order** you like.\n\nReturn the **minimum** initial amount of energy you will need to finish all the tasks.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: tasks = [[1,2],[2,4],[4,8]]\nOutput: 8\nExplanation:\nStarting with 8 energy, we finish the tasks in the following order:\n    - 3rd task. Now energy = 8 - 4 = 4.\n    - 2nd task. Now energy = 4 - 2 = 2.\n    - 1st task. Now energy = 2 - 1 = 1.\nNotice that even though we have leftover energy, starting with 7 energy does not work because we cannot do the 3rd task.\n```"
+            },
+            {
+                "content": "```\nInput: tasks = [[1,3],[2,4],[10,11],[10,12],[8,9]]\nOutput: 32\nExplanation:\nStarting with 32 energy, we finish the tasks in the following order:\n    - 1st task. Now energy = 32 - 1 = 31.\n    - 2nd task. Now energy = 31 - 2 = 29.\n    - 3rd task. Now energy = 29 - 10 = 19.\n    - 4th task. Now energy = 19 - 10 = 9.\n    - 5th task. Now energy = 9 - 8 = 1.\n```"
+            },
+            {
+                "content": "```\nInput: tasks = [[1,7],[2,8],[3,9],[4,10],[5,11],[6,12]]\nOutput: 27\nExplanation:\nStarting with 27 energy, we finish the tasks in the following order:\n    - 5th task. Now energy = 27 - 5 = 22.\n    - 2nd task. Now energy = 22 - 2 = 20.\n    - 3rd task. Now energy = 20 - 3 = 17.\n    - 1st task. Now energy = 17 - 1 = 16.\n    - 4th task. Now energy = 16 - 4 = 12.\n    - 6th task. Now energy = 12 - 6 = 6.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= tasks.length <= 10<sup>5</sup></code>\n- <code>1 <= actual<sub>i</sub> <= minimum<sub>i</sub> <= 10<sup>4</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_effort",
+    "helpers_run_signature": "(solution_class: type, tasks: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_effort(tasks)",
+    "helpers_assert_name": "minimum_effort",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_effort, run_minimum_effort\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumInitialEnergyToFinishTasks",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_effort",
+                "signature": "(self, tasks: list[list[int]]) -> int",
+                "body": "        # TODO: Implement minimum_effort\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_effort",
+                "signature": "(self, tasks: list[list[int]], expected: int)",
+                "parametrize": "tasks, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 2], [2, 4], [4, 8]], 8)",
+                        "([[1, 3], [2, 4], [10, 11], [10, 12], [8, 9]], 32)",
+                        "([[1, 7], [2, 8], [3, 9], [4, 10], [5, 11], [6, 12]], 27)",
+                        "([[1, 1]], 1)",
+                        "([[1, 10000]], 10000)",
+                        "([[10000, 10000]], 10000)",
+                        "([[5, 5], [5, 5], [5, 5]], 15)",
+                        "([[1, 5], [1, 5], [1, 5]], 7)",
+                        "([[2, 3], [3, 4], [4, 5]], 10)",
+                        "([[1, 100], [50, 50]], 100)",
+                        "([[9, 9], [1, 9]], 10)",
+                        "([[18, 32], [2, 4]], 32)",
+                        "([[9, 28], [1, 21], [1, 3]], 29)",
+                        "([[13, 16], [15, 25], [19, 35], [12, 22]], 62)",
+                        "([[16, 25], [18, 25], [6, 22], [7, 15], [7, 17]], 61)",
+                        "([[1, 9], [10, 12], [9, 15], [19, 24], [12, 19], [18, 35]], 71)",
+                        "([[11, 17], [15, 35], [5, 11], [15, 28], [10, 10], [9, 18], [17, 33]], 82)"
+                    ]
+                },
+                "body": "        result = run_minimum_effort(Solution, tasks)\n        assert_minimum_effort(result, expected)"
+            },
+            {
+                "name": "test_minimum_effort_near_limits",
+                "signature": "(self, tasks: list[list[int]], expected: int)",
+                "parametrize": "tasks, expected",
+                "test_cases": {
+                    "list": [
+                        "([[10000, 10000]] * 100000, 1000000000)",
+                        "([[1, 10000]] * 100000, 109999)",
+                        "([[1, 1]] * 100000, 100000)",
+                        "([[i % 10000 + 1, 10000] for i in range(100000)], 500050000)"
+                    ]
+                },
+                "body": "        result = run_minimum_effort(Solution, tasks)\n        assert_minimum_effort(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_effort, assert_minimum_effort\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntasks = [[1, 2], [2, 4], [4, 8]]\nexpected = 8",
+    "playground_run": "result = run_minimum_effort(Solution, tasks)\nresult",
+    "playground_assert": "assert_minimum_effort(result, expected)"
+}
