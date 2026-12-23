@@ -21,7 +21,7 @@ Read each file in a call of its own, because the output of one call can be cut o
 
 ## Steps
 
-1. Write `src/leetcode_py/cli/resources/leetcode/json/problems/<name>.json` with a Python script that checks every expected value against a reference implementation and asserts before `json.dump`. Give at least 12 test cases, the statement's official examples among them unless you report why not. `_tags` is `{ "list": $tags }`. Leave `tags.json5` alone, because the orchestrator inserts the tag.
+1. Write `src/leetcode_py/cli/resources/leetcode/json/problems/<name>.json` with a Python script, by "Test Cases Format" and "Verified expected values" in problem-creation. Include the statement's official examples among the test cases, unless you report why not. `_tags` is `{ "list": $tags }`. Leave `tags.json5` alone, because the orchestrator inserts the tag.
 2. Run `bake p-gen -p <name>`. Fix the JSON, not the generated files, until it is clean. When the folder already exists, skip this: step 4 regenerates it and keeps its solution, while `-f` here would replace that solution with a stub.
 3. Implement one optimal solution in the generated class in `solution.py`.
 4. Run the QA chain in step 2 of test-quality-assurance, with two changes. Everything must pass, tests included.
@@ -62,7 +62,7 @@ Read each file in a call of its own, because the output of one call can be cut o
 
 ## Limits
 
-Other agents work in this worktree at the same time. Touch only your JSON file, `leetcode/<name>/`, its `_backup` folder and your report. Put scratch files in `.scratch/batch/`, not in a temp folder of the system, with `<name>` in each file name. Run no repo-wide command (`bake lint`, `bake check-consistency`, pre-commit), make no commit and write no debrief.
+Other agents work in this worktree at the same time. Touch only your JSON file, `leetcode/<name>/`, its `_backup` folder and your report. Put scratch files in `.scratch/batch/`, not in a temp folder of the system, with `<name>` in each file name. Run no repo-wide command (`bake lint`, `bake check-consistency`, pre-commit), stage nothing, make no commit and write no debrief.
 
 ## Report of the earlier attempt
 

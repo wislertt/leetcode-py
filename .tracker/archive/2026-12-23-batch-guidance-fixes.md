@@ -1,0 +1,3 @@
+- **Stale steering**: gate 3.4 of `.agents/skills/batch-problem-creation/SKILL.md` moved the only copy of a passed solution into `.scratch/batch/regen/`, and `batch.py abandon --yes` deleted that folder when the block had stopped halfway. `batch.py regenerate` now rebuilds the files without writing `solution.py`, and `abandon` refuses while a passed problem holds a stub.
+- **Repeated work**: step 2 of `.agents/skills/test-quality-assurance/SKILL.md` still backs up, regenerates and restores `solution.py` by hand, which `batch.py regenerate` does in one step, but only inside a batch.
+- **Read**: `AGENTS.md`, `CODING_STANDARDS.md`, `docs/agents/debrief.md`, `docs/agents/steering.md`, `docs/agents/pstack/unslop.md`

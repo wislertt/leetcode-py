@@ -41,3 +41,13 @@ For a statement that gives a helper API over hidden data (`knows(a, b)` in 277):
 
 - `solution_imports`: `from leetcode_py.data_structures import DictTree, RecursiveDict`.
 - Inherit from `DictTree[str]`, which also draws the tree. Model the JSON on `implement_trie_prefix_tree.json`.
+- Type the nested nodes as `dict[str, Any]`, with `from typing import Any`, when `RecursiveDict[str]` does not fit, as in `design_add_and_search_words_data_structure`.
+
+## Several solution classes
+
+When the user asks for more than one approach, "Tests" in `CODING_STANDARDS.md` wants the same cases run on every class. Set that in the JSON, because `test_solution.py` is generated from it:
+
+- `decorator` of the test method: `@pytest.mark.parametrize("solution_class", [Solution, SolutionDFS])`, with every class in the list.
+- Its `signature` starts with `(self, solution_class: type, ...`, and its `body` passes `solution_class` to the run helper in place of `Solution`.
+- `test_imports` imports every class.
+- `solution_contents` holds a stub of each class after the first, so the tests can import it before the solution is written.

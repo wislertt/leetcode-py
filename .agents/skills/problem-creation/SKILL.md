@@ -35,7 +35,7 @@ It prints the next problem as `NUMBER TAG NAME SOURCE`. The source `unscrapable`
 
 Read the page beside this file that your problem needs:
 
-- [`special-types.md`](special-types.md): the problem has a tree, a linked list, a trie or its own node class, or it is a design or interactive problem.
+- [`special-types.md`](special-types.md): the problem has a tree, a linked list, a trie or its own node class, it is a design or interactive problem, or the user wants several solution classes.
 - [`premium.md`](premium.md): the scrape says that the problem is premium.
 - [`tags.md`](tags.md): you set `_tags` or edit `tags.json5`.
 
@@ -338,6 +338,8 @@ L=$(bake lint 2>&1); echo "$L" | grep -cE "❌|failed"; echo "$L" | grep -cE "^F
 
 ## Solutions that pass the lint the first time
 
+In `solution.py`:
+
 - `zip(..., strict=True)` (B905), and no variable named `l`, `I` or `O` (E741).
 - A constant list on the class is a tuple or a `typing.ClassVar` (RUF012): `BELOW_20: tuple[str, ...] = (...)`.
 - `mod = 1_000_000_007` in lowercase inside a method (N806).
@@ -345,3 +347,11 @@ L=$(bake lint 2>&1); echo "$L" | grep -cE "❌|failed"; echo "$L" | grep -cE "^F
 - Comments in plain ASCII (`alpha`, not the Greek letter, RUF003) and under 100 characters (E501). Shorten a complexity comment that lists every method.
 - Annotate a local list with the full return element type, `list[TreeNode[int] | None]`, because ty rejects `list[TreeNode[int]]` in its place.
 - In a DP that returns `int`, use an int sentinel such as `-1`. `float('-inf')` turns every value derived from it into a `float`.
+- Start a nested `dfs(node: TreeNode[int] | None)` with `if node is None: return`, because ty reports each `node.val`, `node.left` and `node.right` without it.
+
+In the helper code of the JSON (`helpers_content`, `helpers_assert_body`):
+
+- Unpack in place of adding lists: `[node.val, *left, *right]` (RUF005).
+- A `def` with a return type in place of a lambda with a name (E731).
+- Filter `None` into a new list, `roots = [t for t in result if t is not None]`, and assert equal length. ty does not narrow the elements from `assert all(x is not None ...)`.
+- Copy an element to a local before the check, `v = vals[i]; assert v is not None`, because ty does not narrow `vals[i]`.

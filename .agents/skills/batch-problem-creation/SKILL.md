@@ -25,7 +25,7 @@ On `BATCH EXISTS`, find out what that batch is before you change anything, and a
 
 - Still running: stop. Two batches cannot share a worktree.
 - Committed (`batch.py status` shows every problem done or skipped, and the last commits hold them): run `batch.py abandon --yes` and claim again.
-- Interrupted, to resume: do "Stop every subagent" in step 2, then run `batch.py claim --resume`. It logs every running attempt as `LOST`, and the next attempt would share a folder with a worker still alive. Run each `finish` command it prints: that attempt was done apart from this call. With no problem done or failed yet, run `batch.py manifest` with no count, which fills the manifest to the count the batch saved. When it has none, ask the user for the count. Otherwise go to "Spawn".
+- Interrupted, to resume: do "Stop every subagent" in step 2, then run `batch.py claim --resume`. It logs every running attempt as `LOST`, and the next attempt would share a folder with a worker still alive. Run each `finish` command it prints. Those attempts wrote a complete report and stopped before they logged it. With no problem done or failed yet, run `batch.py manifest` with no count, which fills the manifest to the count the batch saved. When it has none, ask the user for the count. Otherwise go to "Spawn".
 - Abandoned: do "Stop every subagent" in step 2, run `batch.py abandon`, check its list, then `batch.py abandon --yes` and claim again. It keeps the problems that passed and edits to tracked files, such as numbers filed in `unscrapable.py`. `claim` refuses any uncommitted change, so the user first commits or removes these and whatever else it lists.
 
 Then run `batch.py manifest {count}`, or `batch.py manifest --unscrapable` for that keyword. It scrapes each pick and prints one line for it. Only a `QUEUE` line gets built. File each `NON_PYTHON` and `PREMIUM` number in `unscrapable.py` as `(number, "kebab-name")`, with the name from its line:
@@ -123,17 +123,13 @@ Pass: `No changes found in any of the specified tags.` For a `Missing` line, fol
 bake check-test-cases
 ```
 
-CI runs the same command, and it fails a problem with 10 cases or fewer. Add checked cases to the JSON, then regenerate with the solution backed up, because `bake p-gen -p <name> -f` overwrites `solution.py` with a stub:
+CI runs the same command, and it fails a problem with 10 cases or fewer. Add checked cases to the JSON, then rebuild the other files with this command, because `bake p-gen -p <name> -f` overwrites `solution.py` with a stub:
 
 ```bash
-S=".scratch/batch/regen/<name>.py"
-mkdir -p "${S%/*}"
-[ -e "$S" ] || cp leetcode/<name>/solution.py "$S"   # a saved copy means solution.py may be a stub
-bake p-gen -p <name> -f
-mv "$S" leetcode/<name>/solution.py
+uv run python scripts/problem_creation/batch.py regenerate <name>
 ```
 
-If this block stops halfway, run it again from the top. Run 3.2 again after any regeneration.
+It never writes `solution.py`, so when it stops halfway, run it again. Run 3.2 again after any regeneration, because it formats the new files.
 
 ### 3.5 Consistency
 
