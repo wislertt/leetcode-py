@@ -1,0 +1,97 @@
+{
+    "problem_name": "maximum_sum_of_two_non_overlapping_subarrays",
+    "solution_class_name": "Solution",
+    "problem_number": "1031",
+    "problem_title": "Maximum Sum of Two Non-Overlapping Subarrays",
+    "difficulty": "Medium",
+    "topics": "Array, Dynamic Programming, Sliding Window",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an integer array `nums` and two integers `firstLen` and `secondLen`, return *the maximum sum of elements in two non-overlapping **subarrays** with lengths* `firstLen` *and* `secondLen`.\n\nThe array with length `firstLen` could occur before or after the array with length `secondLen`, but they have to be non-overlapping.\n\nA **subarray** is a **contiguous** part of an array.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [0,6,5,2,2,5,1,9,4], firstLen = 1, secondLen = 2\nOutput: 20\nExplanation: One choice of subarrays is [9] with length 1, and [6,5] with length 2.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [3,8,1,3,2,1,8,9,0], firstLen = 3, secondLen = 2\nOutput: 29\nExplanation: One choice of subarrays is [3,8,1] with length 3, and [8,9] with length 2.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [2,1,5,6,0,9,5,0,3,8], firstLen = 4, secondLen = 3\nOutput: 31\nExplanation: One choice of subarrays is [5,6,0,9] with length 4, and [0,3,8] with length 3.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= firstLen, secondLen <= 1000`\n- `2 <= firstLen + secondLen <= 1000`\n- `firstLen + secondLen <= nums.length <= 1000`\n- `0 <= nums[i] <= 1000`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_sum_two_no_overlap",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], first_len: int, second_len: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_sum_two_no_overlap(nums, first_len, second_len)",
+    "helpers_assert_name": "max_sum_two_no_overlap",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_sum_two_no_overlap, run_max_sum_two_no_overlap\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumSumOfTwoNonOverlappingSubarrays",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_sum_two_no_overlap",
+                "signature": "(self, nums: list[int], first_len: int, second_len: int) -> int",
+                "body": "        # TODO: Implement max_sum_two_no_overlap\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_sum_two_no_overlap",
+                "signature": "(self, nums: list[int], first_len: int, second_len: int, expected: int)",
+                "parametrize": "nums, first_len, second_len, expected",
+                "test_cases": {
+                    "list": [
+                        "([0, 6, 5, 2, 2, 5, 1, 9, 4], 1, 2, 20)",
+                        "([3, 8, 1, 3, 2, 1, 8, 9, 0], 3, 2, 29)",
+                        "([2, 1, 5, 6, 0, 9, 5, 0, 3, 8], 4, 3, 31)",
+                        "([0, 0], 1, 1, 0)",
+                        "([1000, 1000], 1, 1, 2000)",
+                        "([7, 3, 5], 1, 2, 15)",
+                        "([7, 3, 5], 2, 1, 15)",
+                        "([4, 4, 4, 4, 4, 4], 2, 3, 20)",
+                        "([1, 2, 3, 4, 5, 6, 7, 8, 9], 2, 4, 39)",
+                        "([9, 8, 7, 6, 5, 4, 3, 2, 1], 2, 4, 39)",
+                        "([1, 10, 10, 10, 1, 1], 3, 1, 31)",
+                        "([0, 0, 1000, 0, 0, 1000, 0, 0], 1, 1, 2000)",
+                        "([10, 1, 1, 1, 9, 9, 9], 3, 1, 37)",
+                        "([9, 9, 9, 1, 1, 1, 10], 3, 1, 37)",
+                        "([5, 0, 0, 0, 0, 0, 0, 5], 4, 4, 10)",
+                        "([18, 17, 1, 1, 10, 10, 1, 11, 20, 8, 14, 12], 5, 2, 100)",
+                        "([58, 40, 7, 61, 23, 1, 23, 25, 73, 89, 74, 4, 73, 91, 96], 3, 6, 548)",
+                        "([770, 976, 215, 707, 14, 625, 341, 33, 482, 169, 542, 110, 643, 578, 481, 917, 725, 601], 1, 9, 5742)",
+                        "([421, 169, 358, 784, 676, 365, 193, 955, 602, 369, 482, 383, 861, 800, 51, 478, 118, 255, 866, 286], 7, 7, 7418)"
+                    ]
+                },
+                "body": "        result = run_max_sum_two_no_overlap(Solution, nums, first_len, second_len)\n        assert_max_sum_two_no_overlap(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_sum_two_no_overlap, assert_max_sum_two_no_overlap\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [0, 6, 5, 2, 2, 5, 1, 9, 4]\nfirst_len = 1\nsecond_len = 2\nexpected = 20",
+    "playground_run": "result = run_max_sum_two_no_overlap(Solution, nums, first_len, second_len)\nresult",
+    "playground_assert": "assert_max_sum_two_no_overlap(result, expected)"
+}

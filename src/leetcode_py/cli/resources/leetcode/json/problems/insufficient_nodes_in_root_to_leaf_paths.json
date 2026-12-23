@@ -1,0 +1,102 @@
+{
+    "problem_name": "insufficient_nodes_in_root_to_leaf_paths",
+    "solution_class_name": "Solution",
+    "problem_number": "1080",
+    "problem_title": "Insufficient Nodes in Root to Leaf Paths",
+    "difficulty": "Medium",
+    "topics": "Tree, Depth-First Search, Binary Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given the `root` of a binary tree and an integer `limit`, delete all **insufficient nodes** in the tree simultaneously, and return *the root of the resulting binary tree*.\n\nA node is **insufficient** if every root to **leaf** path intersecting this node has a sum strictly less than `limit`.\n\nA **leaf** is a node with no children.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2019/06/05/insufficient-11.png)\n\n```\nInput: root = [1,2,3,4,-99,-99,7,8,9,-99,-99,12,13,-99,14], limit = 1\nOutput: [1,2,3,4,null,null,7,8,9,null,14]\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2019/06/05/insufficient-3.png)\n\n```\nInput: root = [5,4,8,11,null,17,4,7,1,null,null,5,3], limit = 22\nOutput: [5,4,8,11,null,17,4,7,null,null,null,5]\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2019/06/11/screen-shot-2019-06-11-at-83301-pm.png)\n\n```\nInput: root = [1,2,-3,-5,null,4,null], limit = -1\nOutput: [1,null,-3,4]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The number of nodes in the tree is in the range `[1, 5000]`.\n- <code>-10<sup>5</sup> <= Node.val <= 10<sup>5</sup></code>\n- <code>-10<sup>9</sup> <= limit <= 10<sup>9</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "from leetcode_py import TreeNode",
+    "helpers_content": "",
+    "helpers_run_name": "sufficient_subset",
+    "helpers_run_signature": "(solution_class: type, root_list: list[int | None], limit: int)",
+    "helpers_run_body": "    root = TreeNode[int].from_list(root_list)\n    implementation = solution_class()\n    return implementation.sufficient_subset(root, limit)",
+    "helpers_assert_name": "sufficient_subset",
+    "helpers_assert_signature": "(result: TreeNode[int] | None, expected_list: list[int | None]) -> bool",
+    "helpers_assert_body": "    expected = TreeNode[int].from_list(expected_list)\n    assert result == expected\n    return True",
+    "solution_imports": "from leetcode_py import TreeNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_sufficient_subset, run_sufficient_subset\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "InsufficientNodesInRootToLeafPaths",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "sufficient_subset",
+                "signature": "(self, root: TreeNode[int] | None, limit: int) -> TreeNode[int] | None",
+                "body": "        # TODO: Implement sufficient_subset\n        return root"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_sufficient_subset",
+                "signature": "(self, root_list: list[int | None], limit: int, expected_list: list[int | None])",
+                "parametrize": "root_list, limit, expected_list",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3, 4, -99, -99, 7, 8, 9, -99, -99, 12, 13, -99, 14], 1, [1, 2, 3, 4, None, None, 7, 8, 9, None, 14])",
+                        "([5, 4, 8, 11, None, 17, 4, 7, 1, None, None, 5, 3], 22, [5, 4, 8, 11, None, 17, 4, 7, None, None, None, 5])",
+                        "([1, 2, -3, -5, None, 4, None], -1, [1, None, -3, 4])",
+                        "([1], 1, [1])",
+                        "([1], 2, [])",
+                        "([-5], -5, [-5])",
+                        "([0], 0, [0])",
+                        "([1, 2, 3], 10, [])",
+                        "([1, 2, 3], 4, [1, None, 3])",
+                        "([1, 2, 3], 3, [1, 2, 3])",
+                        "([5, -6, -6], 0, [])",
+                        "([10, 5, None, -20], 0, [])",
+                        "([1, None, 2, None, 3, None, 4], 10, [1, None, 2, None, 3, None, 4])",
+                        "([1, None, 2, None, 3, None, 4], 11, [])",
+                        "([2, 2, 2, 2, 2, 2, 2], 6, [2, 2, 2, 2, 2, 2, 2])",
+                        "([100000, 100000, -100000], 200000, [100000, 100000])",
+                        "([-100000, -100000, -100000], -1000000000, [-100000, -100000, -100000])",
+                        "([100000, 100000, 100000], 1000000000, [])",
+                        "([8, -1, None, 3, 2, -5, -2, 8, -1, 8, -9, None, -2, 8], 2, [8, -1, None, 3, 2, -5, -2, 8, -1, 8, None, None, -2, 8])",
+                        "([7, None, 1, None, 6, 0, 6, -1, -9, 5], 15, [7, None, 1, None, 6, None, 6, 5])",
+                        "([-3, 8, None, 6, -7, 5, 1, 7], 9, [-3, 8, None, 6, None, 5, 1])",
+                        "([9, -1, 6, 5, -7, None, 8, 8, 2, None, None, 8], 15, [9, -1, 6, 5, None, None, 8, 8, 2, 8])",
+                        "([-1, -6, -3, 3, -1, 6, -1, 6, -1, 4, 11, None, 6], 6, [-1, None, -3, 6, None, None, 6])",
+                        "([-3, 12, -6, -4, 6, -7, None, None, -3, -9], 5, [-3, 12, None, None, 6, -9])"
+                    ]
+                },
+                "body": "        result = run_sufficient_subset(Solution, root_list, limit)\n        assert_sufficient_subset(result, expected_list)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_sufficient_subset, assert_sufficient_subset\nfrom solution import Solution\nfrom leetcode_py import TreeNode",
+    "playground_setup": "# Example test case\nroot_list: list[int | None] = [5, 4, 8, 11, None, 17, 4, 7, 1, None, None, 5, 3]\nlimit = 22\nexpected_list: list[int | None] = [5, 4, 8, 11, None, 17, 4, 7, None, None, None, 5]",
+    "playground_run": "result = run_sufficient_subset(Solution, root_list, limit)\nresult",
+    "playground_assert": "assert_sufficient_subset(result, expected_list)"
+}

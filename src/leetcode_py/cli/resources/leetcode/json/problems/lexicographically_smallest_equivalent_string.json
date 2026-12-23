@@ -1,0 +1,99 @@
+{
+    "problem_name": "lexicographically_smallest_equivalent_string",
+    "solution_class_name": "Solution",
+    "problem_number": "1061",
+    "problem_title": "Lexicographically Smallest Equivalent String",
+    "difficulty": "Medium",
+    "topics": "String, Union-Find",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given two strings of the same length `s1` and `s2` and a string `baseStr`.\n\nWe say `s1[i]` and `s2[i]` are equivalent characters.\n\n- For example, if `s1 = \"abc\"` and `s2 = \"cde\"`, then we have `'a' == 'c'`, `'b' == 'd'`, and `'c' == 'e'`.\n\nEquivalent characters follow the usual rules of any equivalence relation:\n\n- **Reflexivity:** `'a' == 'a'`.\n- **Symmetry:** `'a' == 'b'` implies `'b' == 'a'`.\n- **Transitivity:** `'a' == 'b'` and `'b' == 'c'` implies `'a' == 'c'`.\n\nFor example, given the equivalency information from `s1 = \"abc\"` and `s2 = \"cde\"`, `\"acd\"` and `\"aab\"` are equivalent strings of `baseStr = \"eed\"`, and `\"aab\"` is the lexicographically smallest equivalent string of `baseStr`.\n\nReturn *the lexicographically smallest equivalent string of* `baseStr` *by using the equivalency information from* `s1` *and* `s2`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s1 = \"parker\", s2 = \"morris\", baseStr = \"parser\"\nOutput: \"makkek\"\nExplanation: Based on the equivalency information in s1 and s2, we can group their characters as [m,p], [a,o], [k,r,s], [e,i].\nThe characters in each group are equivalent and sorted in lexicographical order.\nSo the answer is \"makkek\".\n```"
+            },
+            {
+                "content": "```\nInput: s1 = \"hello\", s2 = \"world\", baseStr = \"hold\"\nOutput: \"hdld\"\nExplanation: Based on the equivalency information in s1 and s2, we can group their characters as [h,w], [d,e,o], [l,r].\nSo only the second letter 'o' in baseStr is changed to 'd', the answer is \"hdld\".\n```"
+            },
+            {
+                "content": "```\nInput: s1 = \"leetcode\", s2 = \"programs\", baseStr = \"sourcecode\"\nOutput: \"aauaaaaada\"\nExplanation: We group the equivalent characters in s1 and s2 as [a,o,e,r,s,c], [l,p], [g,t] and [d,m], thus all letters in baseStr except 'u' and 'd' are transformed to 'a', the answer is \"aauaaaaada\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s1.length, s2.length, baseStr <= 1000`\n- `s1.length == s2.length`\n- `s1`, `s2`, and `baseStr` consist of lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "smallest_equivalent_string",
+    "helpers_run_signature": "(solution_class: type, s1: str, s2: str, base_str: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.smallest_equivalent_string(s1, s2, base_str)",
+    "helpers_assert_name": "smallest_equivalent_string",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_smallest_equivalent_string, run_smallest_equivalent_string\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "LexicographicallySmallestEquivalentString",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "smallest_equivalent_string",
+                "signature": "(self, s1: str, s2: str, base_str: str) -> str",
+                "body": "        # TODO: Implement smallest_equivalent_string\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_smallest_equivalent_string",
+                "signature": "(self, s1: str, s2: str, base_str: str, expected: str)",
+                "parametrize": "s1, s2, base_str, expected",
+                "test_cases": {
+                    "list": [
+                        "('parker', 'morris', 'parser', 'makkek')",
+                        "('hello', 'world', 'hold', 'hdld')",
+                        "('leetcode', 'programs', 'sourcecode', 'aauaaaaada')",
+                        "('abc', 'cde', 'eed', 'aab')",
+                        "('a', 'a', 'a', 'a')",
+                        "('a', 'a', 'z', 'z')",
+                        "('z', 'a', 'z', 'a')",
+                        "('a', 'z', 'zzz', 'aaa')",
+                        "('abc', 'abc', 'cba', 'cba')",
+                        "('aaaa', 'bbbb', 'abab', 'aaaa')",
+                        "('zyx', 'yxw', 'wxyz', 'wwww')",
+                        "('bdac', 'acbd', 'abcd', 'aacc')",
+                        "('abcdefghijklmnopqrstuvwxy', 'bcdefghijklmnopqrstuvwxyz', 'zyxwvutsrqponmlkjihgfedcba', 'aaaaaaaaaaaaaaaaaaaaaaaaaa')",
+                        "('zyxwvutsrqponmlkjihgfedcb', 'yxwvutsrqponmlkjihgfedcba', 'abcdefghijklmnopqrstuvwxyz', 'aaaaaaaaaaaaaaaaaaaaaaaaaa')",
+                        "('abcdefghijklm', 'zyxwvutsrqpon', 'abcdefghijklmnopqrstuvwxyz', 'abcdefghijklmmlkjihgfedcba')",
+                        "('ech', 'cad', 'bchdehcd', 'baddadad')",
+                        "('hkabh', 'fagll', 'hjaflikgkl', 'bjabbiaaab')",
+                        "('epwoqepu', 'yccpxzof', 'ncmsjqobucqkowz', 'ncmsjqcbfcqkcce')",
+                        "('ktupvzkhzqwn', 'ziiamcofvkps', 'dbiofksxwgayglduxumz', 'dbicfcnxagaygldixicc')",
+                        "('omhvqlrdcpiuows', 'tdtryutanokldbp', 'xyoepephpfhbhmvcwploliuwvgsglr', 'xqaeaeaaafabaaacbalalilbagagla')",
+                        "('kqtnzzolwqtksqtpwpqsxsqyrtwnzvoyyvptzskuvvwopplxqnwpqxurrlkz', 'suutklqquskvoxtnxmswzswnkpyymlpxmrolsuxxxutumpxsqylmyozxwkyw', 'xqzmznyvswxuozxwxyxzkkkskwwvrzonymulrktutxzozwsrzmxmxxwnuwnv', 'kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk')"
+                    ]
+                },
+                "body": "        result = run_smallest_equivalent_string(Solution, s1, s2, base_str)\n        assert_smallest_equivalent_string(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_smallest_equivalent_string, assert_smallest_equivalent_string\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns1 = 'parker'\ns2 = 'morris'\nbase_str = 'parser'\nexpected = 'makkek'",
+    "playground_run": "result = run_smallest_equivalent_string(Solution, s1, s2, base_str)\nresult",
+    "playground_assert": "assert_smallest_equivalent_string(result, expected)"
+}

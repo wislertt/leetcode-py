@@ -1,0 +1,96 @@
+{
+    "problem_name": "minimum_score_triangulation_of_polygon",
+    "solution_class_name": "Solution",
+    "problem_number": "1039",
+    "problem_title": "Minimum Score Triangulation of Polygon",
+    "difficulty": "Medium",
+    "topics": "Array, Dynamic Programming, Triangulation, Polygons",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You have a convex `n`-sided polygon where each vertex has an integer value. You are given an integer array `values` where `values[i]` is the value of the <code>i<sup>th</sup></code> vertex in **clockwise order**.\n\n**Polygon triangulation** is a process where you divide a polygon into a set of triangles and the vertices of each triangle must also be vertices of the original polygon. Note that no other shapes other than triangles are allowed in the division. This process will result in `n - 2` triangles.\n\nYou will **triangulate** the polygon. For each triangle, the *weight* of that triangle is the product of the values at its vertices. The total score of the triangulation is the sum of these *weights* over all `n - 2` triangles.\n\nReturn the *minimum possible score* that you can achieve with some **triangulation** of the polygon.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2025/10/23/ex0-2.png)\n\n```\nInput: values = [1,2,3]\nOutput: 6\nExplanation: The polygon is already triangulated, and the score of the only triangle is 6.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2025/10/23/ex1-2.png)\n\n```\nInput: values = [3,7,4,5]\nOutput: 144\nExplanation: There are two triangulations, with possible scores: 3*7*5 + 4*5*7 = 245, or 3*4*5 + 3*4*7 = 144.\nThe minimum score is 144.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2025/10/23/ex2.png)\n\n```\nInput: values = [1,3,1,4,1,5]\nOutput: 13\nExplanation: The minimum score triangulation is 1*1*3 + 1*1*4 + 1*1*5 + 1*1*1 = 13.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == values.length`\n- `3 <= n <= 50`\n- `1 <= values[i] <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_score_triangulation",
+    "helpers_run_signature": "(solution_class: type, values: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_score_triangulation(values)",
+    "helpers_assert_name": "min_score_triangulation",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_score_triangulation, run_min_score_triangulation\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumScoreTriangulationOfPolygon",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_score_triangulation",
+                "signature": "(self, values: list[int]) -> int",
+                "body": "        # TODO: Implement min_score_triangulation\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_score_triangulation",
+                "signature": "(self, values: list[int], expected: int)",
+                "parametrize": "values, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3], 6)",
+                        "([3, 7, 4, 5], 144)",
+                        "([1, 3, 1, 4, 1, 5], 13)",
+                        "([1, 1, 1], 1)",
+                        "([100, 100, 100], 1000000)",
+                        "([1, 1, 1, 1], 2)",
+                        "([5, 5, 5, 5, 5], 375)",
+                        "([1, 2, 3, 4, 5, 6], 68)",
+                        "([6, 5, 4, 3, 2, 1], 68)",
+                        "([100, 1, 100, 1, 100], 10200)",
+                        "([2, 1, 4, 4], 24)",
+                        "([50, 60, 1, 70, 80, 90], 20300)",
+                        "([6, 7, 4, 2, 8, 13, 4], 500)",
+                        "([21, 99, 22, 4, 19, 7, 15, 48, 87], 44872)",
+                        "([4, 80, 67, 40, 97, 70, 36, 87, 92, 13, 94, 53], 159064)",
+                        "([16, 42, 57, 51, 13, 30, 39, 94, 91, 8, 40, 14, 27, 36, 95, 11, 92, 28, 98, 82], 339768)",
+                        "([100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100], 48000000)",
+                        "([14, 66, 82, 80, 10, 32, 97, 38, 8, 88, 40, 10, 61, 65, 44, 44, 1, 42, 1, 68, 11, 42, 28, 47, 95, 33, 33, 43, 82, 92, 14, 54, 29, 82, 28, 85, 63, 79, 44, 45, 51, 53, 6, 77, 10, 67, 32, 34, 28, 91], 101709)"
+                    ]
+                },
+                "body": "        result = run_min_score_triangulation(Solution, values)\n        assert_min_score_triangulation(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_score_triangulation, assert_min_score_triangulation\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nvalues = [1, 3, 1, 4, 1, 5]\nexpected = 13",
+    "playground_run": "result = run_min_score_triangulation(Solution, values)\nresult",
+    "playground_assert": "assert_min_score_triangulation(result, expected)"
+}

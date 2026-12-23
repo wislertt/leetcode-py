@@ -221,6 +221,12 @@ UNSCRAPABLE_HANDLED = [
     (776, "split-bst"),
     (800, "similar-rgb-color"),
     (1062, "longest-repeating-substring"),
+    (1063, "number-of-valid-subarrays"),
+    (1064, "fixed-point"),
+    (1065, "index-pairs-of-a-string"),
+    (1066, "campus-bikes-ii"),
+    (1067, "digit-count-in-range"),
+    (1085, "sum-of-digits-in-the-minimum-number"),
 ]
 
 # Todo queue in discovery order. Move a tuple into UNSCRAPABLE_HANDLED once the
@@ -287,6 +293,20 @@ NON_PYTHON_PROBLEMS = [
     (620, "not-boring-movies"),
     (626, "exchange-seats"),
     (627, "swap-salary"),
+    (1045, "customers-who-bought-all-products"),
+    (1050, "actors-and-directors-who-cooperated-at-least-three-times"),
+    (1068, "product-sales-analysis-i"),
+    (1070, "product-sales-analysis-iii"),
+    (1075, "project-employees-i"),
+    (1069, "product-sales-analysis-ii"),
+    (1076, "project-employees-ii"),
+    (1077, "project-employees-iii"),
+    (1084, "sales-analysis-iii"),
+    (1082, "sales-analysis-i"),
+    (1083, "sales-analysis-ii"),
+    (1097, "game-play-analysis-v"),
+    (1098, "unpopular-books"),
+    (1107, "new-users-daily-count"),
 ]
 
 
