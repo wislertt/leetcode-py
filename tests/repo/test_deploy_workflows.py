@@ -8,7 +8,8 @@ WORKFLOWS = Path(__file__).resolve().parents[2] / ".github" / "workflows"
 
 
 def load_workflow(name: str) -> dict[Any, Any]:
-    return yaml.safe_load((WORKFLOWS / f"{name}.yml").read_text(encoding="utf-8"))
+    path = next(WORKFLOWS.glob(f"{name}.y*ml"))
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
 
 
 def _jobs(workflow: str) -> dict[str, Any]:

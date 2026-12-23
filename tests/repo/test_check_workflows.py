@@ -1,5 +1,6 @@
 import json
 import re
+from pathlib import Path
 from typing import Any
 
 from tests.repo.test_deploy_workflows import WORKFLOWS, load_workflow
@@ -22,7 +23,8 @@ FORK_GATE = (
 SAME_ON_EVERY_EVENT = re.compile(
     re.escape(FORK_GATE)
     + r"|-\$\{\{ github\.workflow \}\}-"
-    + r"|github[._](workspace|job|run_id|run_attempt|path)\b"
+    + r"|github[._](workspace|job|run_id|run_attempt|path|output|env|step_summary|token)\b"
+    + r"|https://(?:[\w-]+\.)?github\.com\b"
     + r"|\.github/workflows/",
     re.IGNORECASE,
 )
@@ -40,7 +42,7 @@ def _called_workflows(content: dict[Any, Any]) -> dict[str, dict[Any, Any]]:
     called = {}
     for job in content["jobs"].values():
         if "uses" in job:
-            name = job["uses"].removeprefix("$/.github/workflows/").removesuffix(".yml")
+            name = Path(job["uses"]).stem
             called[name] = load_workflow(name)
             called |= _called_workflows(called[name])
     return called
