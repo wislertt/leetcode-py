@@ -79,6 +79,8 @@ class TestMaximumNumberOfDartsInsideOfACircularDartboard:
                 5,
                 10,
             ),
+            ([[-3474, -2326], [3968, 1318], [-3473, 2328]], 4181, 2),
+            ([[-9128, 752], [-246, 752], [-1133, -1911]], 4441, 2),
         ],
     )
     def test_num_points(self, darts: list[list[int]], r: int, expected: int):
