@@ -1,5 +1,6 @@
 import json
 import socket
+import subprocess
 from typing import Any
 from unittest.mock import Mock, patch
 
@@ -8,7 +9,7 @@ import requests
 from typer.testing import CliRunner
 
 from leetcode_py.cli.main import app
-from scripts.check_live_scrape import find_failure, find_not_found_failure
+from scripts.check_live_scrape import find_failure, find_not_found_failure, main
 
 SLUG = "two-sum"
 QUESTION = {
@@ -169,3 +170,30 @@ NOT_FOUND = "Error: Problem slug 'two-sum' not found"
 def test_a_problem_that_does_not_exist(exit_code: int, stderr: str, expected: str | None) -> None:
     failure = find_not_found_failure(exit_code, stderr, NOT_FOUND)
     assert failure is None if expected is None else (failure or "").startswith(expected)
+
+
+@pytest.mark.parametrize(
+    "answers, exit_code, annotation",
+    [
+        ([_response(403, "Forbidden")] * 4, 0, "::warning::LeetCode blocked us: "),
+        ([_response(400, "")] * 4, 1, "::error::our code broke: "),
+        ([_response(403, "Forbidden")] * 3 + [_response(400, "")], 1, "::error::our code broke: "),
+    ],
+    ids=["blocked", "broken", "blocked-then-broken"],
+)
+def test_only_our_own_failure_fails_the_check(
+    answers: list[requests.Response],
+    exit_code: int,
+    annotation: str,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    def run_lcpy(command: list[str], **_: Any) -> subprocess.CompletedProcess[str]:
+        result = CliRunner().invoke(app, command[1:])
+        return subprocess.CompletedProcess(command, result.exit_code, result.stdout, result.stderr)
+
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setattr("subprocess.run", run_lcpy)
+    with patch("requests.post", side_effect=answers):
+        assert main() == exit_code
+    assert annotation in capsys.readouterr().out

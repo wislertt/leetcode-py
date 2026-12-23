@@ -32,3 +32,12 @@ class TestDeployJobPermissions:
             if job.get("permissions", {}).get("contents") == "write"
         }
         assert writers == {"tag-pre-release", "deploy-test-pypi"}
+
+
+def test_every_pull_request_builds_and_only_a_labelled_one_of_this_repo_deploys() -> None:
+    jobs = _jobs("ci")
+    assert jobs["build"] == _jobs("cd")["build"]
+    assert "if" not in jobs["build"]
+    gate = jobs["deploy-test-pypi"]["if"]
+    assert "needs.check-pre-release.outputs.has_label == 'true' &&" in gate
+    assert "github.event.pull_request.head.repo.full_name == github.repository" in gate

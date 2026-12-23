@@ -99,11 +99,11 @@ End the run with one bullet for the PR body, in this form and nothing more; a re
 ## Gates
 
 - Touched features, before a PR is called ready: those that "Source paths" in `features/README.md` lists for the paths in `git diff --name-only main...HEAD`.
-- The repo's tests, in CI on every PR (`ci.yml`):
+- The repo's tests, in CI on every PR (`ci.yml`) and again in CD after a merge (`cd.yml`):
     - Against the checkout: `test.yml` on Linux, `test-reproducibility.yml` on Linux, macOS and Windows, and the unit tests on macOS and Windows (`test-cross-platform`).
     - Against a built wheel: the end-to-end test on Linux, macOS and Windows (`test-cross-platform`).
     - Against LeetCode: `live-scrape`.
-- GitHub makes no check pass before a merge to `main`: `gh api repos/wislertt/leetcode-py/rules/branches/main` lists no `required_status_checks` rule, and neither does `.github/settings.yml`. The maintainer waits for every check anyway, `semantic-pull-request` included, except that a `live-scrape` failure is judged by its message, as `CONTRIBUTING.md` says.
+- GitHub makes no check pass before a merge to `main`: `gh api repos/wislertt/leetcode-py/rules/branches/main` lists no `required_status_checks` rule, and neither does `.github/settings.yml`. The maintainer waits for every check anyway, `semantic-pull-request` included. A passing `live-scrape` can carry a warning that LeetCode blocked or could not be reached, so nothing was checked against LeetCode.
 - Every feature, before each merge to `main`: `cd.yml` runs semantic-release there and publishes to PyPI.
 - A feature's map entry is updated inside the PR that changes the feature.
 

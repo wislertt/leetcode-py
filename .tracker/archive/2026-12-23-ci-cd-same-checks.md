@@ -1,0 +1,3 @@
+- **Automated checks**: `ci.yml` and `cd.yml` each listed their own jobs, so `test-cross-platform` and `live-scrape` never ran on `main`, `test-reproducibility` ran there on Linux only, and an ordinary pull request never ran `build.yml`. No check compared the two files. `tests/repo/test_check_workflows.py` now does.
+- **Automated checks**: actionlint 1.7.12 rejects the `$/.github/workflows/...` form and the `ubuntu-26.04` label that every managed workflow uses, so its exit code says nothing about a workflow change here.
+- **Read**: `CODING_STANDARDS.md`, `docs/agents/debrief.md`, `docs/agents/pstack/comment-sicko.md`

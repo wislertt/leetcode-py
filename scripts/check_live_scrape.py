@@ -1,4 +1,4 @@
-"""Run the real `lcpy scrape` against LeetCode, and say whose fault a failure is."""
+"""Run the real `lcpy scrape` against LeetCode, and fail only when our code is at fault."""
 
 import json
 import os
@@ -27,6 +27,7 @@ REQUIRED_FIELDS = (
     "constraints",
     "python_code",
 )
+OUR_FAULT = "our code broke"
 UNREACHABLE = re.compile(
     r"Failed to resolve|Failed to establish a new connection"
     r"|Connection aborted|Connection broken|SSLError|\[SSL: |ProxyError"
@@ -45,7 +46,7 @@ def _explain_error(exit_code: int, stderr: str) -> str:
         return f"LeetCode could not be reached: {detail}"
     if BLOCKED.search(detail):
         return f"LeetCode blocked us: {detail}"
-    return f"our code broke: {detail}"
+    return f"{OUR_FAULT}: {detail}"
 
 
 def find_failure(exit_code: int, stdout: str, stderr: str, slug: str) -> str | None:
@@ -55,16 +56,16 @@ def find_failure(exit_code: int, stdout: str, stderr: str, slug: str) -> str | N
     try:
         problem = json.loads(stdout)
     except ValueError:
-        return "our code broke: the output is not JSON"
+        return f"{OUR_FAULT}: the output is not JSON"
     if problem.get("slug") != slug:
-        return f"our code broke: expected {slug}, got {problem.get('slug')}"
+        return f"{OUR_FAULT}: expected {slug}, got {problem.get('slug')}"
     missing = [field for field in REQUIRED_FIELDS if not problem.get(field)]
-    return f"our code broke: no {', '.join(missing)}" if missing else None
+    return f"{OUR_FAULT}: no {', '.join(missing)}" if missing else None
 
 
 def find_not_found_failure(exit_code: int, stderr: str, message: str) -> str | None:
     if exit_code == 0:
-        return f"our code broke: expected {message!r}, got a problem"
+        return f"{OUR_FAULT}: expected {message!r}, got a problem"
     return None if stderr.strip() == message else _explain_error(exit_code, stderr)
 
 
@@ -77,9 +78,11 @@ def _report(option: str, value: str, failure: str | None) -> bool:
     if failure is None:
         print(f"{command}: ok")
         return True
-    annotation = "::error::" if os.environ.get("GITHUB_ACTIONS") == "true" else ""
+    is_ours = failure.startswith(OUR_FAULT)
+    level = "error" if is_ours else "warning"
+    annotation = f"::{level}::" if os.environ.get("GITHUB_ACTIONS") == "true" else ""
     print(f"{annotation}{failure} ({command})")
-    return False
+    return not is_ours
 
 
 def main() -> int:

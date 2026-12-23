@@ -2,11 +2,6 @@ name: test-reproducibility
 
 on:
     workflow_call:
-        inputs:
-            os:
-                type: string
-                default: "['ubuntu-latest', 'macos-latest', 'windows-latest']"
-                description: "JSON array of runners to test on"
 
 permissions:
     contents: read
@@ -21,7 +16,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                os: ${{ fromJson(inputs.os) }}
+                os: [ubuntu-latest, macos-latest, windows-latest]
         runs-on: ${{ matrix.os }}
         timeout-minutes: ${{ matrix.os == 'ubuntu-latest' && 20 || 60 }}
 
