@@ -220,13 +220,12 @@ UNSCRAPABLE_HANDLED = [
     (758, "bold-words-in-string"),
     (776, "split-bst"),
     (800, "similar-rgb-color"),
+    (1062, "longest-repeating-substring"),
 ]
 
 # Todo queue in discovery order. Move a tuple into UNSCRAPABLE_HANDLED once the
 # problem is created; append new discoveries at the bottom.
-UNSCRAPABLE_QUEUE = [
-    (1062, "longest-repeating-substring"),
-]
+UNSCRAPABLE_QUEUE: list[tuple[int, str]] = []
 
 # Problems that cannot be implemented in Python (SQL, shell, etc.).
 # Never created; kept separate from the unscrapable lists so the todo queue

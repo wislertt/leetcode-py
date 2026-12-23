@@ -1,0 +1,97 @@
+{
+    "problem_name": "clumsy_factorial",
+    "solution_class_name": "Solution",
+    "problem_number": "1006",
+    "problem_title": "Clumsy Factorial",
+    "difficulty": "Medium",
+    "topics": "Math, Stack, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "The **factorial** of a positive integer `n` is the product of all positive integers less than or equal to `n`.\n\n- For example, `factorial(10) = 10 * 9 * 8 * 7 * 6 * 5 * 4 * 3 * 2 * 1`.\n\nWe make a **clumsy factorial** using the integers in decreasing order by swapping out the multiply operations for a fixed rotation of operations with multiply `'*'`, divide `'/'`, add `'+'`, and subtract `'-'` in this order.\n\n- For example, `clumsy(10) = 10 * 9 / 8 + 7 - 6 * 5 / 4 + 3 - 2 * 1`.\n\nHowever, these operations are still applied using the usual order of operations of arithmetic. We do all multiplication and division steps before any addition or subtraction steps, and multiplication and division steps are processed left to right.\n\nAdditionally, the division that we use is floor division such that `10 * 9 / 8 = 90 / 8 = 11`.\n\nGiven an integer `n`, return *the clumsy factorial of* `n`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: n = 4\nOutput: 7\nExplanation: 7 = 4 * 3 / 2 + 1\n```"
+            },
+            {
+                "content": "```\nInput: n = 10\nOutput: 12\nExplanation: 12 = 10 * 9 / 8 + 7 - 6 * 5 / 4 + 3 - 2 * 1\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n <= 10^4`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "clumsy",
+    "helpers_run_signature": "(solution_class: type, n: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.clumsy(n)",
+    "helpers_assert_name": "clumsy",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_clumsy, run_clumsy\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ClumsyFactorial",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "clumsy",
+                "signature": "(self, n: int) -> int",
+                "body": "        # TODO: Implement clumsy\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_clumsy",
+                "signature": "(self, n: int, expected: int)",
+                "parametrize": "n, expected",
+                "test_cases": {
+                    "list": [
+                        "(4, 7)",
+                        "(10, 12)",
+                        "(1, 1)",
+                        "(2, 2)",
+                        "(3, 6)",
+                        "(5, 7)",
+                        "(6, 8)",
+                        "(7, 6)",
+                        "(8, 9)",
+                        "(9, 11)",
+                        "(11, 10)",
+                        "(12, 13)",
+                        "(100, 101)",
+                        "(999, 998)",
+                        "(1914, 1916)",
+                        "(4746, 4748)",
+                        "(6679, 6678)",
+                        "(8270, 8272)",
+                        "(9997, 9999)",
+                        "(9998, 10000)",
+                        "(9999, 9998)",
+                        "(10000, 10001)"
+                    ]
+                },
+                "body": "        result = run_clumsy(Solution, n)\n        assert_clumsy(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_clumsy, assert_clumsy\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 10\nexpected = 12",
+    "playground_run": "result = run_clumsy(Solution, n)\nresult",
+    "playground_assert": "assert_clumsy(result, expected)"
+}

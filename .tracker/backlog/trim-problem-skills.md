@@ -12,3 +12,4 @@ Every batch subagent reads `problem-creation/SKILL.md` and `test-quality-assuran
 ## Comments
 
 - 2026-12-23: batch of 10, interrupted and resumed, 8 subagents before the interruption and 4 after. First-try PASS: 10 of 10. Tokens per subagent: about 52,000, over the 4 agents after the resume, with the skills untrimmed (baseline).
+- 2026-12-23: batch of 20, 8 subagents, with the trimmed skills. First-try PASS: 20 of 20. Tokens per subagent: about 45,800 over all 20, and about 43,200 over the 12 whose folder was not wrongly reported as existing.

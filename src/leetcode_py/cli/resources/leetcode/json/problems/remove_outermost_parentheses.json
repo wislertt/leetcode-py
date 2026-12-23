@@ -1,0 +1,96 @@
+{
+    "problem_name": "remove_outermost_parentheses",
+    "solution_class_name": "Solution",
+    "problem_number": "1021",
+    "problem_title": "Remove Outermost Parentheses",
+    "difficulty": "Easy",
+    "topics": "String, Stack, Bracket Sequences",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A valid parentheses string is either empty `\"\"`, `\"(\" + A + \")\"`, or `A + B`, where `A` and `B` are valid parentheses strings, and `+` represents string concatenation.\n\n- For example, `\"\"`, `\"()\"`, `\"(())()\"`, and `\"(()(()))\"` are all valid parentheses strings.\n\nA valid parentheses string `s` is primitive if it is nonempty, and there does not exist a way to split it into `s = A + B`, with `A` and `B` nonempty valid parentheses strings.\n\nGiven a valid parentheses string `s`, consider its primitive decomposition: <code>s = P<sub>1</sub> + P<sub>2</sub> + ... + P<sub>k</sub></code>, where <code>P<sub>i</sub></code> are primitive valid parentheses strings.\n\nReturn `s` *after removing the outermost parentheses of every primitive string in the primitive decomposition of* `s`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"(()())(())\"\nOutput: \"()()()\"\nExplanation: The input string is \"(()())(())\", with primitive decomposition \"(()())\" + \"(())\".\nAfter removing outer parentheses of each part, this is \"()()\" + \"()\" = \"()()()\".\n```"
+            },
+            {
+                "content": "```\nInput: s = \"(()())(())(()(()))\"\nOutput: \"()()()()(())\"\nExplanation: The input string is \"(()())(())(()(()))\", with primitive decomposition \"(()())\" + \"(())\" + \"(()(()))\".\nAfter removing outer parentheses of each part, this is \"()()\" + \"()\" + \"()(())\" = \"()()()()(())\".\n```"
+            },
+            {
+                "content": "```\nInput: s = \"()()\"\nOutput: \"\"\nExplanation: The input string is \"()()\", with primitive decomposition \"()\" + \"()\".\nAfter removing outer parentheses of each part, this is \"\" + \"\" = \"\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= s.length <= 10<sup>5</sup></code>\n- `s[i]` is either `'('` or `')'`.\n- `s` is a valid parentheses string.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "remove_outer_parentheses",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.remove_outer_parentheses(s)",
+    "helpers_assert_name": "remove_outer_parentheses",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_remove_outer_parentheses, run_remove_outer_parentheses\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "RemoveOutermostParentheses",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "remove_outer_parentheses",
+                "signature": "(self, s: str) -> str",
+                "body": "        # TODO: Implement remove_outer_parentheses\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_remove_outer_parentheses",
+                "signature": "(self, s: str, expected: str)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('(()())(())', '()()()')",
+                        "('(()())(())(()(()))', '()()()()(())')",
+                        "('()()', '')",
+                        "('()', '')",
+                        "('(())', '()')",
+                        "('((()))', '(())')",
+                        "('()(())', '()')",
+                        "('(())()', '()')",
+                        "('(()(()))', '()(())')",
+                        "('()()()()()', '')",
+                        "('(((((())))))', '((((()))))')",
+                        "('(()()()())', '()()()()')",
+                        "('((())())(()(()))', '(())()()(())')",
+                        "('()()()()()()((((()))(())))', '(((()))(()))')",
+                        "('(((((((())))))(()((()())))))', '((((((())))))(()((()()))))')",
+                        "('((((()((((()(())))))))))', '(((()((((()(()))))))))')",
+                        "('()((()(())))', '(()(()))')",
+                        "('(())()((())(((()))))', '()(())(((())))')"
+                    ]
+                },
+                "body": "        result = run_remove_outer_parentheses(Solution, s)\n        assert_remove_outer_parentheses(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_remove_outer_parentheses, assert_remove_outer_parentheses\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = '(()())(())'\nexpected = '()()()'",
+    "playground_run": "result = run_remove_outer_parentheses(Solution, s)\nresult",
+    "playground_assert": "assert_remove_outer_parentheses(result, expected)"
+}

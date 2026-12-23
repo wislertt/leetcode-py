@@ -1,0 +1,104 @@
+{
+    "problem_name": "check_if_word_is_valid_after_substitutions",
+    "solution_class_name": "Solution",
+    "problem_number": "1003",
+    "problem_title": "Check If Word Is Valid After Substitutions",
+    "difficulty": "Medium",
+    "topics": "String, Stack",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a string `s`, determine if it is **valid**.\n\nA string `s` is **valid** if, starting with an empty string `t = \"\"`, you can **transform** `t` **into** `s` after performing the following operation **any number of times**:\n\n- Insert string `\"abc\"` into any position in `t`. More formally, `t` becomes <code>t<sub>left</sub> + \"abc\" + t<sub>right</sub></code>, where <code>t == t<sub>left</sub> + t<sub>right</sub></code>. Note that <code>t<sub>left</sub></code> and <code>t<sub>right</sub></code> may be **empty**.\n\nReturn `true` *if* `s` *is a **valid** string, otherwise, return* `false`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"aabcbc\"\nOutput: true\nExplanation:\n\"\" -> \"abc\" -> \"aabcbc\"\nThus, \"aabcbc\" is valid.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"abcabcababcc\"\nOutput: true\nExplanation:\n\"\" -> \"abc\" -> \"abcabc\" -> \"abcabcabc\" -> \"abcabcababcc\"\nThus, \"abcabcababcc\" is valid.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"abccba\"\nOutput: false\nExplanation: It is impossible to get \"abccba\" using the operation.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= s.length <= 2 * 10<sup>4</sup></code>\n- `s` consists of letters `'a'`, `'b'`, and `'c'`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "is_valid",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.is_valid(s)",
+    "helpers_assert_name": "is_valid",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_is_valid, run_is_valid\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CheckIfWordIsValidAfterSubstitutions",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "is_valid",
+                "signature": "(self, s: str) -> bool",
+                "body": "        # TODO: Implement is_valid\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_is_valid",
+                "signature": "(self, s: str, expected: bool)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('aabcbc', True)",
+                        "('abcabcababcc', True)",
+                        "('abccba', False)",
+                        "('a', False)",
+                        "('c', False)",
+                        "('ab', False)",
+                        "('abc', True)",
+                        "('cba', False)",
+                        "('cab', False)",
+                        "('bca', False)",
+                        "('aaa', False)",
+                        "('aabbcc', False)",
+                        "('abcabc', True)",
+                        "('ababcc', True)",
+                        "('abacbc', False)",
+                        "('aaabcbcbc', True)",
+                        "('abcabcab', False)",
+                        "('abcc', False)",
+                        "('aabc', False)",
+                        "('ababababcccc', True)",
+                        "('aabcbababcabccc', True)",
+                        "('aabcbabbacabccc', False)",
+                        "('aabcbcababccababccaabcbc', True)",
+                        "('aabcbcababccbaabccaabcbc', False)",
+                        "('aabcabcbababccabccababcabcabccabcabc', True)",
+                        "('aabcabcbababccabccbaabcabcabccabcabc', False)"
+                    ]
+                },
+                "body": "        result = run_is_valid(Solution, s)\n        assert_is_valid(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_is_valid, assert_is_valid\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'aabcbc'\nexpected = True",
+    "playground_run": "result = run_is_valid(Solution, s)\nresult",
+    "playground_assert": "assert_is_valid(result, expected)"
+}
