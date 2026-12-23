@@ -2,8 +2,8 @@ from string import ascii_lowercase
 
 
 class Solution:
-    # Time: O(m^2 + 26 * m * n)
-    # Space: O(26 * m + n), where m = len(evil)
+    # Time: O(26 * m * n)
+    # Space: O(26 * m), where m = len(evil)
     def find_good_strings(self, n: int, s1: str, s2: str, evil: str) -> int:
         mod = 1_000_000_007
         m = len(evil)
