@@ -1,5 +1,5 @@
 class Solution:
-    # Time: O(n^2 * k)
+    # Time: O(n^2 * (k + 1))
     # Space: O(n^2)
     def min_space_wasted_k_resizing(self, nums: list[int], k: int) -> int:
         n = len(nums)

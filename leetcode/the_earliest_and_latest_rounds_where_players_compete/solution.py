@@ -2,8 +2,8 @@ from functools import cache
 
 
 class Solution:
-    # Time: O(n^4 * log n), O(n^2) position pairs per round size, each trying O(n^2) outcomes
-    # Space: O(n^2 * log n) for the memo
+    # Time: O(n^4): O(n^2) position pairs times O(n^2) outcomes per round size, and sizes halve
+    # Space: O(n^2) for the memo, as round sizes halve
     def earliest_and_latest(self, n: int, first_player: int, second_player: int) -> list[int]:
         @cache
         def rounds(size: int, first: int, second: int) -> tuple[int, int]:

@@ -23,7 +23,7 @@ Given an integer `k`, return _the **minimum integer** number of days for **any**
 ```
 Input: points = [[1,1],[6,1]], k = 2
 Output: 3
-Explanation: On day 3, points (3,1) and (4,1) will contain both virus variants. Note that these are not the only points that will contain both virus variants.
+Explanation: On day 3, points (3,1) and (4,1) will contain both virus variants.
 ```
 
 ### Example 2:
@@ -33,7 +33,7 @@ Explanation: On day 3, points (3,1) and (4,1) will contain both virus variants. 
 ```
 Input: points = [[3,3],[1,2],[9,2]], k = 2
 Output: 2
-Explanation: On day 2, points (1,3), (2,3), (2,2), and (3,2) will contain the first two viruses. Note that these are not the only points that will contain both virus variants.
+Explanation: On day 2, points (1,3), (2,3), (2,2), and (3,2) will contain the first two viruses.
 ```
 
 ### Example 3:
@@ -43,7 +43,7 @@ Explanation: On day 2, points (1,3), (2,3), (2,2), and (3,2) will contain the fi
 ```
 Input: points = [[3,3],[1,2],[9,2]], k = 3
 Output: 4
-Explanation: On day 4, the point (5,2) will contain all 3 viruses. Note that this is not the only point that will contain all 3 virus variants.
+Explanation: On day 4, the point (5,2) will contain all 3 viruses.
 ```
 
 ## Constraints

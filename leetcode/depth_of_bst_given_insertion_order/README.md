@@ -34,7 +34,7 @@ A binary tree's **depth** is the number of **nodes** along the **longest path** 
 ```
 Input: order = [2,1,4,3]
 Output: 3
-Explanation: The binary search tree has a depth of 3 with path 2->3->4.
+Explanation: The binary search tree has a depth of 3 with path 2->4->3.
 ```
 
 ### Example 2:

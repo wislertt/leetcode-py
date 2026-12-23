@@ -1,5 +1,5 @@
 class Solution:
-    # Time: O(n + k), as every value after the first transform is at most 900
+    # Time: O(n + k), as every value after the first transform is at most 1000
     # Space: O(n)
     def get_lucky(self, s: str, k: int) -> int:
         digits = "".join(str(ord(char) - ord("a") + 1) for char in s)

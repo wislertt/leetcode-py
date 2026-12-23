@@ -107,7 +107,7 @@ class Solution:
             right = first_from(split, min_size)
             left = last_until(split - 1, min_size) if split else -1
             found = [ids[i] for i in (left, right) if i >= 0]
-            answer.append(min(found, key=lambda x: (abs(x - preferred), x), default=-1))
+            answer.append(min(((abs(i - preferred), i) for i in found), default=(0, -1))[1])
         return answer
 ```
 
