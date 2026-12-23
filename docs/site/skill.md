@@ -15,14 +15,14 @@ leetcode-py is a Python LeetCode practice environment generator. `lcpy` generate
 
 ## Commands
 
-| Command                  | Purpose                                                                  |
-| ------------------------ | ------------------------------------------------------------------------ |
-| `lcpy gen -n 1`          | Generate the Two Sum directory (README, stub, tests, helpers, notebook). |
-| `lcpy gen -t grind-75`   | Generate every problem in a collection.                                  |
-| `lcpy list`              | List the bundled problems in a formatted table.                          |
-| `lcpy scrape -n 198`     | Fetch a problem's data from LeetCode as JSON.                            |
-| `bake p-test -p two_sum` | Run one problem's test suite (this repo only).                           |
-| `bake test`              | Run every suite (this repo only).                                        |
+| Command                            | Purpose                                                                  |
+| ---------------------------------- | ------------------------------------------------------------------------ |
+| `lcpy gen -n 1`                    | Generate the Two Sum directory (README, stub, tests, helpers, notebook). |
+| `lcpy gen -t grind-75 -o grind-75` | Generate every problem in a collection.                                  |
+| `lcpy list`                        | List the bundled problems in a formatted table.                          |
+| `lcpy scrape -n 198`               | Fetch a problem's data from LeetCode as JSON.                            |
+| `bake p-test -p two_sum`           | Run one problem's test suite (this repo only).                           |
+| `bake test`                        | Run every suite (this repo only).                                        |
 
 One CLI: `lcpy` generates and lists. `bake` tasks exist only inside a clone of this repository.
 

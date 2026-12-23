@@ -12,7 +12,7 @@ description: "Playground files in the repository use jupytext percent format, so
 No error is raised. `playground.py` opens as a plain Python file with
 `# %%` markers instead of notebook cells. The repository keeps playgrounds
 in jupytext percent format: one `.py` file that behaves as a notebook in the right
-editor.
+editor, with clean diffs.
 
 ## Fix
 
@@ -21,9 +21,12 @@ editor.
   `# %%` natively.
 - **JupyterLab**: enable the jupytext contents manager so percent-format
   files open as notebooks.
+- **One-off conversion**: `uv run jupytext --to ipynb leetcode/two_sum/playground.py`.
 - **Committed an `.ipynb` by accident**: the repo keeps playgrounds as
   percent-format Python. In a repository checkout, run `bake nb-to-py`
   to convert everything back and delete the `.ipynb` files.
+- **Generated with `bake p-gen`**: that also writes `.ipynb`, so run
+  `bake nb-to-py` before you commit.
 
 How the playground is meant to be used is covered in
 [Notebooks](/practice/notebooks).

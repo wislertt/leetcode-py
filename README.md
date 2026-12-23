@@ -41,7 +41,7 @@ python -m pytest test_solution.py  # fails until you solve it
 # Edit solution.py, then rerun the tests
 ```
 
-For Windows or `uv`, see [Installation](https://leetcode-py.wisl.dev/getting-started/installation). The [Quickstart](https://leetcode-py.wisl.dev/getting-started/quickstart) walks through a solution, and the [CLI guide](https://leetcode-py.wisl.dev/cli/lcpy) lists every option.
+On Windows, use `py -m venv .venv`, then `.venv\Scripts\activate`. For `uv`, see [Installation](https://leetcode-py.wisl.dev/getting-started/installation). The [Quickstart](https://leetcode-py.wisl.dev/getting-started/quickstart) walks through a solution, and the [CLI guide](https://leetcode-py.wisl.dev/cli/lcpy) lists every option.
 
 <p align="center">
   <img src="https://cdn.jsdelivr.net/gh/wislertt/leetcode-py@main/docs/site/img/preview/lcpy-preview.gif" width="720" alt="lcpy gen, pytest red to green, and an ASCII tree in the terminal">
