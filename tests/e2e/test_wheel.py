@@ -71,13 +71,10 @@ class CleanEnvironment:
 
 
 @pytest.fixture(scope="module")
-def clean_environment(tmp_path_factory: pytest.TempPathFactory) -> CleanEnvironment:
+def clean_environment(tmp_path_factory: pytest.TempPathFactory, wheel: Path) -> CleanEnvironment:
     root = tmp_path_factory.mktemp("wheel")
     folder = root / "practice"
     folder.mkdir()
-    _run_ok(["uv", "build", "--wheel", "--out-dir", root / "dist"], REPO)
-    (wheel,) = (root / "dist").glob("*.whl")
-
     venv = root / "venv"
     _run_ok(["uv", "venv", "--python", _oldest_supported_python(), venv], root)
     bin_folder = venv / ("Scripts" if sys.platform == "win32" else "bin")
