@@ -1,0 +1,112 @@
+{
+    "problem_name": "maximum_value_after_insertion",
+    "solution_class_name": "Solution",
+    "problem_number": "1881",
+    "problem_title": "Maximum Value after Insertion",
+    "difficulty": "Medium",
+    "topics": "String, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a very large integer `n`, represented as a string, and an integer digit `x`. The digits in `n` and the digit `x` are in the **inclusive** range `[1, 9]`, and `n` may represent a **negative** number.\n\nYou want to **maximize** `n`**'s numerical value** by inserting `x` anywhere in the decimal representation of `n`. You **cannot** insert `x` to the left of the negative sign.\n\n- For example, if `n = 73` and `x = 6`, it would be best to insert it between `7` and `3`, making `n = 763`.\n- If `n = -55` and `x = 2`, it would be best to insert it before the first `5`, making `n = -255`.\n\nReturn *a string representing the **maximum** value of* `n` *after the insertion*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: n = \"99\", x = 9\nOutput: \"999\"\nExplanation: The result is the same regardless of where you insert 9.\n```"
+            },
+            {
+                "content": "```\nInput: n = \"-13\", x = 2\nOutput: \"-123\"\nExplanation: You can make n one of {-213, -123, -132}, and the largest of those three is -123.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= n.length <= 10<sup>5</sup></code>\n- `1 <= x <= 9`\n- The digits in `n` are in the range `[1, 9]`.\n- `n` is a valid representation of an integer.\n- In the case of a negative `n`, it will begin with `'-'`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_value",
+    "helpers_run_signature": "(solution_class: type, n: str, x: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_value(n, x)",
+    "helpers_assert_name": "max_value",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_value, run_max_value\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumValueAfterInsertion",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_value",
+                "signature": "(self, n: str, x: int) -> str",
+                "body": "        # TODO: Implement max_value\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_value",
+                "signature": "(self, n: str, x: int, expected: str)",
+                "parametrize": "n, x, expected",
+                "test_cases": {
+                    "list": [
+                        "('99', 9, '999')",
+                        "('-13', 2, '-123')",
+                        "('73', 6, '763')",
+                        "('-55', 2, '-255')",
+                        "('1', 1, '11')",
+                        "('1', 9, '91')",
+                        "('9', 1, '91')",
+                        "('-1', 9, '-19')",
+                        "('-9', 1, '-19')",
+                        "('987654321', 5, '9876554321')",
+                        "('123456789', 5, '5123456789')",
+                        "('-123456789', 5, '-1234556789')",
+                        "('-987654321', 5, '-5987654321')",
+                        "('5555', 5, '55555')",
+                        "('-5555', 5, '-55555')",
+                        "('469975787943862651173569913153377', 3, '4699757879438632651173569913153377')",
+                        "('567', 8, '8567')",
+                        "('-94462', 1, '-194462')",
+                        "('45529711', 7, '745529711')",
+                        "('-356625489193', 2, '-2356625489193')"
+                    ]
+                },
+                "body": "        result = run_max_value(Solution, n, x)\n        assert_max_value(result, expected)"
+            },
+            {
+                "name": "test_max_value_near_limits",
+                "test_decorator": "",
+                "signature": "(self, n: str, x: int, expected: str)",
+                "parametrize": "n, x, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('9' * 100000, 9, '9' * 100001, id='all-nines')",
+                        "pytest.param('9' * 100000, 1, '9' * 100000 + '1', id='append-positive')",
+                        "pytest.param('1' * 100000, 9, '9' + '1' * 100000, id='prepend-positive')",
+                        "pytest.param('-' + '1' * 99999, 2, '-' + '1' * 99999 + '2', id='append-negative')",
+                        "pytest.param('-' + '9' * 99999, 1, '-1' + '9' * 99999, id='prepend-negative')",
+                        "pytest.param('-' + '1' * 50000 + '9' * 49999, 5, '-' + '1' * 50000 + '5' + '9' * 49999, id='middle-negative')"
+                    ]
+                },
+                "body": "        result = run_max_value(Solution, n, x)\n        assert_max_value(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_value, assert_max_value\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = '-13'\nx = 2\nexpected = '-123'",
+    "playground_run": "result = run_max_value(Solution, n, x)\nresult",
+    "playground_assert": "assert_max_value(result, expected)"
+}

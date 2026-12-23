@@ -1,0 +1,107 @@
+{
+    "problem_name": "number_of_different_subsequences_gcds",
+    "solution_class_name": "Solution",
+    "problem_number": "1819",
+    "problem_title": "Number of Different Subsequences GCDs",
+    "difficulty": "Hard",
+    "topics": "Array, Math, Counting, Number Theory, Euclidean Algorithm, Greatest Common Divisor",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array `nums` that consists of positive integers.\n\nThe **GCD** of a sequence of numbers is defined as the greatest integer that divides **all** the numbers in the sequence evenly.\n\n- For example, the GCD of the sequence `[4,6,16]` is `2`.\n\nA **subsequence** of an array is a sequence that can be formed by removing some elements (possibly none) of the array.\n\n- For example, `[2,5,10]` is a subsequence of <code>[1,2,1,<u>**2**</u>,4,1,<u>**5**</u>,<u>**10**</u>]</code>.\n\nReturn *the **number** of **different** GCDs among all **non-empty** subsequences of* `nums`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/03/17/image-1.png)\n\n```\nInput: nums = [6,10,3]\nOutput: 5\nExplanation: The figure shows all the non-empty subsequences and their GCDs.\nThe different GCDs are 6, 10, 3, 2, and 1.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [5,15,40,5,6]\nOutput: 7\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= nums.length <= 10<sup>5</sup></code>\n- <code>1 <= nums[i] <= 2 * 10<sup>5</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_different_subsequence_gcds",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_different_subsequence_gcds(nums)",
+    "helpers_assert_name": "count_different_subsequence_gcds",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_different_subsequence_gcds, run_count_different_subsequence_gcds\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfDifferentSubsequencesGCDs",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_different_subsequence_gcds",
+                "signature": "(self, nums: list[int]) -> int",
+                "body": "        # TODO: Implement count_different_subsequence_gcds\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_different_subsequence_gcds",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([6, 10, 3], 5)",
+                        "([5, 15, 40, 5, 6], 7)",
+                        "([1], 1)",
+                        "([200000], 1)",
+                        "([7, 7, 7, 7], 1)",
+                        "([2, 3], 3)",
+                        "([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 10)",
+                        "([2, 4, 8, 16, 32, 64], 6)",
+                        "([64, 32, 16, 8, 4, 2], 6)",
+                        "([30, 42, 70, 105], 15)",
+                        "([6, 10, 15], 7)",
+                        "([12, 18, 27, 45, 60, 90], 11)",
+                        "([199999, 200000], 3)",
+                        "([100000, 200000, 150000, 125000], 6)",
+                        "([4, 71, 81, 55, 54, 28, 32, 12, 76, 28, 52, 1], 15)",
+                        "([84, 204, 480, 420, 540, 156, 432, 348, 420, 48, 360, 516, 252, 96, 360], 21)",
+                        "([158945, 34357, 34818, 113829, 36797, 56202, 44509, 69308, 133886, 33838, 28085, 44931, 62396, 125132, 122725, 19189, 130692, 116110, 139450, 7120], 38)"
+                    ]
+                },
+                "body": "        result = run_count_different_subsequence_gcds(Solution, nums)\n        assert_count_different_subsequence_gcds(result, expected)"
+            },
+            {
+                "name": "test_count_different_subsequence_gcds_near_limits",
+                "test_decorator": "",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([*range(1, 100001)], 100000)",
+                        "([*range(100001, 200001)], 166666)",
+                        "([200000] * 100000, 1)",
+                        "([*range(2, 200001, 2)], 100000)"
+                    ]
+                },
+                "body": "        result = run_count_different_subsequence_gcds(Solution, nums)\n        assert_count_different_subsequence_gcds(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_different_subsequence_gcds, assert_count_different_subsequence_gcds\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [6, 10, 3]\nexpected = 5",
+    "playground_run": "result = run_count_different_subsequence_gcds(Solution, nums)\nresult",
+    "playground_assert": "assert_count_different_subsequence_gcds(result, expected)"
+}

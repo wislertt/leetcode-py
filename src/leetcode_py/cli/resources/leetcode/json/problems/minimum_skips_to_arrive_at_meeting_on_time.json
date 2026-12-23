@@ -1,0 +1,117 @@
+{
+    "problem_name": "minimum_skips_to_arrive_at_meeting_on_time",
+    "solution_class_name": "Solution",
+    "problem_number": "1883",
+    "problem_title": "Minimum Skips to Arrive at Meeting On Time",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer `hoursBefore`, the number of hours you have to travel to your meeting. To arrive at your meeting, you have to travel through `n` roads. The road lengths are given as an integer array `dist` of length `n`, where `dist[i]` describes the length of the i<sup>th</sup> road in **kilometers**. In addition, you are given an integer `speed`, which is the speed (in **km/h**) you will travel at.\n\nAfter you travel road `i`, you must rest and wait for the **next integer hour** before you can begin traveling on the next road. Note that you do not have to rest after traveling the last road because you are already at the meeting.\n\n- For example, if traveling a road takes `1.4` hours, you must wait until the `2` hour mark before traveling the next road. If traveling a road takes exactly `2` hours, you do not need to wait.\n\nHowever, you are allowed to **skip** some rests to be able to arrive on time, meaning you do not need to wait for the next integer hour. Note that this means you may finish traveling future roads at different hour marks.\n\n- For example, suppose traveling the first road takes `1.4` hours and traveling the second road takes `0.6` hours. Skipping the rest after the first road will mean you finish traveling the second road right at the `2` hour mark, letting you start traveling the third road immediately.\n\nReturn *the **minimum number of skips required** to arrive at the meeting on time, or* `-1` *if it is **impossible***.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: dist = [1,3,2], speed = 4, hoursBefore = 2\nOutput: 1\nExplanation: Without skipping any rests, you will arrive in (1/4 + 3/4) + (3/4 + 1/4) + (2/4) = 2.5 hours.\nYou can skip the first rest to arrive in ((1/4 + 0) + (3/4 + 0)) + (2/4) = 1.5 hours.\nNote that the second rest is shortened because you finish traveling the second road at an integer hour due to skipping the first rest.\n```"
+            },
+            {
+                "content": "```\nInput: dist = [7,3,5,5], speed = 2, hoursBefore = 10\nOutput: 2\nExplanation: Without skipping any rests, you will arrive in (7/2 + 1/2) + (3/2 + 1/2) + (5/2 + 1/2) + (5/2) = 11.5 hours.\nYou can skip the first and third rest to arrive in ((7/2 + 0) + (3/2 + 0)) + ((5/2 + 0) + (5/2)) = 10 hours.\n```"
+            },
+            {
+                "content": "```\nInput: dist = [7,3,5,5], speed = 1, hoursBefore = 10\nOutput: -1\nExplanation: It is impossible to arrive at the meeting on time even if you skip all the rests.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == dist.length`\n- `1 <= n <= 1000`\n- <code>1 <= dist[i] <= 10<sup>5</sup></code>\n- <code>1 <= speed <= 10<sup>6</sup></code>\n- <code>1 <= hoursBefore <= 10<sup>7</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_skips",
+    "helpers_run_signature": "(solution_class: type, dist: list[int], speed: int, hours_before: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_skips(dist, speed, hours_before)",
+    "helpers_assert_name": "min_skips",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_skips, run_min_skips\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumSkipsToArriveAtMeetingOnTime",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_skips",
+                "signature": "(self, dist: list[int], speed: int, hours_before: int) -> int",
+                "body": "        # TODO: Implement min_skips\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_skips",
+                "signature": "(self, dist: list[int], speed: int, hours_before: int, expected: int)",
+                "parametrize": "dist, speed, hours_before, expected",
+                "body": "        result = run_min_skips(Solution, dist, speed, hours_before)\n        assert_min_skips(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([1, 3, 2], 4, 2, 1)",
+                        "([7, 3, 5, 5], 2, 10, 2)",
+                        "([7, 3, 5, 5], 1, 10, -1)",
+                        "([1], 1, 1, 0)",
+                        "([2], 1, 1, -1)",
+                        "([5], 5, 1, 0)",
+                        "([6], 5, 1, -1)",
+                        "([1, 1], 2, 1, 1)",
+                        "([1, 1], 1000000, 1, 1)",
+                        "([3, 3, 3], 3, 3, 0)",
+                        "([3, 3, 3], 3, 2, -1)",
+                        "([1, 1, 1, 1], 3, 2, 2)",
+                        "([1, 2, 3, 4, 5], 4, 4, 3)",
+                        "([5, 4, 3, 2, 1], 4, 4, 3)",
+                        "([100000, 100000], 1, 200000, 0)",
+                        "([100000, 100000], 1, 199999, -1)",
+                        "([19, 13, 7, 18, 11, 17, 17, 11], 3, 38, 4)",
+                        "([12, 10, 10, 17], 11, 5, 1)",
+                        "([13, 1, 2, 7, 19], 5, 10, 1)",
+                        "([15, 11, 3, 5, 15], 2, 26, 1)",
+                        "([1, 11, 19, 16, 13, 16, 15, 6, 11], 8, 15, 2)",
+                        "([13, 16, 9, 1, 20, 13, 14], 7, 13, 2)"
+                    ]
+                }
+            },
+            {
+                "name": "test_min_skips_near_limits",
+                "signature": "(self, dist: list[int], speed: int, hours_before: int, expected: int)",
+                "parametrize": "dist, speed, hours_before, expected",
+                "body": "        result = run_min_skips(Solution, dist, speed, hours_before)\n        assert_min_skips(result, expected)",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([1] * 1000, 1, 1000, 0)",
+                        "([1] * 1000, 1, 999, -1)",
+                        "([100000] * 1000, 1000000, 100, 900)",
+                        "([100000] * 1000, 1, 10000000, -1)",
+                        "([1] * 1000, 1000000, 1, 999)",
+                        "([99999] * 1000, 100000, 1000, 0)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_skips, assert_min_skips\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ndist = [1, 3, 2]\nspeed = 4\nhours_before = 2\nexpected = 1",
+    "playground_run": "result = run_min_skips(Solution, dist, speed, hours_before)\nresult",
+    "playground_assert": "assert_min_skips(result, expected)"
+}

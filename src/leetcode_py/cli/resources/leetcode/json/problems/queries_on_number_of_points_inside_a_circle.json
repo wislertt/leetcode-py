@@ -1,0 +1,102 @@
+{
+    "problem_name": "queries_on_number_of_points_inside_a_circle",
+    "solution_class_name": "Solution",
+    "problem_number": "1828",
+    "problem_title": "Queries on Number of Points Inside a Circle",
+    "difficulty": "Medium",
+    "topics": "Array, Math, Geometry",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array `points` where <code>points[i] = [x<sub>i</sub>, y<sub>i</sub>]</code> is the coordinates of the <code>i<sup>th</sup></code> point on a 2D plane. Multiple points can have the **same** coordinates.\n\nYou are also given an array `queries` where <code>queries[j] = [x<sub>j</sub>, y<sub>j</sub>, r<sub>j</sub>]</code> describes a circle centered at <code>(x<sub>j</sub>, y<sub>j</sub>)</code> with a radius of <code>r<sub>j</sub></code>.\n\nFor each query `queries[j]`, compute the number of points **inside** the <code>j<sup>th</sup></code> circle. Points **on the border** of the circle are considered **inside**.\n\nReturn *an array* `answer`*, where* `answer[j]` *is the answer to the* <code>j<sup>th</sup></code> *query*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/03/25/chrome_2021-03-25_22-34-16.png)\n\n```\nInput: points = [[1,3],[3,3],[5,3],[2,2]], queries = [[2,3,1],[4,3,1],[1,1,2]]\nOutput: [3,2,2]\nExplanation: The points and circles are shown above.\nqueries[0] is the green circle, queries[1] is the red circle, and queries[2] is the blue circle.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/03/25/chrome_2021-03-25_22-42-07.png)\n\n```\nInput: points = [[1,1],[2,2],[3,3],[4,4],[5,5]], queries = [[1,2,2],[2,2,2],[4,3,2],[4,3,3]]\nOutput: [2,3,2,4]\nExplanation: The points and circles are shown above.\nqueries[0] is green, queries[1] is red, queries[2] is blue, and queries[3] is purple.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= points.length <= 500`\n- `points[i].length == 2`\n- <code>0 <= x<sub>i</sub>, y<sub>i</sub> <= 500</code>\n- `1 <= queries.length <= 500`\n- `queries[j].length == 3`\n- <code>0 <= x<sub>j</sub>, y<sub>j</sub> <= 500</code>\n- <code>1 <= r<sub>j</sub> <= 500</code>\n- All coordinates are integers.",
+    "readme_additional": "**Follow up:** Could you find the answer for each query in better complexity than `O(n)`?",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_points",
+    "helpers_run_signature": "(solution_class: type, points: list[list[int]], queries: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_points(points, queries)",
+    "helpers_assert_name": "count_points",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_points, run_count_points\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "QueriesOnNumberOfPointsInsideACircle",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_points",
+                "signature": "(self, points: list[list[int]], queries: list[list[int]]) -> list[int]",
+                "body": "        # TODO: Implement count_points\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_points",
+                "signature": "(self, points: list[list[int]], queries: list[list[int]], expected: list[int])",
+                "parametrize": "points, queries, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 3], [3, 3], [5, 3], [2, 2]], [[2, 3, 1], [4, 3, 1], [1, 1, 2]], [3, 2, 2])",
+                        "([[1, 1], [2, 2], [3, 3], [4, 4], [5, 5]], [[1, 2, 2], [2, 2, 2], [4, 3, 2], [4, 3, 3]], [2, 3, 2, 4])",
+                        "([[0, 0]], [[0, 0, 1]], [1])",
+                        "([[500, 500]], [[0, 0, 500]], [0])",
+                        "([[2, 2], [2, 2], [2, 2]], [[2, 2, 1], [4, 2, 2], [4, 2, 1]], [3, 3, 0])",
+                        "([[3, 4], [4, 3], [5, 0], [0, 5]], [[0, 0, 5], [0, 0, 4]], [4, 0])",
+                        "([[300, 400], [301, 400], [299, 400]], [[0, 0, 500]], [2])",
+                        "([[0, 0], [0, 500], [500, 0], [500, 500]], [[250, 250, 353], [250, 250, 354], [0, 0, 500]], [0, 4, 3])",
+                        "([[10, 10], [11, 11], [9, 9]], [[10, 10, 1], [10, 10, 2]], [1, 3])",
+                        "([[10, 9], [0, 8], [0, 8]], [[8, 6, 6], [6, 9, 5], [6, 8, 4]], [1, 1, 0])",
+                        "([[8, 4], [6, 4], [9, 6], [9, 10], [10, 7]], [[8, 3, 2], [0, 0, 5], [4, 10, 2]], [1, 0, 0])",
+                        "([[3, 4], [7, 2], [2, 3], [2, 8], [4, 6], [0, 10], [8, 1], [2, 0]], [[9, 3, 1], [10, 7, 1], [1, 9, 5]], [0, 0, 3])",
+                        "([[7, 9], [8, 1], [5, 4], [9, 4], [2, 5], [3, 8], [7, 0], [6, 7], [0, 7], [2, 5], [9, 7], [6, 3]], [[9, 0, 5], [7, 0, 2], [6, 9, 1]], [4, 2, 1])"
+                    ]
+                },
+                "body": "        result = run_count_points(Solution, points, queries)\n        assert_count_points(result, expected)"
+            },
+            {
+                "name": "test_count_points_near_limits",
+                "test_decorator": "",
+                "signature": "(self, points: list[list[int]], queries: list[list[int]], expected: list[int])",
+                "parametrize": "points, queries, expected",
+                "test_cases": {
+                    "list": [
+                        "([[0, 0]] * 500, [[0, 0, 1]] * 500, [500] * 500)",
+                        "([[500, 500]] * 500, [[0, 0, 500]] * 500, [0] * 500)",
+                        "([[i, i] for i in range(500)], [[0, 0, 500]] * 500, [354] * 500)"
+                    ]
+                },
+                "body": "        result = run_count_points(Solution, points, queries)\n        assert_count_points(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_points, assert_count_points\nfrom solution import Solution",
+    "playground_setup": "# Example test case\npoints = [[1, 3], [3, 3], [5, 3], [2, 2]]\nqueries = [[2, 3, 1], [4, 3, 1], [1, 1, 2]]\nexpected = [3, 2, 2]",
+    "playground_run": "result = run_count_points(Solution, points, queries)\nresult",
+    "playground_assert": "assert_count_points(result, expected)"
+}

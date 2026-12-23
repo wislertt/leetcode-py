@@ -1,0 +1,106 @@
+{
+    "problem_name": "find_xor_sum_of_all_pairs_bitwise_and",
+    "solution_class_name": "Solution",
+    "problem_number": "1835",
+    "problem_title": "Find XOR Sum of All Pairs Bitwise AND",
+    "difficulty": "Hard",
+    "topics": "Array, Math, Bit Manipulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "The **XOR sum** of a list is the bitwise `XOR` of all its elements. If the list only contains one element, then its **XOR sum** will be equal to this element.\n\n- For example, the **XOR sum** of `[1,2,3,4]` is equal to `1 XOR 2 XOR 3 XOR 4 = 4`, and the **XOR sum** of `[3]` is equal to `3`.\n\nYou are given two **0-indexed** arrays `arr1` and `arr2` that consist only of non-negative integers.\n\nConsider the list containing the result of `arr1[i] AND arr2[j]` (bitwise `AND`) for every `(i, j)` pair where `0 <= i < arr1.length` and `0 <= j < arr2.length`.\n\nReturn *the **XOR sum** of the aforementioned list*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: arr1 = [1,2,3], arr2 = [6,5]\nOutput: 0\nExplanation: The list = [1 AND 6, 1 AND 5, 2 AND 6, 2 AND 5, 3 AND 6, 3 AND 5] = [0,1,2,0,2,1].\nThe XOR sum = 0 XOR 1 XOR 2 XOR 0 XOR 2 XOR 1 = 0.\n```"
+            },
+            {
+                "content": "```\nInput: arr1 = [12], arr2 = [4]\nOutput: 4\nExplanation: The list = [12 AND 4] = [4]. The XOR sum = 4.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= arr1.length, arr2.length <= 10^5`\n- `0 <= arr1[i], arr2[j] <= 10^9`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "get_xor_sum",
+    "helpers_run_signature": "(solution_class: type, arr1: list[int], arr2: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.get_xor_sum(arr1, arr2)",
+    "helpers_assert_name": "get_xor_sum",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_get_xor_sum, run_get_xor_sum\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindXorSumOfAllPairsBitwiseAnd",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "get_xor_sum",
+                "signature": "(self, arr1: list[int], arr2: list[int]) -> int",
+                "body": "        # TODO: Implement get_xor_sum\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_get_xor_sum",
+                "signature": "(self, arr1: list[int], arr2: list[int], expected: int)",
+                "parametrize": "arr1, arr2, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3], [6, 5], 0)",
+                        "([12], [4], 4)",
+                        "([0], [0], 0)",
+                        "([1000000000], [1000000000], 1000000000)",
+                        "([0], [7, 8, 9], 0)",
+                        "([5, 5], [3, 9], 0)",
+                        "([5, 5, 5], [7], 5)",
+                        "([1, 2, 4, 8], [15], 15)",
+                        "([15], [1, 2, 4, 8], 15)",
+                        "([1, 2, 3, 4, 5], [1, 2, 3, 4, 5], 1)",
+                        "([536870912, 1], [536870913], 536870913)",
+                        "([999999999, 123456789], [987654321], 952107168)",
+                        "([3, 8, 7], [12, 2, 6, 8], 0)",
+                        "([599, 399, 624, 696, 702], [219, 430, 438, 265, 951], 44)",
+                        "([507919570, 817384594, 780865867, 344861513, 834320867, 892681698, 881197232], [646078907, 711452865, 221565170], 13650048)",
+                        "([663481837, 846033038, 829665839, 349920877, 378341734, 460595395, 814966193, 413826218, 220652053], [971293232, 443081054, 898628925, 282699156, 127869931, 902227918, 355313805, 588354770, 816524681, 240187768, 383715772], 143131264)"
+                    ]
+                },
+                "body": "        result = run_get_xor_sum(Solution, arr1, arr2)\n        assert_get_xor_sum(result, expected)"
+            },
+            {
+                "name": "test_get_xor_sum_near_limits",
+                "signature": "(self, arr1: list[int], arr2: list[int], expected: int)",
+                "parametrize": "arr1, arr2, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([10**9] * 10**5, [10**9] * 10**5, 0, id='same-max')",
+                        "pytest.param(list(range(10**5)), [10**9], 0, id='range-one')",
+                        "pytest.param([10**9] * 99999, list(range(10**5)), 0, id='odd-range')",
+                        "pytest.param(list(range(1, 10**5)), [10**9] * 99999, 0, id='odd-odd')"
+                    ]
+                },
+                "body": "        result = run_get_xor_sum(Solution, arr1, arr2)\n        assert_get_xor_sum(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_get_xor_sum, assert_get_xor_sum\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narr1 = [1, 2, 3]\narr2 = [6, 5]\nexpected = 0",
+    "playground_run": "result = run_get_xor_sum(Solution, arr1, arr2)\nresult",
+    "playground_assert": "assert_get_xor_sum(result, expected)"
+}

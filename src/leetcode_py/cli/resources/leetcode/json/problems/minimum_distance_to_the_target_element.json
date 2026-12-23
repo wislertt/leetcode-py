@@ -1,0 +1,108 @@
+{
+    "problem_name": "minimum_distance_to_the_target_element",
+    "solution_class_name": "Solution",
+    "problem_number": "1848",
+    "problem_title": "Minimum Distance to the Target Element",
+    "difficulty": "Easy",
+    "topics": "Array",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an integer array `nums` **(0-indexed)** and two integers `target` and `start`, find an index `i` such that `nums[i] == target` and `abs(i - start)` is **minimized**. Note that `abs(x)` is the absolute value of `x`.\n\nReturn `abs(i - start)`.\n\nIt is **guaranteed** that `target` exists in `nums`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [1,2,3,4,5], target = 5, start = 3\nOutput: 1\nExplanation: nums[4] = 5 is the only value equal to target, so the answer is abs(4 - 3) = 1.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1], target = 1, start = 0\nOutput: 0\nExplanation: nums[0] = 1 is the only value equal to target, so the answer is abs(0 - 0) = 0.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,1,1,1,1,1,1,1,1,1], target = 1, start = 0\nOutput: 0\nExplanation: Every value of nums is 1, but nums[0] minimizes abs(i - start), which is abs(0 - 0) = 0.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= nums.length <= 1000`\n- `1 <= nums[i] <= 10^4`\n- `0 <= start < nums.length`\n- `target` is in `nums`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "get_min_distance",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], target: int, start: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.get_min_distance(nums, target, start)",
+    "helpers_assert_name": "get_min_distance",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_get_min_distance, run_get_min_distance\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumDistanceToTheTargetElement",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "get_min_distance",
+                "signature": "(self, nums: list[int], target: int, start: int) -> int",
+                "body": "        # TODO: Implement get_min_distance\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_get_min_distance",
+                "signature": "(self, nums: list[int], target: int, start: int, expected: int)",
+                "parametrize": "nums, target, start, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3, 4, 5], 5, 3, 1)",
+                        "([1], 1, 0, 0)",
+                        "([1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 1, 0, 0)",
+                        "([5, 3, 6], 5, 2, 2)",
+                        "([2, 7], 7, 0, 1)",
+                        "([4, 9, 9, 9, 4], 4, 2, 2)",
+                        "([8, 1, 2, 3], 8, 3, 3)",
+                        "([1, 2, 3, 8], 8, 0, 3)",
+                        "([10000, 1, 10000], 10000, 1, 1)",
+                        "([3, 3, 5, 3, 3], 5, 2, 0)",
+                        "([1, 2, 2, 3, 4, 5, 6], 2, 6, 4)",
+                        "([6, 5, 4, 3, 2, 1], 6, 5, 5)",
+                        "([1, 4, 4, 4, 1, 1, 5, 3, 3, 5, 3, 5], 3, 8, 0)",
+                        "([1, 5, 2, 2, 5, 2, 4], 1, 4, 4)",
+                        "([4, 1, 1, 4, 5, 3, 4, 4, 1, 3, 5], 3, 0, 5)",
+                        "([5, 4, 2, 5, 3, 4, 1, 2, 2, 4], 2, 7, 0)"
+                    ]
+                },
+                "body": "        result = run_get_min_distance(Solution, nums, target, start)\n        assert_get_min_distance(result, expected)"
+            },
+            {
+                "name": "test_get_min_distance_near_limits",
+                "signature": "(self, nums: list[int], target: int, start: int, expected: int)",
+                "parametrize": "nums, target, start, expected",
+                "test_cases": {
+                    "list": [
+                        "([1] * 999 + [2], 2, 0, 999)",
+                        "([2] + [1] * 999, 2, 999, 999)",
+                        "([10000] * 1000, 10000, 500, 0)"
+                    ]
+                },
+                "body": "        result = run_get_min_distance(Solution, nums, target, start)\n        assert_get_min_distance(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_get_min_distance, assert_get_min_distance\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [1, 2, 3, 4, 5]\ntarget = 5\nstart = 3\nexpected = 1",
+    "playground_run": "result = run_get_min_distance(Solution, nums, target, start)\nresult",
+    "playground_assert": "assert_get_min_distance(result, expected)"
+}

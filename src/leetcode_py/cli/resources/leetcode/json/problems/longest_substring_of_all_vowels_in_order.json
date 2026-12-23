@@ -1,0 +1,109 @@
+{
+    "problem_name": "longest_substring_of_all_vowels_in_order",
+    "solution_class_name": "Solution",
+    "problem_number": "1839",
+    "problem_title": "Longest Substring Of All Vowels in Order",
+    "difficulty": "Medium",
+    "topics": "String, Sliding Window",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A string is considered **beautiful** if it satisfies the following conditions:\n\n- Each of the 5 English vowels (`'a'`, `'e'`, `'i'`, `'o'`, `'u'`) must appear **at least once** in it.\n- The letters must be sorted in **alphabetical order** (i.e. all `'a'`s before `'e'`s, all `'e'`s before `'i'`s, etc.).\n\nFor example, strings `\"aeiou\"` and `\"aaaaaaeiiiioou\"` are considered **beautiful**, but `\"uaeio\"`, `\"aeoiu\"`, and `\"aaaeeeooo\"` are **not beautiful**.\n\nGiven a string `word` consisting of English vowels, return *the **length of the longest beautiful substring** of* `word`*. If no such substring exists, return* `0`.\n\nA **substring** is a contiguous sequence of characters in a string.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: word = \"aeiaaioaaaaeiiiiouuuooaauuaeiu\"\nOutput: 13\nExplanation: The longest beautiful substring in word is \"aaaaeiiiiouuu\" of length 13.\n```"
+            },
+            {
+                "content": "```\nInput: word = \"aeeeiiiioooauuuaeiou\"\nOutput: 5\nExplanation: The longest beautiful substring in word is \"aeiou\" of length 5.\n```"
+            },
+            {
+                "content": "```\nInput: word = \"a\"\nOutput: 0\nExplanation: There is no beautiful substring, so return 0.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= word.length <= 5 * 10^5`\n- `word` consists of characters `'a'`, `'e'`, `'i'`, `'o'`, and `'u'`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "longest_beautiful_substring",
+    "helpers_run_signature": "(solution_class: type, word: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.longest_beautiful_substring(word)",
+    "helpers_assert_name": "longest_beautiful_substring",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_longest_beautiful_substring, run_longest_beautiful_substring\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "LongestSubstringOfAllVowelsInOrder",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "longest_beautiful_substring",
+                "signature": "(self, word: str) -> int",
+                "body": "        # TODO: Implement longest_beautiful_substring\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_longest_beautiful_substring",
+                "signature": "(self, word: str, expected: int)",
+                "parametrize": "word, expected",
+                "test_cases": {
+                    "list": [
+                        "('aeiaaioaaaaeiiiiouuuooaauuaeiu', 13)",
+                        "('aeeeiiiioooauuuaeiou', 5)",
+                        "('a', 0)",
+                        "('aeiou', 5)",
+                        "('uoiea', 0)",
+                        "('aaaeeeooo', 0)",
+                        "('uaeio', 0)",
+                        "('aeoiu', 0)",
+                        "('aaaaaaeiiiioou', 14)",
+                        "('aeiouaeiou', 5)",
+                        "('aeiouaaeeiioouu', 10)",
+                        "('aeioaeiou', 5)",
+                        "('aeiouuuaeio', 7)",
+                        "('eiouaeiouae', 5)",
+                        "('aaeiaeiouu', 6)"
+                    ]
+                },
+                "body": "        result = run_longest_beautiful_substring(Solution, word)\n        assert_longest_beautiful_substring(result, expected)"
+            },
+            {
+                "name": "test_longest_beautiful_substring_near_limits",
+                "signature": "(self, word: str, expected: int)",
+                "parametrize": "word, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 500000, 0, id='all-a')",
+                        "pytest.param('a' * 499996 + 'eiou', 500000, id='one-full-run')",
+                        "pytest.param('aeiou' * 100000, 5, id='many-short-runs')",
+                        "pytest.param('a' * 100000 + 'e' * 100000 + 'i' * 100000 + 'o' * 100000 + 'u' * 100000, 500000, id='equal-blocks')",
+                        "pytest.param('u' * 250000 + 'a' * 249996 + 'eiou', 250000, id='run-at-end')"
+                    ]
+                },
+                "body": "        result = run_longest_beautiful_substring(Solution, word)\n        assert_longest_beautiful_substring(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_longest_beautiful_substring, assert_longest_beautiful_substring\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nword = 'aeiaaioaaaaeiiiiouuuooaauuaeiu'\nexpected = 13",
+    "playground_run": "result = run_longest_beautiful_substring(Solution, word)\nresult",
+    "playground_assert": "assert_longest_beautiful_substring(result, expected)"
+}

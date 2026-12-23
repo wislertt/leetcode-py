@@ -1,0 +1,109 @@
+{
+    "problem_name": "longest_word_with_all_prefixes",
+    "solution_class_name": "Solution",
+    "problem_number": "1858",
+    "problem_title": "Longest Word With All Prefixes",
+    "difficulty": "Medium",
+    "topics": "Array, String, Depth-First Search, Trie",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an array of strings `words`, find the **longest** string in `words` such that **every prefix** of it is also in `words`.\n\n- For example, let `words = [\"a\", \"app\", \"ap\"]`. The string `\"app\"` has prefixes `\"ap\"` and `\"a\"`, all of which are in `words`.\n\nReturn *the string described above. If there is more than one string with the same length, return the **lexicographically smallest** one, and if no string exists, return* `\"\"`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: words = [\"k\",\"ki\",\"kir\",\"kira\",\"kiran\"]\nOutput: \"kiran\"\nExplanation: \"kiran\" has prefixes \"kira\", \"kir\", \"ki\", and \"k\", and all of them appear in words.\n```"
+            },
+            {
+                "content": "```\nInput: words = [\"a\",\"banana\",\"app\",\"appl\",\"ap\",\"apply\",\"apple\"]\nOutput: \"apple\"\nExplanation: Both \"apple\" and \"apply\" have all their prefixes in words.\nHowever, \"apple\" is lexicographically smaller, so we return that.\n```"
+            },
+            {
+                "content": "```\nInput: words = [\"abc\",\"bc\",\"ab\",\"qwe\"]\nOutput: \"\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= words.length <= 10^5`\n- `1 <= words[i].length <= 10^5`\n- `1 <= sum(words[i].length) <= 10^5`\n- `words[i]` consists only of lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "longest_word",
+    "helpers_run_signature": "(solution_class: type, words: list[str])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.longest_word(words)",
+    "helpers_assert_name": "longest_word",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_longest_word, run_longest_word\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "LongestWordWithAllPrefixes",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "longest_word",
+                "signature": "(self, words: list[str]) -> str",
+                "body": "        # TODO: Implement longest_word\n        return \"\""
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_longest_word",
+                "signature": "(self, words: list[str], expected: str)",
+                "parametrize": "words, expected",
+                "test_cases": {
+                    "list": [
+                        "(['k', 'ki', 'kir', 'kira', 'kiran'], 'kiran')",
+                        "(['a', 'banana', 'app', 'appl', 'ap', 'apply', 'apple'], 'apple')",
+                        "(['abc', 'bc', 'ab', 'qwe'], '')",
+                        "(['a'], 'a')",
+                        "(['ab'], '')",
+                        "(['z', 'y', 'x'], 'x')",
+                        "(['b', 'a', 'b', 'a'], 'a')",
+                        "(['abc', 'ab', 'a'], 'abc')",
+                        "(['a', 'ab', 'abc', 'b', 'bc', 'bcd', 'bcde', 'bcdef'], 'bcdef')",
+                        "(['a', 'ab', 'abcd', 'abcde'], 'ab')",
+                        "(['m', 'mo', 'moc', 'moch', 'mocha', 'l', 'la', 'lat', 'latt', 'latte'], 'latte')",
+                        "(['t', 'ti', 'tig', 'tige', 'tiger', 'tigers', 'te', 'tea'], 'tigers')",
+                        "(['baa', 'bab', 'b', 'bb', 'aba', 'baa', 'bb', 'bab'], 'bb')",
+                        "(['a', 'aaba', 'baa', 'bbaaa', 'baba', 'abab', 'aabbb', 'ab', 'aa', 'bbab', 'bb', 'a', 'bbbb', 'aabbb', 'aaa'], 'aaa')",
+                        "(['baa', 'abac', 'b', 'bba', 'cbbc', 'cc', 'aba', 'c', 'c', 'b', 'cccc', 'bb', 'aab', 'cb', 'a', 'bbcb', 'ccba', 'baa', 'ac', 'cc', 'b', 'bcaa', 'aaa', 'ba', 'a', 'caa', 'c', 'ca', 'bb', 'a'], 'baa')"
+                    ]
+                },
+                "body": "        result = run_longest_word(Solution, words)\n        assert_longest_word(result, expected)"
+            },
+            {
+                "name": "test_longest_word_near_limits",
+                "test_decorator": "",
+                "signature": "(self, words: list[str], expected: str)",
+                "parametrize": "words, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(['a' * i for i in range(1, 447)], 'a' * 446, id=\"single-chain\")",
+                        "pytest.param(['a' * i for i in range(446, 0, -1)], 'a' * 446, id=\"reversed-chain\")",
+                        "pytest.param([c * i for c in 'ba' for i in range(1, 316)], 'a' * 315, id=\"tied-chains\")",
+                        "pytest.param(['z' * 100000], '', id=\"one-long-word\")",
+                        "pytest.param(['b'] * 50000 + ['a'] * 50000, 'a', id=\"many-duplicates\")"
+                    ]
+                },
+                "body": "        result = run_longest_word(Solution, words)\n        assert_longest_word(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_longest_word, assert_longest_word\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nwords = ['k', 'ki', 'kir', 'kira', 'kiran']\nexpected = 'kiran'",
+    "playground_run": "result = run_longest_word(Solution, words)\nresult",
+    "playground_assert": "assert_longest_word(result, expected)"
+}

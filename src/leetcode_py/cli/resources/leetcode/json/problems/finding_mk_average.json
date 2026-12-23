@@ -1,0 +1,105 @@
+{
+    "problem_name": "finding_mk_average",
+    "solution_class_name": "MKAverage",
+    "problem_number": "1825",
+    "problem_title": "Finding MK Average",
+    "difficulty": "Hard",
+    "topics": "Design, Queue, Heap (Priority Queue), Data Stream, Ordered Set, Treap",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given two integers, `m` and `k`, and a stream of integers. You are tasked to implement a data structure that calculates the **MKAverage** for the stream.\n\nThe **MKAverage** can be calculated using these steps:\n\n1. If the number of the elements in the stream is less than `m` you should consider the **MKAverage** to be `-1`. Otherwise, copy the last `m` elements of the stream to a separate container.\n2. Remove the smallest `k` elements and the largest `k` elements from the container.\n3. Calculate the average value for the rest of the elements **rounded down to the nearest integer**.\n\nImplement the `MKAverage` class:\n\n- `MKAverage(int m, int k)` Initializes the **MKAverage** object with an empty stream and the two integers `m` and `k`.\n- `void addElement(int num)` Inserts a new element `num` into the stream.\n- `int calculateMKAverage()` Calculates and returns the **MKAverage** for the current stream **rounded down to the nearest integer**.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput\n[\"MKAverage\", \"addElement\", \"addElement\", \"calculateMKAverage\", \"addElement\", \"calculateMKAverage\", \"addElement\", \"addElement\", \"addElement\", \"calculateMKAverage\"]\n[[3, 1], [3], [1], [], [10], [], [5], [5], [5], []]\nOutput\n[null, null, null, -1, null, 3, null, null, null, 5]\nExplanation:\nMKAverage obj = new MKAverage(3, 1);\nobj.addElement(3);        // current elements are [3]\nobj.addElement(1);        // current elements are [3,1]\nobj.calculateMKAverage(); // return -1, because m = 3 and only 2 elements exist.\nobj.addElement(10);       // current elements are [3,1,10]\nobj.calculateMKAverage(); // The last 3 elements are [3,1,10].\n                          // After removing smallest and largest 1 element the container will be [3].\n                          // The average of [3] equals 3/1 = 3, return 3\nobj.addElement(5);        // current elements are [3,1,10,5]\nobj.addElement(5);        // current elements are [3,1,10,5,5]\nobj.addElement(5);        // current elements are [3,1,10,5,5,5]\nobj.calculateMKAverage(); // The last 3 elements are [5,5,5].\n                          // After removing smallest and largest 1 element the container will be [5].\n                          // The average of [5] equals 5/1 = 5, return 5\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `3 <= m <= 10^5`\n- `1 < k*2 < m`\n- `1 <= num <= 10^5`\n- At most `10^5` calls will be made to `addElement` and `calculateMKAverage`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "mk_average",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[int]])",
+    "helpers_run_body": "    obj = None\n    results: list[int | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'MKAverage':\n            obj = solution_class(*args)\n            results.append(None)\n        elif op == 'addElement' and obj is not None:\n            obj.add_element(*args)\n            results.append(None)\n        elif op == 'calculateMKAverage' and obj is not None:\n            results.append(obj.calculate_mk_average())\n    return results, obj",
+    "helpers_assert_name": "mk_average",
+    "helpers_assert_signature": "(result: list[int | None], expected: list[int | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_mk_average, run_mk_average\nfrom .solution import MKAverage",
+    "test_content": "",
+    "test_class_name": "FindingMKAverage",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, m: int, k: int) -> None",
+                "body": "        # TODO: Initialize\n        pass"
+            },
+            {
+                "name": "add_element",
+                "signature": "(self, num: int) -> None",
+                "body": "        # TODO: Implement add_element\n        pass"
+            },
+            {
+                "name": "calculate_mk_average",
+                "signature": "(self) -> int",
+                "body": "        # TODO: Implement calculate_mk_average\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_mk_average",
+                "signature": "(self, operations: list[str], inputs: list[list[int]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['MKAverage', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage', 'addElement', 'addElement', 'addElement', 'calculateMKAverage'], [[3, 1], [3], [1], [], [10], [], [5], [5], [5], []], [None, None, None, -1, None, 3, None, None, None, 5])",
+                        "(['MKAverage', 'calculateMKAverage'], [[3, 1], []], [None, -1])",
+                        "(['MKAverage', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage'], [[3, 1], [7], [], [7], [], [7], []], [None, None, -1, None, -1, None, 7])",
+                        "(['MKAverage', 'addElement', 'addElement', 'addElement', 'calculateMKAverage'], [[3, 1], [1], [100000], [50000], []], [None, None, None, None, 50000])",
+                        "(['MKAverage', 'addElement', 'addElement', 'addElement', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage'], [[5, 2], [1], [2], [3], [4], [5], [], [6], [], [7], []], [None, None, None, None, None, None, 3, None, 4, None, 5])",
+                        "(['MKAverage', 'addElement', 'addElement', 'addElement', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage'], [[5, 2], [9], [8], [7], [6], [5], [], [4], [], [3], []], [None, None, None, None, None, None, 7, None, 6, None, 5])",
+                        "(['MKAverage', 'addElement', 'addElement', 'addElement', 'addElement', 'addElement', 'addElement', 'calculateMKAverage'], [[6, 1], [1], [2], [3], [4], [5], [7], []], [None, None, None, None, None, None, None, 3])",
+                        "(['MKAverage', 'addElement', 'addElement', 'addElement', 'addElement', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage'], [[6, 2], [4], [4], [4], [4], [4], [4], [], [1], [], [1], [], [1], [], [1], []], [None, None, None, None, None, None, None, 4, None, 4, None, 4, None, 2, None, 1])",
+                        "(['MKAverage', 'addElement', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage'], [[3, 1], [100000], [100000], [100000], [], [1], [], [1], [], [1], []], [None, None, None, None, 100000, None, 100000, None, 1, None, 1])",
+                        "(['MKAverage', 'addElement', 'addElement', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage'], [[4, 1], [2], [2], [8], [8], [], [2], [], [8], []], [None, None, None, None, None, 5, None, 5, None, 8])",
+                        "(['MKAverage', 'addElement', 'addElement', 'addElement', 'addElement', 'addElement', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage'], [[7, 3], [10], [70], [30], [60], [20], [50], [40], [], [80], []], [None, None, None, None, None, None, None, None, 40, None, 50])",
+                        "(['MKAverage', 'addElement', 'calculateMKAverage', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage', 'addElement', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage'], [[4, 1], [5], [], [1], [3], [], [2], [], [2], [2], [5], [], [5], []], [None, None, -1, None, None, -1, None, 2, None, None, None, 2, None, 3])",
+                        "(['MKAverage', 'calculateMKAverage', 'calculateMKAverage', 'calculateMKAverage', 'calculateMKAverage', 'addElement', 'addElement', 'addElement', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'addElement', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'addElement', 'calculateMKAverage'], [[8, 3], [], [], [], [], [4], [19], [7], [15], [7], [], [18], [11], [], [6], [20], [6], [3], [], [2], [19], []], [None, -1, -1, -1, -1, None, None, None, None, None, -1, None, None, -1, None, None, None, None, 9, None, None, 8])",
+                        "(['MKAverage', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage', 'calculateMKAverage', 'calculateMKAverage', 'calculateMKAverage', 'calculateMKAverage', 'addElement', 'addElement', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'addElement', 'calculateMKAverage', 'calculateMKAverage', 'addElement', 'addElement', 'calculateMKAverage', 'calculateMKAverage', 'addElement', 'addElement', 'calculateMKAverage'], [[10, 2], [99256], [], [71407], [], [63256], [], [], [], [], [], [81463], [86477], [55022], [7646], [], [11762], [26209], [], [], [42942], [21946], [], [], [80782], [14533], []], [None, None, -1, None, -1, None, -1, -1, -1, -1, -1, None, None, None, None, -1, None, None, -1, -1, None, None, 46797, 46797, None, None, 40239])",
+                        "(['MKAverage', 'addElement', 'calculateMKAverage', 'calculateMKAverage', 'calculateMKAverage', 'calculateMKAverage', 'addElement', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'addElement', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage', 'addElement', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'addElement', 'addElement', 'addElement', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'addElement', 'addElement', 'calculateMKAverage', 'calculateMKAverage', 'addElement', 'addElement', 'calculateMKAverage'], [[15, 4], [48], [], [], [], [], [34], [16], [12], [], [24], [36], [18], [26], [], [47], [16], [], [36], [20], [], [36], [], [50], [41], [21], [], [10], [21], [4], [15], [13], [30], [], [45], [34], [24], [], [], [29], [40], []], [None, None, -1, -1, -1, -1, None, None, None, -1, None, None, None, None, -1, None, None, -1, None, None, -1, None, -1, None, None, None, 28, None, None, None, None, None, None, 24, None, None, None, 26, 26, None, None, 27])"
+                    ]
+                },
+                "body": "        result, _ = run_mk_average(MKAverage, operations, inputs)\n        assert_mk_average(result, expected)"
+            },
+            {
+                "name": "test_mk_average_near_limits",
+                "test_decorator": "",
+                "signature": "(self, operations: list[str], inputs: list[list[int]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['MKAverage'] + ['addElement'] * 99999 + ['calculateMKAverage'], [[100000, 1]] + [[100000]] * 99999 + [[]], [None] * 100000 + [-1])",
+                        "(['MKAverage'] + ['addElement'] * 50000 + ['calculateMKAverage'], [[50000, 24999]] + [[1], [100000]] * 25000 + [[]], [None] * 50001 + [50000])",
+                        "(['MKAverage'] + ['addElement', 'calculateMKAverage'] * 50000, [[3, 1]] + [[100000], []] * 50000, [None] + [None, -1] * 2 + [None, 100000] * 49998)"
+                    ]
+                },
+                "body": "        result, _ = run_mk_average(MKAverage, operations, inputs)\n        assert_mk_average(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_mk_average, assert_mk_average\nfrom solution import MKAverage",
+    "playground_setup": "# Example test case\noperations = ['MKAverage', 'addElement', 'addElement', 'calculateMKAverage', 'addElement', 'calculateMKAverage', 'addElement', 'addElement', 'addElement', 'calculateMKAverage']\ninputs = [[3, 1], [3], [1], [], [10], [], [5], [5], [5], []]\nexpected = [None, None, None, -1, None, 3, None, None, None, 5]",
+    "playground_run": "result, obj = run_mk_average(MKAverage, operations, inputs)\nprint(result)\nobj",
+    "playground_assert": "assert_mk_average(result, expected)"
+}

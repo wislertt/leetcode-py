@@ -1,0 +1,108 @@
+{
+    "problem_name": "maximum_distance_between_a_pair_of_values",
+    "solution_class_name": "Solution",
+    "problem_number": "1855",
+    "problem_title": "Maximum Distance Between a Pair of Values",
+    "difficulty": "Medium",
+    "topics": "Array, Two Pointers, Binary Search",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given two **non-increasing 0-indexed** integer arrays `nums1` and `nums2`.\n\nA pair of indices `(i, j)`, where `0 <= i < nums1.length` and `0 <= j < nums2.length`, is **valid** if both `i <= j` and `nums1[i] <= nums2[j]`. The **distance** of the pair is `j - i`.\n\nReturn *the **maximum distance** of any **valid** pair* `(i, j)`. *If there are no valid pairs, return* `0`.\n\nAn array `arr` is **non-increasing** if `arr[i-1] >= arr[i]` for every `1 <= i < arr.length`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums1 = [55,30,5,4,2], nums2 = [100,20,10,10,5]\nOutput: 2\nExplanation: The valid pairs are (0,0), (2,2), (2,3), (2,4), (3,3), (3,4), and (4,4).\nThe maximum distance is 2 with pair (2,4).\n```"
+            },
+            {
+                "content": "```\nInput: nums1 = [2,2,2], nums2 = [10,10,1]\nOutput: 1\nExplanation: The valid pairs are (0,0), (0,1), and (1,1).\nThe maximum distance is 1 with pair (0,1).\n```"
+            },
+            {
+                "content": "```\nInput: nums1 = [30,29,19,5], nums2 = [25,25,25,25,25]\nOutput: 2\nExplanation: The valid pairs are (2,2), (2,3), (2,4), (3,3), and (3,4).\nThe maximum distance is 2 with pair (2,4).\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= nums1.length, nums2.length <= 10^5`\n- `1 <= nums1[i], nums2[j] <= 10^5`\n- Both `nums1` and `nums2` are **non-increasing**.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_distance",
+    "helpers_run_signature": "(solution_class: type, nums1: list[int], nums2: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_distance(nums1, nums2)",
+    "helpers_assert_name": "max_distance",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_distance, run_max_distance\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumDistanceBetweenAPairOfValues",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_distance",
+                "signature": "(self, nums1: list[int], nums2: list[int]) -> int",
+                "body": "        # TODO: Implement max_distance\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_distance",
+                "signature": "(self, nums1: list[int], nums2: list[int], expected: int)",
+                "parametrize": "nums1, nums2, expected",
+                "test_cases": {
+                    "list": [
+                        "([55, 30, 5, 4, 2], [100, 20, 10, 10, 5], 2)",
+                        "([2, 2, 2], [10, 10, 1], 1)",
+                        "([30, 29, 19, 5], [25, 25, 25, 25, 25], 2)",
+                        "([1], [1], 0)",
+                        "([2], [1], 0)",
+                        "([1], [100000], 0)",
+                        "([5, 4], [3, 2], 0)",
+                        "([1], [5, 4, 3, 2, 1], 4)",
+                        "([9, 8, 7, 1], [6], 0)",
+                        "([100000, 100000], [100000, 100000, 100000], 2)",
+                        "([20, 18, 15, 13, 2], [23, 19, 19, 14, 14, 13, 10, 4], 3)",
+                        "([20, 17, 15, 11, 7, 7, 4], [24, 20, 19, 15, 14, 13, 5, 2], 2)",
+                        "([19, 19, 18, 17, 17, 12, 6, 1], [25, 18, 16, 15, 4], 0)",
+                        "([18, 9, 5, 5, 4, 3, 1, 1], [23, 5, 4, 1], 0)",
+                        "([20, 18, 13, 12, 7, 7, 3], [20, 18, 16, 12, 10, 8, 5, 1], 1)"
+                    ]
+                },
+                "body": "        result = run_max_distance(Solution, nums1, nums2)\n        assert_max_distance(result, expected)"
+            },
+            {
+                "name": "test_max_distance_near_limits",
+                "signature": "(self, nums1: list[int], nums2: list[int], expected: int)",
+                "parametrize": "nums1, nums2, expected",
+                "test_cases": {
+                    "list": [
+                        "([1] * 100000, [100000] * 100000, 99999)",
+                        "([100000] * 100000, [1] * 100000, 0)",
+                        "(list(range(100000, 0, -1)), list(range(100000, 0, -1)), 0)",
+                        "([1], [1] * 100000, 99999)"
+                    ]
+                },
+                "body": "        result = run_max_distance(Solution, nums1, nums2)\n        assert_max_distance(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_distance, assert_max_distance\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums1 = [55, 30, 5, 4, 2]\nnums2 = [100, 20, 10, 10, 5]\nexpected = 2",
+    "playground_run": "result = run_max_distance(Solution, nums1, nums2)\nresult",
+    "playground_assert": "assert_max_distance(result, expected)"
+}

@@ -1,0 +1,111 @@
+{
+    "problem_name": "maximum_building_height",
+    "solution_class_name": "Solution",
+    "problem_number": "1840",
+    "problem_title": "Maximum Building Height",
+    "difficulty": "Hard",
+    "topics": "Array, Math, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You want to build `n` new buildings in a city. The new buildings will be built in a line and are labeled from `1` to `n`.\n\nHowever, there are city restrictions on the heights of the new buildings:\n\n- The height of each building must be a non-negative integer.\n- The height of the first building **must** be `0`.\n- The height difference between any two adjacent buildings **cannot exceed** `1`.\n\nAdditionally, there are city restrictions on the maximum height of specific buildings. These restrictions are given as a 2D integer array `restrictions` where <code>restrictions[i] = [id<sub>i</sub>, maxHeight<sub>i</sub>]</code> indicates that building <code>id<sub>i</sub></code> must have a height **less than or equal to** <code>maxHeight<sub>i</sub></code>.\n\nIt is guaranteed that each building will appear **at most once** in `restrictions`, and building `1` will **not** be in `restrictions`.\n\nReturn *the **maximum possible height** of the **tallest** building*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/04/08/ic236-q4-ex1-1.png)\n\n```\nInput: n = 5, restrictions = [[2,1],[4,1]]\nOutput: 2\nExplanation: The green area in the image indicates the maximum allowed height for each building.\nWe can build the buildings with heights [0,1,2,1,2], and the tallest building has a height of 2.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/04/08/ic236-q4-ex2.png)\n\n```\nInput: n = 6, restrictions = []\nOutput: 5\nExplanation: The green area in the image indicates the maximum allowed height for each building.\nWe can build the buildings with heights [0,1,2,3,4,5], and the tallest building has a height of 5.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2021/04/08/ic236-q4-ex3.png)\n\n```\nInput: n = 10, restrictions = [[5,3],[2,5],[7,4],[10,3]]\nOutput: 5\nExplanation: The green area in the image indicates the maximum allowed height for each building.\nWe can build the buildings with heights [0,1,2,3,3,4,4,5,4,3], and the tallest building has a height of 5.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>2 <= n <= 10<sup>9</sup></code>\n- <code>0 <= restrictions.length <= min(n - 1, 10<sup>5</sup>)</code>\n- <code>2 <= id<sub>i</sub> <= n</code>\n- <code>id<sub>i</sub></code> is **unique**.\n- <code>0 <= maxHeight<sub>i</sub> <= 10<sup>9</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_building",
+    "helpers_run_signature": "(solution_class: type, n: int, restrictions: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_building(n, restrictions)",
+    "helpers_assert_name": "max_building",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_building, run_max_building\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumBuildingHeight",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_building",
+                "signature": "(self, n: int, restrictions: list[list[int]]) -> int",
+                "body": "        # TODO: Implement max_building\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_building",
+                "signature": "(self, n: int, restrictions: list[list[int]], expected: int)",
+                "parametrize": "n, restrictions, expected",
+                "body": "        result = run_max_building(Solution, n, restrictions)\n        assert_max_building(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "(5, [[2, 1], [4, 1]], 2)",
+                        "(6, [], 5)",
+                        "(10, [[5, 3], [2, 5], [7, 4], [10, 3]], 5)",
+                        "(2, [], 1)",
+                        "(2, [[2, 0]], 0)",
+                        "(2, [[2, 1000000000]], 1)",
+                        "(3, [[3, 0]], 1)",
+                        "(4, [[4, 0]], 1)",
+                        "(10, [[10, 0]], 4)",
+                        "(10, [[9, 0], [2, 0], [5, 9]], 3)",
+                        "(10, [[2, 9], [3, 8], [4, 7]], 9)",
+                        "(10, [[8, 1], [3, 7], [6, 6]], 4)",
+                        "(20, [[20, 19], [10, 2]], 12)",
+                        "(8, [[5, 8], [3, 3], [4, 8], [6, 4]], 6)",
+                        "(15, [[5, 1], [12, 8], [15, 0], [6, 1], [8, 4], [13, 3], [7, 5]], 5)",
+                        "(25, [[11, 2], [9, 1], [5, 5], [25, 5], [20, 2], [2, 5], [10, 6], [4, 6], [24, 3], [3, 0], [17, 3], [12, 4]], 5)"
+                    ]
+                }
+            },
+            {
+                "name": "test_max_building_near_limits",
+                "test_decorator": "",
+                "signature": "(self, n: int, restrictions: list[list[int]], expected: int)",
+                "parametrize": "n, restrictions, expected",
+                "body": "        result = run_max_building(Solution, n, restrictions)\n        assert_max_building(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "(1000000000, [], 999999999)",
+                        "(1000000000, [[1000000000, 1000000000]], 999999999)",
+                        "(1000000000, [[1000000000, 0]], 499999999)",
+                        "(100001, [[i, 0] for i in range(2, 100002)], 0)",
+                        "(1000000000, [[i, 1000000000] for i in range(100001, 1, -1)], 999999999)",
+                        "(1000000000, [[i * 10000, i % 2 * 5000] for i in range(1, 100001)], 7500)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_building, assert_max_building\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 5\nrestrictions = [[2, 1], [4, 1]]\nexpected = 2",
+    "playground_run": "result = run_max_building(Solution, n, restrictions)\nresult",
+    "playground_assert": "assert_max_building(result, expected)"
+}

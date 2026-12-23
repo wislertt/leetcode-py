@@ -274,6 +274,14 @@ UNSCRAPABLE_HANDLED = [
     (1788, "maximize-the-beauty-of-the-garden"),
     (1794, "count-pairs-of-equal-substrings-with-minimum-difference"),
     (1804, "implement-trie-ii-prefix-tree"),
+    (1810, "minimum-path-cost-in-a-hidden-grid"),
+    (1820, "maximum-number-of-accepted-invitations"),
+    (1826, "faulty-sensor"),
+    (1842, "next-palindrome-using-same-digits"),
+    (1852, "distinct-numbers-in-each-subarray"),
+    (1858, "longest-word-with-all-prefixes"),
+    (1874, "minimize-product-sum-of-two-arrays"),
+    (1885, "count-pairs-in-two-arrays"),
 ]
 
 # Todo queue in discovery order. Move a tuple into UNSCRAPABLE_HANDLED once the
@@ -442,6 +450,16 @@ NON_PYTHON_PROBLEMS = [
     (1783, "grand-slam-titles"),
     (1789, "primary-department-for-each-employee"),
     (1795, "rearrange-products-table"),
+    (1809, "ad-free-sessions"),
+    (1811, "find-interview-candidates"),
+    (1821, "find-customers-with-positive-revenue-this-year"),
+    (1831, "maximum-transaction-each-day"),
+    (1841, "league-statistics"),
+    (1843, "suspicious-bank-accounts"),
+    (1853, "convert-date-format"),
+    (1867, "orders-with-maximum-quantity-above-average"),
+    (1873, "calculate-special-bonus"),
+    (1875, "group-employees-of-the-same-salary"),
 ]
 
 

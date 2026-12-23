@@ -1,0 +1,112 @@
+{
+    "problem_name": "minimum_path_cost_in_a_hidden_grid",
+    "solution_class_name": "Solution",
+    "problem_number": "1810",
+    "problem_title": "Minimum Path Cost in a Hidden Grid",
+    "difficulty": "Medium",
+    "topics": "Array, Depth-First Search, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Interactive, Shortest Path",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "This is an **interactive problem**.\n\nThere is a robot in a hidden grid, and you are trying to get it from its starting cell to the target cell in this grid. The grid is of size `m x n`, and each cell in the grid is either empty or blocked. It is **guaranteed** that the starting cell and the target cell are different, and neither of them is blocked.\n\nEach cell has a **cost** that you need to pay each time you **move** to the cell. The starting cell's cost is **not** applied before the robot moves.\n\nYou want to find the minimum total cost to move the robot to the target cell. However, you **do not know** the grid's dimensions, the starting cell, nor the target cell. You are only allowed to ask queries to the `GridMaster` object.\n\nThe `GridMaster` class has the following functions:\n\n- `bool can_move(direction)` returns `True` if the robot can move in that direction. Otherwise, it returns `False`.\n- `int move(direction)` moves the robot in that direction and returns the cost of moving to that cell. If this move would move the robot to a blocked cell or off the grid, the move will be **ignored**, the robot will remain in the same position, and the function will return `-1`.\n- `bool is_target()` returns `True` if the robot is currently on the target cell. Otherwise, it returns `False`.\n\nNote that `direction` in the above functions should be a character from `{'U', 'D', 'L', 'R'}`, representing the directions up, down, left, and right, respectively.\n\nReturn *the **minimum total cost** to get the robot from its initial starting cell to the target cell. If there is no valid path between the cells, return* `-1`.\n\n**Custom testing:**\n\nThe test input is read as a 2D matrix `grid` of size `m x n` and four integers `r1`, `c1`, `r2`, and `c2` where:\n\n- `grid[i][j] == 0` indicates that the cell `(i, j)` is blocked.\n- `grid[i][j] >= 1` indicates that the cell `(i, j)` is empty and `grid[i][j]` is the **cost** to move to that cell.\n- `(r1, c1)` is the starting cell of the robot.\n- `(r2, c2)` is the target cell of the robot.\n\nRemember that you will **not** have this information in your code.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: grid = [[2,3],[1,1]], r1 = 0, c1 = 1, r2 = 1, c2 = 0\nOutput: 2\nExplanation: One possible interaction is described below:\nThe robot is initially standing on cell (0, 1), denoted by the 3.\n- master.can_move('U') returns false.\n- master.can_move('D') returns true.\n- master.can_move('L') returns true.\n- master.can_move('R') returns false.\n- master.move('L') moves the robot to the cell (0, 0) and returns 2.\n- master.is_target() returns false.\n- master.can_move('U') returns false.\n- master.can_move('D') returns true.\n- master.can_move('L') returns false.\n- master.can_move('R') returns true.\n- master.move('D') moves the robot to the cell (1, 0) and returns 1.\n- master.is_target() returns true.\n- master.move('L') doesn't move the robot and returns -1.\n- master.move('R') moves the robot to the cell (1, 1) and returns 1.\nWe now know that the target is the cell (1, 0), and the minimum total cost to reach it is 2.\n```"
+            },
+            {
+                "content": "```\nInput: grid = [[0,3,1],[3,4,2],[1,2,0]], r1 = 2, c1 = 0, r2 = 0, c2 = 2\nOutput: 9\nExplanation: The minimum cost path is (2,0) -> (2,1) -> (1,1) -> (1,2) -> (0,2).\n```"
+            },
+            {
+                "content": "```\nInput: grid = [[1,0],[0,1]], r1 = 0, c1 = 0, r2 = 1, c2 = 1\nOutput: -1\nExplanation: There is no path from the robot to the target cell.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n, m <= 100`\n- `m == grid.length`\n- `n == grid[i].length`\n- `0 <= grid[i][j] <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "from .solution import GridMaster",
+    "helpers_content": "",
+    "helpers_run_name": "find_shortest_path",
+    "helpers_run_signature": "(solution_class: type, grid: list[list[int]], r1: int, c1: int, r2: int, c2: int)",
+    "helpers_run_body": "    master = GridMaster(grid, r1, c1, r2, c2)\n    return solution_class().find_shortest_path(master)",
+    "helpers_assert_name": "find_shortest_path",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "from typing import ClassVar",
+    "solution_contents": "class GridMaster:\n    # Test-harness API: backs the interactive robot queries with the hidden grid\n    STEPS: ClassVar[dict[str, tuple[int, int]]] = {\n        'U': (-1, 0),\n        'D': (1, 0),\n        'L': (0, -1),\n        'R': (0, 1),\n    }\n\n    def __init__(self, grid: list[list[int]], r1: int, c1: int, r2: int, c2: int) -> None:\n        self._grid = grid\n        self._position = (r1, c1)\n        self._target = (r2, c2)\n\n    def can_move(self, direction: str) -> bool:\n        r = self._position[0] + self.STEPS[direction][0]\n        c = self._position[1] + self.STEPS[direction][1]\n        return 0 <= r < len(self._grid) and 0 <= c < len(self._grid[0]) and self._grid[r][c] > 0\n\n    def move(self, direction: str) -> int:\n        if not self.can_move(direction):\n            return -1\n        r = self._position[0] + self.STEPS[direction][0]\n        c = self._position[1] + self.STEPS[direction][1]\n        self._position = (r, c)\n        return self._grid[r][c]\n\n    def is_target(self) -> bool:\n        return self._position == self._target\n\n\n",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_find_shortest_path, run_find_shortest_path\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumPathCostInAHiddenGrid",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "find_shortest_path",
+                "signature": "(self, master: GridMaster) -> int",
+                "body": "        # TODO: Implement find_shortest_path\n        return -1"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_find_shortest_path",
+                "signature": "(self, grid: list[list[int]], r1: int, c1: int, r2: int, c2: int, expected: int)",
+                "parametrize": "grid, r1, c1, r2, c2, expected",
+                "test_cases": {
+                    "list": [
+                        "([[2, 3], [1, 1]], 0, 1, 1, 0, 2)",
+                        "([[0, 3, 1], [3, 4, 2], [1, 2, 0]], 2, 0, 0, 2, 9)",
+                        "([[1, 0], [0, 1]], 0, 0, 1, 1, -1)",
+                        "([[1, 1]], 0, 0, 0, 1, 1)",
+                        "([[5], [7]], 1, 0, 0, 0, 5)",
+                        "([[1, 0, 1]], 0, 0, 0, 2, -1)",
+                        "([[1, 2, 3, 4, 5]], 0, 4, 0, 0, 10)",
+                        "([[1, 100, 1], [1, 100, 1], [1, 1, 1]], 0, 0, 0, 2, 6)",
+                        "([[1, 1, 1], [1, 0, 1], [1, 1, 1]], 0, 0, 2, 2, 4)",
+                        "([[1, 1, 1], [0, 0, 0], [1, 1, 1]], 0, 1, 2, 1, -1)",
+                        "([[100, 100], [100, 100]], 1, 1, 0, 0, 200)",
+                        "([[1, 50, 1, 1], [1, 50, 1, 50], [1, 1, 1, 50]], 0, 0, 0, 3, 7)",
+                        "([[0, 3], [6, 8]], 0, 1, 1, 1, 8)",
+                        "([[8, 7, 8, 3, 1], [0, 9, 4, 1, 9], [0, 8, 0, 0, 6]], 0, 4, 0, 2, 11)",
+                        "([[6, 3], [0, 4], [5, 0]], 2, 0, 0, 0, -1)",
+                        "([[0, 2, 0], [7, 6, 0], [5, 9, 6]], 1, 1, 2, 2, 15)",
+                        "([[3, 1, 8, 9, 7], [9, 1, 1, 0, 6], [6, 4, 0, 0, 0], [6, 4, 0, 6, 8], [3, 4, 5, 9, 7]], 0, 4, 1, 2, 18)",
+                        "([[2, 7, 4, 8], [5, 6, 4, 2], [0, 0, 8, 3]], 1, 0, 0, 0, 2)"
+                    ]
+                },
+                "body": "        result = run_find_shortest_path(Solution, grid, r1, c1, r2, c2)\n        assert_find_shortest_path(result, expected)"
+            },
+            {
+                "name": "test_find_shortest_path_near_limits",
+                "signature": "(self, grid: list[list[int]], r1: int, c1: int, r2: int, c2: int, expected: int)",
+                "parametrize": "grid, r1, c1, r2, c2, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([[1] * 100 for _ in range(100)], 0, 0, 99, 99, 198, id='open-ones')",
+                        "pytest.param([[100] * 100 for _ in range(100)], 99, 99, 0, 0, 19800, id='open-max-cost')",
+                        "pytest.param([[1] * 100 if r % 2 == 0 else [0] * 99 + [1] if r % 4 == 1 else [1] + [0] * 99 for r in range(99)], 0, 0, 98, 0, 5048, id='serpentine')",
+                        "pytest.param([[1] * 100 for _ in range(98)] + [[0] * 100, [1] * 100], 0, 0, 99, 99, -1, id='walled-off')",
+                        "pytest.param([[1] * 100], 0, 0, 0, 99, 99, id='single-row')"
+                    ]
+                },
+                "body": "        result = run_find_shortest_path(Solution, grid, r1, c1, r2, c2)\n        assert_find_shortest_path(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import assert_find_shortest_path, run_find_shortest_path\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ngrid = [[2, 3], [1, 1]]\nr1, c1 = 0, 1\nr2, c2 = 1, 0\nexpected = 2",
+    "playground_run": "result = run_find_shortest_path(Solution, grid, r1, c1, r2, c2)\nresult",
+    "playground_assert": "assert_find_shortest_path(result, expected)"
+}

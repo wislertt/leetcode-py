@@ -1,0 +1,94 @@
+{
+    "problem_name": "minimum_xor_sum_of_two_arrays",
+    "solution_class_name": "Solution",
+    "problem_number": "1879",
+    "problem_title": "Minimum XOR Sum of Two Arrays",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming, Bit Manipulation, Bitmask, Hungarian Algorithm, Bipartite Graph, Successive Shortest Path Algorithm",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given two integer arrays `nums1` and `nums2` of length `n`.\n\nThe **XOR sum** of the two integer arrays is `(nums1[0] XOR nums2[0]) + (nums1[1] XOR nums2[1]) + ... + (nums1[n - 1] XOR nums2[n - 1])` (**0-indexed**).\n\n- For example, the **XOR sum** of `[1,2,3]` and `[3,2,1]` is equal to `(1 XOR 3) + (2 XOR 2) + (3 XOR 1) = 2 + 0 + 2 = 4`.\n\nRearrange the elements of `nums2` such that the resulting **XOR sum** is **minimized**.\n\nReturn *the **XOR sum** after the rearrangement*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums1 = [1,2], nums2 = [2,3]\nOutput: 2\nExplanation: Rearrange nums2 so that it becomes [3,2].\nThe XOR sum is (1 XOR 3) + (2 XOR 2) = 2 + 0 = 2.\n```"
+            },
+            {
+                "content": "```\nInput: nums1 = [1,0,3], nums2 = [5,3,4]\nOutput: 8\nExplanation: Rearrange nums2 so that it becomes [5,4,3].\nThe XOR sum is (1 XOR 5) + (0 XOR 4) + (3 XOR 3) = 4 + 4 + 0 = 8.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == nums1.length`\n- `n == nums2.length`\n- `1 <= n <= 14`\n- <code>0 <= nums1[i], nums2[i] <= 10<sup>7</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_xor_sum",
+    "helpers_run_signature": "(solution_class: type, nums1: list[int], nums2: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_xor_sum(nums1, nums2)",
+    "helpers_assert_name": "minimum_xor_sum",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_xor_sum, run_minimum_xor_sum\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumXORSumOfTwoArrays",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_xor_sum",
+                "signature": "(self, nums1: list[int], nums2: list[int]) -> int",
+                "body": "        # TODO: Implement\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_xor_sum",
+                "signature": "(self, nums1: list[int], nums2: list[int], expected: int)",
+                "parametrize": "nums1, nums2, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2], [2, 3], 2)",
+                        "([1, 0, 3], [5, 3, 4], 8)",
+                        "([0], [0], 0)",
+                        "([0], [10000000], 10000000)",
+                        "([10000000], [10000000], 0)",
+                        "([5, 5, 5], [5, 5, 5], 0)",
+                        "([1, 2, 3], [3, 2, 1], 0)",
+                        "([1, 2, 3, 4], [1, 2, 3, 4], 0)",
+                        "([0, 0, 0, 0], [1, 2, 4, 8], 15)",
+                        "([8, 1], [0, 9], 2)",
+                        "([3, 3, 1], [1, 1, 3], 2)",
+                        "([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0], 0)",
+                        "([10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 140000000)",
+                        "([10, 3, 0], [8, 0, 5], 8)",
+                        "([6, 24, 16, 22, 26], [4, 29, 22, 8, 5], 46)",
+                        "([56, 66, 42, 35, 27, 62], [13, 94, 12, 63, 31, 74], 199)",
+                        "([6585013, 8302943, 9557527, 5531832, 4086729, 7346272, 1507905, 6987061], [6507756, 2585545, 8366836, 6807877, 3025800, 8626459, 4900930, 2950512], 13737531)",
+                        "([53, 458, 238, 766, 880, 550, 560, 659, 369, 302], [563, 866, 56, 774, 756, 431, 479, 269, 808, 353], 1112)",
+                        "([3116478, 6733925, 3819661, 9067649, 2662004, 5270594, 8983200, 9582780, 6111953, 2338424, 5277277, 3912204, 9152455, 40685], [1561413, 1246497, 5589452, 7370137, 3162617, 3419273, 6585602, 7528137, 4230980, 6457911, 2019917, 5819607, 4774229, 7161104], 64383381)"
+                    ]
+                },
+                "body": "        result = run_minimum_xor_sum(Solution, nums1, nums2)\n        assert_minimum_xor_sum(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_xor_sum, assert_minimum_xor_sum\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums1 = [1, 0, 3]\nnums2 = [5, 3, 4]\nexpected = 8",
+    "playground_run": "result = run_minimum_xor_sum(Solution, nums1, nums2)\nresult",
+    "playground_assert": "assert_minimum_xor_sum(result, expected)"
+}

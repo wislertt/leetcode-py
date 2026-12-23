@@ -1,0 +1,110 @@
+{
+    "problem_name": "evaluate_the_bracket_pairs_of_a_string",
+    "solution_class_name": "Solution",
+    "problem_number": "1807",
+    "problem_title": "Evaluate the Bracket Pairs of a String",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a string `s` that contains some bracket pairs, with each pair containing a **non-empty** key.\n\n- For example, in the string `\"(name)is(age)yearsold\"`, there are **two** bracket pairs that contain the keys `\"name\"` and `\"age\"`.\n\nYou know the values of a wide range of keys. This is represented by a 2D string array `knowledge` where each <code>knowledge[i] = [key<sub>i</sub>, value<sub>i</sub>]</code> indicates that key <code>key<sub>i</sub></code> has a value of <code>value<sub>i</sub></code>.\n\nYou are tasked to evaluate **all** of the bracket pairs. When you evaluate a bracket pair that contains some key <code>key<sub>i</sub></code>, you will:\n\n- Replace <code>key<sub>i</sub></code> and the bracket pair with the key's corresponding <code>value<sub>i</sub></code>.\n- If you do not know the value of the key, you will replace <code>key<sub>i</sub></code> and the bracket pair with a question mark `\"?\"` (without the quotation marks).\n\nEach key will appear at most once in your `knowledge`. There will not be any nested brackets in `s`.\n\nReturn *the resulting string after evaluating **all** of the bracket pairs.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"(name)is(age)yearsold\", knowledge = [[\"name\",\"bob\"],[\"age\",\"two\"]]\nOutput: \"bobistwoyearsold\"\nExplanation:\nThe key \"name\" has a value of \"bob\", so replace \"(name)\" with \"bob\".\nThe key \"age\" has a value of \"two\", so replace \"(age)\" with \"two\".\n```"
+            },
+            {
+                "content": "```\nInput: s = \"hi(name)\", knowledge = [[\"a\",\"b\"]]\nOutput: \"hi?\"\nExplanation: As you do not know the value of the key \"name\", replace \"(name)\" with \"?\".\n```"
+            },
+            {
+                "content": "```\nInput: s = \"(a)(a)(a)aaa\", knowledge = [[\"a\",\"yes\"]]\nOutput: \"yesyesyesaaa\"\nExplanation: The same key can appear multiple times.\nThe key \"a\" has a value of \"yes\", so replace all occurrences of \"(a)\" with \"yes\".\nNotice that the \"a\"s not in a bracket pair are not evaluated.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= s.length <= 10<sup>5</sup></code>\n- <code>0 <= knowledge.length <= 10<sup>5</sup></code>\n- `knowledge[i].length == 2`\n- <code>1 <= key<sub>i</sub>.length, value<sub>i</sub>.length <= 10</code>\n- `s` consists of lowercase English letters and round brackets `'('` and `')'`.\n- Every open bracket `'('` in `s` will have a corresponding close bracket `')'`.\n- The key in each bracket pair of `s` will be non-empty.\n- There will not be any nested bracket pairs in `s`.\n- <code>key<sub>i</sub></code> and <code>value<sub>i</sub></code> consist of lowercase English letters.\n- Each <code>key<sub>i</sub></code> in `knowledge` is unique.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "evaluate",
+    "helpers_run_signature": "(solution_class: type, s: str, knowledge: list[list[str]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.evaluate(s, knowledge)",
+    "helpers_assert_name": "evaluate",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_evaluate, run_evaluate\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "EvaluateTheBracketPairsOfAString",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "evaluate",
+                "signature": "(self, s: str, knowledge: list[list[str]]) -> str",
+                "body": "        # TODO: Implement evaluate\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_evaluate",
+                "signature": "(self, s: str, knowledge: list[list[str]], expected: str)",
+                "parametrize": "s, knowledge, expected",
+                "test_cases": {
+                    "list": [
+                        "('(name)is(age)yearsold', [['name', 'bob'], ['age', 'two']], 'bobistwoyearsold')",
+                        "('hi(name)', [['a', 'b']], 'hi?')",
+                        "('(a)(a)(a)aaa', [['a', 'yes']], 'yesyesyesaaa')",
+                        "('a', [], 'a')",
+                        "('(a)', [], '?')",
+                        "('(a)', [['a', 'b']], 'b')",
+                        "('abcdef', [['abc', 'x']], 'abcdef')",
+                        "('(x)(y)(z)', [['y', 'middle']], '?middle?')",
+                        "('(ab)(a)(b)', [['a', 'one'], ['b', 'two'], ['ab', 'three']], 'threeonetwo')",
+                        "('start(key)', [['key', 'end']], 'startend')",
+                        "('(abcdefghij)', [['abcdefghij', 'jihgfedcba']], 'jihgfedcba')",
+                        "('(a)b(b)a', [['a', 'b'], ['b', 'a']], 'bbaa')",
+                        "('(longerkeythanten)x', [['a', 'b']], '?x')",
+                        "('y(e)yxy(e)(b)', [['a', 'stu']], 'y?yxy??')",
+                        "('y(e)(b)x(a)(a)(b)', [['cd', 'qr'], ['a', 'stu']], 'y??xstustu?')",
+                        "('(a)(cd)(e)', [['a', 'qr'], ['e', 'p'], ['b', 'p']], 'qr?p')",
+                        "('(e)(e)(a)(a)(cd)', [['cd', 'stu']], '????stu')"
+                    ]
+                },
+                "body": "        result = run_evaluate(Solution, s, knowledge)\n        assert_evaluate(result, expected)"
+            },
+            {
+                "name": "test_evaluate_near_limits",
+                "signature": "(self, s: str, knowledge: list[list[str]], expected: str)",
+                "parametrize": "s, knowledge, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 100000, [], 'a' * 100000, id='plain-text')",
+                        "pytest.param('(a)' * 33333, [['a', 'abcdefghij']], 'abcdefghij' * 33333, id='many-pairs')",
+                        "pytest.param('(' + 'z' * 99998 + ')', [], '?', id='one-long-key')",
+                        "pytest.param('(a)(b)(zz)' * 10000, [[str(i).translate(str.maketrans('0123456789', 'abcdefghij')), 'v'] for i in range(100000)], 'vv?' * 10000, id='max-knowledge')"
+                    ]
+                },
+                "body": "        result = run_evaluate(Solution, s, knowledge)\n        assert_evaluate(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_evaluate, assert_evaluate\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = '(name)is(age)yearsold'\nknowledge = [['name', 'bob'], ['age', 'two']]\nexpected = 'bobistwoyearsold'",
+    "playground_run": "result = run_evaluate(Solution, s, knowledge)\nresult",
+    "playground_assert": "assert_evaluate(result, expected)"
+}

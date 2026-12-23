@@ -1,0 +1,96 @@
+{
+    "problem_name": "check_if_word_equals_summation_of_two_words",
+    "solution_class_name": "Solution",
+    "problem_number": "1880",
+    "problem_title": "Check if Word Equals Summation of Two Words",
+    "difficulty": "Easy",
+    "topics": "String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "The **letter value** of a letter is its position in the alphabet **starting from 0** (i.e. `'a' -> 0`, `'b' -> 1`, `'c' -> 2`, etc.).\n\nThe **numerical value** of some string of lowercase English letters `s` is the **concatenation** of the **letter values** of each letter in `s`, which is then **converted** into an integer.\n\n- For example, if `s = \"acb\"`, we concatenate each letter's letter value, resulting in `\"021\"`. After converting it, we get `21`.\n\nYou are given three strings `firstWord`, `secondWord`, and `targetWord`, each consisting of lowercase English letters `'a'` through `'j'` **inclusive**.\n\nReturn `true` *if the **summation** of the **numerical values** of* `firstWord` *and* `secondWord` *equals the **numerical value** of* `targetWord`*, or* `false` *otherwise.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: firstWord = \"acb\", secondWord = \"cba\", targetWord = \"cdb\"\nOutput: true\nExplanation:\nThe numerical value of firstWord is \"acb\" -> \"021\" -> 21.\nThe numerical value of secondWord is \"cba\" -> \"210\" -> 210.\nThe numerical value of targetWord is \"cdb\" -> \"231\" -> 231.\nWe return true because 21 + 210 == 231.\n```"
+            },
+            {
+                "content": "```\nInput: firstWord = \"aaa\", secondWord = \"a\", targetWord = \"aab\"\nOutput: false\nExplanation:\nThe numerical value of firstWord is \"aaa\" -> \"000\" -> 0.\nThe numerical value of secondWord is \"a\" -> \"0\" -> 0.\nThe numerical value of targetWord is \"aab\" -> \"001\" -> 1.\nWe return false because 0 + 0 != 1.\n```"
+            },
+            {
+                "content": "```\nInput: firstWord = \"aaa\", secondWord = \"a\", targetWord = \"aaaa\"\nOutput: true\nExplanation:\nThe numerical value of firstWord is \"aaa\" -> \"000\" -> 0.\nThe numerical value of secondWord is \"a\" -> \"0\" -> 0.\nThe numerical value of targetWord is \"aaaa\" -> \"0000\" -> 0.\nWe return true because 0 + 0 == 0.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= firstWord.length, secondWord.length, targetWord.length <= 8`\n- `firstWord`, `secondWord`, and `targetWord` consist of lowercase English letters from `'a'` to `'j'` **inclusive**.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "is_sum_equal",
+    "helpers_run_signature": "(solution_class: type, first_word: str, second_word: str, target_word: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.is_sum_equal(first_word, second_word, target_word)",
+    "helpers_assert_name": "is_sum_equal",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_is_sum_equal, run_is_sum_equal\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CheckIfWordEqualsSummationOfTwoWords",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "is_sum_equal",
+                "signature": "(self, first_word: str, second_word: str, target_word: str) -> bool",
+                "body": "        # TODO: Implement is_sum_equal\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_is_sum_equal",
+                "signature": "(self, first_word: str, second_word: str, target_word: str, expected: bool)",
+                "parametrize": "first_word, second_word, target_word, expected",
+                "test_cases": {
+                    "list": [
+                        "('acb', 'cba', 'cdb', True)",
+                        "('aaa', 'a', 'aab', False)",
+                        "('aaa', 'a', 'aaaa', True)",
+                        "('a', 'a', 'a', True)",
+                        "('b', 'c', 'd', True)",
+                        "('j', 'b', 'ba', True)",
+                        "('j', 'j', 'bi', True)",
+                        "('j', 'j', 'bj', False)",
+                        "('jjjjjjjj', 'a', 'jjjjjjjj', True)",
+                        "('jjjjjjjj', 'b', 'jjjjjjjj', False)",
+                        "('aaaaaaab', 'aaaaaaac', 'd', True)",
+                        "('eeeeeeee', 'eeeeeeee', 'iiiiiiii', True)",
+                        "('bcd', 'efg', 'fhj', True)",
+                        "('ab', 'ab', 'ab', False)",
+                        "('hahfbde', 'ihbefid', 'bfhijhbh', True)",
+                        "('jgd', 'j', 'jhd', False)",
+                        "('c', 'c', 'e', True)",
+                        "('ibjba', 'hcadhch', 'hcifgdi', False)"
+                    ]
+                },
+                "body": "        result = run_is_sum_equal(Solution, first_word, second_word, target_word)\n        assert_is_sum_equal(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_is_sum_equal, assert_is_sum_equal\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nfirst_word = 'acb'\nsecond_word = 'cba'\ntarget_word = 'cdb'\nexpected = True",
+    "playground_run": "result = run_is_sum_equal(Solution, first_word, second_word, target_word)\nresult",
+    "playground_assert": "assert_is_sum_equal(result, expected)"
+}

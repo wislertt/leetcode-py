@@ -1,0 +1,109 @@
+{
+    "problem_name": "stone_game_viii",
+    "solution_class_name": "Solution",
+    "problem_number": "1872",
+    "problem_title": "Stone Game VIII",
+    "difficulty": "Hard",
+    "topics": "Array, Math, Dynamic Programming, Minimax, Prefix Sum, Game Theory, Zero-Sum Game",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Alice and Bob take turns playing a game, with **Alice starting first**.\n\nThere are `n` stones arranged in a row. On each player's turn, while the number of stones is **more than one**, they will do the following:\n\n1. Choose an integer `x > 1`, and **remove** the leftmost `x` stones from the row.\n2. Add the **sum** of the **removed** stones' values to the player's score.\n3. Place a **new stone**, whose value is equal to that sum, on the left side of the row.\n\nThe game stops when **only** **one** stone is left in the row.\n\nThe **score difference** between Alice and Bob is `(Alice's score - Bob's score)`. Alice's goal is to **maximize** the score difference, and Bob's goal is the **minimize** the score difference.\n\nGiven an integer array `stones` of length `n` where `stones[i]` represents the value of the i<sup>th</sup> stone **from the left**, return *the **score difference** between Alice and Bob if they both play **optimally**.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: stones = [-1,2,-3,4,-5]\nOutput: 5\nExplanation:\n- Alice removes the first 4 stones, adds (-1) + 2 + (-3) + 4 = 2 to her score, and places a stone of\n  value 2 on the left. stones = [2,-5].\n- Bob removes the first 2 stones, adds 2 + (-5) = -3 to his score, and places a stone of value -3 on\n  the left. stones = [-3].\nThe difference between their scores is 2 - (-3) = 5.\n```"
+            },
+            {
+                "content": "```\nInput: stones = [7,-6,5,10,5,-2,-6]\nOutput: 13\nExplanation:\n- Alice removes all stones, adds 7 + (-6) + 5 + 10 + 5 + (-2) + (-6) = 13 to her score, and places a\n  stone of value 13 on the left. stones = [13].\nThe difference between their scores is 13 - 0 = 13.\n```"
+            },
+            {
+                "content": "```\nInput: stones = [-10,-12]\nOutput: -22\nExplanation:\n- Alice can only make one move, which is to remove both stones. She adds (-10) + (-12) = -22 to her\n  score and places a stone of value -22 on the left. stones = [-22].\nThe difference between their scores is (-22) - 0 = -22.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == stones.length`\n- `2 <= n <= 10^5`\n- `-10^4 <= stones[i] <= 10^4`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "stone_game_viii",
+    "helpers_run_signature": "(solution_class: type, stones: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.stone_game_viii(stones)",
+    "helpers_assert_name": "stone_game_viii",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_stone_game_viii, run_stone_game_viii\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "StoneGameVIII",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "stone_game_viii",
+                "signature": "(self, stones: list[int]) -> int",
+                "body": "        # TODO: Implement stone_game_viii\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_stone_game_viii",
+                "signature": "(self, stones: list[int], expected: int)",
+                "parametrize": "stones, expected",
+                "body": "        result = run_stone_game_viii(Solution, stones)\n        assert_stone_game_viii(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([-1, 2, -3, 4, -5], 5)",
+                        "([7, -6, 5, 10, 5, -2, -6], 13)",
+                        "([-10, -12], -22)",
+                        "([1, 1], 2)",
+                        "([-10000, -10000], -20000)",
+                        "([10000, 10000], 20000)",
+                        "([10000, -10000], 0)",
+                        "([0, 0, 0, 0], 0)",
+                        "([1, 2, 3, 4, 5, 6], 21)",
+                        "([-1, -2, -3, -4, -5], 5)",
+                        "([5, -100, 100], 5)",
+                        "([3, 3, -7, 3, 3], 5)",
+                        "([2043, -5813, 103, 3797, 4730, 2290, -3186], 3964)",
+                        "([-994, 6900, 4527, -8166, -865, -9622, 4708, 4793, -3069, 5863], 6358)",
+                        "([-47, 2708, -3052, -6340, -2132, -8396, 9403, -878, -1028, -4035, -5425, -1205], 1456)"
+                    ]
+                }
+            },
+            {
+                "name": "test_stone_game_viii_near_limits",
+                "signature": "(self, stones: list[int], expected: int)",
+                "parametrize": "stones, expected",
+                "body": "        result = run_stone_game_viii(Solution, stones)\n        assert_stone_game_viii(result, expected)",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([10000] * 100000, 1000000000)",
+                        "([-10000] * 100000, 10000)",
+                        "([10000, -10000] * 50000, 10000)",
+                        "([-10000, 10000] * 50000, 0)",
+                        "(list(range(-10000, 10001)), 0)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_stone_game_viii, assert_stone_game_viii\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nstones = [-1, 2, -3, 4, -5]\nexpected = 5",
+    "playground_run": "result = run_stone_game_viii(Solution, stones)\nresult",
+    "playground_assert": "assert_stone_game_viii(result, expected)"
+}

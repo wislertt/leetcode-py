@@ -1,0 +1,114 @@
+{
+    "problem_name": "longer_contiguous_segments_of_ones_than_zeros",
+    "solution_class_name": "Solution",
+    "problem_number": "1869",
+    "problem_title": "Longer Contiguous Segments of Ones than Zeros",
+    "difficulty": "Easy",
+    "topics": "String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a binary string `s`, return `true` *if the **longest** contiguous segment of* `1`'*s is **strictly longer** than the **longest** contiguous segment of* `0`'*s in* `s`, or return `false` *otherwise*.\n\n- For example, in <code>s = \"<u>11</u>01<u>000</u>10\"</code> the longest continuous segment of `1`s has length `2`, and the longest continuous segment of `0`s has length `3`.\n\nNote that if there are no `0`'s, then the longest continuous segment of `0`'s is considered to have a length `0`. The same applies if there is no `1`'s.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"1101\"\nOutput: true\nExplanation:\nThe longest contiguous segment of 1s has length 2: \"1101\"\nThe longest contiguous segment of 0s has length 1: \"1101\"\nThe segment of 1s is longer, so return true.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"111000\"\nOutput: false\nExplanation:\nThe longest contiguous segment of 1s has length 3: \"111000\"\nThe longest contiguous segment of 0s has length 3: \"111000\"\nThe segment of 1s is not longer, so return false.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"110100010\"\nOutput: false\nExplanation:\nThe longest contiguous segment of 1s has length 2: \"110100010\"\nThe longest contiguous segment of 0s has length 3: \"110100010\"\nThe segment of 1s is not longer, so return false.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 100`\n- `s[i]` is either `'0'` or `'1'`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "check_zero_ones",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.check_zero_ones(s)",
+    "helpers_assert_name": "check_zero_ones",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_check_zero_ones, run_check_zero_ones\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "LongerContiguousSegmentsOfOnesThanZeros",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "check_zero_ones",
+                "signature": "(self, s: str) -> bool",
+                "body": "        # TODO: Implement check_zero_ones\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_check_zero_ones",
+                "signature": "(self, s: str, expected: bool)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('1101', True)",
+                        "('111000', False)",
+                        "('110100010', False)",
+                        "('1', True)",
+                        "('0', False)",
+                        "('10', False)",
+                        "('01', False)",
+                        "('11', True)",
+                        "('00', False)",
+                        "('110', True)",
+                        "('100', False)",
+                        "('1010101', False)",
+                        "('0110', True)",
+                        "('1001110', True)",
+                        "('000111111', True)",
+                        "('0001111000', True)",
+                        "('0110111', True)",
+                        "('111001100001', False)",
+                        "('11000100001100111010', False)"
+                    ]
+                },
+                "body": "        result = run_check_zero_ones(Solution, s)\n        assert_check_zero_ones(result, expected)"
+            },
+            {
+                "name": "test_check_zero_ones_near_limits",
+                "signature": "(self, s: str, expected: bool)",
+                "parametrize": "s, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "('1' * 100, True)",
+                        "('0' * 100, False)",
+                        "('1' * 50 + '0' * 50, False)",
+                        "('1' * 51 + '0' * 49, True)",
+                        "('10' * 50, False)",
+                        "('1' * 34 + '0' * 33 + '1' * 33, True)"
+                    ]
+                },
+                "body": "        result = run_check_zero_ones(Solution, s)\n        assert_check_zero_ones(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_check_zero_ones, assert_check_zero_ones\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = '1101'\nexpected = True",
+    "playground_run": "result = run_check_zero_ones(Solution, s)\nresult",
+    "playground_assert": "assert_check_zero_ones(result, expected)"
+}

@@ -1,0 +1,103 @@
+{
+    "problem_name": "finding_pairs_with_a_certain_sum",
+    "solution_class_name": "FindSumPairs",
+    "problem_number": "1865",
+    "problem_title": "Finding Pairs With a Certain Sum",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, Design",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given two integer arrays `nums1` and `nums2`. You are tasked to implement a data structure that supports queries of two types:\n\n1. **Add** a positive integer to an element of a given index in the array `nums2`.\n2. **Count** the number of pairs `(i, j)` such that `nums1[i] + nums2[j]` equals a given value (`0 <= i < nums1.length` and `0 <= j < nums2.length`).\n\nImplement the `FindSumPairs` class:\n\n- `FindSumPairs(int[] nums1, int[] nums2)` Initializes the `FindSumPairs` object with two integer arrays `nums1` and `nums2`.\n- `void add(int index, int val)` Adds `val` to `nums2[index]`, i.e., apply `nums2[index] += val`.\n- `int count(int tot)` Returns the number of pairs `(i, j)` such that `nums1[i] + nums2[j] == tot`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput\n[\"FindSumPairs\", \"count\", \"add\", \"count\", \"count\", \"add\", \"add\", \"count\"]\n[[[1, 1, 2, 2, 2, 3], [1, 4, 5, 2, 5, 4]], [7], [3, 2], [8], [4], [0, 1], [1, 1], [7]]\nOutput\n[null, 8, null, 2, 1, null, null, 11]\n\nExplanation\nFindSumPairs findSumPairs = new FindSumPairs([1, 1, 2, 2, 2, 3], [1, 4, 5, 2, 5, 4]);\nfindSumPairs.count(7);  // return 8; pairs (2,2), (3,2), (4,2), (2,4), (3,4), (4,4) make 2 + 5 and pairs (5,1), (5,5) make 3 + 4\nfindSumPairs.add(3, 2); // now nums2 = [1,4,5,4,5,4]\nfindSumPairs.count(8);  // return 2; pairs (5,2), (5,4) make 3 + 5\nfindSumPairs.count(4);  // return 1; pair (5,0) makes 3 + 1\nfindSumPairs.add(0, 1); // now nums2 = [2,4,5,4,5,4]\nfindSumPairs.add(1, 1); // now nums2 = [2,5,5,4,5,4]\nfindSumPairs.count(7);  // return 11; pairs (2,1), (2,2), (2,4), (3,1), (3,2), (3,4), (4,1), (4,2), (4,4) make 2 + 5 and pairs (5,3), (5,5) make 3 + 4\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= nums1.length <= 1000`\n- `1 <= nums2.length <= 10^5`\n- `1 <= nums1[i] <= 10^9`\n- `1 <= nums2[i] <= 10^5`\n- `0 <= index < nums2.length`\n- `1 <= val <= 10^5`\n- `1 <= tot <= 10^9`\n- At most `1000` calls are made to `add` and `count` **each**.",
+    "readme_additional": "",
+    "helpers_imports": "from typing import Any",
+    "helpers_content": "",
+    "helpers_run_name": "find_sum_pairs",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[Any]])",
+    "helpers_run_body": "    obj = None\n    results: list[int | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'FindSumPairs':\n            obj = solution_class(*args)\n            results.append(None)\n        elif op == 'add' and obj is not None:\n            obj.add(*args)\n            results.append(None)\n        elif op == 'count' and obj is not None:\n            results.append(obj.count(*args))\n    return results, obj",
+    "helpers_assert_name": "find_sum_pairs",
+    "helpers_assert_signature": "(result: list[int | None], expected: list[int | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "from typing import Any\n\nimport pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_find_sum_pairs, run_find_sum_pairs\nfrom .solution import FindSumPairs",
+    "test_content": "",
+    "test_class_name": "FindingPairsWithACertainSum",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, nums1: list[int], nums2: list[int]) -> None",
+                "body": "        # TODO: Initialize\n        pass"
+            },
+            {
+                "name": "add",
+                "signature": "(self, index: int, val: int) -> None",
+                "body": "        # TODO: Implement add\n        pass"
+            },
+            {
+                "name": "count",
+                "signature": "(self, tot: int) -> int",
+                "body": "        # TODO: Implement count\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_find_sum_pairs",
+                "signature": "(self, operations: list[str], inputs: list[list[Any]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['FindSumPairs', 'count', 'add', 'count', 'count', 'add', 'add', 'count'], [[[1, 1, 2, 2, 2, 3], [1, 4, 5, 2, 5, 4]], [7], [3, 2], [8], [4], [0, 1], [1, 1], [7]], [None, 8, None, 2, 1, None, None, 11])",
+                        "(['FindSumPairs', 'count', 'count', 'count'], [[[1], [1]], [2], [1], [3]], [None, 1, 0, 0])",
+                        "(['FindSumPairs', 'add', 'count', 'count'], [[[1], [1]], [0, 1], [2], [3]], [None, None, 0, 1])",
+                        "(['FindSumPairs', 'count', 'add', 'count', 'count'], [[[5, 5, 5], [3, 3]], [8], [0, 1], [8], [9]], [None, 6, None, 3, 3])",
+                        "(['FindSumPairs', 'count', 'count', 'count'], [[[1, 2, 3], [4, 5, 6]], [100], [1], [7]], [None, 0, 0, 3])",
+                        "(['FindSumPairs', 'count', 'add', 'count', 'count'], [[[1, 2, 3, 4], [1, 2, 3, 4]], [5], [0, 3], [5], [8]], [None, 4, None, 4, 2])",
+                        "(['FindSumPairs', 'count', 'add', 'count'], [[[1000000000], [100000]], [1000000000], [0, 100000], [1000000000]], [None, 0, None, 0])",
+                        "(['FindSumPairs', 'count', 'add', 'count'], [[[999900000], [100000, 1]], [1000000000], [1, 100000], [1000000000]], [None, 1, None, 1])",
+                        "(['FindSumPairs', 'count', 'add', 'add', 'count', 'count', 'count'], [[[4, 1, 3], [2, 2, 2]], [5], [1, 1], [1, 1], [5], [6], [7]], [None, 3, None, None, 3, 2, 1])",
+                        "(['FindSumPairs', 'add', 'add', 'count', 'count', 'count'], [[[2, 7], [3]], [0, 5], [0, 5], [15], [20], [13]], [None, None, None, 1, 1, 0])",
+                        "(['FindSumPairs', 'count', 'count', 'count', 'count', 'count', 'count'], [[[5, 5, 4], [4, 2, 2, 2]], [4], [2], [2], [2], [3], [7]], [None, 0, 0, 0, 0, 0, 6])",
+                        "(['FindSumPairs', 'add', 'add', 'add', 'count', 'add', 'count', 'add', 'count'], [[[3, 2, 3, 2, 1], [2, 4, 4, 3, 3]], [0, 1], [2, 2], [1, 3], [7], [4, 1], [10], [3, 1], [8]], [None, None, None, None, 1, None, 2, None, 3])",
+                        "(['FindSumPairs', 'count', 'count', 'count', 'count', 'add', 'add', 'add', 'add', 'count', 'count'], [[[1, 5, 1, 3, 5, 2], [2, 5, 3, 2, 2, 2, 3, 1]], [7], [2], [10], [9], [7, 2], [1, 2], [3, 1], [7, 2], [7], [3]], [None, 9, 2, 2, 0, None, None, None, None, 7, 6])",
+                        "(['FindSumPairs', 'count', 'count', 'add', 'add', 'add', 'count', 'count', 'add', 'count', 'count', 'add', 'count'], [[[1, 1, 2, 2, 5, 4, 1, 5], [3, 5, 1, 1, 5, 5]], [7], [5], [5, 1], [1, 1], [2, 1], [7], [4], [0, 1], [5], [3], [1, 3], [2]], [None, 7, 4, None, None, None, 11, 5, None, 4, 5, None, 3])"
+                    ]
+                },
+                "body": "        result, _ = run_find_sum_pairs(FindSumPairs, operations, inputs)\n        assert_find_sum_pairs(result, expected)"
+            },
+            {
+                "name": "test_find_sum_pairs_near_limits",
+                "signature": "(self, operations: list[str], inputs: list[list[Any]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "(['FindSumPairs'] + ['count'] * 1000, [[[1] * 1000, [1] * 100000]] + [[2]] * 1000, [None] + [100000000] * 1000)",
+                        "(['FindSumPairs'] + ['add'] * 1000 + ['count'], [[[1] * 1000, [1] * 100000]] + [[99999, 100000]] * 1000 + [[2]], [None] * 1001 + [99999000])"
+                    ]
+                },
+                "body": "        result, _ = run_find_sum_pairs(FindSumPairs, operations, inputs)\n        assert_find_sum_pairs(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_find_sum_pairs, assert_find_sum_pairs\nfrom solution import FindSumPairs",
+    "playground_setup": "# Example test case\noperations = ['FindSumPairs', 'count', 'add', 'count', 'count', 'add', 'add', 'count']\ninputs = [[[1, 1, 2, 2, 2, 3], [1, 4, 5, 2, 5, 4]], [7], [3, 2], [8], [4], [0, 1], [1, 1], [7]]\nexpected = [None, 8, None, 2, 1, None, None, 11]",
+    "playground_run": "result, obj = run_find_sum_pairs(FindSumPairs, operations, inputs)\nprint(result)\nobj",
+    "playground_assert": "assert_find_sum_pairs(result, expected)"
+}
