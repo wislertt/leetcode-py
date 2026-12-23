@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Greedy, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1546](https://leetcode.com/problems/maximum-number-of-non-overlapping-subarrays-with-sum-equals-target/description/)
 

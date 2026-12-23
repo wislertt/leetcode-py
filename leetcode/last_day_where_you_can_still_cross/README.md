@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Binary Search, Depth-First Search, Breadth-First Search, Union-Find, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1970](https://leetcode.com/problems/last-day-where-you-can-still-cross/description/)
 

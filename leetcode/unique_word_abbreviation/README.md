@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Design, Array, Hash Table, String
-**Tags:**
 
 **LeetCode:** [Problem 288](https://leetcode.com/problems/unique-word-abbreviation/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math
-**Tags:**
 
 **LeetCode:** [Problem 1837](https://leetcode.com/problems/sum-of-digits-in-base-k/description/)
 

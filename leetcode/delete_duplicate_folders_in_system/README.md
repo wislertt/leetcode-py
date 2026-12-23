@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, String, Depth-First Search, Trie, Sorting, Hash Function
-**Tags:**
 
 **LeetCode:** [Problem 1948](https://leetcode.com/problems/delete-duplicate-folders-in-system/description/)
 

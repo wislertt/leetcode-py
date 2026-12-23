@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Binary Search, Dynamic Programming, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree
-**Tags:**
 
 **LeetCode:** [Problem 1062](https://leetcode.com/problems/longest-repeating-substring/description/)
 

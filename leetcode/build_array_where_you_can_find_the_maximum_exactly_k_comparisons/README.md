@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Dynamic Programming, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1420](https://leetcode.com/problems/build-array-where-you-can-find-the-maximum-exactly-k-comparisons/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String, Design
-**Tags:**
 
 **LeetCode:** [Problem 2166](https://leetcode.com/problems/design-bitset/description/)
 

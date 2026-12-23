@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Two Pointers, Binary Search
-**Tags:**
 
 **LeetCode:** [Problem 1855](https://leetcode.com/problems/maximum-distance-between-a-pair-of-values/description/)
 

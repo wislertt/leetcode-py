@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 1682](https://leetcode.com/problems/longest-palindromic-subsequence-ii/description/)
 

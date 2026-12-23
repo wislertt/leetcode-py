@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Graph Theory
-**Tags:**
 
 **LeetCode:** [Problem 2077](https://leetcode.com/problems/paths-in-maze-that-lead-to-same-room/description/)
 

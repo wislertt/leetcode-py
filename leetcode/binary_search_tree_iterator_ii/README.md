@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Stack, Tree, Design, Binary Search Tree, Binary Tree, Iterator
-**Tags:**
 
 **LeetCode:** [Problem 1586](https://leetcode.com/problems/binary-search-tree-iterator-ii/description/)
 

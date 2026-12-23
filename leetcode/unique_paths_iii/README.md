@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Backtracking, Bit Manipulation, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 980](https://leetcode.com/problems/unique-paths-iii/description/)
 

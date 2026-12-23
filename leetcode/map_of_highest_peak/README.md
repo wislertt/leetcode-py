@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Breadth-First Search, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1765](https://leetcode.com/problems/map-of-highest-peak/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Two Pointers, Binary Search, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 532](https://leetcode.com/problems/k-diff-pairs-in-an-array/description/)
 

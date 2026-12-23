@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Design, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1476](https://leetcode.com/problems/subrectangle-queries/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Binary Search, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search, Breadth-First Search, Design, Binary Lifting
-**Tags:**
 
 **LeetCode:** [Problem 1483](https://leetcode.com/problems/kth-ancestor-of-a-tree-node/description/)
 

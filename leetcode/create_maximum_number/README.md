@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Two Pointers, Stack, Greedy, Monotonic Stack
-**Tags:**
 
 **LeetCode:** [Problem 321](https://leetcode.com/problems/create-maximum-number/description/)
 

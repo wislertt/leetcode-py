@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1403](https://leetcode.com/problems/minimum-subsequence-in-non-increasing-order/description/)
 

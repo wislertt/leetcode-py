@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Dynamic Programming, Bit Manipulation, Brainteaser, Game Theory, Nim Game, Sprague–Grundy Theorem, Impartial Game
-**Tags:**
 
 **LeetCode:** [Problem 1908](https://leetcode.com/problems/game-of-nim/description/)
 

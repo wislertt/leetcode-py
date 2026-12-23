@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Sliding Window, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1040](https://leetcode.com/problems/moving-stones-until-consecutive-ii/description/)
 

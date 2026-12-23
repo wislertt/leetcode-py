@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Dynamic Programming, Bit Manipulation, Memoization, Game Theory, Bitmask
-**Tags:**
 
 **LeetCode:** [Problem 464](https://leetcode.com/problems/can-i-win/description/)
 

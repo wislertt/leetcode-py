@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 1933](https://leetcode.com/problems/check-if-string-is-decomposable-into-value-equal-substrings/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Dynamic Programming, Game Theory
-**Tags:**
 
 **LeetCode:** [Problem 1563](https://leetcode.com/problems/stone-game-v/description/)
 

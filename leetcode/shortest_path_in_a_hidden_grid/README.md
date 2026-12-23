@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Depth-First Search, Breadth-First Search, Matrix, Interactive
-**Tags:**
 
 **LeetCode:** [Problem 1778](https://leetcode.com/problems/shortest-path-in-a-hidden-grid/description/)
 

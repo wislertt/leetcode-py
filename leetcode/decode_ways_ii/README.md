@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 639](https://leetcode.com/problems/decode-ways-ii/description/)
 

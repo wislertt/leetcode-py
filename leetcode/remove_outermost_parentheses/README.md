@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String, Stack, Bracket Sequences
-**Tags:**
 
 **LeetCode:** [Problem 1021](https://leetcode.com/problems/remove-outermost-parentheses/description/)
 

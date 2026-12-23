@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Backtracking, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 816](https://leetcode.com/problems/ambiguous-coordinates/description/)
 

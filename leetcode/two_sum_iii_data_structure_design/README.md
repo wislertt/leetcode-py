@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Design, Array, Hash Table, Two Pointers, Data Stream
-**Tags:**
 
 **LeetCode:** [Problem 170](https://leetcode.com/problems/two-sum-iii-data-structure-design/description/)
 

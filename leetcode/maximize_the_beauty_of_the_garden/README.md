@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Greedy, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1788](https://leetcode.com/problems/maximize-the-beauty-of-the-garden/description/)
 

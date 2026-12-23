@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Two Pointers, Dynamic Programming, Bit Manipulation, Meet in the Middle, Sorting, Bitmask
-**Tags:**
 
 **LeetCode:** [Problem 1755](https://leetcode.com/problems/closest-subsequence-sum/description/)
 

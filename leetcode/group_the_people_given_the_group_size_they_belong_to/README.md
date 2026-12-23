@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1282](https://leetcode.com/problems/group-the-people-given-the-group-size-they-belong-to/description/)
 

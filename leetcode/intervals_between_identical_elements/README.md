@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 2121](https://leetcode.com/problems/intervals-between-identical-elements/description/)
 

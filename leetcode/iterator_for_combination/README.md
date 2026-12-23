@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Backtracking, Design, Iterator
-**Tags:**
 
 **LeetCode:** [Problem 1286](https://leetcode.com/problems/iterator-for-combination/description/)
 

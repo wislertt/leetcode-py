@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Two Pointers, Binary Search, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 826](https://leetcode.com/problems/most-profit-assigning-work/description/)
 

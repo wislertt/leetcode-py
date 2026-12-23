@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Greedy, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 1386](https://leetcode.com/problems/cinema-seat-allocation/description/)
 

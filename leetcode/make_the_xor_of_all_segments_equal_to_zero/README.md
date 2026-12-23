@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Dynamic Programming, Bit Manipulation, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1787](https://leetcode.com/problems/make-the-xor-of-all-segments-equal-to-zero/description/)
 

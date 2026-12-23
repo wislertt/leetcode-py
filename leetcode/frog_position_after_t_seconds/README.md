@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Tree, Depth-First Search, Breadth-First Search, Graph Theory
-**Tags:**
 
 **LeetCode:** [Problem 1377](https://leetcode.com/problems/frog-position-after-t-seconds/description/)
 

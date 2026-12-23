@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array
-**Tags:**
 
 **LeetCode:** [Problem 2176](https://leetcode.com/problems/count-equal-and-divisible-pairs-in-an-array/description/)
 

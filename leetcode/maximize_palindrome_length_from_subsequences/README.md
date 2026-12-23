@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 1771](https://leetcode.com/problems/maximize-palindrome-length-from-subsequences/description/)
 

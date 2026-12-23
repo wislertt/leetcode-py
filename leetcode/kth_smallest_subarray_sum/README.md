@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Search, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 1918](https://leetcode.com/problems/kth-smallest-subarray-sum/description/)
 

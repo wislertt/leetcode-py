@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 1955](https://leetcode.com/problems/count-number-of-special-subsequences/description/)
 

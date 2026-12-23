@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Breadth-First Search, Sorting, Heap (Priority Queue), Matrix
-**Tags:**
 
 **LeetCode:** [Problem 2146](https://leetcode.com/problems/k-highest-ranked-items-within-a-price-range/description/)
 

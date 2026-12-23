@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, String
-**Tags:**
 
 **LeetCode:** [Problem 504](https://leetcode.com/problems/base-7/description/)
 

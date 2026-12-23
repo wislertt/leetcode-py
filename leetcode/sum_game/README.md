@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, String, Greedy, Game Theory
-**Tags:**
 
 **LeetCode:** [Problem 1927](https://leetcode.com/problems/sum-game/description/)
 

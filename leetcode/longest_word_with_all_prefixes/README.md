@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, String, Depth-First Search, Trie
-**Tags:**
 
 **LeetCode:** [Problem 1858](https://leetcode.com/problems/longest-word-with-all-prefixes/description/)
 

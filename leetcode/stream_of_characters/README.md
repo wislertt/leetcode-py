@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, String, Design, Trie, Data Stream, Aho–Corasick Algorithm
-**Tags:**
 
 **LeetCode:** [Problem 1032](https://leetcode.com/problems/stream-of-characters/description/)
 

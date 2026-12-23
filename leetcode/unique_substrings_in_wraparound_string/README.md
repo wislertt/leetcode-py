@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 467](https://leetcode.com/problems/unique-substrings-in-wraparound-string/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Design, Sorting, Heap (Priority Queue), Data Stream
-**Tags:**
 
 **LeetCode:** [Problem 1500](https://leetcode.com/problems/design-a-file-sharing-system/description/)
 

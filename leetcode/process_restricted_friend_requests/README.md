@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Union-Find, Graph Theory
-**Tags:**
 
 **LeetCode:** [Problem 2076](https://leetcode.com/problems/process-restricted-friend-requests/description/)
 

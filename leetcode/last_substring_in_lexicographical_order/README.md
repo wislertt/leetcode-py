@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Two Pointers, String, Lyndon Factorization
-**Tags:**
 
 **LeetCode:** [Problem 1163](https://leetcode.com/problems/last-substring-in-lexicographical-order/description/)
 

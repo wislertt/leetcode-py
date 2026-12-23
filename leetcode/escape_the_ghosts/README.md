@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math
-**Tags:**
 
 **LeetCode:** [Problem 789](https://leetcode.com/problems/escape-the-ghosts/description/)
 

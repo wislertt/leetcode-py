@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Matrix, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 2061](https://leetcode.com/problems/number-of-spaces-cleaning-robot-cleaned/description/)
 

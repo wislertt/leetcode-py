@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Hash Table, String
-**Tags:**
 
 **LeetCode:** [Problem 1805](https://leetcode.com/problems/number-of-different-integers-in-a-string/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Binary Search, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1739](https://leetcode.com/problems/building-boxes/description/)
 

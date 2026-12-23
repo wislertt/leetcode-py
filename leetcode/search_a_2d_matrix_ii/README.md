@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Search, Divide and Conquer, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 240](https://leetcode.com/problems/search-a-2d-matrix-ii/description/)
 

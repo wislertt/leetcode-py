@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Graph Theory
-**Tags:**
 
 **LeetCode:** [Problem 1791](https://leetcode.com/problems/find-center-of-star-graph/description/)
 

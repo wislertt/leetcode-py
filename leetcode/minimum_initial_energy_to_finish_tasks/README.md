@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1665](https://leetcode.com/problems/minimum-initial-energy-to-finish-tasks/description/)
 

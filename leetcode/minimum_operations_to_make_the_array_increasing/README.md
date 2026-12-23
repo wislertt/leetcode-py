@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1827](https://leetcode.com/problems/minimum-operations-to-make-the-array-increasing/description/)
 

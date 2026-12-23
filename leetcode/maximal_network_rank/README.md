@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Graph Theory
-**Tags:**
 
 **LeetCode:** [Problem 1615](https://leetcode.com/problems/maximal-network-rank/description/)
 

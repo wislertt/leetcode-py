@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Binary Search, Dynamic Programming, Sorting, Longest Increasing Subsequence
-**Tags:**
 
 **LeetCode:** [Problem 1187](https://leetcode.com/problems/make-array-strictly-increasing/description/)
 

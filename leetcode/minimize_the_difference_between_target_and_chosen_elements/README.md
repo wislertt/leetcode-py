@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1981](https://leetcode.com/problems/minimize-the-difference-between-target-and-chosen-elements/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Design, Data Stream, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1352](https://leetcode.com/problems/product-of-the-last-k-numbers/description/)
 

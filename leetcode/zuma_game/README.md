@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Dynamic Programming, Stack, Breadth-First Search, Memoization
-**Tags:**
 
 **LeetCode:** [Problem 488](https://leetcode.com/problems/zuma-game/description/)
 

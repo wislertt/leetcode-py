@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 2138](https://leetcode.com/problems/divide-a-string-into-groups-of-size-k/description/)
 

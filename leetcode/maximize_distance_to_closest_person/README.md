@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array
-**Tags:**
 
 **LeetCode:** [Problem 849](https://leetcode.com/problems/maximize-distance-to-closest-person/description/)
 

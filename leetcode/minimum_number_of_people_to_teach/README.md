@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1733](https://leetcode.com/problems/minimum-number-of-people-to-teach/description/)
 

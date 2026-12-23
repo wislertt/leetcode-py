@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, String
-**Tags:**
 
 **LeetCode:** [Problem 599](https://leetcode.com/problems/minimum-index-sum-of-two-lists/description/)
 

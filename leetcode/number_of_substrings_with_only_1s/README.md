@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, String
-**Tags:**
 
 **LeetCode:** [Problem 1513](https://leetcode.com/problems/number-of-substrings-with-only-1s/description/)
 

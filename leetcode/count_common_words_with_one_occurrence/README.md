@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, String, Counting
-**Tags:**
 
 **LeetCode:** [Problem 2085](https://leetcode.com/problems/count-common-words-with-one-occurrence/description/)
 

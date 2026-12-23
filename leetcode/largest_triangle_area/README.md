@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Math, Geometry, Polygons
-**Tags:**
 
 **LeetCode:** [Problem 812](https://leetcode.com/problems/largest-triangle-area/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Binary Search, Sorting, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1889](https://leetcode.com/problems/minimum-space-wasted-from-packaging/description/)
 

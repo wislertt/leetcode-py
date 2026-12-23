@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Sorting, Heap (Priority Queue), Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 2015](https://leetcode.com/problems/average-height-of-buildings-in-each-segment/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Two Pointers, Binary Search, Dynamic Programming, Bit Manipulation, Meet in the Middle, Sorting, Ordered Set, Bitmask
-**Tags:**
 
 **LeetCode:** [Problem 2035](https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/description/)
 

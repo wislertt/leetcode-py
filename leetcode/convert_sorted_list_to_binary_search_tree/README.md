@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Linked List, Divide and Conquer, Tree, Binary Search Tree, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 109](https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/description/)
 

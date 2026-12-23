@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Hash Table, String, Divide and Conquer, Bit Manipulation, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 1763](https://leetcode.com/problems/longest-nice-substring/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Breadth-First Search, Math, Backtracking
-**Tags:**
 
 **LeetCode:** [Problem 1215](https://leetcode.com/problems/stepping-numbers/description/)
 

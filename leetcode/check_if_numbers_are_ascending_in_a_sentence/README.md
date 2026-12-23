@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 2042](https://leetcode.com/problems/check-if-numbers-are-ascending-in-a-sentence/description/)
 

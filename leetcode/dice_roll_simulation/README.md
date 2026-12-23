@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 1223](https://leetcode.com/problems/dice-roll-simulation/description/)
 

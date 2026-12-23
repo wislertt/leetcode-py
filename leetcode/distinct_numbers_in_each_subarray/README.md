@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 1852](https://leetcode.com/problems/distinct-numbers-in-each-subarray/description/)
 

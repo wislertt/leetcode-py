@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Design, Segment Tree, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 715](https://leetcode.com/problems/range-module/description/)
 

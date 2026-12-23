@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String, Counting
-**Tags:**
 
 **LeetCode:** [Problem 811](https://leetcode.com/problems/subdomain-visit-count/description/)
 

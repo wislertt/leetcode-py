@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Depth-First Search, Design, Trie
-**Tags:** grind-75
 
 **LeetCode:** [Problem 676](https://leetcode.com/problems/implement-magic-dictionary/description/)
 

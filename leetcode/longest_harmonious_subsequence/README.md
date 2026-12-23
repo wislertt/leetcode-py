@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, Sliding Window, Sorting, Counting
-**Tags:**
 
 **LeetCode:** [Problem 594](https://leetcode.com/problems/longest-harmonious-subsequence/description/)
 

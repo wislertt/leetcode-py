@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, String, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1247](https://leetcode.com/problems/minimum-swaps-to-make-strings-equal/description/)
 

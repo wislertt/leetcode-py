@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Concurrency, Design
-**Tags:**
 
 **LeetCode:** [Problem 1279](https://leetcode.com/problems/traffic-light-controlled-intersection/description/)
 

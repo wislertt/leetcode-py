@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math
-**Tags:**
 
 **LeetCode:** [Problem 1344](https://leetcode.com/problems/angle-between-hands-of-a-clock/description/)
 

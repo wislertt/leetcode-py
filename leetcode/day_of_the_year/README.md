@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, String
-**Tags:**
 
 **LeetCode:** [Problem 1154](https://leetcode.com/problems/day-of-the-year/description/)
 

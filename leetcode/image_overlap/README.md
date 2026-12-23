@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 835](https://leetcode.com/problems/image-overlap/description/)
 

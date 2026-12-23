@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, String, Backtracking
-**Tags:**
 
 **LeetCode:** [Problem 282](https://leetcode.com/problems/expression-add-operators/description/)
 

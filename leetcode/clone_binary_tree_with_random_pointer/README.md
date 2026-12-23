@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 1485](https://leetcode.com/problems/clone-binary-tree-with-random-pointer/description/)
 

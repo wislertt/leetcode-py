@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 1884](https://leetcode.com/problems/egg-drop-with-2-eggs-and-n-floors/description/)
 

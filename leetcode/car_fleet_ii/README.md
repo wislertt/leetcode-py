@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Stack, Heap (Priority Queue), Monotonic Stack
-**Tags:**
 
 **LeetCode:** [Problem 1776](https://leetcode.com/problems/car-fleet-ii/description/)
 

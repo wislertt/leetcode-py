@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Geometry
-**Tags:**
 
 **LeetCode:** [Problem 335](https://leetcode.com/problems/self-crossing/description/)
 

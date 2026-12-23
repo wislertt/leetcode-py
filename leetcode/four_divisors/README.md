@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Prime Factorization, Sieve Theory
-**Tags:**
 
 **LeetCode:** [Problem 1390](https://leetcode.com/problems/four-divisors/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Matrix, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 2018](https://leetcode.com/problems/check-if-word-can-be-placed-in-crossword/description/)
 

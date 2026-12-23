@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 1705](https://leetcode.com/problems/maximum-number-of-eaten-apples/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Design, Segment Tree, Number Theory, Fermat's Little Theorem
-**Tags:**
 
 **LeetCode:** [Problem 1622](https://leetcode.com/problems/fancy-sequence/description/)
 

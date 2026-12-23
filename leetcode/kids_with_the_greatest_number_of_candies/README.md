@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array
-**Tags:**
 
 **LeetCode:** [Problem 1431](https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/description/)
 

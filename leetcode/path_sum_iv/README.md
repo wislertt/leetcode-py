@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Tree, Depth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 666](https://leetcode.com/problems/path-sum-iv/description/)
 

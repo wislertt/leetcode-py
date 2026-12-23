@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Stack, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1910](https://leetcode.com/problems/remove-all-occurrences-of-a-substring/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, Dynamic Programming, Recursion, Memoization
-**Tags:**
 
 **LeetCode:** [Problem 509](https://leetcode.com/problems/fibonacci-number/description/)
 

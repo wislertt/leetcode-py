@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Math, Dynamic Programming, Bit Manipulation, Counting, Number Theory, Bitmask, Sieve Theory
-**Tags:**
 
 **LeetCode:** [Problem 1994](https://leetcode.com/problems/the-number-of-good-subsets/description/)
 

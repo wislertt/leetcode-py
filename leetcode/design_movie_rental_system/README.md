@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Design, Heap (Priority Queue), Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 1912](https://leetcode.com/problems/design-movie-rental-system/description/)
 

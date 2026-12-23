@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Depth-First Search, Breadth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 655](https://leetcode.com/problems/print-binary-tree/description/)
 

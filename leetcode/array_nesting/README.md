@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Depth-First Search
-**Tags:**
 
 **LeetCode:** [Problem 565](https://leetcode.com/problems/array-nesting/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, String, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 1256](https://leetcode.com/problems/encode-number/description/)
 

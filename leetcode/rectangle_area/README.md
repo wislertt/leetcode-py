@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Geometry
-**Tags:**
 
 **LeetCode:** [Problem 223](https://leetcode.com/problems/rectangle-area/description/)
 

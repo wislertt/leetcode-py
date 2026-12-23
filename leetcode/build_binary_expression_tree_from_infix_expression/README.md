@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Stack, Tree, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 1597](https://leetcode.com/problems/build-binary-expression-tree-from-infix-expression/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 373](https://leetcode.com/problems/find-k-pairs-with-smallest-sums/description/)
 

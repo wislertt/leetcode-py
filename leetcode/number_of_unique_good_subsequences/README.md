@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 1987](https://leetcode.com/problems/number-of-unique-good-subsequences/description/)
 

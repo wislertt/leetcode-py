@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 2098](https://leetcode.com/problems/subsequence-of-size-k-with-the-largest-even-sum/description/)
 

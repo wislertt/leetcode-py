@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Depth-First Search, Breadth-First Search, Matrix, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 749](https://leetcode.com/problems/contain-virus/description/)
 

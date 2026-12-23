@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Dynamic Programming, Bit Manipulation, Tree, Enumeration, Bitmask
-**Tags:**
 
 **LeetCode:** [Problem 1617](https://leetcode.com/problems/count-subtrees-with-max-distance-between-cities/description/)
 

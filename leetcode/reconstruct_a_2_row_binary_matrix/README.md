@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1253](https://leetcode.com/problems/reconstruct-a-2-row-binary-matrix/description/)
 

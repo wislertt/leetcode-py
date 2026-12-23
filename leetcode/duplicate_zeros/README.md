@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Two Pointers
-**Tags:**
 
 **LeetCode:** [Problem 1089](https://leetcode.com/problems/duplicate-zeros/description/)
 

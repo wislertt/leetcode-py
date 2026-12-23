@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1974](https://leetcode.com/problems/minimum-time-to-type-word-using-special-typewriter/description/)
 

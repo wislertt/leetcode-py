@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Dynamic Programming, Minimax, Game Theory, Zero-Sum Game
-**Tags:**
 
 **LeetCode:** [Problem 1690](https://leetcode.com/problems/stone-game-vii/description/)
 

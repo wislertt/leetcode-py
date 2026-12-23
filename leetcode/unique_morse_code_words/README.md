@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, String
-**Tags:**
 
 **LeetCode:** [Problem 804](https://leetcode.com/problems/unique-morse-code-words/description/)
 

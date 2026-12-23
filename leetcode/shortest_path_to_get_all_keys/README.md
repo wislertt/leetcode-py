@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Bit Manipulation, Breadth-First Search, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 864](https://leetcode.com/problems/shortest-path-to-get-all-keys/description/)
 

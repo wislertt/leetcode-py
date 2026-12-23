@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 1493](https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/description/)
 

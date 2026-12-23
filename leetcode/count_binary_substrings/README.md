@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Two Pointers, String
-**Tags:**
 
 **LeetCode:** [Problem 696](https://leetcode.com/problems/count-binary-substrings/description/)
 

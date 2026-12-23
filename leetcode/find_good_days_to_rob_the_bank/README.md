@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 2100](https://leetcode.com/problems/find-good-days-to-rob-the-bank/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Math, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1217](https://leetcode.com/problems/minimum-cost-to-move-chips-to-the-same-position/description/)
 

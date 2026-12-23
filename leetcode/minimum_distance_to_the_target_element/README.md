@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array
-**Tags:**
 
 **LeetCode:** [Problem 1848](https://leetcode.com/problems/minimum-distance-to-the-target-element/description/)
 

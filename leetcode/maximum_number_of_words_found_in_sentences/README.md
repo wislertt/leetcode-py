@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, String
-**Tags:**
 
 **LeetCode:** [Problem 2114](https://leetcode.com/problems/maximum-number-of-words-found-in-sentences/description/)
 

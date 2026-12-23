@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table
-**Tags:**
 
 **LeetCode:** [Problem 1640](https://leetcode.com/problems/check-array-formation-through-concatenation/description/)
 

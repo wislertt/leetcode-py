@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 600](https://leetcode.com/problems/non-negative-integers-without-consecutive-ones/description/)
 

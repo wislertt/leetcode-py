@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1710](https://leetcode.com/problems/maximum-units-on-a-truck/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, Counting
-**Tags:**
 
 **LeetCode:** [Problem 2006](https://leetcode.com/problems/count-number-of-pairs-with-absolute-difference-k/description/)
 

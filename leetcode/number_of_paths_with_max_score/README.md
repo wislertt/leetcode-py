@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1301](https://leetcode.com/problems/number-of-paths-with-max-score/description/)
 

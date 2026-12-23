@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Binary Search, Heap (Priority Queue), Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1439](https://leetcode.com/problems/find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows/description/)
 

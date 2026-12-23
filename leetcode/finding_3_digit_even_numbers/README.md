@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, Recursion, Sorting, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 2094](https://leetcode.com/problems/finding-3-digit-even-numbers/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1007](https://leetcode.com/problems/minimum-domino-rotations-for-equal-row/description/)
 

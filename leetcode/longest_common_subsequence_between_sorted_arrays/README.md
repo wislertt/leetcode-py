@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1940](https://leetcode.com/problems/longest-common-subsequence-between-sorted-arrays/description/)
 

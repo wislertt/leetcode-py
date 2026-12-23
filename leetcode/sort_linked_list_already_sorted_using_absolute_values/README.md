@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Linked List, Two Pointers, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 2046](https://leetcode.com/problems/sort-linked-list-already-sorted-using-absolute-values/description/)
 

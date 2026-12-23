@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Dynamic Programming, Memoization
-**Tags:**
 
 **LeetCode:** [Problem 1900](https://leetcode.com/problems/the-earliest-and-latest-rounds-where-players-compete/description/)
 

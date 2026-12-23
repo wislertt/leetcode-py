@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Counting
-**Tags:**
 
 **LeetCode:** [Problem 299](https://leetcode.com/problems/bulls-and-cows/description/)
 

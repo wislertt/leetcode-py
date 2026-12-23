@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Geometry
-**Tags:**
 
 **LeetCode:** [Problem 1401](https://leetcode.com/problems/circle-and-rectangle-overlapping/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy, Sorting, Counting Sort
-**Tags:**
 
 **LeetCode:** [Problem 1833](https://leetcode.com/problems/maximum-ice-cream-bars/description/)
 

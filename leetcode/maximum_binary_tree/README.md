@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Divide and Conquer, Stack, Tree, Monotonic Stack, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 654](https://leetcode.com/problems/maximum-binary-tree/description/)
 

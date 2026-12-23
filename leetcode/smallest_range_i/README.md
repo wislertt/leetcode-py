@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Math
-**Tags:**
 
 **LeetCode:** [Problem 908](https://leetcode.com/problems/smallest-range-i/description/)
 

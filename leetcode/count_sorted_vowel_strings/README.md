@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Dynamic Programming, Combinatorics
-**Tags:**
 
 **LeetCode:** [Problem 1641](https://leetcode.com/problems/count-sorted-vowel-strings/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Counting, DP on Trees
-**Tags:**
 
 **LeetCode:** [Problem 1519](https://leetcode.com/problems/number-of-nodes-in-the-sub-tree-with-the-same-label/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Sqrt Decomposition
-**Tags:**
 
 **LeetCode:** [Problem 1714](https://leetcode.com/problems/sum-of-special-evenly-spaced-elements-in-array/description/)
 

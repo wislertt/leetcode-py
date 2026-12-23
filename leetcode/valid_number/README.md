@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 65](https://leetcode.com/problems/valid-number/description/)
 

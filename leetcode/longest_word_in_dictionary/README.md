@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String, Trie, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 720](https://leetcode.com/problems/longest-word-in-dictionary/description/)
 

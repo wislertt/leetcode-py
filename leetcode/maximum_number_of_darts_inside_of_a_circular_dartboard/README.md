@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Geometry
-**Tags:**
 
 **LeetCode:** [Problem 1453](https://leetcode.com/problems/maximum-number-of-darts-inside-of-a-circular-dartboard/description/)
 

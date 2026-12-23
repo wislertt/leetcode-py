@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1323](https://leetcode.com/problems/maximum-69-number/description/)
 

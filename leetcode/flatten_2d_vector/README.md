@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Design, Array, Two Pointers, Iterator
-**Tags:** grind-75
 
 **LeetCode:** [Problem 251](https://leetcode.com/problems/flatten-2d-vector/description/)
 

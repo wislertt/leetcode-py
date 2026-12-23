@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Depth-First Search, Breadth-First Search, Bidirectional Search
-**Tags:**
 
 **LeetCode:** [Problem 1036](https://leetcode.com/problems/escape-a-large-maze/description/)
 

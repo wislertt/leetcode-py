@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor
-**Tags:**
 
 **LeetCode:** [Problem 1740](https://leetcode.com/problems/find-distance-in-a-binary-tree/description/)
 

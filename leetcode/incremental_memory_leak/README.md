@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1860](https://leetcode.com/problems/incremental-memory-leak/description/)
 

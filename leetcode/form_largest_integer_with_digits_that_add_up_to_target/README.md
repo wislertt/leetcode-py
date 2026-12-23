@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Knapsack Problem, Complete Knapsack
-**Tags:**
 
 **LeetCode:** [Problem 1449](https://leetcode.com/problems/form-largest-integer-with-digits-that-add-up-to-target/description/)
 

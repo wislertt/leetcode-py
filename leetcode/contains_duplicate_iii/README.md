@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Sliding Window, Sorting, Bucket Sort, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 220](https://leetcode.com/problems/contains-duplicate-iii/description/)
 

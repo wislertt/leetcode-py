@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Matrix, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 999](https://leetcode.com/problems/available-captures-for-rook/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Stack, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1006](https://leetcode.com/problems/clumsy-factorial/description/)
 

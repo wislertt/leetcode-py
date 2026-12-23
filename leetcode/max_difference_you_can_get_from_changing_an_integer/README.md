@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1432](https://leetcode.com/problems/max-difference-you-can-get-from-changing-an-integer/description/)
 

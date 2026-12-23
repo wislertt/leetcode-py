@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Linked List, Design, Doubly-Linked List
-**Tags:**
 
 **LeetCode:** [Problem 1797](https://leetcode.com/problems/design-authentication-manager/description/)
 

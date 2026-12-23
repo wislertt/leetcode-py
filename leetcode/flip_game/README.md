@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:** grind-75
 
 **LeetCode:** [Problem 293](https://leetcode.com/problems/flip-game/description/)
 

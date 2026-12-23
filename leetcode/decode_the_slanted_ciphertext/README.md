@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 2075](https://leetcode.com/problems/decode-the-slanted-ciphertext/description/)
 

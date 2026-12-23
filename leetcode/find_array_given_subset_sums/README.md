@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Sorting, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1982](https://leetcode.com/problems/find-array-given-subset-sums/description/)
 

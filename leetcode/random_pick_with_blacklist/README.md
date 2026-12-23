@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Math, Binary Search, Sorting, Randomized
-**Tags:**
 
 **LeetCode:** [Problem 710](https://leetcode.com/problems/random-pick-with-blacklist/description/)
 

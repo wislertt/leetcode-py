@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Tree, Depth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 1022](https://leetcode.com/problems/sum-of-root-to-leaf-binary-numbers/description/)
 

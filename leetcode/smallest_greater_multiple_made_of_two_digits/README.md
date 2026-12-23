@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 1999](https://leetcode.com/problems/smallest-greater-multiple-made-of-two-digits/description/)
 

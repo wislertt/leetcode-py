@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, String
-**Tags:**
 
 **LeetCode:** [Problem 748](https://leetcode.com/problems/shortest-completing-word/description/)
 

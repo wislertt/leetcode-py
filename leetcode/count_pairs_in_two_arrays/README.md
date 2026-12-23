@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Two Pointers, Binary Search, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1885](https://leetcode.com/problems/count-pairs-in-two-arrays/description/)
 

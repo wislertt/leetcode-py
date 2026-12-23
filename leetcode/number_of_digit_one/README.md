@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Dynamic Programming, Recursion
-**Tags:**
 
 **LeetCode:** [Problem 233](https://leetcode.com/problems/number-of-digit-one/description/)
 

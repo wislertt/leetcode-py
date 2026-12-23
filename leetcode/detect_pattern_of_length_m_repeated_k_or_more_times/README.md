@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 1566](https://leetcode.com/problems/detect-pattern-of-length-m-repeated-k-or-more-times/description/)
 

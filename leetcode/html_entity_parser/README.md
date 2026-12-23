@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String
-**Tags:**
 
 **LeetCode:** [Problem 1410](https://leetcode.com/problems/html-entity-parser/description/)
 

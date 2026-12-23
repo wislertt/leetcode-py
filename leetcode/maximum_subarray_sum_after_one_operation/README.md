@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 1746](https://leetcode.com/problems/maximum-subarray-sum-after-one-operation/description/)
 

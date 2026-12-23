@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Divide and Conquer, Dynamic Programming, Tree, Union-Find, Binary Search Tree, Memoization, Combinatorics, Binary Tree, Fermat's Little Theorem
-**Tags:**
 
 **LeetCode:** [Problem 1569](https://leetcode.com/problems/number-of-ways-to-reorder-array-to-get-same-bst/description/)
 

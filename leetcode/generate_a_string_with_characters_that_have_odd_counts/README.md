@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 1374](https://leetcode.com/problems/generate-a-string-with-characters-that-have-odd-counts/description/)
 

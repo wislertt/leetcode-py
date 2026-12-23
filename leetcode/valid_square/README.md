@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Geometry
-**Tags:**
 
 **LeetCode:** [Problem 593](https://leetcode.com/problems/valid-square/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 1446](https://leetcode.com/problems/consecutive-characters/description/)
 

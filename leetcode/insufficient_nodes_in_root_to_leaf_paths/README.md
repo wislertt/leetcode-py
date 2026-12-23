@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Depth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 1080](https://leetcode.com/problems/insufficient-nodes-in-root-to-leaf-paths/description/)
 

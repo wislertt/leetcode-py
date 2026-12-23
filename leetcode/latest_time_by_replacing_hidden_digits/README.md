@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1736](https://leetcode.com/problems/latest-time-by-replacing-hidden-digits/description/)
 

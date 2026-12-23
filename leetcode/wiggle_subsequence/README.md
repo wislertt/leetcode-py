@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 376](https://leetcode.com/problems/wiggle-subsequence/description/)
 

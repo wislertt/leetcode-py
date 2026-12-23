@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Math, Union-Find, Number Theory, Prime Factorization
-**Tags:**
 
 **LeetCode:** [Problem 952](https://leetcode.com/problems/largest-component-size-by-common-factor/description/)
 

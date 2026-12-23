@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Binary Search, Greedy, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 1488](https://leetcode.com/problems/avoid-flood-in-the-city/description/)
 

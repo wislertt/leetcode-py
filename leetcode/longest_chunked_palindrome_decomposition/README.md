@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Two Pointers, String, Dynamic Programming, Greedy, Rolling Hash, Hash Function
-**Tags:**
 
 **LeetCode:** [Problem 1147](https://leetcode.com/problems/longest-chunked-palindrome-decomposition/description/)
 

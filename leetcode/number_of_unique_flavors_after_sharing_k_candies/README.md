@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 2107](https://leetcode.com/problems/number-of-unique-flavors-after-sharing-k-candies/description/)
 

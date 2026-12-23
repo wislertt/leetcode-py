@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 2078](https://leetcode.com/problems/two-furthest-houses-with-different-colors/description/)
 

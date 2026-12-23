@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Hash Table, String, Graph Theory
-**Tags:**
 
 **LeetCode:** [Problem 1153](https://leetcode.com/problems/string-transforms-into-another-string/description/)
 

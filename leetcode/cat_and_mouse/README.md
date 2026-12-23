@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Dynamic Programming, Graph Theory, Topological Sort, Memoization, Minimax, Game Theory, Zero-Sum Game
-**Tags:**
 
 **LeetCode:** [Problem 913](https://leetcode.com/problems/cat-and-mouse/description/)
 

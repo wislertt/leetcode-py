@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1433](https://leetcode.com/problems/check-if-a-string-can-break-another-string/description/)
 

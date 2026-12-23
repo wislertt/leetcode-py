@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Bit Manipulation, Matrix, Bitmask, Bipartite Graph, Successive Shortest Path Algorithm, Matching (Graph), Minimum-Cost Flow, Flow Network
-**Tags:**
 
 **LeetCode:** [Problem 1595](https://leetcode.com/problems/minimum-cost-to-connect-two-groups-of-points/description/)
 

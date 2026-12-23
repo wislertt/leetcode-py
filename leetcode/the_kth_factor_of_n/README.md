@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Number Theory, Prime Factorization
-**Tags:**
 
 **LeetCode:** [Problem 1492](https://leetcode.com/problems/the-kth-factor-of-n/description/)
 

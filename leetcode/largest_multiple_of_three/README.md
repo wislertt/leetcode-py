@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Dynamic Programming, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1363](https://leetcode.com/problems/largest-multiple-of-three/description/)
 

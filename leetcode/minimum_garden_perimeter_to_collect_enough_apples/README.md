@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Binary Search
-**Tags:**
 
 **LeetCode:** [Problem 1954](https://leetcode.com/problems/minimum-garden-perimeter-to-collect-enough-apples/description/)
 

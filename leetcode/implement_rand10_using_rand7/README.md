@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Rejection Sampling, Randomized, Probability and Statistics
-**Tags:**
 
 **LeetCode:** [Problem 470](https://leetcode.com/problems/implement-rand10-using-rand7/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Two Pointers, Bit Manipulation, Matrix, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 832](https://leetcode.com/problems/flipping-an-image/description/)
 

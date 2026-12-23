@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Segment Tree, Queue, Heap (Priority Queue), Prefix Sum, Monotonic Queue
-**Tags:**
 
 **LeetCode:** [Problem 1687](https://leetcode.com/problems/delivering-boxes-from-storage-to-ports/description/)
 

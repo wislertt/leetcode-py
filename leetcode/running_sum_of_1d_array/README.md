@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1480](https://leetcode.com/problems/running-sum-of-1d-array/description/)
 

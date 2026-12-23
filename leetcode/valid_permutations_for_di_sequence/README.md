@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Dynamic Programming, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 903](https://leetcode.com/problems/valid-permutations-for-di-sequence/description/)
 

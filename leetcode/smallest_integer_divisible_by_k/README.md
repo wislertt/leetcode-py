@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Math, Pigeonhole Principle
-**Tags:**
 
 **LeetCode:** [Problem 1015](https://leetcode.com/problems/smallest-integer-divisible-by-k/description/)
 

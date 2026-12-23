@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array
-**Tags:**
 
 **LeetCode:** [Problem 1779](https://leetcode.com/problems/find-nearest-point-that-has-the-same-x-or-y-coordinate/description/)
 

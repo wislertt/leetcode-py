@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1536](https://leetcode.com/problems/minimum-swaps-to-arrange-a-binary-grid/description/)
 

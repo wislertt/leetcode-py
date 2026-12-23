@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Depth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor
-**Tags:**
 
 **LeetCode:** [Problem 1644](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree-ii/description/)
 

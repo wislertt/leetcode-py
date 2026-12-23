@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy, Sorting, Enumeration, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 2171](https://leetcode.com/problems/removing-minimum-number-of-magic-beans/description/)
 

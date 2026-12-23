@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Dynamic Programming, Bit Manipulation, Bitmask
-**Tags:**
 
 **LeetCode:** [Problem 1681](https://leetcode.com/problems/minimum-incompatibility/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Hash Table, String
-**Tags:**
 
 **LeetCode:** [Problem 1832](https://leetcode.com/problems/check-if-the-sentence-is-pangram/description/)
 

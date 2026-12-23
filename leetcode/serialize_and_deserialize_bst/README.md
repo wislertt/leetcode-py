@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Tree, Depth-First Search, Breadth-First Search, Design, Binary Search Tree, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 449](https://leetcode.com/problems/serialize-and-deserialize-bst/description/)
 

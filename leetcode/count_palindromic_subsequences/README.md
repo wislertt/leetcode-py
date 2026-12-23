@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 730](https://leetcode.com/problems/count-palindromic-subsequences/description/)
 

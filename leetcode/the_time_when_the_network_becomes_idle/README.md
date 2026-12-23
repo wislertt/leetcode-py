@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Breadth-First Search, Graph Theory
-**Tags:**
 
 **LeetCode:** [Problem 2039](https://leetcode.com/problems/the-time-when-the-network-becomes-idle/description/)
 

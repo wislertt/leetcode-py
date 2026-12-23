@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 643](https://leetcode.com/problems/maximum-average-subarray-i/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Greedy, Binary Indexed Tree, Segment Tree
-**Tags:**
 
 **LeetCode:** [Problem 1505](https://leetcode.com/problems/minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits/description/)
 

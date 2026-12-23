@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1991](https://leetcode.com/problems/find-the-middle-index-in-array/description/)
 

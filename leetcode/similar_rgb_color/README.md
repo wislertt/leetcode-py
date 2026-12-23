@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, String, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 800](https://leetcode.com/problems/similar-rgb-color/description/)
 

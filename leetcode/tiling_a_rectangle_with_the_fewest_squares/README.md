@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Backtracking
-**Tags:**
 
 **LeetCode:** [Problem 1240](https://leetcode.com/problems/tiling-a-rectangle-with-the-fewest-squares/description/)
 

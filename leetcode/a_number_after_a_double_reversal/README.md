@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math
-**Tags:**
 
 **LeetCode:** [Problem 2119](https://leetcode.com/problems/a-number-after-a-double-reversal/description/)
 

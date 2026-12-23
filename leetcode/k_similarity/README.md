@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Hash Table, String, Breadth-First Search
-**Tags:**
 
 **LeetCode:** [Problem 854](https://leetcode.com/problems/k-similarity/description/)
 

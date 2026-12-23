@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Graph Theory, Topological Sort, Matrix, Directed Acyclic Graph
-**Tags:**
 
 **LeetCode:** [Problem 1591](https://leetcode.com/problems/strange-printer-ii/description/)
 

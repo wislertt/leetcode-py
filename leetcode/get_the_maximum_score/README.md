@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Two Pointers, Dynamic Programming, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1537](https://leetcode.com/problems/get-the-maximum-score/description/)
 

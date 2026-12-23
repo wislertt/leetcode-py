@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Union Find, Graph, Minimum Spanning Tree, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 1135](https://leetcode.com/problems/connecting-cities-with-minimum-cost/description/)
 

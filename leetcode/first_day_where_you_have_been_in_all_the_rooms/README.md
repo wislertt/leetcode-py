@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 1997](https://leetcode.com/problems/first-day-where-you-have-been-in-all-the-rooms/description/)
 

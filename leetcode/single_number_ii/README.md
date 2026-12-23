@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 137](https://leetcode.com/problems/single-number-ii/description/)
 

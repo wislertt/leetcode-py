@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Rolling Hash, Counting, Hash Function
-**Tags:**
 
 **LeetCode:** [Problem 2168](https://leetcode.com/problems/unique-substrings-with-equal-digit-frequency/description/)
 

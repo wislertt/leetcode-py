@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Linked List, Two Pointers
-**Tags:**
 
 **LeetCode:** [Problem 82](https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/description/)
 

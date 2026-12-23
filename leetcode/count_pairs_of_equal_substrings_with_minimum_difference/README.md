@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1794](https://leetcode.com/problems/count-pairs-of-equal-substrings-with-minimum-difference/description/)
 

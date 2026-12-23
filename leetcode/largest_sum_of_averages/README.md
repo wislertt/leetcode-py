@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 813](https://leetcode.com/problems/largest-sum-of-averages/description/)
 

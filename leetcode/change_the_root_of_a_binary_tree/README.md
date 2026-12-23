@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Depth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 1666](https://leetcode.com/problems/change-the-root-of-a-binary-tree/description/)
 

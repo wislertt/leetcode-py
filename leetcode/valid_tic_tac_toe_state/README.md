@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 794](https://leetcode.com/problems/valid-tic-tac-toe-state/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Recursion, String, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 544](https://leetcode.com/problems/output-contest-matches/description/)
 

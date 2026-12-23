@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Math, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1814](https://leetcode.com/problems/count-nice-pairs-in-an-array/description/)
 

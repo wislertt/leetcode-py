@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Stack, Depth-First Search
-**Tags:**
 
 **LeetCode:** [Problem 388](https://leetcode.com/problems/longest-absolute-file-path/description/)
 

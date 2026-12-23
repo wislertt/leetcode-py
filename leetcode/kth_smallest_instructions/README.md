@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Dynamic Programming, Combinatorics
-**Tags:**
 
 **LeetCode:** [Problem 1643](https://leetcode.com/problems/kth-smallest-instructions/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math
-**Tags:**
 
 **LeetCode:** [Problem 172](https://leetcode.com/problems/factorial-trailing-zeroes/description/)
 

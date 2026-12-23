@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Depth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 1339](https://leetcode.com/problems/maximum-product-of-splitted-binary-tree/description/)
 

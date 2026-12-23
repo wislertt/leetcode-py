@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 757](https://leetcode.com/problems/set-intersection-size-at-least-two/description/)
 

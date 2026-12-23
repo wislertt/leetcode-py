@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1744](https://leetcode.com/problems/can-you-eat-your-favorite-candy-on-your-favorite-day/description/)
 

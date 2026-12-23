@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String
-**Tags:**
 
 **LeetCode:** [Problem 1138](https://leetcode.com/problems/alphabet-board-path/description/)
 

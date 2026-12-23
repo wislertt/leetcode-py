@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 1694](https://leetcode.com/problems/reformat-phone-number/description/)
 

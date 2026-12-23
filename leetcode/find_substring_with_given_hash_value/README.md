@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Sliding Window, Rolling Hash, Hash Function
-**Tags:**
 
 **LeetCode:** [Problem 2156](https://leetcode.com/problems/find-substring-with-given-hash-value/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 2036](https://leetcode.com/problems/maximum-alternating-subarray-sum/description/)
 

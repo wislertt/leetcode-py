@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Stack, Greedy, Bracket Sequences
-**Tags:**
 
 **LeetCode:** [Problem 1541](https://leetcode.com/problems/minimum-insertions-to-balance-a-parentheses-string/description/)
 

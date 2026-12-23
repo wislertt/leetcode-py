@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Binary Search, Counting, Enumeration, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1862](https://leetcode.com/problems/sum-of-floored-pairs/description/)
 

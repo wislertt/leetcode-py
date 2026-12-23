@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Stack
-**Tags:**
 
 **LeetCode:** [Problem 636](https://leetcode.com/problems/exclusive-time-of-functions/description/)
 

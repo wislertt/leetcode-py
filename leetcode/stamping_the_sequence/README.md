@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Stack, Greedy, Queue
-**Tags:**
 
 **LeetCode:** [Problem 936](https://leetcode.com/problems/stamping-the-sequence/description/)
 

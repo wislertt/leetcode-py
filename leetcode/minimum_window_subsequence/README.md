@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Dynamic Programming, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 727](https://leetcode.com/problems/minimum-window-subsequence/description/)
 

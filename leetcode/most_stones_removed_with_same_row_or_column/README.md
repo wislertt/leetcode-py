@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Depth-First Search, Union-Find, Graph Theory, Bipartite Graph
-**Tags:**
 
 **LeetCode:** [Problem 947](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/description/)
 

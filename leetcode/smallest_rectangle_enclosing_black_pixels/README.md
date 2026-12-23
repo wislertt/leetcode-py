@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Depth-First Search, Breadth-First Search, Array, Binary Search, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 302](https://leetcode.com/problems/smallest-rectangle-enclosing-black-pixels/description/)
 

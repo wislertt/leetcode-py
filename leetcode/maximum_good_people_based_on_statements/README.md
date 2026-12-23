@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Backtracking, Bit Manipulation, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 2151](https://leetcode.com/problems/maximum-good-people-based-on-statements/description/)
 

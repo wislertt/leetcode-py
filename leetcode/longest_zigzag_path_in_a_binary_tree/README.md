@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Dynamic Programming, Tree, Depth-First Search, Binary Tree, DP on Trees
-**Tags:**
 
 **LeetCode:** [Problem 1372](https://leetcode.com/problems/longest-zigzag-path-in-a-binary-tree/description/)
 

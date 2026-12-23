@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Math, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 976](https://leetcode.com/problems/largest-perimeter-triangle/description/)
 

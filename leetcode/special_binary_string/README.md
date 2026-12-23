@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Divide and Conquer, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 761](https://leetcode.com/problems/special-binary-string/description/)
 

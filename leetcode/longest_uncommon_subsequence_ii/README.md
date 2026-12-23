@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Two Pointers, String, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 522](https://leetcode.com/problems/longest-uncommon-subsequence-ii/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Backtracking, Breadth-First Search
-**Tags:**
 
 **LeetCode:** [Problem 301](https://leetcode.com/problems/remove-invalid-parentheses/description/)
 

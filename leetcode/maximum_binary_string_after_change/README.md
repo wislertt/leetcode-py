@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1702](https://leetcode.com/problems/maximum-binary-string-after-change/description/)
 

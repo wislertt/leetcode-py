@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Dynamic Programming, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 823](https://leetcode.com/problems/binary-trees-with-factors/description/)
 

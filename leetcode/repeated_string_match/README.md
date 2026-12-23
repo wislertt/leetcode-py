@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, String Matching, Z Algorithm, Knuth-Morris-Pratt Algorithm, Boyer-Moore String-Search Algorithm
-**Tags:**
 
 **LeetCode:** [Problem 686](https://leetcode.com/problems/repeated-string-match/description/)
 

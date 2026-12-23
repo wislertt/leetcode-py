@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Matrix, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1706](https://leetcode.com/problems/where-will-the-ball-fall/description/)
 

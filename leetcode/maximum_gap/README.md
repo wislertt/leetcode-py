@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Sorting, Bucket Sort, Radix Sort, Pigeonhole Principle
-**Tags:**
 
 **LeetCode:** [Problem 164](https://leetcode.com/problems/maximum-gap/description/)
 

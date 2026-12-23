@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Bit Manipulation, Bitmask, Bipartite Graph, Matching (Graph), Perfect Matching
-**Tags:**
 
 **LeetCode:** [Problem 1434](https://leetcode.com/problems/number-of-ways-to-wear-different-hats-to-each-other/description/)
 

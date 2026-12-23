@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 1620](https://leetcode.com/problems/coordinate-with-maximum-network-quality/description/)
 

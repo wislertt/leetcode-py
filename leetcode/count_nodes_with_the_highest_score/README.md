@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Tree, Depth-First Search, Binary Tree, DP on Trees
-**Tags:**
 
 **LeetCode:** [Problem 2049](https://leetcode.com/problems/count-nodes-with-the-highest-score/description/)
 

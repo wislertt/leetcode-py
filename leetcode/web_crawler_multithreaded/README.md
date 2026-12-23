@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Depth-First Search, Breadth-First Search, Concurrency
-**Tags:**
 
 **LeetCode:** [Problem 1242](https://leetcode.com/problems/web-crawler-multithreaded/description/)
 

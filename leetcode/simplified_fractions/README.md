@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, String, Number Theory, Euclidean Algorithm, Greatest Common Divisor
-**Tags:**
 
 **LeetCode:** [Problem 1447](https://leetcode.com/problems/simplified-fractions/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Sorting, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1657](https://leetcode.com/problems/determine-if-two-strings-are-close/description/)
 

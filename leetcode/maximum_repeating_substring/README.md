@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String, Dynamic Programming, String Matching
-**Tags:**
 
 **LeetCode:** [Problem 1668](https://leetcode.com/problems/maximum-repeating-substring/description/)
 

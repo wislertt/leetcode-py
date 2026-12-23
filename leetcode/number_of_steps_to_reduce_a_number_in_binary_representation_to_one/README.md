@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Bit Manipulation, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1404](https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/description/)
 

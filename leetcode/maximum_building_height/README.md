@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1840](https://leetcode.com/problems/maximum-building-height/description/)
 

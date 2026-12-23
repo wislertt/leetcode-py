@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Sorting, Counting
-**Tags:**
 
 **LeetCode:** [Problem 2148](https://leetcode.com/problems/count-elements-with-strictly-smaller-and-greater-elements/description/)
 

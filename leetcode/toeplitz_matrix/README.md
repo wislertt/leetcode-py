@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 766](https://leetcode.com/problems/toeplitz-matrix/description/)
 

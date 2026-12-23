@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Backtracking, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 2178](https://leetcode.com/problems/maximum-split-of-positive-even-integers/description/)
 

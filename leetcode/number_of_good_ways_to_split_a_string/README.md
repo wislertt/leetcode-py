@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Dynamic Programming, Bit Manipulation, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1525](https://leetcode.com/problems/number-of-good-ways-to-split-a-string/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Search, Sorting, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 1818](https://leetcode.com/problems/minimum-absolute-sum-difference/description/)
 

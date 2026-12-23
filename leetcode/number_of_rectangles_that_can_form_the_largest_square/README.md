@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array
-**Tags:**
 
 **LeetCode:** [Problem 1725](https://leetcode.com/problems/number-of-rectangles-that-can-form-the-largest-square/description/)
 

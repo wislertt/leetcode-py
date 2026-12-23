@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Brainteaser
-**Tags:**
 
 **LeetCode:** [Problem 319](https://leetcode.com/problems/bulb-switcher/description/)
 

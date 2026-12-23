@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1535](https://leetcode.com/problems/find-the-winner-of-an-array-game/description/)
 

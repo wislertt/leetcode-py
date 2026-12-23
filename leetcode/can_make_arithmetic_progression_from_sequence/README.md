@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1502](https://leetcode.com/problems/can-make-arithmetic-progression-from-sequence/description/)
 

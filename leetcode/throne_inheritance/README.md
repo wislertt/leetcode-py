@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Tree, Depth-First Search, Design
-**Tags:**
 
 **LeetCode:** [Problem 1600](https://leetcode.com/problems/throne-inheritance/description/)
 

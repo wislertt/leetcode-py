@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 2079](https://leetcode.com/problems/watering-plants/description/)
 

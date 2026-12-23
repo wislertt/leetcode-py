@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 985](https://leetcode.com/problems/sum-even-after-queries/description/)
 

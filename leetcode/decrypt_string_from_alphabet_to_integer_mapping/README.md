@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 1309](https://leetcode.com/problems/decrypt-string-from-alphabet-to-integer-mapping/description/)
 

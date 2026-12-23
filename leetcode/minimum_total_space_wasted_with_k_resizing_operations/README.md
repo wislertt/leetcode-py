@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1959](https://leetcode.com/problems/minimum-total-space-wasted-with-k-resizing-operations/description/)
 

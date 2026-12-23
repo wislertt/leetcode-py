@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, String
-**Tags:**
 
 **LeetCode:** [Problem 564](https://leetcode.com/problems/find-the-closest-palindrome/description/)
 

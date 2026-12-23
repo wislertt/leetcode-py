@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Two Pointers, Binary Search, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1712](https://leetcode.com/problems/ways-to-split-array-into-three-subarrays/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Binary Search, Reservoir Sampling, Prefix Sum, Randomized
-**Tags:**
 
 **LeetCode:** [Problem 497](https://leetcode.com/problems/random-point-in-non-overlapping-rectangles/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table
-**Tags:**
 
 **LeetCode:** [Problem 697](https://leetcode.com/problems/degree-of-an-array/description/)
 

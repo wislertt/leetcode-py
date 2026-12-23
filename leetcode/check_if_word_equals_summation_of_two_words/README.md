@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 1880](https://leetcode.com/problems/check-if-word-equals-summation-of-two-words/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Math, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 957](https://leetcode.com/problems/prison-cells-after-n-days/description/)
 

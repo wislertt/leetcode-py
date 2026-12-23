@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Dynamic Programming, Graph Theory, Topological Sort, Memoization, Minimax, Matrix, Game Theory, Zero-Sum Game
-**Tags:**
 
 **LeetCode:** [Problem 1728](https://leetcode.com/problems/cat-and-mouse-ii/description/)
 

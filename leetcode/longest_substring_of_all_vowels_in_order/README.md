@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 1839](https://leetcode.com/problems/longest-substring-of-all-vowels-in-order/description/)
 

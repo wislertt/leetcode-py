@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1599](https://leetcode.com/problems/maximum-profit-of-operating-a-centennial-wheel/description/)
 

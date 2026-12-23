@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String
-**Tags:**
 
 **LeetCode:** [Problem 966](https://leetcode.com/problems/vowel-spellchecker/description/)
 

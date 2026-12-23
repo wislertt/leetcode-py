@@ -245,15 +245,10 @@ def render_problem_page(
         "| --- | --- |",
         f"| {mdx_escape(complexity['time']) or '-'} | {mdx_escape(complexity['space']) or '-'} |",
         "",
-        "## Tags",
-        "",
     ]
     if collections:
-        lines.append(
-            ", ".join(f"[{COLLECTION_META[tag]['label']}](/catalog/{tag})" for tag in collections)
-            + "."
-        )
-    lines.append("")
+        links = (f"[{COLLECTION_META[tag]['label']}](/catalog/{tag})" for tag in collections)
+        lines += ["## Tags", "", ", ".join(links) + "."]
     # Normalize the final page once: strip trailing whitespace per line and end
     # with exactly one newline, matching pre-commit's trailing-whitespace and
     # end-of-file-fixer hooks. A mismatch here makes the hooks and this script

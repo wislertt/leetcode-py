@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, String, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 2011](https://leetcode.com/problems/final-value-of-variable-after-performing-operations/description/)
 

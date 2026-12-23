@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Binary Search, Greedy, Sorting, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 1648](https://leetcode.com/problems/sell-diminishing-valued-colored-balls/description/)
 

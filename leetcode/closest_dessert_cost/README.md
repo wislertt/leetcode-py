@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Backtracking, Knapsack Problem, Mixed Knapsack
-**Tags:**
 
 **LeetCode:** [Problem 1774](https://leetcode.com/problems/closest-dessert-cost/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, String
-**Tags:**
 
 **LeetCode:** [Problem 1816](https://leetcode.com/problems/truncate-sentence/description/)
 

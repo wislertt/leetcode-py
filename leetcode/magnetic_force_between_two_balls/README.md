@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Search, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1552](https://leetcode.com/problems/magnetic-force-between-two-balls/description/)
 

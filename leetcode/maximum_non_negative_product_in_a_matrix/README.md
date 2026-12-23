@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1594](https://leetcode.com/problems/maximum-non-negative-product-in-a-matrix/description/)
 

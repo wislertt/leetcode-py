@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Hash Table, String, Stack, Recursion
-**Tags:**
 
 **LeetCode:** [Problem 736](https://leetcode.com/problems/parse-lisp-expression/description/)
 

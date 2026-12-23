@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String
-**Tags:**
 
 **LeetCode:** [Problem 1807](https://leetcode.com/problems/evaluate-the-bracket-pairs-of-a-string/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Tree, Depth-First Search, Number Theory
-**Tags:**
 
 **LeetCode:** [Problem 1766](https://leetcode.com/problems/tree-of-coprimes/description/)
 

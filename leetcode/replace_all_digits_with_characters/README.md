@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 1844](https://leetcode.com/problems/replace-all-digits-with-characters/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Backtracking
-**Tags:**
 
 **LeetCode:** [Problem 679](https://leetcode.com/problems/game-24/description/)
 

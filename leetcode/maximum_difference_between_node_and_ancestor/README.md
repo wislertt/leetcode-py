@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Depth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 1026](https://leetcode.com/problems/maximum-difference-between-node-and-ancestor/description/)
 

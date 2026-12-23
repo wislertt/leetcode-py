@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String, Sorting, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 1418](https://leetcode.com/problems/display-table-of-food-orders-in-a-restaurant/description/)
 

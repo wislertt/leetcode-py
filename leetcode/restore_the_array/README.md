@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 1416](https://leetcode.com/problems/restore-the-array/description/)
 

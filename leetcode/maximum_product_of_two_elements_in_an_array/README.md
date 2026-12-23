@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Sorting, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 1464](https://leetcode.com/problems/maximum-product-of-two-elements-in-an-array/description/)
 

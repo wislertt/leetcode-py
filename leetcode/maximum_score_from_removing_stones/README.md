@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Greedy, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 1753](https://leetcode.com/problems/maximum-score-from-removing-stones/description/)
 

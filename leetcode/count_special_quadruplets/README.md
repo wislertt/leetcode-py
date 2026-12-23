@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 1995](https://leetcode.com/problems/count-special-quadruplets/description/)
 

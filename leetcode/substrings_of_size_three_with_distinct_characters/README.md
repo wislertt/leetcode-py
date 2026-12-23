@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Hash Table, String, Sliding Window, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1876](https://leetcode.com/problems/substrings-of-size-three-with-distinct-characters/description/)
 

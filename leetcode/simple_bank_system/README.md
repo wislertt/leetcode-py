@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Design, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 2043](https://leetcode.com/problems/simple-bank-system/description/)
 

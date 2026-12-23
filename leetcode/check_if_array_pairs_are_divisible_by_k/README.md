@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1497](https://leetcode.com/problems/check-if-array-pairs-are-divisible-by-k/description/)
 

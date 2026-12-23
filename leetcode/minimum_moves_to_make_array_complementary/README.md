@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1674](https://leetcode.com/problems/minimum-moves-to-make-array-complementary/description/)
 

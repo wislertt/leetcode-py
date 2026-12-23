@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 2164](https://leetcode.com/problems/sort-even-and-odd-indices-independently/description/)
 

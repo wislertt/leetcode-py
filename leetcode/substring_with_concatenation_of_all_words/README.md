@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Hash Table, String, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 30](https://leetcode.com/problems/substring-with-concatenation-of-all-words/description/)
 

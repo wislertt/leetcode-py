@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 2081](https://leetcode.com/problems/sum-of-k-mirror-numbers/description/)
 

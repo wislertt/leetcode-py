@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Tree, Depth-First Search, Binary Tree, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1612](https://leetcode.com/problems/check-if-two-expression-trees-are-equivalent/description/)
 

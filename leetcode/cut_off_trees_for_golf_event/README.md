@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Breadth-First Search, Heap (Priority Queue), Matrix
-**Tags:**
 
 **LeetCode:** [Problem 675](https://leetcode.com/problems/cut-off-trees-for-golf-event/description/)
 

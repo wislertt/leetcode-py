@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Hash Table, String, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 1542](https://leetcode.com/problems/find-longest-awesome-substring/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Bit Manipulation, Array, String, Backtracking
-**Tags:**
 
 **LeetCode:** [Problem 411](https://leetcode.com/problems/minimum-unique-word-abbreviation/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Two Pointers, Binary Search, Greedy, Queue, Sorting, Monotonic Queue
-**Tags:**
 
 **LeetCode:** [Problem 2071](https://leetcode.com/problems/maximum-number-of-tasks-you-can-assign/description/)
 

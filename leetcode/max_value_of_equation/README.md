@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue
-**Tags:**
 
 **LeetCode:** [Problem 1499](https://leetcode.com/problems/max-value-of-equation/description/)
 

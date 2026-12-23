@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 313](https://leetcode.com/problems/super-ugly-number/description/)
 

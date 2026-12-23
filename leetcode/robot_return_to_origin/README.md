@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 657](https://leetcode.com/problems/robot-return-to-origin/description/)
 

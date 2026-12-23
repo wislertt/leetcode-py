@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1881](https://leetcode.com/problems/maximum-value-after-insertion/description/)
 

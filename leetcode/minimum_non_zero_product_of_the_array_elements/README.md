@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Greedy, Recursion
-**Tags:**
 
 **LeetCode:** [Problem 1969](https://leetcode.com/problems/minimum-non-zero-product-of-the-array-elements/description/)
 

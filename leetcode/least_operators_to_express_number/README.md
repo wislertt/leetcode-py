@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Dynamic Programming, Memoization
-**Tags:**
 
 **LeetCode:** [Problem 964](https://leetcode.com/problems/least-operators-to-express-number/description/)
 

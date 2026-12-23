@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1748](https://leetcode.com/problems/sum-of-unique-elements/description/)
 

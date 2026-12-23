@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math
-**Tags:**
 
 **LeetCode:** [Problem 573](https://leetcode.com/problems/squirrel-simulation/description/)
 

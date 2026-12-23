@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, Primality Test, Sieve Theory, Prime Number Sieve
-**Tags:**
 
 **LeetCode:** [Problem 1175](https://leetcode.com/problems/prime-arrangements/description/)
 

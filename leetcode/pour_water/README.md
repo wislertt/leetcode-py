@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 755](https://leetcode.com/problems/pour-water/description/)
 

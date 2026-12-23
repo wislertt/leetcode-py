@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Hash Table, String, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1520](https://leetcode.com/problems/maximum-number-of-non-overlapping-substrings/description/)
 

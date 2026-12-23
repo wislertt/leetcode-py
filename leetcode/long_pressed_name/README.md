@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Two Pointers, String
-**Tags:**
 
 **LeetCode:** [Problem 925](https://leetcode.com/problems/long-pressed-name/description/)
 

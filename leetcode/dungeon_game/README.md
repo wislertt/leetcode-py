@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 174](https://leetcode.com/problems/dungeon-game/description/)
 

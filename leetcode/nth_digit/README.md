@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Binary Search
-**Tags:**
 
 **LeetCode:** [Problem 400](https://leetcode.com/problems/nth-digit/description/)
 

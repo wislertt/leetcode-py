@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, Enumeration, Number Theory, Prime Factorization, Sieve Theory
-**Tags:**
 
 **LeetCode:** [Problem 1952](https://leetcode.com/problems/three-divisors/description/)
 

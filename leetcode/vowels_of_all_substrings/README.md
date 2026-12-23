@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, String, Dynamic Programming, Combinatorics
-**Tags:**
 
 **LeetCode:** [Problem 2063](https://leetcode.com/problems/vowels-of-all-substrings/description/)
 

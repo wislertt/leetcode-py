@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Matrix, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1914](https://leetcode.com/problems/cyclically-rotating-a-grid/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Dynamic Programming, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 1638](https://leetcode.com/problems/count-substrings-that-differ-by-one-character/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1419](https://leetcode.com/problems/minimum-number-of-frogs-croaking/description/)
 

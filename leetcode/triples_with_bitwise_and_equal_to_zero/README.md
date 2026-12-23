@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 982](https://leetcode.com/problems/triples-with-bitwise-and-equal-to-zero/description/)
 

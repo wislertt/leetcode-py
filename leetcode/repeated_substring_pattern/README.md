@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String, String Matching
-**Tags:**
 
 **LeetCode:** [Problem 459](https://leetcode.com/problems/repeated-substring-pattern/description/)
 

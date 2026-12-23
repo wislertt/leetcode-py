@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 1678](https://leetcode.com/problems/goal-parser-interpretation/description/)
 

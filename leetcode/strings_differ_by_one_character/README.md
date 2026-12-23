@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Rolling Hash, Hash Function
-**Tags:**
 
 **LeetCode:** [Problem 1554](https://leetcode.com/problems/strings-differ-by-one-character/description/)
 

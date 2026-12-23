@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Memoization
-**Tags:**
 
 **LeetCode:** [Problem 1575](https://leetcode.com/problems/count-all-possible-routes/description/)
 

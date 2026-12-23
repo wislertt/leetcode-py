@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String
-**Tags:**
 
 **LeetCode:** [Problem 890](https://leetcode.com/problems/find-and-replace-pattern/description/)
 

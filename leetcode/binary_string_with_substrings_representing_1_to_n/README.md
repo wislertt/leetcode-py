@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Bit Manipulation, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 1016](https://leetcode.com/problems/binary-string-with-substrings-representing-1-to-n/description/)
 

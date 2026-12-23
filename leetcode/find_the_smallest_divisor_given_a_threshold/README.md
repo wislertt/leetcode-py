@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Search
-**Tags:**
 
 **LeetCode:** [Problem 1283](https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/description/)
 

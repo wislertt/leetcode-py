@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, String, Binary Search, Interactive
-**Tags:**
 
 **LeetCode:** [Problem 1618](https://leetcode.com/problems/maximum-font-to-fit-a-sentence-in-a-screen/description/)
 

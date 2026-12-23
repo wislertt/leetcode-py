@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Stack, Monotonic Stack, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1124](https://leetcode.com/problems/longest-well-performing-interval/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Number Theory
-**Tags:**
 
 **LeetCode:** [Problem 2117](https://leetcode.com/problems/abbreviating-the-product-of-a-range/description/)
 

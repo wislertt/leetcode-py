@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String, Greedy, Counting
-**Tags:**
 
 **LeetCode:** [Problem 2131](https://leetcode.com/problems/longest-palindrome-by-concatenating-two-letter-words/description/)
 

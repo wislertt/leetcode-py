@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Recursion
-**Tags:**
 
 **LeetCode:** [Problem 60](https://leetcode.com/problems/permutation-sequence/description/)
 

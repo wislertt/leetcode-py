@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Number Theory, Bézout's Lemma, Euclidean Algorithm, Greatest Common Divisor, Extended Euclidean Algorithm
-**Tags:**
 
 **LeetCode:** [Problem 1250](https://leetcode.com/problems/check-if-it-is-a-good-array/description/)
 

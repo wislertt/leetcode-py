@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1331](https://leetcode.com/problems/rank-transform-of-an-array/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Breadth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 1602](https://leetcode.com/problems/find-nearest-right-node-in-binary-tree/description/)
 

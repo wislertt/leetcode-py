@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Hash Table, Two Pointers, String, Backtracking, Counting, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 2014](https://leetcode.com/problems/longest-subsequence-repeated-k-times/description/)
 

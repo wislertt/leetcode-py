@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 2031](https://leetcode.com/problems/count-subarrays-with-more-ones-than-zeros/description/)
 

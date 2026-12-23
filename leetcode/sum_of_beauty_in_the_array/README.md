@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array
-**Tags:**
 
 **LeetCode:** [Problem 2012](https://leetcode.com/problems/sum-of-beauty-in-the-array/description/)
 

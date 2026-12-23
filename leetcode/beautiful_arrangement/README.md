@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask
-**Tags:**
 
 **LeetCode:** [Problem 526](https://leetcode.com/problems/beautiful-arrangement/description/)
 

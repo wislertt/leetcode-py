@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Search
-**Tags:**
 
 **LeetCode:** [Problem 275](https://leetcode.com/problems/h-index-ii/description/)
 

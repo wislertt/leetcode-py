@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1704](https://leetcode.com/problems/determine-if-string-halves-are-alike/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math
-**Tags:**
 
 **LeetCode:** [Problem 453](https://leetcode.com/problems/minimum-moves-to-equal-array-elements/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1010](https://leetcode.com/problems/pairs-of-songs-with-total-durations-divisible-by-60/description/)
 

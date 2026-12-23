@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, String, Dynamic Programming, Graph Theory
-**Tags:**
 
 **LeetCode:** [Problem 1548](https://leetcode.com/problems/the-most-similar-path-in-a-graph/description/)
 

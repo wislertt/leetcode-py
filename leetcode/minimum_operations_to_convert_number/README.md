@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Breadth-First Search
-**Tags:**
 
 **LeetCode:** [Problem 2059](https://leetcode.com/problems/minimum-operations-to-convert-number/description/)
 

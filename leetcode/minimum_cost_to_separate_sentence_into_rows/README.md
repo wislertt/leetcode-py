@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 2052](https://leetcode.com/problems/minimum-cost-to-separate-sentence-into-rows/description/)
 

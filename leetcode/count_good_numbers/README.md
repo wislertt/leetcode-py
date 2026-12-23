@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Recursion
-**Tags:**
 
 **LeetCode:** [Problem 1922](https://leetcode.com/problems/count-good-numbers/description/)
 

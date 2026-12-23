@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Binary Search, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1562](https://leetcode.com/problems/find-latest-group-of-size-m/description/)
 

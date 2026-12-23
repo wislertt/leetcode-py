@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1413](https://leetcode.com/problems/minimum-value-to-get-positive-step-by-step-sum/description/)
 

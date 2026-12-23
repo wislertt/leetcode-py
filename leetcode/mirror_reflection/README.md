@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Geometry, Number Theory
-**Tags:**
 
 **LeetCode:** [Problem 858](https://leetcode.com/problems/mirror-reflection/description/)
 

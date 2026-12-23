@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Binary Search, Design, Binary Indexed Tree, Segment Tree, Sqrt Decomposition, Boyer–Moore Majority Vote Algorithm
-**Tags:**
 
 **LeetCode:** [Problem 1157](https://leetcode.com/problems/online-majority-element-in-subarray/description/)
 

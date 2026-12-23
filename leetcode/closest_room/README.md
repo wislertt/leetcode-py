@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Binary Search, Sorting, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 1847](https://leetcode.com/problems/closest-room/description/)
 

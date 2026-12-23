@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 910](https://leetcode.com/problems/smallest-range-ii/description/)
 

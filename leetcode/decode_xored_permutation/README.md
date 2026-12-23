@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 1734](https://leetcode.com/problems/decode-xored-permutation/description/)
 

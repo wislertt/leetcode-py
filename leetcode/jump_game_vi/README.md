@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Queue, Heap (Priority Queue), Monotonic Queue
-**Tags:**
 
 **LeetCode:** [Problem 1696](https://leetcode.com/problems/jump-game-vi/description/)
 

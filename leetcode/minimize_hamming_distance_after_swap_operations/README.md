@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Depth-First Search, Union-Find
-**Tags:**
 
 **LeetCode:** [Problem 1722](https://leetcode.com/problems/minimize-hamming-distance-after-swap-operations/description/)
 

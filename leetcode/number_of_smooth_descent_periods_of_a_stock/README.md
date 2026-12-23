@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Two Pointers, Dynamic Programming, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 2110](https://leetcode.com/problems/number-of-smooth-descent-periods-of-a-stock/description/)
 

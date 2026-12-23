@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Linked List, Divide and Conquer, Design, Simulation, Doubly-Linked List, Sqrt Decomposition, Treap, Splay Tree
-**Tags:**
 
 **LeetCode:** [Problem 1756](https://leetcode.com/problems/design-most-recently-used-queue/description/)
 

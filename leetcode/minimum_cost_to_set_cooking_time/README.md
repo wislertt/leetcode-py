@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 2162](https://leetcode.com/problems/minimum-cost-to-set-cooking-time/description/)
 

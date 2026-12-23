@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, String, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 906](https://leetcode.com/problems/super-palindromes/description/)
 

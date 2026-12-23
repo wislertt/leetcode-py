@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Dynamic Programming, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1478](https://leetcode.com/problems/allocate-mailboxes/description/)
 

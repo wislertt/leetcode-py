@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1583](https://leetcode.com/problems/count-unhappy-friends/description/)
 

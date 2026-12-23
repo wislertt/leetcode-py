@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Greedy, Minimax, Counting, Game Theory, Nim Game, Zero-Sum Game
-**Tags:**
 
 **LeetCode:** [Problem 2029](https://leetcode.com/problems/stone-game-ix/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, String
-**Tags:**
 
 **LeetCode:** [Problem 972](https://leetcode.com/problems/equal-rational-numbers/description/)
 

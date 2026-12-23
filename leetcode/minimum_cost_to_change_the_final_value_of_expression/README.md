@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, String, Dynamic Programming, Stack
-**Tags:**
 
 **LeetCode:** [Problem 1896](https://leetcode.com/problems/minimum-cost-to-change-the-final-value-of-expression/description/)
 

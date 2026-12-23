@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Union-Find, Number Theory
-**Tags:**
 
 **LeetCode:** [Problem 1627](https://leetcode.com/problems/graph-connectivity-with-threshold/description/)
 

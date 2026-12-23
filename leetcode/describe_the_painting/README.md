@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Sorting, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1943](https://leetcode.com/problems/describe-the-painting/description/)
 

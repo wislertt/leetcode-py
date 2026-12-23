@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Design, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 2069](https://leetcode.com/problems/walking-robot-simulation-ii/description/)
 

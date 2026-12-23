@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Greedy, Sliding Window, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1703](https://leetcode.com/problems/minimum-adjacent-swaps-for-k-consecutive-ones/description/)
 

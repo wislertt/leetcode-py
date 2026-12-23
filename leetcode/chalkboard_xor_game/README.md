@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Bit Manipulation, Brainteaser, Game Theory
-**Tags:**
 
 **LeetCode:** [Problem 810](https://leetcode.com/problems/chalkboard-xor-game/description/)
 

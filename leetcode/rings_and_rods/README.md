@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Hash Table, String
-**Tags:**
 
 **LeetCode:** [Problem 2103](https://leetcode.com/problems/rings-and-rods/description/)
 

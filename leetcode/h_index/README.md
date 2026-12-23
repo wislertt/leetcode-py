@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Sorting, Counting Sort
-**Tags:**
 
 **LeetCode:** [Problem 274](https://leetcode.com/problems/h-index/description/)
 

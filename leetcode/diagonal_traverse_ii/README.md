@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Sorting, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 1424](https://leetcode.com/problems/diagonal-traverse-ii/description/)
 

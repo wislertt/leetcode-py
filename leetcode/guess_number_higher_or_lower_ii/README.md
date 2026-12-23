@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Dynamic Programming, Minimax, Game Theory
-**Tags:**
 
 **LeetCode:** [Problem 375](https://leetcode.com/problems/guess-number-higher-or-lower-ii/description/)
 

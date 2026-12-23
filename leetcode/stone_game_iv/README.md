@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Dynamic Programming, Minimax, Game Theory, Nim Game, Sprague–Grundy Theorem, Zero-Sum Game
-**Tags:**
 
 **LeetCode:** [Problem 1510](https://leetcode.com/problems/stone-game-iv/description/)
 

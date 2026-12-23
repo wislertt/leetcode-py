@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 1119](https://leetcode.com/problems/remove-vowels-from-a-string/description/)
 

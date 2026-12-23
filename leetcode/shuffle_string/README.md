@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, String
-**Tags:**
 
 **LeetCode:** [Problem 1528](https://leetcode.com/problems/shuffle-string/description/)
 

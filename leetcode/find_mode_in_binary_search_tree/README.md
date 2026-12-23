@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Tree, Depth-First Search, Binary Search Tree, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 501](https://leetcode.com/problems/find-mode-in-binary-search-tree/description/)
 

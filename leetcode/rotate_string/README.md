@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String, String Matching
-**Tags:**
 
 **LeetCode:** [Problem 796](https://leetcode.com/problems/rotate-string/description/)
 

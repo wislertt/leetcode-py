@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Binary Search
-**Tags:**
 
 **LeetCode:** [Problem 754](https://leetcode.com/problems/reach-a-number/description/)
 

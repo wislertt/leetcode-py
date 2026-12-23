@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask
-**Tags:**
 
 **LeetCode:** [Problem 1986](https://leetcode.com/problems/minimum-number-of-work-sessions-to-finish-the-tasks/description/)
 

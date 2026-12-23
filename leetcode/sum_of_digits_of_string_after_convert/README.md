@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1945](https://leetcode.com/problems/sum-of-digits-of-string-after-convert/description/)
 

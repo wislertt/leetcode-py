@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Dynamic Programming, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1977](https://leetcode.com/problems/number-of-ways-to-separate-numbers/description/)
 

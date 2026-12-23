@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 2060](https://leetcode.com/problems/check-if-an-original-string-exists-given-two-encoded-strings/description/)
 

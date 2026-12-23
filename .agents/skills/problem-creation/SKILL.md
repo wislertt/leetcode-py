@@ -26,13 +26,13 @@ When user requests a problem by **number** or **name/slug**, the assistant will:
 uv run python scripts/problem_creation/next_problem.py --take 1
 ```
 
-It prints the next problem as `NUMBER TAG NAME SOURCE`. The source `unscrapable` means a premium problem.
+It prints the next problem as `NUMBER TAG NAME SOURCE`. The source `unscrapable` means a premium problem. The source `new` means the lowest number that no problem list and no problem here has: its tag prints as `none` and its name as `(unknown until scraped)`. No line names the topics, so scrape the problem to learn them.
 
 Read the page beside this file that your problem needs:
 
 - [`special-types.md`](special-types.md): the problem has a tree, a linked list, a trie or its own node class, it is a design or interactive problem, or the user wants several solution classes.
 - [`premium.md`](premium.md): the scrape says that the problem is premium.
-- [`tags.md`](tags.md): you set `_tags` or edit `tags.json5`.
+- [`tags.md`](tags.md): you list a tag in `_tags` or edit `tags.json5`.
 
 ## Scraping
 
@@ -90,7 +90,7 @@ The template below is JSON5 only so that it can hold comments. Write the real fi
     problem_title: "Valid Anagram", // Exact title from LeetCode
     difficulty: "Easy", // Easy, Medium, Hard
     topics: "Hash Table, String, Sorting", // Comma-separated topics from LeetCode
-    _tags: { list: ["grind-75"] }, // Optional: common problem set tags
+    _tags: { list: ["grind-75"] }, // Required: common problem set tags, [] when none
     // Use _tags wrapper for cookiecutter lists
 
     // === README CONTENT ===

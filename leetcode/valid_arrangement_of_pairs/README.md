@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Depth-First Search, Graph Theory, Eulerian Circuit, Eulerian Path, Semi-Eulerian Graph
-**Tags:**
 
 **LeetCode:** [Problem 2097](https://leetcode.com/problems/valid-arrangement-of-pairs/description/)
 

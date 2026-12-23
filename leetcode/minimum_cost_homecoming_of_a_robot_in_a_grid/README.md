@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 2087](https://leetcode.com/problems/minimum-cost-homecoming-of-a-robot-in-a-grid/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1874](https://leetcode.com/problems/minimize-product-sum-of-two-arrays/description/)
 

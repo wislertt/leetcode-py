@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, String, Union-Find, Graph Theory
-**Tags:**
 
 **LeetCode:** [Problem 990](https://leetcode.com/problems/satisfiability-of-equality-equations/description/)
 

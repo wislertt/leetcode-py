@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 1869](https://leetcode.com/problems/longer-contiguous-segments-of-ones-than-zeros/description/)
 

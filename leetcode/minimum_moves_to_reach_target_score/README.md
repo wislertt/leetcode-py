@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 2139](https://leetcode.com/problems/minimum-moves-to-reach-target-score/description/)
 

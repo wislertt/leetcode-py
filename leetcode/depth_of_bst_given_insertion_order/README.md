@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Tree, Binary Search Tree, Binary Tree, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 1902](https://leetcode.com/problems/depth-of-bst-given-insertion-order/description/)
 

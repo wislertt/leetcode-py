@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Stack, Monotonic Stack, Cartesian Tree
-**Tags:**
 
 **LeetCode:** [Problem 1950](https://leetcode.com/problems/maximum-of-minimum-values-in-all-subarrays/description/)
 

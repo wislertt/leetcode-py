@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Depth-First Search, Union-Find, Graph Theory, Design, Sorting, Heap (Priority Queue), Minimum Spanning Tree
-**Tags:**
 
 **LeetCode:** [Problem 1724](https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths-ii/description/)
 

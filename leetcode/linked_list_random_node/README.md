@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Linked List, Math, Reservoir Sampling, Randomized
-**Tags:**
 
 **LeetCode:** [Problem 382](https://leetcode.com/problems/linked-list-random-node/description/)
 

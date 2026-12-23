@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1953](https://leetcode.com/problems/maximum-number-of-weeks-for-which-you-can-work/description/)
 

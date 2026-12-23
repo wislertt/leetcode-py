@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 2133](https://leetcode.com/problems/check-if-every-row-and-column-contains-all-numbers/description/)
 

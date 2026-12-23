@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Dynamic Programming, Combinatorics, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1621](https://leetcode.com/problems/number-of-sets-of-k-non-overlapping-line-segments/description/)
 

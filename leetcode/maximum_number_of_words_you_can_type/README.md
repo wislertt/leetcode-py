@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Hash Table, String
-**Tags:**
 
 **LeetCode:** [Problem 1935](https://leetcode.com/problems/maximum-number-of-words-you-can-type/description/)
 

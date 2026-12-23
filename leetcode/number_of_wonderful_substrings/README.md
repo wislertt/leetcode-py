@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Bit Manipulation, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1915](https://leetcode.com/problems/number-of-wonderful-substrings/description/)
 

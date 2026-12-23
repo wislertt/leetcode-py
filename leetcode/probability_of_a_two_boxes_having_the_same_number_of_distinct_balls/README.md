@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Dynamic Programming, Backtracking, Combinatorics, Probability and Statistics
-**Tags:**
 
 **LeetCode:** [Problem 1467](https://leetcode.com/problems/probability-of-a-two-boxes-having-the-same-number-of-distinct-balls/description/)
 

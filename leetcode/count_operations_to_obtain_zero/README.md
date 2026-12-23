@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 2169](https://leetcode.com/problems/count-operations-to-obtain-zero/description/)
 

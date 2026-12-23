@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Bit Manipulation, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1680](https://leetcode.com/problems/concatenation-of-consecutive-binary-numbers/description/)
 

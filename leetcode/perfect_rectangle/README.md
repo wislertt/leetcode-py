@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Math, Geometry, Sweep Line
-**Tags:**
 
 **LeetCode:** [Problem 391](https://leetcode.com/problems/perfect-rectangle/description/)
 

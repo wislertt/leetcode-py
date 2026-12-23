@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, String
-**Tags:**
 
 **LeetCode:** [Problem 171](https://leetcode.com/problems/excel-sheet-column-number/description/)
 

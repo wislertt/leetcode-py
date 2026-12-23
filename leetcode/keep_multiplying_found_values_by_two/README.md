@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, Sorting, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 2154](https://leetcode.com/problems/keep-multiplying-found-values-by-two/description/)
 

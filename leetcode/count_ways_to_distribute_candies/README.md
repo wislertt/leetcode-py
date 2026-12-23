@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 1692](https://leetcode.com/problems/count-ways-to-distribute-candies/description/)
 

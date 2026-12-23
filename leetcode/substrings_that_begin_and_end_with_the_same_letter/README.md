@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Math, String, Counting, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 2083](https://leetcode.com/problems/substrings-that-begin-and-end-with-the-same-letter/description/)
 

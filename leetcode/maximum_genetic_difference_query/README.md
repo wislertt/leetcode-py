@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Bit Manipulation, Depth-First Search, Trie
-**Tags:**
 
 **LeetCode:** [Problem 1938](https://leetcode.com/problems/maximum-genetic-difference-query/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Two Pointers, Greedy, String Matching, Knuth–Morris–Pratt Algorithm
-**Tags:**
 
 **LeetCode:** [Problem 1764](https://leetcode.com/problems/form-array-by-concatenating-subarrays-of-another-array/description/)
 

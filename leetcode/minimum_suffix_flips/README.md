@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1529](https://leetcode.com/problems/minimum-suffix-flips/description/)
 

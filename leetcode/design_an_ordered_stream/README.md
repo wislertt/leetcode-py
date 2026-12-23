@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, Design, Data Stream
-**Tags:**
 
 **LeetCode:** [Problem 1656](https://leetcode.com/problems/design-an-ordered-stream/description/)
 

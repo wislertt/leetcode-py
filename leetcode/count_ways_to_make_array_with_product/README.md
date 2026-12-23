@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Dynamic Programming, Combinatorics, Number Theory, Prime Factorization, Fermat's Little Theorem
-**Tags:**
 
 **LeetCode:** [Problem 1735](https://leetcode.com/problems/count-ways-to-make-array-with-product/description/)
 

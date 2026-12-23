@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String
-**Tags:**
 
 **LeetCode:** [Problem 1540](https://leetcode.com/problems/can-convert-string-in-k-moves/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Tree, Depth-First Search, Binary Tree, DP on Trees
-**Tags:**
 
 **LeetCode:** [Problem 508](https://leetcode.com/problems/most-frequent-subtree-sum/description/)
 

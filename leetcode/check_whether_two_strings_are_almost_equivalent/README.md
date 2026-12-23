@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Hash Table, String, Counting
-**Tags:**
 
 **LeetCode:** [Problem 2068](https://leetcode.com/problems/check-whether-two-strings-are-almost-equivalent/description/)
 

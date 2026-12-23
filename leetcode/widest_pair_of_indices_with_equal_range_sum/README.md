@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1983](https://leetcode.com/problems/widest-pair-of-indices-with-equal-range-sum/description/)
 

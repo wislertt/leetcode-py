@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Two Pointers, String, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1850](https://leetcode.com/problems/minimum-adjacent-swaps-to-reach-the-kth-smallest-number/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Binary Search
-**Tags:**
 
 **LeetCode:** [Problem 668](https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/description/)
 

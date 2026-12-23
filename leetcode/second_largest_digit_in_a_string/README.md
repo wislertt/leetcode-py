@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Hash Table, String
-**Tags:**
 
 **LeetCode:** [Problem 1796](https://leetcode.com/problems/second-largest-digit-in-a-string/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, String
-**Tags:**
 
 **LeetCode:** [Problem 1360](https://leetcode.com/problems/number-of-days-between-two-dates/description/)
 

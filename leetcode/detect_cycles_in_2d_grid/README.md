@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1559](https://leetcode.com/problems/detect-cycles-in-2d-grid/description/)
 

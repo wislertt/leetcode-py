@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Heap (Priority Queue), Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1801](https://leetcode.com/problems/number-of-orders-in-the-backlog/description/)
 

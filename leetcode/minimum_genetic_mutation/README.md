@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Breadth-First Search, Bidirectional Search
-**Tags:**
 
 **LeetCode:** [Problem 433](https://leetcode.com/problems/minimum-genetic-mutation/description/)
 

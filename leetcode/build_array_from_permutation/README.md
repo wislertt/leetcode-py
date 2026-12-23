@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1920](https://leetcode.com/problems/build-array-from-permutation/description/)
 

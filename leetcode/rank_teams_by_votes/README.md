@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String, Sorting, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1366](https://leetcode.com/problems/rank-teams-by-votes/description/)
 

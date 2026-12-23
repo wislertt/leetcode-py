@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Hash Table, Math, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1399](https://leetcode.com/problems/count-largest-group/description/)
 

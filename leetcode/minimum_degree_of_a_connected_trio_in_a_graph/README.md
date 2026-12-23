@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Graph Theory, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 1761](https://leetcode.com/problems/minimum-degree-of-a-connected-trio-in-a-graph/description/)
 

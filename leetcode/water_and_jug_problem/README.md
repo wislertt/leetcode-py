@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Depth-First Search, Breadth-First Search, Greatest Common Divisor
-**Tags:**
 
 **LeetCode:** [Problem 365](https://leetcode.com/problems/water-and-jug-problem/description/)
 

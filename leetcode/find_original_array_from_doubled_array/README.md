@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 2007](https://leetcode.com/problems/find-original-array-from-doubled-array/description/)
 

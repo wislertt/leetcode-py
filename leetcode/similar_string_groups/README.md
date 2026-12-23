@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, String, Depth-First Search, Breadth-First Search, Union Find
-**Tags:**
 
 **LeetCode:** [Problem 839](https://leetcode.com/problems/similar-string-groups/description/)
 

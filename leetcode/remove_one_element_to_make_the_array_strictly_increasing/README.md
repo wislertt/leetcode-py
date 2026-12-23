@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array
-**Tags:**
 
 **LeetCode:** [Problem 1909](https://leetcode.com/problems/remove-one-element-to-make-the-array-strictly-increasing/description/)
 

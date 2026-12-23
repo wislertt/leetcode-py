@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Breadth-First Search, Heap (Priority Queue), Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1263](https://leetcode.com/problems/minimum-moves-to-move-a-box-to-their-target-location/description/)
 

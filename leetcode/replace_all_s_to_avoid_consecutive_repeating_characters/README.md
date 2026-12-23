@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 1576](https://leetcode.com/problems/replace-all-s-to-avoid-consecutive-repeating-characters/description/)
 

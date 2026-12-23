@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Counting, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1854](https://leetcode.com/problems/maximum-population-year/description/)
 

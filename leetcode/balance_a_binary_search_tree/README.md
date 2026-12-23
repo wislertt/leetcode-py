@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Divide and Conquer, Greedy, Tree, Depth-First Search, Binary Search Tree, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 1382](https://leetcode.com/problems/balance-a-binary-search-tree/description/)
 

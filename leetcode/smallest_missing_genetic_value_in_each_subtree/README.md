@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Tree, Depth-First Search, Union-Find
-**Tags:**
 
 **LeetCode:** [Problem 2003](https://leetcode.com/problems/smallest-missing-genetic-value-in-each-subtree/description/)
 

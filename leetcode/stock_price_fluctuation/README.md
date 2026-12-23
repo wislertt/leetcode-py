@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Design, Heap (Priority Queue), Data Stream, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 2034](https://leetcode.com/problems/stock-price-fluctuation/description/)
 

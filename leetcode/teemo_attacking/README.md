@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 495](https://leetcode.com/problems/teemo-attacking/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Counting
-**Tags:**
 
 **LeetCode:** [Problem 2150](https://leetcode.com/problems/find-all-lonely-numbers-in-the-array/description/)
 

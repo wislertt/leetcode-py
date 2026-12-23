@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 1558](https://leetcode.com/problems/minimum-numbers-of-function-calls-to-make-target-array/description/)
 

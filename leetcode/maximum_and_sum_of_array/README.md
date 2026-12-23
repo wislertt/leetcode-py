@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Bit Manipulation, Bitmask
-**Tags:**
 
 **LeetCode:** [Problem 2172](https://leetcode.com/problems/maximum-and-sum-of-array/description/)
 

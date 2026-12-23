@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 2165](https://leetcode.com/problems/smallest-value-of-the-rearranged-number/description/)
 

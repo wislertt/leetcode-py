@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Greedy, Trie, Array, String, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 527](https://leetcode.com/problems/word-abbreviation/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, Geometry
-**Tags:**
 
 **LeetCode:** [Problem 836](https://leetcode.com/problems/rectangle-overlap/description/)
 

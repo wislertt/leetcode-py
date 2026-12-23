@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Dynamic Programming, Graph Coloring
-**Tags:**
 
 **LeetCode:** [Problem 1931](https://leetcode.com/problems/painting-a-grid-with-three-different-colors/description/)
 

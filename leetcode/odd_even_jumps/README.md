@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Stack, Sorting, Monotonic Stack, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 975](https://leetcode.com/problems/odd-even-jumps/description/)
 

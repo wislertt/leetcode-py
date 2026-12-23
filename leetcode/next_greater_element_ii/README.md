@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Stack, Monotonic Stack
-**Tags:**
 
 **LeetCode:** [Problem 503](https://leetcode.com/problems/next-greater-element-ii/description/)
 

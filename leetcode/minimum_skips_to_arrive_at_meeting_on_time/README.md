@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 1883](https://leetcode.com/problems/minimum-skips-to-arrive-at-meeting-on-time/description/)
 

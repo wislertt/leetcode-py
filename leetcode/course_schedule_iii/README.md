@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Greedy, Sorting, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 630](https://leetcode.com/problems/course-schedule-iii/description/)
 

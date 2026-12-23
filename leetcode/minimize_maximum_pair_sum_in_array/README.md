@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Two Pointers, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1877](https://leetcode.com/problems/minimize-maximum-pair-sum-in-array/description/)
 

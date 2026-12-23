@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1691](https://leetcode.com/problems/maximum-height-by-stacking-cuboids/description/)
 

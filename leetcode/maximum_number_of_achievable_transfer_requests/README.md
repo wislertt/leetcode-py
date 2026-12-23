@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Backtracking, Bit Manipulation, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 1601](https://leetcode.com/problems/maximum-number-of-achievable-transfer-requests/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 414](https://leetcode.com/problems/third-maximum-number/description/)
 

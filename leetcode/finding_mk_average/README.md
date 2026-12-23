@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Design, Queue, Heap (Priority Queue), Data Stream, Ordered Set, Treap
-**Tags:**
 
 **LeetCode:** [Problem 1825](https://leetcode.com/problems/finding-mk-average/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Bit Manipulation, Memoization, Bitmask
-**Tags:**
 
 **LeetCode:** [Problem 1815](https://leetcode.com/problems/maximum-number-of-groups-getting-fresh-donuts/description/)
 

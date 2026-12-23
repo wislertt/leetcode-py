@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Math, Geometry, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 892](https://leetcode.com/problems/surface-area-of-3d-shapes/description/)
 

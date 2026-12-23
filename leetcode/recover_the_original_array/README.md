@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Two Pointers, Sorting, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 2122](https://leetcode.com/problems/recover-the-original-array/description/)
 

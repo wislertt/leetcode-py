@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 2120](https://leetcode.com/problems/execution-of-all-suffix-instructions-staying-in-a-grid/description/)
 

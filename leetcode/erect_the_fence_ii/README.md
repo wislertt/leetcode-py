@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Geometry, Minimum Enclosing Circle
-**Tags:**
 
 **LeetCode:** [Problem 1924](https://leetcode.com/problems/erect-the-fence-ii/description/)
 

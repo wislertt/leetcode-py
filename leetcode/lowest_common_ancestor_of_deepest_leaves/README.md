@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor, DP on Trees
-**Tags:**
 
 **LeetCode:** [Problem 1123](https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves/description/)
 

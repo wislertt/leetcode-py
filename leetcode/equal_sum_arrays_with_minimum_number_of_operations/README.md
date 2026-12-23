@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Greedy, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1775](https://leetcode.com/problems/equal-sum-arrays-with-minimum-number-of-operations/description/)
 

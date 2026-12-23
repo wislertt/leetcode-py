@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array
-**Tags:**
 
 **LeetCode:** [Problem 1375](https://leetcode.com/problems/number-of-times-binary-string-is-prefix-aligned/description/)
 

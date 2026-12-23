@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Graph Coloring, Bipartite Graph
-**Tags:**
 
 **LeetCode:** [Problem 886](https://leetcode.com/problems/possible-bipartition/description/)
 

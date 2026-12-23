@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Trie, Array, String, Backtracking
-**Tags:**
 
 **LeetCode:** [Problem 425](https://leetcode.com/problems/word-squares/description/)
 

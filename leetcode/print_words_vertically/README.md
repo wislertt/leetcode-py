@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, String, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1324](https://leetcode.com/problems/print-words-vertically/description/)
 

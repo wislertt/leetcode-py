@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Divide and Conquer, Bit Manipulation, Sorting, Heap (Priority Queue), Matrix, Prefix Sum, Quickselect
-**Tags:**
 
 **LeetCode:** [Problem 1738](https://leetcode.com/problems/find-kth-largest-xor-coordinate-value/description/)
 

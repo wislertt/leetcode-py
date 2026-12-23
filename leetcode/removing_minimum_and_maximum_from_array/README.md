@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 2091](https://leetcode.com/problems/removing-minimum-and-maximum-from-array/description/)
 

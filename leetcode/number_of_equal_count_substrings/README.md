@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Sliding Window, Counting
-**Tags:**
 
 **LeetCode:** [Problem 2067](https://leetcode.com/problems/number-of-equal-count-substrings/description/)
 

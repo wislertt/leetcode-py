@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Search
-**Tags:**
 
 **LeetCode:** [Problem 1482](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/description/)
 

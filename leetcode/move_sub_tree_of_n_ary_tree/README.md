@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Tree, Depth-First Search
-**Tags:**
 
 **LeetCode:** [Problem 1516](https://leetcode.com/problems/move-sub-tree-of-n-ary-tree/description/)
 

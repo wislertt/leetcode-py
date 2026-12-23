@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array
-**Tags:**
 
 **LeetCode:** [Problem 1550](https://leetcode.com/problems/three-consecutive-odds/description/)
 

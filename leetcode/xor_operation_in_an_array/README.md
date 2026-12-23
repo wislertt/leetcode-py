@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 1486](https://leetcode.com/problems/xor-operation-in-an-array/description/)
 

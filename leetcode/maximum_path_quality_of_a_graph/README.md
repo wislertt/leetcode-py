@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Backtracking, Graph Theory
-**Tags:**
 
 **LeetCode:** [Problem 2065](https://leetcode.com/problems/maximum-path-quality-of-a-graph/description/)
 

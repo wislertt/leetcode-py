@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Depth-First Search, Breadth-First Search, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 1625](https://leetcode.com/problems/lexicographically-smallest-string-after-applying-operations/description/)
 

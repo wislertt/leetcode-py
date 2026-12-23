@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Binary Search, Design, Segment Tree
-**Tags:**
 
 **LeetCode:** [Problem 2080](https://leetcode.com/problems/range-frequency-queries/description/)
 

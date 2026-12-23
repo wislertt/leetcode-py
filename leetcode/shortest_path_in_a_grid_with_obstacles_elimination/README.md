@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Breadth-First Search, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1293](https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/description/)
 

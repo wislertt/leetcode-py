@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1646](https://leetcode.com/problems/get-maximum-in-generated-array/description/)
 

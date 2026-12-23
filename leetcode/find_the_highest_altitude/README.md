@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1732](https://leetcode.com/problems/find-the-highest-altitude/description/)
 

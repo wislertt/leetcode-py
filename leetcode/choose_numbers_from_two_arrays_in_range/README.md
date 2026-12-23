@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 2143](https://leetcode.com/problems/choose-numbers-from-two-arrays-in-range/description/)
 

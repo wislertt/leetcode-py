@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Depth-First Search
-**Tags:**
 
 **LeetCode:** [Problem 1743](https://leetcode.com/problems/restore-the-array-from-adjacent-pairs/description/)
 

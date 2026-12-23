@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1664](https://leetcode.com/problems/ways-to-make-a-fair-array/description/)
 

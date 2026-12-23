@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Hash Table, Math, String, Combinatorics, Counting, Fermat's Little Theorem
-**Tags:**
 
 **LeetCode:** [Problem 1830](https://leetcode.com/problems/minimum-number-of-operations-to-make-string-sorted/description/)
 

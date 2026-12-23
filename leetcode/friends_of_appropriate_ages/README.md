@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Two Pointers, Binary Search, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 825](https://leetcode.com/problems/friends-of-appropriate-ages/description/)
 

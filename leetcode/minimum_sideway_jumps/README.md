@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1824](https://leetcode.com/problems/minimum-sideway-jumps/description/)
 

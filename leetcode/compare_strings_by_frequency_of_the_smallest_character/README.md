@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String, Binary Search, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1170](https://leetcode.com/problems/compare-strings-by-frequency-of-the-smallest-character/description/)
 

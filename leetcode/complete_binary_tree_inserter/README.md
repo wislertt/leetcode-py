@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Breadth-First Search, Design, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 919](https://leetcode.com/problems/complete-binary-tree-inserter/description/)
 

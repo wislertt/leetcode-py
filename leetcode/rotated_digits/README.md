@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 788](https://leetcode.com/problems/rotated-digits/description/)
 

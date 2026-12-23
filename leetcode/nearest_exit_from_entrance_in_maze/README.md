@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Breadth-First Search, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1926](https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/description/)
 

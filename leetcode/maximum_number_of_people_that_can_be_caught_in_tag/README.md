@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Two Pointers, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1989](https://leetcode.com/problems/maximum-number-of-people-that-can-be-caught-in-tag/description/)
 

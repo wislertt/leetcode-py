@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 1534](https://leetcode.com/problems/count-good-triplets/description/)
 

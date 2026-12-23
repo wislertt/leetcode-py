@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Trie, Rolling Hash, Suffix Array, Hash Function
-**Tags:**
 
 **LeetCode:** [Problem 1698](https://leetcode.com/problems/number-of-distinct-substrings-in-a-string/description/)
 

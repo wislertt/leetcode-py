@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1402](https://leetcode.com/problems/reducing-dishes/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Two Pointers, String
-**Tags:**
 
 **LeetCode:** [Problem 1616](https://leetcode.com/problems/split-two-strings-to-make-palindrome/description/)
 

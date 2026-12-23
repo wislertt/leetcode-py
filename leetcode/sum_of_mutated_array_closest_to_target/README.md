@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Search, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1300](https://leetcode.com/problems/sum-of-mutated-array-closest-to-target/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Binary Search
-**Tags:**
 
 **LeetCode:** [Problem 1539](https://leetcode.com/problems/kth-missing-positive-number/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Search, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1901](https://leetcode.com/problems/find-a-peak-element-ii/description/)
 

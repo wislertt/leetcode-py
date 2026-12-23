@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 1176](https://leetcode.com/problems/diet-plan-performance/description/)
 

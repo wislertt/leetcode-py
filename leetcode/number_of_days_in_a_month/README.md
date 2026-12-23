@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math
-**Tags:**
 
 **LeetCode:** [Problem 1118](https://leetcode.com/problems/number-of-days-in-a-month/description/)
 

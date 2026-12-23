@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Binary Search, Greedy, Longest Increasing Subsequence
-**Tags:**
 
 **LeetCode:** [Problem 1713](https://leetcode.com/problems/minimum-operations-to-make-a-subsequence/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Concurrency
-**Tags:**
 
 **LeetCode:** [Problem 1115](https://leetcode.com/problems/print-foobar-alternately/description/)
 

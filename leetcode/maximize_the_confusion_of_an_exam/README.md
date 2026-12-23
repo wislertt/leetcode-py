@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Binary Search, Sliding Window, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 2024](https://leetcode.com/problems/maximize-the-confusion-of-an-exam/description/)
 

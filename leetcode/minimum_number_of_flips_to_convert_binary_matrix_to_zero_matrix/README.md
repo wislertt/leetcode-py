@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Bit Manipulation, Breadth-First Search, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1284](https://leetcode.com/problems/minimum-number-of-flips-to-convert-binary-matrix-to-zero-matrix/description/)
 

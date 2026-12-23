@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Binary Search, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 2089](https://leetcode.com/problems/find-target-indices-after-sorting-array/description/)
 

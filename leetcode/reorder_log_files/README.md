@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, String, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 937](https://leetcode.com/problems/reorder-log-files/description/)
 

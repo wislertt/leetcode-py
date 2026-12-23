@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1000](https://leetcode.com/problems/minimum-cost-to-merge-stones/description/)
 

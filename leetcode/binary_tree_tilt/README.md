@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Tree, Depth-First Search, Binary Tree, DP on Trees
-**Tags:**
 
 **LeetCode:** [Problem 563](https://leetcode.com/problems/binary-tree-tilt/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Bit Manipulation, Trie
-**Tags:**
 
 **LeetCode:** [Problem 421](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/description/)
 

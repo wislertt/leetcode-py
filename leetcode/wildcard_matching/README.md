@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Dynamic Programming, Greedy, Recursion
-**Tags:**
 
 **LeetCode:** [Problem 44](https://leetcode.com/problems/wildcard-matching/description/)
 

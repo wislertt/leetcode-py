@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1560](https://leetcode.com/problems/most-visited-sector-in-a-circular-track/description/)
 

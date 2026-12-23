@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array
-**Tags:**
 
 **LeetCode:** [Problem 674](https://leetcode.com/problems/longest-continuous-increasing-subsequence/description/)
 

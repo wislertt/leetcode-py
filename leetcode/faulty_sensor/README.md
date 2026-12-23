@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Two Pointers
-**Tags:**
 
 **LeetCode:** [Problem 1826](https://leetcode.com/problems/faulty-sensor/description/)
 

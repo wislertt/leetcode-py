@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Stack, Greedy, Monotonic Stack
-**Tags:**
 
 **LeetCode:** [Problem 1673](https://leetcode.com/problems/find-the-most-competitive-subsequence/description/)
 

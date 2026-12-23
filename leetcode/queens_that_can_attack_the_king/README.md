@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Matrix, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1222](https://leetcode.com/problems/queens-that-can-attack-the-king/description/)
 

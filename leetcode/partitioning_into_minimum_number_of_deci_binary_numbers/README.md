@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1689](https://leetcode.com/problems/partitioning-into-minimum-number-of-deci-binary-numbers/description/)
 

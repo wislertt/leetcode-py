@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Linked List, Design, Queue
-**Tags:**
 
 **LeetCode:** [Problem 641](https://leetcode.com/problems/design-circular-deque/description/)
 

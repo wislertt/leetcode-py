@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Greedy, Sorting, Heap (Priority Queue), Counting
-**Tags:**
 
 **LeetCode:** [Problem 1054](https://leetcode.com/problems/distant-barcodes/description/)
 

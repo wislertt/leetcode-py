@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table
-**Tags:**
 
 **LeetCode:** [Problem 1711](https://leetcode.com/problems/count-good-meals/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Binary Search, Design, Segment Tree, Prefix Sum, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 732](https://leetcode.com/problems/my-calendar-iii/description/)
 

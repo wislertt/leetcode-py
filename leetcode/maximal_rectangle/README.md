@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Stack, Matrix, Monotonic Stack
-**Tags:**
 
 **LeetCode:** [Problem 85](https://leetcode.com/problems/maximal-rectangle/description/)
 

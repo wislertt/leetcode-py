@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Dynamic Programming, Minimax, Prefix Sum, Game Theory, Zero-Sum Game
-**Tags:**
 
 **LeetCode:** [Problem 1872](https://leetcode.com/problems/stone-game-viii/description/)
 

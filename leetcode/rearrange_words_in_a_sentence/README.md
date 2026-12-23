@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1451](https://leetcode.com/problems/rearrange-words-in-a-sentence/description/)
 

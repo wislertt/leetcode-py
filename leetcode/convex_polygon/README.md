@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Geometry, Array, Math, Polygon
-**Tags:**
 
 **LeetCode:** [Problem 469](https://leetcode.com/problems/convex-polygon/description/)
 

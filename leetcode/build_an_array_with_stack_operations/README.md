@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Stack, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1441](https://leetcode.com/problems/build-an-array-with-stack-operations/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 1649](https://leetcode.com/problems/create-sorted-array-through-instructions/description/)
 

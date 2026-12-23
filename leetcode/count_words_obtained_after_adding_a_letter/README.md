@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String, Bit Manipulation, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 2135](https://leetcode.com/problems/count-words-obtained-after-adding-a-letter/description/)
 

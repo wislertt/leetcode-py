@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Recursion
-**Tags:**
 
 **LeetCode:** [Problem 390](https://leetcode.com/problems/elimination-game/description/)
 

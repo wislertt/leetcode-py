@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Binary Search, Number Theory
-**Tags:**
 
 **LeetCode:** [Problem 878](https://leetcode.com/problems/nth-magical-number/description/)
 

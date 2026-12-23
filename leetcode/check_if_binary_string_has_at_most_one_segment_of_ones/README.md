@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 1784](https://leetcode.com/problems/check-if-binary-string-has-at-most-one-segment-of-ones/description/)
 

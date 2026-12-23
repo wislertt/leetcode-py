@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Tree, Graph Theory, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1719](https://leetcode.com/problems/number-of-ways-to-reconstruct-a-tree/description/)
 

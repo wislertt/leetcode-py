@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Greedy, Counting
-**Tags:**
 
 **LeetCode:** [Problem 2170](https://leetcode.com/problems/minimum-operations-to-make-the-array-alternating/description/)
 

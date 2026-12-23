@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Tree, Binary Search Tree, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 700](https://leetcode.com/problems/search-in-a-binary-search-tree/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask
-**Tags:**
 
 **LeetCode:** [Problem 1723](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/description/)
 

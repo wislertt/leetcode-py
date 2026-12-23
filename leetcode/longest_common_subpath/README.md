@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Binary Search, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree
-**Tags:**
 
 **LeetCode:** [Problem 1923](https://leetcode.com/problems/longest-common-subpath/description/)
 

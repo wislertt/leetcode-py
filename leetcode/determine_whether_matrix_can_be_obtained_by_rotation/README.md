@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1886](https://leetcode.com/problems/determine-whether-matrix-can-be-obtained-by-rotation/description/)
 

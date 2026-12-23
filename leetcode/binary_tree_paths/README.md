@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String, Backtracking, Tree, Depth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 257](https://leetcode.com/problems/binary-tree-paths/description/)
 

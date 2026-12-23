@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, String
-**Tags:**
 
 **LeetCode:** [Problem 1759](https://leetcode.com/problems/count-number-of-homogenous-substrings/description/)
 

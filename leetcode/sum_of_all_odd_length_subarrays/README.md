@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Math, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1588](https://leetcode.com/problems/sum-of-all-odd-length-subarrays/description/)
 

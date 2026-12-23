@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 327](https://leetcode.com/problems/count-of-range-sum/description/)
 

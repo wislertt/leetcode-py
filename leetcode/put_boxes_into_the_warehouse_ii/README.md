@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1580](https://leetcode.com/problems/put-boxes-into-the-warehouse-ii/description/)
 

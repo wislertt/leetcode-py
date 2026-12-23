@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Segment Tree, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 2158](https://leetcode.com/problems/amount-of-new-area-painted-each-day/description/)
 

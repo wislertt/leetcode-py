@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Rolling Hash, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm
-**Tags:**
 
 **LeetCode:** [Problem 1392](https://leetcode.com/problems/longest-happy-prefix/description/)
 

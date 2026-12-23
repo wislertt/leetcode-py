@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 1592](https://leetcode.com/problems/rearrange-spaces-between-words/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, String, Sorting, Lexicographically Minimal String Rotation
-**Tags:**
 
 **LeetCode:** [Problem 899](https://leetcode.com/problems/orderly-queue/description/)
 

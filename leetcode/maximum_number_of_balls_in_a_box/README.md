@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Hash Table, Math, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1742](https://leetcode.com/problems/maximum-number-of-balls-in-a-box/description/)
 

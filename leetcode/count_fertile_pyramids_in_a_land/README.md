@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 2088](https://leetcode.com/problems/count-fertile-pyramids-in-a-land/description/)
 

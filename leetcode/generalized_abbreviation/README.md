@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Bit Manipulation, String, Backtracking
-**Tags:**
 
 **LeetCode:** [Problem 320](https://leetcode.com/problems/generalized-abbreviation/description/)
 

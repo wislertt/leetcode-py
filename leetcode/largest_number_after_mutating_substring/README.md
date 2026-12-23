@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, String, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1946](https://leetcode.com/problems/largest-number-after-mutating-substring/description/)
 

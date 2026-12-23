@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table
-**Tags:**
 
 **LeetCode:** [Problem 1224](https://leetcode.com/problems/maximum-equal-frequency/description/)
 

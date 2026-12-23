@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Greedy, Matrix, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 2132](https://leetcode.com/problems/stamping-the-grid/description/)
 

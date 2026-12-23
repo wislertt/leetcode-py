@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Hash Table, Math, String, Stack, Recursion
-**Tags:**
 
 **LeetCode:** [Problem 770](https://leetcode.com/problems/basic-calculator-iv/description/)
 

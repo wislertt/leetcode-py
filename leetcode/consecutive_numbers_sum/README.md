@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 829](https://leetcode.com/problems/consecutive-numbers-sum/description/)
 

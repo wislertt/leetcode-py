@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Stack, Greedy, Monotonic Stack, Cartesian Tree
-**Tags:**
 
 **LeetCode:** [Problem 1130](https://leetcode.com/problems/minimum-cost-tree-from-leaf-values/description/)
 

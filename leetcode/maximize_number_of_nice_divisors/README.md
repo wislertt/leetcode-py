@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Recursion, Number Theory
-**Tags:**
 
 **LeetCode:** [Problem 1808](https://leetcode.com/problems/maximize-number-of-nice-divisors/description/)
 

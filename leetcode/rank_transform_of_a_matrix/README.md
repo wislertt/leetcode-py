@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Union-Find, Graph Theory, Topological Sort, Sorting, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1632](https://leetcode.com/problems/rank-transform-of-a-matrix/description/)
 

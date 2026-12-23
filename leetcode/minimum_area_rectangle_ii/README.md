@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Math, Geometry
-**Tags:**
 
 **LeetCode:** [Problem 963](https://leetcode.com/problems/minimum-area-rectangle-ii/description/)
 

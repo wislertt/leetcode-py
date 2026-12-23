@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Longest Common Subsequence
-**Tags:**
 
 **LeetCode:** [Problem 1458](https://leetcode.com/problems/max-dot-product-of-two-subsequences/description/)
 

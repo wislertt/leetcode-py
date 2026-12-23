@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Design, Trie
-**Tags:**
 
 **LeetCode:** [Problem 1804](https://leetcode.com/problems/implement-trie-ii-prefix-tree/description/)
 

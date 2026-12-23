@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Stack, Greedy, Sorting, Monotonic Stack
-**Tags:**
 
 **LeetCode:** [Problem 768](https://leetcode.com/problems/max-chunks-to-make-sorted-ii/description/)
 

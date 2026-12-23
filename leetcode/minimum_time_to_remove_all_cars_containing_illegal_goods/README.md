@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 2167](https://leetcode.com/problems/minimum-time-to-remove-all-cars-containing-illegal-goods/description/)
 

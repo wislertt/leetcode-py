@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Linked List
-**Tags:**
 
 **LeetCode:** [Problem 817](https://leetcode.com/problems/linked-list-components/description/)
 

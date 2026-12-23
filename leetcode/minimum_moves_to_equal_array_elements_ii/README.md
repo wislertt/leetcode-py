@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 462](https://leetcode.com/problems/minimum-moves-to-equal-array-elements-ii/description/)
 

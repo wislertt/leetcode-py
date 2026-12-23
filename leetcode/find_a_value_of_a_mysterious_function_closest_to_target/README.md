@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Binary Search, Bit Manipulation, Segment Tree, Sparse Table
-**Tags:**
 
 **LeetCode:** [Problem 1521](https://leetcode.com/problems/find-a-value-of-a-mysterious-function-closest-to-target/description/)
 

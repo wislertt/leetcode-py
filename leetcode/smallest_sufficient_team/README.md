@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Bit Manipulation, Bitmask
-**Tags:**
 
 **LeetCode:** [Problem 1125](https://leetcode.com/problems/smallest-sufficient-team/description/)
 

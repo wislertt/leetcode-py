@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1798](https://leetcode.com/problems/maximum-number-of-consecutive-values-you-can-make/description/)
 

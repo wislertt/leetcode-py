@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Search
-**Tags:**
 
 **LeetCode:** [Problem 1870](https://leetcode.com/problems/minimum-speed-to-arrive-on-time/description/)
 

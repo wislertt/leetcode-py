@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Number Theory, Primality Test
-**Tags:**
 
 **LeetCode:** [Problem 866](https://leetcode.com/problems/prime-palindrome/description/)
 

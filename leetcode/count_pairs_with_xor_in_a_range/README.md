@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Bit Manipulation, Trie
-**Tags:**
 
 **LeetCode:** [Problem 1803](https://leetcode.com/problems/count-pairs-with-xor-in-a-range/description/)
 

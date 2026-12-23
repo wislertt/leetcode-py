@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Geometry
-**Tags:**
 
 **LeetCode:** [Problem 1828](https://leetcode.com/problems/queries-on-number-of-points-inside-a-circle/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Dynamic Programming, Combinatorics
-**Tags:**
 
 **LeetCode:** [Problem 458](https://leetcode.com/problems/poor-pigs/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Math, Backtracking, Counting, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 2048](https://leetcode.com/problems/next-greater-numerically-balanced-number/description/)
 

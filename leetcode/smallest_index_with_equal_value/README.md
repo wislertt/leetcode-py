@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array
-**Tags:**
 
 **LeetCode:** [Problem 2057](https://leetcode.com/problems/smallest-index-with-equal-value/description/)
 

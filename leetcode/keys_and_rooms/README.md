@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Depth-First Search, Breadth-First Search, Graph Theory
-**Tags:**
 
 **LeetCode:** [Problem 841](https://leetcode.com/problems/keys-and-rooms/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 2136](https://leetcode.com/problems/earliest-possible-day-of-full-bloom/description/)
 

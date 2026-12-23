@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Linked List, Two Pointers
-**Tags:**
 
 **LeetCode:** [Problem 2095](https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Union Find, Graph, Minimum Spanning Tree, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 1168](https://leetcode.com/problems/optimize-water-distribution-in-a-village/description/)
 

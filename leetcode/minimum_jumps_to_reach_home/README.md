@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Breadth-First Search
-**Tags:**
 
 **LeetCode:** [Problem 1654](https://leetcode.com/problems/minimum-jumps-to-reach-home/description/)
 

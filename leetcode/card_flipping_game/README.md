@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table
-**Tags:**
 
 **LeetCode:** [Problem 822](https://leetcode.com/problems/card-flipping-game/description/)
 

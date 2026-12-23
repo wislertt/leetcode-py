@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Union-Find, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 803](https://leetcode.com/problems/bricks-falling-when-hit/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Hash Table, String, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1370](https://leetcode.com/problems/increasing-decreasing-string/description/)
 

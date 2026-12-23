@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Design, Counting, Iterator
-**Tags:**
 
 **LeetCode:** [Problem 900](https://leetcode.com/problems/rle-iterator/description/)
 

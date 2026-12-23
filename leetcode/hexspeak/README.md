@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, String
-**Tags:**
 
 **LeetCode:** [Problem 1271](https://leetcode.com/problems/hexspeak/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math
-**Tags:**
 
 **LeetCode:** [Problem 1317](https://leetcode.com/problems/convert-integer-to-the-sum-of-two-no-zero-integers/description/)
 

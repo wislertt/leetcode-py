@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Divide and Conquer
-**Tags:**
 
 **LeetCode:** [Problem 372](https://leetcode.com/problems/super-pow/description/)
 

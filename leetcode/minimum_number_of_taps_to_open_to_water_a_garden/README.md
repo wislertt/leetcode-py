@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1326](https://leetcode.com/problems/minimum-number-of-taps-to-open-to-water-a-garden/description/)
 

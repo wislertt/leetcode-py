@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Dynamic Programming, Bit Manipulation, Graph Theory, Bitmask, Directed Acyclic Graph
-**Tags:**
 
 **LeetCode:** [Problem 1494](https://leetcode.com/problems/parallel-courses-ii/description/)
 

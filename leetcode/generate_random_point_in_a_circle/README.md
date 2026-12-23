@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Geometry, Rejection Sampling, Randomized
-**Tags:**
 
 **LeetCode:** [Problem 478](https://leetcode.com/problems/generate-random-point-in-a-circle/description/)
 

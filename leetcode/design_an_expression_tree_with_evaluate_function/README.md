@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Stack, Tree, Design, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 1628](https://leetcode.com/problems/design-an-expression-tree-with-evaluate-function/description/)
 

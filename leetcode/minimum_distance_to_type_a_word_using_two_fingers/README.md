@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 1320](https://leetcode.com/problems/minimum-distance-to-type-a-word-using-two-fingers/description/)
 

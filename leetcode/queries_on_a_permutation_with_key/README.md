@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Indexed Tree, Simulation, Sqrt Decomposition
-**Tags:**
 
 **LeetCode:** [Problem 1409](https://leetcode.com/problems/queries-on-a-permutation-with-key/description/)
 

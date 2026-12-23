@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Hash Table, Stack, Design, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 1172](https://leetcode.com/problems/dinner-plate-stacks/description/)
 

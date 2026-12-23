@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String, Stack
-**Tags:**
 
 **LeetCode:** [Problem 1047](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/description/)
 

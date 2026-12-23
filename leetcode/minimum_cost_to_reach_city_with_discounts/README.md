@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Graph Theory, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm
-**Tags:**
 
 **LeetCode:** [Problem 2093](https://leetcode.com/problems/minimum-cost-to-reach-city-with-discounts/description/)
 

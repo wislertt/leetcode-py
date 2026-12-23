@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 991](https://leetcode.com/problems/broken-calculator/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, String
-**Tags:**
 
 **LeetCode:** [Problem 500](https://leetcode.com/problems/keyboard-row/description/)
 

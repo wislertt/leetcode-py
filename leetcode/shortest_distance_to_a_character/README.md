@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Two Pointers, String
-**Tags:**
 
 **LeetCode:** [Problem 821](https://leetcode.com/problems/shortest-distance-to-a-character/description/)
 

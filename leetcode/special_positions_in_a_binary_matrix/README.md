@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1582](https://leetcode.com/problems/special-positions-in-a-binary-matrix/description/)
 

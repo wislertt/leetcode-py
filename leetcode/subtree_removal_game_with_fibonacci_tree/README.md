@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Dynamic Programming, Tree, Binary Tree, Game Theory, Sprague–Grundy Theorem
-**Tags:**
 
 **LeetCode:** [Problem 2005](https://leetcode.com/problems/subtree-removal-game-with-fibonacci-tree/description/)
 

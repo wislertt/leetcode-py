@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, String, Backtracking, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 2056](https://leetcode.com/problems/number-of-valid-move-combinations-on-chessboard/description/)
 

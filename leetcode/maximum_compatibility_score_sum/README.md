@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask, Hungarian Algorithm, Bipartite Graph, Successive Shortest Path Algorithm, Matching (Graph), Perfect Matching, Minimum-Cost Flow, Flow Network
-**Tags:**
 
 **LeetCode:** [Problem 1947](https://leetcode.com/problems/maximum-compatibility-score-sum/description/)
 

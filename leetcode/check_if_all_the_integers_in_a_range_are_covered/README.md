@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1893](https://leetcode.com/problems/check-if-all-the-integers-in-a-range-are-covered/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 517](https://leetcode.com/problems/super-washing-machines/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Counting, Number Theory, Euclidean Algorithm, Greatest Common Divisor
-**Tags:**
 
 **LeetCode:** [Problem 1819](https://leetcode.com/problems/number-of-different-subsequences-gcds/description/)
 

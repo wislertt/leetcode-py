@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Hash Table, Linked List, Design, Doubly-Linked List
-**Tags:**
 
 **LeetCode:** [Problem 432](https://leetcode.com/problems/all-oone-data-structure/description/)
 

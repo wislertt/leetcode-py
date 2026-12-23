@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Search, Simulation, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1894](https://leetcode.com/problems/find-the-student-that-will-replace-the-chalk/description/)
 

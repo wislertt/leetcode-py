@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Two Pointers, Union-Find, Graph Theory, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1697](https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/description/)
 

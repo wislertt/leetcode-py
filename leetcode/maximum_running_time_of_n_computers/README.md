@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Binary Search, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 2141](https://leetcode.com/problems/maximum-running-time-of-n-computers/description/)
 

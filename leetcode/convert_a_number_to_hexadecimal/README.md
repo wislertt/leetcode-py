@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, String, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 405](https://leetcode.com/problems/convert-a-number-to-hexadecimal/description/)
 

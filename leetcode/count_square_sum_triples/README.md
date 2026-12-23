@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 1925](https://leetcode.com/problems/count-square-sum-triples/description/)
 

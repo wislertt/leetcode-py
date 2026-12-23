@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math
-**Tags:**
 
 **LeetCode:** [Problem 927](https://leetcode.com/problems/three-equal-parts/description/)
 

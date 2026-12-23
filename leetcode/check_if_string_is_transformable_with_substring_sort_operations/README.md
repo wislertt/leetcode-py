@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1585](https://leetcode.com/problems/check-if-string-is-transformable-with-substring-sort-operations/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 1770](https://leetcode.com/problems/maximum-score-from-performing-multiplication-operations/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String, Trie
-**Tags:**
 
 **LeetCode:** [Problem 648](https://leetcode.com/problems/replace-words/description/)
 

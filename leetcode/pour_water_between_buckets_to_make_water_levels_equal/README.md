@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Search
-**Tags:**
 
 **LeetCode:** [Problem 2137](https://leetcode.com/problems/pour-water-between-buckets-to-make-water-levels-equal/description/)
 

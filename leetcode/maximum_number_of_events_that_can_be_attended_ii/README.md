@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Binary Search, Dynamic Programming, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1751](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended-ii/description/)
 

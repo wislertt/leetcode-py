@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Binary Search, Dynamic Programming, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 2008](https://leetcode.com/problems/maximum-earnings-from-taxi/description/)
 

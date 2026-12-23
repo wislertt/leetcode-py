@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Two Pointers, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1471](https://leetcode.com/problems/the-k-strongest-values-in-an-array/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1785](https://leetcode.com/problems/minimum-elements-to-add-to-form-a-given-sum/description/)
 

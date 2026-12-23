@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Tree, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 1104](https://leetcode.com/problems/path-in-zigzag-labelled-binary-tree/description/)
 

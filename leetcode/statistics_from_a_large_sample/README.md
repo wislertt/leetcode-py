@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Probability and Statistics
-**Tags:**
 
 **LeetCode:** [Problem 1093](https://leetcode.com/problems/statistics-from-a-large-sample/description/)
 

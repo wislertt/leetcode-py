@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Hash Table, String, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1941](https://leetcode.com/problems/check-if-all-characters-have-equal-number-of-occurrences/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 1792](https://leetcode.com/problems/maximum-average-pass-ratio/description/)
 

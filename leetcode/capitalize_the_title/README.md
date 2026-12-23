@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 2129](https://leetcode.com/problems/capitalize-the-title/description/)
 

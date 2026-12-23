@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 1695](https://leetcode.com/problems/maximum-erasure-value/description/)
 

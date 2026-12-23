@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 2047](https://leetcode.com/problems/number-of-valid-words-in-a-sentence/description/)
 

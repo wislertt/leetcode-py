@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, Binary Search, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1213](https://leetcode.com/problems/intersection-of-three-sorted-arrays/description/)
 

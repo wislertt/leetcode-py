@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1663](https://leetcode.com/problems/smallest-string-with-a-given-numeric-value/description/)
 

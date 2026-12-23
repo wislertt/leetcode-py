@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Triangulation, Polygons
-**Tags:**
 
 **LeetCode:** [Problem 1039](https://leetcode.com/problems/minimum-score-triangulation-of-polygon/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Math, String
-**Tags:**
 
 **LeetCode:** [Problem 166](https://leetcode.com/problems/fraction-to-recurring-decimal/description/)
 

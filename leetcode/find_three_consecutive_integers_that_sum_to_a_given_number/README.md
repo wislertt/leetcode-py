@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 2177](https://leetcode.com/problems/find-three-consecutive-integers-that-sum-to-a-given-number/description/)
 

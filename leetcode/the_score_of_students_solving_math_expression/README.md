@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Math, String, Dynamic Programming, Stack, Memoization
-**Tags:**
 
 **LeetCode:** [Problem 2019](https://leetcode.com/problems/the-score-of-students-solving-math-expression/description/)
 

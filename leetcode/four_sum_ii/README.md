@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table
-**Tags:**
 
 **LeetCode:** [Problem 454](https://leetcode.com/problems/four-sum-ii/description/)
 

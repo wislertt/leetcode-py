@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 29](https://leetcode.com/problems/divide-two-integers/description/)
 

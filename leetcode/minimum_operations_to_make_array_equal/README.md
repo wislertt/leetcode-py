@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math
-**Tags:**
 
 **LeetCode:** [Problem 1551](https://leetcode.com/problems/minimum-operations-to-make-array-equal/description/)
 

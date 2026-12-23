@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, String, Backtracking
-**Tags:**
 
 **LeetCode:** [Problem 1307](https://leetcode.com/problems/verbal-arithmetic-puzzle/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1109](https://leetcode.com/problems/corporate-flight-bookings/description/)
 

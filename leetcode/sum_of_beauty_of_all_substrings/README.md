@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1781](https://leetcode.com/problems/sum-of-beauty-of-all-substrings/description/)
 

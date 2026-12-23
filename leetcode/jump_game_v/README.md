@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1340](https://leetcode.com/problems/jump-game-v/description/)
 

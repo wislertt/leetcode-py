@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Two Pointers, String, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1754](https://leetcode.com/problems/largest-merge-of-two-strings/description/)
 

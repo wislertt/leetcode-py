@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Backtracking, Breadth-First Search
-**Tags:**
 
 **LeetCode:** [Problem 967](https://leetcode.com/problems/numbers-with-same-consecutive-differences/description/)
 

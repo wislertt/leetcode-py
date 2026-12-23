@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Binary Search, Bit Manipulation, Tree, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 222](https://leetcode.com/problems/count-complete-tree-nodes/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Math, Dynamic Programming, Backtracking, Bit Manipulation, Geometry, Bitmask
-**Tags:**
 
 **LeetCode:** [Problem 2152](https://leetcode.com/problems/minimum-number-of-lines-to-cover-points/description/)
 

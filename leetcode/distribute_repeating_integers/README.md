@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Dynamic Programming, Backtracking, Bit Manipulation, Counting, Bitmask
-**Tags:**
 
 **LeetCode:** [Problem 1655](https://leetcode.com/problems/distribute-repeating-integers/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, Math, Sorting, Counting, Enumeration
-**Tags:**
 
 **LeetCode:** [Problem 869](https://leetcode.com/problems/reordered-power-of-2/description/)
 

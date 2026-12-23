@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Backtracking
-**Tags:**
 
 **LeetCode:** [Problem 216](https://leetcode.com/problems/combination-sum-iii/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Matrix, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1895](https://leetcode.com/problems/largest-magic-square/description/)
 

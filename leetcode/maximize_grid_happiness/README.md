@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Dynamic Programming, Bit Manipulation, Memoization, Bitmask
-**Tags:**
 
 **LeetCode:** [Problem 1659](https://leetcode.com/problems/maximize-grid-happiness/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Hash Table, String
-**Tags:**
 
 **LeetCode:** [Problem 2062](https://leetcode.com/problems/count-vowel-substrings-of-a-string/description/)
 

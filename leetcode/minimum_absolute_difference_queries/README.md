@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1906](https://leetcode.com/problems/minimum-absolute-difference-queries/description/)
 

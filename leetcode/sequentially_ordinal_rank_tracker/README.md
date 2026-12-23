@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Design, Heap (Priority Queue), Data Stream, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 2102](https://leetcode.com/problems/sequentially-ordinal-rank-tracker/description/)
 

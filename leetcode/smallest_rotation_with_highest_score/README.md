@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 798](https://leetcode.com/problems/smallest-rotation-with-highest-score/description/)
 

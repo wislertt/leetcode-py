@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 553](https://leetcode.com/problems/optimal-division/description/)
 

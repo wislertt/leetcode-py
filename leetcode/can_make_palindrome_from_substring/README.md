@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, String, Bit Manipulation, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1177](https://leetcode.com/problems/can-make-palindrome-from-substring/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1630](https://leetcode.com/problems/arithmetic-subarrays/description/)
 

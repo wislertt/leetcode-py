@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy, Sorting, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1589](https://leetcode.com/problems/maximum-sum-obtained-of-any-permutation/description/)
 

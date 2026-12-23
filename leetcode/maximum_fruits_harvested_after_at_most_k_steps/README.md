@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Binary Search, Sliding Window, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 2106](https://leetcode.com/problems/maximum-fruits-harvested-after-at-most-k-steps/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Math
-**Tags:**
 
 **LeetCode:** [Problem 1295](https://leetcode.com/problems/find-numbers-with-even-number-of-digits/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory
-**Tags:**
 
 **LeetCode:** [Problem 1971](https://leetcode.com/problems/find-if-path-exists-in-graph/description/)
 

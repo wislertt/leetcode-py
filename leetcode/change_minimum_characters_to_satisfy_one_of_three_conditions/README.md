@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Counting, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1737](https://leetcode.com/problems/change-minimum-characters-to-satisfy-one-of-three-conditions/description/)
 

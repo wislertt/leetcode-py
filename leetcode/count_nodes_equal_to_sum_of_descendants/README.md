@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Depth-First Search, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 1973](https://leetcode.com/problems/count-nodes-equal-to-sum-of-descendants/description/)
 

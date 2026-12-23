@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1567](https://leetcode.com/problems/maximum-length-of-subarray-with-positive-product/description/)
 

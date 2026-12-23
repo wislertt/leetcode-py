@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 1962](https://leetcode.com/problems/remove-stones-to-minimize-the-total/description/)
 

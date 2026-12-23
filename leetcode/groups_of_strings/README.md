@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, String, Bit Manipulation, Union-Find
-**Tags:**
 
 **LeetCode:** [Problem 2157](https://leetcode.com/problems/groups-of-strings/description/)
 

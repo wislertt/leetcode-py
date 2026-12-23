@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Dynamic Programming, Memoization, Matrix, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 1444](https://leetcode.com/problems/number-of-ways-of-cutting-a-pizza/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table
-**Tags:**
 
 **LeetCode:** [Problem 1817](https://leetcode.com/problems/finding-the-users-active-minutes/description/)
 

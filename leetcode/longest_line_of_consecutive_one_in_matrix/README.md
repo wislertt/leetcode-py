@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 562](https://leetcode.com/problems/longest-line-of-consecutive-one-in-matrix/description/)
 

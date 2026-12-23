@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, String, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 415](https://leetcode.com/problems/add-strings/description/)
 

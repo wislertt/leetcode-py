@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Two Pointers, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1679](https://leetcode.com/problems/max-number-of-k-sum-pairs/description/)
 

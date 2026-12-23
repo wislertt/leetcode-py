@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** String, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1864](https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-binary-string-alternating/description/)
 

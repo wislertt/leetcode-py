@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String
-**Tags:**
 
 **LeetCode:** [Problem 521](https://leetcode.com/problems/longest-uncommon-subsequence-i/description/)
 

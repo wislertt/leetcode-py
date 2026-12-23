@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 1672](https://leetcode.com/problems/richest-customer-wealth/description/)
 

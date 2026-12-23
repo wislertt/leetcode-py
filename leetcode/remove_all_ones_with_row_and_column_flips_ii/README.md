@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Bit Manipulation, Breadth-First Search, Matrix
-**Tags:**
 
 **LeetCode:** [Problem 2174](https://leetcode.com/problems/remove-all-ones-with-row-and-column-flips-ii/description/)
 

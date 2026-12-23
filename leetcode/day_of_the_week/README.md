@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math
-**Tags:**
 
 **LeetCode:** [Problem 1185](https://leetcode.com/problems/day-of-the-week/description/)
 

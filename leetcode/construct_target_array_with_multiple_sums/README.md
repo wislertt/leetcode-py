@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 1354](https://leetcode.com/problems/construct-target-array-with-multiple-sums/description/)
 

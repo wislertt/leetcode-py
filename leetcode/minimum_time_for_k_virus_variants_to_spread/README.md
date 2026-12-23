@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Binary Search, Geometry, Sliding Window, Enumeration, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 1956](https://leetcode.com/problems/minimum-time-for-k-virus-variants-to-spread/description/)
 

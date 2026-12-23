@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Tree, Depth-First Search, Breadth-First Search, Array, Tree DP
-**Tags:**
 
 **LeetCode:** [Problem 1273](https://leetcode.com/problems/delete-tree-nodes/description/)
 

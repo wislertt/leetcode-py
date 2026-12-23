@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Two Pointers, Binary Search, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1385](https://leetcode.com/problems/find-the-distance-value-between-two-arrays/description/)
 

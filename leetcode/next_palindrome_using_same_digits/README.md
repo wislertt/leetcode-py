@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Two Pointers, String
-**Tags:**
 
 **LeetCode:** [Problem 1842](https://leetcode.com/problems/next-palindrome-using-same-digits/description/)
 

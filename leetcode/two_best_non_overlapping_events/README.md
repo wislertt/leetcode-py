@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Search, Dynamic Programming, Sorting, Heap (Priority Queue)
-**Tags:**
 
 **LeetCode:** [Problem 2054](https://leetcode.com/problems/two-best-non-overlapping-events/description/)
 

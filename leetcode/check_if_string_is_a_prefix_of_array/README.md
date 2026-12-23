@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Two Pointers, String
-**Tags:**
 
 **LeetCode:** [Problem 1961](https://leetcode.com/problems/check-if-string-is-a-prefix-of-array/description/)
 

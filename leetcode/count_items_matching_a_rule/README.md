@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, String
-**Tags:**
 
 **LeetCode:** [Problem 1773](https://leetcode.com/problems/count-items-matching-a-rule/description/)
 

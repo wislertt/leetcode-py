@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Dynamic Programming, Tree, Depth-First Search, Graph Theory, DP on Trees
-**Tags:**
 
 **LeetCode:** [Problem 834](https://leetcode.com/problems/sum-of-distances-in-tree/description/)
 

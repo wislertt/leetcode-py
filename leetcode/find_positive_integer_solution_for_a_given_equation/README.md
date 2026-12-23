@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Two Pointers, Binary Search, Interactive
-**Tags:**
 
 **LeetCode:** [Problem 1237](https://leetcode.com/problems/find-positive-integer-solution-for-a-given-equation/description/)
 

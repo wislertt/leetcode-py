@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Binary Search, Dynamic Programming, Sliding Window, Rolling Hash, Hash Function
-**Tags:**
 
 **LeetCode:** [Problem 718](https://leetcode.com/problems/maximum-length-of-repeated-subarray/description/)
 

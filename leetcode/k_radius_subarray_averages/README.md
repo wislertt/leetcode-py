@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 2090](https://leetcode.com/problems/k-radius-subarray-averages/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Math, Dynamic Programming, Probability and Statistics
-**Tags:**
 
 **LeetCode:** [Problem 1230](https://leetcode.com/problems/toss-strange-coins/description/)
 

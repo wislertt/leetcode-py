@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, String, Binary Search, Prefix Sum
-**Tags:**
 
 **LeetCode:** [Problem 2055](https://leetcode.com/problems/plates-between-candles/description/)
 

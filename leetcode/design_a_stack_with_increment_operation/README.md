@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Stack, Design
-**Tags:**
 
 **LeetCode:** [Problem 1381](https://leetcode.com/problems/design-a-stack-with-increment-operation/description/)
 

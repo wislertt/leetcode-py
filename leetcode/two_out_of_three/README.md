@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Hash Table, Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 2032](https://leetcode.com/problems/two-out-of-three/description/)
 

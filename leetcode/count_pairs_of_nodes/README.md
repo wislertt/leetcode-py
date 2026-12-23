@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Hash Table, Two Pointers, Binary Search, Graph Theory, Sorting, Counting
-**Tags:**
 
 **LeetCode:** [Problem 1782](https://leetcode.com/problems/count-pairs-of-nodes/description/)
 

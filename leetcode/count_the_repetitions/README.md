@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Two Pointers, String, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 466](https://leetcode.com/problems/count-the-repetitions/description/)
 

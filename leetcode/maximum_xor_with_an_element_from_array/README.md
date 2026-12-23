@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Bit Manipulation, Trie
-**Tags:**
 
 **LeetCode:** [Problem 1707](https://leetcode.com/problems/maximum-xor-with-an-element-from-array/description/)
 

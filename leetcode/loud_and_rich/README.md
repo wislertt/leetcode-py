@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Depth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph
-**Tags:**
 
 **LeetCode:** [Problem 851](https://leetcode.com/problems/loud-and-rich/description/)
 

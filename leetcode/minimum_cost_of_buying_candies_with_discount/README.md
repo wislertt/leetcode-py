@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 2144](https://leetcode.com/problems/minimum-cost-of-buying-candies-with-discount/description/)
 

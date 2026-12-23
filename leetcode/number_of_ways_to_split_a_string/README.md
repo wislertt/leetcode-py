@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, String
-**Tags:**
 
 **LeetCode:** [Problem 1573](https://leetcode.com/problems/number-of-ways-to-split-a-string/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Bit Manipulation
-**Tags:**
 
 **LeetCode:** [Problem 476](https://leetcode.com/problems/number-complement/description/)
 

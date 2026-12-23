@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Concurrency
-**Tags:**
 
 **LeetCode:** [Problem 1188](https://leetcode.com/problems/design-bounded-blocking-queue/description/)
 

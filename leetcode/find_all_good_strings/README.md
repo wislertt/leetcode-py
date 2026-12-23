@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Dynamic Programming, String Matching
-**Tags:**
 
 **LeetCode:** [Problem 1397](https://leetcode.com/problems/find-all-good-strings/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String, Sorting, Bubble Sort
-**Tags:**
 
 **LeetCode:** [Problem 1859](https://leetcode.com/problems/sorting-the-sentence/description/)
 

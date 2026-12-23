@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1708](https://leetcode.com/problems/largest-subarray-length-k/description/)
 

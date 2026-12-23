@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Stack, Monotonic Stack
-**Tags:**
 
 **LeetCode:** [Problem 2104](https://leetcode.com/problems/sum-of-subarray-ranges/description/)
 

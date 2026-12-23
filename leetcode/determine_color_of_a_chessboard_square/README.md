@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, String
-**Tags:**
 
 **LeetCode:** [Problem 1812](https://leetcode.com/problems/determine-color-of-a-chessboard-square/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Linked List, Math, Two Pointers
-**Tags:**
 
 **LeetCode:** [Problem 1634](https://leetcode.com/problems/add-two-polynomials-represented-as-linked-lists/description/)
 

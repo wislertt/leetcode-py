@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, String
-**Tags:**
 
 **LeetCode:** [Problem 1904](https://leetcode.com/problems/the-number-of-full-rounds-you-have-played/description/)
 

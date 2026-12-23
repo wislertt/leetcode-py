@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 1151](https://leetcode.com/problems/minimum-swaps-to-group-all-1s-together/description/)
 

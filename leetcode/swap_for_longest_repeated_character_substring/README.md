@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Hash Table, String, Sliding Window
-**Tags:**
 
 **LeetCode:** [Problem 1156](https://leetcode.com/problems/swap-for-longest-repeated-character-substring/description/)
 

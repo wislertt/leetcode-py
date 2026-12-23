@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** String, Stack, Greedy, Monotonic Stack
-**Tags:**
 
 **LeetCode:** [Problem 2030](https://leetcode.com/problems/smallest-k-length-subsequence-with-occurrences-of-a-letter/description/)
 

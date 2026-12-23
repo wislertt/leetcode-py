@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Math, Number Theory, Euclidean Algorithm, Greatest Common Divisor
-**Tags:**
 
 **LeetCode:** [Problem 1979](https://leetcode.com/problems/find-greatest-common-divisor-of-array/description/)
 

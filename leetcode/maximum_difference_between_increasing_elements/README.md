@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array
-**Tags:**
 
 **LeetCode:** [Problem 2016](https://leetcode.com/problems/maximum-difference-between-increasing-elements/description/)
 

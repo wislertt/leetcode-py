@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1936](https://leetcode.com/problems/add-minimum-number-of-rungs/description/)
 

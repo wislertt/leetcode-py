@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Brainteaser, Simulation
-**Tags:**
 
 **LeetCode:** [Problem 1503](https://leetcode.com/problems/last-moment-before-all-ants-fall-out-of-a-plank/description/)
 

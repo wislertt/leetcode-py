@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Binary Search, Longest Increasing Subsequence
-**Tags:**
 
 **LeetCode:** [Problem 2111](https://leetcode.com/problems/minimum-operations-to-make-the-array-k-increasing/description/)
 

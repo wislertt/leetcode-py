@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Dynamic Programming, Combinatorics
-**Tags:**
 
 **LeetCode:** [Problem 634](https://leetcode.com/problems/find-the-derangement-of-an-array/description/)
 

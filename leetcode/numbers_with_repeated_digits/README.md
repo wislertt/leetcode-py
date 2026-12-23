@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Math, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 1012](https://leetcode.com/problems/numbers-with-repeated-digits/description/)
 

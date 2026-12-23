@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Heap (Priority Queue), Simulation, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 1606](https://leetcode.com/problems/find-servers-that-handled-most-number-of-requests/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Tree, Depth-First Search, Breadth-First Search
-**Tags:**
 
 **LeetCode:** [Problem 559](https://leetcode.com/problems/maximum-depth-of-n-ary-tree/description/)
 

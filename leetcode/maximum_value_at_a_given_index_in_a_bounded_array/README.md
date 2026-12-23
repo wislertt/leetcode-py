@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Math, Binary Search, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 1802](https://leetcode.com/problems/maximum-value-at-a-given-index-in-a-bounded-array/description/)
 

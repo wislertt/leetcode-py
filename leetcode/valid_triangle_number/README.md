@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Two Pointers, Binary Search, Greedy, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 611](https://leetcode.com/problems/valid-triangle-number/description/)
 

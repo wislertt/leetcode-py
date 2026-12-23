@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Two Pointers, String, Stack
-**Tags:**
 
 **LeetCode:** [Problem 2000](https://leetcode.com/problems/reverse-prefix-of-word/description/)
 

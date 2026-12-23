@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1887](https://leetcode.com/problems/reduction-operations-to-make-the-array-elements-equal/description/)
 

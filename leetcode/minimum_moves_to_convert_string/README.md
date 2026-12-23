@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** String, Greedy
-**Tags:**
 
 **LeetCode:** [Problem 2027](https://leetcode.com/problems/minimum-moves-to-convert-string/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set, Treap
-**Tags:**
 
 **LeetCode:** [Problem 493](https://leetcode.com/problems/reverse-pairs/description/)
 

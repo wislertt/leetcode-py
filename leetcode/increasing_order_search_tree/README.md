@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Stack, Tree, Depth-First Search, Binary Search Tree, Binary Tree
-**Tags:**
 
 **LeetCode:** [Problem 897](https://leetcode.com/problems/increasing-order-search-tree/description/)
 

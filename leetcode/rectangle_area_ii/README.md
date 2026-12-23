@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Segment Tree, Sweep Line, Ordered Set
-**Tags:**
 
 **LeetCode:** [Problem 850](https://leetcode.com/problems/rectangle-area-ii/description/)
 

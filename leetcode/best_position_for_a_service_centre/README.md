@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, Geometry, Randomized
-**Tags:**
 
 **LeetCode:** [Problem 1515](https://leetcode.com/problems/best-position-for-a-service-centre/description/)
 

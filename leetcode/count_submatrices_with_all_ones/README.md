@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Dynamic Programming, Stack, Matrix, Monotonic Stack
-**Tags:**
 
 **LeetCode:** [Problem 1504](https://leetcode.com/problems/count-submatrices-with-all-ones/description/)
 

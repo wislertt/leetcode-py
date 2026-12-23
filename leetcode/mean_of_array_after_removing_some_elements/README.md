@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1619](https://leetcode.com/problems/mean-of-array-after-removing-some-elements/description/)
 

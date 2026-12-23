@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Stack, Tree, Depth-First Search
-**Tags:**
 
 **LeetCode:** [Problem 589](https://leetcode.com/problems/n-ary-tree-preorder-traversal/description/)
 

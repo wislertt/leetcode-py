@@ -2,7 +2,6 @@
 
 **Difficulty:** Hard
 **Topics:** Array, Math, String, Binary Search, Dynamic Programming
-**Tags:**
 
 **LeetCode:** [Problem 902](https://leetcode.com/problems/numbers-at-most-n-given-digit-set/description/)
 

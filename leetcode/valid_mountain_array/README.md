@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array
-**Tags:**
 
 **LeetCode:** [Problem 941](https://leetcode.com/problems/valid-mountain-array/description/)
 

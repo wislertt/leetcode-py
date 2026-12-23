@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Math, Recursion
-**Tags:**
 
 **LeetCode:** [Problem 326](https://leetcode.com/problems/power-of-three/description/)
 

@@ -2,7 +2,6 @@
 
 **Difficulty:** Easy
 **Topics:** Array, Sorting
-**Tags:**
 
 **LeetCode:** [Problem 1491](https://leetcode.com/problems/average-salary-excluding-the-minimum-and-maximum-salary/description/)
 

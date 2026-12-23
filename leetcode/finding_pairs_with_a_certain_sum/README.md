@@ -2,7 +2,6 @@
 
 **Difficulty:** Medium
 **Topics:** Array, Hash Table, Design
-**Tags:**
 
 **LeetCode:** [Problem 1865](https://leetcode.com/problems/finding-pairs-with-a-certain-sum/description/)
 
