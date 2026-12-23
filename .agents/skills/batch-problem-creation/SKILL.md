@@ -25,7 +25,7 @@ On `BATCH EXISTS`, find out what that batch is before you change anything, and a
 
 - Still running: stop. Two batches cannot share a worktree.
 - Interrupted, to resume: run `batch.py claim --resume`. With no problem done or failed yet, go on with `manifest` below, which adds nothing to a full one. Otherwise go to "Spawn".
-- Abandoned: run `batch.py abandon`, check its list, then `batch.py abandon --yes` and claim again. It keeps the problems that passed, so the user commits or removes those before the claim.
+- Abandoned: do "Stop every subagent" in step 2, run `batch.py abandon`, check its list, then `batch.py abandon --yes` and claim again. It keeps the problems that passed, so the user commits or removes those before the claim.
 
 Then run `batch.py manifest {count}`, or `batch.py manifest --unscrapable` for that keyword. It scrapes each pick and prints one line for it. Only a `QUEUE` line gets built. File each `NON_PYTHON` and `PREMIUM` number in `unscrapable.py` as `(number, "kebab-name")`, with the name from its line:
 
@@ -115,7 +115,13 @@ Spawn one waiting number at a time, follow the whole prompt above yourself, from
 
 `batch.py status` lists the running attempts by token. Compare them with the subagents still running whenever that count drops with no report, and before you finalize. For an attempt whose subagent has ended, run `batch.py finish {TOKEN}` with the result its report gave, or `LOST` when it left no report. Then spawn a lost number again: `LOST` does not use up its one retry.
 
-Go on to step 3 when `status` shows nothing running and nothing waiting.
+### Stop every subagent
+
+Do this before step 3, and before every `batch.py abandon` of a batch that still had work. A subagent can write after its report, and one logged as `LOST` can still be alive. The gates miss most of what it writes after them, so wrong content reaches the commit, and after `abandon` its files stay behind.
+
+Stop every subagent this batch started, with your tool, then read the tool's list and confirm that none still runs. When your tool cannot stop one, wait until it ends. When you cannot see them, as with those of an earlier session, ask the user to end that session and confirm it.
+
+Go on to step 3 when `status` shows nothing running and nothing waiting, and you have confirmed that no subagent runs.
 
 ## 3. Finalize
 
