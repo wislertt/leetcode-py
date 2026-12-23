@@ -25,6 +25,7 @@ from pathlib import Path
 from string import Template
 
 import typer
+from insert_tag import insert_tag
 from next_problem import FALLBACK_MAX_PROBLEM, get_next_problems
 from ruff.__main__ import find_ruff_bin
 
@@ -44,6 +45,8 @@ PROMPT = Path(__file__).parents[2] / ".agents/skills/batch-problem-creation/agen
 
 PROBLEMS = Path("src/leetcode_py/cli/resources/leetcode/json/problems")
 FOLDERS = Path("leetcode")
+BAKEFILE = Path("bakefile.py")
+UNSCRAPABLE = Path("scripts/problem_creation/problem_lists/unscrapable.py")
 PAGES = Path("docs/site/problems")
 CATALOG = Path("docs/site/catalog")
 COUNT_FILES = ("README.md", "docs/site/index.mdx", "docs/site/getting-started/why-leetcode-py.mdx")
@@ -51,6 +54,7 @@ COUNT = re.compile(r"(?<=problem-count:start).*?(?=problem-count:end)", re.DOTAL
 STUB = "# TODO: Implement"
 STATUS_LINE = re.compile(r"^\W*status\W+(PASS|FAIL)\b", re.MULTILINE)
 FACTS = re.compile(r"^\W*facts\b\W*?:[ *]*(.*)", re.MULTILINE | re.DOTALL)
+EXAMPLES = re.compile(r"^\W*examples\b\W*?:[ *]*(.*)", re.MULTILINE)
 
 
 @dataclass
@@ -244,7 +248,26 @@ def _defect(name: str) -> str | None:
     missing = [
         p for p in (PROBLEMS / f"{name}.json", folder / "test_solution.py") if not p.exists()
     ]
-    return f"{missing[0]} is missing" if missing else None
+    if missing:
+        return f"{missing[0]} is missing"
+    return _sonar_defect(folder / "solution.py")
+
+
+def _sonar_defect(solution: Path) -> str | None:
+    """Refuse what SonarCloud flags and `bake lint` lets through, because stubs would fail it."""
+    check = [find_ruff_bin(), "check", "--isolated", "--preview", "--select", "ARG,FURB113"]
+    found = subprocess.run(
+        [*check, "--quiet", "--output-format", "concise", solution],
+        capture_output=True,
+        encoding="utf-8",
+        check=False,
+    )
+    if not found.returncode:
+        return None
+    return (
+        f"{found.stdout}{found.stderr}{solution.as_posix()} needs a `del` for each unused "
+        "parameter and one `extend` for consecutive `append` calls"
+    )
 
 
 def _refuse_running(problems: list[Problem], attempts: dict[int, list[Attempt]]) -> None:
@@ -689,6 +712,47 @@ def regenerate(name: str) -> None:
     print(f"regenerated {(FOLDERS / name).as_posix()} and kept its solution.py")
 
 
+def register() -> None:
+    """Record the passed problems in the tags, bakefile.py and the unscrapable lists."""
+    problems, _ = _read_manifest()
+    attempts = _read_attempts()
+    done = [
+        (problem, attempts[number][-1].name)
+        for number, problem in problems.items()
+        if _state(problem, attempts[number]) == "done"
+    ]
+    if not done:
+        sys.exit("no problem has passed, so nothing was registered")
+    for problem, name in done:
+        if problem.tag != "none":
+            insert_tag(problem.tag, name)
+    default = f'problem: str = "{done[-1][1]}"'
+    text, found = re.subn(r'problem: str = "\w*"', default, BAKEFILE.read_text(encoding="utf-8"))
+    if found != 1:
+        sys.exit(f"{BAKEFILE} needs one `problem: str` default, found {found}")
+    BAKEFILE.write_text(text, encoding="utf-8")
+    moved = _mark_handled({p.number for p, _ in done if p.source == "unscrapable"})
+    print(f"{BAKEFILE}: {default}")
+    print(f"moved {moved} entries to UNSCRAPABLE_HANDLED")
+
+
+def _mark_handled(numbers: set[int]) -> int:
+    """Move these numbers from UNSCRAPABLE_QUEUE to the end of UNSCRAPABLE_HANDLED."""
+    handled, mark, queue = UNSCRAPABLE.read_text(encoding="utf-8").partition("UNSCRAPABLE_QUEUE:")
+    head, close, rest = queue.partition("\n]")
+    moved: list[str] = []
+    kept: list[str] = []
+    for line in head.split("\n"):
+        entry = re.match(r"\s*\((\d+),", line)
+        (moved if entry and int(entry[1]) in numbers else kept).append(line)
+    if not moved:
+        return 0
+    before, end, after = handled.partition("\n]")
+    handled = "\n".join([before, *moved]) + end + after
+    UNSCRAPABLE.write_text(handled + mark + "\n".join(kept) + close + rest, encoding="utf-8")
+    return len(moved)
+
+
 def _stage_count(file: str) -> None:
     """Stage the new count without the other edits in the file."""
     count = COUNT.search(Path(file).read_text(encoding="utf-8"))
@@ -781,12 +845,18 @@ def summary(tsv: bool) -> None:
 
 
 def facts() -> None:
-    """Print what the reports say was wrong or missing, a lost attempt's report included."""
+    """Print what the reports say was wrong or missing, a lost attempt's report included.
+
+    An official example that a problem's last report leaves out of its tests is printed too.
+    """
     for _, tries in sorted(_read_attempts().items()):
         for tried in tries:
             found = FACTS.search(tried.read_report())
             if found and found[1].strip(' \n.`"').lower() not in ("", "none"):
                 print(f"#{tried.number} attempt {tried.index}: {found[1].rstrip()}")
+        left_out = EXAMPLES.search(tries[-1].read_report()) if tries else None
+        if left_out and not left_out[1].lower().startswith("all "):
+            print(f"#{tries[-1].number} example left out: {left_out[1].rstrip()}")
 
 
 def _parse_args(argv: list[str] | None) -> argparse.Namespace:
@@ -826,10 +896,11 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
         "Rebuild a problem's files from its JSON and keep its solution.py. It needs no batch.",
     )
     sub.add_argument("name", help="the problem_name in the JSON")
+    command("register", "Add the passed problems to tags, bakefile.py and unscrapable.py.")
     command("stage", "Stage the batch's problems, their pages, the catalog and the counts.")
     sub = command("summary", "Show the speed and the results of the batch.")
     sub.add_argument("--tsv", action="store_true", help="print one row per attempt instead")
-    command("facts", "Print the facts of every report.")
+    command("facts", "Print the facts of every report, and the official examples left out.")
     return parser.parse_args(argv)
 
 
@@ -860,6 +931,8 @@ def main(argv: list[str] | None = None) -> None:
             abandon(args.yes)
         case "regenerate":
             regenerate(args.name)
+        case "register":
+            register()
         case "stage":
             stage()
         case "summary":

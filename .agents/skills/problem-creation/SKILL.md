@@ -264,8 +264,9 @@ for inputs, expected in cases:
 
 - Bound the reference: memoize exponential recursion, and iterate over the positions that matter, never over the size of a value (a wall 10^9 wide).
 - In that script, assert that each hand-made input meets the constraints: value ranges, and structure such as a square grid or strictly increasing rows. Drop or reshape an input that does not, even when its expected value looks right: it crashes the solution and looks like a solution bug.
+- When the answer turns on a boundary (a point on a circle, three points in a line), decide it in exact numbers (`int`, `math.isqrt`, `Fraction`), in the reference and in the solution, and add cases just inside and just outside: a float tolerance passes random inputs and fails near-tangent ones.
 - When the statement promises one unique answer, assert that the input has only one. For "the k closest values" (272), the k-th and the next candidate must differ in distance.
-- For "return any of them", the assert helper checks that the answer is valid and has the right length, never equality (see `largest_divisible_subset.json` and `course_schedule_ii.json`).
+- For "return any of them", and for an order the statement leaves open (the children of a node in 1516), the assert helper checks that the answer is valid and has the right length, never equality (see `largest_divisible_subset.json` and `course_schedule_ii.json`).
 
 ## Reading `bake lint` output
 
@@ -284,9 +285,10 @@ In `solution.py`:
 
 - `zip(..., strict=True)` (B905), `itertools.pairwise(xs)` for successive pairs in place of `zip(xs, xs[1:])` (RUF007), and no variable named `l`, `I` or `O` (E741).
 - A constant list on the class is a tuple or a `typing.ClassVar` (RUF012): `BELOW_20: tuple[str, ...] = (...)`.
+- `del` a parameter the solution does not read, and one `extend` for consecutive `append` calls: SonarCloud flags both, and `batch.py finish` refuses them.
 - `mod = 1_000_000_007` in lowercase inside a method (N806).
 - One condition in place of nested `if`s (SIM102).
-- Comments in plain ASCII (`alpha`, not the Greek letter, RUF003) and under 100 characters (E501). A complexity comment has a term for every input and every step, sorting and building the output included, because no check reads it.
+- Comments in plain ASCII (`alpha`, not the Greek letter, RUF003) and under 100 characters (E501). A complexity comment is tight and has a term for every input and every step, sorting, building the output and each slice copy (`s[i:]` is O(n) time and space) included, because no check reads it. Union-find is alpha(n) only with both path compression and union by rank or size.
 - Annotate a local list with the full return element type, `list[TreeNode[int] | None]`, because ty rejects `list[TreeNode[int]]` in its place.
 - In a DP that returns `int`, use an int sentinel such as `-1`. `float('-inf')` turns every value derived from it into a `float`.
 - Start a nested `dfs(node: TreeNode[int] | None)` with `if node is None: return`, because ty reports each `node.val`, `node.left` and `node.right` without it.

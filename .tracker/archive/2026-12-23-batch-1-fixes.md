@@ -1,2 +1,0 @@
-- **Navigation**: `bake p-gen -p <problem> --force` overwrites a solved `solution.py` and leaves `playground.ipynb` and an unformatted `README.md` behind; "Problem folders" in `CODING_STANDARDS.md` does not say how to regenerate a solved problem.
-- **Read**: `CODING_STANDARDS.md`, `CONTRIBUTING.md`, `docs/agents/debrief.md`

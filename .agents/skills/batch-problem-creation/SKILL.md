@@ -43,7 +43,7 @@ When `batch.py status --list` shows an `unscrapable` source, read [`web-flow.md`
 
 ### Spawn
 
-Keep 8 subagents running, or the number the user gives, or as many as your tool allows, if fewer. Start each one so that its report reaches you while the others still run (in the background, when your tool has that), and refill its slot on that report, not when the group has ended. On every turn, count the ones still running, from your tool's own list when it has one, and spawn the whole deficit at once: reports arrive late and in clumps, so one spawn per report lets the count sink.
+Keep 8 subagents running, or the number the user gives, or as many as your tool allows, if fewer. Use a mid-tier model (Sonnet in Claude Code). Start each one so that its report reaches you while the others still run (in the background, when your tool has that), and refill its slot on that report, not when the group has ended. On every turn, count the ones still running, from your tool's own list when it has one, and spawn the whole deficit at once: reports arrive late and in clumps, so one spawn per report lets the count sink.
 
 Take each number from the `waiting` lines of `batch.py status`, run in the same turn, and never from memory or by counting up (the manifest has gaps). A number that failed is a retry, so read "On each report" before you spawn it.
 
@@ -83,7 +83,7 @@ By now your context holds every spawn and report: one orchestrator of 50 problem
 
 - the worktree, and that the batch's state is in `.scratch/batch`
 - the counts: problems asked for, created, failed and skipped, and subagents run
-- your own facts for the debrief (item 3 of step 4), and what the report of item 7 needs from steps 1 and 2, such as a lost number
+- your own facts for the debrief (item 3 of step 4), with the average, minimum and maximum tokens per subagent where your tool reports them, and what the report of item 7 needs from steps 1 and 2, such as a lost number
 
 It cannot reach the user. Where steps 3 and 4 say to ask or show the user, it returns that to you, and you pass the answer back. Show the user its report and its commit command.
 
@@ -93,20 +93,13 @@ Run every gate, in this order.
 
 To give up on a problem after 3.2 has staged it, run `batch.py skip {N}`: it refuses and prints the `git restore --staged` command that unstages its files. Run that command, then the skip again. Then take its name out of `tags.json5` and run the gates again from 3.2.
 
-### 3.1 Tags
-
-Insert the tags:
+### 3.1 Register
 
 ```bash
-uv run python scripts/problem_creation/batch.py status --list | while read -r N TAG _ STATE NAME; do
-  [ "$STATE" = done ] && [ "$TAG" != none ] || continue
-  uv run python scripts/problem_creation/insert_tag.py "$TAG" "$NAME" < /dev/null || echo "NOT INSERTED $N: $NAME"
-done
+uv run python scripts/problem_creation/batch.py register
 ```
 
-The block is safe to run again. `NOT INSERTED` means that `src/leetcode_py/cli/resources/leetcode/json/tags.json5` has no block for that tag: correct the cause, then run the block again until none prints.
-
-Set the default `problem: str = "..."` in `bakefile.py` to the name in the last `done` line of `batch.py status --list`, and move each created `unscrapable` entry from `UNSCRAPABLE_QUEUE` to `UNSCRAPABLE_HANDLED`.
+It adds each passed problem to its tag in `tags.json5`, sets the default problem in `bakefile.py` and moves its `unscrapable` entry to `UNSCRAPABLE_HANDLED`. On `tag block not found`, `tags.json5` lacks that tag: correct the cause and run it again, which is safe.
 
 ### 3.2 Notebooks and lint
 
@@ -171,11 +164,11 @@ grep -rl "TODO: Implement" docs/site/problems/ leetcode/*/solution.py | wc -l   
 4. Record the metrics that `batch.py summary` prints. The baseline is 482 to 496 problems per hour with 8 Sonnet subagents (2026-12-23, two batches of 50). Beside the rate of a resumed batch, write "resumed, not comparable" everywhere, because it includes idle time. For a run without subagents, write "no subagents, not comparable". For each experiment in `.tracker/backlog/` that this batch measured, add the date, the batch size, the number of subagents (0 without them) and the value of its metric under its `## Comments`.
 5. File an idea that changes how a batch runs (concurrency, step order, gates) as `.tracker/backlog/<slug>.md`, by `docs/agents/issue-tracker.md`. Give it `Hypothesis:`, `Success:` and `Metric:` lines, with this batch's value of the metric as the baseline.
 6. Stage the commit: run `batch.py stage`, then `git add` these, each only when this batch changed it: `tags.json5`, `unscrapable.py`, `bakefile.py` and the `.tracker/` files of items 3 to 5. Then run `pre-commit run`, and fix, stage and run again until clean, because gitleaks reads only staged files and these were not staged in 3.2. Name anything `git status --short` still shows as unstaged to the user, and leave it.
-7. Report to the user: problems created, failed and skipped with reasons, the result of each gate, the re-test count, the problems per hour, and the debrief and backlog files, or in a contribution what they would hold.
+7. Report to the user: problems created, failed and skipped with reasons, the result of each gate, the re-test count, each official example left out (`batch.py facts` lists them) with its reason, the problems per hour, and the debrief and backlog files, or in a contribution what they would hold.
 8. Check that `batch.py abandon`, which only lists, names no problem's files. Then show the user a ready-to-paste command that commits and, only when the commit succeeds, deletes the state, so a commit that a hook refuses can still be staged again:
 
     ```bash
-    git commit -m "<message>" && uv run python scripts/problem_creation/batch.py abandon --yes
+    git commit -m "feat: add <count> problems (<first>-<last>)" && uv run python scripts/problem_creation/batch.py abandon --yes
     ```
 
     The user commits. When the commit fails, fix the cause, repeat item 6 and give the same command again.
