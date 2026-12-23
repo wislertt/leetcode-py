@@ -182,15 +182,27 @@ def _names_by_number() -> dict[int, set[str]]:
     return names
 
 
+def _has_files(folder: Path) -> bool:
+    """Return False for a folder that a branch switch left with nothing but its __pycache__."""
+    return folder.exists() and any(path.name != "__pycache__" for path in folder.iterdir())
+
+
 def _names_of(problem: Problem, by_number: dict[int, set[str]]) -> set[str]:
     """Return every name this problem has on disk, finished or not."""
     names = by_number.get(problem.number, set())
     guess = problem.name.replace("-", "_")
     claimed = any(guess in others for others in by_number.values())
-    paths = (PROBLEMS / f"{guess}.json", FOLDERS / guess, _backup_of(guess))
-    if not claimed and any(path.exists() for path in paths):
+    folders = (FOLDERS / guess, _backup_of(guess))
+    found = (PROBLEMS / f"{guess}.json").exists() or any(map(_has_files, folders))
+    if not claimed and found:
         return names | {guess}
     return names
+
+
+def _clear_leftover(folder: Path) -> None:
+    """Remove a folder without files, which `bake p-gen` would refuse as an existing problem."""
+    if folder.exists() and not _has_files(folder):
+        shutil.rmtree(folder)
 
 
 def _is_stub(solution: Path) -> bool:
@@ -377,6 +389,8 @@ def spawn(numbers: list[int]) -> None:
     for number in numbers:
         problem, tries = problems[number], attempts[number]
         names = _names_of(problem, by_number)
+        for name in names | {problem.name.replace("-", "_")}:
+            _clear_leftover(FOLDERS / name)
         existed = tries[0].existed if tries else sorted(names)
         backups = [name for name in existed if _backup_of(name).exists()]
         old_backups = tries[0].old_backups if tries else backups

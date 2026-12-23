@@ -268,6 +268,33 @@ def test_a_late_worker_leaves_the_backup_of_the_newer_attempt(run: Run) -> None:
     assert backup.exists()
 
 
+@pytest.mark.parametrize("leftover", ["leetcode/problem_7", "leetcode/problem_7/__pycache__"])
+def test_a_spawn_clears_a_folder_that_a_branch_switch_left_without_files(
+    run: Run, leftover: str
+) -> None:
+    _start(run)
+    Path(leftover).mkdir(parents=True)
+    if leftover.endswith("__pycache__"):
+        Path(leftover, "solution.cpython-313.pyc").write_bytes(b"")
+
+    prompt = run("start", _spawn(run, 7))
+
+    assert "In the repo before this batch: none." in prompt
+    assert _files() == set()
+
+
+def test_a_spawn_keeps_a_folder_with_a_file_beside_its_cache(run: Run) -> None:
+    _start(run)
+    cache = Path("leetcode/problem_7/__pycache__")
+    cache.mkdir(parents=True)
+    (cache.parent / "README.md").write_text("mine", encoding="utf-8")
+
+    prompt = run("start", _spawn(run, 7))
+
+    assert "In the repo before this batch: problem_7." in prompt
+    assert (cache.parent / "README.md").read_text(encoding="utf-8") == "mine"
+
+
 def test_a_number_given_twice_starts_one_attempt(run: Run) -> None:
     _start(run, 2)
 
