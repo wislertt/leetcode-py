@@ -123,7 +123,7 @@ class MyBakebook(
     ci_build = "always"
     bake_manage_content = True
     ci: bool = False
-    problem: str = "xor_operation_in_an_array"
+    problem: str = "count_all_possible_routes"
 
     def _get_managed_files(self) -> dict[str, ManagedFile]:
         # TODO: give bakelib's template a block above "Read first", then drop this copy

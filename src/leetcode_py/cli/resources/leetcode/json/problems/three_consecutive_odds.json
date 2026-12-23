@@ -1,0 +1,105 @@
+{
+    "problem_name": "three_consecutive_odds",
+    "solution_class_name": "Solution",
+    "problem_number": "1550",
+    "problem_title": "Three Consecutive Odds",
+    "difficulty": "Easy",
+    "topics": "Array",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an integer array `arr`, return `true` if there are three consecutive odd numbers in the array. Otherwise, return `false`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: arr = [2,6,4,1]\nOutput: false\nExplanation: There are no three consecutive odds.\n```"
+            },
+            {
+                "content": "```\nInput: arr = [1,2,34,3,4,5,7,23,12]\nOutput: true\nExplanation: [5,7,23] are three consecutive odds.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= arr.length <= 1000`\n- `1 <= arr[i] <= 1000`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "three_consecutive_odds",
+    "helpers_run_signature": "(solution_class: type, arr: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.three_consecutive_odds(arr)",
+    "helpers_assert_name": "three_consecutive_odds",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_three_consecutive_odds, run_three_consecutive_odds\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ThreeConsecutiveOdds",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "three_consecutive_odds",
+                "signature": "(self, arr: list[int]) -> bool",
+                "body": "        # TODO: Implement three_consecutive_odds\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_three_consecutive_odds",
+                "signature": "(self, arr: list[int], expected: bool)",
+                "parametrize": "arr, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 6, 4, 1], False)",
+                        "([1, 2, 34, 3, 4, 5, 7, 23, 12], True)",
+                        "([1], False)",
+                        "([2], False)",
+                        "([1, 3], False)",
+                        "([1, 3, 5], True)",
+                        "([2, 4, 6], False)",
+                        "([1, 3, 2, 5, 7], False)",
+                        "([2, 4, 1, 3, 5], True)",
+                        "([1, 3, 5, 2, 4], True)",
+                        "([1000, 999, 999, 999, 1000], True)",
+                        "([1, 1, 2, 1, 1, 2, 1, 1], False)",
+                        "([1, 2, 3, 4, 5, 6, 7], False)",
+                        "([622, 78, 648, 751, 61, 291], True)",
+                        "([368, 670, 346, 214, 446, 652, 61, 947, 715], True)",
+                        "([305, 35, 78, 783, 293, 582, 462, 907, 465, 922, 199, 23], False)"
+                    ]
+                },
+                "body": "        result = run_three_consecutive_odds(Solution, arr)\n        assert_three_consecutive_odds(result, expected)"
+            },
+            {
+                "name": "test_three_consecutive_odds_near_limits",
+                "signature": "(self, arr: list[int], expected: bool)",
+                "parametrize": "arr, expected",
+                "test_cases": {
+                    "list": [
+                        "([2] * 997 + [1, 3, 5], True)",
+                        "([1, 3, 2] * 333 + [1], False)",
+                        "([1000] * 1000, False)"
+                    ]
+                },
+                "body": "        result = run_three_consecutive_odds(Solution, arr)\n        assert_three_consecutive_odds(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_three_consecutive_odds, assert_three_consecutive_odds\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narr = [1, 2, 34, 3, 4, 5, 7, 23, 12]\nexpected = True",
+    "playground_run": "result = run_three_consecutive_odds(Solution, arr)\nresult",
+    "playground_assert": "assert_three_consecutive_odds(result, expected)"
+}

@@ -1,0 +1,105 @@
+{
+    "problem_name": "find_a_value_of_a_mysterious_function_closest_to_target",
+    "solution_class_name": "Solution",
+    "problem_number": "1521",
+    "problem_title": "Find a Value of a Mysterious Function Closest to Target",
+    "difficulty": "Hard",
+    "topics": "Array, Binary Search, Bit Manipulation, Segment Tree, Sparse Table",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "![Mysterious function](https://assets.leetcode.com/uploads/2020/07/09/change.png)\n\nWinston was given the above mysterious function `func`. He has an integer array `arr` and an integer `target` and he wants to find the values `l` and `r` that make the value `|func(arr, l, r) - target|` minimum possible.\n\nReturn *the minimum possible value* of `|func(arr, l, r) - target|`.\n\nNotice that `func` should be called with the values `l` and `r` where `0 <= l, r < arr.length`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: arr = [9,12,3,7,15], target = 5\nOutput: 2\nExplanation: Calling func with all the pairs of [l,r] = [[0,0],[1,1],[2,2],[3,3],[4,4],[0,1],[1,2],[2,3],[3,4],[0,2],[1,3],[2,4],[0,3],[1,4],[0,4]], Winston got the following results [9,12,3,7,15,8,0,3,7,0,0,3,0,0,0]. The value closest to 5 is 7 and 3, thus the minimum difference is 2.\n```"
+            },
+            {
+                "content": "```\nInput: arr = [1000000,1000000,1000000], target = 1\nOutput: 999999\nExplanation: Winston called the func with all possible values of [l,r] and he always got 1000000, thus the min difference is 999999.\n```"
+            },
+            {
+                "content": "```\nInput: arr = [1,2,4,8,16], target = 0\nOutput: 0\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= arr.length <= 10<sup>5</sup></code>\n- <code>1 <= arr[i] <= 10<sup>6</sup></code>\n- <code>0 <= target <= 10<sup>7</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "closest_to_target",
+    "helpers_run_signature": "(solution_class: type, arr: list[int], target: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.closest_to_target(arr, target)",
+    "helpers_assert_name": "closest_to_target",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_closest_to_target, run_closest_to_target\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindAValueOfAMysteriousFunctionClosestToTarget",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "closest_to_target",
+                "signature": "(self, arr: list[int], target: int) -> int",
+                "body": "        # TODO: Implement closest_to_target\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_closest_to_target",
+                "signature": "(self, arr: list[int], target: int, expected: int)",
+                "parametrize": "arr, target, expected",
+                "test_cases": {
+                    "list": [
+                        "([9, 12, 3, 7, 15], 5, 2)",
+                        "([1000000, 1000000, 1000000], 1, 999999)",
+                        "([1, 2, 4, 8, 16], 0, 0)",
+                        "([1], 0, 1)",
+                        "([1], 1, 0)",
+                        "([1000000], 10000000, 9000000)",
+                        "([5, 5, 5], 5, 0)",
+                        "([1, 2, 3, 4, 5], 6, 1)",
+                        "([15, 7, 3, 1], 4, 1)",
+                        "([1, 3, 7, 15], 10000000, 9999985)",
+                        "([15, 26, 24, 22, 19, 30], 11, 1)",
+                        "([37, 61, 36, 53, 42, 38, 33, 50], 22, 10)",
+                        "([216, 255, 248, 174, 185, 150, 168, 133, 230, 254, 203, 255], 100, 28)",
+                        "([522, 600, 801, 963, 547, 817, 558, 853, 889, 833, 863, 1022, 1021, 936, 897], 300, 212)"
+                    ]
+                },
+                "body": "        result = run_closest_to_target(Solution, arr, target)\n        assert_closest_to_target(result, expected)"
+            },
+            {
+                "name": "test_closest_to_target_near_limits",
+                "signature": "(self, arr: list[int], target: int, expected: int)",
+                "parametrize": "arr, target, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([1000000] * 100000, 0, 1000000)",
+                        "(list(range(1, 100001)), 10**7, 9900000)"
+                    ]
+                },
+                "body": "        result = run_closest_to_target(Solution, arr, target)\n        assert_closest_to_target(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_closest_to_target, assert_closest_to_target\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narr = [9, 12, 3, 7, 15]\ntarget = 5\nexpected = 2",
+    "playground_run": "result = run_closest_to_target(Solution, arr, target)\nresult",
+    "playground_assert": "assert_closest_to_target(result, expected)"
+}

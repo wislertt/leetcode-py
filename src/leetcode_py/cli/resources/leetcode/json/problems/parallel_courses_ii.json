@@ -1,0 +1,107 @@
+{
+    "problem_name": "parallel_courses_ii",
+    "solution_class_name": "Solution",
+    "problem_number": "1494",
+    "problem_title": "Parallel Courses II",
+    "difficulty": "Hard",
+    "topics": "Dynamic Programming, Bit Manipulation, Graph Theory, Bitmask, Directed Acyclic Graph",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer `n`, which indicates that there are `n` courses labeled from `1` to `n`. You are also given an array `relations` where <code>relations[i] = [prevCourse<sub>i</sub>, nextCourse<sub>i</sub>]</code>, representing a prerequisite relationship between course <code>prevCourse<sub>i</sub></code> and course <code>nextCourse<sub>i</sub></code>: course <code>prevCourse<sub>i</sub></code> has to be taken before course <code>nextCourse<sub>i</sub></code>. Also, you are given the integer `k`.\n\nIn one semester, you can take **at most** `k` courses as long as you have taken all the prerequisites in the **previous** semesters for the courses you are taking.\n\nReturn *the **minimum** number of semesters needed to take all courses*. The testcases will be generated such that it is possible to take every course.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/05/22/leetcode_parallel_courses_1.png)\n\n```\nInput: n = 4, relations = [[2,1],[3,1],[1,4]], k = 2\nOutput: 3\nExplanation: The figure above represents the given graph.\nIn the first semester, you can take courses 2 and 3.\nIn the second semester, you can take course 1.\nIn the third semester, you can take course 4.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/05/22/leetcode_parallel_courses_2.png)\n\n```\nInput: n = 5, relations = [[2,1],[3,1],[4,1],[1,5]], k = 2\nOutput: 4\nExplanation: The figure above represents the given graph.\nIn the first semester, you can only take courses 2 and 3 since you cannot take more than two per semester.\nIn the second semester, you can take course 4.\nIn the third semester, you can take course 1.\nIn the fourth semester, you can take course 5.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n <= 15`\n- `1 <= k <= n`\n- `0 <= relations.length <= n * (n-1) / 2`\n- `relations[i].length == 2`\n- <code>1 <= prevCourse<sub>i</sub>, nextCourse<sub>i</sub> <= n</code>\n- <code>prevCourse<sub>i</sub> != nextCourse<sub>i</sub></code>\n- All the pairs <code>[prevCourse<sub>i</sub>, nextCourse<sub>i</sub>]</code> are **unique**.\n- The given graph is a directed acyclic graph.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_number_of_semesters",
+    "helpers_run_signature": "(solution_class: type, n: int, relations: list[list[int]], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_number_of_semesters(n, relations, k)",
+    "helpers_assert_name": "min_number_of_semesters",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_number_of_semesters, run_min_number_of_semesters\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ParallelCoursesII",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_number_of_semesters",
+                "signature": "(self, n: int, relations: list[list[int]], k: int) -> int",
+                "body": "        # TODO: Implement min_number_of_semesters\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_number_of_semesters",
+                "signature": "(self, n: int, relations: list[list[int]], k: int, expected: int)",
+                "parametrize": "n, relations, k, expected",
+                "test_cases": {
+                    "list": [
+                        "(4, [[2, 1], [3, 1], [1, 4]], 2, 3)",
+                        "(5, [[2, 1], [3, 1], [4, 1], [1, 5]], 2, 4)",
+                        "(1, [], 1, 1)",
+                        "(2, [], 1, 2)",
+                        "(2, [], 2, 1)",
+                        "(2, [[2, 1]], 2, 2)",
+                        "(4, [[1, 2], [2, 3], [3, 4]], 4, 4)",
+                        "(5, [[1, 2], [1, 3], [1, 4], [1, 5]], 4, 2)",
+                        "(5, [[1, 5], [2, 5], [3, 5], [4, 5]], 3, 3)",
+                        "(6, [[1, 4], [4, 5], [5, 6]], 2, 4)",
+                        "(7, [[1, 2], [1, 3], [2, 4], [2, 5], [3, 6], [3, 7]], 2, 4)",
+                        "(6, [[5, 4]], 2, 3)",
+                        "(8, [[1, 5], [1, 6], [8, 5], [5, 4], [6, 4]], 3, 3)",
+                        "(10, [[3, 9], [3, 8], [3, 10], [6, 10], [6, 1], [10, 2], [10, 4], [4, 1], [1, 5]], 2, 5)",
+                        "(12, [[7, 6], [7, 2], [6, 2], [8, 9], [4, 11], [9, 11], [11, 5], [1, 10]], 3, 4)"
+                    ]
+                },
+                "body": "        result = run_min_number_of_semesters(Solution, n, relations, k)\n        assert_min_number_of_semesters(result, expected)"
+            },
+            {
+                "name": "test_min_number_of_semesters_near_limits",
+                "signature": "(self, n: int, relations: list[list[int]], k: int, expected: int)",
+                "parametrize": "n, relations, k, expected",
+                "test_cases": {
+                    "list": [
+                        "(15, [], 1, 15)",
+                        "(15, [], 4, 4)",
+                        "(15, [], 7, 3)",
+                        "(15, [], 15, 1)",
+                        "(15, [[i, j] for i in range(1, 16) for j in range(i + 1, 16)], 15, 15)",
+                        "(15, [[i, j] for i in range(1, 8) for j in range(8, 16)], 3, 6)"
+                    ]
+                },
+                "body": "        result = run_min_number_of_semesters(Solution, n, relations, k)\n        assert_min_number_of_semesters(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_number_of_semesters, assert_min_number_of_semesters\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 4\nrelations = [[2, 1], [3, 1], [1, 4]]\nk = 2\nexpected = 3",
+    "playground_run": "result = run_min_number_of_semesters(Solution, n, relations, k)\nresult",
+    "playground_assert": "assert_min_number_of_semesters(result, expected)"
+}

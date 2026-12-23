@@ -1,0 +1,107 @@
+{
+    "problem_name": "most_visited_sector_in_a_circular_track",
+    "solution_class_name": "Solution",
+    "problem_number": "1560",
+    "problem_title": "Most Visited Sector in a Circular Track",
+    "difficulty": "Easy",
+    "topics": "Array, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an integer `n` and an integer array `rounds`. We have a circular track which consists of `n` sectors labeled from `1` to `n`. A marathon will be held on this track, the marathon consists of `m` rounds. The `i`<sup>th</sup> round starts at sector `rounds[i - 1]` and ends at sector `rounds[i]`. For example, round 1 starts at sector `rounds[0]` and ends at sector `rounds[1]`\n\nReturn *an array of the most visited sectors* sorted in **ascending** order.\n\nNotice that you circulate the track in ascending order of sector numbers in the counter-clockwise direction (See the first example).",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/08/14/tmp.jpg)\n\n```\nInput: n = 4, rounds = [1,3,1,2]\nOutput: [1,2]\nExplanation: The marathon starts at sector 1. The order of the visited sectors is as follows:\n1 --> 2 --> 3 (end of round 1) --> 4 --> 1 (end of round 2) --> 2 (end of round 3 and the marathon)\nWe can see that both sectors 1 and 2 are visited twice and they are the most visited sectors. Sectors 3 and 4 are visited only once.\n```"
+            },
+            {
+                "content": "```\nInput: n = 2, rounds = [2,1,2,1,2,1,2,1,2]\nOutput: [2]\n```"
+            },
+            {
+                "content": "```\nInput: n = 7, rounds = [1,3,5,7]\nOutput: [1,2,3,4,5,6,7]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= n <= 100`\n- `1 <= m <= 100`\n- `rounds.length == m + 1`\n- `1 <= rounds[i] <= n`\n- `rounds[i] != rounds[i + 1]` for `0 <= i < m`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "most_visited",
+    "helpers_run_signature": "(solution_class: type, n: int, rounds: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.most_visited(n, rounds)",
+    "helpers_assert_name": "most_visited",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_most_visited, run_most_visited\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MostVisitedSectorInACircularTrack",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "most_visited",
+                "signature": "(self, n: int, rounds: list[int]) -> list[int]",
+                "body": "        # TODO: Implement most_visited\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_most_visited",
+                "signature": "(self, n: int, rounds: list[int], expected: list[int])",
+                "parametrize": "n, rounds, expected",
+                "test_cases": {
+                    "list": [
+                        "(4, [1, 3, 1, 2], [1, 2])",
+                        "(2, [2, 1, 2, 1, 2, 1, 2, 1, 2], [2])",
+                        "(7, [1, 3, 5, 7], [1, 2, 3, 4, 5, 6, 7])",
+                        "(2, [1, 2], [1, 2])",
+                        "(2, [2, 1], [1, 2])",
+                        "(5, [3, 1], [1, 3, 4, 5])",
+                        "(5, [4, 2, 4], [4])",
+                        "(6, [2, 5, 1, 2], [2])",
+                        "(10, [8, 3], [1, 2, 3, 8, 9, 10])",
+                        "(3, [3, 1, 2, 3, 1], [1, 3])",
+                        "(5, [4, 2, 3, 1], [1, 4, 5])",
+                        "(8, [7, 5, 8, 2, 4, 7], [7])",
+                        "(12, [6, 10, 4, 6, 7, 11, 3, 12, 8], [6, 7, 8])"
+                    ]
+                },
+                "body": "        result = run_most_visited(Solution, n, rounds)\n        assert_most_visited(result, expected)"
+            },
+            {
+                "name": "test_most_visited_near_limits",
+                "signature": "(self, n: int, rounds: list[int], expected: list[int])",
+                "parametrize": "n, rounds, expected",
+                "test_cases": {
+                    "list": [
+                        "(100, [1, 100], list(range(1, 101)))",
+                        "(100, [100, 99], list(range(1, 101)))",
+                        "(100, [1, 100] * 50 + [1], [1])",
+                        "(100, [50, 49] * 50 + [50], [50])",
+                        "(2, [1, 2] * 50 + [1], [1])"
+                    ]
+                },
+                "body": "        result = run_most_visited(Solution, n, rounds)\n        assert_most_visited(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_most_visited, assert_most_visited\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 4\nrounds = [1, 3, 1, 2]\nexpected = [1, 2]",
+    "playground_run": "result = run_most_visited(Solution, n, rounds)\nresult",
+    "playground_assert": "assert_most_visited(result, expected)"
+}

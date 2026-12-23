@@ -1,0 +1,104 @@
+{
+    "problem_name": "average_salary_excluding_the_minimum_and_maximum_salary",
+    "solution_class_name": "Solution",
+    "problem_number": "1491",
+    "problem_title": "Average Salary Excluding the Minimum and Maximum Salary",
+    "difficulty": "Easy",
+    "topics": "Array, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array of **unique** integers `salary` where `salary[i]` is the salary of the <code>i<sup>th</sup></code> employee.\n\nReturn *the average salary of employees excluding the minimum and maximum salary*. Answers within <code>10<sup>-5</sup></code> of the actual answer will be accepted.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: salary = [4000,3000,1000,2000]\nOutput: 2500.00000\nExplanation: Minimum salary and maximum salary are 1000 and 4000 respectively.\nAverage salary excluding minimum and maximum salary is (2000+3000) / 2 = 2500\n```"
+            },
+            {
+                "content": "```\nInput: salary = [1000,2000,3000]\nOutput: 2000.00000\nExplanation: Minimum salary and maximum salary are 1000 and 3000 respectively.\nAverage salary excluding minimum and maximum salary is (2000) / 1 = 2000\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `3 <= salary.length <= 100`\n- <code>1000 <= salary[i] <= 10<sup>6</sup></code>\n- All the integers of `salary` are **unique**.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "average",
+    "helpers_run_signature": "(solution_class: type, salary: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.average(salary)",
+    "helpers_assert_name": "average",
+    "helpers_assert_signature": "(result: float, expected: float) -> bool",
+    "helpers_assert_body": "    assert abs(result - expected) < 1e-5\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_average, run_average\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "AverageSalaryExcludingTheMinimumAndMaximumSalary",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "average",
+                "signature": "(self, salary: list[int]) -> float",
+                "body": "        # TODO: Implement average\n        return 0.0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_average",
+                "signature": "(self, salary: list[int], expected: float)",
+                "parametrize": "salary, expected",
+                "test_cases": {
+                    "list": [
+                        "([4000, 3000, 1000, 2000], 2500.0)",
+                        "([1000, 2000, 3000], 2000.0)",
+                        "([3000, 2000, 1000], 2000.0)",
+                        "([1000, 1001, 1002], 1001.0)",
+                        "([1000, 500000, 1000000], 500000.0)",
+                        "([1000, 1001, 1000000], 1001.0)",
+                        "([1000, 999999, 1000000], 999999.0)",
+                        "([6000, 5000, 4000, 3000, 2000, 1000], 3500.0)",
+                        "([8000, 9000, 2000, 3000, 6000, 1000], 4750.0)",
+                        "([1000, 2000, 3000, 5000], 2500.0)",
+                        "([48000, 59000, 99000, 13000, 78000, 45000, 31000], 52200.0)",
+                        "([25000, 26000, 28000, 31000, 1000000], 28333.333333333332)",
+                        "([238053, 8995, 554917, 328554], 283303.5)",
+                        "([352402, 228108, 5704, 239722, 756660, 858786, 691324, 504379], 462099.1666666667)",
+                        "([759712, 310015, 723221, 118541, 502646, 131171, 699085, 842400, 517273, 657025, 280151, 114778], 469884.0)"
+                    ]
+                },
+                "body": "        result = run_average(Solution, salary)\n        assert_average(result, expected)"
+            },
+            {
+                "name": "test_average_near_limits",
+                "signature": "(self, salary: list[int], expected: float)",
+                "parametrize": "salary, expected",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1000, 1100)), 1049.5)",
+                        "(list(range(1000000, 999900, -1)), 999950.5)",
+                        "([1000, *range(999902, 1000001)], 999950.5)"
+                    ]
+                },
+                "body": "        result = run_average(Solution, salary)\n        assert_average(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_average, assert_average\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nsalary = [4000, 3000, 1000, 2000]\nexpected = 2500.0",
+    "playground_run": "result = run_average(Solution, salary)\nresult",
+    "playground_assert": "assert_average(result, expected)"
+}

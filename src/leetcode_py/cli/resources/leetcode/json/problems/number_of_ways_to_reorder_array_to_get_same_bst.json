@@ -1,0 +1,110 @@
+{
+    "problem_name": "number_of_ways_to_reorder_array_to_get_same_bst",
+    "solution_class_name": "Solution",
+    "problem_number": "1569",
+    "problem_title": "Number of Ways to Reorder Array to Get Same BST",
+    "difficulty": "Hard",
+    "topics": "Array, Math, Divide and Conquer, Dynamic Programming, Tree, Union-Find, Binary Search Tree, Memoization, Combinatorics, Binary Tree, Fermat's Little Theorem",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an array `nums` that represents a permutation of integers from `1` to `n`. We are going to construct a binary search tree (BST) by inserting the elements of `nums` in order into an initially empty BST. Find the number of different ways to reorder `nums` so that the constructed BST is identical to that formed from the original array `nums`.\n\n- For example, given `nums = [2,1,3]`, we will have 2 as the root, 1 as a left child, and 3 as a right child. The array `[2,3,1]` also yields the same BST but `[3,2,1]` yields a different BST.\n\nReturn *the number of ways to reorder* `nums` *such that the BST formed is identical to the original BST formed from* `nums`.\n\nSince the answer may be very large, **return it modulo** 10<sup>9</sup> + 7.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2026/02/23/1569_ex0.png)\n\n```\nInput: nums = [2,1,3]\nOutput: 1\nExplanation: We can reorder nums to be [2,3,1] which will yield the same BST. There are no other ways to reorder nums which will yield the same BST.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2026/02/23/1569_ex.png)\n\n```\nInput: nums = [3,4,5,1,2]\nOutput: 5\nExplanation: The following 5 arrays will yield the same BST:\n[3,1,2,4,5]\n[3,1,4,2,5]\n[3,1,4,5,2]\n[3,4,1,2,5]\n[3,4,1,5,2]\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2026/02/23/1569_ex2.png)\n\n```\nInput: nums = [1,2,3]\nOutput: 0\nExplanation: There are no other orderings of nums that will yield the same BST.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= nums.length <= 1000`\n- `1 <= nums[i] <= nums.length`\n- All integers in `nums` are **distinct**.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "num_of_ways",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.num_of_ways(nums)",
+    "helpers_assert_name": "num_of_ways",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_num_of_ways, run_num_of_ways\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfWaysToReorderArrayToGetSameBST",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "num_of_ways",
+                "signature": "(self, nums: list[int]) -> int",
+                "body": "        # TODO: Implement num_of_ways\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_num_of_ways",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "body": "        result = run_num_of_ways(Solution, nums)\n        assert_num_of_ways(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([2, 1, 3], 1)",
+                        "([3, 4, 5, 1, 2], 5)",
+                        "([1, 2, 3], 0)",
+                        "([1], 0)",
+                        "([1, 2], 0)",
+                        "([2, 1], 0)",
+                        "([3, 2, 1], 0)",
+                        "([4, 2, 6, 1, 3, 5, 7], 79)",
+                        "([3, 1, 2, 5, 4], 5)",
+                        "([4, 5, 1, 2, 3], 3)",
+                        "([1, 2, 3, 6, 4, 5], 0)",
+                        "([7, 4, 3, 6, 2, 5, 1], 9)",
+                        "([7, 2, 5, 8, 6, 4, 1, 3], 104)",
+                        "([3, 11, 10, 2, 8, 9, 12, 1, 7, 13, 15, 6, 4, 5, 14], 150149)",
+                        "([18, 7, 25, 14, 10, 11, 28, 23, 27, 29, 30, 13, 15, 1, 3, 9, 21, 2, 8, 6, 16, 20, 19, 12, 4, 24, 17, 22, 5, 26], 829955988)",
+                        "([60, 48, 1, 46, 3, 29, 14, 50, 28, 57, 43, 55, 45, 49, 35, 59, 36, 19, 32, 31, 54, 22, 53, 15, 26, 33, 44, 2, 10, 39, 7, 13, 11, 23, 41, 40, 17, 18, 4, 38, 20, 47, 16, 24, 8, 52, 9, 25, 30, 21, 51, 42, 58, 12, 6, 5, 56, 37, 34, 27], 204938491)"
+                    ]
+                }
+            },
+            {
+                "name": "test_num_of_ways_near_limits",
+                "test_decorator": "",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "body": "        result = run_num_of_ways(Solution, nums)\n        assert_num_of_ways(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1, 1001)), 0)",
+                        "(list(range(1000, 0, -1)), 0)",
+                        "([500, *range(499, 0, -1), *range(501, 1001)], 579917917)",
+                        "(sorted(range(1, 1001), key=lambda x: (-(x & -x), x)), 282145074)",
+                        "([1 + i * 617 % 1000 for i in range(1000)], 641157174)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_num_of_ways, assert_num_of_ways\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [3, 4, 5, 1, 2]\nexpected = 5",
+    "playground_run": "result = run_num_of_ways(Solution, nums)\nresult",
+    "playground_assert": "assert_num_of_ways(result, expected)"
+}

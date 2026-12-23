@@ -1,0 +1,108 @@
+{
+    "problem_name": "count_submatrices_with_all_ones",
+    "solution_class_name": "Solution",
+    "problem_number": "1504",
+    "problem_title": "Count Submatrices With All Ones",
+    "difficulty": "Medium",
+    "topics": "Array, Dynamic Programming, Stack, Matrix, Monotonic Stack",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an `m x n` binary matrix `mat`, *return the number of **submatrices** that have all ones*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/10/27/ones1-grid.jpg)\n\n```\nInput: mat = [[1,0,1],[1,1,0],[1,1,0]]\nOutput: 13\nExplanation:\nThere are 6 rectangles of side 1x1.\nThere are 2 rectangles of side 1x2.\nThere are 3 rectangles of side 2x1.\nThere is 1 rectangle of side 2x2.\nThere is 1 rectangle of side 3x1.\nTotal number of rectangles = 6 + 2 + 3 + 1 + 1 = 13.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/10/27/ones2-grid.jpg)\n\n```\nInput: mat = [[0,1,1,0],[0,1,1,1],[1,1,1,0]]\nOutput: 24\nExplanation:\nThere are 8 rectangles of side 1x1.\nThere are 5 rectangles of side 1x2.\nThere are 2 rectangles of side 1x3.\nThere are 4 rectangles of side 2x1.\nThere are 2 rectangles of side 2x2.\nThere are 2 rectangles of side 3x1.\nThere is 1 rectangle of side 3x2.\nTotal number of rectangles = 8 + 5 + 2 + 4 + 2 + 2 + 1 = 24.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= m, n <= 150`\n- `mat[i][j]` is either `0` or `1`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "num_submat",
+    "helpers_run_signature": "(solution_class: type, mat: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.num_submat(mat)",
+    "helpers_assert_name": "num_submat",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_num_submat, run_num_submat\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CountSubmatricesWithAllOnes",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "num_submat",
+                "signature": "(self, mat: list[list[int]]) -> int",
+                "body": "        # TODO: Implement num_submat\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_num_submat",
+                "signature": "(self, mat: list[list[int]], expected: int)",
+                "parametrize": "mat, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 0, 1], [1, 1, 0], [1, 1, 0]], 13)",
+                        "([[0, 1, 1, 0], [0, 1, 1, 1], [1, 1, 1, 0]], 24)",
+                        "([[0]], 0)",
+                        "([[1]], 1)",
+                        "([[1, 1, 1, 1]], 10)",
+                        "([[1], [1], [1], [1]], 10)",
+                        "([[1, 0, 1, 1, 0, 1]], 5)",
+                        "([[1, 1], [1, 1]], 9)",
+                        "([[0, 0, 0], [0, 0, 0]], 0)",
+                        "([[1, 0], [0, 1]], 2)",
+                        "([[1, 1, 1], [1, 1, 1], [1, 1, 1]], 36)",
+                        "([[1, 1, 1], [1, 0, 1], [1, 1, 1]], 20)",
+                        "([[0, 1, 0, 1], [1, 1, 0, 1], [0, 1, 1, 1]], 18)",
+                        "([[0, 0, 0, 1], [1, 1, 1, 1], [1, 0, 0, 0], [0, 1, 1, 1]], 20)",
+                        "([[1, 1, 1], [0, 1, 1], [1, 1, 1], [1, 0, 0], [0, 1, 0]], 27)",
+                        "([[0, 0, 0, 0, 0, 1], [1, 1, 0, 1, 1, 0], [1, 1, 1, 1, 1, 1], [0, 0, 1, 0, 1, 0], [1, 1, 0, 0, 1, 0], [1, 1, 0, 1, 1, 1]], 62)"
+                    ]
+                },
+                "body": "        result = run_num_submat(Solution, mat)\n        assert_num_submat(result, expected)"
+            },
+            {
+                "name": "test_num_submat_near_limits",
+                "signature": "(self, mat: list[list[int]], expected: int)",
+                "parametrize": "mat, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1] * 150 for _ in range(150)], 128255625)",
+                        "([[0] * 150 for _ in range(150)], 0)",
+                        "([[(r + c) % 2 for c in range(150)] for r in range(150)], 11250)",
+                        "([[int(c != 75) for c in range(150)] for _ in range(150)], 63703125)",
+                        "([[1] * 150], 11325)",
+                        "([[1] for _ in range(150)], 11325)"
+                    ]
+                },
+                "body": "        result = run_num_submat(Solution, mat)\n        assert_num_submat(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_num_submat, assert_num_submat\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nmat = [[1, 0, 1], [1, 1, 0], [1, 1, 0]]\nexpected = 13",
+    "playground_run": "result = run_num_submat(Solution, mat)\nresult",
+    "playground_assert": "assert_num_submat(result, expected)"
+}

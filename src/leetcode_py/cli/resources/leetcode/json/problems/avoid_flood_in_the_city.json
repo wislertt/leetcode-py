@@ -1,0 +1,109 @@
+{
+    "problem_name": "avoid_flood_in_the_city",
+    "solution_class_name": "Solution",
+    "problem_number": "1488",
+    "problem_title": "Avoid Flood in The City",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, Binary Search, Greedy, Heap (Priority Queue)",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Your country has 10<sup>9</sup> lakes. Initially, all the lakes are empty, but when it rains over the <code>n<sup>th</sup></code> lake, the <code>n<sup>th</sup></code> lake becomes full of water. If it rains over a lake that is **full of water**, there will be a **flood**. Your goal is to avoid floods in any lake.\n\nGiven an integer array `rains` where:\n\n- `rains[i] > 0` means there will be rains over the `rains[i]` lake.\n- `rains[i] == 0` means there are no rains this day and you **must** choose **one lake** this day and **dry it**.\n\nReturn *an array `ans`* where:\n\n- `ans.length == rains.length`\n- `ans[i] == -1` if `rains[i] > 0`.\n- `ans[i]` is the lake you choose to dry in the `ith` day if `rains[i] == 0`.\n\nIf there are multiple valid answers return **any** of them. If it is impossible to avoid flood return **an empty array**.\n\nNotice that if you chose to dry a full lake, it becomes empty, but if you chose to dry an empty lake, nothing changes.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: rains = [1,2,3,4]\nOutput: [-1,-1,-1,-1]\nExplanation: After the first day full lakes are [1]\nAfter the second day full lakes are [1,2]\nAfter the third day full lakes are [1,2,3]\nAfter the fourth day full lakes are [1,2,3,4]\nThere's no day to dry any lake and there is no flood in any lake.\n```"
+            },
+            {
+                "content": "```\nInput: rains = [1,2,0,0,2,1]\nOutput: [-1,-1,2,1,-1,-1]\nExplanation: After the first day full lakes are [1]\nAfter the second day full lakes are [1,2]\nAfter the third day, we dry lake 2. Full lakes are [1]\nAfter the fourth day, we dry lake 1. There is no full lakes.\nAfter the fifth day, full lakes are [2].\nAfter the sixth day, full lakes are [1,2].\nIt is easy that this scenario is flood-free. [-1,-1,1,2,-1,-1] is another acceptable scenario.\n```"
+            },
+            {
+                "content": "```\nInput: rains = [1,2,0,1,2]\nOutput: []\nExplanation: After the second day, full lakes are  [1,2]. We have to dry one lake in the third day.\nAfter that, it will rain over lakes [1,2]. It's easy to prove that no matter which lake you choose to dry in the 3rd day, the other one will flood.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= rains.length <= 10<sup>5</sup></code>\n- <code>0 <= rains[i] <= 10<sup>9</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "avoid_flood",
+    "helpers_run_signature": "(solution_class: type, rains: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.avoid_flood(rains)",
+    "helpers_assert_name": "avoid_flood",
+    "helpers_assert_signature": "(result: list[int], expected: list[int], rains: list[int]) -> bool",
+    "helpers_assert_body": "    # Any schedule without a flood is valid, so replay it\n    assert len(result) == len(expected)\n    if not result:\n        return True\n    full: set[int] = set()\n    for lake, action in zip(rains, result, strict=True):\n        if lake:\n            assert action == -1\n            assert lake not in full\n            full.add(lake)\n        else:\n            assert action > 0\n            full.discard(action)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_avoid_flood, run_avoid_flood\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "AvoidFloodInTheCity",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "avoid_flood",
+                "signature": "(self, rains: list[int]) -> list[int]",
+                "body": "        # TODO: Implement avoid_flood\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_avoid_flood",
+                "signature": "(self, rains: list[int], expected: list[int])",
+                "parametrize": "rains, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3, 4], [-1, -1, -1, -1])",
+                        "([1, 2, 0, 0, 2, 1], [-1, -1, 2, 1, -1, -1])",
+                        "([1, 2, 0, 1, 2], [])",
+                        "([0], [1])",
+                        "([1], [-1])",
+                        "([1, 1], [])",
+                        "([1, 0, 1], [-1, 1, -1])",
+                        "([0, 1, 1], [])",
+                        "([1, 0, 2, 0, 2, 1], [-1, 1, -1, 2, -1, -1])",
+                        "([1, 2, 0, 0, 1, 2], [-1, -1, 1, 2, -1, -1])",
+                        "([69, 0, 0, 0, 69], [-1, 69, 1, 1, -1])",
+                        "([0, 0, 0], [1, 1, 1])",
+                        "([1000000000, 0, 1000000000], [-1, 1000000000, -1])",
+                        "([1, 2, 0, 2, 3, 0, 1], [-1, -1, 2, -1, -1, 1, -1])",
+                        "([2, 3, 0, 0, 3, 1, 0, 1, 0, 2, 2], [])"
+                    ]
+                },
+                "body": "        result = run_avoid_flood(Solution, rains)\n        assert_avoid_flood(result, expected, rains)"
+            },
+            {
+                "name": "test_avoid_flood_near_limits",
+                "signature": "(self, rains: list[int], expected: list[int])",
+                "parametrize": "rains, expected",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1, 100_001)), [-1] * 100_000)",
+                        "([10**9, 0] * 50_000, [*[-1, 10**9] * 49_999, -1, 1])",
+                        "([0] * 100_000, [1] * 100_000)",
+                        "([*range(1, 50_001), *[0] * 49_998, 1, 1], [])",
+                        "([*range(1, 25_001), *[0] * 25_000, *range(25_000, 0, -1)], [*[-1] * 25_000, *range(25_000, 0, -1), *[-1] * 25_000])"
+                    ]
+                },
+                "body": "        result = run_avoid_flood(Solution, rains)\n        assert_avoid_flood(result, expected, rains)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_avoid_flood, assert_avoid_flood\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nrains = [1, 2, 0, 0, 2, 1]\nexpected = [-1, -1, 2, 1, -1, -1]",
+    "playground_run": "result = run_avoid_flood(Solution, rains)\nresult",
+    "playground_assert": "assert_avoid_flood(result, expected, rains)"
+}

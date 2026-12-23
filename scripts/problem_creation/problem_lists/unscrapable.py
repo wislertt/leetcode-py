@@ -244,6 +244,10 @@ UNSCRAPABLE_HANDLED = [
     (1430, "check-if-a-string-is-a-valid-sequence-from-root-to-leaves-path-in-a-binary-tree"),
     (1469, "find-all-the-lonely-nodes"),
     (1485, "clone-binary-tree-with-random-pointer"),
+    (1500, "design-a-file-sharing-system"),
+    (1516, "move-sub-tree-of-n-ary-tree"),
+    (1548, "the-most-similar-path-in-a-graph"),
+    (1554, "strings-differ-by-one-character"),
 ]
 
 # Todo queue in discovery order. Move a tuple into UNSCRAPABLE_HANDLED once the
@@ -373,6 +377,17 @@ NON_PYTHON_PROBLEMS = [
     (1468, "calculate-salaries"),
     (1479, "sales-by-day-of-the-week"),
     (1484, "group-sold-products-by-the-date"),
+    (1495, "friendly-movies-streamed-last-month"),
+    (1501, "countries-you-can-safely-invest-in"),
+    (1511, "customer-order-frequency"),
+    (1517, "find-users-with-valid-e-mails"),
+    (1527, "patients-with-a-condition"),
+    (1532, "the-most-recent-three-orders"),
+    (1543, "fix-product-name-format"),
+    (1549, "the-most-recent-orders-for-each-product"),
+    (1555, "bank-account-summary"),
+    (1565, "unique-orders-and-customers-per-month"),
+    (1571, "warehouse-manager"),
 ]
 
 

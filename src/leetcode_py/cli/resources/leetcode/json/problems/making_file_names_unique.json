@@ -1,0 +1,107 @@
+{
+    "problem_name": "making_file_names_unique",
+    "solution_class_name": "Solution",
+    "problem_number": "1487",
+    "problem_title": "Making File Names Unique",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an array of strings `names` of size `n`. You will create `n` folders in your file system **such that**, at the i<sup>th</sup> minute, you will create a folder with the name `names[i]`.\n\nSince two files **cannot** have the same name, if you enter a folder name that was previously used, the system will have a suffix addition to its name in the form of `(k)`, where, `k` is the **smallest positive integer** such that the obtained name remains unique.\n\nReturn *an array of strings of length* `n` where `ans[i]` is the actual name the system will assign to the i<sup>th</sup> folder when you create it.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: names = [\"pes\",\"fifa\",\"gta\",\"pes(2019)\"]\nOutput: [\"pes\",\"fifa\",\"gta\",\"pes(2019)\"]\nExplanation: Let's see how the file system creates folder names:\n\"pes\" --> not assigned before, remains \"pes\"\n\"fifa\" --> not assigned before, remains \"fifa\"\n\"gta\" --> not assigned before, remains \"gta\"\n\"pes(2019)\" --> not assigned before, remains \"pes(2019)\"\n```"
+            },
+            {
+                "content": "```\nInput: names = [\"gta\",\"gta(1)\",\"gta\",\"avalon\"]\nOutput: [\"gta\",\"gta(1)\",\"gta(2)\",\"avalon\"]\nExplanation: Let's see how the file system creates folder names:\n\"gta\" --> not assigned before, remains \"gta\"\n\"gta(1)\" --> not assigned before, remains \"gta(1)\"\n\"gta\" --> the name is reserved, system adds (k), since \"gta(1)\" is also reserved, systems put k = 2. it becomes \"gta(2)\"\n\"avalon\" --> not assigned before, remains \"avalon\"\n```"
+            },
+            {
+                "content": "```\nInput: names = [\"onepiece\",\"onepiece(1)\",\"onepiece(2)\",\"onepiece(3)\",\"onepiece\"]\nOutput: [\"onepiece\",\"onepiece(1)\",\"onepiece(2)\",\"onepiece(3)\",\"onepiece(4)\"]\nExplanation: When the last folder is created, the smallest positive valid k is 4, and it becomes \"onepiece(4)\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= names.length <= 5 * 10^4`\n- `1 <= names[i].length <= 20`\n- `names[i]` consists of lowercase English letters, digits, and/or round brackets.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "get_folder_names",
+    "helpers_run_signature": "(solution_class: type, names: list[str])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.get_folder_names(names)",
+    "helpers_assert_name": "get_folder_names",
+    "helpers_assert_signature": "(result: list[str], expected: list[str]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_get_folder_names, run_get_folder_names\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MakingFileNamesUnique",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "get_folder_names",
+                "signature": "(self, names: list[str]) -> list[str]",
+                "body": "        # TODO: Implement get_folder_names\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_get_folder_names",
+                "signature": "(self, names: list[str], expected: list[str])",
+                "parametrize": "names, expected",
+                "test_cases": {
+                    "list": [
+                        "(['pes', 'fifa', 'gta', 'pes(2019)'], ['pes', 'fifa', 'gta', 'pes(2019)'])",
+                        "(['gta', 'gta(1)', 'gta', 'avalon'], ['gta', 'gta(1)', 'gta(2)', 'avalon'])",
+                        "(['onepiece', 'onepiece(1)', 'onepiece(2)', 'onepiece(3)', 'onepiece'], ['onepiece', 'onepiece(1)', 'onepiece(2)', 'onepiece(3)', 'onepiece(4)'])",
+                        "(['wano', 'wano', 'wano', 'wano'], ['wano', 'wano(1)', 'wano(2)', 'wano(3)'])",
+                        "(['a'], ['a'])",
+                        "(['a', 'b', 'c'], ['a', 'b', 'c'])",
+                        "(['kaido', 'kaido(1)', 'kaido', 'kaido(1)'], ['kaido', 'kaido(1)', 'kaido(2)', 'kaido(1)(1)'])",
+                        "(['a(1)', 'a', 'a', 'a'], ['a(1)', 'a', 'a(2)', 'a(3)'])",
+                        "(['a', 'a', 'a(1)', 'a(2)'], ['a', 'a(1)', 'a(1)(1)', 'a(2)'])",
+                        "(['a(1)', 'a(1)', 'a(1)(1)', 'a(1)'], ['a(1)', 'a(1)(1)', 'a(1)(1)(1)', 'a(1)(2)'])",
+                        "(['a(2)', 'a', 'a', 'a', 'a(2)'], ['a(2)', 'a', 'a(1)', 'a(3)', 'a(2)(1)'])",
+                        "(['()', '()', '(1)', '()'], ['()', '()(1)', '(1)', '()(2)'])",
+                        "(['xxxxxxxxxxxxxxxxxxxx', 'xxxxxxxxxxxxxxxxxxxx'], ['xxxxxxxxxxxxxxxxxxxx', 'xxxxxxxxxxxxxxxxxxxx(1)'])",
+                        "(['b(1)', 'b(1)', 'a(1)', 'a', 'b', 'a'], ['b(1)', 'b(1)(1)', 'a(1)', 'a', 'b', 'a(2)'])",
+                        "(['b', 'a(2)', 'b', 'b(1)', 'b', 'a(1)'], ['b', 'a(2)', 'b(1)', 'b(1)(1)', 'b(2)', 'a(1)'])",
+                        "(['a(1)', 'b(1)', 'a', 'a(1)', 'b(1)', 'b(1)', 'b', 'a(2)'], ['a(1)', 'b(1)', 'a', 'a(1)(1)', 'b(1)(1)', 'b(1)(2)', 'b', 'a(2)'])"
+                    ]
+                },
+                "body": "        result = run_get_folder_names(Solution, names)\n        assert_get_folder_names(result, expected)"
+            },
+            {
+                "name": "test_get_folder_names_near_limits",
+                "signature": "(self, names: list[str], expected: list[str])",
+                "parametrize": "names, expected",
+                "test_cases": {
+                    "list": [
+                        "(['a'] * 50000, ['a'] + [f'a({k})' for k in range(1, 50000)])",
+                        "([f'f{i}' for i in range(50000)], [f'f{i}' for i in range(50000)])"
+                    ]
+                },
+                "body": "        result = run_get_folder_names(Solution, names)\n        assert_get_folder_names(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_get_folder_names, assert_get_folder_names\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnames = ['gta', 'gta(1)', 'gta', 'avalon']\nexpected = ['gta', 'gta(1)', 'gta(2)', 'avalon']",
+    "playground_run": "result = run_get_folder_names(Solution, names)\nresult",
+    "playground_assert": "assert_get_folder_names(result, expected)"
+}

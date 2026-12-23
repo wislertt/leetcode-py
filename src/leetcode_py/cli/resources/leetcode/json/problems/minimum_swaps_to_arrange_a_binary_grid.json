@@ -1,0 +1,112 @@
+{
+    "problem_name": "minimum_swaps_to_arrange_a_binary_grid",
+    "solution_class_name": "Solution",
+    "problem_number": "1536",
+    "problem_title": "Minimum Swaps to Arrange a Binary Grid",
+    "difficulty": "Medium",
+    "topics": "Array, Greedy, Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an `n x n` binary `grid`, in one step you can choose two **adjacent rows** of the grid and swap them.\n\nA grid is said to be **valid** if all the cells above the main diagonal are **zeros**.\n\nReturn *the minimum number of steps* needed to make the grid valid, or **-1** if the grid cannot be valid.\n\nThe main diagonal of a grid is the diagonal that starts at cell `(1, 1)` and ends at cell `(n, n)`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/07/28/fw.jpg)\n\n```\nInput: grid = [[0,0,1],[1,1,0],[1,0,0]]\nOutput: 3\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/07/16/e2.jpg)\n\n```\nInput: grid = [[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0]]\nOutput: -1\nExplanation: All rows are similar, swaps have no effect on the grid.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2020/07/16/e3.jpg)\n\n```\nInput: grid = [[1,0,0],[1,1,0],[1,1,1]]\nOutput: 0\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == grid.length == grid[i].length`\n- `1 <= n <= 200`\n- `grid[i][j]` is either `0` or `1`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_swaps",
+    "helpers_run_signature": "(solution_class: type, grid: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_swaps(grid)",
+    "helpers_assert_name": "min_swaps",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_swaps, run_min_swaps\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumSwapsToArrangeABinaryGrid",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_swaps",
+                "signature": "(self, grid: list[list[int]]) -> int",
+                "body": "        # TODO: Implement min_swaps\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_swaps",
+                "signature": "(self, grid: list[list[int]], expected: int)",
+                "parametrize": "grid, expected",
+                "test_cases": {
+                    "list": [
+                        "([[0, 0, 1], [1, 1, 0], [1, 0, 0]], 3)",
+                        "([[0, 1, 1, 0], [0, 1, 1, 0], [0, 1, 1, 0], [0, 1, 1, 0]], -1)",
+                        "([[1, 0, 0], [1, 1, 0], [1, 1, 1]], 0)",
+                        "([[0]], 0)",
+                        "([[1]], 0)",
+                        "([[0, 1], [1, 0]], 1)",
+                        "([[1, 1], [1, 1]], -1)",
+                        "([[0, 0], [0, 0]], 0)",
+                        "([[1, 1, 1], [1, 0, 0], [1, 1, 0]], 2)",
+                        "([[1, 0, 0], [1, 0, 0], [1, 1, 1]], 0)",
+                        "([[0, 0, 1], [0, 0, 1], [1, 0, 0]], -1)",
+                        "([[1, 1, 1, 1], [0, 0, 0, 0], [1, 1, 0, 0], [0, 0, 0, 0]], 3)",
+                        "([[1, 1, 1, 0], [1, 0, 0, 0], [1, 0, 0, 0], [0, 0, 0, 0]], 2)",
+                        "([[1, 0, 0, 0, 0], [1, 0, 1, 0, 0], [0, 0, 1, 0, 0], [1, 0, 0, 0, 0], [0, 1, 0, 0, 0]], 2)",
+                        "([[1, 0, 0, 0, 0], [0, 1, 0, 0, 0], [1, 1, 1, 0, 1], [1, 0, 0, 0, 0], [0, 1, 1, 0, 0]], 2)",
+                        "([[0, 1, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [1, 1, 0, 1, 1, 0], [0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0]], 4)",
+                        "([[0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 1], [1, 0, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0]], 2)"
+                    ]
+                },
+                "body": "        result = run_min_swaps(Solution, grid)\n        assert_min_swaps(result, expected)"
+            },
+            {
+                "name": "test_min_swaps_near_limits",
+                "test_decorator": "",
+                "signature": "(self, grid: list[list[int]], expected: int)",
+                "parametrize": "grid, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1] * (200 - i) + [0] * i for i in range(200)], 19900)",
+                        "([[1] * (i + 1) + [0] * (199 - i) for i in range(200)], 0)",
+                        "([[0] * 200 for _ in range(200)], 0)",
+                        "([[1] * 200 for _ in range(200)], -1)",
+                        "([[1] * 200 for _ in range(199)] + [[0] * 200], -1)",
+                        "([[1] * 200 for _ in range(199)] + [[1] + [0] * 199], -1)"
+                    ]
+                },
+                "body": "        result = run_min_swaps(Solution, grid)\n        assert_min_swaps(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_swaps, assert_min_swaps\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ngrid = [[0, 0, 1], [1, 1, 0], [1, 0, 0]]\nexpected = 3",
+    "playground_run": "result = run_min_swaps(Solution, grid)\nresult",
+    "playground_assert": "assert_min_swaps(result, expected)"
+}

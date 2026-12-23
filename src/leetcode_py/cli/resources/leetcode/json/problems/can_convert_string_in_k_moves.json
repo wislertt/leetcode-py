@@ -1,0 +1,115 @@
+{
+    "problem_name": "can_convert_string_in_k_moves",
+    "solution_class_name": "Solution",
+    "problem_number": "1540",
+    "problem_title": "Can Convert String in K Moves",
+    "difficulty": "Medium",
+    "topics": "Hash Table, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given two strings `s` and `t`, your goal is to convert `s` into `t` in `k` moves or less.\n\nDuring the <code>i<sup>th</sup></code> (`1 <= i <= k`) move you can:\n\n- Choose any index `j` (1-indexed) from `s`, such that `1 <= j <= s.length` and `j` has not been chosen in any previous move, and shift the character at that index `i` times.\n- Do nothing.\n\nShifting a character means replacing it by the next letter in the alphabet (wrapping around so that `'z'` becomes `'a'`). Shifting a character by `i` means applying the shift operations `i` times.\n\nRemember that any index `j` can be picked at most once.\n\nReturn `true` if it's possible to convert `s` into `t` in no more than `k` moves, otherwise return `false`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"input\", t = \"ouput\", k = 9\nOutput: true\nExplanation: In the 6th move, we shift 'i' 6 times to get 'o'. And in the 7th move we shift 'n' to get 'u'.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"abc\", t = \"bcd\", k = 10\nOutput: false\nExplanation: We need to shift each character in s one time to convert it into t. We can shift 'a' to 'b' during the 1st move. However, there is no way to shift the other characters in the remaining moves to obtain t from s.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"aab\", t = \"bbb\", k = 27\nOutput: true\nExplanation: In the 1st move, we shift the first 'a' 1 time to get 'b'. In the 27th move, we shift the second 'a' 27 times to get 'b'.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length, t.length <= 10^5`\n- `0 <= k <= 10^9`\n- `s`, `t` contain only lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "can_convert_string",
+    "helpers_run_signature": "(solution_class: type, s: str, t: str, k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.can_convert_string(s, t, k)",
+    "helpers_assert_name": "can_convert_string",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_can_convert_string, run_can_convert_string\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CanConvertStringInKMoves",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "can_convert_string",
+                "signature": "(self, s: str, t: str, k: int) -> bool",
+                "body": "        # TODO: Implement can_convert_string\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_can_convert_string",
+                "signature": "(self, s: str, t: str, k: int, expected: bool)",
+                "parametrize": "s, t, k, expected",
+                "test_cases": {
+                    "list": [
+                        "('input', 'ouput', 9, True)",
+                        "('abc', 'bcd', 10, False)",
+                        "('aab', 'bbb', 27, True)",
+                        "('aab', 'bbb', 26, False)",
+                        "('a', 'a', 0, True)",
+                        "('a', 'b', 0, False)",
+                        "('a', 'b', 1, True)",
+                        "('z', 'a', 1, True)",
+                        "('a', 'z', 24, False)",
+                        "('a', 'z', 25, True)",
+                        "('abc', 'ab', 100, False)",
+                        "('ab', 'abc', 100, False)",
+                        "('abc', 'abc', 1000000000, True)",
+                        "('aaa', 'bbb', 53, True)",
+                        "('aaa', 'bbb', 52, False)",
+                        "('abcxyz', 'zyxcba', 1000000000, True)",
+                        "('bcc', 'aaa', 13, False)",
+                        "('baa', 'caa', 51, True)",
+                        "('bcba', 'abaa', 20, False)",
+                        "('baba', 'cbac', 8, False)",
+                        "('cca', 'ccc', 22, True)",
+                        "('caba', 'abcc', 68, True)"
+                    ]
+                },
+                "body": "        result = run_can_convert_string(Solution, s, t, k)\n        assert_can_convert_string(result, expected)"
+            },
+            {
+                "name": "test_can_convert_string_near_limits",
+                "signature": "(self, s: str, t: str, k: int, expected: bool)",
+                "parametrize": "s, t, k, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 100000, 'b' * 100000, 2599975, True, id='all-shift-one-fits')",
+                        "pytest.param('a' * 100000, 'b' * 100000, 2599974, False, id='all-shift-one-short')",
+                        "pytest.param('z' * 100000, 'z' * 100000, 0, True, id='identical-zero-moves')",
+                        "pytest.param('a' * 100000, 'b' * 99999, 1000000000, False, id='length-mismatch')"
+                    ]
+                },
+                "body": "        result = run_can_convert_string(Solution, s, t, k)\n        assert_can_convert_string(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_can_convert_string, assert_can_convert_string\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'input'\nt = 'ouput'\nk = 9\nexpected = True",
+    "playground_run": "result = run_can_convert_string(Solution, s, t, k)\nresult",
+    "playground_assert": "assert_can_convert_string(result, expected)"
+}

@@ -1,0 +1,103 @@
+{
+    "problem_name": "count_good_triplets",
+    "solution_class_name": "Solution",
+    "problem_number": "1534",
+    "problem_title": "Count Good Triplets",
+    "difficulty": "Easy",
+    "topics": "Array, Enumeration",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an array of integers `arr`, and three integers `a`, `b` and `c`. You need to find the number of good triplets.\n\nA triplet `(arr[i], arr[j], arr[k])` is **good** if the following conditions are true:\n\n- `0 <= i < j < k < arr.length`\n- `|arr[i] - arr[j]| <= a`\n- `|arr[j] - arr[k]| <= b`\n- `|arr[i] - arr[k]| <= c`\n\nWhere `|x|` denotes the absolute value of `x`.\n\nReturn *the number of good triplets*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: arr = [3,0,1,1,9,7], a = 7, b = 2, c = 3\nOutput: 4\nExplanation: There are 4 good triplets: [(3,0,1), (3,0,1), (3,1,1), (0,1,1)].\n```"
+            },
+            {
+                "content": "```\nInput: arr = [1,1,2,2,3], a = 0, b = 0, c = 1\nOutput: 0\nExplanation: No triplet satisfies all conditions.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `3 <= arr.length <= 100`\n- `0 <= arr[i] <= 1000`\n- `0 <= a, b, c <= 1000`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_good_triplets",
+    "helpers_run_signature": "(solution_class: type, arr: list[int], a: int, b: int, c: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_good_triplets(arr, a, b, c)",
+    "helpers_assert_name": "count_good_triplets",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_good_triplets, run_count_good_triplets\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CountGoodTriplets",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_good_triplets",
+                "signature": "(self, arr: list[int], a: int, b: int, c: int) -> int",
+                "body": "        # TODO: Implement count_good_triplets\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_good_triplets",
+                "signature": "(self, arr: list[int], a: int, b: int, c: int, expected: int)",
+                "parametrize": "arr, a, b, c, expected",
+                "test_cases": {
+                    "list": [
+                        "([3, 0, 1, 1, 9, 7], 7, 2, 3, 4)",
+                        "([1, 1, 2, 2, 3], 0, 0, 1, 0)",
+                        "([1, 2, 3], 1000, 1000, 1000, 1)",
+                        "([0, 0, 0], 0, 0, 0, 1)",
+                        "([0, 500, 1000], 0, 0, 0, 0)",
+                        "([0, 1000, 0, 1000], 1000, 1000, 0, 2)",
+                        "([1, 2, 3, 4, 5], 1, 1, 2, 3)",
+                        "([5, 4, 3, 2, 1], 2, 2, 4, 8)",
+                        "([7, 7, 7, 7, 7], 0, 0, 0, 10)",
+                        "([10, 1, 10, 1, 10], 0, 9, 9, 3)",
+                        "([2, 4, 1, 2, 3, 4], 2, 2, 2, 13)",
+                        "([6, 3, 1, 0, 1, 5, 3, 4, 2, 5], 9, 2, 8, 76)",
+                        "([9, 2, 10, 5, 11, 20, 15, 10, 19, 19, 15, 5, 9, 2, 18], 14, 8, 2, 54)",
+                        "([34, 594, 44, 654, 519, 178, 91, 252, 173, 815, 828, 57, 89, 346, 153, 142, 758, 734, 553, 579], 779, 186, 204, 157)"
+                    ]
+                },
+                "body": "        result = run_count_good_triplets(Solution, arr, a, b, c)\n        assert_count_good_triplets(result, expected)"
+            },
+            {
+                "name": "test_count_good_triplets_near_limits",
+                "signature": "(self, arr: list[int], a: int, b: int, c: int, expected: int)",
+                "parametrize": "arr, a, b, c, expected",
+                "test_cases": {
+                    "list": [
+                        "([0] * 100, 0, 0, 0, 161700)",
+                        "([0, 1000] * 50, 1000, 1000, 1000, 161700)",
+                        "(list(range(901, 1001)), 2, 2, 2, 98)"
+                    ]
+                },
+                "body": "        result = run_count_good_triplets(Solution, arr, a, b, c)\n        assert_count_good_triplets(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_good_triplets, assert_count_good_triplets\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narr = [3, 0, 1, 1, 9, 7]\na = 7\nb = 2\nc = 3\nexpected = 4",
+    "playground_run": "result = run_count_good_triplets(Solution, arr, a, b, c)\nresult",
+    "playground_assert": "assert_count_good_triplets(result, expected)"
+}

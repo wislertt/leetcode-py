@@ -1,0 +1,106 @@
+{
+    "problem_name": "maximum_number_of_coins_you_can_get",
+    "solution_class_name": "Solution",
+    "problem_number": "1561",
+    "problem_title": "Maximum Number of Coins You Can Get",
+    "difficulty": "Medium",
+    "topics": "Array, Math, Greedy, Sorting, Game Theory",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There are `3n` piles of coins of varying size, you and your friends will take piles of coins as follows:\n\n- In each step, you will choose **any** `3` piles of coins (not necessarily consecutive).\n- Of your choice, Alice will pick the pile with the maximum number of coins.\n- You will pick the next pile with the maximum number of coins.\n- Your friend Bob will pick the last pile.\n- Repeat until there are no more piles of coins.\n\nGiven an array of integers `piles` where `piles[i]` is the number of coins in the `i`<sup>th</sup> pile.\n\nReturn the maximum number of coins that you can have.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: piles = [2,4,1,2,7,8]\nOutput: 9\nExplanation: Choose the triplet (2, 7, 8), Alice picks the pile with 8 coins, you the pile with 7 coins and Bob the last one.\nChoose the triplet (1, 2, 4), Alice picks the pile with 4 coins, you the pile with 2 coins and Bob the last one.\nThe maximum number of coins which you can have are: 7 + 2 = 9.\nOn the other hand if we choose this arrangement (1, 2, 8), (2, 4, 7) you only get 2 + 4 = 6 coins which is not optimal.\n```"
+            },
+            {
+                "content": "```\nInput: piles = [2,4,5]\nOutput: 4\n```"
+            },
+            {
+                "content": "```\nInput: piles = [9,8,7,6,5,1,2,3,4]\nOutput: 18\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `3 <= piles.length <= 10^5`\n- `piles.length % 3 == 0`\n- `1 <= piles[i] <= 10^4`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_coins",
+    "helpers_run_signature": "(solution_class: type, piles: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_coins(piles)",
+    "helpers_assert_name": "max_coins",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_coins, run_max_coins\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumNumberOfCoinsYouCanGet",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_coins",
+                "signature": "(self, piles: list[int]) -> int",
+                "body": "        # TODO: Implement max_coins\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_coins",
+                "signature": "(self, piles: list[int], expected: int)",
+                "parametrize": "piles, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 4, 1, 2, 7, 8], 9)",
+                        "([2, 4, 5], 4)",
+                        "([9, 8, 7, 6, 5, 1, 2, 3, 4], 18)",
+                        "([1, 1, 1], 1)",
+                        "([10000, 10000, 10000], 10000)",
+                        "([1, 10000, 10000], 10000)",
+                        "([1, 1, 10000], 1)",
+                        "([5, 5, 5, 5, 5, 5], 10)",
+                        "([1, 2, 3, 4, 5, 6], 8)",
+                        "([6, 5, 4, 3, 2, 1], 8)",
+                        "([100, 100, 1, 1, 1, 1], 101)",
+                        "([8, 13, 2, 12, 15, 10], 23)",
+                        "([19, 14, 14, 17, 18, 20, 12, 3, 16], 50)",
+                        "([18, 2, 4, 11, 17, 4, 14, 7, 20], 39)"
+                    ]
+                },
+                "body": "        result = run_max_coins(Solution, piles)\n        assert_max_coins(result, expected)"
+            },
+            {
+                "name": "test_max_coins_near_limits",
+                "signature": "(self, piles: list[int], expected: int)",
+                "parametrize": "piles, expected",
+                "test_cases": {
+                    "list": [
+                        "([10000] * 99999, 333330000)",
+                        "([1] * 66666 + [10000] * 33333, 166676667)",
+                        "(list(range(1, 10000)) * 10, 222194445)"
+                    ]
+                },
+                "body": "        result = run_max_coins(Solution, piles)\n        assert_max_coins(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_coins, assert_max_coins\nfrom solution import Solution",
+    "playground_setup": "# Example test case\npiles = [2, 4, 1, 2, 7, 8]\nexpected = 9",
+    "playground_run": "result = run_max_coins(Solution, piles)\nresult",
+    "playground_assert": "assert_max_coins(result, expected)"
+}

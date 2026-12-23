@@ -1,0 +1,110 @@
+{
+    "problem_name": "minimum_possible_integer_after_at_most_k_adjacent_swaps_on_digits",
+    "solution_class_name": "Solution",
+    "problem_number": "1505",
+    "problem_title": "Minimum Possible Integer After at Most K Adjacent Swaps On Digits",
+    "difficulty": "Hard",
+    "topics": "String, Greedy, Binary Indexed Tree, Segment Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a string `num` representing **the digits** of a very large integer and an integer `k`. You are allowed to swap any two adjacent digits of the integer **at most** `k` times.\n\nReturn *the minimum integer you can obtain also as a string*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/06/17/q4_1.jpg)\n\n```\nInput: num = \"4321\", k = 4\nOutput: \"1342\"\nExplanation: The steps to obtain the minimum integer from 4321 with 4 adjacent swaps are shown.\n```"
+            },
+            {
+                "content": "```\nInput: num = \"100\", k = 1\nOutput: \"010\"\nExplanation: It's ok for the output to have leading zeros, but the input is guaranteed not to have any leading zeros.\n```"
+            },
+            {
+                "content": "```\nInput: num = \"36789\", k = 1000\nOutput: \"36789\"\nExplanation: We can keep the number without any swaps.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= num.length <= 3 * 10<sup>4</sup></code>\n- `num` consists of only **digits** and does not contain **leading zeros**.\n- <code>1 <= k <= 10<sup>9</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_integer",
+    "helpers_run_signature": "(solution_class: type, num: str, k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_integer(num, k)",
+    "helpers_assert_name": "min_integer",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_integer, run_min_integer\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumPossibleIntegerAfterAtMostKAdjacentSwapsOnDigits",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_integer",
+                "signature": "(self, num: str, k: int) -> str",
+                "body": "        # TODO: Implement min_integer\n        return \"\""
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_integer",
+                "signature": "(self, num: str, k: int, expected: str)",
+                "parametrize": "num, k, expected",
+                "test_cases": {
+                    "list": [
+                        "('4321', 4, '1342')",
+                        "('100', 1, '010')",
+                        "('36789', 1000, '36789')",
+                        "('7', 1, '7')",
+                        "('10', 1, '01')",
+                        "('21', 1000000000, '12')",
+                        "('11111', 3, '11111')",
+                        "('54321', 1000000000, '12345')",
+                        "('9000', 2, '0090')",
+                        "('9000', 3, '0009')",
+                        "('4321', 1, '3421')",
+                        "('294984148179', 11, '124498948179')",
+                        "('5071', 2, '0517')",
+                        "('31415926', 6, '11324596')",
+                        "('9876543210', 23, '0139876542')",
+                        "('100200300400', 9, '000001230400')"
+                    ]
+                },
+                "body": "        result = run_min_integer(Solution, num, k)\n        assert_min_integer(result, expected)"
+            },
+            {
+                "name": "test_min_integer_near_limits",
+                "test_decorator": "",
+                "signature": "(self, num: str, k: int, expected: str)",
+                "parametrize": "num, k, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('9' * 29999 + '1', 1000000000, '1' + '9' * 29999, id=\"one-travels-to-front\")",
+                        "pytest.param('9' * 29999 + '1', 29998, '9' + '1' + '9' * 29998, id=\"one-short-of-front\")",
+                        "pytest.param('1' * 30000, 1000000000, '1' * 30000, id=\"all-ones\")",
+                        "pytest.param('9' * 15000 + '1' * 15000, 1000000000, '1' * 15000 + '9' * 15000, id=\"halves-swap\")",
+                        "pytest.param('987654321' * 3333, 1000000000, ''.join(d * 3333 for d in '123456789'), id=\"fully-sorted\")"
+                    ]
+                },
+                "body": "        result = run_min_integer(Solution, num, k)\n        assert_min_integer(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_integer, assert_min_integer\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnum = '4321'\nk = 4\nexpected = '1342'",
+    "playground_run": "result = run_min_integer(Solution, num, k)\nresult",
+    "playground_assert": "assert_min_integer(result, expected)"
+}
