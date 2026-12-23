@@ -1,0 +1,93 @@
+{
+    "problem_name": "hexspeak",
+    "solution_class_name": "Solution",
+    "problem_number": "1271",
+    "problem_title": "Hexspeak",
+    "difficulty": "Easy",
+    "topics": "Math, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A decimal number can be converted to its **Hexspeak representation** by first converting it to an uppercase hexadecimal string, then replacing all occurrences of the digit `'0'` with the letter `'O'`, and the digit `'1'` with the letter `'I'`. Such a representation is valid if and only if it consists only of the letters in the set `{'A', 'B', 'C', 'D', 'E', 'F', 'I', 'O'}`.\n\nGiven a string `num` representing a decimal integer `n`, *return the **Hexspeak representation** of* `n` *if it is valid, otherwise return* `\"ERROR\"`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: num = \"257\"\nOutput: \"IOI\"\nExplanation: 257 is 101 in hexadecimal.\n```"
+            },
+            {
+                "content": "```\nInput: num = \"3\"\nOutput: \"ERROR\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= num.length <= 12`\n- `num` does not contain leading zeros.\n- `num` represents an integer in the range <code>[1, 10<sup>12</sup>]</code>.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "to_hexspeak",
+    "helpers_run_signature": "(solution_class: type, num: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.to_hexspeak(num)",
+    "helpers_assert_name": "to_hexspeak",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_to_hexspeak, run_to_hexspeak\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "Hexspeak",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "to_hexspeak",
+                "signature": "(self, num: str) -> str",
+                "body": "        # TODO: Implement to_hexspeak\n        return \"\""
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_to_hexspeak",
+                "signature": "(self, num: str, expected: str)",
+                "parametrize": "num, expected",
+                "test_cases": {
+                    "list": [
+                        "('257', 'IOI')",
+                        "('3', 'ERROR')",
+                        "('1', 'I')",
+                        "('2', 'ERROR')",
+                        "('9', 'ERROR')",
+                        "('10', 'A')",
+                        "('15', 'F')",
+                        "('16', 'IO')",
+                        "('17', 'II')",
+                        "('18', 'ERROR')",
+                        "('160', 'AO')",
+                        "('11259375', 'ABCDEF')",
+                        "('3735928559', 'DEADBEEF')",
+                        "('4338', 'ERROR')",
+                        "('10922', 'ERROR')",
+                        "('699049', 'ERROR')",
+                        "('733007751850', 'AAAAAAAAAA')",
+                        "('999999999999', 'ERROR')"
+                    ]
+                },
+                "body": "        result = run_to_hexspeak(Solution, num)\n        assert_to_hexspeak(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_to_hexspeak, assert_to_hexspeak\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnum = '257'\nexpected = 'IOI'",
+    "playground_run": "result = run_to_hexspeak(Solution, num)\nresult",
+    "playground_assert": "assert_to_hexspeak(result, expected)"
+}

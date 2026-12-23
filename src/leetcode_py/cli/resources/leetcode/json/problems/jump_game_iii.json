@@ -1,0 +1,113 @@
+{
+    "problem_name": "jump_game_iii",
+    "solution_class_name": "Solution",
+    "problem_number": "1306",
+    "problem_title": "Jump Game III",
+    "difficulty": "Medium",
+    "topics": "Array, Depth-First Search, Breadth-First Search",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an array of non-negative integers `arr`, you are initially positioned at `start` index of the array. When you are at index `i`, you can jump to `i + arr[i]` or `i - arr[i]`, check if you can reach **any** index with value 0.\n\nNotice that you can not jump outside of the array at any time.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: arr = [4,2,3,0,3,1,2], start = 5\nOutput: true\nExplanation: All possible ways to reach at index 3 with value 0 are:\nindex 5 -> index 4 -> index 1 -> index 3\nindex 5 -> index 6 -> index 4 -> index 1 -> index 3\n```"
+            },
+            {
+                "content": "```\nInput: arr = [4,2,3,0,3,1,2], start = 0\nOutput: true\nExplanation: One possible way to reach at index 3 with value 0 is:\nindex 0 -> index 4 -> index 1 -> index 3\n```"
+            },
+            {
+                "content": "```\nInput: arr = [3,0,2,1,2], start = 2\nOutput: false\nExplanation: There is no way to reach at index 1 with value 0.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= arr.length <= 5 * 10^4`\n- `0 <= arr[i] < arr.length`\n- `0 <= start < arr.length`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "can_reach",
+    "helpers_run_signature": "(solution_class: type, arr: list[int], start: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.can_reach(arr, start)",
+    "helpers_assert_name": "can_reach",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_can_reach, run_can_reach\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "JumpGameIII",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "can_reach",
+                "signature": "(self, arr: list[int], start: int) -> bool",
+                "body": "        # TODO: Implement can_reach\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_can_reach",
+                "signature": "(self, arr: list[int], start: int, expected: bool)",
+                "parametrize": "arr, start, expected",
+                "test_cases": {
+                    "list": [
+                        "([4, 2, 3, 0, 3, 1, 2], 5, True)",
+                        "([4, 2, 3, 0, 3, 1, 2], 0, True)",
+                        "([3, 0, 2, 1, 2], 2, False)",
+                        "([0], 0, True)",
+                        "([1, 0], 0, True)",
+                        "([1, 1], 0, False)",
+                        "([0, 1], 1, True)",
+                        "([1, 1, 1, 1, 0], 0, True)",
+                        "([0, 1, 1, 1, 1], 4, True)",
+                        "([2, 0, 2, 0], 0, False)",
+                        "([2, 2, 2, 2, 2, 0], 0, False)",
+                        "([2, 2, 2, 2, 2, 0], 1, True)",
+                        "([5, 0, 0, 0, 0, 0], 0, True)",
+                        "([3, 3, 3, 3, 3, 3, 0], 3, True)",
+                        "([7, 8, 1, 2, 4, 7, 8, 2, 5, 5, 7, 6], 4, False)",
+                        "([7, 7, 5, 0, 7, 4, 3, 4], 7, True)",
+                        "([2, 0, 4, 8, 1, 5, 8, 6, 4], 4, False)",
+                        "([0, 3, 2, 4, 4, 4, 6], 4, True)",
+                        "([8, 1, 8, 0, 4, 8, 2, 2, 7], 8, False)"
+                    ]
+                },
+                "body": "        result = run_can_reach(Solution, arr, start)\n        assert_can_reach(result, expected)"
+            },
+            {
+                "name": "test_can_reach_near_limits",
+                "test_decorator": "",
+                "signature": "(self, arr: list[int], start: int, expected: bool)",
+                "parametrize": "arr, start, expected",
+                "test_cases": {
+                    "list": [
+                        "([1] * 49999 + [0], 0, True)",
+                        "([0] + [1] * 49999, 49999, True)",
+                        "([1] * 50000, 0, False)",
+                        "([2] * 49999 + [0], 1, True)",
+                        "([2] * 49999 + [0], 0, False)"
+                    ]
+                },
+                "body": "        result = run_can_reach(Solution, arr, start)\n        assert_can_reach(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_can_reach, assert_can_reach\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narr = [4, 2, 3, 0, 3, 1, 2]\nstart = 5\nexpected = True",
+    "playground_run": "result = run_can_reach(Solution, arr, start)\nresult",
+    "playground_assert": "assert_can_reach(result, expected)"
+}

@@ -1,0 +1,106 @@
+{
+    "problem_name": "sort_integers_by_the_number_of_1_bits",
+    "solution_class_name": "Solution",
+    "problem_number": "1356",
+    "problem_title": "Sort Integers by The Number of 1 Bits",
+    "difficulty": "Easy",
+    "topics": "Array, Bit Manipulation, Sorting, Counting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer array `arr`. Sort the integers in the array in ascending order by the number of `1`'s in their binary representation and in case of two or more integers have the same number of `1`'s you have to sort them in ascending order.\n\nReturn *the array after sorting it*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: arr = [0,1,2,3,4,5,6,7,8]\nOutput: [0,1,2,4,8,3,5,6,7]\nExplanation: [0] is the only integer with 0 bits.\n[1,2,4,8] all have 1 bit.\n[3,5,6] have 2 bits.\n[7] has 3 bits.\nThe sorted array by bits is [0,1,2,4,8,3,5,6,7]\n```"
+            },
+            {
+                "content": "```\nInput: arr = [1024,512,256,128,64,32,16,8,4,2,1]\nOutput: [1,2,4,8,16,32,64,128,256,512,1024]\nExplanation: All integers have 1 bit in the binary representation, you should just sort them in ascending order.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= arr.length <= 500`\n- <code>0 <= arr[i] <= 10<sup>4</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "sort_by_bits",
+    "helpers_run_signature": "(solution_class: type, arr: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.sort_by_bits(arr)",
+    "helpers_assert_name": "sort_by_bits",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_sort_by_bits, run_sort_by_bits\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SortIntegersByTheNumberOf1Bits",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "sort_by_bits",
+                "signature": "(self, arr: list[int]) -> list[int]",
+                "body": "        # TODO: Implement sort_by_bits\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_sort_by_bits",
+                "signature": "(self, arr: list[int], expected: list[int])",
+                "parametrize": "arr, expected",
+                "test_cases": {
+                    "list": [
+                        "([0, 1, 2, 3, 4, 5, 6, 7, 8], [0, 1, 2, 4, 8, 3, 5, 6, 7])",
+                        "([1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1], [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024])",
+                        "([0], [0])",
+                        "([10000], [10000])",
+                        "([0, 0, 0], [0, 0, 0])",
+                        "([5, 5, 3, 3, 1], [1, 3, 3, 5, 5])",
+                        "([10000, 0], [0, 10000])",
+                        "([1, 2, 3, 4, 5], [1, 2, 4, 3, 5])",
+                        "([8191, 8192, 10000, 9999], [8192, 10000, 9999, 8191])",
+                        "([7, 11, 13, 14], [7, 11, 13, 14])",
+                        "([15, 7, 3, 1, 0], [0, 1, 3, 7, 15])",
+                        "([2, 3, 2, 3, 2], [2, 2, 2, 3, 3])",
+                        "([15, 0, 33, 20, 33, 7], [0, 20, 33, 33, 7, 15])",
+                        "([10, 20, 20, 0, 34, 23, 13, 16, 34], [0, 16, 10, 20, 20, 34, 34, 13, 23])",
+                        "([1171, 5439, 1881, 3178, 969, 5119, 9171, 4330, 4906, 2063, 2185, 9197], [2185, 1171, 2063, 969, 3178, 4330, 4906, 1881, 9171, 5439, 9197, 5119])",
+                        "([6057, 7821, 202, 2095, 2050, 7766, 1534, 210, 8315, 2895, 9844, 3864, 5337, 2167, 9174, 8681], [2050, 202, 210, 2095, 3864, 2167, 5337, 8315, 8681, 9844, 2895, 6057, 7766, 7821, 9174, 1534])"
+                    ]
+                },
+                "body": "        result = run_sort_by_bits(Solution, arr)\n        assert_sort_by_bits(result, expected)"
+            },
+            {
+                "name": "test_sort_by_bits_near_limits",
+                "test_decorator": "",
+                "signature": "(self, arr: list[int], expected: list[int])",
+                "parametrize": "arr, expected",
+                "test_cases": {
+                    "list": [
+                        "([10000] * 500, [10000] * 500)",
+                        "([0] * 500, [0] * 500)",
+                        "(list(range(499, -1, -1)), sorted(range(500), key=lambda x: (bin(x).count('1'), x)))",
+                        "([8191, 8192] * 250, [8192] * 250 + [8191] * 250)"
+                    ]
+                },
+                "body": "        result = run_sort_by_bits(Solution, arr)\n        assert_sort_by_bits(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_sort_by_bits, assert_sort_by_bits\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narr = [0, 1, 2, 3, 4, 5, 6, 7, 8]\nexpected = [0, 1, 2, 4, 8, 3, 5, 6, 7]",
+    "playground_run": "result = run_sort_by_bits(Solution, arr)\nresult",
+    "playground_assert": "assert_sort_by_bits(result, expected)"
+}

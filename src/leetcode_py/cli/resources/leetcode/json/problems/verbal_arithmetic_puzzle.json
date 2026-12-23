@@ -1,0 +1,99 @@
+{
+    "problem_name": "verbal_arithmetic_puzzle",
+    "solution_class_name": "Solution",
+    "problem_number": "1307",
+    "problem_title": "Verbal Arithmetic Puzzle",
+    "difficulty": "Hard",
+    "topics": "Array, Math, String, Backtracking",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an equation, represented by `words` on the left side and the `result` on the right side.\n\nYou need to check if the equation is solvable under the following rules:\n\n- Each character is decoded as one digit (0 - 9).\n- No two characters can map to the same digit.\n- Each `words[i]` and `result` are decoded as one number **without** leading zeros.\n- Sum of numbers on the left side (`words`) will equal to the number on the right side (`result`).\n\nReturn `true` *if the equation is solvable, otherwise return* `false`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: words = [\"SEND\",\"MORE\"], result = \"MONEY\"\nOutput: true\nExplanation: Map 'S'-> 9, 'E'->5, 'N'->6, 'D'->7, 'M'->1, 'O'->0, 'R'->8, 'Y'->'2'\nSuch that: \"SEND\" + \"MORE\" = \"MONEY\" ,  9567 + 1085 = 10652\n```"
+            },
+            {
+                "content": "```\nInput: words = [\"SIX\",\"SEVEN\",\"SEVEN\"], result = \"TWENTY\"\nOutput: true\nExplanation: Map 'S'-> 6, 'I'->5, 'X'->0, 'E'->8, 'V'->7, 'N'->2, 'T'->1, 'W'->'3', 'Y'->4\nSuch that: \"SIX\" + \"SEVEN\" + \"SEVEN\" = \"TWENTY\" ,  650 + 68782 + 68782 = 138214\n```"
+            },
+            {
+                "content": "```\nInput: words = [\"LEET\",\"CODE\"], result = \"POINT\"\nOutput: false\nExplanation: There is no possible mapping to satisfy the equation, so we return false.\nNote that two different characters cannot map to the same digit.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= words.length <= 5`\n- `1 <= words[i].length, result.length <= 7`\n- `words[i], result` contain only uppercase English letters.\n- The number of different characters used in the expression is at most `10`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "is_solvable",
+    "helpers_run_signature": "(solution_class: type, words: list[str], result: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.is_solvable(words, result)",
+    "helpers_assert_name": "is_solvable",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_is_solvable, run_is_solvable\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "VerbalArithmeticPuzzle",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "is_solvable",
+                "signature": "(self, words: list[str], result: str) -> bool",
+                "body": "        # TODO: Implement is_solvable\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_is_solvable",
+                "signature": "(self, words: list[str], result: str, expected: bool)",
+                "parametrize": "words, result, expected",
+                "test_cases": {
+                    "list": [
+                        "(['SEND', 'MORE'], 'MONEY', True)",
+                        "(['SIX', 'SEVEN', 'SEVEN'], 'TWENTY', True)",
+                        "(['LEET', 'CODE'], 'POINT', False)",
+                        "(['A', 'B'], 'C', True)",
+                        "(['A', 'A'], 'A', True)",
+                        "(['A', 'B'], 'A', True)",
+                        "(['AB', 'B'], 'A', False)",
+                        "(['AA', 'BB'], 'CC', True)",
+                        "(['A', 'A'], 'BC', True)",
+                        "(['ABC', 'A'], 'AB', False)",
+                        "(['TWO', 'TWO'], 'FOUR', True)",
+                        "(['THIS', 'IS', 'TOO'], 'FUNNY', True)",
+                        "(['GREEN', 'BLUE'], 'BLACK', True)",
+                        "(['AB', 'CD'], 'EFGH', False)",
+                        "(['ABCDE', 'FGHIJ'], 'ABCDE', False)",
+                        "(['AAAAAAA', 'AAAAAAA', 'AAAAAAA', 'AAAAAAA', 'AAAAAAA'], 'BBBBBBB', True)",
+                        "(['ABABABA', 'BABABAB', 'ABABABA', 'BABABAB', 'ABABABA'], 'CDCDCDC', True)",
+                        "(['CBB', 'DA'], 'BED', True)",
+                        "(['EC', 'D', 'AEB'], 'BEB', True)",
+                        "(['EAB', 'DAE', 'E'], 'EDB', False)",
+                        "(['D', 'EBC'], 'EBD', True)"
+                    ]
+                },
+                "body": "        result_value = run_is_solvable(Solution, words, result)\n        assert_is_solvable(result_value, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_is_solvable, assert_is_solvable\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nwords = ['SEND', 'MORE']\nresult = 'MONEY'\nexpected = True",
+    "playground_run": "output = run_is_solvable(Solution, words, result)\noutput",
+    "playground_assert": "assert_is_solvable(output, expected)"
+}

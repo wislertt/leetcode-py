@@ -1,0 +1,105 @@
+{
+    "problem_name": "maximum_candies_you_can_get_from_boxes",
+    "solution_class_name": "Solution",
+    "problem_number": "1298",
+    "problem_title": "Maximum Candies You Can Get from Boxes",
+    "difficulty": "Hard",
+    "topics": "Array, Breadth-First Search, Graph Theory",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You have `n` boxes labeled from `0` to `n - 1`. You are given four arrays: `status`, `candies`, `keys`, and `containedBoxes` where:\n\n- `status[i]` is `1` if the i<sup>th</sup> box is open and `0` if the i<sup>th</sup> box is closed,\n- `candies[i]` is the number of candies in the i<sup>th</sup> box,\n- `keys[i]` is a list of the labels of the boxes you can open after opening the i<sup>th</sup> box.\n- `containedBoxes[i]` is a list of the boxes you found inside the i<sup>th</sup> box.\n\nYou are given an integer array `initialBoxes` that contains the labels of the boxes you initially have. You can take all the candies in **any open box** and you can use the keys in it to open new boxes and you also can use the boxes you find in it.\n\nReturn *the maximum number of candies you can get following the rules above*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: status = [1,0,1,0], candies = [7,5,4,100], keys = [[],[],[1],[]], containedBoxes = [[1,2],[3],[],[]], initialBoxes = [0]\nOutput: 16\nExplanation: You will be initially given box 0. You will find 7 candies in it and boxes 1 and 2.\nBox 1 is closed and you do not have a key for it so you will open box 2. You will find 4 candies and a key to box 1 in box 2.\nIn box 1, you will find 5 candies and box 3 but you will not find a key to box 3 so box 3 will remain closed.\nTotal number of candies collected = 7 + 4 + 5 = 16 candy.\n```"
+            },
+            {
+                "content": "```\nInput: status = [1,0,0,0,0,0], candies = [1,1,1,1,1,1], keys = [[1,2,3,4,5],[],[],[],[],[]], containedBoxes = [[1,2,3,4,5],[],[],[],[],[]], initialBoxes = [0]\nOutput: 6\nExplanation: You have initially box 0. Opening it you can find boxes 1,2,3,4 and 5 and their keys.\nThe total number of candies will be 6.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == status.length == candies.length == keys.length == containedBoxes.length`\n- `1 <= n <= 1000`\n- `status[i]` is either `0` or `1`.\n- `1 <= candies[i] <= 1000`\n- `0 <= keys[i].length <= n`\n- `0 <= keys[i][j] < n`\n- All values of `keys[i]` are **unique**.\n- `0 <= containedBoxes[i].length <= n`\n- `0 <= containedBoxes[i][j] < n`\n- All values of `containedBoxes[i]` are unique.\n- Each box is contained in one box at most.\n- `0 <= initialBoxes.length <= n`\n- `0 <= initialBoxes[i] < n`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_candies",
+    "helpers_run_signature": "(solution_class: type, status: list[int], candies: list[int], keys: list[list[int]], contained_boxes: list[list[int]], initial_boxes: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_candies(status, candies, keys, contained_boxes, initial_boxes)",
+    "helpers_assert_name": "max_candies",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_candies, run_max_candies\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumCandiesYouCanGetFromBoxes",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_candies",
+                "signature": "(self, status: list[int], candies: list[int], keys: list[list[int]], contained_boxes: list[list[int]], initial_boxes: list[int]) -> int",
+                "body": "        # TODO: Implement max_candies\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_candies",
+                "signature": "(self, status: list[int], candies: list[int], keys: list[list[int]], contained_boxes: list[list[int]], initial_boxes: list[int], expected: int)",
+                "parametrize": "status, candies, keys, contained_boxes, initial_boxes, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 0, 1, 0], [7, 5, 4, 100], [[], [], [1], []], [[1, 2], [3], [], []], [0], 16)",
+                        "([1, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1], [[1, 2, 3, 4, 5], [], [], [], [], []], [[1, 2, 3, 4, 5], [], [], [], [], []], [0], 6)",
+                        "([1], [5], [[]], [[]], [], 0)",
+                        "([0], [5], [[]], [[]], [0], 0)",
+                        "([1], [1000], [[0]], [[]], [0], 1000)",
+                        "([0], [5], [[0]], [[]], [0], 0)",
+                        "([1, 1, 1], [2, 3, 4], [[], [], []], [[], [], []], [2, 0, 1], 9)",
+                        "([0, 1], [10, 20], [[], [0]], [[], []], [0, 1], 30)",
+                        "([1, 0], [10, 20], [[1], []], [[], []], [0], 10)",
+                        "([1, 0, 0], [1, 2, 3], [[], [2], [1]], [[1, 2], [], []], [0], 1)",
+                        "([1, 0, 1], [4, 8, 16], [[], [], [1]], [[], [], []], [1, 2], 24)",
+                        "([1, 1, 0], [37, 21, 26], [[0, 1], [], []], [[2], [], []], [0, 1], 58)",
+                        "([1, 0, 0, 1], [46, 49, 6, 15], [[], [], [], [2]], [[1, 2], [3], [], []], [0], 46)",
+                        "([1, 0, 0, 0, 0], [3, 20, 6, 25, 33], [[2, 3], [2], [], [], [4]], [[1, 2], [4], [], [], []], [0, 3], 34)",
+                        "([1, 1, 1, 0, 0, 0], [39, 49, 41, 8, 49, 23], [[2], [1], [4, 5], [2], [], [2]], [[1, 4], [2, 3], [5], [], [], []], [0], 201)",
+                        "([1, 1, 0, 0, 1, 0, 1, 1], [37, 50, 34, 39, 45, 5, 23, 28], [[2, 6], [0, 4], [], [0, 2], [], [2, 7], [5], []], [[2, 5], [3], [], [4, 6], [7], [], [], []], [0, 1], 121)"
+                    ]
+                },
+                "body": "        result = run_max_candies(Solution, status, candies, keys, contained_boxes, initial_boxes)\n        assert_max_candies(result, expected)"
+            },
+            {
+                "name": "test_max_candies_near_limits",
+                "signature": "(self, status: list[int], candies: list[int], keys: list[list[int]], contained_boxes: list[list[int]], initial_boxes: list[int], expected: int)",
+                "parametrize": "status, candies, keys, contained_boxes, initial_boxes, expected",
+                "test_cases": {
+                    "list": [
+                        "([1] * 1000, [1000] * 1000, [[] for _ in range(1000)], [[] for _ in range(1000)], list(range(1000)), 1000000)",
+                        "([1] + [0] * 999, [1000] * 1000, [[i + 1] for i in range(999)] + [[]], [[i + 1] for i in range(999)] + [[]], [0], 1000000)",
+                        "([0] * 1000, [1000] * 1000, [list(range(1000)) for _ in range(1000)], [[] for _ in range(1000)], list(range(1000)), 0)"
+                    ]
+                },
+                "body": "        result = run_max_candies(Solution, status, candies, keys, contained_boxes, initial_boxes)\n        assert_max_candies(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_candies, assert_max_candies\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nstatus = [1, 0, 1, 0]\ncandies = [7, 5, 4, 100]\nkeys: list[list[int]] = [[], [], [1], []]\ncontained_boxes: list[list[int]] = [[1, 2], [3], [], []]\ninitial_boxes = [0]\nexpected = 16",
+    "playground_run": "result = run_max_candies(Solution, status, candies, keys, contained_boxes, initial_boxes)\nresult",
+    "playground_assert": "assert_max_candies(result, expected)"
+}

@@ -1,0 +1,105 @@
+{
+    "problem_name": "smallest_common_region",
+    "solution_class_name": "Solution",
+    "problem_number": "1257",
+    "problem_title": "Smallest Common Region",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, String, Tree, Depth-First Search, Breadth-First Search, Binary Lifting, Lowest Common Ancestor",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given some lists of `regions` where the first region of each list **directly** contains all other regions in that list.\n\nIf a region `x` contains a region `y` *directly*, and region `y` contains region `z` *directly*, then region `x` is said to contain region `z` **indirectly**. Note that region `x` also **indirectly** contains all regions **indirectly** contained in `y`.\n\nNaturally, if a region `x` contains (either *directly* or *indirectly*) another region `y`, then `x` is bigger than or equal to `y` in size. Also, by definition, a region `x` contains itself.\n\nGiven two regions: `region1` and `region2`, return *the smallest region that contains both of them*.\n\nIt is guaranteed the smallest region exists.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: regions = [[\"Earth\", \"North America\", \"South America\"],\n  [\"North America\", \"United States\", \"Canada\"],\n  [\"United States\", \"New York\", \"Boston\"],\n  [\"Canada\", \"Ontario\", \"Quebec\"],\n  [\"South America\", \"Brazil\"]],\nregion1 = \"Quebec\",\nregion2 = \"New York\"\nOutput: \"North America\"\n```"
+            },
+            {
+                "content": "```\nInput: regions = [[\"Earth\", \"North America\", \"South America\"],\n  [\"North America\", \"United States\", \"Canada\"],\n  [\"United States\", \"New York\", \"Boston\"],\n  [\"Canada\", \"Ontario\", \"Quebec\"],\n  [\"South America\", \"Brazil\"]],\nregion1 = \"Canada\",\nregion2 = \"South America\"\nOutput: \"Earth\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= regions.length <= 10^4`\n- `2 <= regions[i].length <= 20`\n- `1 <= regions[i][j].length, region1.length, region2.length <= 20`\n- `region1 != region2`\n- `regions[i][j]`, `region1`, and `region2` consist of English letters.\n- The input is generated such that there exists a region which contains all the other regions, either directly or indirectly.\n- A region cannot be directly contained in more than one region.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "find_smallest_region",
+    "helpers_run_signature": "(solution_class: type, regions: list[list[str]], region1: str, region2: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.find_smallest_region(regions, region1, region2)",
+    "helpers_assert_name": "find_smallest_region",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_find_smallest_region, run_find_smallest_region\nfrom .solution import Solution",
+    "test_content": "def _name(i: int) -> str:\n    return ''.join(chr(97 + i // 26**k % 26) for k in range(4))",
+    "test_class_name": "SmallestCommonRegion",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "find_smallest_region",
+                "signature": "(self, regions: list[list[str]], region1: str, region2: str) -> str",
+                "body": "        # TODO: Implement find_smallest_region\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_find_smallest_region",
+                "signature": "(self, regions: list[list[str]], region1: str, region2: str, expected: str)",
+                "parametrize": "regions, region1, region2, expected",
+                "test_cases": {
+                    "list": [
+                        "([['Earth', 'North America', 'South America'], ['North America', 'United States', 'Canada'], ['United States', 'New York', 'Boston'], ['Canada', 'Ontario', 'Quebec'], ['South America', 'Brazil']], 'Quebec', 'New York', 'North America')",
+                        "([['Earth', 'North America', 'South America'], ['North America', 'United States', 'Canada'], ['United States', 'New York', 'Boston'], ['Canada', 'Ontario', 'Quebec'], ['South America', 'Brazil']], 'Canada', 'South America', 'Earth')",
+                        "([['Earth', 'North America', 'South America'], ['North America', 'United States', 'Canada'], ['United States', 'New York', 'Boston'], ['Canada', 'Ontario', 'Quebec'], ['South America', 'Brazil']], 'New York', 'Boston', 'United States')",
+                        "([['Earth', 'North America', 'South America'], ['North America', 'United States', 'Canada'], ['United States', 'New York', 'Boston'], ['Canada', 'Ontario', 'Quebec'], ['South America', 'Brazil']], 'Canada', 'Quebec', 'Canada')",
+                        "([['Earth', 'North America', 'South America'], ['North America', 'United States', 'Canada'], ['United States', 'New York', 'Boston'], ['Canada', 'Ontario', 'Quebec'], ['South America', 'Brazil']], 'Brazil', 'Earth', 'Earth')",
+                        "([['Earth', 'North America', 'South America'], ['North America', 'United States', 'Canada'], ['United States', 'New York', 'Boston'], ['Canada', 'Ontario', 'Quebec'], ['South America', 'Brazil']], 'Ontario', 'Brazil', 'Earth')",
+                        "([['A', 'B', 'C'], ['B', 'D', 'E']], 'D', 'E', 'B')",
+                        "([['A', 'B', 'C'], ['B', 'D', 'E']], 'D', 'C', 'A')",
+                        "([['A', 'B', 'C'], ['B', 'D', 'E']], 'D', 'B', 'B')",
+                        "([['B', 'D', 'E'], ['A', 'B', 'C']], 'E', 'A', 'A')",
+                        "([['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'E']], 'E', 'B', 'B')",
+                        "([['D', 'E'], ['C', 'D'], ['B', 'C'], ['A', 'B']], 'D', 'E', 'D')",
+                        "([['a', 'b'], ['b', 'B']], 'a', 'B', 'a')",
+                        "([['M', 'G', 'L'], ['L', 'P', 'T'], ['Q', 'M', 'H']], 'P', 'T', 'L')",
+                        "([['S', 'W', 'C'], ['C', 'L'], ['L', 'B', 'N'], ['H', 'G', 'S', 'A', 'U']], 'H', 'U', 'H')",
+                        "([['X', 'A'], ['E', 'G', 'M'], ['B', 'H'], ['A', 'K'], ['G', 'B'], ['I', 'E', 'W', 'F'], ['W', 'R', 'L'], ['R', 'X', 'Q']], 'I', 'M', 'I')"
+                    ]
+                },
+                "body": "        result = run_find_smallest_region(Solution, regions, region1, region2)\n        assert_find_smallest_region(result, expected)"
+            },
+            {
+                "name": "test_find_smallest_region_near_limits",
+                "signature": "(self, regions: list[list[str]], region1: str, region2: str, expected: str)",
+                "parametrize": "regions, region1, region2, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([[_name(i), _name(i + 1)] for i in range(10**4)], _name(10**4), _name(5000), _name(5000), id='deep-chain')",
+                        "pytest.param([[_name(i), *(_name(19 * i + j) for j in range(1, 20))] for i in range(10**4)], _name(19 * 9999 + 19), _name(19 * 9999 + 1), _name(9999), id='wide-siblings')",
+                        "pytest.param([[_name(i), *(_name(19 * i + j) for j in range(1, 20))] for i in range(10**4)], _name(19 * 9999 + 19), _name(2), _name(0), id='wide-root')"
+                    ]
+                },
+                "body": "        result = run_find_smallest_region(Solution, regions, region1, region2)\n        assert_find_smallest_region(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_find_smallest_region, assert_find_smallest_region\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nregions = [\n    ['Earth', 'North America', 'South America'],\n    ['North America', 'United States', 'Canada'],\n    ['United States', 'New York', 'Boston'],\n    ['Canada', 'Ontario', 'Quebec'],\n    ['South America', 'Brazil'],\n]\nregion1 = 'Quebec'\nregion2 = 'New York'\nexpected = 'North America'",
+    "playground_run": "result = run_find_smallest_region(Solution, regions, region1, region2)\nresult",
+    "playground_assert": "assert_find_smallest_region(result, expected)"
+}

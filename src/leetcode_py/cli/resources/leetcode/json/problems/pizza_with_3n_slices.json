@@ -1,0 +1,105 @@
+{
+    "problem_name": "pizza_with_3n_slices",
+    "solution_class_name": "Solution",
+    "problem_number": "1388",
+    "problem_title": "Pizza With 3n Slices",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming, Greedy, Heap (Priority Queue)",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is a pizza with `3n` slices of varying size, you and your friends will take slices of pizza as follows:\n\n- You will pick **any** pizza slice.\n- Your friend Alice will pick the next slice in the anti-clockwise direction of your pick.\n- Your friend Bob will pick the next slice in the clockwise direction of your pick.\n- Repeat until there are no more slices of pizzas.\n\nGiven an integer array `slices` that represent the sizes of the pizza slices in a clockwise direction, return *the maximum possible sum of slice sizes that you can pick*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/02/18/sample_3_1723.png)\n\n```\nInput: slices = [1,2,3,4,5,6]\nOutput: 10\nExplanation: Pick pizza slice of size 4, Alice and Bob will pick slices with size 3 and 5 respectively. Then Pick slices with size 6, finally Alice and Bob will pick slice of size 2 and 1 respectively. Total = 4 + 6.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/02/18/sample_4_1723.png)\n\n```\nInput: slices = [8,9,8,6,1,1]\nOutput: 16\nExplanation: Pick pizza slice of size 8 in each turn. If you pick slice with size 9 your partners will pick slices of size 8.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `3 * n == slices.length`\n- `1 <= slices.length <= 500`\n- `1 <= slices[i] <= 1000`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_size_slices",
+    "helpers_run_signature": "(solution_class: type, slices: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_size_slices(slices)",
+    "helpers_assert_name": "max_size_slices",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_size_slices, run_max_size_slices\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "PizzaWith3nSlices",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_size_slices",
+                "signature": "(self, slices: list[int]) -> int",
+                "body": "        # TODO: Implement max_size_slices\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_size_slices",
+                "signature": "(self, slices: list[int], expected: int)",
+                "parametrize": "slices, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3, 4, 5, 6], 10)",
+                        "([8, 9, 8, 6, 1, 1], 16)",
+                        "([1, 2, 3], 3)",
+                        "([1000, 1, 1], 1000)",
+                        "([5, 5, 5], 5)",
+                        "([1, 1, 1000], 1000)",
+                        "([7, 7, 7, 7, 7, 7], 14)",
+                        "([1, 2, 3, 4, 5, 6, 7, 8, 9], 21)",
+                        "([10, 1, 1, 1, 1, 10], 11)",
+                        "([9, 1, 9, 1, 9, 1, 9, 1, 9], 27)",
+                        "([4, 1, 2, 5, 8, 3, 1, 9, 7], 21)",
+                        "([1, 100, 100, 1, 1, 1], 101)",
+                        "([603, 794, 653, 852, 918, 195], 1712)",
+                        "([186, 338, 633, 19, 161, 105, 439, 651, 860], 1932)",
+                        "([465, 989, 553, 930, 643, 307, 255, 411, 234, 30, 767, 868], 3198)",
+                        "([95, 229, 5, 196, 404, 145, 49, 180, 184, 566, 279, 340], 1539)"
+                    ]
+                },
+                "body": "        result = run_max_size_slices(Solution, slices)\n        assert_max_size_slices(result, expected)"
+            },
+            {
+                "name": "test_max_size_slices_near_limits",
+                "signature": "(self, slices: list[int], expected: int)",
+                "parametrize": "slices, expected",
+                "test_cases": {
+                    "list": [
+                        "([1000] * 498, 166000)",
+                        "([1, 1000] * 249, 166000)",
+                        "(list(range(1, 499)), 55278)"
+                    ]
+                },
+                "body": "        result = run_max_size_slices(Solution, slices)\n        assert_max_size_slices(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_size_slices, assert_max_size_slices\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nslices = [1, 2, 3, 4, 5, 6]\nexpected = 10",
+    "playground_run": "result = run_max_size_slices(Solution, slices)\nresult",
+    "playground_assert": "assert_max_size_slices(result, expected)"
+}

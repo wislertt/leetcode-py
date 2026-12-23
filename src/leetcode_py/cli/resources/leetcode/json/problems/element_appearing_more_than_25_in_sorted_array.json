@@ -1,0 +1,106 @@
+{
+    "problem_name": "element_appearing_more_than_25_in_sorted_array",
+    "solution_class_name": "Solution",
+    "problem_number": "1287",
+    "problem_title": "Element Appearing More Than 25% In Sorted Array",
+    "difficulty": "Easy",
+    "topics": "Array",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an integer array **sorted** in non-decreasing order, there is exactly one integer in the array that occurs more than 25% of the time, return that integer.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: arr = [1,2,2,6,6,6,6,7,10]\nOutput: 6\n```"
+            },
+            {
+                "content": "```\nInput: arr = [1,1]\nOutput: 1\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= arr.length <= 10^4`\n- `0 <= arr[i] <= 10^5`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "find_special_integer",
+    "helpers_run_signature": "(solution_class: type, arr: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.find_special_integer(arr)",
+    "helpers_assert_name": "find_special_integer",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_find_special_integer, run_find_special_integer\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ElementAppearingMoreThan25InSortedArray",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "find_special_integer",
+                "signature": "(self, arr: list[int]) -> int",
+                "body": "        # TODO: Implement find_special_integer\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_find_special_integer",
+                "signature": "(self, arr: list[int], expected: int)",
+                "parametrize": "arr, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 2, 6, 6, 6, 6, 7, 10], 6)",
+                        "([1, 1], 1)",
+                        "([0], 0)",
+                        "([100000], 100000)",
+                        "([5, 5, 5, 5], 5)",
+                        "([1, 2, 3, 3], 3)",
+                        "([1, 1, 2, 3], 1)",
+                        "([1, 2, 3, 4, 5, 6, 7, 7, 7], 7)",
+                        "([0, 0, 0, 1, 2, 3, 4, 5], 0)",
+                        "([1, 2, 3, 4, 4, 4, 5, 6], 4)",
+                        "([0, 50000, 100000, 100000, 100000], 100000)",
+                        "([0, 1, 1, 1, 2, 3, 4, 4, 5, 5, 5, 5], 5)",
+                        "([1, 2, 2, 2, 2, 2, 4, 4, 5, 6], 2)",
+                        "([0, 0, 1, 1, 2, 2, 3, 4, 6, 6, 6, 6], 6)",
+                        "([0, 1, 3, 3, 5, 6], 3)",
+                        "([0, 1, 1, 1, 2, 2, 3, 3, 5, 6], 1)"
+                    ]
+                },
+                "body": "        result = run_find_special_integer(Solution, arr)\n        assert_find_special_integer(result, expected)"
+            },
+            {
+                "name": "test_find_special_integer_near_limits",
+                "signature": "(self, arr: list[int], expected: int)",
+                "parametrize": "arr, expected",
+                "test_cases": {
+                    "list": [
+                        "([0] * 2501 + list(range(1, 7500)), 0)",
+                        "(list(range(7499)) + [100000] * 2501, 100000)",
+                        "(list(range(3000)) + [3000] * 2501 + list(range(3001, 7500)), 3000)",
+                        "([7] * 10000, 7)"
+                    ]
+                },
+                "body": "        result = run_find_special_integer(Solution, arr)\n        assert_find_special_integer(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_find_special_integer, assert_find_special_integer\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narr = [1, 2, 2, 6, 6, 6, 6, 7, 10]\nexpected = 6",
+    "playground_run": "result = run_find_special_integer(Solution, arr)\nresult",
+    "playground_assert": "assert_find_special_integer(result, expected)"
+}

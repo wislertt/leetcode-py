@@ -11,7 +11,7 @@ When user requests a problem by **number** or **name/slug**, the assistant will:
 
 1. **Scrape** problem data using `uv run lcpy scrape`
 2. **Transform** data into proper JSON template format
-3. **Include images**: put each image URL in `raw_content` (`https://assets.leetcode.com/uploads/...`) in `_readme_examples`, as `![Example N](image_url)\n\n` before the example's code block, and check that it loads
+3. **Include images**: keep each image URL in `raw_content` (`https://assets.leetcode.com/uploads/...`) and check that it loads. An example's image goes in `_readme_examples`, as `![Example N](image_url)\n\n` before the example's code block. An image the description refers to ("shown above") goes at that place in `readme_description`
 4. **Create** JSON file in `src/leetcode_py/cli/resources/leetcode/json/problems/{problem_name}.json` (note the `src/` prefix — the non-`src` path silently fails `bake p-gen` with `Warning: JSON file not found`)
 5. **Update tags.json5** - If user specifies tags, insert the problem name by [`tags.md`](tags.md)
 6. **Generate** problem structure using `bake p-gen`
@@ -282,7 +282,7 @@ L=$(bake lint 2>&1); echo "$L" | grep -cE "❌|failed"; echo "$L" | grep -cE "^F
 
 In `solution.py`:
 
-- `zip(..., strict=True)` (B905), and no variable named `l`, `I` or `O` (E741).
+- `zip(..., strict=True)` (B905), `itertools.pairwise(xs)` for successive pairs in place of `zip(xs, xs[1:])` (RUF007), and no variable named `l`, `I` or `O` (E741).
 - A constant list on the class is a tuple or a `typing.ClassVar` (RUF012): `BELOW_20: tuple[str, ...] = (...)`.
 - `mod = 1_000_000_007` in lowercase inside a method (N806).
 - One condition in place of nested `if`s (SIM102).

@@ -1,0 +1,108 @@
+{
+    "problem_name": "find_elements_in_a_contaminated_binary_tree",
+    "solution_class_name": "FindElements",
+    "problem_number": "1261",
+    "problem_title": "Find Elements in a Contaminated Binary Tree",
+    "difficulty": "Medium",
+    "topics": "Hash Table, Tree, Depth-First Search, Breadth-First Search, Design, Binary Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a binary tree with the following rules:\n\n1. `root.val == 0`\n2. For any `treeNode`:\n    - If `treeNode.val` has a value `x` and `treeNode.left != null`, then `treeNode.left.val == 2 * x + 1`\n    - If `treeNode.val` has a value `x` and `treeNode.right != null`, then `treeNode.right.val == 2 * x + 2`\n\nNow the binary tree is contaminated, which means all `treeNode.val` have been changed to `-1`.\n\nImplement the `FindElements` class:\n\n- `FindElements(TreeNode* root)` Initializes the object with a contaminated binary tree and recovers it.\n- `bool find(int target)` Returns `true` if the `target` value exists in the recovered binary tree.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2019/11/06/untitled-diagram-4-1.jpg)\n\n```\nInput\n[\"FindElements\",\"find\",\"find\"]\n[[[-1,null,-1]],[1],[2]]\nOutput\n[null,false,true]\n\nExplanation\nFindElements findElements = new FindElements([-1,null,-1]);\nfindElements.find(1); // return False\nfindElements.find(2); // return True\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2019/11/06/untitled-diagram-4.jpg)\n\n```\nInput\n[\"FindElements\",\"find\",\"find\",\"find\"]\n[[[-1,-1,-1,-1,-1]],[1],[3],[5]]\nOutput\n[null,true,true,false]\n\nExplanation\nFindElements findElements = new FindElements([-1,-1,-1,-1,-1]);\nfindElements.find(1); // return True\nfindElements.find(3); // return True\nfindElements.find(5); // return False\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2019/11/07/untitled-diagram-4-1-1.jpg)\n\n```\nInput\n[\"FindElements\",\"find\",\"find\",\"find\",\"find\"]\n[[[-1,null,-1,-1,null,-1]],[2],[3],[4],[5]]\nOutput\n[null,true,false,false,true]\n\nExplanation\nFindElements findElements = new FindElements([-1,null,-1,-1,null,-1]);\nfindElements.find(2); // return True\nfindElements.find(3); // return False\nfindElements.find(4); // return False\nfindElements.find(5); // return True\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `TreeNode.val == -1`\n- The height of the binary tree is less than or equal to `20`\n- The total number of nodes is between `[1, 10^4]`\n- Total calls of `find()` is between `[1, 10^4]`\n- `0 <= target <= 10^6`",
+    "readme_additional": "",
+    "helpers_imports": "from leetcode_py import TreeNode",
+    "helpers_content": "",
+    "helpers_run_name": "find_elements",
+    "helpers_run_signature": "(solution_class: type, root_list: list[int | None], targets: list[int])",
+    "helpers_run_body": "    root = TreeNode[int].from_list(root_list)\n    finder = solution_class(root)\n    results = [finder.find(target) for target in targets]\n    return results, finder",
+    "helpers_assert_name": "find_elements",
+    "helpers_assert_signature": "(result: list[bool], expected: list[bool]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "from leetcode_py import TreeNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_find_elements, run_find_elements\nfrom .solution import FindElements",
+    "test_content": "",
+    "test_class_name": "FindElementsInAContaminatedBinaryTree",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, root: TreeNode[int] | None) -> None",
+                "body": "        # TODO: Recover the tree\n        pass"
+            },
+            {
+                "name": "find",
+                "signature": "(self, target: int) -> bool",
+                "body": "        # TODO: Implement find\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_find_elements",
+                "signature": "(self, root_list: list[int | None], targets: list[int], expected: list[bool])",
+                "parametrize": "root_list, targets, expected",
+                "test_cases": {
+                    "list": [
+                        "([-1, None, -1], [1, 2], [False, True])",
+                        "([-1, -1, -1, -1, -1], [1, 3, 5], [True, True, False])",
+                        "([-1, None, -1, -1, None, -1], [2, 3, 4, 5], [True, False, False, True])",
+                        "([-1], [0, 1, 2], [True, False, False])",
+                        "([-1], [1000000], [False])",
+                        "([-1, -1], [0, 1, 2, 3], [True, True, False, False])",
+                        "([-1, -1, None, -1], [1, 3, 4, 7], [True, True, False, False])",
+                        "([-1, None, -1, None, -1], [2, 5, 6, 13, 14], [True, False, True, False, False])",
+                        "([-1, -1, -1, -1, -1, -1, -1], [6, 0, 7, 3, 3, 8], [True, True, False, True, True, False])",
+                        "([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [0, 7, 14, 15, 1000000], [True, True, True, False, False])",
+                        "([-1, -1, -1, None, -1], [12, 13, 26, 20, 22, 18, 22, 1], [False, False, False, False, False, False, False, True])",
+                        "([-1, None, -1, None, -1, -1, -1, -1], [20, 29, 17, 8, 2, 35, 2, 6], [False, False, False, False, True, False, True, True])",
+                        "([-1, None, -1, -1, -1, -1, -1, -1, -1], [27, 9, 27, 19, 27, 1, 1, 24], [False, False, False, False, False, False, False, False])",
+                        "([-1, -1, None, -1, None, -1, -1, -1, -1, None, -1, None, -1, -1, None, None, -1, -1], [13, 35, 33, 24, 20, 9, 22, 12], [False, False, True, False, False, False, False, False])",
+                        "([-1, None, -1, -1, None, -1, -1, -1, None, None, -1, None, -1, None, -1, -1, None, -1, -1, -1, None, -1, -1, None, None, None, -1], [10, 15, 4, 35, 19, 36, 11, 19], [False, False, False, False, False, False, True, False])"
+                    ]
+                },
+                "body": "        result, _ = run_find_elements(FindElements, root_list, targets)\n        assert_find_elements(result, expected)"
+            },
+            {
+                "name": "test_find_elements_near_limits",
+                "test_decorator": "",
+                "signature": "(self, root_list: list[int | None], targets: list[int], expected: list[bool])",
+                "parametrize": "root_list, targets, expected",
+                "test_cases": {
+                    "list": [
+                        "([-1] * 10000, list(range(10000)), [True] * 10000)",
+                        "([-1] * 10000, list(range(9995, 10005)), [True] * 5 + [False] * 5)",
+                        "([-1] + [None, -1] * 19, [2**k - 2 for k in range(1, 20)], [True] * 19)",
+                        "([-1] + [-1, None] * 19, [2**19 - 1, 2**19, 10**6], [True, False, False])",
+                        "([-1], [10**6] * 10000, [False] * 10000)"
+                    ]
+                },
+                "body": "        result, _ = run_find_elements(FindElements, root_list, targets)\n        assert_find_elements(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_find_elements, assert_find_elements\nfrom solution import FindElements",
+    "playground_setup": "# Example test case\nroot_list: list[int | None] = [-1, -1, -1, -1, -1]\ntargets = [1, 3, 5]\nexpected = [True, True, False]",
+    "playground_run": "result, finder = run_find_elements(FindElements, root_list, targets)\nprint(result)\nfinder",
+    "playground_assert": "assert_find_elements(result, expected)"
+}

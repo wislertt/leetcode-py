@@ -1,0 +1,112 @@
+{
+    "problem_name": "minimum_swaps_to_make_strings_equal",
+    "solution_class_name": "Solution",
+    "problem_number": "1247",
+    "problem_title": "Minimum Swaps to Make Strings Equal",
+    "difficulty": "Medium",
+    "topics": "Math, String, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given two strings `s1` and `s2` of equal length consisting of letters `\"x\"` and `\"y\"` **only**. Your task is to make these two strings equal to each other. You can swap any two characters that belong to **different** strings, which means: swap `s1[i]` and `s2[j]`.\n\nReturn the minimum number of swaps required to make `s1` and `s2` equal, or return `-1` if it is impossible to do so.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s1 = \"xx\", s2 = \"yy\"\nOutput: 1\nExplanation: Swap s1[0] and s2[1], s1 = \"yx\", s2 = \"yx\".\n```"
+            },
+            {
+                "content": "```\nInput: s1 = \"xy\", s2 = \"yx\"\nOutput: 2\nExplanation: Swap s1[0] and s2[0], s1 = \"yy\", s2 = \"xx\".\nSwap s1[0] and s2[1], s1 = \"xy\", s2 = \"xy\".\nNote that you cannot swap s1[0] and s1[1] to make s1 equal to \"yx\", cause we can only swap chars in different strings.\n```"
+            },
+            {
+                "content": "```\nInput: s1 = \"xx\", s2 = \"xy\"\nOutput: -1\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s1.length, s2.length <= 1000`\n- `s1.length == s2.length`\n- `s1, s2` only contain `'x'` or `'y'`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_swap",
+    "helpers_run_signature": "(solution_class: type, s1: str, s2: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_swap(s1, s2)",
+    "helpers_assert_name": "minimum_swap",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_swap, run_minimum_swap\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumSwapsToMakeStringsEqual",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_swap",
+                "signature": "(self, s1: str, s2: str) -> int",
+                "body": "        # TODO: Implement minimum_swap\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_swap",
+                "signature": "(self, s1: str, s2: str, expected: int)",
+                "parametrize": "s1, s2, expected",
+                "test_cases": {
+                    "list": [
+                        "('xx', 'yy', 1)",
+                        "('xy', 'yx', 2)",
+                        "('xx', 'xy', -1)",
+                        "('x', 'x', 0)",
+                        "('y', 'y', 0)",
+                        "('x', 'y', -1)",
+                        "('xy', 'xy', 0)",
+                        "('xxxx', 'yyyy', 2)",
+                        "('xxx', 'yyy', -1)",
+                        "('xxyy', 'yyxx', 2)",
+                        "('xyxy', 'yxyx', 2)",
+                        "('xxxxyy', 'yyyyxx', 3)",
+                        "('xxyyxyxyxx', 'xyyxyxxxyx', 4)",
+                        "('xxxyyy', 'yyyxxx', 4)",
+                        "('xxy', 'yyx', -1)",
+                        "('xyyy', 'xyxx', 1)",
+                        "('yxxyy', 'xxyyx', -1)",
+                        "('xyxyyy', 'yyxyxy', 2)"
+                    ]
+                },
+                "body": "        result = run_minimum_swap(Solution, s1, s2)\n        assert_minimum_swap(result, expected)"
+            },
+            {
+                "name": "test_minimum_swap_near_limits",
+                "signature": "(self, s1: str, s2: str, expected: int)",
+                "parametrize": "s1, s2, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('x' * 1000, 'y' * 1000, 500, id=\"all-differ\")",
+                        "pytest.param('xy' * 500, 'yx' * 500, 500, id=\"alternating\")",
+                        "pytest.param('x' * 999 + 'y', 'y' * 999 + 'x', 501, id=\"odd-groups\")",
+                        "pytest.param('x' * 1000, 'x' * 999 + 'y', -1, id=\"impossible\")",
+                        "pytest.param('y' * 1000, 'y' * 1000, 0, id=\"already-equal\")"
+                    ]
+                },
+                "body": "        result = run_minimum_swap(Solution, s1, s2)\n        assert_minimum_swap(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_swap, assert_minimum_swap\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns1 = 'xx'\ns2 = 'yy'\nexpected = 1",
+    "playground_run": "result = run_minimum_swap(Solution, s1, s2)\nresult",
+    "playground_assert": "assert_minimum_swap(result, expected)"
+}

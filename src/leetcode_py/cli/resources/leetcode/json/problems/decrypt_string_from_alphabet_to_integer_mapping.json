@@ -1,0 +1,106 @@
+{
+    "problem_name": "decrypt_string_from_alphabet_to_integer_mapping",
+    "solution_class_name": "Solution",
+    "problem_number": "1309",
+    "problem_title": "Decrypt String from Alphabet to Integer Mapping",
+    "difficulty": "Easy",
+    "topics": "String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a string `s` formed by digits and `'#'`. We want to map `s` to English lowercase characters as follows:\n\n- Characters (`'a'` to `'i'`) are represented by (`'1'` to `'9'`) respectively.\n- Characters (`'j'` to `'z'`) are represented by (`'10#'` to `'26#'`) respectively.\n\nReturn *the string formed after mapping*.\n\nThe test cases are generated so that a unique mapping will always exist.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"10#11#12\"\nOutput: \"jkab\"\nExplanation: \"j\" -> \"10#\" , \"k\" -> \"11#\" , \"a\" -> \"1\" , \"b\" -> \"2\".\n```"
+            },
+            {
+                "content": "```\nInput: s = \"1326#\"\nOutput: \"acz\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 1000`\n- `s` consists of digits and the `'#'` letter.\n- `s` will be a valid string such that mapping is always possible.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "freq_alphabets",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.freq_alphabets(s)",
+    "helpers_assert_name": "freq_alphabets",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_freq_alphabets, run_freq_alphabets\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DecryptStringFromAlphabetToIntegerMapping",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "freq_alphabets",
+                "signature": "(self, s: str) -> str",
+                "body": "        # TODO: Implement freq_alphabets\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_freq_alphabets",
+                "signature": "(self, s: str, expected: str)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('10#11#12', 'jkab')",
+                        "('1326#', 'acz')",
+                        "('1', 'a')",
+                        "('9', 'i')",
+                        "('10#', 'j')",
+                        "('26#', 'z')",
+                        "('123456789', 'abcdefghi')",
+                        "('12', 'ab')",
+                        "('12#', 'l')",
+                        "('110#', 'aj')",
+                        "('2110#', 'baj')",
+                        "('10#10#10#', 'jjj')",
+                        "('20#5', 'te')",
+                        "('12345678910#11#12#13#14#15#16#17#18#19#20#21#22#23#24#25#26#', 'abcdefghijklmnopqrstuvwxyz')",
+                        "('12#5520#315#45', 'leetcode')",
+                        "('16#16#24#11#8', 'ppxkh')",
+                        "('17#118#25#18#16#623#12#22#18#24#', 'qaryrpfwlvrx')",
+                        "('14#25#15#16#11#610#22#16#823#19#19#12#26#2918#12#21226#26#24#', 'nyopkfjvphwsslzbirlbabzzx')"
+                    ]
+                },
+                "body": "        result = run_freq_alphabets(Solution, s)\n        assert_freq_alphabets(result, expected)"
+            },
+            {
+                "name": "test_freq_alphabets_near_limits",
+                "signature": "(self, s: str, expected: str)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('1' * 1000, 'a' * 1000, id='all-a')",
+                        "pytest.param('26#' * 333 + '1', 'z' * 333 + 'a', id='many-z')"
+                    ]
+                },
+                "body": "        result = run_freq_alphabets(Solution, s)\n        assert_freq_alphabets(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_freq_alphabets, assert_freq_alphabets\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = '10#11#12'\nexpected = 'jkab'",
+    "playground_run": "result = run_freq_alphabets(Solution, s)\nresult",
+    "playground_assert": "assert_freq_alphabets(result, expected)"
+}

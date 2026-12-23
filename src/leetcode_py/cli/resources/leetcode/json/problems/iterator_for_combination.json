@@ -1,0 +1,102 @@
+{
+    "problem_name": "iterator_for_combination",
+    "solution_class_name": "CombinationIterator",
+    "problem_number": "1286",
+    "problem_title": "Iterator for Combination",
+    "difficulty": "Medium",
+    "topics": "String, Backtracking, Design, Iterator",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Design the `CombinationIterator` class:\n\n- `CombinationIterator(string characters, int combinationLength)` Initializes the object with a string `characters` of **sorted distinct** lowercase English letters and a number `combinationLength` as arguments.\n- `next()` Returns the next combination of length `combinationLength` in **lexicographical order**.\n- `hasNext()` Returns `true` if and only if there exists a next combination.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput\n[\"CombinationIterator\", \"next\", \"hasNext\", \"next\", \"hasNext\", \"next\", \"hasNext\"]\n[[\"abc\", 2], [], [], [], [], [], []]\nOutput\n[null, \"ab\", true, \"ac\", true, \"bc\", false]\n\nExplanation\nCombinationIterator itr = new CombinationIterator(\"abc\", 2);\nitr.next();    // return \"ab\"\nitr.hasNext(); // return True\nitr.next();    // return \"ac\"\nitr.hasNext(); // return True\nitr.next();    // return \"bc\"\nitr.hasNext(); // return False\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= combinationLength <= characters.length <= 15`\n- All the characters of `characters` are **unique**.\n- At most 10<sup>4</sup> calls will be made to `next` and `hasNext`.\n- It is guaranteed that all calls of the function `next` are valid.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "combination_iterator",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[str | int]])",
+    "helpers_run_body": "    iterator = None\n    results: list[str | bool | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'CombinationIterator':\n            iterator = solution_class(*args)\n            results.append(None)\n        elif op == 'next' and iterator is not None:\n            results.append(iterator.next())\n        elif op == 'hasNext' and iterator is not None:\n            results.append(iterator.has_next())\n    return results, iterator",
+    "helpers_assert_name": "combination_iterator",
+    "helpers_assert_signature": "(result: list[str | bool | None], expected: list[str | bool | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_combination_iterator, run_combination_iterator\nfrom .solution import CombinationIterator",
+    "test_content": "",
+    "test_class_name": "IteratorForCombination",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, characters: str, combination_length: int) -> None",
+                "body": "        # TODO: Initialize the iterator\n        pass"
+            },
+            {
+                "name": "next",
+                "signature": "(self) -> str",
+                "body": "        # TODO: Implement next\n        return ''"
+            },
+            {
+                "name": "has_next",
+                "signature": "(self) -> bool",
+                "body": "        # TODO: Implement has_next\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_combination_iterator",
+                "signature": "(self, operations: list[str], inputs: list[list[str | int]], expected: list[str | bool | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['CombinationIterator', 'next', 'hasNext', 'next', 'hasNext', 'next', 'hasNext'], [['abc', 2], [], [], [], [], [], []], [None, 'ab', True, 'ac', True, 'bc', False])",
+                        "(['CombinationIterator', 'hasNext', 'next', 'hasNext'], [['a', 1], [], [], []], [None, True, 'a', False])",
+                        "(['CombinationIterator', 'next', 'hasNext', 'next', 'hasNext'], [['ab', 1], [], [], [], []], [None, 'a', True, 'b', False])",
+                        "(['CombinationIterator', 'hasNext', 'next', 'hasNext'], [['ab', 2], [], [], []], [None, True, 'ab', False])",
+                        "(['CombinationIterator', 'next', 'next', 'next', 'hasNext'], [['abc', 1], [], [], [], []], [None, 'a', 'b', 'c', False])",
+                        "(['CombinationIterator', 'next', 'hasNext', 'hasNext'], [['abc', 3], [], [], []], [None, 'abc', False, False])",
+                        "(['CombinationIterator', 'next', 'next', 'next', 'next', 'next', 'next', 'hasNext'], [['abcd', 2], [], [], [], [], [], [], []], [None, 'ab', 'ac', 'ad', 'bc', 'bd', 'cd', False])",
+                        "(['CombinationIterator', 'hasNext', 'next', 'hasNext', 'next', 'hasNext', 'next', 'hasNext', 'next', 'hasNext'], [['abcd', 3], [], [], [], [], [], [], [], [], []], [None, True, 'abc', True, 'abd', True, 'acd', True, 'bcd', False])",
+                        "(['CombinationIterator', 'hasNext', 'hasNext', 'next', 'hasNext', 'next', 'next', 'hasNext'], [['chp', 1], [], [], [], [], [], [], []], [None, True, True, 'c', True, 'h', 'p', False])",
+                        "(['CombinationIterator', 'next', 'next', 'next', 'next', 'next', 'next', 'next', 'next', 'next', 'next', 'hasNext'], [['abcde', 3], [], [], [], [], [], [], [], [], [], [], []], [None, 'abc', 'abd', 'abe', 'acd', 'ace', 'ade', 'bcd', 'bce', 'bde', 'cde', False])",
+                        "(['CombinationIterator', 'next', 'hasNext', 'next', 'next', 'next', 'next', 'hasNext'], [['gkosw', 2], [], [], [], [], [], [], []], [None, 'gk', True, 'go', 'gs', 'gw', 'ko', True])",
+                        "(['CombinationIterator', 'next', 'next', 'next', 'next', 'next', 'hasNext'], [['vwxyz', 4], [], [], [], [], [], []], [None, 'vwxy', 'vwxz', 'vwyz', 'vxyz', 'wxyz', False])",
+                        "(['CombinationIterator', 'next', 'next', 'next', 'next', 'next', 'next', 'next', 'next', 'next', 'next', 'next', 'next', 'next', 'next', 'next', 'next', 'next', 'next', 'next', 'next', 'hasNext'], [['abcdef', 3], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []], [None, 'abc', 'abd', 'abe', 'abf', 'acd', 'ace', 'acf', 'ade', 'adf', 'aef', 'bcd', 'bce', 'bcf', 'bde', 'bdf', 'bef', 'cde', 'cdf', 'cef', 'def', False])",
+                        "(['CombinationIterator', 'next', 'hasNext', 'next', 'hasNext', 'next', 'hasNext', 'next', 'hasNext', 'next', 'hasNext', 'next', 'hasNext', 'next', 'hasNext', 'next', 'hasNext', 'next', 'hasNext', 'next', 'hasNext', 'next', 'hasNext', 'next', 'hasNext', 'next', 'hasNext', 'next', 'hasNext', 'next', 'hasNext'], [['abcdefghijklmno', 14], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []], [None, 'abcdefghijklmn', True, 'abcdefghijklmo', True, 'abcdefghijklno', True, 'abcdefghijkmno', True, 'abcdefghijlmno', True, 'abcdefghiklmno', True, 'abcdefghjklmno', True, 'abcdefgijklmno', True, 'abcdefhijklmno', True, 'abcdeghijklmno', True, 'abcdfghijklmno', True, 'abcefghijklmno', True, 'abdefghijklmno', True, 'acdefghijklmno', True, 'bcdefghijklmno', False])"
+                    ]
+                },
+                "body": "        result, _ = run_combination_iterator(CombinationIterator, operations, inputs)\n        assert_combination_iterator(result, expected)"
+            },
+            {
+                "name": "test_combination_iterator_near_limits",
+                "signature": "(self, operations: list[str], inputs: list[list[str | int]], expected: list[str | bool | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(*(['CombinationIterator', 'next', *['hasNext'] * 9999], [['abcdefghijklmno', 15], *[[] for _ in range(10000)]], [None, 'abcdefghijklmno', *[False] * 9999]), id=\"max-calls\")"
+                    ]
+                },
+                "body": "        result, _ = run_combination_iterator(CombinationIterator, operations, inputs)\n        assert_combination_iterator(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_combination_iterator, assert_combination_iterator\nfrom solution import CombinationIterator",
+    "playground_setup": "# Example test case\noperations = ['CombinationIterator', 'next', 'hasNext', 'next', 'hasNext', 'next', 'hasNext']\ninputs: list[list[str | int]] = [['abc', 2], [], [], [], [], [], []]\nexpected = [None, 'ab', True, 'ac', True, 'bc', False]",
+    "playground_run": "result, iterator = run_combination_iterator(CombinationIterator, operations, inputs)\nprint(result)\niterator",
+    "playground_assert": "assert_combination_iterator(result, expected)"
+}

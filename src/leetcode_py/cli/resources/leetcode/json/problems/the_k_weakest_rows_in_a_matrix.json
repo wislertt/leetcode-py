@@ -1,0 +1,104 @@
+{
+    "problem_name": "the_k_weakest_rows_in_a_matrix",
+    "solution_class_name": "Solution",
+    "problem_number": "1337",
+    "problem_title": "The K Weakest Rows in a Matrix",
+    "difficulty": "Easy",
+    "topics": "Array, Binary Search, Sorting, Heap (Priority Queue), Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an `m x n` binary matrix `mat` of `1`'s (representing soldiers) and `0`'s (representing civilians). The soldiers are positioned **in front** of the civilians. That is, all the `1`'s will appear to the **left** of all the `0`'s in each row.\n\nA row `i` is **weaker** than a row `j` if one of the following is true:\n\n- The number of soldiers in row `i` is less than the number of soldiers in row `j`.\n- Both rows have the same number of soldiers and `i < j`.\n\nReturn *the indices of the* `k` ***weakest** rows in the matrix ordered from weakest to strongest*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: mat =\n[[1,1,0,0,0],\n[1,1,1,1,0],\n[1,0,0,0,0],\n[1,1,0,0,0],\n[1,1,1,1,1]],\nk = 3\nOutput: [2,0,3]\nExplanation:\nThe number of soldiers in each row is:\n- Row 0: 2\n- Row 1: 4\n- Row 2: 1\n- Row 3: 2\n- Row 4: 5\nThe rows ordered from weakest to strongest are [2,0,3,1,4].\n```"
+            },
+            {
+                "content": "```\nInput: mat =\n[[1,0,0,0],\n[1,1,1,1],\n[1,0,0,0],\n[1,0,0,0]],\nk = 2\nOutput: [0,2]\nExplanation:\nThe number of soldiers in each row is:\n- Row 0: 1\n- Row 1: 4\n- Row 2: 1\n- Row 3: 1\nThe rows ordered from weakest to strongest are [0,2,3,1].\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `m == mat.length`\n- `n == mat[i].length`\n- `2 <= n, m <= 100`\n- `1 <= k <= m`\n- `matrix[i][j]` is either 0 or 1.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "k_weakest_rows",
+    "helpers_run_signature": "(solution_class: type, mat: list[list[int]], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.k_weakest_rows(mat, k)",
+    "helpers_assert_name": "k_weakest_rows",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_k_weakest_rows, run_k_weakest_rows\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "TheKWeakestRowsInAMatrix",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "k_weakest_rows",
+                "signature": "(self, mat: list[list[int]], k: int) -> list[int]",
+                "body": "        # TODO: Implement k_weakest_rows\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_k_weakest_rows",
+                "signature": "(self, mat: list[list[int]], k: int, expected: list[int])",
+                "parametrize": "mat, k, expected",
+                "body": "        result = run_k_weakest_rows(Solution, mat, k)\n        assert_k_weakest_rows(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([[1, 1, 0, 0, 0], [1, 1, 1, 1, 0], [1, 0, 0, 0, 0], [1, 1, 0, 0, 0], [1, 1, 1, 1, 1]], 3, [2, 0, 3])",
+                        "([[1, 0, 0, 0], [1, 1, 1, 1], [1, 0, 0, 0], [1, 0, 0, 0]], 2, [0, 2])",
+                        "([[0, 0], [0, 0]], 1, [0])",
+                        "([[1, 1], [1, 1]], 2, [0, 1])",
+                        "([[1, 1], [0, 0]], 1, [1])",
+                        "([[1, 0, 0], [1, 0, 0], [1, 0, 0]], 3, [0, 1, 2])",
+                        "([[0, 0, 0], [1, 0, 0], [1, 1, 0], [1, 1, 1]], 4, [0, 1, 2, 3])",
+                        "([[1, 1, 1], [1, 1, 0], [1, 0, 0], [0, 0, 0]], 2, [3, 2])",
+                        "([[1, 1, 1, 1, 1], [0, 0, 0, 0, 0], [1, 1, 1, 1, 1], [0, 0, 0, 0, 0], [1, 1, 1, 0, 0]], 4, [1, 3, 4, 0])",
+                        "([[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 0, 0], [1, 1, 1, 1], [1, 1, 0, 0], [0, 0, 0, 0]], 5, [5, 2, 4, 0, 1])",
+                        "([[1, 1, 1, 1, 1, 0], [1, 1, 0, 0, 0, 0], [1, 1, 1, 1, 0, 0], [1, 1, 1, 1, 0, 0], [1, 1, 1, 1, 1, 0], [1, 0, 0, 0, 0, 0]], 3, [5, 1, 2])",
+                        "([[1, 1, 0, 0], [1, 1, 1, 0], [1, 0, 0, 0], [1, 1, 0, 0], [0, 0, 0, 0]], 4, [4, 2, 0, 3])",
+                        "([[1, 1], [1, 1], [1, 1], [1, 0], [1, 0]], 4, [3, 4, 0, 1])",
+                        "([[1, 0], [1, 1], [0, 0], [1, 0]], 2, [2, 0])",
+                        "([[1, 1, 1, 1], [1, 1, 1, 0], [1, 1, 1, 1]], 2, [1, 0])"
+                    ]
+                }
+            },
+            {
+                "name": "test_k_weakest_rows_near_limits",
+                "signature": "(self, mat: list[list[int]], k: int, expected: list[int])",
+                "parametrize": "mat, k, expected",
+                "body": "        result = run_k_weakest_rows(Solution, mat, k)\n        assert_k_weakest_rows(result, expected)",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([[1] * 100 for _ in range(100)], 100, list(range(100)))",
+                        "([[0] * 100 for _ in range(100)], 1, [0])",
+                        "([[1] * (100 - i) + [0] * i for i in range(100)], 3, [99, 98, 97])"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_k_weakest_rows, assert_k_weakest_rows\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nmat = [[1, 0, 0, 0], [1, 1, 1, 1], [1, 0, 0, 0], [1, 0, 0, 0]]\nk = 2\nexpected = [0, 2]",
+    "playground_run": "result = run_k_weakest_rows(Solution, mat, k)\nresult",
+    "playground_assert": "assert_k_weakest_rows(result, expected)"
+}

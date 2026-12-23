@@ -1,0 +1,105 @@
+{
+    "problem_name": "reduce_array_size_to_the_half",
+    "solution_class_name": "Solution",
+    "problem_number": "1338",
+    "problem_title": "Reduce Array Size to The Half",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, Greedy, Sorting, Heap (Priority Queue)",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer array `arr`. You can choose a set of integers and remove all the occurrences of these integers in the array.\n\nReturn *the minimum size of the set so that **at least** half of the integers of the array are removed*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: arr = [3,3,3,3,5,5,5,2,2,7]\nOutput: 2\nExplanation: Choosing {3,7} will make the new array [5,5,5,2,2] which has size 5 (i.e equal to half of the size of the old array).\nPossible sets of size 2 are {3,5},{3,2},{5,2}.\nChoosing set {2,7} is not possible as it will make the new array [3,3,3,3,5,5,5] which has a size greater than half of the size of the old array.\n```"
+            },
+            {
+                "content": "```\nInput: arr = [7,7,7,7,7,7]\nOutput: 1\nExplanation: The only possible set you can choose is {7}. This will make the new array empty.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= arr.length <= 10^5`\n- `arr.length` is even.\n- `1 <= arr[i] <= 10^5`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_set_size",
+    "helpers_run_signature": "(solution_class: type, arr: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_set_size(arr)",
+    "helpers_assert_name": "min_set_size",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_set_size, run_min_set_size\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ReduceArraySizeToTheHalf",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_set_size",
+                "signature": "(self, arr: list[int]) -> int",
+                "body": "        # TODO: Implement min_set_size\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_set_size",
+                "signature": "(self, arr: list[int], expected: int)",
+                "parametrize": "arr, expected",
+                "body": "        result = run_min_set_size(Solution, arr)\n        assert_min_set_size(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([3, 3, 3, 3, 5, 5, 5, 2, 2, 7], 2)",
+                        "([7, 7, 7, 7, 7, 7], 1)",
+                        "([1, 9], 1)",
+                        "([4, 4], 1)",
+                        "([1, 2, 3, 4], 2)",
+                        "([1, 1, 2, 2], 1)",
+                        "([1, 1, 1, 2, 3, 4], 1)",
+                        "([1, 1, 2, 2, 3, 3, 4, 4], 2)",
+                        "([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5)",
+                        "([100000, 100000, 1, 100000], 1)",
+                        "([9, 77, 63, 22, 92, 9, 14, 54, 8, 38, 18, 19, 38, 68, 58, 19], 5)",
+                        "([5, 1, 5, 2, 1, 3, 3, 3], 2)",
+                        "([3, 3, 4, 4, 5, 5, 3, 5, 5, 1, 3, 1, 2, 1, 4, 2], 2)",
+                        "([1, 3, 2, 4, 5, 4, 4, 5, 5, 4, 3, 3, 4, 2], 2)",
+                        "([3, 2, 1, 5, 3, 5, 3, 1], 2)",
+                        "([2, 3, 1, 5, 3, 5, 1, 2, 4, 4, 2, 5, 5, 1, 4, 1], 2)"
+                    ]
+                }
+            },
+            {
+                "name": "test_min_set_size_near_limits",
+                "signature": "(self, arr: list[int], expected: int)",
+                "parametrize": "arr, expected",
+                "body": "        result = run_min_set_size(Solution, arr)\n        assert_min_set_size(result, expected)",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "(list(range(1, 100000 + 1)), 50000)",
+                        "([100000] * 100000, 1)",
+                        "([1, 2] * 50000, 1)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_set_size, assert_min_set_size\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narr = [3, 3, 3, 3, 5, 5, 5, 2, 2, 7]\nexpected = 2",
+    "playground_run": "result = run_min_set_size(Solution, arr)\nresult",
+    "playground_assert": "assert_min_set_size(result, expected)"
+}

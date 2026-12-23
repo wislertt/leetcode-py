@@ -6,7 +6,7 @@ description: Batch creation workflow for multiple LeetCode problems - loops thro
 
 # Batch Problem Creation
 
-You are the orchestrator. One subagent creates each problem in its own context; you fill the manifest, spawn, run the gates and report. Keep generation logs and test output out of your context. Send them to files and print a count or a `tail -3`. If you cannot start subagents, create the problems yourself by "Without subagents" in step 2; every other step stays the same.
+You are the orchestrator. One subagent creates each problem in its own context; you fill the manifest, spawn and report, and a fresh subagent runs the gates. Keep generation logs and test output out of your context. Send them to files and print a count or a `tail -3`. If you cannot start subagents, create the problems yourself by "Without subagents" in step 2, and run steps 3 and 4 yourself.
 
 The count is the number the user gives with the request, 5 when absent. For the keyword `unscrapable`, the batch is the whole `UNSCRAPABLE_QUEUE` (`scripts/problem_creation/problem_lists/unscrapable.py`) and takes nothing from another source.
 
@@ -76,6 +76,16 @@ Do this before step 3, and before every `batch.py claim --resume` and `batch.py 
 Stop every subagent this batch started, with your tool, then read the tool's list and confirm that none still runs. When your tool cannot stop one, wait until it ends. When you cannot see them, as with those of an earlier session, ask the user to end that session and confirm it.
 
 Go on to step 3 when `status` shows nothing running and nothing waiting, and you have confirmed that no subagent runs.
+
+### Hand off steps 3 and 4
+
+By now your context holds every spawn and report: one orchestrator of 50 problems reached 124k tokens here and could not go on to finish. Start one fresh subagent and have it carry out steps 3 and 4 of this file. Give it:
+
+- the worktree, and that the batch's state is in `.scratch/batch`
+- the counts: problems asked for, created, failed and skipped, and subagents run
+- your own facts for the debrief (item 3 of step 4), and what the report of item 7 needs from steps 1 and 2, such as a lost number
+
+It cannot reach the user. Where steps 3 and 4 say to ask or show the user, it returns that to you, and you pass the answer back. Show the user its report and its commit command.
 
 ## 3. Finalize
 
@@ -158,7 +168,7 @@ grep -rl "TODO: Implement" docs/site/problems/ leetcode/*/solution.py | wc -l   
 
 2. Find out whose run this is. The maintainer's run writes the `.tracker/` files of items 3 to 5. A contribution needs none ("Tickets" in `CONTRIBUTING.md`), so there put the same facts, metrics and ideas in the report of item 7 and write nothing in `.tracker/`. It is a contribution when `git remote get-url origin` does not name `wislertt/leetcode-py`, or when the user says so. Ask when you cannot tell.
 3. Write what the run learned, by `docs/agents/debrief.md`, to `.tracker/archive/<YYYY-MM-DD>-batch-<first>-<last>.md`, the first and last problem numbers. Its facts are what `batch.py facts` prints, from the agents' reports, and your own, such as a step that failed and what it cost, or a wrong or unused line in a skill. Merge repeats into one line with a count. Write no file when there is no fact.
-4. Record the metrics that `batch.py summary` prints. The baseline is 120 to 138 problems per hour with 8 subagents (2026-09-01, 100 problems, few of them premium). Beside the rate of a resumed batch, write "resumed, not comparable" everywhere, because it includes idle time. For a run without subagents, write "no subagents, not comparable". For each experiment in `.tracker/backlog/` that this batch measured, add the date, the batch size, the number of subagents (0 without them) and the value of its metric under its `## Comments`.
+4. Record the metrics that `batch.py summary` prints. The baseline is 482 to 496 problems per hour with 8 Sonnet subagents (2026-12-23, two batches of 50). Beside the rate of a resumed batch, write "resumed, not comparable" everywhere, because it includes idle time. For a run without subagents, write "no subagents, not comparable". For each experiment in `.tracker/backlog/` that this batch measured, add the date, the batch size, the number of subagents (0 without them) and the value of its metric under its `## Comments`.
 5. File an idea that changes how a batch runs (concurrency, step order, gates) as `.tracker/backlog/<slug>.md`, by `docs/agents/issue-tracker.md`. Give it `Hypothesis:`, `Success:` and `Metric:` lines, with this batch's value of the metric as the baseline.
 6. Stage the commit: run `batch.py stage`, then `git add` these, each only when this batch changed it: `tags.json5`, `unscrapable.py`, `bakefile.py` and the `.tracker/` files of items 3 to 5. Then run `pre-commit run`, and fix, stage and run again until clean, because gitleaks reads only staged files and these were not staged in 3.2. Name anything `git status --short` still shows as unstaged to the user, and leave it.
 7. Report to the user: problems created, failed and skipped with reasons, the result of each gate, the re-test count, the problems per hour, and the debrief and backlog files, or in a contribution what they would hold.

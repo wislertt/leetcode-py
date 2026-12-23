@@ -1,0 +1,110 @@
+{
+    "problem_name": "four_divisors",
+    "solution_class_name": "Solution",
+    "problem_number": "1390",
+    "problem_title": "Four Divisors",
+    "difficulty": "Medium",
+    "topics": "Array, Math, Prime Factorization, Sieve Theory",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an integer array `nums`, return *the sum of divisors of the integers in that array that have exactly four divisors*. If there is no such integer in the array, return `0`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [21,4,7]\nOutput: 32\nExplanation:\n21 has 4 divisors: 1, 3, 7, 21\n4 has 3 divisors: 1, 2, 4\n7 has 2 divisors: 1, 7\nThe answer is the sum of divisors of 21 only.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [21,21]\nOutput: 64\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,2,3,4,5]\nOutput: 0\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= nums.length <= 10<sup>4</sup></code>\n- <code>1 <= nums[i] <= 10<sup>5</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "sum_four_divisors",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.sum_four_divisors(nums)",
+    "helpers_assert_name": "sum_four_divisors",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_sum_four_divisors, run_sum_four_divisors\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FourDivisors",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "sum_four_divisors",
+                "signature": "(self, nums: list[int]) -> int",
+                "body": "        # TODO: Implement sum_four_divisors\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_sum_four_divisors",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([21, 4, 7], 32)",
+                        "([21, 21], 64)",
+                        "([1, 2, 3, 4, 5], 0)",
+                        "([1], 0)",
+                        "([6], 12)",
+                        "([8], 15)",
+                        "([16], 0)",
+                        "([27, 125], 196)",
+                        "([10, 14, 15], 66)",
+                        "([12, 30, 36], 0)",
+                        "([100000], 0)",
+                        "([99994, 99995, 99997], 0)",
+                        "([2, 3, 5, 7, 11, 13], 0)",
+                        "([49, 343, 121, 1331], 1864)",
+                        "([23, 28, 26, 150, 147], 42)",
+                        "([67, 61, 118, 22, 157, 114, 99, 75], 216)",
+                        "([173, 167, 3, 39, 155, 64, 166, 143, 192, 131, 197, 136], 668)"
+                    ]
+                },
+                "body": "        result = run_sum_four_divisors(Solution, nums)\n        assert_sum_four_divisors(result, expected)"
+            },
+            {
+                "name": "test_sum_four_divisors_near_limits",
+                "test_decorator": "",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([99991] * 10000, 0)",
+                        "([99994] * 10000, 0)",
+                        "(list(range(90001, 100001)), 251384194)",
+                        "(list(range(1, 10001)), 15647989)"
+                    ]
+                },
+                "body": "        result = run_sum_four_divisors(Solution, nums)\n        assert_sum_four_divisors(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_sum_four_divisors, assert_sum_four_divisors\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [21, 4, 7]\nexpected = 32",
+    "playground_run": "result = run_sum_four_divisors(Solution, nums)\nresult",
+    "playground_assert": "assert_sum_four_divisors(result, expected)"
+}

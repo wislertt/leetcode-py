@@ -1,0 +1,106 @@
+{
+    "problem_name": "filter_restaurants_by_vegan_friendly_price_and_distance",
+    "solution_class_name": "Solution",
+    "problem_number": "1333",
+    "problem_title": "Filter Restaurants by Vegan-Friendly, Price and Distance",
+    "difficulty": "Medium",
+    "topics": "Array, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given the array `restaurants` where <code>restaurants[i] = [id<sub>i</sub>, rating<sub>i</sub>, veganFriendly<sub>i</sub>, price<sub>i</sub>, distance<sub>i</sub>]</code>. You have to filter the restaurants using three filters.\n\nThe `veganFriendly` filter will be either *true* (meaning you should only include restaurants with <code>veganFriendly<sub>i</sub></code> set to true) or *false* (meaning you can include any restaurant). In addition, you have the filters `maxPrice` and `maxDistance` which are the maximum value for price and distance of restaurants you should consider respectively.\n\nReturn the array of restaurant ***IDs*** after filtering, ordered by **rating** from highest to lowest. For restaurants with the same rating, order them by ***id*** from highest to lowest. For simplicity <code>veganFriendly<sub>i</sub></code> and `veganFriendly` take value *1* when it is *true*, and *0* when it is *false*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: restaurants = [[1,4,1,40,10],[2,8,0,50,5],[3,8,1,30,4],[4,10,0,10,3],[5,1,1,15,1]], veganFriendly = 1, maxPrice = 50, maxDistance = 10\nOutput: [3,1,5]\nExplanation:\nThe restaurants are:\nRestaurant 1 [id=1, rating=4, veganFriendly=1, price=40, distance=10]\nRestaurant 2 [id=2, rating=8, veganFriendly=0, price=50, distance=5]\nRestaurant 3 [id=3, rating=8, veganFriendly=1, price=30, distance=4]\nRestaurant 4 [id=4, rating=10, veganFriendly=0, price=10, distance=3]\nRestaurant 5 [id=5, rating=1, veganFriendly=1, price=15, distance=1]\nAfter filter restaurants with veganFriendly = 1, maxPrice = 50 and maxDistance = 10 we have restaurant 3, restaurant 1 and restaurant 5 (ordered by rating from highest to lowest).\n```"
+            },
+            {
+                "content": "```\nInput: restaurants = [[1,4,1,40,10],[2,8,0,50,5],[3,8,1,30,4],[4,10,0,10,3],[5,1,1,15,1]], veganFriendly = 0, maxPrice = 50, maxDistance = 10\nOutput: [4,3,2,1,5]\nExplanation: The restaurants are the same as in example 1, but in this case the filter veganFriendly = 0, therefore all restaurants are considered.\n```"
+            },
+            {
+                "content": "```\nInput: restaurants = [[1,4,1,40,10],[2,8,0,50,5],[3,8,1,30,4],[4,10,0,10,3],[5,1,1,15,1]], veganFriendly = 0, maxPrice = 30, maxDistance = 3\nOutput: [4,5]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= restaurants.length <= 10^4`\n- `restaurants[i].length == 5`\n- <code>1 <= id<sub>i</sub>, rating<sub>i</sub>, price<sub>i</sub>, distance<sub>i</sub> <= 10^5</code>\n- `1 <= maxPrice, maxDistance <= 10^5`\n- <code>veganFriendly<sub>i</sub></code> and `veganFriendly` are 0 or 1.\n- All <code>id<sub>i</sub></code> are distinct.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "filter_restaurants",
+    "helpers_run_signature": "(\n    solution_class: type,\n    restaurants: list[list[int]],\n    vegan_friendly: int,\n    max_price: int,\n    max_distance: int,\n)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.filter_restaurants(\n        restaurants, vegan_friendly, max_price, max_distance\n    )",
+    "helpers_assert_name": "filter_restaurants",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_filter_restaurants, run_filter_restaurants\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FilterRestaurantsByVeganFriendlyPriceAndDistance",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "filter_restaurants",
+                "signature": "(self, restaurants: list[list[int]], vegan_friendly: int, max_price: int, max_distance: int) -> list[int]",
+                "body": "        # TODO: Implement filter_restaurants\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_filter_restaurants",
+                "signature": "(self, restaurants: list[list[int]], vegan_friendly: int, max_price: int, max_distance: int, expected: list[int])",
+                "parametrize": "restaurants, vegan_friendly, max_price, max_distance, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 4, 1, 40, 10], [2, 8, 0, 50, 5], [3, 8, 1, 30, 4], [4, 10, 0, 10, 3], [5, 1, 1, 15, 1]], 1, 50, 10, [3, 1, 5])",
+                        "([[1, 4, 1, 40, 10], [2, 8, 0, 50, 5], [3, 8, 1, 30, 4], [4, 10, 0, 10, 3], [5, 1, 1, 15, 1]], 0, 50, 10, [4, 3, 2, 1, 5])",
+                        "([[1, 4, 1, 40, 10], [2, 8, 0, 50, 5], [3, 8, 1, 30, 4], [4, 10, 0, 10, 3], [5, 1, 1, 15, 1]], 0, 30, 3, [4, 5])",
+                        "([[1, 1, 1, 1, 1]], 1, 1, 1, [1])",
+                        "([[1, 1, 0, 1, 1]], 1, 1, 1, [])",
+                        "([[7, 3, 0, 2, 1]], 0, 1, 1, [])",
+                        "([[7, 3, 1, 1, 2]], 0, 1, 1, [])",
+                        "([[100000, 100000, 1, 100000, 100000]], 1, 100000, 100000, [100000])",
+                        "([[1, 5, 1, 10, 10], [2, 5, 1, 10, 10], [3, 5, 1, 10, 10]], 1, 10, 10, [3, 2, 1])",
+                        "([[3, 9, 1, 5, 5], [2, 8, 1, 5, 5], [1, 7, 1, 5, 5]], 0, 5, 5, [3, 2, 1])",
+                        "([[1, 2, 0, 5, 5], [2, 3, 0, 6, 6]], 1, 100, 100, [])",
+                        "([[32, 2, 1, 9, 18], [23, 1, 0, 13, 13], [41, 2, 1, 11, 15], [6, 4, 0, 3, 13]], 1, 17, 15, [41])",
+                        "([[5, 4, 0, 12, 3], [8, 2, 1, 12, 9], [14, 3, 1, 1, 11], [1, 4, 1, 7, 19], [28, 2, 0, 12, 8], [33, 2, 0, 17, 8]], 1, 9, 12, [14])",
+                        "([[14, 3, 1, 12, 9], [39, 1, 0, 14, 9], [4, 1, 1, 2, 8], [22, 3, 1, 3, 16], [31, 4, 1, 2, 6], [38, 4, 0, 3, 16], [5, 2, 0, 13, 16], [17, 4, 1, 10, 7]], 0, 8, 17, [38, 31, 22, 4])",
+                        "([[46, 4, 1, 14, 14], [19, 2, 1, 15, 15], [7, 1, 0, 16, 12], [14, 2, 0, 2, 5], [41, 3, 1, 4, 19], [15, 3, 1, 9, 13], [26, 2, 0, 2, 8], [18, 1, 1, 1, 16], [39, 1, 1, 6, 5], [49, 3, 1, 16, 13]], 0, 9, 19, [41, 15, 26, 14, 39, 18])"
+                    ]
+                },
+                "body": "        result = run_filter_restaurants(\n            Solution, restaurants, vegan_friendly, max_price, max_distance\n        )\n        assert_filter_restaurants(result, expected)"
+            },
+            {
+                "name": "test_filter_restaurants_near_limits",
+                "signature": "(self, restaurants: list[list[int]], vegan_friendly: int, max_price: int, max_distance: int, expected: list[int])",
+                "parametrize": "restaurants, vegan_friendly, max_price, max_distance, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([[i, 1, 1, 1, 1] for i in range(1, 10001)], 1, 1, 1, list(range(10000, 0, -1)))",
+                        "([[i, i, 0, 100000, 100000] for i in range(1, 10001)], 1, 100000, 100000, [])"
+                    ]
+                },
+                "body": "        result = run_filter_restaurants(\n            Solution, restaurants, vegan_friendly, max_price, max_distance\n        )\n        assert_filter_restaurants(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_filter_restaurants, assert_filter_restaurants\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nrestaurants = [[1, 4, 1, 40, 10], [2, 8, 0, 50, 5], [3, 8, 1, 30, 4], [4, 10, 0, 10, 3], [5, 1, 1, 15, 1]]\nvegan_friendly = 1\nmax_price = 50\nmax_distance = 10\nexpected = [3, 1, 5]",
+    "playground_run": "result = run_filter_restaurants(\n    Solution, restaurants, vegan_friendly, max_price, max_distance\n)\nresult",
+    "playground_assert": "assert_filter_restaurants(result, expected)"
+}

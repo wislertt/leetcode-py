@@ -1,0 +1,108 @@
+{
+    "problem_name": "minimum_number_of_taps_to_open_to_water_a_garden",
+    "solution_class_name": "Solution",
+    "problem_number": "1326",
+    "problem_title": "Minimum Number of Taps to Open to Water a Garden",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is a one-dimensional garden on the x-axis. The garden starts at the point `0` and ends at the point `n`. (i.e., the length of the garden is `n`).\n\nThere are `n + 1` taps located at points `[0, 1, ..., n]` in the garden.\n\nGiven an integer `n` and an integer array `ranges` of length `n + 1` where `ranges[i]` (0-indexed) means the `i-th` tap can water the area `[i - ranges[i], i + ranges[i]]` if it was open.\n\nReturn *the minimum number of taps* that should be open to water the whole garden, If the garden cannot be watered return **-1**.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/01/16/1685_example_1.png)\n\n```\nInput: n = 5, ranges = [3,4,1,1,0,0]\nOutput: 1\nExplanation: The tap at point 0 can cover the interval [-3,3]\nThe tap at point 1 can cover the interval [-3,5]\nThe tap at point 2 can cover the interval [1,3]\nThe tap at point 3 can cover the interval [2,4]\nThe tap at point 4 can cover the interval [4,4]\nThe tap at point 5 can cover the interval [5,5]\nOpening Only the second tap will water the whole garden [0,5]\n```"
+            },
+            {
+                "content": "```\nInput: n = 3, ranges = [0,0,0,0]\nOutput: -1\nExplanation: Even if you activate all the four taps you cannot water the whole garden.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n <= 10^4`\n- `ranges.length == n + 1`\n- `0 <= ranges[i] <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_taps",
+    "helpers_run_signature": "(solution_class: type, n: int, ranges: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_taps(n, ranges)",
+    "helpers_assert_name": "min_taps",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_taps, run_min_taps\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumNumberOfTapsToOpenToWaterAGarden",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_taps",
+                "signature": "(self, n: int, ranges: list[int]) -> int",
+                "body": "        # TODO: Implement min_taps\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_taps",
+                "signature": "(self, n: int, ranges: list[int], expected: int)",
+                "parametrize": "n, ranges, expected",
+                "test_cases": {
+                    "list": [
+                        "(5, [3, 4, 1, 1, 0, 0], 1)",
+                        "(3, [0, 0, 0, 0], -1)",
+                        "(1, [0, 0], -1)",
+                        "(1, [1, 0], 1)",
+                        "(1, [0, 1], 1)",
+                        "(1, [100, 100], 1)",
+                        "(2, [1, 0, 1], 2)",
+                        "(2, [0, 1, 0], 1)",
+                        "(4, [1, 0, 0, 0, 1], -1)",
+                        "(7, [1, 2, 1, 0, 2, 1, 0, 1], 3)",
+                        "(8, [4, 0, 0, 0, 0, 0, 0, 0, 4], 2)",
+                        "(8, [0, 0, 0, 0, 4, 0, 0, 0, 0], 1)",
+                        "(6, [0, 1, 0, 1, 0, 1, 0], 3)",
+                        "(9, [0, 5, 0, 3, 3, 3, 1, 4, 0, 4], 2)",
+                        "(11, [3, 4, 3, 4, 3, 3, 0, 2, 4, 2, 1, 4], 2)",
+                        "(14, [0, 3, 2, 0, 3, 4, 2, 1, 0, 0, 3, 4, 0, 3, 0], 3)",
+                        "(14, [1, 2, 4, 2, 4, 2, 0, 1, 0, 1, 0, 2, 4, 1, 2], 2)",
+                        "(12, [2, 0, 2, 0, 2, 4, 0, 4, 0, 1, 0, 2, 1], 3)"
+                    ]
+                },
+                "body": "        result = run_min_taps(Solution, n, ranges)\n        assert_min_taps(result, expected)"
+            },
+            {
+                "name": "test_min_taps_near_limits",
+                "signature": "(self, n: int, ranges: list[int], expected: int)",
+                "parametrize": "n, ranges, expected",
+                "test_cases": {
+                    "list": [
+                        "(10000, [0] * 10001, -1)",
+                        "(10000, [1] * 10001, 5000)",
+                        "(10000, [100] * 10001, 50)",
+                        "(10000, [100] + [0] * 10000, -1)"
+                    ]
+                },
+                "body": "        result = run_min_taps(Solution, n, ranges)\n        assert_min_taps(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_taps, assert_min_taps\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 5\nranges = [3, 4, 1, 1, 0, 0]\nexpected = 1",
+    "playground_run": "result = run_min_taps(Solution, n, ranges)\nresult",
+    "playground_assert": "assert_min_taps(result, expected)"
+}

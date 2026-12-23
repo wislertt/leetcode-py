@@ -1,0 +1,109 @@
+{
+    "problem_name": "design_a_stack_with_increment_operation",
+    "solution_class_name": "CustomStack",
+    "problem_number": "1381",
+    "problem_title": "Design a Stack With Increment Operation",
+    "difficulty": "Medium",
+    "topics": "Array, Stack, Design",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Design a stack that supports increment operations on its elements.\n\nImplement the `CustomStack` class:\n\n- `CustomStack(int maxSize)` Initializes the object with `maxSize` which is the maximum number of elements in the stack.\n- `void push(int x)` Adds `x` to the top of the stack if the stack has not reached the `maxSize`.\n- `int pop()` Pops and returns the top of the stack or `-1` if the stack is empty.\n- `void increment(int k, int val)` Increments the bottom `k` elements of the stack by `val`. If there are less than `k` elements in the stack, increment all the elements in the stack.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput\n[\"CustomStack\",\"push\",\"push\",\"pop\",\"push\",\"push\",\"push\",\"increment\",\"increment\",\"pop\",\"pop\",\"pop\",\"pop\"]\n[[3],[1],[2],[],[2],[3],[4],[5,100],[2,100],[],[],[],[]]\nOutput\n[null,null,null,2,null,null,null,null,null,103,202,201,-1]\n\nExplanation\nCustomStack stk = new CustomStack(3); // Stack is Empty []\nstk.push(1);                          // stack becomes [1]\nstk.push(2);                          // stack becomes [1, 2]\nstk.pop();                            // return 2 --> Return top of the stack 2, stack becomes [1]\nstk.push(2);                          // stack becomes [1, 2]\nstk.push(3);                          // stack becomes [1, 2, 3]\nstk.push(4);                          // stack still [1, 2, 3], Do not add another elements as maxSize is 3\nstk.increment(5, 100);                // stack becomes [101, 102, 103]\nstk.increment(2, 100);                // stack becomes [201, 202, 103]\nstk.pop();                            // return 103 --> Return top of the stack 103, stack becomes [201, 202]\nstk.pop();                            // return 202 --> Return top of the stack 202, stack becomes [201]\nstk.pop();                            // return 201 --> Return top of the stack 201, stack becomes []\nstk.pop();                            // return -1 --> Stack is empty return -1.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= maxSize, x, k <= 1000`\n- `0 <= val <= 100`\n- At most `1000` calls will be made to each method of `increment`, `push` and `pop` each separately.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "custom_stack",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[int]])",
+    "helpers_run_body": "    stack = None\n    results: list[int | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'CustomStack':\n            stack = solution_class(args[0])\n            results.append(None)\n        elif op == 'push' and stack is not None:\n            stack.push(args[0])\n            results.append(None)\n        elif op == 'pop' and stack is not None:\n            results.append(stack.pop())\n        elif op == 'increment' and stack is not None:\n            stack.increment(args[0], args[1])\n            results.append(None)\n    return results, stack",
+    "helpers_assert_name": "custom_stack",
+    "helpers_assert_signature": "(result: list[int | None], expected: list[int | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_custom_stack, run_custom_stack\nfrom .solution import CustomStack",
+    "test_content": "",
+    "test_class_name": "DesignAStackWithIncrementOperation",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, max_size: int) -> None",
+                "body": "        # TODO: Initialize\n        pass"
+            },
+            {
+                "name": "push",
+                "signature": "(self, x: int) -> None",
+                "body": "        # TODO: Implement push\n        pass"
+            },
+            {
+                "name": "pop",
+                "signature": "(self) -> int",
+                "body": "        # TODO: Implement pop\n        return -1"
+            },
+            {
+                "name": "increment",
+                "signature": "(self, k: int, val: int) -> None",
+                "body": "        # TODO: Implement increment\n        pass"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_custom_stack",
+                "signature": "(self, operations: list[str], inputs: list[list[int]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['CustomStack', 'push', 'push', 'pop', 'push', 'push', 'push', 'increment', 'increment', 'pop', 'pop', 'pop', 'pop'], [[3], [1], [2], [], [2], [3], [4], [5, 100], [2, 100], [], [], [], []], [None, None, None, 2, None, None, None, None, None, 103, 202, 201, -1])",
+                        "(['CustomStack', 'pop'], [[1], []], [None, -1])",
+                        "(['CustomStack', 'increment', 'push', 'pop'], [[2], [1, 100], [5], []], [None, None, None, 5])",
+                        "(['CustomStack', 'push', 'push', 'pop', 'pop'], [[1], [7], [8], [], []], [None, None, None, 7, -1])",
+                        "(['CustomStack', 'push', 'push', 'push', 'increment', 'pop', 'pop', 'pop'], [[3], [1], [1], [1], [3, 0], [], [], []], [None, None, None, None, None, 1, 1, 1])",
+                        "(['CustomStack', 'push', 'push', 'push', 'increment', 'pop', 'pop', 'pop'], [[3], [1], [2], [3], [1, 10], [], [], []], [None, None, None, None, None, 3, 2, 11])",
+                        "(['CustomStack', 'push', 'increment', 'push', 'pop', 'pop'], [[3], [3], [1000, 100], [4], [], []], [None, None, None, None, 4, 103])",
+                        "(['CustomStack', 'push', 'push', 'push', 'increment', 'pop', 'push', 'pop', 'pop', 'pop'], [[4], [1], [2], [3], [3, 5], [], [9], [], [], []], [None, None, None, None, None, 8, None, 9, 7, 6])",
+                        "(['CustomStack', 'push', 'increment', 'increment', 'pop', 'pop'], [[2], [1000], [1, 100], [1, 100], [], []], [None, None, None, None, 1200, -1])",
+                        "(['CustomStack', 'push', 'push', 'increment', 'push', 'increment', 'pop', 'increment', 'pop', 'pop', 'pop'], [[5], [1], [2], [2, 3], [3], [3, 4], [], [1, 2], [], [], []], [None, None, None, None, None, None, 7, None, 9, 10, -1])",
+                        "(['CustomStack', 'pop', 'push', 'push', 'push', 'push', 'push', 'pop', 'push', 'pop'], [[5], [], [370], [759], [9], [269], [254], [], [874], []], [None, -1, None, None, None, None, None, 254, None, 874])",
+                        "(['CustomStack', 'increment', 'push', 'pop', 'increment', 'increment', 'push', 'increment', 'increment', 'increment', 'push'], [[5], [1, 91], [854], [], [6, 20], [5, 77], [390], [2, 34], [2, 86], [1, 92], [606]], [None, None, None, 854, None, None, None, None, None, None, None])",
+                        "(['CustomStack', 'push', 'pop', 'push', 'push', 'pop', 'increment', 'pop', 'push', 'push'], [[4], [391], [], [878], [607], [], [4, 96], [], [173], [595]], [None, None, 391, None, None, 607, None, 974, None, None])",
+                        "(['CustomStack', 'pop', 'push', 'push', 'push', 'pop', 'increment', 'push', 'pop', 'increment'], [[5], [], [587], [591], [511], [], [7, 41], [279], [], [5, 76]], [None, -1, None, None, None, 511, None, None, 279, None])",
+                        "(['CustomStack', 'push', 'pop', 'pop', 'pop', 'push', 'push', 'increment', 'pop', 'push', 'increment', 'increment', 'pop', 'push'], [[1], [639], [], [], [], [512], [959], [4, 75], [], [407], [4, 51], [3, 94], [], [675]], [None, None, 639, -1, -1, None, None, None, 587, None, None, None, 552, None])"
+                    ]
+                },
+                "body": "        result, _ = run_custom_stack(CustomStack, operations, inputs)\n        assert_custom_stack(result, expected)"
+            },
+            {
+                "name": "test_custom_stack_near_limits",
+                "test_decorator": "",
+                "signature": "(self, operations: list[str], inputs: list[list[int]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['CustomStack'] + ['push'] * 1000 + ['increment'] * 1000 + ['pop'] * 1000, [[1000]] + [[i] for i in range(1, 1001)] + [[1000, 100]] * 1000 + [[]] * 1000, [None] * 2001 + list(range(101000, 100000, -1)))",
+                        "(['CustomStack'] + ['push'] * 1000 + ['pop'] * 1000, [[1]] + [[1000]] * 1000 + [[]] * 1000, [None] * 1001 + [1000] + [-1] * 999)"
+                    ]
+                },
+                "body": "        result, _ = run_custom_stack(CustomStack, operations, inputs)\n        assert_custom_stack(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_custom_stack, assert_custom_stack\nfrom solution import CustomStack",
+    "playground_setup": "# Example test case\noperations = ['CustomStack', 'push', 'push', 'pop', 'push', 'push', 'push', 'increment', 'increment', 'pop', 'pop', 'pop', 'pop']\ninputs = [[3], [1], [2], [], [2], [3], [4], [5, 100], [2, 100], [], [], [], []]\nexpected = [None, None, None, 2, None, None, None, None, None, 103, 202, 201, -1]",
+    "playground_run": "result, stack = run_custom_stack(CustomStack, operations, inputs)\nprint(result)\nstack",
+    "playground_assert": "assert_custom_stack(result, expected)"
+}

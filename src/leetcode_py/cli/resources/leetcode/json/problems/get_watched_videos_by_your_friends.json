@@ -1,0 +1,103 @@
+{
+    "problem_name": "get_watched_videos_by_your_friends",
+    "solution_class_name": "Solution",
+    "problem_number": "1311",
+    "problem_title": "Get Watched Videos by Your Friends",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, Breadth-First Search, Graph Theory, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There are `n` people, each person has a unique *id* between `0` and `n-1`. Given the arrays `watchedVideos` and `friends`, where `watchedVideos[i]` and `friends[i]` contain the list of watched videos and the list of friends respectively for the person with `id = i`.\n\nLevel **1** of videos are all watched videos by your friends, level **2** of videos are all watched videos by the friends of your friends and so on. In general, the level `k` of videos are all watched videos by people with the shortest path **exactly** equal to `k` with you. Given your `id` and the `level` of videos, return the list of videos ordered by their frequencies (increasing). For videos with the same frequency order them alphabetically from least to greatest.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/01/02/leetcode_friends_1.png)\n\n```\nInput: watchedVideos = [[\"A\",\"B\"],[\"C\"],[\"B\",\"C\"],[\"D\"]], friends = [[1,2],[0,3],[0,3],[1,2]], id = 0, level = 1\nOutput: [\"B\",\"C\"]\nExplanation:\nYou have id = 0 (green color in the figure) and your friends are (yellow color in the figure):\nPerson with id = 1 -> watchedVideos = [\"C\"]\nPerson with id = 2 -> watchedVideos = [\"B\",\"C\"]\nThe frequencies of watchedVideos by your friends are:\nB -> 1\nC -> 2\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/01/02/leetcode_friends_2.png)\n\n```\nInput: watchedVideos = [[\"A\",\"B\"],[\"C\"],[\"B\",\"C\"],[\"D\"]], friends = [[1,2],[0,3],[0,3],[1,2]], id = 0, level = 2\nOutput: [\"D\"]\nExplanation:\nYou have id = 0 (green color in the figure) and the only friend of your friends is the person with id = 3 (yellow color in the figure).\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == watchedVideos.length == friends.length`\n- `2 <= n <= 100`\n- `1 <= watchedVideos[i].length <= 100`\n- `1 <= watchedVideos[i][j].length <= 8`\n- `0 <= friends[i].length < n`\n- `0 <= friends[i][j] < n`\n- `0 <= id < n`\n- `1 <= level < n`\n- if `friends[i]` contains `j`, then `friends[j]` contains `i`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "watched_videos_by_friends",
+    "helpers_run_signature": "(solution_class: type, watched_videos: list[list[str]], friends: list[list[int]], id: int, level: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.watched_videos_by_friends(watched_videos, friends, id, level)",
+    "helpers_assert_name": "watched_videos_by_friends",
+    "helpers_assert_signature": "(result: list[str], expected: list[str]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_watched_videos_by_friends, run_watched_videos_by_friends\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "GetWatchedVideosByYourFriends",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "watched_videos_by_friends",
+                "signature": "(self, watched_videos: list[list[str]], friends: list[list[int]], id: int, level: int) -> list[str]",
+                "body": "        # TODO: Implement watched_videos_by_friends\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_watched_videos_by_friends",
+                "signature": "(self, watched_videos: list[list[str]], friends: list[list[int]], id: int, level: int, expected: list[str])",
+                "parametrize": "watched_videos, friends, id, level, expected",
+                "test_cases": {
+                    "list": [
+                        "([['A', 'B'], ['C'], ['B', 'C'], ['D']], [[1, 2], [0, 3], [0, 3], [1, 2]], 0, 1, ['B', 'C'])",
+                        "([['A', 'B'], ['C'], ['B', 'C'], ['D']], [[1, 2], [0, 3], [0, 3], [1, 2]], 0, 2, ['D'])",
+                        "([['A', 'B'], ['C'], ['B', 'C'], ['D']], [[1, 2], [0, 3], [0, 3], [1, 2]], 3, 1, ['B', 'C'])",
+                        "([['a'], ['b']], [[1], [0]], 0, 1, ['b'])",
+                        "([['a'], ['b']], [[], []], 0, 1, [])",
+                        "([['a'], ['b'], ['c'], ['d']], [[1], [0, 2], [1, 3], [2]], 0, 3, ['d'])",
+                        "([['a'], ['b'], ['c'], ['d']], [[1], [0, 2], [1, 3], [2]], 1, 3, [])",
+                        "([['x'], ['z', 'y'], ['y'], ['z'], ['z']], [[1, 2, 3, 4], [0], [0], [0], [0]], 0, 1, ['y', 'z'])",
+                        "([['x'], ['z'], ['y'], ['w'], ['v']], [[1, 2, 3, 4], [0], [0], [0], [0]], 1, 2, ['v', 'w', 'y'])",
+                        "([['q'], ['b', 'a'], ['a', 'b']], [[1, 2], [0], [0]], 0, 1, ['a', 'b'])",
+                        "([['m'], ['n'], ['o']], [[1, 2], [0, 2], [0, 1]], 0, 2, [])",
+                        "([['a'], ['ab', 'a'], ['abc', 'ab'], ['b']], [[1, 2, 3], [0], [0], [0]], 0, 1, ['a', 'abc', 'b', 'ab'])",
+                        "([['s'], ['t'], ['u'], ['v'], ['w']], [[1], [0], [3], [2, 4], [3]], 0, 2, [])",
+                        "([['a'], ['b'], ['c'], ['d', 'e'], ['e'], ['f']], [[1, 2], [0, 3], [0, 3, 4], [1, 2], [2, 5], [4]], 0, 2, ['d', 'e'])"
+                    ]
+                },
+                "body": "        result = run_watched_videos_by_friends(Solution, watched_videos, friends, id, level)\n        assert_watched_videos_by_friends(result, expected)"
+            },
+            {
+                "name": "test_watched_videos_by_friends_near_limits",
+                "test_decorator": "",
+                "signature": "(self, watched_videos: list[list[str]], friends: list[list[int]], id: int, level: int, expected: list[str])",
+                "parametrize": "watched_videos, friends, id, level, expected",
+                "test_cases": {
+                    "list": [
+                        "([[f'v{i}'] for i in range(100)], [[1]] + [[i - 1, i + 1] for i in range(1, 99)] + [[98]], 0, 99, ['v99'])",
+                        "([['same'] * 100 for _ in range(100)], [[j for j in range(100) if j != i] for i in range(100)], 0, 1, ['same'])",
+                        "([['same'] * 100 for _ in range(100)], [[j for j in range(100) if j != i] for i in range(100)], 99, 99, [])"
+                    ]
+                },
+                "body": "        result = run_watched_videos_by_friends(Solution, watched_videos, friends, id, level)\n        assert_watched_videos_by_friends(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_watched_videos_by_friends, assert_watched_videos_by_friends\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nwatched_videos = [['A', 'B'], ['C'], ['B', 'C'], ['D']]\nfriends = [[1, 2], [0, 3], [0, 3], [1, 2]]\nid = 0\nlevel = 1\nexpected = ['B', 'C']",
+    "playground_run": "result = run_watched_videos_by_friends(Solution, watched_videos, friends, id, level)\nresult",
+    "playground_assert": "assert_watched_videos_by_friends(result, expected)"
+}

@@ -1,0 +1,112 @@
+{
+    "problem_name": "construct_target_array_with_multiple_sums",
+    "solution_class_name": "Solution",
+    "problem_number": "1354",
+    "problem_title": "Construct Target Array With Multiple Sums",
+    "difficulty": "Hard",
+    "topics": "Array, Heap (Priority Queue)",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array `target` of n integers. From a starting array `arr` consisting of `n` 1's, you may perform the following procedure:\n\n- let `x` be the sum of all elements currently in your array.\n- choose index `i`, such that `0 <= i < n` and set the value of `arr` at index `i` to `x`.\n- You may repeat this procedure as many times as needed.\n\nReturn `true` *if it is possible to construct the* `target` *array from* `arr`*, otherwise, return* `false`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: target = [9,3,5]\nOutput: true\nExplanation: Start with arr = [1, 1, 1]\n[1, 1, 1], sum = 3 choose index 1\n[1, 3, 1], sum = 5 choose index 2\n[1, 3, 5], sum = 9 choose index 0\n[9, 3, 5] Done\n```"
+            },
+            {
+                "content": "```\nInput: target = [1,1,1,2]\nOutput: false\nExplanation: Impossible to create target array from [1,1,1,1].\n```"
+            },
+            {
+                "content": "```\nInput: target = [8,5]\nOutput: true\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == target.length`\n- `1 <= n <= 5 * 10^4`\n- `1 <= target[i] <= 10^9`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "is_possible",
+    "helpers_run_signature": "(solution_class: type, target: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.is_possible(target)",
+    "helpers_assert_name": "is_possible",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_is_possible, run_is_possible\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ConstructTargetArrayWithMultipleSums",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "is_possible",
+                "signature": "(self, target: list[int]) -> bool",
+                "body": "        # TODO: Implement is_possible\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_is_possible",
+                "signature": "(self, target: list[int], expected: bool)",
+                "parametrize": "target, expected",
+                "test_cases": {
+                    "list": [
+                        "([9, 3, 5], True)",
+                        "([1, 1, 1, 2], False)",
+                        "([8, 5], True)",
+                        "([1], True)",
+                        "([2], False)",
+                        "([1000000000], False)",
+                        "([1, 1], True)",
+                        "([2, 2], False)",
+                        "([1, 1000000000], True)",
+                        "([1000000000, 1000000000], False)",
+                        "([2, 900000001], True)",
+                        "([5, 50], False)",
+                        "([1, 1, 2], False)",
+                        "([3, 5, 1], True)",
+                        "([25, 7, 13, 4], True)",
+                        "([33, 17, 9, 5], False)",
+                        "([9, 9, 9], False)"
+                    ]
+                },
+                "body": "        result = run_is_possible(Solution, target)\n        assert_is_possible(result, expected)"
+            },
+            {
+                "name": "test_is_possible_near_limits",
+                "signature": "(self, target: list[int], expected: bool)",
+                "parametrize": "target, expected",
+                "test_cases": {
+                    "list": [
+                        "([1] * 50000, True)",
+                        "([1] * 49999 + [50000], True)",
+                        "([50000] + [1] * 49998 + [99999], True)",
+                        "([1] * 49999 + [1000000000], False)",
+                        "([1000000000] * 50000, False)",
+                        "(list(range(1, 50001)), False)"
+                    ]
+                },
+                "body": "        result = run_is_possible(Solution, target)\n        assert_is_possible(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_is_possible, assert_is_possible\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntarget = [9, 3, 5]\nexpected = True",
+    "playground_run": "result = run_is_possible(Solution, target)\nresult",
+    "playground_assert": "assert_is_possible(result, expected)"
+}

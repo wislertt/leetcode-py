@@ -1,0 +1,106 @@
+{
+    "problem_name": "web_crawler_multithreaded",
+    "solution_class_name": "Solution",
+    "problem_number": "1242",
+    "problem_title": "Web Crawler Multithreaded",
+    "difficulty": "Medium",
+    "topics": "Depth-First Search, Breadth-First Search, Concurrency",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a URL `startUrl` and an interface `HtmlParser`, implement **a Multi-threaded web crawler** to crawl all links that are under the **same hostname** as `startUrl`.\n\nReturn all URLs obtained by your web crawler in **any** order.\n\nYour crawler should:\n\n- Start from the page: `startUrl`\n- Call `HtmlParser.getUrls(url)` to get all URLs from a webpage of a given URL.\n- Do not crawl the same link twice.\n- Explore only the links that are under the **same hostname** as `startUrl`.\n\n![Hostname](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1200-1299/1242.Web%20Crawler%20Multithreaded/images/urlhostname.png)\n\nAs shown in the example URL above, the hostname is `example.org`. For simplicity's sake, you may assume all URLs use **HTTP protocol** without any **port** specified. For example, the URLs `http://leetcode.com/problems` and `http://leetcode.com/contest` are under the same hostname, while URLs `http://example.org/test` and `http://example.com/abc` are not under the same hostname.\n\nThe `HtmlParser` interface is defined as such:\n\n```\ninterface HtmlParser {\n  // Return a list of all urls from a webpage of given url.\n  // This is a blocking call, that means it will do HTTP request and return when this request is finished.\n  public List<String> getUrls(String url);\n}\n```\n\nNote that `getUrls(String url)` simulates performing an HTTP request. You can treat it as a blocking function call that waits for an HTTP request to finish. It is guaranteed that `getUrls(String url)` will return the URLs within **15ms**. Single-threaded solutions will exceed the time limit so, can your multi-threaded web crawler do better?\n\nBelow are two examples explaining the functionality of the problem. For custom testing purposes, you'll have three variables `urls`, `edges` and `startUrl`. Notice that you will only have access to `startUrl` in your code, while `urls` and `edges` are not directly accessible to you in code.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1200-1299/1242.Web%20Crawler%20Multithreaded/images/sample_2_1497.png)\n\n```\nInput:\nurls = [\n  \"http://news.yahoo.com\",\n  \"http://news.yahoo.com/news\",\n  \"http://news.yahoo.com/news/topics/\",\n  \"http://news.google.com\",\n  \"http://news.yahoo.com/us\"\n]\nedges = [[2,0],[2,1],[3,2],[3,1],[0,4]]\nstartUrl = \"http://news.yahoo.com/news/topics/\"\nOutput: [\n  \"http://news.yahoo.com\",\n  \"http://news.yahoo.com/news\",\n  \"http://news.yahoo.com/news/topics/\",\n  \"http://news.yahoo.com/us\"\n]\n```"
+            },
+            {
+                "content": "![Example 2](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1200-1299/1242.Web%20Crawler%20Multithreaded/images/sample_3_1497.png)\n\n```\nInput:\nurls = [\n  \"http://news.yahoo.com\",\n  \"http://news.yahoo.com/news\",\n  \"http://news.yahoo.com/news/topics/\",\n  \"http://news.google.com\"\n]\nedges = [[0,2],[2,1],[3,2],[3,1],[3,0]]\nstartUrl = \"http://news.google.com\"\nOutput: [\"http://news.google.com\"]\nExplanation: The startUrl links to all other pages that do not share the same hostname.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= urls.length <= 1000`\n- `1 <= urls[i].length <= 300`\n- `startUrl` is one of the `urls`.\n- Hostname label must be from `1` to `63` characters long, including the dots, may contain only the ASCII letters from `'a'` to `'z'`, digits from `'0'` to `'9'` and the hyphen-minus character (`'-'`).\n- The hostname may not start or end with the hyphen-minus character ('-').\n- See: [Restrictions on valid hostnames](https://en.wikipedia.org/wiki/Hostname#Restrictions_on_valid_hostnames)\n- You may assume there're no duplicates in the URL library.",
+    "readme_additional": "**Follow up:**\n\n1. Assume we have 10,000 nodes and 1 billion URLs to crawl. We will deploy the same software onto each node. The software can know about all the nodes. We have to minimize communication between machines and make sure each node does equal amount of work. How would your web crawler design change?\n2. What if one node fails or does not work?\n3. How do you know when the crawler is done?",
+    "helpers_imports": "from .solution import HtmlParser",
+    "helpers_content": "",
+    "helpers_run_name": "crawl",
+    "helpers_run_signature": "(solution_class: type, urls: list[str], edges: list[list[int]], start_url: str)",
+    "helpers_run_body": "    parser = HtmlParser(urls, edges)\n    return solution_class().crawl(start_url, parser)",
+    "helpers_assert_name": "crawl",
+    "helpers_assert_signature": "(result: list[str], expected: list[str]) -> bool",
+    "helpers_assert_body": "    assert sorted(result) == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "class HtmlParser:\n    # Test-harness API: backs the getUrls interface with the url library\n    def __init__(self, urls: list[str], edges: list[list[int]]) -> None:\n        self.adj: dict[str, list[str]] = {u: [] for u in urls}\n        for a, b in edges:\n            self.adj[urls[a]].append(urls[b])\n\n    def get_urls(self, url: str) -> list[str]:\n        return self.adj[url]\n\n\n",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_crawl, run_crawl\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "WebCrawlerMultithreaded",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "crawl",
+                "signature": "(self, start_url: str, html_parser: HtmlParser) -> list[str]",
+                "body": "        # TODO: Implement crawl\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_crawl",
+                "signature": "(self, urls: list[str], edges: list[list[int]], start_url: str, expected: list[str])",
+                "parametrize": "urls, edges, start_url, expected",
+                "test_cases": {
+                    "list": [
+                        "(['http://news.yahoo.com', 'http://news.yahoo.com/news', 'http://news.yahoo.com/news/topics/', 'http://news.google.com', 'http://news.yahoo.com/us'], [[2, 0], [2, 1], [3, 2], [3, 1], [0, 4]], 'http://news.yahoo.com/news/topics/', ['http://news.yahoo.com', 'http://news.yahoo.com/news', 'http://news.yahoo.com/news/topics/', 'http://news.yahoo.com/us'])",
+                        "(['http://news.yahoo.com', 'http://news.yahoo.com/news', 'http://news.yahoo.com/news/topics/', 'http://news.google.com'], [[0, 2], [2, 1], [3, 2], [3, 1], [3, 0]], 'http://news.google.com', ['http://news.google.com'])",
+                        "(['http://a.com'], [], 'http://a.com', ['http://a.com'])",
+                        "(['http://a.com'], [[0, 0]], 'http://a.com', ['http://a.com'])",
+                        "(['http://a.com', 'http://a.com/b', 'http://a.com/b/c'], [[0, 1], [1, 2]], 'http://a.com', ['http://a.com', 'http://a.com/b', 'http://a.com/b/c'])",
+                        "(['http://a.com', 'http://b.com', 'http://a.com/c'], [[0, 1], [1, 2]], 'http://a.com', ['http://a.com'])",
+                        "(['http://a.com', 'http://a.com.evil.com', 'http://a.com/x'], [[0, 1], [1, 2], [0, 2]], 'http://a.com', ['http://a.com', 'http://a.com/x'])",
+                        "(['http://a.com', 'http://www.a.com', 'http://a.co'], [[0, 1], [0, 2]], 'http://a.com', ['http://a.com'])",
+                        "(['http://a.com', 'http://a.com/', 'http://a.com/home'], [[0, 1], [1, 2]], 'http://a.com', ['http://a.com', 'http://a.com/', 'http://a.com/home'])",
+                        "(['http://a.com/1', 'http://a.com/2', 'http://a.com/3'], [[0, 1], [1, 2], [2, 0]], 'http://a.com/1', ['http://a.com/1', 'http://a.com/2', 'http://a.com/3'])",
+                        "(['http://a.com', 'http://a.com/dup', 'http://a.com/other'], [[0, 1], [0, 1], [0, 2]], 'http://a.com', ['http://a.com', 'http://a.com/dup', 'http://a.com/other'])",
+                        "(['http://a.com/1', 'http://a.com', 'http://a.com/2'], [[0, 1], [1, 2]], 'http://a.com', ['http://a.com', 'http://a.com/2'])",
+                        "(['http://a.com', 'http://a.com/l', 'http://a.com/r', 'http://a.com/join', 'http://a.com/end'], [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4]], 'http://a.com', ['http://a.com', 'http://a.com/end', 'http://a.com/join', 'http://a.com/l', 'http://a.com/r'])",
+                        "(['http://my-site.org/a', 'http://my-site.org/b', 'http://my.org'], [[0, 2], [0, 1]], 'http://my-site.org/a', ['http://my-site.org/a', 'http://my-site.org/b'])",
+                        "(['http://news.a.com', 'http://b.org', 'http://news.a.com/p2', 'http://news.a.com/p1', 'http://news.a.com/news', 'http://b.org/us'], [[0, 1], [0, 1], [5, 0], [4, 5], [0, 3], [1, 2], [4, 0], [1, 4], [1, 0], [4, 3], [4, 2], [4, 5]], 'http://news.a.com/news', ['http://news.a.com', 'http://news.a.com/news', 'http://news.a.com/p1', 'http://news.a.com/p2'])",
+                        "(['http://b.org/p1', 'http://news.a.com/us', 'http://a.com/news', 'http://news.a.com/p2', 'http://a.com/p1', 'http://news.a.com'], [[4, 3], [1, 3], [2, 5], [3, 5], [1, 5], [3, 5], [1, 2], [3, 3], [1, 2], [1, 0], [0, 1], [3, 5]], 'http://news.a.com/us', ['http://news.a.com', 'http://news.a.com/p2', 'http://news.a.com/us'])",
+                        "(['http://news.a.com/news', 'http://a.com/p2', 'http://news.a.com', 'http://b.org/p1', 'http://b.org/news', 'http://b.org'], [[0, 5], [5, 2], [5, 4], [3, 5], [1, 1], [4, 4], [3, 0], [4, 2], [1, 4], [5, 4], [1, 3], [0, 1]], 'http://b.org/p1', ['http://b.org', 'http://b.org/news', 'http://b.org/p1'])",
+                        "(['http://news.a.com/p2', 'http://b.org', 'http://news.a.com/p1', 'http://b.org/p1', 'http://a.com/news', 'http://news.a.com/news'], [[5, 0], [4, 5], [0, 4], [4, 4], [0, 2], [1, 5], [5, 1], [3, 0], [3, 3], [3, 4], [0, 2], [5, 5]], 'http://news.a.com/news', ['http://news.a.com/news', 'http://news.a.com/p1', 'http://news.a.com/p2'])"
+                    ]
+                },
+                "body": "        result = run_crawl(Solution, urls, edges, start_url)\n        assert_crawl(result, expected)"
+            },
+            {
+                "name": "test_crawl_near_limits",
+                "signature": "(self, urls: list[str], edges: list[list[int]], start_url: str, expected: list[str])",
+                "parametrize": "urls, edges, start_url, expected",
+                "test_cases": {
+                    "list": [
+                        "([f'http://a.com/{i}' for i in range(1000)], [[i, i + 1] for i in range(999)], 'http://a.com/0', sorted([f'http://a.com/{i}' for i in range(1000)]))",
+                        "([f'http://a.com/{i}' for i in range(1000)], [[0, i] for i in range(1, 1000)], 'http://a.com/0', sorted([f'http://a.com/{i}' for i in range(1000)]))"
+                    ]
+                },
+                "body": "        result = run_crawl(Solution, urls, edges, start_url)\n        assert_crawl(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import assert_crawl, run_crawl\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nurls = [\n    'http://news.yahoo.com',\n    'http://news.yahoo.com/news',\n    'http://news.yahoo.com/news/topics/',\n    'http://news.google.com',\n    'http://news.yahoo.com/us',\n]\nedges = [[2, 0], [2, 1], [3, 2], [3, 1], [0, 4]]\nstart_url = 'http://news.yahoo.com/news/topics/'\nexpected = sorted(\n    [\n        'http://news.yahoo.com',\n        'http://news.yahoo.com/news',\n        'http://news.yahoo.com/news/topics/',\n        'http://news.yahoo.com/us',\n    ]\n)",
+    "playground_run": "result = run_crawl(Solution, urls, edges, start_url)\nresult",
+    "playground_assert": "assert_crawl(result, expected)"
+}

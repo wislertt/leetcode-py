@@ -1,0 +1,107 @@
+{
+    "problem_name": "number_of_paths_with_max_score",
+    "solution_class_name": "Solution",
+    "problem_number": "1301",
+    "problem_title": "Number of Paths with Max Score",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming, Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a square `board` of characters. You can move on the board starting at the bottom right square marked with the character `'S'`.\n\nYou need to reach the top left square marked with the character `'E'`. The rest of the squares are labeled either with a numeric character `1, 2, ..., 9` or with an obstacle `'X'`. In one move you can go up, left or up-left (diagonally) only if there is no obstacle there.\n\nReturn a list of two integers: the first integer is the maximum sum of numeric characters you can collect, and the second is the number of such paths that you can take to get that maximum sum, **taken modulo `10^9 + 7`**.\n\nIn case there is no path, return `[0, 0]`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: board = [\"E23\",\"2X2\",\"12S\"]\nOutput: [7,1]\n```"
+            },
+            {
+                "content": "```\nInput: board = [\"E12\",\"1X1\",\"21S\"]\nOutput: [4,2]\n```"
+            },
+            {
+                "content": "```\nInput: board = [\"E11\",\"XXX\",\"11S\"]\nOutput: [0,0]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= board.length == board[i].length <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "paths_with_max_score",
+    "helpers_run_signature": "(solution_class: type, board: list[str])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.paths_with_max_score(board)",
+    "helpers_assert_name": "paths_with_max_score",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_paths_with_max_score, run_paths_with_max_score\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfPathsWithMaxScore",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "paths_with_max_score",
+                "signature": "(self, board: list[str]) -> list[int]",
+                "body": "        # TODO: Implement paths_with_max_score\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_paths_with_max_score",
+                "signature": "(self, board: list[str], expected: list[int])",
+                "parametrize": "board, expected",
+                "body": "        result = run_paths_with_max_score(Solution, board)\n        assert_paths_with_max_score(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "(['E23', '2X2', '12S'], [7, 1])",
+                        "(['E12', '1X1', '21S'], [4, 2])",
+                        "(['E11', 'XXX', '11S'], [0, 0])",
+                        "(['E1', '1S'], [1, 2])",
+                        "(['EX', 'XS'], [0, 1])",
+                        "(['E9', 'XS'], [9, 1])",
+                        "(['E3', '7S'], [7, 1])",
+                        "(['E11', '111', '11S'], [3, 6])",
+                        "(['E1X', '1X1', 'X1S'], [2, 2])",
+                        "(['E11', '1XX', '1XS'], [0, 0])",
+                        "(['E999', '9XX9', '9XX9', '999S'], [45, 2])",
+                        "(['E862', '1582', '8619', 'X47S'], [33, 1])",
+                        "(['E7191', '8X96X', '45745', '48471', '6628S'], [44, 1])",
+                        "(['E1X121', '212X11', '2XXX22', '22X111', '11112X', 'X12X1S'], [14, 1])",
+                        "(['E22111X1', '11112211', '1X221112', 'X2XXXX11', 'X1XX1121', '11212111', '11X12112', '1XX11X1S'], [19, 31])"
+                    ]
+                }
+            },
+            {
+                "name": "test_paths_with_max_score_near_limits",
+                "signature": "(self, board: list[str], expected: list[int])",
+                "parametrize": "board, expected",
+                "body": "        result = run_paths_with_max_score(Solution, board)\n        assert_paths_with_max_score(result, expected)",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(['E' + '1' * 99] + ['1' * 100] * 98 + ['1' * 99 + 'S'], [197, 690285631], id='all-ones')",
+                        "pytest.param(['E' + '9' * 99] + ['9' * 100] * 98 + ['9' * 99 + 'S'], [1773, 690285631], id='all-nines')",
+                        "pytest.param(['E' + '1' * 99] + ['1' * 100] * 49 + ['X' * 100] + ['1' * 100] * 48 + ['1' * 99 + 'S'], [0, 0], id='full-wall')"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_paths_with_max_score, assert_paths_with_max_score\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nboard = ['E23', '2X2', '12S']\nexpected = [7, 1]",
+    "playground_run": "result = run_paths_with_max_score(Solution, board)\nresult",
+    "playground_assert": "assert_paths_with_max_score(result, expected)"
+}
