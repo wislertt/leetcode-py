@@ -35,7 +35,6 @@ PROBLEMS = Path("src/leetcode_py/cli/resources/leetcode/json/problems")
 FOLDERS = Path("leetcode")
 PAGES = Path("docs/site/problems")
 CATALOG = Path("docs/site/catalog")
-# hand-written files in which scripts/gen_catalog.py updates only the count
 COUNT_FILES = ("README.md", "docs/site/index.mdx", "docs/site/getting-started/why-leetcode-py.mdx")
 COUNT = re.compile(r"(?<=problem-count:start).*?(?=problem-count:end)", re.DOTALL)
 STUB = "# TODO: Implement"
@@ -59,7 +58,6 @@ class Attempt:
     end: float | None = None
     result: str = "RUNNING"
     name: str = ""
-    # names this number already had before the batch first worked on it
     existed: list[str] = field(default_factory=list)
 
     @property
