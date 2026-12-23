@@ -1,0 +1,107 @@
+{
+    "problem_name": "break_a_palindrome",
+    "solution_class_name": "Solution",
+    "problem_number": "1328",
+    "problem_title": "Break a Palindrome",
+    "difficulty": "Medium",
+    "topics": "String, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a palindromic string of lowercase English letters `palindrome`, replace **exactly one** character with any lowercase English letter so that the resulting string is **not** a palindrome and that it is the **lexicographically smallest** one possible.\n\nReturn *the resulting string. If there is no way to replace a character to make it not a palindrome, return an **empty string**.*\n\nA string `a` is lexicographically smaller than a string `b` (of the same length) if in the first position where `a` and `b` differ, `a` has a character strictly smaller than the corresponding character in `b`. For example, `\"abcc\"` is lexicographically smaller than `\"abcd\"` because the first position they differ is at the fourth character, and `'c'` is smaller than `'d'`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: palindrome = \"abccba\"\nOutput: \"aaccba\"\nExplanation: There are many ways to make \"abccba\" not a palindrome, such as \"zbccba\", \"aaccba\", and \"abacba\".\nOf all the ways, \"aaccba\" is the lexicographically smallest.\n```"
+            },
+            {
+                "content": "```\nInput: palindrome = \"a\"\nOutput: \"\"\nExplanation: There is no way to replace a single character to make \"a\" not a palindrome, so return an empty string.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= palindrome.length <= 1000`\n- `palindrome` consists of only lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "break_palindrome",
+    "helpers_run_signature": "(solution_class: type, palindrome: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.break_palindrome(palindrome)",
+    "helpers_assert_name": "break_palindrome",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_break_palindrome, run_break_palindrome\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "BreakAPalindrome",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "break_palindrome",
+                "signature": "(self, palindrome: str) -> str",
+                "body": "        # TODO: Implement break_palindrome\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_break_palindrome",
+                "signature": "(self, palindrome: str, expected: str)",
+                "parametrize": "palindrome, expected",
+                "body": "        result = run_break_palindrome(Solution, palindrome)\n        assert_break_palindrome(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "('abccba', 'aaccba')",
+                        "('a', '')",
+                        "('z', '')",
+                        "('aa', 'ab')",
+                        "('bb', 'ab')",
+                        "('aaa', 'aab')",
+                        "('aba', 'abb')",
+                        "('bab', 'aab')",
+                        "('zzz', 'azz')",
+                        "('aabaa', 'aabab')",
+                        "('aacaa', 'aacab')",
+                        "('acca', 'aaca')",
+                        "('abba', 'aaba')",
+                        "('racecar', 'aacecar')",
+                        "('zzzzzz', 'azzzzz')",
+                        "('aaaaaaaa', 'aaaaaaab')"
+                    ]
+                }
+            },
+            {
+                "name": "test_break_palindrome_near_limits",
+                "test_decorator": "",
+                "signature": "(self, palindrome: str, expected: str)",
+                "parametrize": "palindrome, expected",
+                "body": "        result = run_break_palindrome(Solution, palindrome)\n        assert_break_palindrome(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 1000, 'a' * 999 + 'b', id='all-a-max')",
+                        "pytest.param('z' * 1000, 'a' + 'z' * 999, id='all-z-max')",
+                        "pytest.param('a' * 499 + 'bb' + 'a' * 499, 'a' * 499 + 'ab' + 'a' * 499, id='middle-pair')",
+                        "pytest.param('a' * 499 + 'z' + 'a' * 499, 'a' * 499 + 'z' + 'a' * 498 + 'b', id='odd-middle-only')",
+                        "pytest.param('a' * 498 + 'cc' + 'a' * 498, 'a' * 498 + 'ac' + 'a' * 498, id='inner-pair')"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_break_palindrome, assert_break_palindrome\nfrom solution import Solution",
+    "playground_setup": "# Example test case\npalindrome = 'abccba'\nexpected = 'aaccba'",
+    "playground_run": "result = run_break_palindrome(Solution, palindrome)\nresult",
+    "playground_assert": "assert_break_palindrome(result, expected)"
+}

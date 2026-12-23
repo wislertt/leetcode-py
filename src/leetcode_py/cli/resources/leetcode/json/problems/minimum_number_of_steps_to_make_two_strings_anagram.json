@@ -1,0 +1,107 @@
+{
+    "problem_name": "minimum_number_of_steps_to_make_two_strings_anagram",
+    "solution_class_name": "Solution",
+    "problem_number": "1347",
+    "problem_title": "Minimum Number of Steps to Make Two Strings Anagram",
+    "difficulty": "Medium",
+    "topics": "Hash Table, String, Counting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given two strings of the same length `s` and `t`. In one step you can choose **any character** of `t` and replace it with **another character**.\n\nReturn *the minimum number of steps* to make `t` an anagram of `s`.\n\nAn **Anagram** of a string is a string that contains the same characters with a different (or the same) ordering.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"bab\", t = \"aba\"\nOutput: 1\nExplanation: Replace the first 'a' in t with b, t = \"bba\" which is anagram of s.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"leetcode\", t = \"practice\"\nOutput: 5\nExplanation: Replace 'p', 'r', 'a', 'i' and 'c' from t with proper characters to make t anagram of s.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"anagram\", t = \"mangaar\"\nOutput: 0\nExplanation: \"anagram\" and \"mangaar\" are anagrams.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= s.length <= 5 * 10<sup>4</sup></code>\n- `s.length == t.length`\n- `s` and `t` consist of lowercase English letters only.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_steps",
+    "helpers_run_signature": "(solution_class: type, s: str, t: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_steps(s, t)",
+    "helpers_assert_name": "min_steps",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_steps, run_min_steps\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumNumberOfStepsToMakeTwoStringsAnagram",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_steps",
+                "signature": "(self, s: str, t: str) -> int",
+                "body": "        # TODO: Implement min_steps\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_steps",
+                "signature": "(self, s: str, t: str, expected: int)",
+                "parametrize": "s, t, expected",
+                "test_cases": {
+                    "list": [
+                        "('bab', 'aba', 1)",
+                        "('leetcode', 'practice', 5)",
+                        "('anagram', 'mangaar', 0)",
+                        "('a', 'a', 0)",
+                        "('a', 'b', 1)",
+                        "('ab', 'ba', 0)",
+                        "('aaaa', 'bbbb', 4)",
+                        "('aabb', 'abbb', 1)",
+                        "('abc', 'def', 3)",
+                        "('aaab', 'abbb', 2)",
+                        "('abcdefg', 'gfedcba', 0)",
+                        "('xxyyzz', 'xyzzzz', 2)",
+                        "('friend', 'family', 4)",
+                        "('abcdefghijklmnopqrstuvwxyz', 'zyxwvutsrqponmlkjihgfedcbb', 1)"
+                    ]
+                },
+                "body": "        result = run_min_steps(Solution, s, t)\n        assert_min_steps(result, expected)"
+            },
+            {
+                "name": "test_min_steps_near_limits",
+                "test_decorator": "",
+                "signature": "(self, s: str, t: str, expected: int)",
+                "parametrize": "s, t, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 50000, 'b' * 50000, 50000, id='all-different')",
+                        "pytest.param('z' * 50000, 'z' * 50000, 0, id='all-same')",
+                        "pytest.param('ab' * 25000, 'ba' * 25000, 0, id='permutation')",
+                        "pytest.param('a' * 25000 + 'b' * 25000, 'a' * 50000, 25000, id='half')"
+                    ]
+                },
+                "body": "        result = run_min_steps(Solution, s, t)\n        assert_min_steps(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_steps, assert_min_steps\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'bab'\nt = 'aba'\nexpected = 1",
+    "playground_run": "result = run_min_steps(Solution, s, t)\nresult",
+    "playground_assert": "assert_min_steps(result, expected)"
+}

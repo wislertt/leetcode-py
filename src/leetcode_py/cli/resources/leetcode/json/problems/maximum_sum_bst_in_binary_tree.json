@@ -1,0 +1,112 @@
+{
+    "problem_name": "maximum_sum_bst_in_binary_tree",
+    "solution_class_name": "Solution",
+    "problem_number": "1373",
+    "problem_title": "Maximum Sum BST in Binary Tree",
+    "difficulty": "Hard",
+    "topics": "Dynamic Programming, Tree, Depth-First Search, Binary Search Tree, Binary Tree, DP on Trees",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a **binary tree** `root`, return *the maximum sum of all keys of **any** sub-tree which is also a Binary Search Tree (BST)*.\n\nAssume a BST is defined as follows:\n\n- The left subtree of a node contains only nodes with keys **less than** the node's key.\n- The right subtree of a node contains only nodes with keys **greater than** the node's key.\n- Both the left and right subtrees must also be binary search trees.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/01/30/sample_1_1709.png)\n\n```\nInput: root = [1,4,3,2,4,2,5,null,null,null,null,null,null,4,6]\nOutput: 20\nExplanation: Maximum sum in a valid Binary search tree is obtained in root node with key equal to 3.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/01/30/sample_2_1709.png)\n\n```\nInput: root = [4,3,null,1,2]\nOutput: 2\nExplanation: Maximum sum in a valid Binary search tree is obtained in a single root node with key equal to 2.\n```"
+            },
+            {
+                "content": "```\nInput: root = [-4,-2,-5]\nOutput: 0\nExplanation: All values are negatives. Return an empty BST.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The number of nodes in the tree is in the range `[1, 4 * 10^4]`.\n- `-4 * 10^4 <= Node.val <= 4 * 10^4`",
+    "readme_additional": "",
+    "helpers_imports": "from leetcode_py import TreeNode",
+    "helpers_content": "",
+    "helpers_run_name": "max_sum_bst",
+    "helpers_run_signature": "(solution_class: type, root_list: list[int | None])",
+    "helpers_run_body": "    root = TreeNode[int].from_list(root_list)\n    implementation = solution_class()\n    return implementation.max_sum_bst(root)",
+    "helpers_assert_name": "max_sum_bst",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "from leetcode_py import TreeNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_sum_bst, run_max_sum_bst\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumSumBSTInBinaryTree",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_sum_bst",
+                "signature": "(self, root: TreeNode[int] | None) -> int",
+                "body": "        # TODO: Implement max_sum_bst\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_sum_bst",
+                "signature": "(self, root_list: list[int | None], expected: int)",
+                "parametrize": "root_list, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 4, 3, 2, 4, 2, 5, None, None, None, None, None, None, 4, 6], 20)",
+                        "([4, 3, None, 1, 2], 2)",
+                        "([-4, -2, -5], 0)",
+                        "([5], 5)",
+                        "([-7], 0)",
+                        "([0], 0)",
+                        "([2, 1, 3], 6)",
+                        "([2, 2, 2], 2)",
+                        "([5, 4, 8, 3, None, 6, 3], 7)",
+                        "([10, 5, 15, 1, 8, None, 7], 14)",
+                        "([-5, -8, 20, None, None, 10, 30], 60)",
+                        "([3, 2, None, 1], 6)",
+                        "([1, None, 2, None, 3, None, 4], 10)",
+                        "([8, 3, 10, 1, 6, None, 14, None, None, 4, 7, 13], 66)",
+                        "([-8, -10, 37, -13, 17, 3], 40)",
+                        "([-2, 25, 39, -13, None, 37, None, None, -3, 3, None, None, None, 9, 10], 10)",
+                        "([-1, -15, 28, None, 32, 26, None, -4, None, 21, None, -2, None, -5, 24, None, None, 10, 19], 24)",
+                        "([20, -2, -6, 16, 24, None, 22, 12, None, 18, None, 26, 29, -8, -15, 1, -1, None, None, None, 30, None, -16, None, None, -7, None, None, None, 30, 37, None, None, None, None, None, None, None, 37], 37)",
+                        "([11, -7, 19, 36, 32, 31, -9, -9, -9, 4, 37, 6, 15, 32, 19, -15, None, -13, None, 3, None, None, None, -6, 4, None, None, None, None, None, 26, None, 0, None, None, -1, None, None, None, None, 16, None, 23, None, None, None, None, 10, None, None, 26, None, None, None, 33, 29, None, 40], 75)"
+                    ]
+                },
+                "body": "        result = run_max_sum_bst(Solution, root_list)\n        assert_max_sum_bst(result, expected)"
+            },
+            {
+                "name": "test_max_sum_bst_near_limits",
+                "signature": "(self, root_list: list[int | None], expected: int)",
+                "parametrize": "root_list, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([v for i in range(1, 40001) for v in (i, None)][:-1], 800020000, id='right-chain')",
+                        "pytest.param([40000] + [v for i in range(39999, 0, -1) for v in (i, None)], 800020000, id='left-chain')",
+                        "pytest.param([40000] * 40000, 40000, id='all-max')",
+                        "pytest.param([-40000] * 40000, 0, id='all-min')"
+                    ]
+                },
+                "body": "        result = run_max_sum_bst(Solution, root_list)\n        assert_max_sum_bst(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_sum_bst, assert_max_sum_bst\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nroot_list: list[int | None] = [4, 3, None, 1, 2]\nexpected = 2",
+    "playground_run": "result = run_max_sum_bst(Solution, root_list)\nresult",
+    "playground_assert": "assert_max_sum_bst(result, expected)"
+}

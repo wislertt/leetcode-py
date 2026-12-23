@@ -1,0 +1,104 @@
+{
+    "problem_name": "tweet_counts_per_frequency",
+    "solution_class_name": "TweetCounts",
+    "problem_number": "1348",
+    "problem_title": "Tweet Counts Per Frequency",
+    "difficulty": "Medium",
+    "topics": "Hash Table, String, Binary Search, Design, Sorting, Ordered Set",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A social media company is trying to monitor activity on their site by analyzing the number of tweets that occur in select periods of time. These periods can be partitioned into smaller **time chunks** based on a certain frequency (every **minute**, **hour**, or **day**).\n\nFor example, the period `[10, 10000]` (in **seconds**) would be partitioned into the following **time chunks** with these frequencies:\n\n- Every **minute** (60-second chunks): `[10,69]`, `[70,129]`, `[130,189]`, `...`, `[9970,10000]`\n- Every **hour** (3600-second chunks): `[10,3609]`, `[3610,7209]`, `[7210,10000]`\n- Every **day** (86400-second chunks): `[10,10000]`\n\nNotice that the last chunk may be shorter than the specified frequency's chunk size and will always end with the end time of the period (`10000` in the above example).\n\nDesign and implement an API to help the company with their analysis.\n\nImplement the `TweetCounts` class:\n\n- `TweetCounts()` Initializes the `TweetCounts` object.\n- `recordTweet(tweetName, time)` Stores the `tweetName` at the recorded `time` (in **seconds**).\n- `getTweetCountsPerFrequency(freq, tweetName, startTime, endTime)` Returns a list of integers representing the number of tweets with `tweetName` in each **time chunk** for the given period of time `[startTime, endTime]` (in **seconds**) and frequency `freq`.\n    - `freq` is one of `\"minute\"`, `\"hour\"`, or `\"day\"` representing a frequency of every **minute**, **hour**, or **day** respectively.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput\n[\"TweetCounts\",\"recordTweet\",\"recordTweet\",\"recordTweet\",\"getTweetCountsPerFrequency\",\"getTweetCountsPerFrequency\",\"recordTweet\",\"getTweetCountsPerFrequency\"]\n[[],[\"tweet3\",0],[\"tweet3\",60],[\"tweet3\",10],[\"minute\",\"tweet3\",0,59],[\"minute\",\"tweet3\",0,60],[\"tweet3\",120],[\"hour\",\"tweet3\",0,210]]\nOutput\n[null,null,null,null,[2],[2,1],null,[4]]\n\nExplanation\nTweetCounts tweetCounts = new TweetCounts();\ntweetCounts.recordTweet(\"tweet3\", 0);                              // New tweet \"tweet3\" at time 0\ntweetCounts.recordTweet(\"tweet3\", 60);                             // New tweet \"tweet3\" at time 60\ntweetCounts.recordTweet(\"tweet3\", 10);                             // New tweet \"tweet3\" at time 10\ntweetCounts.getTweetCountsPerFrequency(\"minute\", \"tweet3\", 0, 59); // return [2]; chunk [0,59] had 2 tweets\ntweetCounts.getTweetCountsPerFrequency(\"minute\", \"tweet3\", 0, 60); // return [2,1]; chunk [0,59] had 2 tweets, chunk [60,60] had 1 tweet\ntweetCounts.recordTweet(\"tweet3\", 120);                            // New tweet \"tweet3\" at time 120\ntweetCounts.getTweetCountsPerFrequency(\"hour\", \"tweet3\", 0, 210);  // return [4]; chunk [0,210] had 4 tweets\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `0 <= time, startTime, endTime <= 10^9`\n- `0 <= endTime - startTime <= 10^4`\n- There will be at most `10^4` calls **in total** to `recordTweet` and `getTweetCountsPerFrequency`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "tweet_counts",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[str | int]])",
+    "helpers_run_body": "    tweet_counts = None\n    results: list[list[int] | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'TweetCounts':\n            tweet_counts = solution_class()\n            results.append(None)\n        elif op == 'recordTweet' and tweet_counts is not None:\n            name, time = args\n            assert isinstance(name, str) and isinstance(time, int)\n            tweet_counts.record_tweet(name, time)\n            results.append(None)\n        elif op == 'getTweetCountsPerFrequency' and tweet_counts is not None:\n            freq, name, start, end = args\n            assert isinstance(freq, str) and isinstance(name, str)\n            assert isinstance(start, int) and isinstance(end, int)\n            results.append(tweet_counts.get_tweet_counts_per_frequency(freq, name, start, end))\n    return results, tweet_counts",
+    "helpers_assert_name": "tweet_counts",
+    "helpers_assert_signature": "(result: list[list[int] | None], expected: list[list[int] | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_tweet_counts, run_tweet_counts\nfrom .solution import TweetCounts",
+    "test_content": "",
+    "test_class_name": "TweetCounts",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self) -> None",
+                "body": "        # TODO: Initialize\n        pass"
+            },
+            {
+                "name": "record_tweet",
+                "signature": "(self, tweet_name: str, time: int) -> None",
+                "body": "        # TODO: Implement record_tweet\n        pass"
+            },
+            {
+                "name": "get_tweet_counts_per_frequency",
+                "signature": "(self, freq: str, tweet_name: str, start_time: int, end_time: int) -> list[int]",
+                "body": "        # TODO: Implement get_tweet_counts_per_frequency\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_tweet_counts",
+                "parametrize": "operations, inputs, expected",
+                "signature": "(self, operations: list[str], inputs: list[list[str | int]], expected: list[list[int] | None])",
+                "body": "        result, _ = run_tweet_counts(TweetCounts, operations, inputs)\n        assert_tweet_counts(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "(['TweetCounts', 'recordTweet', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency', 'getTweetCountsPerFrequency', 'recordTweet', 'getTweetCountsPerFrequency'], [[], ['tweet3', 0], ['tweet3', 60], ['tweet3', 10], ['minute', 'tweet3', 0, 59], ['minute', 'tweet3', 0, 60], ['tweet3', 120], ['hour', 'tweet3', 0, 210]], [None, None, None, None, [2], [2, 1], None, [4]])",
+                        "(['TweetCounts', 'getTweetCountsPerFrequency'], [[], ['minute', 'a', 0, 0]], [None, [0]])",
+                        "(['TweetCounts', 'recordTweet', 'getTweetCountsPerFrequency'], [[], ['a', 0], ['minute', 'a', 0, 0]], [None, None, [1]])",
+                        "(['TweetCounts', 'recordTweet', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency'], [[], ['a', 5], ['a', 5], ['a', 5], ['day', 'a', 5, 5]], [None, None, None, None, [3]])",
+                        "(['TweetCounts', 'recordTweet', 'recordTweet', 'recordTweet', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency'], [[], ['a', 9], ['a', 10], ['a', 69], ['a', 70], ['a', 71], ['minute', 'a', 10, 70]], [None, None, None, None, None, None, [2, 1]])",
+                        "(['TweetCounts', 'recordTweet', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency', 'getTweetCountsPerFrequency', 'getTweetCountsPerFrequency'], [[], ['a', 1], ['b', 1], ['b', 2], ['hour', 'a', 0, 100], ['hour', 'b', 0, 100], ['hour', 'c', 0, 100]], [None, None, None, None, [1], [2], [0]])",
+                        "(['TweetCounts', 'recordTweet', 'recordTweet', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency'], [[], ['a', 3599], ['a', 3600], ['a', 7199], ['a', 7200], ['hour', 'a', 0, 7200]], [None, None, None, None, None, [1, 2, 1]])",
+                        "(['TweetCounts', 'recordTweet', 'recordTweet', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency', 'getTweetCountsPerFrequency'], [[], ['a', 10], ['a', 3609], ['a', 3610], ['a', 10000], ['hour', 'a', 10, 10000], ['day', 'a', 10, 10000]], [None, None, None, None, None, [2, 1, 1], [4]])",
+                        "(['TweetCounts', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency', 'getTweetCountsPerFrequency'], [[], ['a', 1000000000], ['a', 999990000], ['day', 'a', 999990000, 1000000000], ['hour', 'a', 999990000, 1000000000]], [None, None, None, [2], [1, 0, 1]])",
+                        "(['TweetCounts', 'getTweetCountsPerFrequency', 'recordTweet', 'getTweetCountsPerFrequency', 'recordTweet', 'getTweetCountsPerFrequency'], [[], ['minute', 'a', 0, 180], ['a', 100], ['minute', 'a', 0, 180], ['a', 50], ['minute', 'a', 0, 180]], [None, [0, 0, 0, 0], None, [0, 1, 0, 0], None, [1, 1, 0, 0]])",
+                        "(['TweetCounts', 'recordTweet', 'recordTweet', 'recordTweet', 'recordTweet', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency'], [[], ['b', 236], ['a', 310], ['a', 297], ['b', 90], ['b', 36], ['a', 398], ['minute', 'a', 0, 400]], [None, None, None, None, None, None, None, [0, 0, 0, 0, 1, 1, 1]])",
+                        "(['TweetCounts', 'recordTweet', 'getTweetCountsPerFrequency', 'getTweetCountsPerFrequency', 'recordTweet', 'recordTweet', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency', 'recordTweet', 'getTweetCountsPerFrequency'], [[], ['a', 37], ['minute', 'a', 78, 115], ['minute', 'b', 174, 174], ['a', 142], ['b', 9], ['a', 318], ['b', 102], ['minute', 'a', 0, 104], ['b', 349], ['minute', 'a', 0, 400]], [None, None, [0], [0], None, None, None, None, [1, 0], None, [1, 0, 1, 0, 0, 1, 0]])",
+                        "(['TweetCounts', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency', 'recordTweet', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency'], [[], ['b', 96], ['b', 25], ['minute', 'b', 119, 279], ['b', 382], ['b', 223], ['minute', 'a', 82, 111], ['b', 87], ['a', 334], ['minute', 'a', 141, 169], ['b', 145], ['b', 168], ['b', 398], ['minute', 'a', 0, 400]], [None, None, None, [0, 0, 0], None, None, [0], None, None, [0], None, None, None, [0, 0, 0, 0, 0, 1, 0]])",
+                        "(['TweetCounts', 'recordTweet', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency', 'recordTweet', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency', 'getTweetCountsPerFrequency', 'getTweetCountsPerFrequency', 'recordTweet', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency'], [[], ['a', 163], ['b', 148], ['a', 103], ['minute', 'a', 114, 228], ['a', 261], ['a', 304], ['minute', 'a', 28, 255], ['a', 55], ['b', 166], ['a', 79], ['minute', 'b', 0, 79], ['minute', 'b', 157, 340], ['minute', 'b', 175, 377], ['a', 177], ['b', 29], ['b', 27], ['minute', 'a', 0, 400]], [None, None, None, None, [1, 0], None, None, [0, 1, 1, 0], None, None, None, [0, 0], [1, 0, 0, 0], [0, 0, 0, 0], None, None, None, [1, 2, 2, 0, 1, 1, 0]])",
+                        "(['TweetCounts', 'getTweetCountsPerFrequency', 'recordTweet', 'getTweetCountsPerFrequency', 'recordTweet', 'getTweetCountsPerFrequency', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency', 'getTweetCountsPerFrequency', 'recordTweet', 'getTweetCountsPerFrequency', 'recordTweet', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency', 'recordTweet', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency', 'recordTweet', 'getTweetCountsPerFrequency'], [[], ['minute', 'b', 89, 321], ['b', 346], ['minute', 'b', 194, 431], ['b', 55], ['minute', 'a', 45, 290], ['b', 185], ['b', 219], ['minute', 'b', 192, 405], ['minute', 'b', 165, 307], ['a', 12], ['minute', 'a', 52, 141], ['b', 105], ['a', 72], ['b', 363], ['minute', 'b', 26, 270], ['a', 307], ['a', 193], ['b', 21], ['minute', 'b', 10, 68], ['a', 311], ['minute', 'a', 0, 400]], [None, [0, 0, 0, 0], None, [0, 0, 1, 0], None, [0, 0, 0, 0, 0], None, None, [1, 0, 1, 0], [2, 0, 0], None, [0, 0], None, None, None, [1, 1, 1, 1, 0], None, None, None, [2], None, [1, 1, 0, 1, 0, 2, 0]])"
+                    ]
+                }
+            },
+            {
+                "name": "test_tweet_counts_near_limits",
+                "test_decorator": "",
+                "parametrize": "operations, inputs, expected",
+                "signature": "(self, operations: list[str], inputs: list[list[str | int]], expected: list[list[int] | None])",
+                "body": "        result, _ = run_tweet_counts(TweetCounts, operations, inputs)\n        assert_tweet_counts(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "(['TweetCounts'] + ['recordTweet'] * 9999 + ['getTweetCountsPerFrequency'], [[]] + [['a', i] for i in range(9999)] + [['minute', 'a', 0, 10000]], [None] * 10000 + [[60] * 166 + [39]])",
+                        "(['TweetCounts'] + ['recordTweet'] * 5000 + ['getTweetCountsPerFrequency'] * 5000, [[]] + [['a', 10**9 - i] for i in range(5000)] + [['day', 'a', 10**9 - 10000, 10**9]] * 5000, [None] * 5001 + [[5000]] * 5000)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_tweet_counts, assert_tweet_counts\nfrom solution import TweetCounts",
+    "playground_setup": "# Example test case\noperations = ['TweetCounts', 'recordTweet', 'recordTweet', 'recordTweet', 'getTweetCountsPerFrequency', 'getTweetCountsPerFrequency', 'recordTweet', 'getTweetCountsPerFrequency']\ninputs = [[], ['tweet3', 0], ['tweet3', 60], ['tweet3', 10], ['minute', 'tweet3', 0, 59], ['minute', 'tweet3', 0, 60], ['tweet3', 120], ['hour', 'tweet3', 0, 210]]\nexpected = [None, None, None, None, [2], [2, 1], None, [4]]",
+    "playground_run": "result, tweet_counts = run_tweet_counts(TweetCounts, operations, inputs)\nprint(result)\ntweet_counts",
+    "playground_assert": "assert_tweet_counts(result, expected)"
+}

@@ -1,0 +1,106 @@
+{
+    "problem_name": "sort_the_matrix_diagonally",
+    "solution_class_name": "Solution",
+    "problem_number": "1329",
+    "problem_title": "Sort the Matrix Diagonally",
+    "difficulty": "Medium",
+    "topics": "Array, Sorting, Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A **matrix diagonal** is a diagonal line of cells starting from some cell in either the topmost row or leftmost column and going in the bottom-right direction until reaching the matrix's end. For example, the **matrix diagonal** starting from `mat[2][0]`, where `mat` is a `6 x 3` matrix, includes cells `mat[2][0]`, `mat[3][1]`, and `mat[4][2]`.\n\nGiven an `m x n` matrix `mat` of integers, sort each **matrix diagonal** in ascending order and return *the resulting matrix*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/01/21/1482_example_1_2.png)\n\n```\nInput: mat = [[3,3,1,1],[2,2,1,2],[1,1,1,2]]\nOutput: [[1,1,1,1],[1,2,2,2],[1,2,3,3]]\n```"
+            },
+            {
+                "content": "```\nInput: mat = [[11,25,66,1,69,7],[23,55,17,45,15,52],[75,31,36,44,58,8],[22,27,33,25,68,4],[84,28,14,11,5,50]]\nOutput: [[5,17,4,1,52,7],[11,11,25,45,8,69],[14,23,25,44,58,15],[22,27,31,36,50,66],[84,28,75,33,55,68]]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `m == mat.length`\n- `n == mat[i].length`\n- `1 <= m, n <= 100`\n- `1 <= mat[i][j] <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "diagonal_sort",
+    "helpers_run_signature": "(solution_class: type, mat: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.diagonal_sort(mat)",
+    "helpers_assert_name": "diagonal_sort",
+    "helpers_assert_signature": "(result: list[list[int]], expected: list[list[int]]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_diagonal_sort, run_diagonal_sort\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SortTheMatrixDiagonally",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "diagonal_sort",
+                "signature": "(self, mat: list[list[int]]) -> list[list[int]]",
+                "body": "        # TODO: Implement diagonal_sort\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_diagonal_sort",
+                "signature": "(self, mat: list[list[int]], expected: list[list[int]])",
+                "parametrize": "mat, expected",
+                "body": "        result = run_diagonal_sort(Solution, mat)\n        assert_diagonal_sort(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([[3, 3, 1, 1], [2, 2, 1, 2], [1, 1, 1, 2]], [[1, 1, 1, 1], [1, 2, 2, 2], [1, 2, 3, 3]])",
+                        "([[11, 25, 66, 1, 69, 7], [23, 55, 17, 45, 15, 52], [75, 31, 36, 44, 58, 8], [22, 27, 33, 25, 68, 4], [84, 28, 14, 11, 5, 50]], [[5, 17, 4, 1, 52, 7], [11, 11, 25, 45, 8, 69], [14, 23, 25, 44, 58, 15], [22, 27, 31, 36, 50, 66], [84, 28, 75, 33, 55, 68]])",
+                        "([[1]], [[1]])",
+                        "([[100]], [[100]])",
+                        "([[5, 4, 3, 2, 1]], [[5, 4, 3, 2, 1]])",
+                        "([[5], [4], [3], [2], [1]], [[5], [4], [3], [2], [1]])",
+                        "([[2, 1], [1, 1]], [[1, 1], [1, 2]])",
+                        "([[9, 1], [1, 2]], [[2, 1], [1, 9]])",
+                        "([[1, 2, 3], [4, 5, 6], [7, 8, 9]], [[1, 2, 3], [4, 5, 6], [7, 8, 9]])",
+                        "([[9, 8, 7], [6, 5, 4], [3, 2, 1]], [[1, 4, 7], [2, 5, 8], [3, 6, 9]])",
+                        "([[7, 7, 7], [7, 7, 7]], [[7, 7, 7], [7, 7, 7]])",
+                        "([[100, 1, 100], [1, 100, 1], [100, 1, 1]], [[1, 1, 100], [1, 100, 1], [100, 1, 100]])",
+                        "([[52, 63, 20, 78, 53], [100, 67, 95, 11, 54]], [[52, 63, 11, 54, 53], [100, 67, 95, 20, 78]])",
+                        "([[41, 1], [53, 90], [3, 38], [85, 85], [8, 100]], [[41, 1], [38, 90], [3, 53], [85, 85], [8, 100]])",
+                        "([[53, 38, 97, 92], [8, 93, 27, 50], [100, 56, 26, 81], [28, 47, 63, 17]], [[17, 27, 50, 92], [8, 26, 38, 97], [47, 56, 53, 81], [28, 100, 63, 93]])",
+                        "([[4, 5, 22], [84, 62, 63], [43, 100, 25], [100, 18, 14], [70, 70, 34], [20, 52, 96]], [[4, 5, 22], [14, 25, 63], [18, 84, 62], [70, 34, 100], [52, 96, 43], [20, 70, 100]])"
+                    ]
+                }
+            },
+            {
+                "name": "test_diagonal_sort_near_limits",
+                "signature": "(self, mat: list[list[int]], expected: list[list[int]])",
+                "parametrize": "mat, expected",
+                "body": "        result = run_diagonal_sort(Solution, mat)\n        assert_diagonal_sort(result, expected)",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([[100] * 100 for _ in range(100)], [[100] * 100 for _ in range(100)])",
+                        "([list(range(100, 0, -1))], [list(range(100, 0, -1))])",
+                        "([[v] for v in range(100, 0, -1)], [[v] for v in range(100, 0, -1)])",
+                        "([[100 - i] * 100 for i in range(100)], [[100 - (max(0, i - j) + min(99, 99 + i - j) - i) for j in range(100)] for i in range(100)])"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_diagonal_sort, assert_diagonal_sort\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nmat = [[3, 3, 1, 1], [2, 2, 1, 2], [1, 1, 1, 2]]\nexpected = [[1, 1, 1, 1], [1, 2, 2, 2], [1, 2, 3, 3]]",
+    "playground_run": "result = run_diagonal_sort(Solution, mat)\nresult",
+    "playground_assert": "assert_diagonal_sort(result, expected)"
+}

@@ -1,0 +1,105 @@
+{
+    "problem_name": "product_of_the_last_k_numbers",
+    "solution_class_name": "ProductOfNumbers",
+    "problem_number": "1352",
+    "problem_title": "Product of the Last K Numbers",
+    "difficulty": "Medium",
+    "topics": "Array, Math, Design, Data Stream, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Design an algorithm that accepts a stream of integers and retrieves the product of the last `k` integers of the stream.\n\nImplement the `ProductOfNumbers` class:\n\n- `ProductOfNumbers()` Initializes the object with an empty stream.\n- `void add(int num)` Appends the integer `num` to the stream.\n- `int getProduct(int k)` Returns the product of the last `k` numbers in the current list. You can assume that always the current list has at least `k` numbers.\n\nThe test cases are generated so that, at any time, the product of any contiguous sequence of numbers will fit into a single 32-bit integer without overflowing.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput\n[\"ProductOfNumbers\",\"add\",\"add\",\"add\",\"add\",\"add\",\"getProduct\",\"getProduct\",\"getProduct\",\"add\",\"getProduct\"]\n[[],[3],[0],[2],[5],[4],[2],[3],[4],[8],[2]]\nOutput\n[null,null,null,null,null,null,20,40,0,null,32]\n\nExplanation\nProductOfNumbers productOfNumbers = new ProductOfNumbers();\nproductOfNumbers.add(3);        // [3]\nproductOfNumbers.add(0);        // [3,0]\nproductOfNumbers.add(2);        // [3,0,2]\nproductOfNumbers.add(5);        // [3,0,2,5]\nproductOfNumbers.add(4);        // [3,0,2,5,4]\nproductOfNumbers.getProduct(2); // return 20. The product of the last 2 numbers is 5 * 4 = 20\nproductOfNumbers.getProduct(3); // return 40. The product of the last 3 numbers is 2 * 5 * 4 = 40\nproductOfNumbers.getProduct(4); // return 0. The product of the last 4 numbers is 0 * 2 * 5 * 4 = 0\nproductOfNumbers.add(8);        // [3,0,2,5,4,8]\nproductOfNumbers.getProduct(2); // return 32. The product of the last 2 numbers is 4 * 8 = 32\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `0 <= num <= 100`\n- `1 <= k <= 4 * 10^4`\n- At most `4 * 10^4` calls will be made to `add` and `getProduct`.\n- The product of the stream at any point in time will fit in a **32-bit** integer.",
+    "readme_additional": "**Follow-up:** Can you implement **both** `GetProduct` and `Add` to work in `O(1)` time complexity instead of `O(k)` time complexity?",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "product_of_the_last_k_numbers",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[int]])",
+    "helpers_run_body": "    stream = None\n    results: list[int | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'ProductOfNumbers':\n            stream = solution_class()\n            results.append(None)\n        elif op == 'add' and stream is not None:\n            stream.add(args[0])\n            results.append(None)\n        elif op == 'getProduct' and stream is not None:\n            results.append(stream.get_product(args[0]))\n    return results, stream",
+    "helpers_assert_name": "product_of_the_last_k_numbers",
+    "helpers_assert_signature": "(result: list[int | None], expected: list[int | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_product_of_the_last_k_numbers, run_product_of_the_last_k_numbers\nfrom .solution import ProductOfNumbers",
+    "test_content": "",
+    "test_class_name": "ProductOfNumbers",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self) -> None",
+                "body": "        # TODO: Initialize\n        pass"
+            },
+            {
+                "name": "add",
+                "signature": "(self, num: int) -> None",
+                "body": "        # TODO: Implement add\n        pass"
+            },
+            {
+                "name": "get_product",
+                "signature": "(self, k: int) -> int",
+                "body": "        # TODO: Implement get_product\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_product_of_the_last_k_numbers",
+                "signature": "(self, operations: list[str], inputs: list[list[int]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "body": "        result, _ = run_product_of_the_last_k_numbers(ProductOfNumbers, operations, inputs)\n        assert_product_of_the_last_k_numbers(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "(['ProductOfNumbers', 'add', 'add', 'add', 'add', 'add', 'getProduct', 'getProduct', 'getProduct', 'add', 'getProduct'], [[], [3], [0], [2], [5], [4], [2], [3], [4], [8], [2]], [None, None, None, None, None, None, 20, 40, 0, None, 32])",
+                        "(['ProductOfNumbers'], [[]], [None])",
+                        "(['ProductOfNumbers', 'add', 'getProduct'], [[], [7], [1]], [None, None, 7])",
+                        "(['ProductOfNumbers', 'add', 'getProduct'], [[], [0], [1]], [None, None, 0])",
+                        "(['ProductOfNumbers', 'add', 'getProduct'], [[], [100], [1]], [None, None, 100])",
+                        "(['ProductOfNumbers', 'add', 'add', 'add', 'getProduct', 'getProduct', 'getProduct'], [[], [1], [1], [1], [1], [2], [3]], [None, None, None, None, 1, 1, 1])",
+                        "(['ProductOfNumbers', 'add', 'add', 'add', 'getProduct', 'getProduct', 'getProduct'], [[], [2], [3], [4], [1], [2], [3]], [None, None, None, None, 4, 12, 24])",
+                        "(['ProductOfNumbers', 'add', 'add', 'add', 'getProduct', 'getProduct', 'add', 'getProduct', 'getProduct'], [[], [0], [0], [0], [1], [3], [5], [1], [2]], [None, None, None, None, 0, 0, None, 5, 0])",
+                        "(['ProductOfNumbers', 'add', 'add', 'add', 'getProduct', 'getProduct', 'add', 'add', 'getProduct', 'getProduct', 'getProduct'], [[], [5], [6], [0], [1], [3], [2], [3], [2], [3], [5]], [None, None, None, None, 0, 0, None, None, 6, 0, 0])",
+                        "(['ProductOfNumbers', 'add', 'add', 'getProduct', 'getProduct', 'add', 'getProduct', 'getProduct'], [[], [0], [9], [1], [2], [0], [1], [3]], [None, None, None, 9, 0, None, 0, 0])",
+                        "(['ProductOfNumbers', 'add', 'add', 'add', 'add', 'getProduct', 'getProduct', 'add', 'add', 'getProduct', 'getProduct'], [[], [100], [100], [100], [100], [4], [2], [0], [100], [1], [2]], [None, None, None, None, None, 100000000, 10000, None, None, 100, 0])",
+                        "(['ProductOfNumbers', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'getProduct', 'getProduct', 'getProduct'], [[], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [2], [30], [15], [1]], [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, 1073741824, 32768, 2])",
+                        "(['ProductOfNumbers', 'add', 'getProduct', 'add', 'add', 'add', 'getProduct', 'add', 'getProduct', 'getProduct', 'add', 'getProduct', 'add', 'getProduct', 'getProduct'], [[], [1], [1], [5], [0], [0], [1], [3], [2], [2], [5], [5], [0], [4], [1]], [None, None, 1, None, None, None, 0, None, 0, 0, None, 0, None, 0, 0])",
+                        "(['ProductOfNumbers', 'add', 'getProduct', 'add', 'add', 'add', 'getProduct', 'getProduct', 'getProduct', 'getProduct', 'add', 'add', 'add', 'add', 'getProduct'], [[], [1], [1], [4], [1], [2], [1], [2], [4], [3], [5], [1], [1], [1], [7]], [None, None, 1, None, None, None, 2, 2, 8, 8, None, None, None, None, 40])",
+                        "(['ProductOfNumbers', 'add', 'add', 'getProduct', 'add', 'add', 'add', 'add', 'getProduct', 'getProduct', 'add', 'add', 'add', 'getProduct', 'getProduct'], [[], [5], [1], [2], [4], [5], [4], [1], [4], [4], [1], [1], [3], [5], [3]], [None, None, None, 5, None, None, None, None, 80, 80, None, None, None, 12, 3])"
+                    ]
+                }
+            },
+            {
+                "name": "test_product_of_the_last_k_numbers_near_limits",
+                "test_decorator": "",
+                "signature": "(self, operations: list[str], inputs: list[list[int]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "body": "        result, _ = run_product_of_the_last_k_numbers(ProductOfNumbers, operations, inputs)\n        assert_product_of_the_last_k_numbers(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "(['ProductOfNumbers'] + ['add'] * 20000 + ['getProduct'] * 20000, [[]] + [[1]] * 20000 + [[20000]] * 20000, [None] * 20001 + [1] * 20000)",
+                        "(['ProductOfNumbers'] + ['add', 'getProduct'] * 20000, [[]] + [x for i in range(20000) for x in ([100 if i < 4 else 1], [i + 1])], [None] + [x for i in range(20000) for x in (None, 100 ** min(i + 1, 4))])",
+                        "(['ProductOfNumbers'] + ['add'] * 39999 + ['getProduct'], [[]] + [[0]] + [[1]] * 39998 + [[39999]], [None] * 40000 + [0])"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_product_of_the_last_k_numbers, assert_product_of_the_last_k_numbers\nfrom solution import ProductOfNumbers",
+    "playground_setup": "# Example test case\noperations = ['ProductOfNumbers', 'add', 'add', 'add', 'add', 'add', 'getProduct', 'getProduct', 'getProduct', 'add', 'getProduct']\ninputs = [[], [3], [0], [2], [5], [4], [2], [3], [4], [8], [2]]\nexpected = [None, None, None, None, None, None, 20, 40, 0, None, 32]",
+    "playground_run": "result, stream = run_product_of_the_last_k_numbers(ProductOfNumbers, operations, inputs)\nprint(result)\nstream",
+    "playground_assert": "assert_product_of_the_last_k_numbers(result, expected)"
+}

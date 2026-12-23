@@ -346,6 +346,17 @@ NON_PYTHON_PROBLEMS = [
     (1294, "weather-type-in-each-country"),
     (1303, "find-the-team-size"),
     (1308, "running-total-for-different-genders"),
+    (1321, "restaurant-growth"),
+    (1322, "ads-performance"),
+    (1327, "list-the-products-ordered-in-a-period"),
+    (1336, "number-of-transactions-per-visit"),
+    (1341, "movie-rating"),
+    (1350, "students-with-invalid-departments"),
+    (1355, "activity-participants"),
+    (1364, "number-of-trusted-contacts-of-a-customer"),
+    (1369, "get-the-second-most-recent-activity"),
+    (1378, "replace-employee-id-with-the-unique-identifier"),
+    (1384, "total-sales-amount-by-year"),
 ]
 
 

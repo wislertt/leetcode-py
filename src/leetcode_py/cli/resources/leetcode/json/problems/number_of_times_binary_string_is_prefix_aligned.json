@@ -1,0 +1,101 @@
+{
+    "problem_name": "number_of_times_binary_string_is_prefix_aligned",
+    "solution_class_name": "Solution",
+    "problem_number": "1375",
+    "problem_title": "Number of Times Binary String Is Prefix-Aligned",
+    "difficulty": "Medium",
+    "topics": "Array",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You have a **1-indexed** binary string of length `n` where all the bits are `0` initially. We will flip all the bits of this binary string (i.e., change them from `0` to `1`) one by one. You are given a **1-indexed** integer array `flips` where `flips[i]` indicates that the bit at index `flips[i]` will be flipped in the i<sup>th</sup> step.\n\nA binary string is **prefix-aligned** if, after the i<sup>th</sup> step, all the bits in the **inclusive** range `[1, i]` are ones and all the other bits are zeros.\n\nReturn *the number of times the binary string is **prefix-aligned** during the flipping process*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: flips = [3,2,4,1,5]\nOutput: 2\nExplanation: The binary string is initially \"00000\".\nAfter applying step 1: The string becomes \"00100\", which is not prefix-aligned.\nAfter applying step 2: The string becomes \"01100\", which is not prefix-aligned.\nAfter applying step 3: The string becomes \"01110\", which is not prefix-aligned.\nAfter applying step 4: The string becomes \"11110\", which is prefix-aligned.\nAfter applying step 5: The string becomes \"11111\", which is prefix-aligned.\nWe can see that the string was prefix-aligned 2 times, so we return 2.\n```"
+            },
+            {
+                "content": "```\nInput: flips = [4,1,2,3]\nOutput: 1\nExplanation: The binary string is initially \"0000\".\nAfter applying step 1: The string becomes \"0001\", which is not prefix-aligned.\nAfter applying step 2: The string becomes \"1001\", which is not prefix-aligned.\nAfter applying step 3: The string becomes \"1101\", which is not prefix-aligned.\nAfter applying step 4: The string becomes \"1111\", which is prefix-aligned.\nWe can see that the string was prefix-aligned 1 time, so we return 1.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == flips.length`\n- `1 <= n <= 5 * 10^4`\n- `flips` is a permutation of the integers in the range `[1, n]`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "num_times_all_blue",
+    "helpers_run_signature": "(solution_class: type, flips: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.num_times_all_blue(flips)",
+    "helpers_assert_name": "num_times_all_blue",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_num_times_all_blue, run_num_times_all_blue\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfTimesBinaryStringIsPrefixAligned",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "num_times_all_blue",
+                "signature": "(self, flips: list[int]) -> int",
+                "body": "        # TODO: Implement num_times_all_blue\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_num_times_all_blue",
+                "signature": "(self, flips: list[int], expected: int)",
+                "parametrize": "flips, expected",
+                "test_cases": {
+                    "list": [
+                        "([3, 2, 4, 1, 5], 2)",
+                        "([4, 1, 2, 3], 1)",
+                        "([1], 1)",
+                        "([1, 2], 2)",
+                        "([2, 1], 1)",
+                        "([1, 2, 3, 4, 5], 5)",
+                        "([5, 4, 3, 2, 1], 1)",
+                        "([2, 1, 4, 3, 6, 5], 3)",
+                        "([1, 3, 2], 2)",
+                        "([3, 1, 2], 1)",
+                        "([2, 3, 4, 5, 1], 1)",
+                        "([1, 5, 4, 3, 2, 6], 3)",
+                        "([1, 4, 7, 6, 2, 3, 5], 2)",
+                        "([1, 8, 3, 4, 7, 5, 6, 2], 2)",
+                        "([6, 3, 1, 5, 7, 9, 2, 4, 8, 10], 2)",
+                        "([3, 9, 2, 10, 5, 11, 4, 8, 6, 7, 12, 1], 1)"
+                    ]
+                },
+                "body": "        result = run_num_times_all_blue(Solution, flips)\n        assert_num_times_all_blue(result, expected)"
+            },
+            {
+                "name": "test_num_times_all_blue_near_limits",
+                "test_decorator": "",
+                "signature": "(self, flips: list[int], expected: int)",
+                "parametrize": "flips, expected",
+                "test_cases": {
+                    "list": ["(list(range(1, 50001)), 50000)", "(list(range(50000, 0, -1)), 1)"]
+                },
+                "body": "        result = run_num_times_all_blue(Solution, flips)\n        assert_num_times_all_blue(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_num_times_all_blue, assert_num_times_all_blue\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nflips = [3, 2, 4, 1, 5]\nexpected = 2",
+    "playground_run": "result = run_num_times_all_blue(Solution, flips)\nresult",
+    "playground_assert": "assert_num_times_all_blue(result, expected)"
+}

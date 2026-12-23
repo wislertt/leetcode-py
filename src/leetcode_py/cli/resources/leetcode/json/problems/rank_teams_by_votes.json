@@ -1,0 +1,109 @@
+{
+    "problem_name": "rank_teams_by_votes",
+    "solution_class_name": "Solution",
+    "problem_number": "1366",
+    "problem_title": "Rank Teams by Votes",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, String, Sorting, Counting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "In a special ranking system, each voter gives a rank from highest to lowest to all teams participating in the competition.\n\nThe ordering of teams is decided by who received the most position-one votes. If two or more teams tie in the first position, we consider the second position to resolve the conflict, if they tie again, we continue this process until the ties are resolved. If two or more teams are still tied after considering all positions, we rank them alphabetically based on their team letter.\n\nYou are given an array of strings `votes` which is the votes of all voters in the ranking systems. Sort all teams according to the ranking system described above.\n\nReturn *a string of all teams **sorted** by the ranking system*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: votes = [\"ABC\",\"ACB\",\"ABC\",\"ACB\",\"ACB\"]\nOutput: \"ACB\"\nExplanation:\nTeam A was ranked first place by 5 voters. No other team was voted as first place, so team A is the first team.\nTeam B was ranked second by 2 voters and ranked third by 3 voters.\nTeam C was ranked second by 3 voters and ranked third by 2 voters.\nAs most of the voters ranked C second, team C is the second team, and team B is the third.\n```"
+            },
+            {
+                "content": "```\nInput: votes = [\"WXYZ\",\"XYZW\"]\nOutput: \"XWYZ\"\nExplanation:\nX is the winner due to the tie-breaking rule. X has the same votes as W for the first position, but X has one vote in the second position, while W does not have any votes in the second position.\n```"
+            },
+            {
+                "content": "```\nInput: votes = [\"ZMNAGUEDSJYLBOPHRQICWFXTVK\"]\nOutput: \"ZMNAGUEDSJYLBOPHRQICWFXTVK\"\nExplanation: Only one voter, so their votes are used for the ranking.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= votes.length <= 1000`\n- `1 <= votes[i].length <= 26`\n- `votes[i].length == votes[j].length` for `0 <= i, j < votes.length`.\n- `votes[i][j]` is an English **uppercase** letter.\n- All characters of `votes[i]` are unique.\n- All the characters that occur in `votes[0]` **also occur** in `votes[j]` where `1 <= j < votes.length`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "rank_teams",
+    "helpers_run_signature": "(solution_class: type, votes: list[str])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.rank_teams(votes)",
+    "helpers_assert_name": "rank_teams",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_rank_teams, run_rank_teams\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "RankTeamsByVotes",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "rank_teams",
+                "signature": "(self, votes: list[str]) -> str",
+                "body": "        # TODO: Implement rank_teams\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_rank_teams",
+                "signature": "(self, votes: list[str], expected: str)",
+                "parametrize": "votes, expected",
+                "test_cases": {
+                    "list": [
+                        "(['ABC', 'ACB', 'ABC', 'ACB', 'ACB'], 'ACB')",
+                        "(['WXYZ', 'XYZW'], 'XWYZ')",
+                        "(['ZMNAGUEDSJYLBOPHRQICWFXTVK'], 'ZMNAGUEDSJYLBOPHRQICWFXTVK')",
+                        "(['A'], 'A')",
+                        "(['B', 'B', 'B'], 'B')",
+                        "(['AB', 'BA'], 'AB')",
+                        "(['BA', 'BA', 'AB'], 'BA')",
+                        "(['BCA', 'CAB', 'ABC'], 'ABC')",
+                        "(['ABC', 'ABC', 'ABC'], 'ABC')",
+                        "(['CBA', 'CBA'], 'CBA')",
+                        "(['ABCD', 'ACBD', 'DBCA'], 'ADBC')",
+                        "(['M', 'M'], 'M')",
+                        "(['QVHNI', 'NHVQI'], 'NQHVI')",
+                        "(['EAUK', 'KAEU', 'UEKA', 'AEKU', 'AUEK', 'AUKE'], 'AEUK')",
+                        "(['DJMA', 'MADJ', 'MDAJ'], 'MDAJ')",
+                        "(['RJTYG', 'TJRYG', 'GTRYJ', 'YRGTJ', 'GYTRJ'], 'GRTYJ')",
+                        "(['UANMX', 'UMANX', 'NXUAM', 'MNAXU', 'AXMNU', 'XNAMU'], 'UNXAM')"
+                    ]
+                },
+                "body": "        result = run_rank_teams(Solution, votes)\n        assert_rank_teams(result, expected)"
+            },
+            {
+                "name": "test_rank_teams_near_limits",
+                "signature": "(self, votes: list[str], expected: str)",
+                "parametrize": "votes, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(['ABCDEFGHIJKLMNOPQRSTUVWXYZ'] * 1000, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', id='all-same')",
+                        "pytest.param(['ZYXWVUTSRQPONMLKJIHGFEDCBA'] * 1000, 'ZYXWVUTSRQPONMLKJIHGFEDCBA', id='all-reversed')",
+                        "pytest.param(['ABCDEFGHIJKLMNOPQRSTUVWXYZ'] * 500 + ['ZYXWVUTSRQPONMLKJIHGFEDCBA'] * 500, 'AZBYCXDWEVFUGTHSIRJQKPLOMN', id='split-tie')"
+                    ]
+                },
+                "body": "        result = run_rank_teams(Solution, votes)\n        assert_rank_teams(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_rank_teams, assert_rank_teams\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nvotes = ['ABC', 'ACB', 'ABC', 'ACB', 'ACB']\nexpected = 'ACB'",
+    "playground_run": "result = run_rank_teams(Solution, votes)\nresult",
+    "playground_assert": "assert_rank_teams(result, expected)"
+}

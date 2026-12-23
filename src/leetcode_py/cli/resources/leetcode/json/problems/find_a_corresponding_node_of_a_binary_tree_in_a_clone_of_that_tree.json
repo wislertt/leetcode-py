@@ -1,0 +1,105 @@
+{
+    "problem_name": "find_a_corresponding_node_of_a_binary_tree_in_a_clone_of_that_tree",
+    "solution_class_name": "Solution",
+    "problem_number": "1379",
+    "problem_title": "Find a Corresponding Node of a Binary Tree in a Clone of That Tree",
+    "difficulty": "Easy",
+    "topics": "Tree, Depth-First Search, Breadth-First Search, Binary Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given two binary trees `original` and `cloned` and given a reference to a node `target` in the original tree.\n\nThe `cloned` tree is a **copy of** the `original` tree.\n\nReturn *a reference to the same node* in the `cloned` tree.\n\n**Note** that you are **not allowed** to change any of the two trees or the `target` node and the answer **must be** a reference to a node in the `cloned` tree.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/02/21/e1.png)\n\n```\nInput: tree = [7,4,3,null,null,6,19], target = 3\nOutput: 3\nExplanation: In all examples the original and cloned trees are shown. The target node is a green node from the original tree. The answer is the yellow node from the cloned tree.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/02/21/e2.png)\n\n```\nInput: tree = [7], target = 7\nOutput: 7\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2020/02/21/e3.png)\n\n```\nInput: tree = [8,null,6,null,5,null,4,null,3,null,2,null,1], target = 4\nOutput: 4\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The number of nodes in the `tree` is in the range <code>[1, 10<sup>4</sup>]</code>.\n- The values of the nodes of the `tree` are unique.\n- `target` node is a node from the `original` tree and is not `null`.",
+    "readme_additional": "**Follow up:** Could you solve the problem if repeated values on the tree are allowed?",
+    "helpers_imports": "from leetcode_py import TreeNode",
+    "helpers_content": "def find_by_val(root: TreeNode[int], val: int) -> TreeNode[int]:\n    stack = [root]\n    while stack:\n        node = stack.pop()\n        if node.val == val:\n            return node\n        stack.extend(child for child in (node.left, node.right) if child is not None)\n    raise ValueError(f\"no node with value {val}\")",
+    "helpers_run_name": "get_target_copy",
+    "helpers_run_signature": "(solution_class: type, tree_list: list[int | None], target_val: int)",
+    "helpers_run_body": "    original = TreeNode[int].from_list(tree_list)\n    cloned = TreeNode[int].from_list(tree_list)\n    assert original is not None and cloned is not None\n    target = find_by_val(original, target_val)\n    implementation = solution_class()\n    return implementation.get_target_copy(original, cloned, target), cloned",
+    "helpers_assert_name": "get_target_copy",
+    "helpers_assert_signature": "(result: tuple[TreeNode[int] | None, TreeNode[int]], expected: int) -> bool",
+    "helpers_assert_body": "    node, cloned = result\n    assert node is find_by_val(cloned, expected)\n    return True",
+    "solution_imports": "from leetcode_py import TreeNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_get_target_copy, run_get_target_copy\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindACorrespondingNodeOfABinaryTreeInACloneOfThatTree",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "get_target_copy",
+                "signature": "(self, original: TreeNode[int], cloned: TreeNode[int], target: TreeNode[int]) -> TreeNode[int] | None",
+                "body": "        # TODO: Implement get_target_copy\n        return None"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_get_target_copy",
+                "signature": "(self, tree_list: list[int | None], target_val: int, expected: int)",
+                "parametrize": "tree_list, target_val, expected",
+                "test_cases": {
+                    "list": [
+                        "([7, 4, 3, None, None, 6, 19], 3, 3)",
+                        "([7], 7, 7)",
+                        "([8, None, 6, None, 5, None, 4, None, 3, None, 2, None, 1], 4, 4)",
+                        "([1, 2, 3], 1, 1)",
+                        "([1, 2, 3], 2, 2)",
+                        "([1, 2, 3], 3, 3)",
+                        "([1, 2], 2, 2)",
+                        "([5, 4, None, 3, None, 2, None, 1], 1, 1)",
+                        "([1, 2, 3, 4, 5, 6, 7], 7, 7)",
+                        "([10, 5, 15, 3, 7, None, 18], 7, 7)",
+                        "([-1, 0, -2, None, 9], 9, 9)",
+                        "([3, None, 1, 4, None, 2], 2, 2)",
+                        "([91, 82, 32, 30, 90, 56, 76, 22, 43, 41], 30, 30)",
+                        "([89, 48, 81, 65, 5, 12, 85, 49, 98, 4, 25, 47, 40, 11, 92, 45, 63, 74, 95, 70], 63, 63)"
+                    ]
+                },
+                "body": "        result = run_get_target_copy(Solution, tree_list, target_val)\n        assert_get_target_copy(result, expected)"
+            },
+            {
+                "name": "test_get_target_copy_near_limits",
+                "signature": "(self, tree_list: list[int | None], target_val: int, expected: int)",
+                "parametrize": "tree_list, target_val, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, *(v for i in range(2, 10001) for v in (None, i))], 10000, 10000)",
+                        "(list(range(1, 10001)), 10000, 10000)"
+                    ]
+                },
+                "body": "        result = run_get_target_copy(Solution, tree_list, target_val)\n        assert_get_target_copy(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_get_target_copy, assert_get_target_copy\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntree_list: list[int | None] = [7, 4, 3, None, None, 6, 19]\ntarget_val = 3\nexpected = 3",
+    "playground_run": "result = run_get_target_copy(Solution, tree_list, target_val)\nresult",
+    "playground_assert": "assert_get_target_copy(result, expected)"
+}

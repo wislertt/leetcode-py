@@ -1,0 +1,104 @@
+{
+    "problem_name": "maximum_product_of_splitted_binary_tree",
+    "solution_class_name": "Solution",
+    "problem_number": "1339",
+    "problem_title": "Maximum Product of Splitted Binary Tree",
+    "difficulty": "Medium",
+    "topics": "Tree, Depth-First Search, Binary Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given the `root` of a binary tree, split the binary tree into two subtrees by removing one edge such that the product of the sums of the subtrees is maximized.\n\nReturn *the maximum product of the sums of the two subtrees*. Since the answer may be too large, return it **modulo** `10^9 + 7`.\n\n**Note** that you need to maximize the answer before taking the mod and not after taking it.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/01/21/sample_1_1699.png)\n\n```\nInput: root = [1,2,3,4,5,6]\nOutput: 110\nExplanation: Remove the red edge and get 2 binary trees with sum 11 and 10. Their product is 110 (11*10)\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/01/21/sample_2_1699.png)\n\n```\nInput: root = [1,null,2,3,4,null,null,5,6]\nOutput: 90\nExplanation: Remove the red edge and get 2 binary trees with sum 15 and 6. Their product is 90 (15*6)\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The number of nodes in the tree is in the range `[2, 5 * 10^4]`.\n- `1 <= Node.val <= 10^4`",
+    "readme_additional": "",
+    "helpers_imports": "from leetcode_py import TreeNode",
+    "helpers_content": "",
+    "helpers_run_name": "max_product",
+    "helpers_run_signature": "(solution_class: type, root_list: list[int | None])",
+    "helpers_run_body": "    root = TreeNode[int].from_list(root_list)\n    implementation = solution_class()\n    return implementation.max_product(root)",
+    "helpers_assert_name": "max_product",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "from leetcode_py import TreeNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_product, run_max_product\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumProductOfSplittedBinaryTree",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_product",
+                "signature": "(self, root: TreeNode[int] | None) -> int",
+                "body": "        # TODO: Implement max_product\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_product",
+                "signature": "(self, root_list: list[int | None], expected: int)",
+                "parametrize": "root_list, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3, 4, 5, 6], 110)",
+                        "([1, None, 2, 3, 4, None, None, 5, 6], 90)",
+                        "([1, 1], 1)",
+                        "([1, None, 1], 1)",
+                        "([10000, 10000], 100000000)",
+                        "([2, 3, 9, 10, 7, 8, 6, 5, 4, 11, 1], 1025)",
+                        "([5, 5, 5], 50)",
+                        "([1, 2, 3], 9)",
+                        "([10, 1, None, 1, None, 1], 30)",
+                        "([1, 10000, 1], 20000)",
+                        "([3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5], 468)",
+                        "([1, None, 2, None, 3, None, 4, None, 5], 54)",
+                        "([81, None, 6, None, 86, 26, 27, 92, 46, 57], 42148)",
+                        "([50, 21, 85, None, 1, 32, None, 69, 67, 24, 20, 29, 66, 36, 13], 65192)",
+                        "([41, None, 88, 16, None, 74, 44, 3, 82, 70, 81, None, 45, 77, 88, None, None, None, 93, 44, None, 21, 29, 67, 85, None, None, 7, 67, 55], 339192)"
+                    ]
+                },
+                "body": "        result = run_max_product(Solution, root_list)\n        assert_max_product(result, expected)"
+            },
+            {
+                "name": "test_max_product_near_limits",
+                "signature": "(self, root_list: list[int | None], expected: int)",
+                "parametrize": "root_list, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([10000] * 50000, 704728410, id='max-complete')",
+                        "pytest.param([10000] + [None, 10000] * 49999, 562500007, id='max-chain')",
+                        "pytest.param([1] * 50000, 564673711, id='ones-complete')"
+                    ]
+                },
+                "body": "        result = run_max_product(Solution, root_list)\n        assert_max_product(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_product, assert_max_product\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nroot_list: list[int | None] = [1, 2, 3, 4, 5, 6]\nexpected = 110",
+    "playground_run": "result = run_max_product(Solution, root_list)\nresult",
+    "playground_assert": "assert_max_product(result, expected)"
+}

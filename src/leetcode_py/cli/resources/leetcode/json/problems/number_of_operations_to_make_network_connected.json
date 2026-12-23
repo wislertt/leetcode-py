@@ -1,0 +1,110 @@
+{
+    "problem_name": "number_of_operations_to_make_network_connected",
+    "solution_class_name": "Solution",
+    "problem_number": "1319",
+    "problem_title": "Number of Operations to Make Network Connected",
+    "difficulty": "Medium",
+    "topics": "Depth-First Search, Breadth-First Search, Union-Find, Graph Theory",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There are `n` computers numbered from `0` to `n - 1` connected by ethernet cables `connections` forming a network where <code>connections[i] = [a<sub>i</sub>, b<sub>i</sub>]</code> represents a connection between computers <code>a<sub>i</sub></code> and <code>b<sub>i</sub></code>. Any computer can reach any other computer directly or indirectly through the network.\n\nYou are given an initial computer network `connections`. You can extract certain cables between two directly connected computers, and place them between any pair of disconnected computers to make them directly connected.\n\nReturn *the minimum number of times you need to do this in order to make all the computers connected*. If it is not possible, return `-1`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/01/02/sample_1_1677.png)\n\n```\nInput: n = 4, connections = [[0,1],[0,2],[1,2]]\nOutput: 1\nExplanation: Remove cable between computer 1 and 2 and place between computers 1 and 3.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/01/02/sample_2_1677.png)\n\n```\nInput: n = 6, connections = [[0,1],[0,2],[0,3],[1,2],[1,3]]\nOutput: 2\n```"
+            },
+            {
+                "content": "```\nInput: n = 6, connections = [[0,1],[0,2],[0,3],[1,2]]\nOutput: -1\nExplanation: There are not enough cables.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= n <= 10<sup>5</sup></code>\n- <code>1 <= connections.length <= min(n * (n - 1) / 2, 10<sup>5</sup>)</code>\n- `connections[i].length == 2`\n- <code>0 <= a<sub>i</sub>, b<sub>i</sub> < n</code>\n- <code>a<sub>i</sub> != b<sub>i</sub></code>\n- There are no repeated connections.\n- No two computers are connected by more than one cable.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "make_connected",
+    "helpers_run_signature": "(solution_class: type, n: int, connections: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.make_connected(n, connections)",
+    "helpers_assert_name": "make_connected",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_make_connected, run_make_connected\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfOperationsToMakeNetworkConnected",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "make_connected",
+                "signature": "(self, n: int, connections: list[list[int]]) -> int",
+                "body": "        # TODO: Implement make_connected\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_make_connected",
+                "signature": "(self, n: int, connections: list[list[int]], expected: int)",
+                "parametrize": "n, connections, expected",
+                "test_cases": {
+                    "list": [
+                        "(4, [[0, 1], [0, 2], [1, 2]], 1)",
+                        "(6, [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3]], 2)",
+                        "(6, [[0, 1], [0, 2], [0, 3], [1, 2]], -1)",
+                        "(2, [[0, 1]], 0)",
+                        "(2, [[1, 0]], 0)",
+                        "(3, [[0, 1]], -1)",
+                        "(3, [[2, 0], [1, 2]], 0)",
+                        "(4, [[0, 1], [1, 2], [2, 0]], 1)",
+                        "(5, [[0, 1], [0, 2], [3, 4], [2, 3]], 0)",
+                        "(6, [[0, 1], [1, 2], [2, 0], [3, 4], [4, 5], [5, 3]], 1)",
+                        "(8, [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3], [4, 5]], 3)",
+                        "(8, [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3], [4, 5], [6, 7]], 2)",
+                        "(7, [[2, 5], [3, 4], [0, 6], [1, 2], [4, 5], [0, 1]], 0)",
+                        "(9, [[1, 6], [0, 7], [3, 6], [4, 7], [2, 4], [6, 7], [0, 3], [0, 6], [1, 2], [2, 8]], 1)",
+                        "(12, [[0, 8], [8, 9], [6, 11], [1, 5], [7, 9], [1, 9], [8, 10], [4, 9], [2, 5], [1, 10], [0, 9]], 2)",
+                        "(15, [[9, 11], [9, 12], [4, 7], [2, 6], [7, 11], [0, 9], [1, 8], [7, 14], [5, 13], [13, 14], [1, 7], [3, 10], [12, 14], [9, 10], [6, 12], [6, 14]], 0)"
+                    ]
+                },
+                "body": "        result = run_make_connected(Solution, n, connections)\n        assert_make_connected(result, expected)"
+            },
+            {
+                "name": "test_make_connected_near_limits",
+                "test_decorator": "",
+                "signature": "(self, n: int, connections: list[list[int]], expected: int)",
+                "parametrize": "n, connections, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(100000, [[i, i + 1] for i in range(99999)], 0, id='long-chain')",
+                        "pytest.param(100000, [[i, i + 1] for i in range(99998)], -1, id='one-cable-short')",
+                        "pytest.param(100000, [[0, i] for i in range(1, 100000)], 0, id='star')",
+                        "pytest.param(50000, [[i, j] for i in range(447) for j in range(i)], 49553, id='clique-and-isolated')",
+                        "pytest.param(75000, [[i, i - i % 3 + (i + 1) % 3] for i in range(75000)] + [[i, i + 3] for i in range(0, 74997, 3)], 0, id='linked-triangles')"
+                    ]
+                },
+                "body": "        result = run_make_connected(Solution, n, connections)\n        assert_make_connected(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_make_connected, assert_make_connected\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 4\nconnections = [[0, 1], [0, 2], [1, 2]]\nexpected = 1",
+    "playground_run": "result = run_make_connected(Solution, n, connections)\nresult",
+    "playground_assert": "assert_make_connected(result, expected)"
+}

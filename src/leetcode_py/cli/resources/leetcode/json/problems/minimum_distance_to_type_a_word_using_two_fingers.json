@@ -1,0 +1,108 @@
+{
+    "problem_name": "minimum_distance_to_type_a_word_using_two_fingers",
+    "solution_class_name": "Solution",
+    "problem_number": "1320",
+    "problem_title": "Minimum Distance to Type a Word Using Two Fingers",
+    "difficulty": "Hard",
+    "topics": "String, Dynamic Programming",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "![Keyboard layout](https://assets.leetcode.com/uploads/2026/06/04/image.png)\n\nYou have a keyboard layout as shown above in the **X-Y** plane, where each English uppercase letter is located at some coordinate.\n\n- For example, the letter `'A'` is located at coordinate `(0, 0)`, the letter `'B'` is located at coordinate `(0, 1)`, the letter `'P'` is located at coordinate `(2, 3)` and the letter `'Z'` is located at coordinate `(4, 1)`.\n\nGiven the string `word`, return *the minimum total **distance** to type such string using only two fingers*.\n\nThe **distance** between coordinates <code>(x<sub>1</sub>, y<sub>1</sub>)</code> and <code>(x<sub>2</sub>, y<sub>2</sub>)</code> is <code>|x<sub>1</sub> - x<sub>2</sub>| + |y<sub>1</sub> - y<sub>2</sub>|</code>.\n\n**Note** that the initial positions of your two fingers are considered free so do not count towards your total distance, also your two fingers do not have to start at the first letter or the first two letters.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: word = \"CAKE\"\nOutput: 3\nExplanation: Using two fingers, one optimal way to type \"CAKE\" is:\nFinger 1 on letter 'C' -> cost = 0\nFinger 1 on letter 'A' -> cost = Distance from letter 'C' to letter 'A' = 2\nFinger 2 on letter 'K' -> cost = 0\nFinger 2 on letter 'E' -> cost = Distance from letter 'K' to letter 'E' = 1\nTotal distance = 3\n```"
+            },
+            {
+                "content": "```\nInput: word = \"HAPPY\"\nOutput: 6\nExplanation: Using two fingers, one optimal way to type \"HAPPY\" is:\nFinger 1 on letter 'H' -> cost = 0\nFinger 1 on letter 'A' -> cost = Distance from letter 'H' to letter 'A' = 2\nFinger 2 on letter 'P' -> cost = 0\nFinger 2 on letter 'P' -> cost = Distance from letter 'P' to letter 'P' = 0\nFinger 1 on letter 'Y' -> cost = Distance from letter 'A' to letter 'Y' = 4\nTotal distance = 6\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= word.length <= 300`\n- `word` consists of uppercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_distance",
+    "helpers_run_signature": "(solution_class: type, word: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_distance(word)",
+    "helpers_assert_name": "minimum_distance",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_distance, run_minimum_distance\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumDistanceToTypeAWordUsingTwoFingers",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_distance",
+                "signature": "(self, word: str) -> int",
+                "body": "        # TODO: Implement minimum_distance\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_distance",
+                "signature": "(self, word: str, expected: int)",
+                "parametrize": "word, expected",
+                "test_cases": {
+                    "list": [
+                        "('CAKE', 3)",
+                        "('HAPPY', 6)",
+                        "('AB', 0)",
+                        "('AA', 0)",
+                        "('AZ', 0)",
+                        "('ZAZAZA', 0)",
+                        "('ABCDEF', 4)",
+                        "('NEW', 3)",
+                        "('YEAR', 7)",
+                        "('LEETCODE', 8)",
+                        "('KEYBOARD', 15)",
+                        "('MOUSE', 5)",
+                        "('FYFYFY', 0)",
+                        "('AFYZAFYZ', 15)",
+                        "('DOUSA', 6)",
+                        "('FABJNBUFE', 14)",
+                        "('BTKPKKGKJRBJXAEFA', 29)",
+                        "('QLUMTWCTZEFKHRWJBOFXKNMTDAUTZBULLGMSZBMM', 76)"
+                    ]
+                },
+                "body": "        result = run_minimum_distance(Solution, word)\n        assert_minimum_distance(result, expected)"
+            },
+            {
+                "name": "test_minimum_distance_near_limits",
+                "signature": "(self, word: str, expected: int)",
+                "parametrize": "word, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('A' * 300, 0, id='all-a')",
+                        "pytest.param('AZ' * 150, 0, id='alternating-az')",
+                        "pytest.param('AFY' * 100, 796, id='three-corners')",
+                        "pytest.param('ABCDEFGHIJKLMNOPQRSTUVWXYZ' * 11 + 'ABCDEFGHIJKLMN', 544, id='alphabet-cycle')"
+                    ]
+                },
+                "body": "        result = run_minimum_distance(Solution, word)\n        assert_minimum_distance(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_distance, assert_minimum_distance\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nword = 'CAKE'\nexpected = 3",
+    "playground_run": "result = run_minimum_distance(Solution, word)\nresult",
+    "playground_assert": "assert_minimum_distance(result, expected)"
+}

@@ -1,0 +1,98 @@
+{
+    "problem_name": "apply_discount_every_n_orders",
+    "solution_class_name": "Cashier",
+    "problem_number": "1357",
+    "problem_title": "Apply Discount Every n Orders",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, Design",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is a supermarket that is frequented by many customers. The products sold at the supermarket are represented as two parallel integer arrays `products` and `prices`, where the i<sup>th</sup> product has an ID of `products[i]` and a price of `prices[i]`.\n\nWhen a customer is paying, their bill is represented as two parallel integer arrays `product` and `amount`, where the j<sup>th</sup> product they purchased has an ID of `product[j]`, and `amount[j]` is how much of the product they bought. Their subtotal is calculated as the sum of each <code>amount[j] * (price of the j<sup>th</sup> product)</code>.\n\nThe supermarket decided to have a sale. Every n<sup>th</sup> customer paying for their groceries will be given a **percentage discount**. The discount amount is given by `discount`, where they will be given `discount` percent off their subtotal. More formally, if their subtotal is `bill`, then they would actually pay `bill * ((100 - discount) / 100)`.\n\nImplement the `Cashier` class:\n\n- `Cashier(int n, int discount, int[] products, int[] prices)` Initializes the object with `n`, the `discount`, and the `products` and their `prices`.\n- `double getBill(int[] product, int[] amount)` Returns the final total of the bill with the discount applied (if any). Answers within 10<sup>-5</sup> of the actual value will be accepted.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: [\"Cashier\",\"getBill\",\"getBill\",\"getBill\",\"getBill\",\"getBill\",\"getBill\",\"getBill\"]\n[[3,50,[1,2,3,4,5,6,7],[100,200,300,400,300,200,100]],[[1,2],[1,2]],[[3,7],[10,10]],[[1,2,3,4,5,6,7],[1,1,1,1,1,1,1]],[[4],[10]],[[7,3],[10,10]],[[7,5,3,1,6,4,2],[10,10,10,9,9,9,7]],[[2,3,5],[5,3,2]]]\nOutput: [null,500.0,4000.0,800.0,4000.0,4000.0,7350.0,2500.0]\nExplanation:\nCashier cashier = new Cashier(3,50,[1,2,3,4,5,6,7],[100,200,300,400,300,200,100]);\ncashier.getBill([1,2],[1,2]);\n// return 500.0. 1st customer, no discount.\n// bill = 1 * 100 + 2 * 200 = 500.\ncashier.getBill([3,7],[10,10]);\n// return 4000.0. 2nd customer, no discount.\n// bill = 10 * 300 + 10 * 100 = 4000.\ncashier.getBill([1,2,3,4,5,6,7],[1,1,1,1,1,1,1]);\n// return 800.0. 3rd customer, 50% discount.\n// Original bill = 1600\n// Actual bill = 1600 * ((100 - 50) / 100) = 800.\ncashier.getBill([4],[10]);\n// return 4000.0. 4th customer, no discount.\ncashier.getBill([7,3],[10,10]);\n// return 4000.0. 5th customer, no discount.\ncashier.getBill([7,5,3,1,6,4,2],[10,10,10,9,9,9,7]);\n// return 7350.0. 6th customer, 50% discount.\n// Original bill = 14700\n// Actual bill = 14700 * ((100 - 50) / 100) = 7350.\ncashier.getBill([2,3,5],[5,3,2]);\n// return 2500.0.  7th customer, no discount.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= n <= 10<sup>4</sup></code>\n- `0 <= discount <= 100`\n- `1 <= products.length <= 200`\n- `prices.length == products.length`\n- `1 <= products[i] <= 200`\n- `1 <= prices[i] <= 1000`\n- The elements in `products` are **unique**.\n- `1 <= product.length <= products.length`\n- `amount.length == product.length`\n- `product[j]` exists in `products`.\n- `1 <= amount[j] <= 1000`\n- The elements of `product` are **unique**.\n- At most `1000` calls will be made to `getBill`.\n- Answers within 10<sup>-5</sup> of the actual value will be accepted.",
+    "readme_additional": "",
+    "helpers_imports": "from typing import Any",
+    "helpers_content": "",
+    "helpers_run_name": "cashier",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[Any]])",
+    "helpers_run_body": "    cashier = None\n    results: list[float | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'Cashier':\n            cashier = solution_class(*args)\n            results.append(None)\n        elif op == 'getBill' and cashier is not None:\n            results.append(cashier.get_bill(*args))\n    return results, cashier",
+    "helpers_assert_name": "cashier",
+    "helpers_assert_signature": "(result: list[float | None], expected: list[float | None]) -> bool",
+    "helpers_assert_body": "    assert len(result) == len(expected)\n    for got, want in zip(result, expected, strict=True):\n        if want is None:\n            assert got is None\n        else:\n            assert got is not None\n            assert abs(got - want) <= 1e-5\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "from typing import Any\n\nimport pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_cashier, run_cashier\nfrom .solution import Cashier",
+    "test_content": "",
+    "test_class_name": "ApplyDiscountEveryNOrders",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, n: int, discount: int, products: list[int], prices: list[int]) -> None",
+                "body": "        # TODO: Initialize\n        pass"
+            },
+            {
+                "name": "get_bill",
+                "signature": "(self, product: list[int], amount: list[int]) -> float",
+                "body": "        # TODO: Implement get_bill\n        return 0.0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_cashier",
+                "signature": "(self, operations: list[str], inputs: list[list[Any]], expected: list[float | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['Cashier', 'getBill', 'getBill', 'getBill', 'getBill', 'getBill', 'getBill', 'getBill'], [[3, 50, [1, 2, 3, 4, 5, 6, 7], [100, 200, 300, 400, 300, 200, 100]], [[1, 2], [1, 2]], [[3, 7], [10, 10]], [[1, 2, 3, 4, 5, 6, 7], [1, 1, 1, 1, 1, 1, 1]], [[4], [10]], [[7, 3], [10, 10]], [[7, 5, 3, 1, 6, 4, 2], [10, 10, 10, 9, 9, 9, 7]], [[2, 3, 5], [5, 3, 2]]], [None, 500.0, 4000.0, 800.0, 4000.0, 4000.0, 7350.0, 2500.0])",
+                        "(['Cashier', 'getBill'], [[1, 0, [1], [1]], [[1], [1]]], [None, 1.0])",
+                        "(['Cashier', 'getBill', 'getBill'], [[1, 100, [5], [100]], [[5], [3]], [[5], [1]]], [None, 0.0, 0.0])",
+                        "(['Cashier', 'getBill'], [[1, 50, [200], [1000]], [[200], [1000]]], [None, 500000.0])",
+                        "(['Cashier', 'getBill', 'getBill', 'getBill', 'getBill'], [[2, 33, [1, 2], [7, 11]], [[1], [1]], [[2], [1]], [[1, 2], [1, 1]], [[2, 1], [3, 3]]], [None, 7.0, 7.37, 18.0, 36.18])",
+                        "(['Cashier', 'getBill', 'getBill'], [[10000, 99, [1], [1000]], [[1], [1000]], [[1], [1]]], [None, 1000000.0, 1000.0])",
+                        "(['Cashier', 'getBill', 'getBill', 'getBill'], [[3, 1, [10, 20], [1, 1]], [[10], [1]], [[20], [1]], [[10, 20], [1, 2]]], [None, 1.0, 1.0, 2.97])",
+                        "(['Cashier', 'getBill', 'getBill', 'getBill', 'getBill'], [[2, 10, [9, 4, 7], [13, 17, 19]], [[7], [2]], [[7], [2]], [[7], [2]], [[7], [2]]], [None, 38.0, 34.2, 38.0, 34.2])",
+                        "(['Cashier', 'getBill', 'getBill'], [[5, 20, [1, 2, 3], [5, 5, 5]], [[1, 2, 3], [1, 2, 3]], [[3], [1]]], [None, 30.0, 5.0])",
+                        "(['Cashier', 'getBill', 'getBill', 'getBill'], [[3, 94, [109, 101, 38, 51], [753, 371, 941, 213]], [[38, 109, 51, 101], [16, 14, 7, 7]], [[109, 101], [11, 7]], [[101, 109, 38, 51], [1, 5, 8, 13]]], [None, 29686.0, 10880.0, 865.98])",
+                        "(['Cashier', 'getBill', 'getBill', 'getBill', 'getBill', 'getBill', 'getBill'], [[2, 4, [78, 104, 80, 64], [223, 826, 86, 77]], [[104, 78, 64, 80], [7, 7, 9, 16]], [[80, 78, 104, 64], [20, 15, 9, 16]], [[104, 78], [18, 19]], [[78], [2]], [[80, 104], [7, 10]], [[64], [5]]], [None, 9412.0, 13181.76, 19105.0, 428.16, 8862.0, 369.6])",
+                        "(['Cashier', 'getBill', 'getBill', 'getBill'], [[1, 9, [20, 24, 95], [690, 900, 605]], [[20, 24, 95], [16, 17, 11]], [[24], [10]], [[20, 24, 95], [8, 19, 1]]], [None, 30025.45, 8190.0, 21134.75])",
+                        "(['Cashier', 'getBill', 'getBill', 'getBill', 'getBill', 'getBill', 'getBill'], [[3, 16, [86, 64, 180], [681, 254, 773]], [[64, 86, 180], [4, 5, 18]], [[180], [15]], [[86, 64], [4, 12]], [[64, 86, 180], [16, 8, 17]], [[64], [9]], [[64], [6]]], [None, 18335.0, 11595.0, 4848.48, 22653.0, 2286.0, 1280.16])",
+                        "(['Cashier', 'getBill', 'getBill', 'getBill'], [[2, 64, [180, 64, 41], [680, 9, 285]], [[64], [17]], [[41, 64, 180], [8, 7, 7]], [[180], [4]]], [None, 153.0, 2557.08, 2720.0])",
+                        "(['Cashier', 'getBill', 'getBill', 'getBill', 'getBill', 'getBill'], [[3, 83, [134, 163, 106], [357, 92, 568]], [[106, 134], [20, 4]], [[134, 163, 106], [14, 9, 10]], [[134, 163], [8, 9]], [[134, 163], [5, 8]], [[134, 163, 106], [16, 2, 20]]], [None, 12788.0, 11506.0, 626.28, 2521.0, 17256.0])"
+                    ]
+                },
+                "body": "        result, _ = run_cashier(Cashier, operations, inputs)\n        assert_cashier(result, expected)"
+            },
+            {
+                "name": "test_cashier_near_limits",
+                "signature": "(self, operations: list[str], inputs: list[list[Any]], expected: list[float | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['Cashier', *['getBill'] * 1000], [[1000, 100, list(range(1, 201)), [1000] * 200], *[[list(range(1, 201)), [1000] * 200]] * 1000], [None, *[200000000.0] * 999, 0.0])"
+                    ]
+                },
+                "body": "        result, _ = run_cashier(Cashier, operations, inputs)\n        assert_cashier(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_cashier, assert_cashier\nfrom solution import Cashier",
+    "playground_setup": "# Example test case\noperations = ['Cashier', 'getBill', 'getBill', 'getBill', 'getBill', 'getBill', 'getBill', 'getBill']\ninputs = [[3, 50, [1, 2, 3, 4, 5, 6, 7], [100, 200, 300, 400, 300, 200, 100]], [[1, 2], [1, 2]], [[3, 7], [10, 10]], [[1, 2, 3, 4, 5, 6, 7], [1, 1, 1, 1, 1, 1, 1]], [[4], [10]], [[7, 3], [10, 10]], [[7, 5, 3, 1, 6, 4, 2], [10, 10, 10, 9, 9, 9, 7]], [[2, 3, 5], [5, 3, 2]]]\nexpected = [None, 500.0, 4000.0, 800.0, 4000.0, 4000.0, 7350.0, 2500.0]",
+    "playground_run": "result, cashier = run_cashier(Cashier, operations, inputs)\nprint(result)\ncashier",
+    "playground_assert": "assert_cashier(result, expected)"
+}

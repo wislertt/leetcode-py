@@ -1,0 +1,90 @@
+{
+    "problem_name": "sort_integers_by_the_power_value",
+    "solution_class_name": "Solution",
+    "problem_number": "1387",
+    "problem_title": "Sort Integers by The Power Value",
+    "difficulty": "Medium",
+    "topics": "Dynamic Programming, Memoization, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "The power of an integer `x` is defined as the number of steps needed to transform `x` into `1` using the following steps:\n\n- if `x` is even then `x = x / 2`\n- if `x` is odd then `x = 3 * x + 1`\n\nFor example, the power of `x = 3` is `7` because `3` needs `7` steps to become `1` (`3 --> 10 --> 5 --> 16 --> 8 --> 4 --> 2 --> 1`).\n\nGiven three integers `lo`, `hi` and `k`. The task is to sort all integers in the interval `[lo, hi]` by the power value in **ascending order**, if two or more integers have **the same** power value sort them by **ascending order**.\n\nReturn the `k`<sup>th</sup> integer in the range `[lo, hi]` sorted by the power value.\n\nNotice that for any integer `x` `(lo <= x <= hi)` it is **guaranteed** that `x` will transform into `1` using these steps and that the power of `x` is will **fit** in a 32-bit signed integer.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: lo = 12, hi = 15, k = 2\nOutput: 13\nExplanation: The power of 12 is 9 (12 --> 6 --> 3 --> 10 --> 5 --> 16 --> 8 --> 4 --> 2 --> 1)\nThe power of 13 is 9\nThe power of 14 is 17\nThe power of 15 is 17\nThe interval sorted by the power value [12,13,14,15]. For k = 2 answer is the second element which is 13.\nNotice that 12 and 13 have the same power value and we sorted them in ascending order. Same for 14 and 15.\n```"
+            },
+            {
+                "content": "```\nInput: lo = 7, hi = 11, k = 4\nOutput: 7\nExplanation: The power array corresponding to the interval [7, 8, 9, 10, 11] is [16, 3, 19, 6, 14].\nThe interval sorted by power is [8, 10, 11, 7, 9].\nThe fourth number in the sorted array is 7.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= lo <= hi <= 1000`\n- `1 <= k <= hi - lo + 1`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "get_kth",
+    "helpers_run_signature": "(solution_class: type, lo: int, hi: int, k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.get_kth(lo, hi, k)",
+    "helpers_assert_name": "get_kth",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_get_kth, run_get_kth\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SortIntegersByThePowerValue",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "get_kth",
+                "signature": "(self, lo: int, hi: int, k: int) -> int",
+                "body": "        # TODO: Implement get_kth\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_get_kth",
+                "signature": "(self, lo: int, hi: int, k: int, expected: int)",
+                "parametrize": "lo, hi, k, expected",
+                "test_cases": {
+                    "list": [
+                        "(12, 15, 2, 13)",
+                        "(7, 11, 4, 7)",
+                        "(1, 1, 1, 1)",
+                        "(1000, 1000, 1, 1000)",
+                        "(1, 2, 2, 2)",
+                        "(3, 3, 1, 3)",
+                        "(1, 10, 1, 1)",
+                        "(1, 10, 10, 9)",
+                        "(10, 20, 5, 13)",
+                        "(100, 200, 37, 198)",
+                        "(500, 600, 101, 553)",
+                        "(1, 1000, 1, 1)",
+                        "(1, 1000, 500, 606)",
+                        "(1, 1000, 1000, 871)",
+                        "(999, 1000, 1, 999)"
+                    ]
+                },
+                "body": "        result = run_get_kth(Solution, lo, hi, k)\n        assert_get_kth(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_get_kth, assert_get_kth\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nlo = 12\nhi = 15\nk = 2\nexpected = 13",
+    "playground_run": "result = run_get_kth(Solution, lo, hi, k)\nresult",
+    "playground_assert": "assert_get_kth(result, expected)"
+}

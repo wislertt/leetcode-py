@@ -1,0 +1,104 @@
+{
+    "problem_name": "generate_a_string_with_characters_that_have_odd_counts",
+    "solution_class_name": "Solution",
+    "problem_number": "1374",
+    "problem_title": "Generate a String With Characters That Have Odd Counts",
+    "difficulty": "Easy",
+    "topics": "String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an integer `n`, *return a string with `n` characters such that each character in such string occurs **an odd number of times***.\n\nThe returned string must contain only lowercase English letters. If there are multiples valid strings, return **any** of them.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: n = 4\nOutput: \"pppz\"\nExplanation: \"pppz\" is a valid string since the character 'p' occurs three times and the character 'z' occurs once. Note that there are many other valid strings such as \"ohhh\" and \"love\".\n```"
+            },
+            {
+                "content": "```\nInput: n = 2\nOutput: \"xy\"\nExplanation: \"xy\" is a valid string since the characters 'x' and 'y' occur once. Note that there are many other valid strings such as \"ag\" and \"ur\".\n```"
+            },
+            {
+                "content": "```\nInput: n = 7\nOutput: \"holasss\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n <= 500`",
+    "readme_additional": "",
+    "helpers_imports": "from collections import Counter",
+    "helpers_content": "",
+    "helpers_run_name": "generate_the_string",
+    "helpers_run_signature": "(solution_class: type, n: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.generate_the_string(n)",
+    "helpers_assert_name": "generate_the_string",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    # Any valid string is accepted: right length, lowercase letters, odd counts\n    assert len(result) == len(expected)\n    assert result.isascii() and result.isalpha() and result.islower()\n    assert all(count % 2 == 1 for count in Counter(result).values())\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_generate_the_string, run_generate_the_string\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "GenerateAStringWithCharactersThatHaveOddCounts",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "generate_the_string",
+                "signature": "(self, n: int) -> str",
+                "body": "        # TODO: Implement generate_the_string\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_generate_the_string",
+                "signature": "(self, n: int, expected: str)",
+                "parametrize": "n, expected",
+                "test_cases": {
+                    "list": [
+                        "(4, 'pppz')",
+                        "(2, 'xy')",
+                        "(7, 'holasss')",
+                        "(1, 'a')",
+                        "(3, 'aaa')",
+                        "(5, 'aaaaa')",
+                        "(6, 'aaaaab')",
+                        "(8, 'aaaaaaab')",
+                        "(9, 'aaaaaaaaa')",
+                        "(10, 'aaaaaaaaab')",
+                        "(15, 'aaaaaaaaaaaaaaa')",
+                        "(26, 'aaaaaaaaaaaaaaaaaaaaaaaaab')",
+                        "(27, 'aaaaaaaaaaaaaaaaaaaaaaaaaaa')"
+                    ]
+                },
+                "body": "        result = run_generate_the_string(Solution, n)\n        assert_generate_the_string(result, expected)"
+            },
+            {
+                "name": "test_generate_the_string_near_limits",
+                "signature": "(self, n: int, expected: str)",
+                "parametrize": "n, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(499, 'a' * 499, id='n-499')",
+                        "pytest.param(500, 'a' * 499 + 'b', id='n-500')"
+                    ]
+                },
+                "body": "        result = run_generate_the_string(Solution, n)\n        assert_generate_the_string(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_generate_the_string, assert_generate_the_string\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 4\nexpected = 'pppz'",
+    "playground_run": "result = run_generate_the_string(Solution, n)\nresult",
+    "playground_assert": "assert_generate_the_string(result, expected)"
+}
