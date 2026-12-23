@@ -1,0 +1,107 @@
+{
+    "problem_name": "describe_the_painting",
+    "solution_class_name": "Solution",
+    "problem_number": "1943",
+    "problem_title": "Describe the Painting",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, Sorting, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is a long and thin painting that can be represented by a number line. The painting was painted with multiple overlapping segments where each segment was painted with a **unique** color. You are given a 2D integer array `segments`, where <code>segments[i] = [start<sub>i</sub>, end<sub>i</sub>, color<sub>i</sub>]</code> represents the **half-closed segment** <code>[start<sub>i</sub>, end<sub>i</sub>)</code> with <code>color<sub>i</sub></code> as the color.\n\nThe colors in the overlapping segments of the painting were **mixed** when it was painted. When two or more colors mix, they form a new color that can be represented as a **set** of mixed colors.\n\n- For example, if colors `2`, `4`, and `6` are mixed, then the resulting mixed color is `{2,4,6}`.\n\nFor the sake of simplicity, you should only output the **sum** of the elements in the set rather than the full set.\n\nYou want to **describe** the painting with the **minimum** number of non-overlapping **half-closed segments** of these mixed colors. These segments can be represented by the 2D array `painting` where <code>painting[j] = [left<sub>j</sub>, right<sub>j</sub>, mix<sub>j</sub>]</code> describes a **half-closed segment** <code>[left<sub>j</sub>, right<sub>j</sub>)</code> with the mixed color **sum** of <code>mix<sub>j</sub></code>.\n\n- For example, the painting created with `segments = [[1,4,5],[1,7,7]]` can be described by `painting = [[1,4,12],[4,7,7]]` because:\n    - `[1,4)` is colored `{5,7}` (with a sum of `12`) from both the first and second segments.\n    - `[4,7)` is colored `{7}` from only the second segment.\n\nReturn *the 2D array* `painting` *describing the finished painting (excluding any parts that are **not** painted). You may return the segments in **any order***.\n\nA **half-closed segment** `[a, b)` is the section of the number line between points `a` and `b` **including** point `a` and **not including** point `b`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/06/18/1.png)\n\n```\nInput: segments = [[1,4,5],[4,7,7],[1,7,9]]\nOutput: [[1,4,14],[4,7,16]]\nExplanation: The painting can be described as follows:\n- [1,4) is colored {5,9} (with a sum of 14) from the first and third segments.\n- [4,7) is colored {7,9} (with a sum of 16) from the second and third segments.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/06/18/2.png)\n\n```\nInput: segments = [[1,7,9],[6,8,15],[8,10,7]]\nOutput: [[1,6,9],[6,7,24],[7,8,15],[8,10,7]]\nExplanation: The painting can be described as follows:\n- [1,6) is colored 9 from the first segment.\n- [6,7) is colored {9,15} (with a sum of 24) from the first and second segments.\n- [7,8) is colored 15 from the second segment.\n- [8,10) is colored 7 from the third segment.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2021/07/04/c1.png)\n\n```\nInput: segments = [[1,4,5],[1,4,7],[4,7,1],[4,7,11]]\nOutput: [[1,4,12],[4,7,12]]\nExplanation: The painting can be described as follows:\n- [1,4) is colored {5,7} (with a sum of 12) from the first and second segments.\n- [4,7) is colored {1,11} (with a sum of 12) from the third and fourth segments.\nNote that returning a single segment [1,7) is incorrect because the mixed color sets are different.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= segments.length <= 2 * 10^4`\n- `segments[i].length == 3`\n- <code>1 <= start<sub>i</sub> < end<sub>i</sub> <= 10<sup>5</sup></code>\n- <code>1 <= color<sub>i</sub> <= 10<sup>9</sup></code>\n- Each <code>color<sub>i</sub></code> is distinct.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "split_painting",
+    "helpers_run_signature": "(solution_class: type, segments: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.split_painting(segments)",
+    "helpers_assert_name": "split_painting",
+    "helpers_assert_signature": "(result: list[list[int]], expected: list[list[int]]) -> bool",
+    "helpers_assert_body": "    assert sorted(result) == sorted(expected)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_split_painting, run_split_painting\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DescribeThePainting",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "split_painting",
+                "signature": "(self, segments: list[list[int]]) -> list[list[int]]",
+                "body": "        # TODO: Implement split_painting\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_split_painting",
+                "signature": "(self, segments: list[list[int]], expected: list[list[int]])",
+                "parametrize": "segments, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 4, 5], [4, 7, 7], [1, 7, 9]], [[1, 4, 14], [4, 7, 16]])",
+                        "([[1, 7, 9], [6, 8, 15], [8, 10, 7]], [[1, 6, 9], [6, 7, 24], [7, 8, 15], [8, 10, 7]])",
+                        "([[1, 4, 5], [1, 4, 7], [4, 7, 1], [4, 7, 11]], [[1, 4, 12], [4, 7, 12]])",
+                        "([[1, 2, 1]], [[1, 2, 1]])",
+                        "([[1, 100000, 1000000000]], [[1, 100000, 1000000000]])",
+                        "([[1, 3, 4], [5, 8, 6]], [[1, 3, 4], [5, 8, 6]])",
+                        "([[1, 5, 3], [5, 9, 4]], [[1, 5, 3], [5, 9, 4]])",
+                        "([[1, 10, 1], [3, 7, 2]], [[1, 3, 1], [3, 7, 3], [7, 10, 1]])",
+                        "([[5, 9, 2], [1, 6, 8]], [[1, 5, 8], [5, 6, 10], [6, 9, 2]])",
+                        "([[2, 6, 10], [2, 6, 20], [2, 6, 30]], [[2, 6, 60]])",
+                        "([[1, 3, 5], [3, 6, 2], [3, 6, 3]], [[1, 3, 5], [3, 6, 5]])",
+                        "([[1, 100000, 1000000000], [1, 100000, 999999999], [1, 100000, 999999998]], [[1, 100000, 2999999997]])",
+                        "([[4, 7, 45], [2, 5, 43], [3, 5, 4], [6, 7, 40]], [[2, 3, 43], [3, 4, 47], [4, 5, 92], [5, 6, 45], [6, 7, 85]])",
+                        "([[4, 7, 14], [4, 6, 23], [1, 6, 28], [5, 11, 59], [5, 7, 20], [4, 10, 39]], [[1, 4, 28], [4, 5, 104], [5, 6, 183], [6, 7, 132], [7, 10, 98], [10, 11, 59]])",
+                        "([[4, 13, 44], [11, 13, 41], [7, 11, 47], [7, 9, 54], [6, 11, 13], [13, 14, 20], [4, 6, 22], [3, 10, 42]], [[3, 4, 42], [4, 6, 108], [6, 7, 99], [7, 9, 200], [9, 10, 146], [10, 11, 104], [11, 13, 85], [13, 14, 20]])"
+                    ]
+                },
+                "body": "        result = run_split_painting(Solution, segments)\n        assert_split_painting(result, expected)"
+            },
+            {
+                "name": "test_split_painting_near_limits",
+                "signature": "(self, segments: list[list[int]], expected: list[list[int]])",
+                "parametrize": "segments, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([[i, i + 1, i] for i in range(1, 20001)], [[i, i + 1, i] for i in range(1, 20001)], id=\"disjoint\")",
+                        "pytest.param([[1, 100000, 10**9 - i] for i in range(20000)], [[1, 100000, sum(10**9 - i for i in range(20000))]], id=\"same-span\")",
+                        "pytest.param([[i, i + 2, i] for i in range(1, 20001)], [[1, 2, 1], *([i, i + 1, 2 * i - 1] for i in range(2, 20001)), [20001, 20002, 20000]], id=\"chain\")"
+                    ]
+                },
+                "body": "        result = run_split_painting(Solution, segments)\n        assert_split_painting(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_split_painting, assert_split_painting\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nsegments = [[1, 4, 5], [4, 7, 7], [1, 7, 9]]\nexpected = [[1, 4, 14], [4, 7, 16]]",
+    "playground_run": "result = run_split_painting(Solution, segments)\nresult",
+    "playground_assert": "assert_split_painting(result, expected)"
+}

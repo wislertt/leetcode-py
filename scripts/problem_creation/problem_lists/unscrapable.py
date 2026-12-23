@@ -282,6 +282,14 @@ UNSCRAPABLE_HANDLED = [
     (1858, "longest-word-with-all-prefixes"),
     (1874, "minimize-product-sum-of-two-arrays"),
     (1885, "count-pairs-in-two-arrays"),
+    (1902, "depth-of-bst-given-insertion-order"),
+    (1908, "game-of-nim"),
+    (1918, "kth-smallest-subarray-sum"),
+    (1924, "erect-the-fence-ii"),
+    (1933, "check-if-string-is-decomposable-into-value-equal-substrings"),
+    (1940, "longest-common-subsequence-between-sorted-arrays"),
+    (1950, "maximum-of-minimum-values-in-all-subarrays"),
+    (1956, "minimum-time-for-k-virus-variants-to-spread"),
 ]
 
 # Todo queue in discovery order. Move a tuple into UNSCRAPABLE_HANDLED once the
@@ -460,6 +468,15 @@ NON_PYTHON_PROBLEMS = [
     (1867, "orders-with-maximum-quantity-above-average"),
     (1873, "calculate-special-bonus"),
     (1875, "group-employees-of-the-same-salary"),
+    (1890, "the-latest-login-in-2020"),
+    (1892, "page-recommendations-ii"),
+    (1907, "count-salary-categories"),
+    (1917, "leetcodify-friends-recommendations"),
+    (1919, "leetcodify-similar-friends"),
+    (1934, "confirmation-rate"),
+    (1939, "users-that-actively-request-confirmation-messages"),
+    (1949, "strong-friendship"),
+    (1951, "all-the-pairs-with-the-maximum-number-of-common-followers"),
 ]
 
 

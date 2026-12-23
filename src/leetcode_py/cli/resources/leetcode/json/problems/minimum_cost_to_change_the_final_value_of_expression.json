@@ -1,0 +1,116 @@
+{
+    "problem_name": "minimum_cost_to_change_the_final_value_of_expression",
+    "solution_class_name": "Solution",
+    "problem_number": "1896",
+    "problem_title": "Minimum Cost to Change the Final Value of Expression",
+    "difficulty": "Hard",
+    "topics": "Math, String, Dynamic Programming, Stack",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **valid** boolean expression as a string `expression` consisting of the characters `'1'`, `'0'`, `'&'` (bitwise **AND** operator), `'|'` (bitwise **OR** operator), `'('`, and `')'`.\n\n- For example, `\"()1|1\"` and `\"(1)&()\"` are **not valid** while `\"1\"`, `\"(((1))|(0))\"`, and `\"1|(0&(1))\"` are **valid** expressions.\n\nReturn the **minimum cost** to change the final value of the expression.\n\n- For example, if `expression = \"1|1|(0&0)&1\"`, its **value** is `1|1|(0&0)&1 = 1|1|0&1 = 1|0&1 = 1&1 = 1`. We want to apply operations so that the **new** expression evaluates to `0`.\n\nThe **cost** of changing the final value of an expression is the **number of operations** performed on the expression. The types of **operations** are described as follows:\n\n- Turn a `'1'` into a `'0'`.\n- Turn a `'0'` into a `'1'`.\n- Turn a `'&'` into a `'|'`.\n- Turn a `'|'` into a `'&'`.\n\n**Note:** `'&'` does **not** take precedence over `'|'` in the **order of calculation**. Evaluate parentheses **first**, then in **left-to-right** order.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: expression = \"1&(0|1)\"\nOutput: 1\nExplanation: We can turn \"1&(0|1)\" into \"1&(0&1)\" by changing the '|' to a '&' using 1 operation.\nThe new expression evaluates to 0.\n```"
+            },
+            {
+                "content": "```\nInput: expression = \"(0&0)&(0&0&0)\"\nOutput: 3\nExplanation: We can turn \"(0&0)&(0&0&0)\" into \"(0|1)|(0&0&0)\" using 3 operations.\nThe new expression evaluates to 1.\n```"
+            },
+            {
+                "content": "```\nInput: expression = \"(0|(1|0&1))\"\nOutput: 1\nExplanation: We can turn \"(0|(1|0&1))\" into \"(0|(0|0&1))\" using 1 operation.\nThe new expression evaluates to 0.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= expression.length <= 10^5`\n- `expression` only contains `'1'`, `'0'`, `'&'`, `'|'`, `'('`, and `')'`\n- All parentheses are properly matched.\n- There will be no empty parentheses (i.e: `\"()\"` is not a substring of `expression`).",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_operations_to_flip",
+    "helpers_run_signature": "(solution_class: type, expression: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_operations_to_flip(expression)",
+    "helpers_assert_name": "min_operations_to_flip",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_operations_to_flip, run_min_operations_to_flip\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumCostToChangeTheFinalValueOfExpression",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_operations_to_flip",
+                "signature": "(self, expression: str) -> int",
+                "body": "        # TODO: Implement min_operations_to_flip\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_operations_to_flip",
+                "signature": "(self, expression: str, expected: int)",
+                "parametrize": "expression, expected",
+                "test_cases": {
+                    "list": [
+                        "('1&(0|1)', 1)",
+                        "('(0&0)&(0&0&0)', 3)",
+                        "('(0|(1|0&1))', 1)",
+                        "('1', 1)",
+                        "('0', 1)",
+                        "('(((1))|(0))', 1)",
+                        "('1|(0&(1))', 1)",
+                        "('1|1|(0&0)&1', 1)",
+                        "('1&1', 1)",
+                        "('0|0', 1)",
+                        "('1|1', 2)",
+                        "('0&0', 2)",
+                        "('1&0', 1)",
+                        "('1|0&0', 1)",
+                        "('(1|1)&(1|1)', 2)",
+                        "('(0&0)|(0&0)', 2)",
+                        "('1|1|1|1', 2)",
+                        "('0&0&0&0', 2)",
+                        "('0&1&(1&((1)|0))', 1)",
+                        "('(1&(0&1&(0&0)))&0', 2)",
+                        "('1|((1&0))|(1&(1|(0|0)))', 2)",
+                        "('(1|0)&(0|0)|(1&(0|1&0))', 1)"
+                    ]
+                },
+                "body": "        result = run_min_operations_to_flip(Solution, expression)\n        assert_min_operations_to_flip(result, expected)"
+            },
+            {
+                "name": "test_min_operations_to_flip_near_limits",
+                "signature": "(self, expression: str, expected: int)",
+                "parametrize": "expression, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('1' + '|1' * 49999, 2, id='or-ones')",
+                        "pytest.param('0' + '&0' * 49999, 2, id='and-zeros')",
+                        "pytest.param('(' * 49999 + '1' + ')' * 49999, 1, id='deep-parentheses')",
+                        "pytest.param('(0&0)' + '&(0&0)' * 16000, 3, id='zero-groups')",
+                        "pytest.param('1|(' * 24999 + '1' + ')' * 24999, 2, id='right-nested-or')"
+                    ]
+                },
+                "body": "        result = run_min_operations_to_flip(Solution, expression)\n        assert_min_operations_to_flip(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_operations_to_flip, assert_min_operations_to_flip\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nexpression = '1&(0|1)'\nexpected = 1",
+    "playground_run": "result = run_min_operations_to_flip(Solution, expression)\nresult",
+    "playground_assert": "assert_min_operations_to_flip(result, expected)"
+}

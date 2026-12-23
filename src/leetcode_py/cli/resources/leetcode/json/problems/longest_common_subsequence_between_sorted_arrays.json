@@ -1,0 +1,110 @@
+{
+    "problem_name": "longest_common_subsequence_between_sorted_arrays",
+    "solution_class_name": "Solution",
+    "problem_number": "1940",
+    "problem_title": "Longest Common Subsequence Between Sorted Arrays",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, Counting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an array of integer arrays `arrays` where each `arrays[i]` is sorted in **strictly increasing** order, return *an integer array representing the **longest common subsequence** among **all** the arrays*.\n\nA **subsequence** is a sequence that can be derived from another sequence by deleting some elements (possibly none) without changing the order of the remaining elements.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: arrays = [[1,3,4],\n                 [1,4,7,9]]\nOutput: [1,4]\nExplanation: The longest common subsequence in the two arrays is [1,4].\n```"
+            },
+            {
+                "content": "```\nInput: arrays = [[2,3,6,8],\n                 [1,2,3,5,6,7,10],\n                 [2,3,4,6,9]]\nOutput: [2,3,6]\nExplanation: The longest common subsequence in all three arrays is [2,3,6].\n```"
+            },
+            {
+                "content": "```\nInput: arrays = [[1,2,3,4,5],\n                 [6,7,8]]\nOutput: []\nExplanation: There is no common subsequence between the two arrays.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= arrays.length <= 100`\n- `1 <= arrays[i].length <= 100`\n- `1 <= arrays[i][j] <= 100`\n- `arrays[i]` is sorted in **strictly increasing** order.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "longest_common_subsequence",
+    "helpers_run_signature": "(solution_class: type, arrays: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.longest_common_subsequence(arrays)",
+    "helpers_assert_name": "longest_common_subsequence",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_longest_common_subsequence, run_longest_common_subsequence\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "LongestCommonSubsequenceBetweenSortedArrays",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "longest_common_subsequence",
+                "signature": "(self, arrays: list[list[int]]) -> list[int]",
+                "body": "        # TODO: Implement longest_common_subsequence\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_longest_common_subsequence",
+                "signature": "(self, arrays: list[list[int]], expected: list[int])",
+                "parametrize": "arrays, expected",
+                "body": "        result = run_longest_common_subsequence(Solution, arrays)\n        assert_longest_common_subsequence(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([[1, 3, 4], [1, 4, 7, 9]], [1, 4])",
+                        "([[2, 3, 6, 8], [1, 2, 3, 5, 6, 7, 10], [2, 3, 4, 6, 9]], [2, 3, 6])",
+                        "([[1, 2, 3, 4, 5], [6, 7, 8]], [])",
+                        "([[1], [1]], [1])",
+                        "([[1], [2]], [])",
+                        "([[100], [100], [100]], [100])",
+                        "([[1, 100], [1, 100]], [1, 100])",
+                        "([[1, 2, 3], [1, 2, 3], [1, 2, 3]], [1, 2, 3])",
+                        "([[1, 2], [2, 3], [3, 4]], [])",
+                        "([[5, 10, 15, 20], [10, 20, 30]], [10, 20])",
+                        "([[1, 2, 3, 4, 5, 6], [2, 4, 6], [4, 6, 8]], [4, 6])",
+                        "([[7], [1, 3, 5, 7, 9], [6, 7, 8]], [7])",
+                        "([[1, 3, 5], [1, 3, 5], [2, 4, 6]], [])",
+                        "([[1, 2, 4, 5, 6, 7, 9, 10], [5, 6, 8, 9, 10, 12], [2, 3, 4, 5, 7, 8, 10, 11, 12], [3, 5, 6, 7, 8, 10, 11, 12]], [5, 10])",
+                        "([[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], [2, 6, 7, 8, 9, 11, 12], [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12]], [2, 6, 8, 9, 11, 12])",
+                        "([[1, 2, 3, 5, 6, 7, 9, 11, 12], [4, 5, 6, 7, 9, 10, 11]], [5, 6, 7, 9, 11])",
+                        "([[1, 3, 4, 5, 7, 9, 10, 11], [1, 4, 5, 6, 9, 10, 11, 12]], [1, 4, 5, 9, 10, 11])",
+                        "([[1, 2, 5, 6, 7, 9, 11], [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], [1, 2, 3, 5, 8, 10, 11]], [2, 5, 11])"
+                    ]
+                }
+            },
+            {
+                "name": "test_longest_common_subsequence_near_limits",
+                "signature": "(self, arrays: list[list[int]], expected: list[int])",
+                "parametrize": "arrays, expected",
+                "body": "        result = run_longest_common_subsequence(Solution, arrays)\n        assert_longest_common_subsequence(result, expected)",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([list(range(1, 101)) for _ in range(100)], list(range(1, 101)), id='all-identical')",
+                        "pytest.param([list(range(1, 101)) for _ in range(99)] + [[100]], [100], id='last-row-single')",
+                        "pytest.param([list(range(1, 101, 2)), list(range(2, 101, 2))] * 50, [], id='odd-even-disjoint')"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_longest_common_subsequence, assert_longest_common_subsequence\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narrays = [[1, 3, 4], [1, 4, 7, 9]]\nexpected = [1, 4]",
+    "playground_run": "result = run_longest_common_subsequence(Solution, arrays)\nresult",
+    "playground_assert": "assert_longest_common_subsequence(result, expected)"
+}

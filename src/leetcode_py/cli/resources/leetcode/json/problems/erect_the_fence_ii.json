@@ -1,0 +1,108 @@
+{
+    "problem_name": "erect_the_fence_ii",
+    "solution_class_name": "Solution",
+    "problem_number": "1924",
+    "problem_title": "Erect the Fence II",
+    "difficulty": "Hard",
+    "topics": "Array, Math, Geometry, Minimum Enclosing Circle",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a 2D integer array `trees` where <code>trees[i] = [x<sub>i</sub>, y<sub>i</sub>]</code> represents the location of the i<sup>th</sup> tree in the garden.\n\nYou are asked to fence the entire garden using the minimum length of rope possible. The garden is well-fenced only if **all the trees are enclosed** and the rope used **forms a perfect circle**. A tree is considered enclosed if it is inside or on the border of the circle.\n\nMore formally, you must form a circle using the rope with a center `(x, y)` and radius `r` where all trees lie inside or on the circle and `r` is **minimum**.\n\nReturn *the center and radius of the circle as a length 3 array* `[x, y, r]`. Answers within 10<sup>-5</sup> of the actual answer will be accepted.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1900-1999/1924.Erect%20the%20Fence%20II/images/trees1.png)\n\n```\nInput: trees = [[1,1],[2,2],[2,0],[2,4],[3,3],[4,2]]\nOutput: [2.00000,2.00000,2.00000]\nExplanation: The fence will have center = (2, 2) and radius = 2\n```"
+            },
+            {
+                "content": "![Example 2](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/1900-1999/1924.Erect%20the%20Fence%20II/images/trees2.png)\n\n```\nInput: trees = [[1,2],[2,2],[4,2]]\nOutput: [2.50000,2.00000,1.50000]\nExplanation: The fence will have center = (2.5, 2) and radius = 1.5\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= trees.length <= 3000`\n- `trees[i].length == 2`\n- <code>0 <= x<sub>i</sub>, y<sub>i</sub> <= 3000</code>",
+    "readme_additional": "",
+    "helpers_imports": "import math",
+    "helpers_content": "",
+    "helpers_run_name": "outer_trees",
+    "helpers_run_signature": "(solution_class: type, trees: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.outer_trees(trees)",
+    "helpers_assert_name": "outer_trees",
+    "helpers_assert_signature": "(result: list[float], expected: list[float]) -> bool",
+    "helpers_assert_body": "    assert len(result) == len(expected)\n    for got, want in zip(result, expected, strict=True):\n        assert math.isclose(got, want, rel_tol=0, abs_tol=1e-5), (result, expected)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_outer_trees, run_outer_trees\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ErectTheFenceII",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "outer_trees",
+                "signature": "(self, trees: list[list[int]]) -> list[float]",
+                "body": "        # TODO: Implement outer_trees\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_outer_trees",
+                "signature": "(self, trees: list[list[int]], expected: list[float])",
+                "parametrize": "trees, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 1], [2, 2], [2, 0], [2, 4], [3, 3], [4, 2]], [2.0, 2.0, 2.0])",
+                        "([[1, 2], [2, 2], [4, 2]], [2.5, 2.0, 1.5])",
+                        "([[0, 0]], [0.0, 0.0, 0.0])",
+                        "([[3000, 3000]], [3000.0, 3000.0, 0.0])",
+                        "([[0, 0], [3000, 3000]], [1500.0, 1500.0, 2121.3203435596424])",
+                        "([[5, 5], [5, 5], [5, 5]], [5.0, 5.0, 0.0])",
+                        "([[0, 0], [1, 1], [2, 2], [3, 3]], [1.5, 1.5, 2.1213203435596424])",
+                        "([[0, 0], [4, 0], [2, 2]], [2.0, 0.0, 2.0])",
+                        "([[0, 0], [4, 0], [2, 3]], [2.0, 0.8333333333333334, 2.1666666666666665])",
+                        "([[0, 0], [4, 0], [2, 1]], [2.0, 0.0, 2.0])",
+                        "([[0, 0], [10, 0], [5, 8]], [5.0, 2.4375, 5.5625])",
+                        "([[0, 0], [3000, 0], [3000, 3000], [0, 3000]], [1500.0, 1500.0, 2121.3203435596424])",
+                        "([[0, 0], [3000, 0], [1500, 1]], [1500.0, 0.0, 1500.0])",
+                        "([[0, 0], [3000, 0], [1500, 1501]], [1500.0, 0.9996668887408394, 1500.0003331112591])",
+                        "([[29, 9], [23, 28], [10, 2], [17, 12]], [16.5, 15.0, 14.534441853748634])",
+                        "([[6, 17], [23, 0], [5, 29], [3, 24], [14, 14], [30, 13], [22, 3]], [14.0, 14.5, 17.066048165876012])",
+                        "([[10, 4], [12, 30], [20, 19], [13, 21], [19, 22], [10, 14], [19, 29], [16, 17], [3, 6], [18, 4]], [12.067639257294429, 16.757294429708224, 14.069167180322317])",
+                        "([[13, 19], [1, 24], [26, 24], [22, 9], [26, 30], [10, 23], [11, 8], [30, 2], [13, 29], [21, 30], [12, 28], [1, 2], [11, 17], [19, 14], [1, 10]], [15.5, 14.214285714285714, 18.958870628552855])"
+                    ]
+                },
+                "body": "        result = run_outer_trees(Solution, trees)\n        assert_outer_trees(result, expected)"
+            },
+            {
+                "name": "test_outer_trees_near_limits",
+                "signature": "(self, trees: list[list[int]], expected: list[float])",
+                "parametrize": "trees, expected",
+                "test_cases": {
+                    "list": [
+                        "([[i, i] for i in range(3000)], [1499.5, 1499.5, 2120.613236778456])",
+                        "([[3000, 3000]] * 3000, [3000.0, 3000.0, 0.0])",
+                        "([[0, 0], [3000, 3000], [0, 3000], [3000, 0]] * 750, [1500.0, 1500.0, 2121.3203435596424])",
+                        "([[1000 + i % 50, 1000 + i // 50] for i in range(2998)] + [[0, 1500], [3000, 1500]], [1500.0, 1500.0, 1500.0])"
+                    ]
+                },
+                "body": "        result = run_outer_trees(Solution, trees)\n        assert_outer_trees(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_outer_trees, assert_outer_trees\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntrees = [[1, 1], [2, 2], [2, 0], [2, 4], [3, 3], [4, 2]]\nexpected = [2.0, 2.0, 2.0]",
+    "playground_run": "result = run_outer_trees(Solution, trees)\nresult",
+    "playground_assert": "assert_outer_trees(result, expected)"
+}

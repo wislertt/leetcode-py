@@ -1,0 +1,114 @@
+{
+    "problem_name": "sum_game",
+    "solution_class_name": "Solution",
+    "problem_number": "1927",
+    "problem_title": "Sum Game",
+    "difficulty": "Medium",
+    "topics": "Math, String, Greedy, Game Theory",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Alice and Bob take turns playing a game, with **Alice starting first**.\n\nYou are given a string `num` of **even length** consisting of digits and `'?'` characters. On each turn, a player will do the following if there is still at least one `'?'` in `num`:\n\n1. Choose an index `i` where `num[i] == '?'`.\n2. Replace `num[i]` with any digit between `'0'` and `'9'`.\n\nThe game ends when there are no more `'?'` characters in `num`.\n\nFor Bob to win, the sum of the digits in the first half of `num` must be **equal** to the sum of the digits in the second half. For Alice to win, the sums must **not be equal**.\n\n- For example, if the game ended with `num = \"243801\"`, then Bob wins because `2+4+3 = 8+0+1`. If the game ended with `num = \"243803\"`, then Alice wins because `2+4+3 != 8+0+3`.\n\nAssuming Alice and Bob play **optimally**, return `true` *if Alice will win and* `false` *if Bob will win*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: num = \"5023\"\nOutput: false\nExplanation: There are no moves to be made.\nThe sum of the first half is equal to the sum of the second half: 5 + 0 = 2 + 3.\n```"
+            },
+            {
+                "content": "```\nInput: num = \"25??\"\nOutput: true\nExplanation: Alice can replace one of the '?'s with '9' and it will be impossible for Bob to make the sums equal.\n```"
+            },
+            {
+                "content": "```\nInput: num = \"?3295???\"\nOutput: false\nExplanation: It can be proven that Bob will always win. One possible outcome is:\n- Alice replaces the first '?' with '9'. num = \"93295???\".\n- Bob replaces one of the '?' in the right half with '9'. num = \"932959??\".\n- Alice replaces one of the '?' in the right half with '2'. num = \"9329592?\".\n- Bob replaces the last '?' in the right half with '7'. num = \"93295927\".\nBob wins because 9 + 3 + 2 + 9 = 5 + 9 + 2 + 7.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= num.length <= 10^5`\n- `num.length` is **even**.\n- `num` consists of only digits and `'?'`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "sum_game",
+    "helpers_run_signature": "(solution_class: type, num: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.sum_game(num)",
+    "helpers_assert_name": "sum_game",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_sum_game, run_sum_game\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SumGame",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "sum_game",
+                "signature": "(self, num: str) -> bool",
+                "body": "        # TODO: Implement sum_game\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_sum_game",
+                "signature": "(self, num: str, expected: bool)",
+                "parametrize": "num, expected",
+                "test_cases": {
+                    "list": [
+                        "('5023', False)",
+                        "('25??', True)",
+                        "('?3295???', False)",
+                        "('00', False)",
+                        "('09', True)",
+                        "('??', False)",
+                        "('?0', True)",
+                        "('9???', True)",
+                        "('??90', False)",
+                        "('??99', True)",
+                        "('??81', False)",
+                        "('??80', True)",
+                        "('9?0?', True)",
+                        "('????00', True)",
+                        "('???009', True)",
+                        "('????????', False)",
+                        "('123321', False)",
+                        "('?9????99', True)"
+                    ]
+                },
+                "body": "        result = run_sum_game(Solution, num)\n        assert_sum_game(result, expected)"
+            },
+            {
+                "name": "test_sum_game_near_limits",
+                "signature": "(self, num: str, expected: bool)",
+                "parametrize": "num, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('?' * 100000, False, id='all-open')",
+                        "pytest.param('9' * 100000, False, id='all-nines')",
+                        "pytest.param('9' * 50000 + '0' * 50000, True, id='max-gap')",
+                        "pytest.param('?' * 50000 + '9' * 25001 + '0' * 24999, True, id='open-left-off-by-one')",
+                        "pytest.param('?' * 50000 + '9' * 50000, True, id='open-left-all-nines')",
+                        "pytest.param('?' * 50000 + '45' * 25000, False, id='open-left-balanced')",
+                        "pytest.param('?' * 99999 + '0', True, id='odd-open')"
+                    ]
+                },
+                "body": "        result = run_sum_game(Solution, num)\n        assert_sum_game(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_sum_game, assert_sum_game\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnum = '25??'\nexpected = True",
+    "playground_run": "result = run_sum_game(Solution, num)\nresult",
+    "playground_assert": "assert_sum_game(result, expected)"
+}

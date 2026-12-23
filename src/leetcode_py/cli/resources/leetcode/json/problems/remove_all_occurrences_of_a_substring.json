@@ -1,0 +1,112 @@
+{
+    "problem_name": "remove_all_occurrences_of_a_substring",
+    "solution_class_name": "Solution",
+    "problem_number": "1910",
+    "problem_title": "Remove All Occurrences of a Substring",
+    "difficulty": "Medium",
+    "topics": "String, Stack, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given two strings `s` and `part`, perform the following operation on `s` until **all** occurrences of the substring `part` are removed:\n\n- Find the **leftmost** occurrence of the substring `part` and **remove** it from `s`.\n\nReturn `s` *after removing all occurrences of* `part`.\n\nA **substring** is a contiguous sequence of characters in a string.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"daabcbaabcbc\", part = \"abc\"\nOutput: \"dab\"\nExplanation: The following operations are done:\n- s = \"daabcbaabcbc\", remove \"abc\" starting at index 2, so s = \"dabaabcbc\".\n- s = \"dabaabcbc\", remove \"abc\" starting at index 4, so s = \"dababc\".\n- s = \"dababc\", remove \"abc\" starting at index 3, so s = \"dab\".\nNow s has no occurrences of \"abc\".\n```"
+            },
+            {
+                "content": "```\nInput: s = \"axxxxyyyyb\", part = \"xy\"\nOutput: \"ab\"\nExplanation: The following operations are done:\n- s = \"axxxxyyyyb\", remove \"xy\" starting at index 4 so s = \"axxxyyyb\".\n- s = \"axxxyyyb\", remove \"xy\" starting at index 3 so s = \"axxyyb\".\n- s = \"axxyyb\", remove \"xy\" starting at index 2 so s = \"axyb\".\n- s = \"axyb\", remove \"xy\" starting at index 1 so s = \"ab\".\nNow s has no occurrences of \"xy\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 1000`\n- `1 <= part.length <= 1000`\n- `s` and `part` consists of lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "remove_occurrences",
+    "helpers_run_signature": "(solution_class: type, s: str, part: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.remove_occurrences(s, part)",
+    "helpers_assert_name": "remove_occurrences",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_remove_occurrences, run_remove_occurrences\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "RemoveAllOccurrencesOfASubstring",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "remove_occurrences",
+                "signature": "(self, s: str, part: str) -> str",
+                "body": "        # TODO: Implement remove_occurrences\n        return \"\""
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_remove_occurrences",
+                "signature": "(self, s: str, part: str, expected: str)",
+                "parametrize": "s, part, expected",
+                "body": "        result = run_remove_occurrences(Solution, s, part)\n        assert_remove_occurrences(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "('daabcbaabcbc', 'abc', 'dab')",
+                        "('axxxxyyyyb', 'xy', 'ab')",
+                        "('a', 'a', '')",
+                        "('a', 'b', 'a')",
+                        "('ab', 'abc', 'ab')",
+                        "('aaaaa', 'aa', 'a')",
+                        "('abababa', 'aba', 'b')",
+                        "('aaabbb', 'ab', '')",
+                        "('kpzzzz', 'kp', 'zzzz')",
+                        "('zzzzkp', 'kp', 'zzzz')",
+                        "('aabaabaafaab', 'aabaaf', 'aabaab')",
+                        "('ccccc', 'c', '')",
+                        "('hello', 'world', 'hello')",
+                        "('aabcbcd', 'abc', 'd')",
+                        "('baaaaaba', 'bab', 'baaaaaba')",
+                        "('abaabababaaba', 'aba', 'b')",
+                        "('aaaaabbaababbabaa', 'aab', 'babaa')",
+                        "('abbaaabaaba', 'bb', 'aaaabaaba')",
+                        "('abbbbaababababba', 'aaa', 'abbbbaababababba')",
+                        "('abaabbaabbbabababba', 'aa', 'abbbbbbabababba')"
+                    ]
+                }
+            },
+            {
+                "name": "test_remove_occurrences_near_limits",
+                "test_decorator": "",
+                "signature": "(self, s: str, part: str, expected: str)",
+                "parametrize": "s, part, expected",
+                "body": "        result = run_remove_occurrences(Solution, s, part)\n        assert_remove_occurrences(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "('a' * 1000, 'a', '')",
+                        "('ab' * 500, 'ab' * 500, '')",
+                        "('a' * 500 + 'b' * 500, 'ab', '')",
+                        "('a' * 1000, 'a' * 499 + 'b', 'a' * 1000)",
+                        "('a' * 999, 'a' * 1000, 'a' * 999)",
+                        "('a' * 1000, 'a' * 3, 'a')"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_remove_occurrences, assert_remove_occurrences\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'daabcbaabcbc'\npart = 'abc'\nexpected = 'dab'",
+    "playground_run": "result = run_remove_occurrences(Solution, s, part)\nresult",
+    "playground_assert": "assert_remove_occurrences(result, expected)"
+}

@@ -1,0 +1,105 @@
+{
+    "problem_name": "find_the_student_that_will_replace_the_chalk",
+    "solution_class_name": "Solution",
+    "problem_number": "1894",
+    "problem_title": "Find the Student that Will Replace the Chalk",
+    "difficulty": "Medium",
+    "topics": "Array, Binary Search, Simulation, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There are `n` students in a class numbered from `0` to `n - 1`. The teacher will give each student a problem starting with the student number `0`, then the student number `1`, and so on until the teacher reaches the student number `n - 1`. After that, the teacher will restart the process, starting with the student number `0` again.\n\nYou are given a **0-indexed** integer array `chalk` and an integer `k`. There are initially `k` pieces of chalk. When the student number `i` is given a problem to solve, they will use `chalk[i]` pieces of chalk to solve that problem. However, if the current number of chalk pieces is **strictly less** than `chalk[i]`, then the student number `i` will be asked to **replace** the chalk.\n\nReturn *the **index** of the student that will **replace** the chalk pieces*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: chalk = [5,1,5], k = 22\nOutput: 0\nExplanation: The students go in turns as follows:\n- Student number 0 uses 5 chalk, so k = 17.\n- Student number 1 uses 1 chalk, so k = 16.\n- Student number 2 uses 5 chalk, so k = 11.\n- Student number 0 uses 5 chalk, so k = 6.\n- Student number 1 uses 1 chalk, so k = 5.\n- Student number 2 uses 5 chalk, so k = 0.\nStudent number 0 does not have enough chalk, so they will have to replace it.\n```"
+            },
+            {
+                "content": "```\nInput: chalk = [3,4,1,2], k = 25\nOutput: 1\nExplanation: The students go in turns as follows:\n- Student number 0 uses 3 chalk so k = 22.\n- Student number 1 uses 4 chalk so k = 18.\n- Student number 2 uses 1 chalk so k = 17.\n- Student number 3 uses 2 chalk so k = 15.\n- Student number 0 uses 3 chalk so k = 12.\n- Student number 1 uses 4 chalk so k = 8.\n- Student number 2 uses 1 chalk so k = 7.\n- Student number 3 uses 2 chalk so k = 5.\n- Student number 0 uses 3 chalk so k = 2.\nStudent number 1 does not have enough chalk, so they will have to replace it.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `chalk.length == n`\n- `1 <= n <= 10^5`\n- `1 <= chalk[i] <= 10^5`\n- `1 <= k <= 10^9`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "chalk_replacer",
+    "helpers_run_signature": "(solution_class: type, chalk: list[int], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.chalk_replacer(chalk, k)",
+    "helpers_assert_name": "chalk_replacer",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_chalk_replacer, run_chalk_replacer\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindTheStudentThatWillReplaceTheChalk",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "chalk_replacer",
+                "signature": "(self, chalk: list[int], k: int) -> int",
+                "body": "        # TODO: Implement chalk_replacer\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_chalk_replacer",
+                "signature": "(self, chalk: list[int], k: int, expected: int)",
+                "parametrize": "chalk, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([5, 1, 5], 22, 0)",
+                        "([3, 4, 1, 2], 25, 1)",
+                        "([1], 1, 0)",
+                        "([5], 3, 0)",
+                        "([2, 3], 1, 0)",
+                        "([2, 3], 2, 1)",
+                        "([2, 3], 4, 1)",
+                        "([2, 3], 5, 0)",
+                        "([1, 2, 3, 4, 5], 14, 4)",
+                        "([1, 2, 3, 4, 5], 15, 0)",
+                        "([7, 7, 7], 20, 2)",
+                        "([5, 4, 3, 2, 1], 100, 2)",
+                        "([2, 13, 5, 8, 6, 10, 1], 231, 1)",
+                        "([3, 2, 8, 16, 17, 19, 3, 10], 55, 5)",
+                        "([14, 19, 9, 11, 3, 5], 23, 1)",
+                        "([3, 14, 16, 12, 11, 9, 7, 4], 83, 1)"
+                    ]
+                },
+                "body": "        result = run_chalk_replacer(Solution, chalk, k)\n        assert_chalk_replacer(result, expected)"
+            },
+            {
+                "name": "test_chalk_replacer_near_limits",
+                "signature": "(self, chalk: list[int], k: int, expected: int)",
+                "parametrize": "chalk, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([100000] * 100000, 10**9, 10000)",
+                        "([1] * 100000, 10**9, 0)",
+                        "([1] * 99999 + [100000], 99999, 99999)"
+                    ]
+                },
+                "body": "        result = run_chalk_replacer(Solution, chalk, k)\n        assert_chalk_replacer(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_chalk_replacer, assert_chalk_replacer\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nchalk = [5, 1, 5]\nk = 22\nexpected = 0",
+    "playground_run": "result = run_chalk_replacer(Solution, chalk, k)\nresult",
+    "playground_assert": "assert_chalk_replacer(result, expected)"
+}

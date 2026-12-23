@@ -1,0 +1,107 @@
+{
+    "problem_name": "count_number_of_special_subsequences",
+    "solution_class_name": "Solution",
+    "problem_number": "1955",
+    "problem_title": "Count Number of Special Subsequences",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A sequence is **special** if it consists of a **positive** number of `0`s, followed by a **positive** number of `1`s, then a **positive** number of `2`s.\n\n- For example, `[0,1,2]` and `[0,0,1,1,1,2]` are special.\n- In contrast, `[2,1,0]`, `[1]`, and `[0,1,2,0]` are not special.\n\nGiven an array `nums` (consisting of **only** integers `0`, `1`, and `2`), return *the **number of different subsequences** that are special*. Since the answer may be very large, **return it modulo** <code>10<sup>9</sup> + 7</code>.\n\nA **subsequence** of an array is a sequence that can be derived from the array by deleting some or no elements without changing the order of the remaining elements. Two subsequences are **different** if the **set of indices** chosen are different.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [0,1,2,2]\nOutput: 3\nExplanation: The special subsequences use the indices (0,1,2), (0,1,3) and (0,1,2,3).\n```"
+            },
+            {
+                "content": "```\nInput: nums = [2,2,0,0]\nOutput: 0\nExplanation: There are no special subsequences in [2,2,0,0].\n```"
+            },
+            {
+                "content": "```\nInput: nums = [0,1,2,0,1,2]\nOutput: 7\nExplanation: The special subsequences use the indices (0,1,2), (0,1,5), (0,1,2,5), (0,1,4,5), (0,3,4,5), (0,4,5) and (3,4,5).\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= nums.length <= 10^5`\n- `0 <= nums[i] <= 2`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_special_subsequences",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_special_subsequences(nums)",
+    "helpers_assert_name": "count_special_subsequences",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_special_subsequences, run_count_special_subsequences\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CountNumberOfSpecialSubsequences",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_special_subsequences",
+                "signature": "(self, nums: list[int]) -> int",
+                "body": "        # TODO: Implement count_special_subsequences\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_special_subsequences",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([0, 1, 2, 2], 3)",
+                        "([2, 2, 0, 0], 0)",
+                        "([0, 1, 2, 0, 1, 2], 7)",
+                        "([0], 0)",
+                        "([2], 0)",
+                        "([0, 1, 2], 1)",
+                        "([2, 1, 0], 0)",
+                        "([0, 1, 2, 0], 1)",
+                        "([0, 0, 1, 1, 1, 2], 21)",
+                        "([1, 1, 2, 2], 0)",
+                        "([0, 0, 0, 0], 0)",
+                        "([0, 0, 1, 1, 2, 2], 27)",
+                        "([2, 0, 0, 2, 2, 1, 1, 0], 0)",
+                        "([0, 1, 1, 1, 0, 0, 1, 1, 0, 2, 2], 147)",
+                        "([1, 1, 1, 1, 2, 1, 0, 1, 1, 1, 0, 2, 1, 0], 7)"
+                    ]
+                },
+                "body": "        result = run_count_special_subsequences(Solution, nums)\n        assert_count_special_subsequences(result, expected)"
+            },
+            {
+                "name": "test_count_special_subsequences_near_limits",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([0] * 33334 + [1] * 33333 + [2] * 33333, 990332613)",
+                        "([0, 1, 2] * 33333, 629845175)",
+                        "([2] * 100000, 0)"
+                    ]
+                },
+                "body": "        result = run_count_special_subsequences(Solution, nums)\n        assert_count_special_subsequences(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_special_subsequences, assert_count_special_subsequences\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [0, 1, 2, 2]\nexpected = 3",
+    "playground_run": "result = run_count_special_subsequences(Solution, nums)\nresult",
+    "playground_assert": "assert_count_special_subsequences(result, expected)"
+}

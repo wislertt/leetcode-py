@@ -1,0 +1,109 @@
+{
+    "problem_name": "delete_characters_to_make_fancy_string",
+    "solution_class_name": "Solution",
+    "problem_number": "1957",
+    "problem_title": "Delete Characters to Make Fancy String",
+    "difficulty": "Easy",
+    "topics": "String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A **fancy string** is a string where no **three** **consecutive** characters are equal.\n\nGiven a string `s`, delete the **minimum** possible number of characters from `s` to make it **fancy**.\n\nReturn *the final string after the deletion*. It can be shown that the answer will always be **unique**.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"leeetcode\"\nOutput: \"leetcode\"\nExplanation:\nRemove an 'e' from the first group of 'e's to create \"leetcode\".\nNo three consecutive characters are equal, so return \"leetcode\".\n```"
+            },
+            {
+                "content": "```\nInput: s = \"aaabaaaa\"\nOutput: \"aabaa\"\nExplanation:\nRemove an 'a' from the first group of 'a's to create \"aabaaaa\".\nRemove two 'a's from the second group of 'a's to create \"aabaa\".\nNo three consecutive characters are equal, so return \"aabaa\".\n```"
+            },
+            {
+                "content": "```\nInput: s = \"aab\"\nOutput: \"aab\"\nExplanation: No three consecutive characters are equal, so return \"aab\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 10^5`\n- `s` consists only of lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "make_fancy_string",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.make_fancy_string(s)",
+    "helpers_assert_name": "make_fancy_string",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_make_fancy_string, run_make_fancy_string\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DeleteCharactersToMakeFancyString",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "make_fancy_string",
+                "signature": "(self, s: str) -> str",
+                "body": "        # TODO: Implement make_fancy_string\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_make_fancy_string",
+                "parametrize": "s, expected",
+                "signature": "(self, s: str, expected: str)",
+                "body": "        result = run_make_fancy_string(Solution, s)\n        assert_make_fancy_string(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "('leeetcode', 'leetcode')",
+                        "('aaabaaaa', 'aabaa')",
+                        "('aab', 'aab')",
+                        "('a', 'a')",
+                        "('aa', 'aa')",
+                        "('aaa', 'aa')",
+                        "('zzzzzzzzzz', 'zz')",
+                        "('abcdefg', 'abcdefg')",
+                        "('aabbcc', 'aabbcc')",
+                        "('aaabbbccc', 'aabbcc')",
+                        "('aabaabaa', 'aabaabaa')",
+                        "('abbbbbbba', 'abba')",
+                        "('aaaaabaaaaa', 'aabaa')",
+                        "('xyzzz', 'xyzz')",
+                        "('babababa', 'babababa')",
+                        "('abbabababbaabaa', 'abbabababbaabaa')",
+                        "('ababaababbbbababaabbbbaa', 'ababaababbababaabbaa')"
+                    ]
+                }
+            },
+            {
+                "name": "test_make_fancy_string_near_limits",
+                "parametrize": "s, expected",
+                "signature": "(self, s: str, expected: str)",
+                "body": "        result = run_make_fancy_string(Solution, s)\n        assert_make_fancy_string(result, expected)",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 100000, 'aa', id=\"all-a\")",
+                        "pytest.param('ab' * 50000, 'ab' * 50000, id=\"alternating\")",
+                        "pytest.param('aaab' * 25000, 'aab' * 25000, id=\"triples\")"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_make_fancy_string, assert_make_fancy_string\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'leeetcode'\nexpected = 'leetcode'",
+    "playground_run": "result = run_make_fancy_string(Solution, s)\nresult",
+    "playground_assert": "assert_make_fancy_string(result, expected)"
+}

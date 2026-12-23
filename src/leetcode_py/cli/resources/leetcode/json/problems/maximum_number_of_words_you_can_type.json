@@ -1,0 +1,108 @@
+{
+    "problem_name": "maximum_number_of_words_you_can_type",
+    "solution_class_name": "Solution",
+    "problem_number": "1935",
+    "problem_title": "Maximum Number of Words You Can Type",
+    "difficulty": "Easy",
+    "topics": "Hash Table, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is a malfunctioning keyboard where some letter keys do not work. All other keys on the keyboard work properly.\n\nGiven a string `text` of words separated by a single space (no leading or trailing spaces) and a string `brokenLetters` of all **distinct** letter keys that are broken, return *the **number of words** in* `text` *you can fully type using this keyboard*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: text = \"hello world\", brokenLetters = \"ad\"\nOutput: 1\nExplanation: We cannot type \"world\" because the 'd' key is broken.\n```"
+            },
+            {
+                "content": "```\nInput: text = \"leet code\", brokenLetters = \"lt\"\nOutput: 1\nExplanation: We cannot type \"leet\" because the 'l' and 't' keys are broken.\n```"
+            },
+            {
+                "content": "```\nInput: text = \"leet code\", brokenLetters = \"e\"\nOutput: 0\nExplanation: We cannot type either word because the 'e' key is broken.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= text.length <= 10^4`\n- `0 <= brokenLetters.length <= 26`\n- `text` consists of words separated by a single space without any leading or trailing spaces.\n- Each word only consists of lowercase English letters.\n- `brokenLetters` consists of **distinct** lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "can_be_typed_words",
+    "helpers_run_signature": "(solution_class: type, text: str, broken_letters: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.can_be_typed_words(text, broken_letters)",
+    "helpers_assert_name": "can_be_typed_words",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_can_be_typed_words, run_can_be_typed_words\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumNumberOfWordsYouCanType",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "can_be_typed_words",
+                "signature": "(self, text: str, broken_letters: str) -> int",
+                "body": "        # TODO: Implement can_be_typed_words\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_can_be_typed_words",
+                "signature": "(self, text: str, broken_letters: str, expected: int)",
+                "parametrize": "text, broken_letters, expected",
+                "test_cases": {
+                    "list": [
+                        "('hello world', 'ad', 1)",
+                        "('leet code', 'lt', 1)",
+                        "('leet code', 'e', 0)",
+                        "('a', '', 1)",
+                        "('a', 'a', 0)",
+                        "('a', 'b', 1)",
+                        "('abc def ghi', '', 3)",
+                        "('abc def ghi', 'adg', 0)",
+                        "('abc def ghi', 'cfi', 0)",
+                        "('abc def ghi', 'xyz', 3)",
+                        "('the quick brown fox', 'o', 2)",
+                        "('aaa aaa bbb aaa', 'b', 3)",
+                        "('apple banana cherry date', 'an', 1)",
+                        "('zebra', 'abcdefghijklmnopqrstuvwxyz', 0)",
+                        "('one two three four five six', 'eo', 1)"
+                    ]
+                },
+                "body": "        result = run_can_be_typed_words(Solution, text, broken_letters)\n        assert_can_be_typed_words(result, expected)"
+            },
+            {
+                "name": "test_can_be_typed_words_near_limits",
+                "signature": "(self, text: str, broken_letters: str, expected: int)",
+                "parametrize": "text, broken_letters, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "('ab ' * 3333 + 'a', 'b', 1)",
+                        "('a' * 10000, '', 1)",
+                        "('a' * 10000, 'a', 0)",
+                        "('a ' * 4999 + 'a', 'z', 5000)"
+                    ]
+                },
+                "body": "        result = run_can_be_typed_words(Solution, text, broken_letters)\n        assert_can_be_typed_words(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_can_be_typed_words, assert_can_be_typed_words\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntext = 'hello world'\nbroken_letters = 'ad'\nexpected = 1",
+    "playground_run": "result = run_can_be_typed_words(Solution, text, broken_letters)\nresult",
+    "playground_assert": "assert_can_be_typed_words(result, expected)"
+}

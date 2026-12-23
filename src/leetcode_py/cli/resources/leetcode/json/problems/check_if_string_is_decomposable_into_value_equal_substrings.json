@@ -1,0 +1,115 @@
+{
+    "problem_name": "check_if_string_is_decomposable_into_value_equal_substrings",
+    "solution_class_name": "Solution",
+    "problem_number": "1933",
+    "problem_title": "Check if String Is Decomposable Into Value-Equal Substrings",
+    "difficulty": "Easy",
+    "topics": "String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A **value-equal** string is a string where **all** characters are the same.\n\n- For example, `\"1111\"` and `\"33\"` are value-equal strings.\n- In contrast, `\"123\"` is not a value-equal string.\n\nGiven a digit string `s`, decompose the string into some number of **consecutive value-equal** substrings where **exactly one** substring has a **length of** `2` and the remaining substrings have a **length of** `3`.\n\nReturn `true` *if you can decompose* `s` *according to the above rules. Otherwise, return* `false`.\n\nA **substring** is a contiguous sequence of characters in a string.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"000111000\"\nOutput: false\nExplanation: s cannot be decomposed according to the rules because [\"000\", \"111\", \"000\"] does not have a substring of length 2.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"00011111222\"\nOutput: true\nExplanation: s can be decomposed into [\"000\", \"111\", \"11\", \"222\"].\n```"
+            },
+            {
+                "content": "```\nInput: s = \"011100022233\"\nOutput: false\nExplanation: s cannot be decomposed according to the rules because of the first '0'.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 1000`\n- `s` consists of only digits `'0'` through `'9'`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "is_decomposable",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.is_decomposable(s)",
+    "helpers_assert_name": "is_decomposable",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_is_decomposable, run_is_decomposable\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CheckIfStringIsDecomposableIntoValueEqualSubstrings",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "is_decomposable",
+                "signature": "(self, s: str) -> bool",
+                "body": "        # TODO: Implement is_decomposable\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_is_decomposable",
+                "signature": "(self, s: str, expected: bool)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('000111000', False)",
+                        "('00011111222', True)",
+                        "('011100022233', False)",
+                        "('1', False)",
+                        "('11', True)",
+                        "('12', False)",
+                        "('111', False)",
+                        "('1111', False)",
+                        "('11111', True)",
+                        "('11111111', True)",
+                        "('1111111111', False)",
+                        "('00111', True)",
+                        "('11100', True)",
+                        "('0011', False)",
+                        "('11122333', True)",
+                        "('22233344', True)",
+                        "('2223334', False)",
+                        "('99999999999999', True)",
+                        "('000111222333', False)",
+                        "('5555566', False)"
+                    ]
+                },
+                "body": "        result = run_is_decomposable(Solution, s)\n        assert_is_decomposable(result, expected)"
+            },
+            {
+                "name": "test_is_decomposable_near_limits",
+                "signature": "(self, s: str, expected: bool)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('7' * 998, True, id=\"all-same-998\")",
+                        "pytest.param('7' * 999, False, id=\"all-same-999\")",
+                        "pytest.param('7' * 1000, False, id=\"all-same-1000\")",
+                        "pytest.param('111222' * 166 + '33', True, id=\"pair-at-end-998\")",
+                        "pytest.param('00' + '111222' * 166, True, id=\"pair-at-start-998\")",
+                        "pytest.param('12' * 500, False, id=\"alternating-1000\")"
+                    ]
+                },
+                "body": "        result = run_is_decomposable(Solution, s)\n        assert_is_decomposable(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_is_decomposable, assert_is_decomposable\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = '00011111222'\nexpected = True",
+    "playground_run": "result = run_is_decomposable(Solution, s)\nresult",
+    "playground_assert": "assert_is_decomposable(result, expected)"
+}

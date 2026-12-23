@@ -1,0 +1,112 @@
+{
+    "problem_name": "delete_duplicate_folders_in_system",
+    "solution_class_name": "Solution",
+    "problem_number": "1948",
+    "problem_title": "Delete Duplicate Folders in System",
+    "difficulty": "Hard",
+    "topics": "Array, Hash Table, String, Depth-First Search, Trie, Sorting, Hash Function",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Due to a bug, there are many duplicate folders in a file system. You are given a 2D array `paths`, where `paths[i]` is an array representing an absolute path to the i<sup>th</sup> folder in the file system.\n\n- For example, `[\"one\", \"two\", \"three\"]` represents the path `\"/one/two/three\"`.\n\nTwo folders (not necessarily on the same level) are **identical** if they contain the **same non-empty** set of identical subfolders and underlying subfolder structure. The folders **do not** need to be at the root level to be identical. If two or more folders are **identical**, then **mark** the folders as well as all their subfolders.\n\n- For example, folders `\"/a\"` and `\"/b\"` in the file structure below are identical. They (as well as their subfolders) should **all** be marked:\n    - `/a`\n    - `/a/x`\n    - `/a/x/y`\n    - `/a/z`\n    - `/b`\n    - `/b/x`\n    - `/b/x/y`\n    - `/b/z`\n- However, if the file structure also included the path `\"/b/w\"`, then the folders `\"/a\"` and `\"/b\"` would not be identical. Note that `\"/a/x\"` and `\"/b/x\"` would still be considered identical even with the added folder.\n\nOnce all the identical folders and their subfolders have been marked, the file system will **delete** all of them. The file system only runs the deletion once, so any folders that become identical after the initial deletion are not deleted.\n\nReturn *the 2D array* `ans` *containing the paths of the **remaining** folders after deleting all the marked folders. The paths may be returned in **any** order*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/07/19/lc-dupfolder1.jpg)\n\n```\nInput: paths = [[\"a\"],[\"c\"],[\"d\"],[\"a\",\"b\"],[\"c\",\"b\"],[\"d\",\"a\"]]\nOutput: [[\"d\"],[\"d\",\"a\"]]\nExplanation: The file structure is as shown.\nFolders \"/a\" and \"/c\" (and their subfolders) are marked for deletion because they both contain an empty\nfolder named \"b\".\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/07/19/lc-dupfolder2.jpg)\n\n```\nInput: paths = [[\"a\"],[\"c\"],[\"a\",\"b\"],[\"c\",\"b\"],[\"a\",\"b\",\"x\"],[\"a\",\"b\",\"x\",\"y\"],[\"w\"],[\"w\",\"y\"]]\nOutput: [[\"c\"],[\"c\",\"b\"],[\"a\"],[\"a\",\"b\"]]\nExplanation: The file structure is as shown.\nFolders \"/a/b/x\" and \"/w\" (and their subfolders) are marked for deletion because they both contain an empty folder named \"y\".\nNote that folders \"/a\" and \"/c\" are identical after the deletion, but they are not deleted because they were not marked beforehand.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2021/07/19/lc-dupfolder3.jpg)\n\n```\nInput: paths = [[\"a\",\"b\"],[\"c\",\"d\"],[\"c\"],[\"a\"]]\nOutput: [[\"c\"],[\"c\",\"d\"],[\"a\"],[\"a\",\"b\"]]\nExplanation: All folders are unique in the file system.\nNote that the returned array can be in a different order as the order does not matter.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= paths.length <= 2 * 10<sup>4</sup></code>\n- `1 <= paths[i].length <= 500`\n- `1 <= paths[i][j].length <= 10`\n- <code>1 <= sum(paths[i][j].length) <= 2 * 10<sup>5</sup></code>\n- `path[i][j]` consists of lowercase English letters.\n- No two paths lead to the same folder.\n- For any folder not at the root level, its parent folder will also be in the input.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "delete_duplicate_folder",
+    "helpers_run_signature": "(solution_class: type, paths: list[list[str]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.delete_duplicate_folder(paths)",
+    "helpers_assert_name": "delete_duplicate_folder",
+    "helpers_assert_signature": "(result: list[list[str]], expected: list[list[str]]) -> bool",
+    "helpers_assert_body": "    assert sorted(result) == sorted(expected)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_delete_duplicate_folder, run_delete_duplicate_folder\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DeleteDuplicateFoldersInSystem",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "delete_duplicate_folder",
+                "signature": "(self, paths: list[list[str]]) -> list[list[str]]",
+                "body": "        # TODO: Implement delete_duplicate_folder\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_delete_duplicate_folder",
+                "signature": "(self, paths: list[list[str]], expected: list[list[str]])",
+                "parametrize": "paths, expected",
+                "test_cases": {
+                    "list": [
+                        "([['a'], ['c'], ['d'], ['a', 'b'], ['c', 'b'], ['d', 'a']], [['d'], ['d', 'a']])",
+                        "([['a'], ['c'], ['a', 'b'], ['c', 'b'], ['a', 'b', 'x'], ['a', 'b', 'x', 'y'], ['w'], ['w', 'y']], [['c'], ['c', 'b'], ['a'], ['a', 'b']])",
+                        "([['a', 'b'], ['c', 'd'], ['c'], ['a']], [['c'], ['c', 'd'], ['a'], ['a', 'b']])",
+                        "([['a']], [['a']])",
+                        "([['a'], ['b'], ['c']], [['a'], ['b'], ['c']])",
+                        "([['a'], ['a', 'x'], ['b'], ['b', 'x']], [])",
+                        "([['a'], ['a', 'x'], ['a', 'x', 'y'], ['a', 'z'], ['b'], ['b', 'x'], ['b', 'x', 'y'], ['b', 'z']], [])",
+                        "([['a'], ['a', 'x'], ['a', 'x', 'y'], ['a', 'z'], ['b'], ['b', 'x'], ['b', 'x', 'y'], ['b', 'z'], ['b', 'w']], [['a'], ['a', 'z'], ['b'], ['b', 'z'], ['b', 'w']])",
+                        "([['a'], ['a', 'x'], ['b'], ['b', 'y']], [['a'], ['a', 'x'], ['b'], ['b', 'y']])",
+                        "([['a'], ['a', 'x'], ['a', 'x', 'y'], ['b'], ['b', 'x']], [['a'], ['a', 'x'], ['a', 'x', 'y'], ['b'], ['b', 'x']])",
+                        "([['a'], ['a', 'a'], ['a', 'a', 'a'], ['a', 'a', 'a', 'a']], [['a'], ['a', 'a'], ['a', 'a', 'a'], ['a', 'a', 'a', 'a']])",
+                        "([['a'], ['a', 'b'], ['a', 'b', 'c'], ['d'], ['d', 'a'], ['d', 'a', 'b'], ['d', 'a', 'b', 'c']], [['d']])",
+                        "([['p'], ['p', 'q'], ['p', 'q', 'r'], ['s'], ['s', 'q'], ['s', 'q', 'r'], ['t'], ['t', 'q']], [['t'], ['t', 'q']])",
+                        "([['a'], ['a', 'bc'], ['d'], ['d', 'b'], ['d', 'c']], [['a'], ['a', 'bc'], ['d'], ['d', 'b'], ['d', 'c']])",
+                        "([['a'], ['b'], ['b', 'a'], ['b', 'a', 'a'], ['a', 'a']], [['b']])",
+                        "([['a', 'a', 'b', 'a'], ['a', 'a', 'b'], ['a', 'a'], ['a', 'b'], ['a', 'b', 'b'], ['a'], ['a', 'a', 'a', 'a'], ['a', 'a', 'a']], [['a', 'a'], ['a', 'b'], ['a', 'b', 'b'], ['a']])",
+                        "([['a', 'a', 'a'], ['b', 'a', 'b'], ['b', 'b'], ['a'], ['a', 'a'], ['b'], ['b', 'a'], ['b', 'b', 'b', 'a'], ['b', 'b', 'b']], [['b', 'a', 'b'], ['b', 'b'], ['a'], ['b'], ['b', 'a']])",
+                        "([['a'], ['b', 'a'], ['a', 'a'], ['b'], ['b', 'a', 'a']], [['b']])",
+                        "([['a', 'b', 'a'], ['a', 'a'], ['a', 'b'], ['a'], ['a', 'a', 'a'], ['a', 'b', 'b', 'a'], ['b'], ['a', 'b', 'a', 'a'], ['a', 'b', 'b']], [['a', 'b'], ['a'], ['b']])"
+                    ]
+                },
+                "body": "        result = run_delete_duplicate_folder(Solution, paths)\n        assert_delete_duplicate_folder(result, expected)"
+            },
+            {
+                "name": "test_delete_duplicate_folder_near_limits",
+                "signature": "(self, paths: list[list[str]], expected: list[list[str]])",
+                "parametrize": "paths, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([[chr(97 + i % 26) + chr(97 + i // 26 % 26) + chr(97 + i // 676 % 26) + chr(97 + i // 17576)] for i in range(20000)], [[chr(97 + i % 26) + chr(97 + i // 26 % 26) + chr(97 + i // 676 % 26) + chr(97 + i // 17576)] for i in range(20000)])",
+                        "([['p'], ['q']] + [[r, chr(97 + i % 26) + chr(97 + i // 26 % 26) + chr(97 + i // 676 % 26) + chr(97 + i // 17576)] for r in 'pq' for i in range(9999)], [])",
+                        "([['a'] * d for d in range(1, 501)], [['a'] * d for d in range(1, 501)])",
+                        "([[r] + ['a'] * d for r in 'pq' for d in range(400)], [])"
+                    ]
+                },
+                "body": "        result = run_delete_duplicate_folder(Solution, paths)\n        assert_delete_duplicate_folder(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_delete_duplicate_folder, assert_delete_duplicate_folder\nfrom solution import Solution",
+    "playground_setup": "# Example test case\npaths = [['a'], ['c'], ['d'], ['a', 'b'], ['c', 'b'], ['d', 'a']]\nexpected = [['d'], ['d', 'a']]",
+    "playground_run": "result = run_delete_duplicate_folder(Solution, paths)\nresult",
+    "playground_assert": "assert_delete_duplicate_folder(result, expected)"
+}
