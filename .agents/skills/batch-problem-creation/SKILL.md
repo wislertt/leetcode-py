@@ -24,7 +24,7 @@ Run `batch.py claim`. On `UNCOMMITTED CHANGES`, show the user the list it prints
 On `BATCH EXISTS`, find out what that batch is before you change anything, and ask the user when you cannot tell:
 
 - Still running: stop. Two batches cannot share a worktree.
-- Interrupted, to resume: run `batch.py claim --resume`. With no problem done or failed yet, go on with `manifest` below, which adds nothing to a full one. Otherwise go to "Spawn".
+- Interrupted, to resume: run `batch.py claim --resume`. With no problem done or failed yet, run `batch.py manifest` with no count, which fills the manifest to the count the batch saved. When it has none, ask the user for the count. Otherwise go to "Spawn".
 - Abandoned: do "Stop every subagent" in step 2, run `batch.py abandon`, check its list, then `batch.py abandon --yes` and claim again. It keeps the problems that passed, so the user commits or removes those before the claim.
 
 Then run `batch.py manifest {count}`, or `batch.py manifest --unscrapable` for that keyword. It scrapes each pick and prints one line for it. Only a `QUEUE` line gets built. File each `NON_PYTHON` and `PREMIUM` number in `unscrapable.py` as `(number, "kebab-name")`, with the name from its line:
@@ -34,7 +34,7 @@ Then run `batch.py manifest {count}`, or `batch.py manifest --unscrapable` for t
 - `FAILED`: the lookup failed, which says nothing about the problem. File nothing and retry once. When every number is `FAILED`, the network or LeetCode is blocking you, so stop and tell the user.
 - `NOT_FOUND`: LeetCode has no problem with that number. File nothing and tell the user. Another number takes its place.
 
-Run the same command again until the manifest holds the count, or the run prints only its total and `FAILED` numbers you already retried. In the second case, go on with a smaller batch and tell the user where each lost number went. Finish the manifest before the first spawn, because each created problem changes what the picker returns.
+Run `batch.py manifest` again, with no count, until the manifest holds the count, or the run prints only its total and `FAILED` numbers you already retried. In the second case, go on with a smaller batch and tell the user where each lost number went. Finish the manifest before the first spawn, because each created problem changes what the picker returns.
 
 When `batch.py status --list` shows an `unscrapable` source, read [`web-flow.md`](web-flow.md) and fetch those statements now.
 
@@ -117,7 +117,7 @@ Spawn one waiting number at a time, follow the whole prompt above yourself, from
 
 ### Stop every subagent
 
-Do this before step 3, and before every `batch.py abandon` of a batch that still had work. A subagent can write after its report, and one logged as `LOST` can still be alive. The gates miss most of what it writes after them, so wrong content reaches the commit, and after `abandon` its files stay behind.
+Do this before step 3, and before every `batch.py abandon`. A subagent can write after its report, and one logged as `LOST` can still be alive. The gates miss most of what it writes after them, so wrong content reaches the commit, and after `abandon` its files stay behind.
 
 Stop every subagent this batch started, with your tool, then read the tool's list and confirm that none still runs. When your tool cannot stop one, wait until it ends. When you cannot see them, as with those of an earlier session, ask the user to end that session and confirm it.
 

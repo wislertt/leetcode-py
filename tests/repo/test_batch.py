@@ -109,6 +109,45 @@ def test_a_resume_accepts_the_uncommitted_files_of_its_batch(run: Run) -> None:
     assert _states(run) == {7: "done", 8: "waiting"}
 
 
+def test_a_resumed_manifest_keeps_the_count_of_the_batch(
+    run: Run, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _offer(monkeypatch, 7)
+    _start(run, 2)
+    run("claim", "--resume")
+    _offer(monkeypatch, 7, 8, 9)
+
+    assert "2 problems in the manifest, target: 2" in run("manifest")
+
+    assert _states(run) == {7: "waiting", 8: "waiting"}
+
+
+def test_a_resumed_manifest_keeps_to_the_unscrapable_queue(
+    run: Run, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    run("claim")
+    run("manifest", "--unscrapable")
+    run("claim", "--resume")
+    picks = [
+        {"problem_number": n, "problem_name": f"problem-{n}", "tag_name": "none", "source": source}
+        for n, source in ((7, "unscrapable"), (8, "new"))
+    ]
+    monkeypatch.setattr(batch, "get_next_problems", lambda _count: picks)
+
+    run("manifest")
+
+    assert _states(run) == {7: "waiting"}
+
+
+def test_a_manifest_with_no_saved_count_asks_for_one(run: Run) -> None:
+    run("claim")
+
+    with pytest.raises(SystemExit, match="no saved count"):
+        run("manifest")
+
+    assert _states(run) == {}
+
+
 def test_a_passed_problem_leaves_the_queue(run: Run) -> None:
     _start(run, 2)
     token = _spawn(run, 7)

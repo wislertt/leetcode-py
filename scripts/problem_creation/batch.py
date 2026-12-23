@@ -25,6 +25,7 @@ from leetcode_py.tools.scraper import LeetCodeScraper, PremiumProblemError
 
 BATCH = Path(".scratch/batch")
 MANIFEST = BATCH / "manifest.txt"
+TARGET = BATCH / "target.json"
 ATTEMPTS = BATCH / "attempts"
 RESUMED = BATCH / "resumed"
 BACKUPS = BATCH / "backups"
@@ -275,8 +276,19 @@ def _scrape(number: int) -> tuple[str, str]:
     return "QUEUE", slug
 
 
-def manifest(count: int | None) -> None:
-    """Fill the manifest up to `count` problems, or with the whole unscrapable queue."""
+def _target(count: int | None, unscrapable: bool) -> int | None:
+    """Save what the user asked for, or read it back. None is the whole unscrapable queue."""
+    if count is None and not unscrapable:
+        if not TARGET.exists():
+            sys.exit("this batch has no saved count: give COUNT or --unscrapable")
+        return json.loads(TARGET.read_text(encoding="utf-8"))
+    TARGET.write_text(json.dumps(count), encoding="utf-8")
+    return count
+
+
+def manifest(count: int | None, unscrapable: bool) -> None:
+    """Fill the manifest up to the target."""
+    count = _target(count, unscrapable)
     problems, not_found = _read_manifest()
     picks = get_next_problems(FALLBACK_MAX_PROBLEM)
     if count is None:
@@ -298,7 +310,9 @@ def manifest(count: int | None) -> None:
         slots -= kind != "NOT_FOUND"
         print(kind, number, name)
     problems, _ = _read_manifest()
-    print(f"{sum(not problem.skipped for problem in problems.values())} problems in the manifest")
+    total = sum(not problem.skipped for problem in problems.values())
+    target = "the unscrapable queue" if count is None else count
+    print(f"{total} problems in the manifest, target: {target}")
 
 
 def spawn(numbers: list[int]) -> None:
@@ -499,8 +513,8 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
         "--resume", action="store_true", help="go on with it, and log every running attempt as LOST"
     )
     sub = command("manifest", "Pick and scrape problems until the manifest holds COUNT.")
-    size = sub.add_mutually_exclusive_group(required=True)
-    size.add_argument("count", type=int, nargs="?")
+    size = sub.add_mutually_exclusive_group()
+    size.add_argument("count", type=int, nargs="?", help="default: the one this batch saved")
     size.add_argument("--unscrapable", action="store_true", help="take that whole queue instead")
     sub = command("status", "Show what runs and what waits.")
     sub.add_argument(
@@ -532,7 +546,7 @@ def main(argv: list[str] | None = None) -> None:
         case "claim":
             claim(args.resume)
         case "manifest":
-            manifest(None if args.unscrapable else args.count)
+            manifest(args.count, args.unscrapable)
         case "status":
             status(args.list)
         case "spawn":
