@@ -1,0 +1,92 @@
+{
+    "problem_name": "intersection_of_three_sorted_arrays",
+    "solution_class_name": "Solution",
+    "problem_number": "1213",
+    "problem_title": "Intersection of Three Sorted Arrays",
+    "difficulty": "Easy",
+    "topics": "Array, Hash Table, Binary Search, Counting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given three integer arrays `arr1`, `arr2` and `arr3` **sorted** in **strictly increasing** order, return a sorted array of **only** the integers that appeared in **all** three arrays.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: arr1 = [1,2,3,4,5], arr2 = [1,2,5,7,9], arr3 = [1,3,4,5,8]\nOutput: [1,5]\nExplanation: Only 1 and 5 appeared in the three arrays.\n```"
+            },
+            {
+                "content": "```\nInput: arr1 = [197,418,523,876,1356], arr2 = [501,880,1593,1710,1870], arr3 = [521,682,1337,1395,1764]\nOutput: []\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= arr1.length, arr2.length, arr3.length <= 1000`\n- `1 <= arr1[i], arr2[i], arr3[i] <= 2000`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "arrays_intersection",
+    "helpers_run_signature": "(solution_class: type, arr1: list[int], arr2: list[int], arr3: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.arrays_intersection(arr1, arr2, arr3)",
+    "helpers_assert_name": "arrays_intersection",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_arrays_intersection, run_arrays_intersection\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "IntersectionOfThreeSortedArrays",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "arrays_intersection",
+                "signature": "(self, arr1: list[int], arr2: list[int], arr3: list[int]) -> list[int]",
+                "body": "        # TODO: Implement arrays_intersection\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_arrays_intersection",
+                "signature": "(self, arr1: list[int], arr2: list[int], arr3: list[int], expected: list[int])",
+                "parametrize": "arr1, arr2, arr3, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3, 4, 5], [1, 2, 5, 7, 9], [1, 3, 4, 5, 8], [1, 5])",
+                        "([197, 418, 523, 876, 1356], [501, 880, 1593, 1710, 1870], [521, 682, 1337, 1395, 1764], [])",
+                        "([1], [1], [1], [1])",
+                        "([1], [1], [2], [])",
+                        "([1, 2000], [1, 2000], [1, 2000], [1, 2000])",
+                        "([2000], [1, 1999, 2000], [2, 2000], [2000])",
+                        "([1, 2, 3], [4, 5, 6], [7, 8, 9], [])",
+                        "([1, 2, 3], [1, 2, 3], [4, 5, 6], [])",
+                        "([1, 2], [2, 3], [1, 3], [])",
+                        "([5], [1, 2, 3, 4, 5, 6], [3, 4, 5], [5])",
+                        "([1, 3, 5, 7], [2, 4, 6, 8], [1, 2, 3, 4], [])",
+                        "([3, 6, 8, 9, 14, 15], [3, 4, 7, 9, 10, 15], [2, 5, 8, 9, 11, 15], [9, 15])",
+                        "([1, 3, 4, 6, 7, 12, 14, 15], [7, 8, 9, 10, 12, 13, 14, 15], [3, 4, 5, 7, 8, 9, 10, 13], [7])",
+                        "([1, 2, 3, 5, 6, 7, 8, 9, 10, 14], [2, 4, 5, 7, 9, 10, 11, 13, 14, 15], [1, 4, 5, 7, 8, 9, 10, 13, 14, 15], [5, 7, 9, 10, 14])",
+                        "(list(range(1, 1001)), list(range(2, 2001, 2)), list(range(3, 2001, 3)), list(range(6, 1001, 6)))",
+                        "(list(range(1001, 2001)), list(range(1001, 2001)), list(range(1001, 2001)), list(range(1001, 2001)))",
+                        "(list(range(1, 1001)), list(range(1001, 2001)), list(range(1, 2001, 2)), [])"
+                    ]
+                },
+                "body": "        result = run_arrays_intersection(Solution, arr1, arr2, arr3)\n        assert_arrays_intersection(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_arrays_intersection, assert_arrays_intersection\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narr1 = [1, 2, 3, 4, 5]\narr2 = [1, 2, 5, 7, 9]\narr3 = [1, 3, 4, 5, 8]\nexpected = [1, 5]",
+    "playground_run": "result = run_arrays_intersection(Solution, arr1, arr2, arr3)\nresult",
+    "playground_assert": "assert_arrays_intersection(result, expected)"
+}

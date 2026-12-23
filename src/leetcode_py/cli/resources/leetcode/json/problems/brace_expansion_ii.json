@@ -1,0 +1,100 @@
+{
+    "problem_name": "brace_expansion_ii",
+    "solution_class_name": "Solution",
+    "problem_number": "1096",
+    "problem_title": "Brace Expansion II",
+    "difficulty": "Hard",
+    "topics": "Hash Table, String, Backtracking, Stack, Breadth-First Search, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Under the grammar given below, strings can represent a set of lowercase words. Let `R(expr)` denote the set of words the expression represents.\n\nThe grammar can best be understood through simple examples:\n\n- Single letters represent a singleton set containing that word.\n    - `R(\"a\") = {\"a\"}`\n    - `R(\"w\") = {\"w\"}`\n- When we take a comma-delimited list of two or more expressions, we take the union of possibilities.\n    - `R(\"{a,b,c}\") = {\"a\",\"b\",\"c\"}`\n    - `R(\"{{a,b},{b,c}}\") = {\"a\",\"b\",\"c\"}` (notice the final set only contains each word at most once)\n- When we concatenate two expressions, we take the set of possible concatenations between two words where the first word comes from the first expression and the second word comes from the second expression.\n    - `R(\"{a,b}{c,d}\") = {\"ac\",\"ad\",\"bc\",\"bd\"}`\n    - `R(\"a{b,c}{d,e}f{g,h}\") = {\"abdfg\", \"abdfh\", \"abefg\", \"abefh\", \"acdfg\", \"acdfh\", \"acefg\", \"acefh\"}`\n\nFormally, the three rules for our grammar:\n\n- For every lowercase letter `x`, we have `R(x) = {x}`.\n- For expressions <code>e<sub>1</sub>, e<sub>2</sub>, ... , e<sub>k</sub></code> with `k >= 2`, we have <code>R({e<sub>1</sub>, e<sub>2</sub>, ...}) = R(e<sub>1</sub>) ∪ R(e<sub>2</sub>) ∪ ...</code>\n- For expressions <code>e<sub>1</sub></code> and <code>e<sub>2</sub></code>, we have <code>R(e<sub>1</sub> + e<sub>2</sub>) = {a + b for (a, b) in R(e<sub>1</sub>) × R(e<sub>2</sub>)}</code>, where `+` denotes concatenation, and `×` denotes the cartesian product.\n\nGiven an expression representing a set of words under the given grammar, return *the sorted list of words that the expression represents*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: expression = \"{a,b}{c,{d,e}}\"\nOutput: [\"ac\",\"ad\",\"ae\",\"bc\",\"bd\",\"be\"]\n```"
+            },
+            {
+                "content": "```\nInput: expression = \"{{a,z},a{b,c},{ab,z}}\"\nOutput: [\"a\",\"ab\",\"ac\",\"z\"]\nExplanation: Each distinct word is written only once in the final answer.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= expression.length <= 60`\n- `expression[i]` consists of `'{'`, `'}'`, `','` or lowercase English letters.\n- The given `expression` represents a set of words based on the grammar given in the description.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "brace_expansion_ii",
+    "helpers_run_signature": "(solution_class: type, expression: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.brace_expansion_ii(expression)",
+    "helpers_assert_name": "brace_expansion_ii",
+    "helpers_assert_signature": "(result: list[str], expected: list[str]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_brace_expansion_ii, run_brace_expansion_ii\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "BraceExpansionII",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "brace_expansion_ii",
+                "signature": "(self, expression: str) -> list[str]",
+                "body": "        # TODO: Implement brace_expansion_ii\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_brace_expansion_ii",
+                "signature": "(self, expression: str, expected: list[str])",
+                "parametrize": "expression, expected",
+                "test_cases": {
+                    "list": [
+                        "('{a,b}{c,{d,e}}', ['ac', 'ad', 'ae', 'bc', 'bd', 'be'])",
+                        "('{{a,z},a{b,c},{ab,z}}', ['a', 'ab', 'ac', 'z'])",
+                        "('a', ['a'])",
+                        "('w', ['w'])",
+                        "('{a,b,c}', ['a', 'b', 'c'])",
+                        "('{{a,b},{b,c}}', ['a', 'b', 'c'])",
+                        "('{a,b}{c,d}', ['ac', 'ad', 'bc', 'bd'])",
+                        "('a{b,c}{d,e}f{g,h}', ['abdfg', 'abdfh', 'abefg', 'abefh', 'acdfg', 'acdfh', 'acefg', 'acefh'])",
+                        "('leetcode', ['leetcode'])",
+                        "('abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefgh', ['abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefgh'])",
+                        "('{z,y,x,b,a}', ['a', 'b', 'x', 'y', 'z'])",
+                        "('{a,a}', ['a'])",
+                        "('{a,a}{a,a}{a,a}{a,a}{a,a}{a,a}{a,a}{a,a}{a,a}{a,a}{a,a}{a,a}', ['aaaaaaaaaaaa'])",
+                        "('{a,aa}{a,aa}{a,aa}', ['aaa', 'aaaa', 'aaaaa', 'aaaaaa'])",
+                        "('{{{{{a,b},c},d},e},f}', ['a', 'b', 'c', 'd', 'e', 'f'])",
+                        "('x{a,b}y', ['xay', 'xby'])",
+                        "('{ab,a}{c,bc}', ['abbc', 'abc', 'ac'])",
+                        "('{a,b{c,d{e,f{g,h}}}}', ['a', 'bc', 'bde', 'bdfg', 'bdfh'])",
+                        "('{{a,b}{c,d},{a,b}c,e}', ['ac', 'ad', 'bc', 'bd', 'e'])",
+                        "('{a{x,y},b}{c,{d,e}z}', ['axc', 'axdz', 'axez', 'ayc', 'aydz', 'ayez', 'bc', 'bdz', 'bez'])",
+                        "('{{b{acc,baa},{a,a,cca},{b,cc,bbc}c}b,a}', ['a', 'ab', 'baccb', 'bbaab', 'bbccb', 'bcb', 'ccab', 'cccb'])",
+                        "('cc{{{ba,cba,bc},{a,ab,bac}}a,baa,b}', ['ccaa', 'ccaba', 'ccb', 'ccbaa', 'ccbaca', 'ccbca', 'cccbaa'])",
+                        "('{a,{a,aba,b{bbc,c}},b}a', ['aa', 'abaa', 'ba', 'bbbca', 'bca'])",
+                        "('b{bc,{{bb,bc},{aab,ac}}}', ['baab', 'bac', 'bbb', 'bbc'])",
+                        "('{{ba{c,cb,aaa},{ac,bcc,a},c}c,cb}a', ['aca', 'acca', 'baaaaca', 'bacbca', 'bacca', 'bccca', 'cba', 'cca'])"
+                    ]
+                },
+                "body": "        result = run_brace_expansion_ii(Solution, expression)\n        assert_brace_expansion_ii(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_brace_expansion_ii, assert_brace_expansion_ii\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nexpression = '{a,b}{c,{d,e}}'\nexpected = ['ac', 'ad', 'ae', 'bc', 'bd', 'be']",
+    "playground_run": "result = run_brace_expansion_ii(Solution, expression)\nresult",
+    "playground_assert": "assert_brace_expansion_ii(result, expected)"
+}

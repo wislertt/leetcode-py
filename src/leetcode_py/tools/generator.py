@@ -172,6 +172,17 @@ def merge_tags(data: dict) -> dict:
     return data
 
 
+def _escape_braces(data: dict) -> dict:
+    """Keep text such as `{{a,b},c}` from being read as template code."""
+    # cookiecutter copies a key that starts with an underscore as it is
+    return {
+        key: re.sub(r"\{[{%#]", lambda opening: f"{{{{ '{opening[0]}' }}}}", value)
+        if isinstance(value, str) and not key.startswith("_")
+        else value
+        for key, value in data.items()
+    }
+
+
 def generate_from_template(data: dict, template_dir: Path, output_dir: Path) -> None:
     """Generate problem files using cookiecutter template."""
     try:
@@ -188,7 +199,7 @@ def generate_from_template(data: dict, template_dir: Path, output_dir: Path) -> 
             )
             cookiecutter(
                 str(clean_template),
-                extra_context=data,
+                extra_context=_escape_braces(data),
                 no_input=True,
                 overwrite_if_exists=True,
                 output_dir=str(output_dir),

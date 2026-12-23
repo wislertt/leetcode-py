@@ -1,3 +1,0 @@
-- **Stale steering**: `.agents/skills/verify-leetcode-py/SKILL.md` called `live-scrape` the one check that is not required, but no check is: the live `main` ruleset names `semantic-pull-request` and targets no branch, and `.github/settings.yml` requires none. Its capture command also failed on the cleanup block, which deletes the log folder. Fixed both. `CONTRIBUTING.md` still has the `live-scrape` claim, from `CONTRIBUTING_CHECKS` in `bakefile.py`.
-- **Automated checks**: `ignorePatterns` in `oxfmt.config.ts` is empty, so each `bake lint` has oxfmt rewrite 1491 generated pages in `docs/site/problems/` and `docs/site/catalog/`, and then `gen-problems` and `gen-catalog` write them back.
-- **Read**: `docs/agents/debrief.md`

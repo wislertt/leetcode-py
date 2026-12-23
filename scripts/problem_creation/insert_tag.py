@@ -17,7 +17,7 @@ def insert_tag(tag: str, name: str) -> None:
     with open(TAGS_PATH, encoding="utf-8") as f:
         lines = f.read().splitlines()
     start = next(
-        (i for i, line in enumerate(lines) if line.strip() == f"{tag}: ["),
+        (i for i, line in enumerate(lines) if line.strip() in (f"{tag}: [", f'"{tag}": [')),
         None,
     )
     if start is None:
@@ -30,9 +30,9 @@ def insert_tag(tag: str, name: str) -> None:
         print(f"{name} is already in {tag}")
         return
     after = [i for i in entries if names[i] > name]
-    if not after:
-        sys.exit(f"{name} sorts after every entry in {tag}; append manually")
-    target = after[0]
+    target = after[0] if after else end
+    if not after and entries:
+        lines[entries[-1]] = lines[entries[-1]].rstrip().rstrip(",") + ","
 
     lines.insert(target, f'        "{name}",')
     with open(TAGS_PATH, "w", encoding="utf-8") as f:

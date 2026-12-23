@@ -18,15 +18,15 @@ Run `bake --help` for the full list; these are the ones you will use.
 
 ## Problem workflow
 
-| Command                       | What it does                                                           |
-| ----------------------------- | ---------------------------------------------------------------------- |
-| `bake p-test -p <name>`       | Run one problem's test suite with verbose output                       |
-| `bake p-gen -p <name>`        | Regenerate one problem from its JSON template (`--force` to overwrite) |
-| `bake p-del -p <name>`        | Delete one problem directory                                           |
-| `bake gen-all-problems`       | Delete all of `leetcode/` and regenerate every problem                 |
-| `bake check-consistency`      | Verify `leetcode/` matches the JSON source of truth                    |
-| `bake check-test-cases -t 12` | Find problems with few test cases                                      |
-| `bake nb-to-py`               | Convert all `.ipynb` under `leetcode/` to percent-format `.py`         |
+| Command                       | What it does                                                                                    |
+| ----------------------------- | ----------------------------------------------------------------------------------------------- |
+| `bake p-test -p <name>`       | Run one problem's test suite with verbose output                                                |
+| `bake p-gen -p <name>`        | Regenerate one problem from its JSON template (`--force` overwrites it, `solution.py` included) |
+| `bake p-del -p <name>`        | Delete one problem directory                                                                    |
+| `bake gen-all-problems`       | Delete all of `leetcode/` and regenerate every problem                                          |
+| `bake check-consistency`      | Verify `leetcode/` matches the JSON source of truth                                             |
+| `bake check-test-cases -t 12` | Find problems with few test cases                                                               |
+| `bake nb-to-py`               | Convert all `.ipynb` under `leetcode/` to percent-format `.py`                                  |
 
 ```bash
 bake p-test -p two_sum
@@ -41,13 +41,8 @@ bake check-test-cases -t 12 -m 20   # threshold 12, show at most 20
 scaffold. `bake check-consistency` regenerates everything into a backup
 directory and compares; CI runs it on every push.
 
-When it reports drift, the fix is never to edit the generated file. Edit
-the problem's JSON template, then regenerate:
-
-```bash
-bake p-gen -p two_sum --force
-```
-
+When it reports drift, the fix is never to edit the generated file: see
+[check-consistency reports drift](/troubleshooting#check-consistency-reports-drift).
 The full pipeline is documented in
 [Problem Creation](/contributing/problem-creation).
 
@@ -66,6 +61,7 @@ Inherited from bakefile's built-in library tasks: `bake test` (unit
 tests), `bake test-e2e` (builds the wheel, installs it in a clean environment and
 solves a generated problem), `bake test-all`, `bake lint`, `bake clean`, `bake setup-dev`,
 `bake update` (upgrade dependencies), `bake build`, `bake deploy`, `bake bd`,
-`bake check-deploy`, `bake version`. See
+`bake check-deploy`, `bake version`. Unit tests run in
+parallel, so keep them independent of each other. See
 the [bakefile docs](https://bakefile.wisl.dev/) for what the runner itself
 provides.

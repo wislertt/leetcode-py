@@ -1,3 +1,0 @@
-- **Stale steering**: `.claude/skills/verify-leetcode-py/scripts/prepare` deleted `src`, `venv` and `practice` in any folder it was given, and the cleanup step deleted that folder whole. `scripts/run-folder.sh` now refuses a folder that is neither empty nor marked by `prepare`.
-- **Stale steering**: wrong verdict: the recipes in `features/lcpy-list.md` and `features/lcpy-gen.md` passed when a `lcpy` call failed inside `echo "$(...)"` or found 0 problems. Each count is now assigned and tested.
-- **Read**: `CODING_STANDARDS.md`, `docs/agents/debrief.md`, `docs/agents/steering.md`, `docs/agents/pstack/unslop.md`, `docs/agents/pstack/comment-sicko.md`

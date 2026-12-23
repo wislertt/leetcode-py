@@ -117,7 +117,7 @@ class MyBakebook(
     zerv_flow = ZERV_FLOW_PYTHON_LIB
     bake_manage_content = True
     ci: bool = False
-    problem: str = "available_captures_for_rook"
+    problem: str = "maximum_equal_frequency"
 
     def _get_managed_files(self) -> dict[str, ManagedFile]:
         # TODO: give bakelib's template a block above "Read first", then drop this copy
@@ -149,6 +149,7 @@ class MyBakebook(
                     "gen-problems": script("gen_problems", at="format"),
                     "sort-tags": script("sort_tags", at="check", parallel=True),
                     "check-tag-problems": script("check_tag_problems", at="check", parallel=True),
+                    "check-descriptions": script("check_descriptions", at="check", parallel=True),
                 }
             )
         )
@@ -166,6 +167,7 @@ class MyBakebook(
             tier="unit",
             durations=durations,
             extra_args="--ignore=tests/e2e",
+            parallel=True,
         )
         e2e = self._pytest_step(
             "tests/e2e/", tier="e2e", durations=durations, coverage_report=False

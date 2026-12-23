@@ -8,7 +8,7 @@
 
 ## Problem Description
 
-You are given an array of integers `nums` and the `head` of a linked list. Return the `head` of the modified linked list after <strong>removing</strong> all nodes from the linked list that have a value that exists in `nums`.
+You are given an array of integers `nums` and the `head` of a linked list. Return the `head` of the modified linked list after **removing** all nodes from the linked list that have a value that exists in `nums`.
 
 ## Examples
 

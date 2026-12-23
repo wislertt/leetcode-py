@@ -1,0 +1,96 @@
+{
+    "problem_name": "campus_bikes_ii",
+    "solution_class_name": "Solution",
+    "problem_number": "1066",
+    "problem_title": "Campus Bikes II",
+    "difficulty": "Medium",
+    "topics": "Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask, Hungarian Algorithm, Bipartite Graph, Successive Shortest Path Algorithm, Matching (Graph), Minimum-Cost Flow, Flow Network",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "On a campus represented as a 2D grid, there are `n` workers and `m` bikes, with `n <= m`. Each worker and bike is a 2D coordinate on this grid.\n\nWe assign one unique bike to each worker so that the sum of the **Manhattan distances** between each worker and their assigned bike is minimized.\n\nReturn `the minimum possible sum of Manhattan distances between each worker and their assigned bike`.\n\nThe **Manhattan distance** between two points `p1` and `p2` is `Manhattan(p1, p2) = |p1.x - p2.x| + |p1.y - p2.y|`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2019/03/06/1261_example_1_v2.png)\n\n```\nInput: workers = [[0,0],[2,1]], bikes = [[1,2],[3,3]]\nOutput: 6\nExplanation: We assign bike 0 to worker 0, bike 1 to worker 1. The Manhattan distance of both assignments is 3, so the output is 6.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2019/03/06/1261_example_2_v2.png)\n\n```\nInput: workers = [[0,0],[1,1],[2,0]], bikes = [[1,0],[2,2],[2,1]]\nOutput: 4\nExplanation: We first assign bike 0 to worker 0, then assign bike 1 to worker 1 or worker 2, bike 2 to worker 2 or worker 1. Both assignments lead to sum of the Manhattan distances as 4.\n```"
+            },
+            {
+                "content": "```\nInput: workers = [[0,0],[1,0],[2,0],[3,0],[4,0]], bikes = [[0,999],[1,999],[2,999],[3,999],[4,999]]\nOutput: 4995\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == workers.length`\n- `m == bikes.length`\n- `1 <= n <= m <= 10`\n- `workers[i].length == 2`\n- `bikes[i].length == 2`\n- `0 <= workers[i][0], workers[i][1], bikes[i][0], bikes[i][1] < 1000`\n- All the workers and the bikes locations are **unique**.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "assign_bikes",
+    "helpers_run_signature": "(solution_class: type, workers: list[list[int]], bikes: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.assign_bikes(workers, bikes)",
+    "helpers_assert_name": "assign_bikes",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_assign_bikes, run_assign_bikes\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CampusBikesII",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "assign_bikes",
+                "signature": "(self, workers: list[list[int]], bikes: list[list[int]]) -> int",
+                "body": "        # TODO: Implement assign_bikes\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_assign_bikes",
+                "signature": "(self, workers: list[list[int]], bikes: list[list[int]], expected: int)",
+                "parametrize": "workers, bikes, expected",
+                "test_cases": {
+                    "list": [
+                        "([[0, 0], [2, 1]], [[1, 2], [3, 3]], 6)",
+                        "([[0, 0], [1, 1], [2, 0]], [[1, 0], [2, 2], [2, 1]], 4)",
+                        "([[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]], [[0, 999], [1, 999], [2, 999], [3, 999], [4, 999]], 4995)",
+                        "([[0, 0]], [[0, 1]], 1)",
+                        "([[0, 0]], [[999, 999]], 1998)",
+                        "([[5, 5]], [[9, 9], [5, 7], [4, 4], [6, 5]], 1)",
+                        "([[0, 3], [0, 0]], [[0, 2], [0, 9]], 8)",
+                        "([[0, 0], [0, 2]], [[0, 3], [0, 999]], 1000)",
+                        "([[1, 1], [1, 2], [2, 1], [2, 2]], [[2, 3], [3, 2], [0, 1], [1, 0]], 6)",
+                        "([[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 6], [7, 7], [8, 8], [9, 9]], [[0, 19], [1, 18], [2, 17], [3, 16], [4, 15], [5, 14], [6, 13], [7, 12], [8, 11], [9, 10]], 100)",
+                        "([[2, 0], [6, 10]], [[4, 10], [8, 9], [7, 9], [8, 8], [7, 8]], 14)",
+                        "([[13, 5], [13, 4], [11, 0]], [[11, 1], [0, 1], [1, 7]], 31)",
+                        "([[39, 5], [24, 30], [38, 32], [48, 7]], [[19, 43], [47, 0], [20, 12], [46, 42], [10, 42], [5, 7]], 70)",
+                        "([[49, 36], [98, 41], [55, 91], [50, 94], [52, 36]], [[44, 91], [90, 95], [54, 40], [37, 63], [33, 60], [98, 23], [82, 15], [14, 75]], 111)",
+                        "([[745, 167], [392, 843], [949, 390], [834, 491], [65, 25], [178, 959]], [[28, 389], [376, 15], [801, 988], [405, 912], [764, 467], [340, 864]], 2053)",
+                        "([[422, 359], [320, 71], [469, 468]], [[509, 550], [179, 720], [461, 898], [952, 849], [781, 368], [482, 156], [687, 302], [58, 82], [221, 697], [500, 37]], 599)",
+                        "([[662, 556], [693, 365], [342, 462], [235, 795], [753, 800], [266, 697], [883, 14], [403, 805]], [[172, 378], [226, 521], [247, 418], [223, 892], [857, 633], [442, 43], [137, 285], [461, 76], [829, 114], [856, 951]], 2303)",
+                        "([[349, 540], [439, 305], [976, 201], [722, 158], [65, 692], [703, 884], [880, 785], [453, 449], [325, 143], [300, 289]], [[945, 68], [305, 464], [656, 731], [560, 457], [508, 99], [139, 385], [989, 681], [724, 583], [240, 796], [383, 829]], 2498)"
+                    ]
+                },
+                "body": "        result = run_assign_bikes(Solution, workers, bikes)\n        assert_assign_bikes(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_assign_bikes, assert_assign_bikes\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nworkers = [[0, 0], [2, 1]]\nbikes = [[1, 2], [3, 3]]\nexpected = 6",
+    "playground_run": "result = run_assign_bikes(Solution, workers, bikes)\nresult",
+    "playground_assert": "assert_assign_bikes(result, expected)"
+}

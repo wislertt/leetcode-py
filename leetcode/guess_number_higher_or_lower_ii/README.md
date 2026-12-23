@@ -10,15 +10,13 @@
 
 We are playing the Guessing Game. The game will work as follows:
 
-<ol>
-	<li>I pick a number between <code>1</code> and <code>n</code>.</li>
-	<li>You guess a number.</li>
-	<li>If you guess the right number, <strong>you win the game</strong>.</li>
-	<li>If you guess the wrong number, then I will tell you whether the number I picked is <strong>higher or lower</strong>, and you will continue guessing.</li>
-	<li>Every time you guess a wrong number <code>x</code>, you will pay <code>x</code> dollars. If you run out of money, <strong>you lose the game</strong>.</li>
-</ol>
+1. I pick a number between `1` and `n`.
+2. You guess a number.
+3. If you guess the right number, **you win the game**.
+4. If you guess the wrong number, then I will tell you whether the number I picked is **higher or lower**, and you will continue guessing.
+5. Every time you guess a wrong number `x`, you will pay `x` dollars. If you run out of money, **you lose the game**.
 
-Given a particular <code>n</code>, return <em>the minimum amount of money you need to <strong>guarantee a win regardless of what number I pick</strong></em>.
+Given a particular `n`, return _the minimum amount of money you need to **guarantee a win regardless of what number I pick**_.
 
 ## Examples
 

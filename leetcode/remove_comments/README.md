@@ -8,7 +8,7 @@
 
 ## Problem Description
 
-Given a C++ program, remove comments from it. The program source is an array of strings `source` where `source[i]` is the `i<sup>th</sup>` line of the source code. This represents the result of splitting the original source code string by the newline character `'\n'`.
+Given a C++ program, remove comments from it. The program source is an array of strings `source` where `source[i]` is the <code>i<sup>th</sup></code> line of the source code. This represents the result of splitting the original source code string by the newline character `'\n'`.
 
 In C++, there are two types of comments, line comments, and block comments.
 
@@ -32,7 +32,7 @@ It is guaranteed that every open block comment will eventually be closed, so `"/
 
 Finally, implicit newline characters can be deleted by block comments. Please see the examples below for details.
 
-After removing the comments from the source code, return <em>the source code in the same format</em>.
+After removing the comments from the source code, return _the source code in the same format_.
 
 ## Examples
 

@@ -8,19 +8,19 @@
 
 ## Problem Description
 
-You are given two <strong>2D</strong> integer arrays <code>nums1</code> and <code>nums2</code>.
+You are given two **2D** integer arrays `nums1` and `nums2`.
 
 - <code>nums1[i] = [id<sub>i</sub>, val<sub>i</sub>]</code> indicate that the number with the id <code>id<sub>i</sub></code> has a value equal to <code>val<sub>i</sub></code>.
 - <code>nums2[i] = [id<sub>i</sub>, val<sub>i</sub>]</code> indicate that the number with the id <code>id<sub>i</sub></code> has a value equal to <code>val<sub>i</sub></code>.
 
-Each array contains <strong>unique</strong> ids and is sorted in <strong>ascending</strong> order by id.
+Each array contains **unique** ids and is sorted in **ascending** order by id.
 
 Merge the two arrays into one array that is sorted in ascending order by id, respecting the following conditions:
 
 - Only ids that appear in at least one of the two arrays should be included in the resulting array.
-- Each id should be included <strong>only once</strong> and its value should be the sum of the values of this id in the two arrays. If the id does not exist in one of the two arrays, then assume its value in that array to be <code>0</code>.
+- Each id should be included **only once** and its value should be the sum of the values of this id in the two arrays. If the id does not exist in one of the two arrays, then assume its value in that array to be `0`.
 
-Return <em>the resulting array</em>. The returned array must be sorted in ascending order by id.
+Return _the resulting array_. The returned array must be sorted in ascending order by id.
 
 ## Examples
 

@@ -10,7 +10,7 @@
 
 You are given a **0-indexed** array `nums` of size `n` consisting of **non-negative** integers.
 
-You need to apply `n - 1` operations to this array where, in the `i<sup>th</sup>` operation (**0-indexed**), you will apply the following on the `i<sup>th</sup>` element of `nums`:
+You need to apply `n - 1` operations to this array where, in the <code>i<sup>th</sup></code> operation (**0-indexed**), you will apply the following on the <code>i<sup>th</sup></code> element of `nums`:
 
 - If `nums[i] == nums[i + 1]`, then multiply `nums[i]` by `2` and set `nums[i + 1]` to `0`. Otherwise, you skip this operation.
 

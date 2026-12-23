@@ -1,0 +1,95 @@
+{
+    "problem_name": "binary_tree_coloring_game",
+    "solution_class_name": "Solution",
+    "problem_number": "1145",
+    "problem_title": "Binary Tree Coloring Game",
+    "difficulty": "Medium",
+    "topics": "Tree, Depth-First Search, Binary Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Two players play a turn based game on a binary tree. We are given the `root` of this binary tree, and the number of nodes `n` in the tree. `n` is odd, and each node has a distinct value from `1` to `n`.\n\nInitially, the first player names a value `x` with `1 <= x <= n`, and the second player names a value `y` with `1 <= y <= n` and `y != x`. The first player colors the node with value `x` red, and the second player colors the node with value `y` blue.\n\nThen, the players take turns starting with the first player. In each turn, that player chooses a node of their color (red if player 1, blue if player 2) and colors an **uncolored** neighbor of the chosen node (either the left child, right child, or parent of the chosen node.)\n\nIf (and only if) a player cannot choose such a node in this way, they must pass their turn. If both players pass their turn, the game ends, and the winner is the player that colored more nodes.\n\nYou are the second player. If it is possible to choose such a `y` to ensure you win the game, return `true`. If it is not possible, return `false`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2019/08/01/1480-binary-tree-coloring-game.png)\n\n```\nInput: root = [1,2,3,4,5,6,7,8,9,10,11], n = 11, x = 3\nOutput: true\nExplanation: The second player can choose the node with value 2.\n```"
+            },
+            {
+                "content": "```\nInput: root = [1,2,3], n = 3, x = 1\nOutput: false\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The number of nodes in the tree is `n`.\n- `1 <= x <= n <= 100`\n- `n` is odd.\n- `1 <= Node.val <= n`\n- All the values of the tree are **unique**.",
+    "readme_additional": "",
+    "helpers_imports": "from leetcode_py import TreeNode",
+    "helpers_content": "",
+    "helpers_run_name": "btree_game_winning_move",
+    "helpers_run_signature": "(solution_class: type, root_list: list[int | None], n: int, x: int)",
+    "helpers_run_body": "    root = TreeNode[int].from_list(root_list)\n    implementation = solution_class()\n    return implementation.btree_game_winning_move(root, n, x)",
+    "helpers_assert_name": "btree_game_winning_move",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "from leetcode_py import TreeNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_btree_game_winning_move, run_btree_game_winning_move\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "BinaryTreeColoringGame",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "btree_game_winning_move",
+                "signature": "(self, root: TreeNode[int] | None, n: int, x: int) -> bool",
+                "body": "        # TODO: Implement btree_game_winning_move\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_btree_game_winning_move",
+                "signature": "(self, root_list: list[int | None], n: int, x: int, expected: bool)",
+                "parametrize": "root_list, n, x, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 11, 3, True)",
+                        "([1, 2, 3], 3, 1, False)",
+                        "([1], 1, 1, False)",
+                        "([1, 2, 3], 3, 2, True)",
+                        "([1, 2, 3], 3, 3, True)",
+                        "([1, 2, None, 3], 3, 1, True)",
+                        "([1, 2, None, 3], 3, 2, False)",
+                        "([1, None, 2, None, 3], 3, 3, True)",
+                        "([1, 2, 3, 4, 5], 5, 2, False)",
+                        "([1, 2, 3, 4, 5], 5, 1, True)",
+                        "([1, 2, 3, 4, 5, 6, 7], 7, 1, False)",
+                        "([1, 2, 3, 4, 5, 6, 7], 7, 2, True)",
+                        "([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 11, 1, True)",
+                        "([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 11, 2, False)",
+                        "([5, 3, 6, 2, 7, 4, 1], 7, 7, True)",
+                        "([7, 4, 1, 5, None, 2, 6, None, None, 3], 7, 1, False)",
+                        "([1, 3, 4, None, 6, 5, None, 2, None, None, None, 7], 7, 7, True)",
+                        "([9, None, 6, 3, 8, None, None, 4, 2, None, None, 1, 5, None, None, 7], 9, 8, False)",
+                        "([1, None, 2, None, 3, None, 4, None, 5, None, 6, None, 7, None, 8, None, 9, None, 10, None, 11, None, 12, None, 13, None, 14, None, 15, None, 16, None, 17, None, 18, None, 19, None, 20, None, 21, None, 22, None, 23, None, 24, None, 25, None, 26, None, 27, None, 28, None, 29, None, 30, None, 31, None, 32, None, 33, None, 34, None, 35, None, 36, None, 37, None, 38, None, 39, None, 40, None, 41, None, 42, None, 43, None, 44, None, 45, None, 46, None, 47, None, 48, None, 49, None, 50, None, 51, None, 52, None, 53, None, 54, None, 55, None, 56, None, 57, None, 58, None, 59, None, 60, None, 61, None, 62, None, 63, None, 64, None, 65, None, 66, None, 67, None, 68, None, 69, None, 70, None, 71, None, 72, None, 73, None, 74, None, 75, None, 76, None, 77, None, 78, None, 79, None, 80, None, 81, None, 82, None, 83, None, 84, None, 85, None, 86, None, 87, None, 88, None, 89, None, 90, None, 91, None, 92, None, 93, None, 94, None, 95, None, 96, None, 97, None, 98, None, 99], 99, 50, False)",
+                        "([1, 2, None, 3, None, 4, None, 5, None, 6, None, 7, None, 8, None, 9, None, 10, None, 11, None, 12, None, 13, None, 14, None, 15, None, 16, None, 17, None, 18, None, 19, None, 20, None, 21, None, 22, None, 23, None, 24, None, 25, None, 26, None, 27, None, 28, None, 29, None, 30, None, 31, None, 32, None, 33, None, 34, None, 35, None, 36, None, 37, None, 38, None, 39, None, 40, None, 41, None, 42, None, 43, None, 44, None, 45, None, 46, None, 47, None, 48, None, 49, None, 50, None, 51, None, 52, None, 53, None, 54, None, 55, None, 56, None, 57, None, 58, None, 59, None, 60, None, 61, None, 62, None, 63, None, 64, None, 65, None, 66, None, 67, None, 68, None, 69, None, 70, None, 71, None, 72, None, 73, None, 74, None, 75, None, 76, None, 77, None, 78, None, 79, None, 80, None, 81, None, 82, None, 83, None, 84, None, 85, None, 86, None, 87, None, 88, None, 89, None, 90, None, 91, None, 92, None, 93, None, 94, None, 95, None, 96, None, 97, None, 98, None, 99], 99, 1, True)"
+                    ]
+                },
+                "body": "        result = run_btree_game_winning_move(Solution, root_list, n, x)\n        assert_btree_game_winning_move(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_btree_game_winning_move, assert_btree_game_winning_move\nfrom solution import Solution\nfrom leetcode_py import TreeNode",
+    "playground_setup": "# Example test case\nroot_list: list[int | None] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]\nn = 11\nx = 3\nexpected = True",
+    "playground_run": "result = run_btree_game_winning_move(Solution, root_list, n, x)\nresult",
+    "playground_assert": "assert_btree_game_winning_move(result, expected)"
+}

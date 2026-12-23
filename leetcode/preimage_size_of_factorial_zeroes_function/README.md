@@ -8,13 +8,11 @@
 
 ## Problem Description
 
-Let <code>f(x)</code> be the number of zeroes at the end of <code>x!</code>. Recall that <code>x! = 1 * 2 * 3 * ... * x</code> and by convention, <code>0! = 1</code>.
+Let `f(x)` be the number of zeroes at the end of `x!`. Recall that `x! = 1 * 2 * 3 * ... * x` and by convention, `0! = 1`.
 
-<ul>
-	<li>For example, <code>f(3) = 0</code> because <code>3! = 6</code> has no zeroes at the end, while <code>f(11) = 2</code> because <code>11! = 39916800</code> has two zeroes at the end.</li>
-</ul>
+- For example, `f(3) = 0` because `3! = 6` has no zeroes at the end, while `f(11) = 2` because `11! = 39916800` has two zeroes at the end.
 
-<p>Given an integer <code>k</code>, return <em>the number of non-negative integers</em> <code>x</code> <em>have the property that</em> <code>f(x) = k</code>.</p>
+Given an integer `k`, return _the number of non-negative integers_ `x` _have the property that_ `f(x) = k`.
 
 ## Examples
 

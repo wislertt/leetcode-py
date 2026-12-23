@@ -10,7 +10,7 @@
 
 You are given the `head` of a linked list, and an integer `k`.
 
-Return _the head of the linked list after **swapping** the values of the `k<sup>th</sup>` node from the beginning and the `k<sup>th</sup>` node from the end (the list is **1-indexed**)_.
+Return _the head of the linked list after **swapping** the values of the <code>k<sup>th</sup></code> node from the beginning and the <code>k<sup>th</sup></code> node from the end (the list is **1-indexed**)_.
 
 ## Examples
 

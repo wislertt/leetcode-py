@@ -1,0 +1,98 @@
+{
+    "problem_name": "moving_stones_until_consecutive_ii",
+    "solution_class_name": "Solution",
+    "problem_number": "1040",
+    "problem_title": "Moving Stones Until Consecutive II",
+    "difficulty": "Medium",
+    "topics": "Array, Math, Sliding Window, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There are some stones in different positions on the X-axis. You are given an integer array `stones`, the positions of the stones.\n\nCall a stone an **endpoint stone** if it has the smallest or largest position. In one move, you pick up an **endpoint stone** and move it to an unoccupied position so that it is no longer an **endpoint stone**.\n\n- In particular, if the stones are at say, `stones = [1,2,5]`, you cannot move the endpoint stone at position `5`, since moving it to any position (such as `0`, or `3`) will still keep that stone as an endpoint stone.\n\nThe game ends when you cannot make any more moves (i.e., the stones are in three consecutive positions).\n\nReturn *an integer array* `answer` *of length* `2` *where*:\n\n- `answer[0]` *is the minimum number of moves you can play, and*\n- `answer[1]` *is the maximum number of moves you can play*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: stones = [7,4,9]\nOutput: [1,2]\nExplanation: We can move 4 -> 8 for one move to finish the game.\nOr, we can move 9 -> 5, 4 -> 6 for two moves to finish the game.\n```"
+            },
+            {
+                "content": "```\nInput: stones = [6,5,4,3,10]\nOutput: [2,3]\nExplanation: We can move 3 -> 8 then 10 -> 7 to finish the game.\nOr, we can move 3 -> 7, 4 -> 8, 5 -> 9 to finish the game.\nNotice we cannot move 10 -> 2 to finish the game, because that would be an illegal move.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>3 <= stones.length <= 10<sup>4</sup></code>\n- <code>1 <= stones[i] <= 10<sup>9</sup></code>\n- All the values of `stones` are **unique**.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "num_moves_stones_ii",
+    "helpers_run_signature": "(solution_class: type, stones: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.num_moves_stones_ii(stones)",
+    "helpers_assert_name": "num_moves_stones_ii",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_num_moves_stones_ii, run_num_moves_stones_ii\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MovingStonesUntilConsecutiveII",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "num_moves_stones_ii",
+                "signature": "(self, stones: list[int]) -> list[int]",
+                "body": "        # TODO: Implement num_moves_stones_ii\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_num_moves_stones_ii",
+                "signature": "(self, stones: list[int], expected: list[int])",
+                "parametrize": "stones, expected",
+                "test_cases": {
+                    "list": [
+                        "([7, 4, 9], [1, 2])",
+                        "([6, 5, 4, 3, 10], [2, 3])",
+                        "([1, 2, 3], [0, 0])",
+                        "([5, 3, 4, 2, 6], [0, 0])",
+                        "([1, 2, 5], [2, 2])",
+                        "([1, 4, 5], [2, 2])",
+                        "([1, 3, 5], [1, 1])",
+                        "([1, 2, 4], [1, 1])",
+                        "([1, 2, 3, 4, 7], [2, 2])",
+                        "([1, 4, 5, 6, 7], [2, 2])",
+                        "([1, 2, 3, 5, 6, 10], [1, 4])",
+                        "([1, 5, 9], [2, 3])",
+                        "([1, 3, 5, 7, 9, 11], [3, 4])",
+                        "([1, 2, 9, 10], [2, 6])",
+                        "([1, 500000000, 1000000000], [2, 499999999])",
+                        "([1, 2, 1000000000], [2, 999999997])",
+                        "([1000000000, 999999999, 999999998], [0, 0])",
+                        "([100, 101, 104, 102, 103, 1000000000], [2, 999999895])",
+                        "([5, 3, 10, 4, 6], [2, 3])",
+                        "([5, 1, 13, 10, 6, 11], [3, 6])",
+                        "([10, 13, 3, 14, 7, 4, 9], [3, 5])",
+                        "([24, 2, 34, 19, 22, 5, 27, 40], [5, 29])",
+                        "([458, 594, 518, 640, 512, 422, 981, 579, 46, 272], [8, 701])"
+                    ]
+                },
+                "body": "        result = run_num_moves_stones_ii(Solution, stones)\n        assert_num_moves_stones_ii(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_num_moves_stones_ii, assert_num_moves_stones_ii\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nstones = [7, 4, 9]\nexpected = [1, 2]",
+    "playground_run": "result = run_num_moves_stones_ii(Solution, stones)\nresult",
+    "playground_assert": "assert_num_moves_stones_ii(result, expected)"
+}

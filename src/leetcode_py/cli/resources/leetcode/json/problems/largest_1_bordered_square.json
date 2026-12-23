@@ -1,0 +1,95 @@
+{
+    "problem_name": "largest_1_bordered_square",
+    "solution_class_name": "Solution",
+    "problem_number": "1139",
+    "problem_title": "Largest 1-Bordered Square",
+    "difficulty": "Medium",
+    "topics": "Array, Dynamic Programming, Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a 2D `grid` of `0`s and `1`s, return the number of elements in the largest **square** subgrid that has all `1`s on its **border**, or `0` if such a subgrid doesn't exist in the `grid`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: grid = [[1,1,1],[1,0,1],[1,1,1]]\nOutput: 9\n```"
+            },
+            {
+                "content": "```\nInput: grid = [[1,1,0,0]]\nOutput: 1\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= grid.length <= 100`\n- `1 <= grid[0].length <= 100`\n- `grid[i][j]` is `0` or `1`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "largest_1_bordered_square",
+    "helpers_run_signature": "(solution_class: type, grid: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.largest_1_bordered_square(grid)",
+    "helpers_assert_name": "largest_1_bordered_square",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_largest_1_bordered_square, run_largest_1_bordered_square\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "Largest1BorderedSquare",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "largest_1_bordered_square",
+                "signature": "(self, grid: list[list[int]]) -> int",
+                "body": "        # TODO: Implement largest_1_bordered_square\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_largest_1_bordered_square",
+                "signature": "(self, grid: list[list[int]], expected: int)",
+                "parametrize": "grid, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 1, 1], [1, 0, 1], [1, 1, 1]], 9)",
+                        "([[1, 1, 0, 0]], 1)",
+                        "([[0]], 0)",
+                        "([[1]], 1)",
+                        "([[0, 0], [0, 0]], 0)",
+                        "([[1, 1], [1, 1]], 4)",
+                        "([[1, 1], [1, 0]], 1)",
+                        "([[0], [1], [1]], 1)",
+                        "([[1, 1, 1], [1, 1, 1]], 4)",
+                        "([[1, 0, 1], [0, 1, 0], [1, 0, 1]], 1)",
+                        "([[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]], 16)",
+                        "([[1, 1, 1, 1, 1], [1, 0, 0, 0, 1], [1, 0, 0, 0, 1], [1, 0, 0, 0, 1], [1, 1, 0, 1, 1]], 1)",
+                        "([[1, 1, 1, 0, 1, 1, 1], [1, 0, 0, 0, 0, 0, 1], [1, 0, 1, 1, 1, 0, 1], [1, 0, 1, 1, 1, 0, 1], [1, 0, 1, 1, 1, 0, 1], [1, 0, 0, 0, 0, 0, 1], [1, 1, 1, 1, 1, 1, 1]], 9)",
+                        "([[0, 0, 0, 0, 0, 0], [0, 0, 1, 1, 1, 1], [0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 0, 1], [0, 0, 1, 1, 1, 1]], 16)",
+                        "([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 0, 0, 0, 0, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 0, 0, 0, 0, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], 100)",
+                        "([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], 1)",
+                        "([[0, 1, 1, 0, 1, 1], [1, 1, 1, 0, 1, 0], [1, 1, 1, 1, 1, 1], [0, 0, 1, 1, 1, 0]], 4)",
+                        "([[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 0, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 0, 1, 1, 1]], 25)",
+                        "([[1, 1, 1, 1, 1, 0, 1, 0], [0, 1, 1, 0, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 0, 1], [1, 1, 1, 1, 1, 1, 1, 1], [0, 1, 0, 0, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1]], 25)",
+                        "([[1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 0, 1, 1, 1], [1, 1, 1, 1, 1, 1, 0, 1], [1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 0, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 1, 1, 1]], 36)"
+                    ]
+                },
+                "body": "        result = run_largest_1_bordered_square(Solution, grid)\n        assert_largest_1_bordered_square(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_largest_1_bordered_square, assert_largest_1_bordered_square\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ngrid = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]\nexpected = 9",
+    "playground_run": "result = run_largest_1_bordered_square(Solution, grid)\nresult",
+    "playground_assert": "assert_largest_1_bordered_square(result, expected)"
+}

@@ -1,0 +1,97 @@
+{
+    "problem_name": "camelcase_matching",
+    "solution_class_name": "Solution",
+    "problem_number": "1023",
+    "problem_title": "Camelcase Matching",
+    "difficulty": "Medium",
+    "topics": "Array, Two Pointers, String, Trie, String Matching",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an array of strings `queries` and a string `pattern`, return a boolean array `answer` where `answer[i]` is `true` if `queries[i]` matches `pattern`, and `false` otherwise.\n\nA query word `queries[i]` matches `pattern` if you can insert lowercase English letters into the pattern so that it equals the query. You may insert a character at any position in pattern or you may choose not to insert any characters **at all**.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: queries = [\"FooBar\",\"FooBarTest\",\"FootBall\",\"FrameBuffer\",\"ForceFeedBack\"], pattern = \"FB\"\nOutput: [true,false,true,true,false]\nExplanation: \"FooBar\" can be generated like this \"F\" + \"oo\" + \"B\" + \"ar\".\n\"FootBall\" can be generated like this \"F\" + \"oot\" + \"B\" + \"all\".\n\"FrameBuffer\" can be generated like this \"F\" + \"rame\" + \"B\" + \"uffer\".\n```"
+            },
+            {
+                "content": "```\nInput: queries = [\"FooBar\",\"FooBarTest\",\"FootBall\",\"FrameBuffer\",\"ForceFeedBack\"], pattern = \"FoBa\"\nOutput: [true,false,true,false,false]\nExplanation: \"FooBar\" can be generated like this \"Fo\" + \"o\" + \"Ba\" + \"r\".\n\"FootBall\" can be generated like this \"Fo\" + \"ot\" + \"Ba\" + \"ll\".\n```"
+            },
+            {
+                "content": "```\nInput: queries = [\"FooBar\",\"FooBarTest\",\"FootBall\",\"FrameBuffer\",\"ForceFeedBack\"], pattern = \"FoBaT\"\nOutput: [false,true,false,false,false]\nExplanation: \"FooBarTest\" can be generated like this \"Fo\" + \"o\" + \"Ba\" + \"r\" + \"T\" + \"est\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= pattern.length, queries.length <= 100`\n- `1 <= queries[i].length <= 100`\n- `queries[i]` and `pattern` consist of English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "camel_match",
+    "helpers_run_signature": "(solution_class: type, queries: list[str], pattern: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.camel_match(queries, pattern)",
+    "helpers_assert_name": "camel_match",
+    "helpers_assert_signature": "(result: list[bool], expected: list[bool]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_camel_match, run_camel_match\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CamelcaseMatching",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "camel_match",
+                "signature": "(self, queries: list[str], pattern: str) -> list[bool]",
+                "body": "        # TODO: Implement camel_match\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_camel_match",
+                "signature": "(self, queries: list[str], pattern: str, expected: list[bool])",
+                "parametrize": "queries, pattern, expected",
+                "test_cases": {
+                    "list": [
+                        "(['FooBar', 'FooBarTest', 'FootBall', 'FrameBuffer', 'ForceFeedBack'], 'FB', [True, False, True, True, False])",
+                        "(['FooBar', 'FooBarTest', 'FootBall', 'FrameBuffer', 'ForceFeedBack'], 'FoBa', [True, False, True, False, False])",
+                        "(['FooBar', 'FooBarTest', 'FootBall', 'FrameBuffer', 'ForceFeedBack'], 'FoBaT', [False, True, False, False, False])",
+                        "(['a'], 'a', [True])",
+                        "(['a'], 'b', [False])",
+                        "(['A'], 'a', [False])",
+                        "(['a'], 'A', [False])",
+                        "(['abc', 'ABC', 'aBc'], 'ac', [True, False, False])",
+                        "(['aab', 'aba', 'baa'], 'aa', [True, True, True])",
+                        "(['Foo', 'Foo'], 'Foo', [True, True])",
+                        "(['Fo', 'F', 'o'], 'Foo', [False, False, False])",
+                        "(['FooB', 'BFoo', 'FoBo'], 'Foo', [False, False, False])",
+                        "(['xFyBz', 'FB', 'BF', 'FBB'], 'FB', [True, True, False, False])",
+                        "(['AAA', 'AA', 'AAAA'], 'AAA', [True, False, False])",
+                        "(['CamelCase', 'camelCase'], 'CC', [True, False])",
+                        "(['BaBB', 'BbB', 'BBBb'], 'BB', [False, True, False])",
+                        "(['ABBb', 'ABb', 'ABB'], 'AB', [False, True, False])",
+                        "(['bbbbb', 'bbbBbB', 'bbbBba'], 'bbb', [True, False, False])",
+                        "(['baa', 'bBaB', 'baaa'], 'ba', [True, False, True])"
+                    ]
+                },
+                "body": "        result = run_camel_match(Solution, queries, pattern)\n        assert_camel_match(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_camel_match, assert_camel_match\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nqueries = ['FooBar', 'FooBarTest', 'FootBall', 'FrameBuffer', 'ForceFeedBack']\npattern = 'FB'\nexpected = [True, False, True, True, False]",
+    "playground_run": "result = run_camel_match(Solution, queries, pattern)\nresult",
+    "playground_assert": "assert_camel_match(result, expected)"
+}

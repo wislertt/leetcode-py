@@ -8,23 +8,21 @@
 
 ## Problem Description
 
-<p>You are given an array <code>nums</code> of <code>n</code> positive integers and an integer <code>k</code>.</p>
+You are given an array `nums` of `n` positive integers and an integer `k`.
 
-<p>Initially, you start with a score of <code>1</code>. You have to maximize your score by applying the following operation at most <code>k</code> times:</p>
+Initially, you start with a score of `1`. You have to maximize your score by applying the following operation at most `k` times:
 
-<ul>
-	<li>Choose any <strong>non-empty</strong> subarray <code>nums[l, ..., r]</code> that you haven't chosen previously.</li>
-	<li>Choose an element <code>x</code> of <code>nums[l, ..., r]</code> with the highest <strong>prime score</strong>. If multiple such elements exist, choose the one with the smallest index.</li>
-	<li>Multiply your score by <code>x</code>.</li>
-</ul>
+- Choose any **non-empty** subarray `nums[l, ..., r]` that you haven't chosen previously.
+- Choose an element `x` of `nums[l, ..., r]` with the highest **prime score**. If multiple such elements exist, choose the one with the smallest index.
+- Multiply your score by `x`.
 
-<p>Here, <code>nums[l, ..., r]</code> denotes the subarray of <code>nums</code> starting at index <code>l</code> and ending at the index <code>r</code>, both ends being inclusive.</p>
+Here, `nums[l, ..., r]` denotes the subarray of `nums` starting at index `l` and ending at the index `r`, both ends being inclusive.
 
-<p>The <strong>prime score</strong> of an integer <code>x</code> is equal to the number of distinct prime factors of <code>x</code>. For example, the prime score of <code>300</code> is <code>3</code> since <code>300 = 2 * 2 * 3 * 5 * 5</code>.</p>
+The **prime score** of an integer `x` is equal to the number of distinct prime factors of `x`. For example, the prime score of `300` is `3` since `300 = 2 * 2 * 3 * 5 * 5`.
 
-<p>Return <em>the <strong>maximum possible score</strong> after applying at most </em><code>k</code><em> operations</em>.</p>
+Return _the **maximum possible score** after applying at most_ `k` _operations_.
 
-<p>Since the answer may be large, return it modulo <code>10<sup>9 </sup>+ 7</code>.</p>
+Since the answer may be large, return it modulo <code>10<sup>9 </sup>+ 7</code>.
 
 ## Examples
 

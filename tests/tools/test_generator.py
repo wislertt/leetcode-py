@@ -164,6 +164,19 @@ class TestGenerator:
             "test_solution.py",
         }
 
+    def test_generate_problem_writes_template_braces_as_text(self, tmp_path: Path):
+        text = "`{{a,b},{b,c}}`, `{% x %}` and `{# y #}`"
+        data = load_json_data(get_problems_json_path() / "two_sum.json")
+        data["readme_description"] = text
+        data["_readme_examples"]["list"][0]["content"] = text
+        json_path = tmp_path / "two_sum.json"
+        json_path.write_text(json.dumps(data), encoding="utf-8")
+
+        generate_problem(json_path, get_template_path(), tmp_path / "out")
+
+        readme = (tmp_path / "out" / "two_sum" / "README.md").read_text(encoding="utf-8")
+        assert readme.count(text) == 2
+
     def test_batch_format_and_check_ignores_missing_imports_quietly(
         self, tmp_path: Path, capfd: pytest.CaptureFixture[str]
     ):

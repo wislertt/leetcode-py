@@ -1,0 +1,96 @@
+{
+    "problem_name": "longest_duplicate_substring",
+    "solution_class_name": "Solution",
+    "problem_number": "1044",
+    "problem_title": "Longest Duplicate Substring",
+    "difficulty": "Hard",
+    "topics": "String, Binary Search, Sliding Window, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree, Z Algorithm, Boyer–Moore String-Search Algorithm",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a string `s`, consider all *duplicated substrings*: (contiguous) substrings of s that occur 2 or more times. The occurrences may overlap.\n\nReturn **any** duplicated substring that has the longest possible length. If `s` does not have a duplicated substring, the answer is `\"\"`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"banana\"\nOutput: \"ana\"\n```"
+            },
+            {
+                "content": "```\nInput: s = \"abcd\"\nOutput: \"\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= s.length <= 3 * 10^4`\n- `s` consists of lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "longest_dup_substring",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.longest_dup_substring(s)",
+    "helpers_assert_name": "longest_dup_substring",
+    "helpers_assert_signature": "(result: str, s: str, expected: str) -> bool",
+    "helpers_assert_body": "    # Any duplicated substring of the longest length is valid\n    assert len(result) == len(expected)\n    first = s.find(result)\n    assert first != -1\n    assert s.find(result, first + 1) != -1\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_longest_dup_substring, run_longest_dup_substring\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "LongestDuplicateSubstring",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "longest_dup_substring",
+                "signature": "(self, s: str) -> str",
+                "body": "        # TODO: Implement longest_dup_substring\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_longest_dup_substring",
+                "signature": "(self, s: str, expected: str)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('banana', 'ana')",
+                        "('abcd', '')",
+                        "('aa', 'a')",
+                        "('ab', '')",
+                        "('aba', 'a')",
+                        "('aaaaa', 'aaaa')",
+                        "('abcabc', 'abc')",
+                        "('abab', 'ab')",
+                        "('mississippi', 'issi')",
+                        "('abcdefghijklmnopqrstuvwxyz', '')",
+                        "('abcdefghijklmnopqrstuvwxyza', 'a')",
+                        "('zxyabcdqabcdw', 'abcd')",
+                        "('aabbaabb', 'aabb')",
+                        "('aabbccdd', 'a')",
+                        "('leetcodeleetcode', 'leetcode')",
+                        "('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')",
+                        "('abbbaaaaabaa', 'aaaa')",
+                        "('baabbbabbaaaaababaababbbabbabaabaaaaaabb', 'abbbabba')",
+                        "('ccbbcccccccabcabacbbbacaabcabb', 'cccccc')",
+                        "('aabdcdccbcbcbdadbaacaacccabcdcdaaaddacbacdddcdbddd', 'cbcb')",
+                        "('zkbdsdokwxghmobyftuglyftmewxjoorbxrgipfscccmkrchmxqlrsvufiya', 'yft')"
+                    ]
+                },
+                "body": "        result = run_longest_dup_substring(Solution, s)\n        assert_longest_dup_substring(result, s, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_longest_dup_substring, assert_longest_dup_substring\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'banana'\nexpected = 'ana'",
+    "playground_run": "result = run_longest_dup_substring(Solution, s)\nresult",
+    "playground_assert": "assert_longest_dup_substring(result, s, expected)"
+}

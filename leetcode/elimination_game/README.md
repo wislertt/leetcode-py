@@ -8,15 +8,13 @@
 
 ## Problem Description
 
-You have a list <code>arr</code> of all integers in the range <code>[1, n]</code> sorted in a strictly increasing order. Apply the following algorithm on <code>arr</code>:
+You have a list `arr` of all integers in the range `[1, n]` sorted in a strictly increasing order. Apply the following algorithm on `arr`:
 
-<ul>
-	<li>Starting from left to right, remove the first number and every other number afterward until you reach the end of the list.</li>
-	<li>Repeat the previous step again, but this time from right to left, remove the rightmost number and every other number from the remaining numbers.</li>
-	<li>Keep repeating the steps again, alternating left to right and right to left, until a single number remains.</li>
-</ul>
+- Starting from left to right, remove the first number and every other number afterward until you reach the end of the list.
+- Repeat the previous step again, but this time from right to left, remove the rightmost number and every other number from the remaining numbers.
+- Keep repeating the steps again, alternating left to right and right to left, until a single number remains.
 
-<p>Given the integer <code>n</code>, return <em>the last number that remains in</em> <code>arr</code>.</p>
+Given the integer `n`, return _the last number that remains in_ `arr`.
 
 ## Examples
 

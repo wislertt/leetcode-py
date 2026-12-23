@@ -1,0 +1,103 @@
+{
+    "problem_name": "number_of_valid_words_for_each_puzzle",
+    "solution_class_name": "Solution",
+    "problem_number": "1178",
+    "problem_title": "Number of Valid Words for Each Puzzle",
+    "difficulty": "Hard",
+    "topics": "Array, Hash Table, String, Bit Manipulation, Trie",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "With respect to a given `puzzle` string, a `word` is *valid* if both the following conditions are satisfied:\n\n- `word` contains the first letter of `puzzle`.\n- For each letter in `word`, that letter is in `puzzle`.\n    - For example, if the puzzle is `\"abcdefg\"`, then valid words are `\"faced\"`, `\"cabbage\"`, and `\"baggage\"`, while\n    - invalid words are `\"beefed\"` (does not include `'a'`) and `\"based\"` (includes `'s'` which is not in the puzzle).\n\nReturn *an array* `answer`*, where* `answer[i]` *is the number of words in the given word list* `words` *that is valid with respect to the puzzle* `puzzles[i]`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: words = [\"aaaa\",\"asas\",\"able\",\"ability\",\"actt\",\"actor\",\"access\"], puzzles = [\"aboveyz\",\"abrodyz\",\"abslute\",\"absoryz\",\"actresz\",\"gaswxyz\"]\nOutput: [1,1,3,2,4,0]\nExplanation:\n1 valid word for \"aboveyz\" : \"aaaa\"\n1 valid word for \"abrodyz\" : \"aaaa\"\n3 valid words for \"abslute\" : \"aaaa\", \"asas\", \"able\"\n2 valid words for \"absoryz\" : \"aaaa\", \"asas\"\n4 valid words for \"actresz\" : \"aaaa\", \"asas\", \"actt\", \"access\"\nThere are no valid words for \"gaswxyz\" cause none of the words in the list contains letter 'g'.\n```"
+            },
+            {
+                "content": "```\nInput: words = [\"apple\",\"pleas\",\"please\"], puzzles = [\"aelwxyz\",\"aelpxyz\",\"aelpsxy\",\"saelpxy\",\"xaelpsy\"]\nOutput: [0,1,3,2,0]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= words.length <= 10^5`\n- `4 <= words[i].length <= 50`\n- `1 <= puzzles.length <= 10^4`\n- `puzzles[i].length == 7`\n- `words[i]` and `puzzles[i]` consist of lowercase English letters.\n- Each `puzzles[i]` does not contain repeated characters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "find_num_of_valid_words",
+    "helpers_run_signature": "(solution_class: type, words: list[str], puzzles: list[str])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.find_num_of_valid_words(words, puzzles)",
+    "helpers_assert_name": "find_num_of_valid_words",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_find_num_of_valid_words, run_find_num_of_valid_words\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfValidWordsForEachPuzzle",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "find_num_of_valid_words",
+                "signature": "(self, words: list[str], puzzles: list[str]) -> list[int]",
+                "body": "        # TODO: Implement find_num_of_valid_words\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_find_num_of_valid_words",
+                "signature": "(self, words: list[str], puzzles: list[str], expected: list[int])",
+                "parametrize": "words, puzzles, expected",
+                "test_cases": {
+                    "list": [
+                        "(['aaaa', 'asas', 'able', 'ability', 'actt', 'actor', 'access'], ['aboveyz', 'abrodyz', 'abslute', 'absoryz', 'actresz', 'gaswxyz'], [1, 1, 3, 2, 4, 0])",
+                        "(['apple', 'pleas', 'please'], ['aelwxyz', 'aelpxyz', 'aelpsxy', 'saelpxy', 'xaelpsy'], [0, 1, 3, 2, 0])",
+                        "(['faced', 'cabbage', 'baggage', 'beefed', 'based'], ['abcdefg'], [3])",
+                        "(['aaaa'], ['abcdefg'], [1])",
+                        "(['aaaa'], ['bacdefg'], [0])",
+                        "(['zzzz'], ['zyxwvut', 'tuvwxyz', 'abcdefg'], [1, 0, 0])",
+                        "(['abcdefg'], ['abcdefg', 'gfedcba', 'abcdefh'], [1, 1, 0])",
+                        "(['abcdefgh', 'hgfedcba'], ['abcdefg', 'hgfedcb'], [0, 0])",
+                        "(['abca', 'bcab', 'cabc', 'aabbcc'], ['abcxyzw', 'cbaxyzw', 'xabcyzw'], [4, 4, 0])",
+                        "(['noon', 'noon', 'noon', 'moon'], ['nomabcd', 'mnoabcd', 'onabcde'], [4, 1, 3])",
+                        "(['test', 'sett', 'tset'], ['tesabcd', 'stealin'], [3, 3])",
+                        "(['cbcfeac', 'aabb', 'abbab', 'cbcccaa', 'efebaf', 'ccdf', 'egbda', 'abbb'], ['bdgahce', 'ahcdegf', 'efcbhgd', 'bgafchd'], [5, 0, 0, 4])",
+                        "(['eaeeeei', 'aenein', 'eieeeei', 'eaaisi', 'aiiei', 'naaai', 'eaeea', 'senaa'], ['rnsltie', 'lirsent', 'aslrtin', 'telnisr', 'tlsanri'], [0, 0, 1, 0, 0])",
+                        "(['wvwxxxv', 'vwwxvxx', 'vxxv', 'vvwwvvw', 'vwvvwvw', 'cazby', 'vyvxwx'], ['ycaxvzw', 'xcbwyav', 'cbvazxy', 'xwybczv', 'xbcyvaw', 'zbycawx'], [1, 4, 1, 4, 4, 1])",
+                        "(['a' * 50, 'ab' * 25, 'abcdefg' * 7, 'abcdefgh' * 6], ['abcdefg', 'bacdefg', 'habcdef'], [3, 2, 0])"
+                    ]
+                },
+                "body": "        result = run_find_num_of_valid_words(Solution, words, puzzles)\n        assert_find_num_of_valid_words(result, expected)"
+            },
+            {
+                "name": "test_find_num_of_valid_words_near_limits",
+                "test_decorator": "",
+                "signature": "(self, words: list[str], puzzles: list[str], expected: list[int])",
+                "parametrize": "words, puzzles, expected",
+                "test_cases": {
+                    "list": [
+                        "(['aaaa'] * 100000, ['abcdefg', 'bacdefg'] * 5000, [100000, 0] * 5000)",
+                        "([chr(97 + i % 26) + chr(97 + i // 26 % 26) + chr(97 + i // 676 % 26) + chr(97 + i // 17576) for i in range(100000)], ['abcdefg', 'gfedcba', 'eaxtrsn', 'zyxwvut'] * 2500, [978, 762, 470, 0] * 2500)"
+                    ]
+                },
+                "body": "        result = run_find_num_of_valid_words(Solution, words, puzzles)\n        assert_find_num_of_valid_words(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_find_num_of_valid_words, assert_find_num_of_valid_words\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nwords = ['apple', 'pleas', 'please']\npuzzles = ['aelwxyz', 'aelpxyz', 'aelpsxy', 'saelpxy', 'xaelpsy']\nexpected = [0, 1, 3, 2, 0]",
+    "playground_run": "result = run_find_num_of_valid_words(Solution, words, puzzles)\nresult",
+    "playground_assert": "assert_find_num_of_valid_words(result, expected)"
+}

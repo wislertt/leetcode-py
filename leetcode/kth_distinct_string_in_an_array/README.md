@@ -8,11 +8,11 @@
 
 ## Problem Description
 
-A <strong>distinct string</strong> is a string that is present only <strong>once</strong> in an array.
+A **distinct string** is a string that is present only **once** in an array.
 
-Given an array of strings <code>arr</code>, and an integer <code>k</code>, return <em>the </em><code>k<sup>th</sup></code><em> <strong>distinct string</strong> present in </em><code>arr</code>. If there are <strong>fewer</strong> than <code>k</code> distinct strings, return <em>an <strong>empty string </strong></em><code>&quot;&quot;</code>.
+Given an array of strings `arr`, and an integer `k`, return _the_ <code>k<sup>th</sup></code> _**distinct string** present in_ `arr`. If there are **fewer** than `k` distinct strings, return _an **empty string**_ `""`.
 
-Note that the strings are considered in the <strong>order in which they appear</strong> in the array.
+Note that the strings are considered in the **order in which they appear** in the array.
 
 ## Examples
 

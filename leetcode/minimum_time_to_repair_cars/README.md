@@ -8,13 +8,13 @@
 
 ## Problem Description
 
-You are given an integer array <code>ranks</code> representing the <strong>ranks</strong> of some mechanics. <code>ranks[i]</code> is the rank of the <code>i<sup>th</sup></code> mechanic. A mechanic with a rank <code>r</code> can repair <code>n</code> cars in <code>r * n<sup>2</sup></code> minutes.
+You are given an integer array `ranks` representing the **ranks** of some mechanics. `ranks[i]` is the rank of the <code>i<sup>th</sup></code> mechanic. A mechanic with a rank `r` can repair `n` cars in <code>r * n<sup>2</sup></code> minutes.
 
-You are also given an integer <code>cars</code> representing the total number of cars waiting in the garage to be repaired.
+You are also given an integer `cars` representing the total number of cars waiting in the garage to be repaired.
 
-Return <em>the <strong>minimum</strong> time taken to repair all the cars.</em>
+Return _the **minimum** time taken to repair all the cars._
 
-<strong>Note:</strong> All the mechanics can repair the cars simultaneously.
+**Note:** All the mechanics can repair the cars simultaneously.
 
 ## Examples
 

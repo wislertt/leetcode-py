@@ -1,0 +1,94 @@
+{
+    "problem_name": "corporate_flight_bookings",
+    "solution_class_name": "Solution",
+    "problem_number": "1109",
+    "problem_title": "Corporate Flight Bookings",
+    "difficulty": "Medium",
+    "topics": "Array, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There are `n` flights that are labeled from `1` to `n`.\n\nYou are given an array of flight bookings `bookings`, where <code>bookings[i] = [first<sub>i</sub>, last<sub>i</sub>, seats<sub>i</sub>]</code> represents a booking for flights <code>first<sub>i</sub></code> through <code>last<sub>i</sub></code> (**inclusive**) with <code>seats<sub>i</sub></code> seats reserved for **each flight** in the range.\n\nReturn *an array* `answer` *of length* `n`*, where* `answer[i]` *is the total number of seats reserved for flight* `i`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: bookings = [[1,2,10],[2,3,20],[2,5,25]], n = 5\nOutput: [10,55,45,25,25]\nExplanation:\nFlight labels:        1   2   3   4   5\nBooking 1 reserved:  10  10\nBooking 2 reserved:      20  20\nBooking 3 reserved:      25  25  25  25\nTotal seats:         10  55  45  25  25\nHence, answer = [10,55,45,25,25]\n```"
+            },
+            {
+                "content": "```\nInput: bookings = [[1,2,10],[2,2,15]], n = 2\nOutput: [10,25]\nExplanation:\nFlight labels:        1   2\nBooking 1 reserved:  10  10\nBooking 2 reserved:      15\nTotal seats:         10  25\nHence, answer = [10,25]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= n <= 2 * 10<sup>4</sup></code>\n- <code>1 <= bookings.length <= 2 * 10<sup>4</sup></code>\n- `bookings[i].length == 3`\n- <code>1 <= first<sub>i</sub> <= last<sub>i</sub> <= n</code>\n- <code>1 <= seats<sub>i</sub> <= 10<sup>4</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "corp_flight_bookings",
+    "helpers_run_signature": "(solution_class: type, bookings: list[list[int]], n: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.corp_flight_bookings(bookings, n)",
+    "helpers_assert_name": "corp_flight_bookings",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_corp_flight_bookings, run_corp_flight_bookings\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CorporateFlightBookings",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "corp_flight_bookings",
+                "signature": "(self, bookings: list[list[int]], n: int) -> list[int]",
+                "body": "        # TODO: Implement corp_flight_bookings\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_corp_flight_bookings",
+                "signature": "(self, bookings: list[list[int]], n: int, expected: list[int])",
+                "parametrize": "bookings, n, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 2, 10], [2, 3, 20], [2, 5, 25]], 5, [10, 55, 45, 25, 25])",
+                        "([[1, 2, 10], [2, 2, 15]], 2, [10, 25])",
+                        "([[1, 1, 1]], 1, [1])",
+                        "([[1, 1, 10000], [1, 1, 10000], [1, 1, 10000]], 1, [30000])",
+                        "([[2, 2, 7]], 3, [0, 7, 0])",
+                        "([[1, 4, 10000]], 4, [10000, 10000, 10000, 10000])",
+                        "([[4, 4, 9]], 4, [0, 0, 0, 9])",
+                        "([[1, 1, 5]], 4, [5, 0, 0, 0])",
+                        "([[1, 2, 3], [3, 4, 6]], 4, [3, 3, 6, 6])",
+                        "([[1, 3, 5], [1, 3, 5], [1, 3, 5]], 3, [15, 15, 15])",
+                        "([[5, 5, 1], [4, 5, 2], [3, 5, 3], [2, 5, 4], [1, 5, 5]], 5, [5, 9, 12, 14, 15])",
+                        "([[1, 6, 1], [2, 5, 10], [3, 4, 100]], 6, [1, 11, 111, 111, 11, 1])",
+                        "([[1, 1, 10], [6, 6, 20]], 6, [10, 0, 0, 0, 0, 20])",
+                        "([[1, 30, 10000], [15, 15, 1]], 30, [10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10001, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000])",
+                        "([[1, 1, 1], [2, 2, 2], [3, 3, 3], [4, 4, 4], [5, 5, 5], [6, 6, 6], [7, 7, 7], [8, 8, 8], [9, 9, 9], [10, 10, 10]], 10, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])",
+                        "([[1, 4, 7909], [1, 6, 9816], [5, 7, 358], [5, 6, 1348]], 7, [17725, 17725, 17725, 17725, 11522, 11522, 358])",
+                        "([[4, 6, 3344], [1, 2, 6755], [4, 8, 7064], [4, 6, 9379], [8, 9, 9401], [1, 10, 2712]], 10, [9467, 9467, 2712, 22499, 22499, 22499, 9776, 19177, 12113, 2712])",
+                        "([[11, 12, 1739], [4, 10, 2529], [4, 8, 5175], [3, 8, 9776], [12, 12, 2613], [2, 4, 286], [10, 10, 6185], [6, 11, 3987]], 12, [0, 286, 10062, 17766, 17480, 21467, 21467, 21467, 6516, 12701, 5726, 4352])",
+                        "([[2, 11, 8973], [4, 8, 8975], [11, 18, 6069], [5, 19, 3043], [2, 12, 6548], [5, 8, 7888], [3, 6, 91], [10, 11, 4425], [13, 20, 9617], [9, 20, 2375]], 20, [0, 15521, 15612, 24587, 35518, 35518, 35427, 35427, 20939, 25364, 31433, 18035, 21104, 21104, 21104, 21104, 21104, 21104, 15035, 11992])"
+                    ]
+                },
+                "body": "        result = run_corp_flight_bookings(Solution, bookings, n)\n        assert_corp_flight_bookings(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_corp_flight_bookings, assert_corp_flight_bookings\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nbookings = [[1, 2, 10], [2, 3, 20], [2, 5, 25]]\nn = 5\nexpected = [10, 55, 45, 25, 25]",
+    "playground_run": "result = run_corp_flight_bookings(Solution, bookings, n)\nresult",
+    "playground_assert": "assert_corp_flight_bookings(result, expected)"
+}

@@ -8,9 +8,9 @@
 
 ## Problem Description
 
-Given an integer array <code>nums</code> and an integer <code>k</code>, return <em>the length of the shortest non-empty <strong>subarray</strong> of </em><code>nums</code><em> with a sum of at least </em><code>k</code>. If there is no such <strong>subarray</strong>, return <code>-1</code>.</p>
+Given an integer array `nums` and an integer `k`, return _the length of the shortest non-empty **subarray** of_ `nums` _with a sum of at least_ `k`. If there is no such **subarray**, return `-1`.
 
-<p>A <strong>subarray</strong> is a <strong>contiguous</strong> part of an array.
+A **subarray** is a **contiguous** part of an array.
 
 ## Examples
 

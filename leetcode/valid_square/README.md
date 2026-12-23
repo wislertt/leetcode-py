@@ -8,11 +8,11 @@
 
 ## Problem Description
 
-Given the coordinates of four points in 2D space <code>p1</code>, <code>p2</code>, <code>p3</code> and <code>p4</code>, return <code>true</code> <em>if the four points construct a square</em>.
+Given the coordinates of four points in 2D space `p1`, `p2`, `p3` and `p4`, return `true` _if the four points construct a square_.
 
-<p>The coordinate of a point <code>p<sub>i</sub></code> is represented as <code>[x<sub>i</sub>, y<sub>i</sub>]</code>. The input is <strong>not</strong> given in any order.</p>
+The coordinate of a point <code>p<sub>i</sub></code> is represented as <code>[x<sub>i</sub>, y<sub>i</sub>]</code>. The input is **not** given in any order.
 
-<p>A <strong>valid square</strong> has four equal sides with positive length and four equal angles (90-degree angles).</p>
+A **valid square** has four equal sides with positive length and four equal angles (90-degree angles).
 
 ## Examples
 

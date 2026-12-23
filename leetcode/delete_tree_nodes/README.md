@@ -10,15 +10,13 @@
 
 A tree rooted at node 0 is given as follows:
 
-<ul>
-	<li>The number of nodes is <code>nodes</code>;</li>
-	<li>The value of the <code>i<sup>th</sup></code> node is <code>value[i]</code>;</li>
-	<li>The parent of the <code>i<sup>th</sup></code> node is <code>parent[i]</code>.</li>
-</ul>
+- The number of nodes is `nodes`;
+- The value of the <code>i<sup>th</sup></code> node is `value[i]`;
+- The parent of the <code>i<sup>th</sup></code> node is `parent[i]`.
 
-<p>Remove every subtree whose sum of values of nodes is zero.</p>
+Remove every subtree whose sum of values of nodes is zero.
 
-<p>Return <em>the number of the remaining nodes in the tree</em>.</p>
+Return _the number of the remaining nodes in the tree_.
 
 ## Examples
 
@@ -46,4 +44,4 @@ Output: 6
 - parent[0] == -1 which indicates that 0 is the root.
 - value.length == nodes
 - -10^5 <= value[i] <= 10^5
-- The given input is <strong>guaranteed</strong> to represent a <strong>valid tree</strong>.
+- The given input is **guaranteed** to represent a **valid tree**.

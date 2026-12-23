@@ -8,11 +8,11 @@
 
 ## Problem Description
 
-<p>There are <code>n</code> buildings in a line. You are given an integer array <code>heights</code> of size <code>n</code> that represents the heights of the buildings in the line.</p>
+There are `n` buildings in a line. You are given an integer array `heights` of size `n` that represents the heights of the buildings in the line.
 
-<p>The ocean is to the right of the buildings. A building has an ocean view if the building can see the ocean without obstructions. Formally, a building has an ocean view if all the buildings to its right have a <strong>smaller</strong> height.</p>
+The ocean is to the right of the buildings. A building has an ocean view if the building can see the ocean without obstructions. Formally, a building has an ocean view if all the buildings to its right have a **smaller** height.
 
-<p>Return a list of indices <strong>(0-indexed)</strong> of buildings that have an ocean view, sorted in increasing order.</p>
+Return a list of indices **(0-indexed)** of buildings that have an ocean view, sorted in increasing order.
 
 ## Examples
 

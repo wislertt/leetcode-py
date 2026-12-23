@@ -8,23 +8,19 @@
 
 ## Problem Description
 
-<p>There are <code>n</code> persons on a social media website. You are given an integer array <code>ages</code> where <code>ages[i]</code> is the age of the <code>i<sup>th</sup></code> person.</p>
+There are `n` persons on a social media website. You are given an integer array `ages` where `ages[i]` is the age of the <code>i<sup>th</sup></code> person.
 
-<p>A Person <code>x</code> will not send a friend request to a person <code>y</code> (<code>x != y</code>) if any of the following conditions is true:</p>
+A Person `x` will not send a friend request to a person `y` (`x != y`) if any of the following conditions is true:
 
-<ul>
-	<li><code>age[y] &lt;= 0.5 * age[x] + 7</code></li>
-	<li><code>age[y] &gt; age[x]</code></li>
-	<li><code>age[y] &gt; 100 &amp;&amp; age[x] &lt; 100</code></li>
-</ul>
+- `age[y] <= 0.5 * age[x] + 7`
+- `age[y] > age[x]`
+- `age[y] > 100 && age[x] < 100`
 
-<p>Otherwise, <code>x</code> will send a friend request to <code>y</code>.</p>
+Otherwise, `x` will send a friend request to `y`.
 
-<p>Note that if <code>x</code> sends a request to <code>y</code>, <code>y</code> will not necessarily send a request to <code>x</code>. Also, a person will not send a friend request to themself.</p>
+Note that if `x` sends a request to `y`, `y` will not necessarily send a request to `x`. Also, a person will not send a friend request to themself.
 
-<p>Return <em>the total number of friend requests made</em>.</p>
-
-<p>&nbsp;</p>
+Return _the total number of friend requests made_.
 
 ## Examples
 

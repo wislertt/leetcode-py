@@ -8,9 +8,9 @@
 
 ## Problem Description
 
-Given two integer arrays, <code>preorder</code> and <code>postorder</code> where <code>preorder</code> is the preorder traversal of a binary tree of <strong>distinct</strong> values and <code>postorder</code> is the postorder traversal of the same tree, reconstruct and return the binary tree.</p>
+Given two integer arrays, `preorder` and `postorder` where `preorder` is the preorder traversal of a binary tree of **distinct** values and `postorder` is the postorder traversal of the same tree, reconstruct and return the binary tree.
 
-<p>If there exist multiple answers, you can return <strong>any</strong> of them.</p>
+If there exist multiple answers, you can return **any** of them.
 
 ## Examples
 

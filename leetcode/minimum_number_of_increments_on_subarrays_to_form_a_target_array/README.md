@@ -8,11 +8,11 @@
 
 ## Problem Description
 
-You are given an integer array <code>target</code>. You have an integer array <code>initial</code> of the same size as <code>target</code> with all elements initially zeros.
+You are given an integer array `target`. You have an integer array `initial` of the same size as `target` with all elements initially zeros.
 
-In one operation you can choose <strong>any</strong> subarray from <code>initial</code> and increment each value by one.
+In one operation you can choose **any** subarray from `initial` and increment each value by one.
 
-Return <em>the minimum number of operations to form a </em><code>target</code><em> array from </em><code>initial</code>.
+Return _the minimum number of operations to form a_ `target` _array from_ `initial`.
 
 The test cases are generated so that the answer fits in a 32-bit integer.
 

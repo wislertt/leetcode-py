@@ -8,15 +8,15 @@
 
 ## Problem Description
 
-There are `n` teams numbered from `0` to `n - 1` in a tournament; each team is also a node in a <strong>DAG</strong>.
+There are `n` teams numbered from `0` to `n - 1` in a tournament; each team is also a node in a **DAG**.
 
-You are given the integer `n` and a <strong>0-indexed</strong> 2D integer array `edges` of length `m` representing the <strong>DAG</strong>, where `edges[i] = [u_i, v_i]` indicates that there is a directed edge from team `u_i` to team `v_i` in the graph.
+You are given the integer `n` and a **0-indexed** 2D integer array `edges` of length `m` representing the **DAG**, where `edges[i] = [u_i, v_i]` indicates that there is a directed edge from team `u_i` to team `v_i` in the graph.
 
-A directed edge from `a` to `b` in the graph means that team `a` is <strong>stronger</strong> than team `b` and team `b` is <strong>weaker</strong> than team `a`.
+A directed edge from `a` to `b` in the graph means that team `a` is **stronger** than team `b` and team `b` is **weaker** than team `a`.
 
-Team `a` will be the <strong>champion</strong> of the tournament if there is no team `b` that is <strong>stronger</strong> than team `a`.
+Team `a` will be the **champion** of the tournament if there is no team `b` that is **stronger** than team `a`.
 
-Return <em>the team that will be the <strong>champion</strong> of the tournament if there is a <strong>unique</strong> champion, otherwise, return </em><code>-1</code><em>.</em>
+Return _the team that will be the **champion** of the tournament if there is a **unique** champion, otherwise, return_ `-1`_._
 
 ## Examples
 

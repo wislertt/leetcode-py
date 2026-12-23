@@ -1,0 +1,98 @@
+{
+    "problem_name": "alphabet_board_path",
+    "solution_class_name": "Solution",
+    "problem_number": "1138",
+    "problem_title": "Alphabet Board Path",
+    "difficulty": "Medium",
+    "topics": "Hash Table, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "On an alphabet board, we start at position `(0, 0)`, corresponding to character `board[0][0]`.\n\nHere, `board = [\"abcde\", \"fghij\", \"klmno\", \"pqrst\", \"uvwxy\", \"z\"]`, as shown in the diagram below.\n\n![Alphabet board](https://assets.leetcode.com/uploads/2019/07/28/azboard.png)\n\nWe may make the following moves:\n\n- `'U'` moves our position up one row, if the position exists on the board;\n- `'D'` moves our position down one row, if the position exists on the board;\n- `'L'` moves our position left one column, if the position exists on the board;\n- `'R'` moves our position right one column, if the position exists on the board;\n- `'!'` adds the character `board[r][c]` at our current position `(r, c)` to the answer.\n\n(Here, the only positions that exist on the board are positions with letters on them.)\n\nReturn a sequence of moves that makes our answer equal to `target` in the minimum number of moves. You may return any path that does so.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: target = \"leet\"\nOutput: \"DDR!UURRR!!DDD!\"\n```"
+            },
+            {
+                "content": "```\nInput: target = \"code\"\nOutput: \"RR!DDRR!UUL!R!\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= target.length <= 100`\n- `target` consists only of English lowercase letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "alphabet_board_path",
+    "helpers_run_signature": "(solution_class: type, target: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.alphabet_board_path(target)",
+    "helpers_assert_name": "alphabet_board_path",
+    "helpers_assert_signature": "(result: str, target: str, expected: str) -> bool",
+    "helpers_assert_body": "    # Any shortest path is accepted, so replay the moves instead of comparing strings\n    board = [\"abcde\", \"fghij\", \"klmno\", \"pqrst\", \"uvwxy\", \"z\"]\n    steps = {\"U\": (-1, 0), \"D\": (1, 0), \"L\": (0, -1), \"R\": (0, 1)}\n    row, col = 0, 0\n    spelled = \"\"\n    for move in result:\n        if move == \"!\":\n            spelled += board[row][col]\n            continue\n        row, col = row + steps[move][0], col + steps[move][1]\n        assert 0 <= row < len(board), f\"{move} leaves the board\"\n        assert 0 <= col < len(board[row]), f\"{move} leaves the board\"\n    assert spelled == target\n    assert len(result) == len(expected)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_alphabet_board_path, run_alphabet_board_path\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "AlphabetBoardPath",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "alphabet_board_path",
+                "signature": "(self, target: str) -> str",
+                "body": "        # TODO: Implement alphabet_board_path\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_alphabet_board_path",
+                "signature": "(self, target: str, expected: str)",
+                "parametrize": "target, expected",
+                "test_cases": {
+                    "list": [
+                        "('leet', 'DDR!UURRR!!DDD!')",
+                        "('code', 'RR!DDRR!UUL!R!')",
+                        "('a', '!')",
+                        "('z', 'DDDDD!')",
+                        "('e', 'RRRR!')",
+                        "('y', 'DDDDRRRR!')",
+                        "('zz', 'DDDDD!!')",
+                        "('az', '!DDDDD!')",
+                        "('za', 'DDDDD!UUUUU!')",
+                        "('ze', 'DDDDD!UUUUURRRR!')",
+                        "('ez', 'RRRR!DDDDLLLLD!')",
+                        "('zy', 'DDDDD!URRRR!')",
+                        "('yz', 'DDDDRRRR!LLLLD!')",
+                        "('aaaa', '!!!!')",
+                        "('zebra', 'DDDDD!UUUUURRRR!LLL!DDDR!UUULL!')",
+                        "('pizza', 'DDD!UURRR!DDDLLLD!!UUUUU!')",
+                        "('zuzvz', 'DDDDD!U!D!UR!LD!')",
+                        "('abcdefghijklmnopqrstuvwxyz', ('!R!R!R!R!DLLLL!R!R!R!R!DLLLL!R!R!R!R!DLLLL!R!R!R!R!DLLLL!R!R!R!R!LLLLD' '!'))",
+                        "('zyxwvutsrqponmlkjihgfedcba', ('DDDDD!URRRR!L!L!L!L!URRRR!L!L!L!L!URRRR!L!L!L!L!URRRR!L!L!L!L!URRRR!L!' 'L!L!L!'))",
+                        "('hohdrl', 'DRR!DRR!ULL!UR!DDDL!UL!')",
+                        "('hujcxmaaqctl', 'DRR!DDDLL!UUURRRR!ULL!DDDDR!UUL!UULL!!DDDR!UUUR!DDDRR!ULLL!')",
+                        "(('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'), ('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!' '!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!'))",
+                        "(('ezezezezezezezezezezezezezezezezezezezezezezezezezezezezezezezezezezez' 'ezezezezezezezezezezezezezezez'), ('RRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDL' 'LLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUU' 'RRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDL' 'LLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUU' 'RRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDL' 'LLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUU' 'RRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDL' 'LLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUU' 'RRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDL' 'LLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUU' 'RRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDL' 'LLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUU' 'RRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDL' 'LLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUURRRR!DDDDLLLLD!UUUUU' 'RRRR!DDDDLLLLD!'))"
+                    ]
+                },
+                "body": "        result = run_alphabet_board_path(Solution, target)\n        assert_alphabet_board_path(result, target, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_alphabet_board_path, assert_alphabet_board_path\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntarget = 'leet'\nexpected = 'DDR!UURRR!!DDD!'",
+    "playground_run": "result = run_alphabet_board_path(Solution, target)\nresult",
+    "playground_assert": "assert_alphabet_board_path(result, target, expected)"
+}

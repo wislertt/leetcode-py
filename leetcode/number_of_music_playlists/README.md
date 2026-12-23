@@ -8,14 +8,12 @@
 
 ## Problem Description
 
-Your music player contains <code>n</code> different songs. You want to listen to <code>goal</code> songs (not necessarily different) during your trip. To avoid boredom, you will create a playlist so that:
+Your music player contains `n` different songs. You want to listen to `goal` songs (not necessarily different) during your trip. To avoid boredom, you will create a playlist so that:
 
-<ul>
-	<li>Every song is played <strong>at least once</strong>.</li>
-	<li>A song can only be played again only if <code>k</code> other songs have been played.</li>
-</ul>
+- Every song is played **at least once**.
+- A song can only be played again only if `k` other songs have been played.
 
-<p>Given <code>n</code>, <code>goal</code>, and <code>k</code>, return <em>the number of possible playlists that you can create</em>. Since the answer can be very large, return it <strong>modulo</strong> <code>10<sup>9</sup> + 7</code>.</p>
+Given `n`, `goal`, and `k`, return _the number of possible playlists that you can create_. Since the answer can be very large, return it **modulo** <code>10<sup>9</sup> + 7</code>.
 
 ## Examples
 

@@ -8,13 +8,13 @@
 
 ## Problem Description
 
-You are given an integer <code>n</code> and a 2D integer array <code>queries</code>.
+You are given an integer `n` and a 2D integer array `queries`.
 
-There are <code>n</code> cities numbered from <code>0</code> to <code>n - 1</code>. Initially, there is a <strong>unidirectional</strong> road from city <code>i</code> to city <code>i + 1</code> for all <code>0 &lt;= i &lt; n - 1</code>.
+There are `n` cities numbered from `0` to `n - 1`. Initially, there is a **unidirectional** road from city `i` to city `i + 1` for all `0 <= i < n - 1`.
 
-<code>queries[i] = [u<sub>i</sub>, v<sub>i</sub>]</code> represents the addition of a new <strong>unidirectional</strong> road from city <code>u<sub>i</sub></code> to city <code>v<sub>i</sub></code>. After each query, you need to find the <strong>length</strong> of the <strong>shortest path</strong> from city <code>0</code> to city <code>n - 1</code>.
+<code>queries[i] = [u<sub>i</sub>, v<sub>i</sub>]</code> represents the addition of a new **unidirectional** road from city <code>u<sub>i</sub></code> to city <code>v<sub>i</sub></code>. After each query, you need to find the **length** of the **shortest path** from city `0` to city `n - 1`.
 
-Return an array <code>answer</code> where for each <code>i</code> in the range <code>[0, queries.length - 1]</code>, <code>answer[i]</code> is the length of the shortest path from city <code>0</code> to city <code>n - 1</code> after processing the <strong>first</strong> <code>i + 1</code> queries.
+Return an array `answer` where for each `i` in the range `[0, queries.length - 1]`, `answer[i]` is the length of the shortest path from city `0` to city `n - 1` after processing the **first** `i + 1` queries.
 
 ## Examples
 
@@ -60,9 +60,9 @@ After the addition of the road from 0 to 2, the length of the shortest path rema
 
 ## Constraints
 
-- <code>3 &lt;= n &lt;= 500</code>
-- <code>1 &lt;= queries.length &lt;= 500</code>
-- <code>queries[i].length == 2</code>
-- <code>0 &lt;= queries[i][0] &lt; queries[i][1] &lt; n</code>
-- <code>1 &lt; queries[i][1] - queries[i][0]</code>
+- `3 <= n <= 500`
+- `1 <= queries.length <= 500`
+- `queries[i].length == 2`
+- `0 <= queries[i][0] < queries[i][1] < n`
+- `1 < queries[i][1] - queries[i][0]`
 - There are no repeated roads among the queries.

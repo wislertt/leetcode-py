@@ -8,16 +8,14 @@
 
 ## Problem Description
 
-<p>You are given a <strong>0-indexed</strong> array <code>nums</code> consisting of positive integers.</p>
+You are given a **0-indexed** array `nums` consisting of positive integers.
 
-<p>There are two types of operations that you can apply on the array <strong>any</strong> number of times:</p>
+There are two types of operations that you can apply on the array **any** number of times:
 
-<ul>
-	<li>Choose <strong>two</strong> elements with <strong>equal</strong> values and <strong>delete</strong> them from the array.</li>
-	<li>Choose <strong>three</strong> elements with <strong>equal</strong> values and <strong>delete</strong> them from the array.</li>
-</ul>
+- Choose **two** elements with **equal** values and **delete** them from the array.
+- Choose **three** elements with **equal** values and **delete** them from the array.
 
-<p>Return <em>the <strong>minimum</strong> number of operations required to make the array empty, or </em><code>-1</code><em> if it is not possible</em>.</p>
+Return _the **minimum** number of operations required to make the array empty, or_ `-1` _if it is not possible_.
 
 ## Examples
 

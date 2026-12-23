@@ -8,11 +8,11 @@
 
 ## Problem Description
 
-You are given an array of points in the **X-Y** plane `points` where `points[i] = [x<sub>i</sub>, y<sub>i</sub>]`.
+You are given an array of points in the **X-Y** plane `points` where <code>points[i] = [x<sub>i</sub>, y<sub>i</sub>]</code>.
 
 Return _the minimum area of any rectangle formed from these points, with sides **not necessarily parallel** to the X and Y axes_. If there is not any such rectangle, return `0`.
 
-Answers within `10<sup>-5</sup>` of the actual answer will be accepted.
+Answers within <code>10<sup>-5</sup></code> of the actual answer will be accepted.
 
 ## Examples
 

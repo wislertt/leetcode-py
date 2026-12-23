@@ -1,0 +1,96 @@
+{
+    "problem_name": "minimum_cost_to_move_chips_to_the_same_position",
+    "solution_class_name": "Solution",
+    "problem_number": "1217",
+    "problem_title": "Minimum Cost to Move Chips to The Same Position",
+    "difficulty": "Easy",
+    "topics": "Array, Math, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "We have `n` chips, where the position of the <code>i<sup>th</sup></code> chip is `position[i]`.\n\nWe need to move all the chips to **the same position**. In one step, we can change the position of the <code>i<sup>th</sup></code> chip from `position[i]` to:\n\n- `position[i] + 2` or `position[i] - 2` with `cost = 0`.\n- `position[i] + 1` or `position[i] - 1` with `cost = 1`.\n\nReturn *the minimum cost* needed to move all the chips to the same position.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/08/15/chips_e1.jpg)\n\n```\nInput: position = [1,2,3]\nOutput: 1\nExplanation: First step: Move the chip at position 3 to position 1 with cost = 0.\nSecond step: Move the chip at position 2 to position 1 with cost = 1.\nTotal cost is 1.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/08/15/chip_e2.jpg)\n\n```\nInput: position = [2,2,2,3,3]\nOutput: 2\nExplanation: We can move the two chips at position 3 to position 2. Each move has cost = 1. The total cost = 2.\n```"
+            },
+            {
+                "content": "```\nInput: position = [1,1000000000]\nOutput: 1\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= position.length <= 100`\n- `1 <= position[i] <= 10^9`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_cost_to_move_chips",
+    "helpers_run_signature": "(solution_class: type, position: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_cost_to_move_chips(position)",
+    "helpers_assert_name": "min_cost_to_move_chips",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_cost_to_move_chips, run_min_cost_to_move_chips\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumCostToMoveChipsToTheSamePosition",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_cost_to_move_chips",
+                "signature": "(self, position: list[int]) -> int",
+                "body": "        # TODO: Implement min_cost_to_move_chips\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_cost_to_move_chips",
+                "signature": "(self, position: list[int], expected: int)",
+                "parametrize": "position, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3], 1)",
+                        "([2, 2, 2, 3, 3], 2)",
+                        "([1, 1000000000], 1)",
+                        "([1], 0)",
+                        "([1000000000], 0)",
+                        "([1, 2], 1)",
+                        "([7, 7, 7, 7], 0)",
+                        "([1, 3, 5, 7, 9], 0)",
+                        "([2, 4, 6, 8], 0)",
+                        "([1, 2, 3, 4, 5, 6], 3)",
+                        "([9, 8, 7, 6, 5], 2)",
+                        "([1, 1, 1, 2], 1)",
+                        "([999999999, 1000000000, 1, 2, 3], 2)",
+                        "([3, 3, 1, 2, 6, 8, 10, 4], 3)",
+                        "(list(range(1, 101)), 50)",
+                        "([1000000000] * 100, 0)",
+                        "([1000000000] * 51 + [999999999] * 49, 49)",
+                        "(list(range(1, 1000000000, 10101009)), 50)"
+                    ]
+                },
+                "body": "        result = run_min_cost_to_move_chips(Solution, position)\n        assert_min_cost_to_move_chips(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_cost_to_move_chips, assert_min_cost_to_move_chips\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nposition = [1, 2, 3]\nexpected = 1",
+    "playground_run": "result = run_min_cost_to_move_chips(Solution, position)\nresult",
+    "playground_assert": "assert_min_cost_to_move_chips(result, expected)"
+}

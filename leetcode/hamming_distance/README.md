@@ -8,9 +8,9 @@
 
 ## Problem Description
 
-The <a href="https://en.wikipedia.org/wiki/Hamming_distance" target="_blank">Hamming distance</a> between two integers is the number of positions at which the corresponding bits are different.
+The [Hamming distance](https://en.wikipedia.org/wiki/Hamming_distance) between two integers is the number of positions at which the corresponding bits are different.
 
-Given two integers <code>x</code> and <code>y</code>, return <em>the <strong>Hamming distance</strong> between them</em>.
+Given two integers `x` and `y`, return _the **Hamming distance** between them_.
 
 ## Examples
 

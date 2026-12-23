@@ -1,0 +1,94 @@
+{
+    "problem_name": "sum_of_root_to_leaf_binary_numbers",
+    "solution_class_name": "Solution",
+    "problem_number": "1022",
+    "problem_title": "Sum of Root To Leaf Binary Numbers",
+    "difficulty": "Easy",
+    "topics": "Tree, Depth-First Search, Binary Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given the `root` of a binary tree where each node has a value `0` or `1`. Each root-to-leaf path represents a binary number starting with the most significant bit.\n\n- For example, if the path is `0 -> 1 -> 1 -> 0 -> 1`, then this could represent `01101` in binary, which is `13`.\n\nFor all leaves in the tree, consider the numbers represented by the path from the root to that leaf. Return *the sum of these numbers*.\n\nThe test cases are generated so that the answer fits in a **32-bits** integer.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2019/04/04/sum-of-root-to-leaf-binary-numbers.png)\n\n```\nInput: root = [1,0,1,0,1,0,1]\nOutput: 22\nExplanation: (100) + (101) + (110) + (111) = 4 + 5 + 6 + 7 = 22\n```"
+            },
+            {
+                "content": "```\nInput: root = [0]\nOutput: 0\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The number of nodes in the tree is in the range `[1, 1000]`.\n- `Node.val` is `0` or `1`.",
+    "readme_additional": "",
+    "helpers_imports": "from leetcode_py import TreeNode",
+    "helpers_content": "",
+    "helpers_run_name": "sum_root_to_leaf",
+    "helpers_run_signature": "(solution_class: type, root_list: list[int | None])",
+    "helpers_run_body": "    root = TreeNode[int].from_list(root_list)\n    implementation = solution_class()\n    return implementation.sum_root_to_leaf(root)",
+    "helpers_assert_name": "sum_root_to_leaf",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "from leetcode_py import TreeNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_sum_root_to_leaf, run_sum_root_to_leaf\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SumOfRootToLeafBinaryNumbers",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "sum_root_to_leaf",
+                "signature": "(self, root: TreeNode[int] | None) -> int",
+                "body": "        # TODO: Implement sum_root_to_leaf\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_sum_root_to_leaf",
+                "signature": "(self, root_list: list[int | None], expected: int)",
+                "parametrize": "root_list, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 0, 1, 0, 1, 0, 1], 22)",
+                        "([0], 0)",
+                        "([1], 1)",
+                        "([1, 1], 3)",
+                        "([1, 0], 2)",
+                        "([1, None, 0], 2)",
+                        "([0, None, 1], 1)",
+                        "([0, 0, 0], 0)",
+                        "([1, 1, 1], 6)",
+                        "([1, 0, 1], 5)",
+                        "([0, 1, None, 1, None, 0, None, 1], 13)",
+                        "([1, None, 1, None, 1, None, 1], 15)",
+                        "([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 120)",
+                        "([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0)",
+                        "([1, None, 1, None, 1, None, 1, None, 1, None, 1, None, 1, None, 1], 255)",
+                        "([0, None, 0, 0, 1, None, 0, 0, 1, 1, 0, 0, 1, 0], 16)",
+                        "([1, 0, 1, 1, 1, 0, 1, None, 1, 0, 0, 0], 50)",
+                        "([0, 1, 0, 1, None, 1, None, 0, 0, 0, 1, None, None, 1, 1], 37)",
+                        "([1, 0, None, 0, None, 1, 0, 0, 0], 44)"
+                    ]
+                },
+                "body": "        result = run_sum_root_to_leaf(Solution, root_list)\n        assert_sum_root_to_leaf(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_sum_root_to_leaf, assert_sum_root_to_leaf\nfrom solution import Solution\nfrom leetcode_py import TreeNode",
+    "playground_setup": "# Example test case\nroot_list: list[int | None] = [1, 0, 1, 0, 1, 0, 1]\nexpected: int = 22",
+    "playground_run": "result = run_sum_root_to_leaf(Solution, root_list)\nresult",
+    "playground_assert": "assert_sum_root_to_leaf(result, expected)"
+}

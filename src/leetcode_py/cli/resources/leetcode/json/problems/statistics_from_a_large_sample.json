@@ -1,0 +1,95 @@
+{
+    "problem_name": "statistics_from_a_large_sample",
+    "solution_class_name": "Solution",
+    "problem_number": "1093",
+    "problem_title": "Statistics from a Large Sample",
+    "difficulty": "Medium",
+    "topics": "Array, Math, Probability and Statistics",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a large sample of integers in the range `[0, 255]`. Since the sample is so large, it is represented by an array `count` where `count[k]` is the **number of times** that `k` appears in the sample.\n\nCalculate the following statistics:\n\n- `minimum`: The minimum element in the sample.\n- `maximum`: The maximum element in the sample.\n- `mean`: The average of the sample, calculated as the total sum of all elements divided by the total number of elements.\n- `median`:\n    - If the sample has an odd number of elements, then the `median` is the middle element once the sample is sorted.\n    - If the sample has an even number of elements, then the `median` is the average of the two middle elements once the sample is sorted.\n- `mode`: The number that appears the most in the sample. It is guaranteed to be **unique**.\n\nReturn *the statistics of the sample as an array of floating-point numbers* `[minimum, maximum, mean, median, mode]`*. Answers within* 10<sup>-5</sup> *of the actual answer will be accepted.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: count = [0,1,3,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]\nOutput: [1.00000,3.00000,2.37500,2.50000,3.00000]\nExplanation: The sample represented by count is [1,2,2,2,3,3,3,3].\nThe minimum and maximum are 1 and 3 respectively.\nThe mean is (1+2+2+2+3+3+3+3) / 8 = 19 / 8 = 2.375.\nSince the size of the sample is even, the median is the average of the two middle elements 2 and 3, which is 2.5.\nThe mode is 3 as it appears the most in the sample.\n```"
+            },
+            {
+                "content": "```\nInput: count = [0,4,3,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]\nOutput: [1.00000,4.00000,2.18182,2.00000,1.00000]\nExplanation: The sample represented by count is [1,1,1,1,2,2,2,3,3,4,4].\nThe minimum and maximum are 1 and 4 respectively.\nThe mean is (1+1+1+1+2+2+2+3+3+4+4) / 11 = 24 / 11 = 2.18181818... (for display purposes, the output shows the rounded number 2.18182).\nSince the size of the sample is odd, the median is the middle element 2.\nThe mode is 1 as it appears the most in the sample.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `count.length == 256`\n- <code>0 <= count[i] <= 10<sup>9</sup></code>\n- <code>1 <= sum(count) <= 10<sup>9</sup></code>\n- The mode of the sample that `count` represents is **unique**.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "sample_stats",
+    "helpers_run_signature": "(solution_class: type, nonzero_counts: dict[int, int])",
+    "helpers_run_body": "    count = [nonzero_counts.get(k, 0) for k in range(256)]\n    implementation = solution_class()\n    return implementation.sample_stats(count)",
+    "helpers_assert_name": "sample_stats",
+    "helpers_assert_signature": "(result: list[float], expected: list[float]) -> bool",
+    "helpers_assert_body": "    assert len(result) == len(expected)\n    for got, want in zip(result, expected, strict=True):\n        assert abs(got - want) <= 1e-5\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_sample_stats, run_sample_stats\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "StatisticsFromALargeSample",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "sample_stats",
+                "signature": "(self, count: list[int]) -> list[float]",
+                "body": "        # TODO: Implement sample_stats\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_sample_stats",
+                "signature": "(self, nonzero_counts: dict[int, int], expected: list[float])",
+                "parametrize": "nonzero_counts, expected",
+                "test_cases": {
+                    "list": [
+                        "({1: 1, 2: 3, 3: 4}, [1.0, 3.0, 2.375, 2.5, 3.0])",
+                        "({1: 4, 2: 3, 3: 2, 4: 2}, [1.0, 4.0, 2.1818181818181817, 2.0, 1.0])",
+                        "({0: 1}, [0.0, 0.0, 0.0, 0.0, 0.0])",
+                        "({255: 1}, [255.0, 255.0, 255.0, 255.0, 255.0])",
+                        "({0: 1000000000}, [0.0, 0.0, 0.0, 0.0, 0.0])",
+                        "({255: 1000000000}, [255.0, 255.0, 255.0, 255.0, 255.0])",
+                        "({0: 499999999, 255: 500000001}, [0.0, 255.0, 127.500000255, 255.0, 255.0])",
+                        "({0: 499999999, 100: 1, 255: 500000000}, [0.0, 255.0, 127.5000001, 177.5, 255.0])",
+                        "({0: 2, 1: 1, 255: 1}, [0.0, 255.0, 64.0, 0.5, 0.0])",
+                        "({0: 3, 10: 1, 255: 2}, [0.0, 255.0, 86.66666666666667, 5.0, 0.0])",
+                        "({7: 2, 200: 1, 201: 3}, [7.0, 201.0, 136.16666666666666, 200.5, 201.0])",
+                        "({10: 1, 20: 1, 30: 3, 40: 1}, [10.0, 40.0, 26.666666666666668, 30.0, 30.0])",
+                        "({0: 1, 254: 2, 255: 3}, [0.0, 255.0, 212.16666666666666, 254.5, 255.0])",
+                        "({5: 333333333, 128: 333333334, 250: 333333333}, [5.0, 250.0, 127.666666667, 128.0, 128.0])",
+                        "({9: 4, 18: 9, 25: 6, 33: 5, 37: 1, 83: 3, 144: 3, 205: 4}, [9.0, 205.0, 58.6, 25.0, 18.0])",
+                        "({16: 5, 26: 6, 27: 2, 52: 7, 216: 8}, [16.0, 216.0, 85.07142857142857, 52.0, 216.0])",
+                        "({104: 6, 128: 4, 129: 8, 149: 3, 245: 7}, [104.0, 245.0, 154.64285714285714, 129.0, 129.0])",
+                        "({65: 2, 89: 4, 103: 8, 148: 9}, [65.0, 148.0, 114.8695652173913, 103.0, 148.0])",
+                        "({27: 2, 33: 2, 77: 8, 95: 2, 135: 9, 205: 7, 235: 6}, [27.0, 235.0, 138.5, 135.0, 135.0])",
+                        "({6: 3, 151: 6, 168: 1, 199: 3}, [6.0, 199.0, 129.92307692307693, 151.0, 151.0])"
+                    ]
+                },
+                "body": "        result = run_sample_stats(Solution, nonzero_counts)\n        assert_sample_stats(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_sample_stats, assert_sample_stats\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnonzero_counts = {1: 1, 2: 3, 3: 4}\nexpected = [1.0, 3.0, 2.375, 2.5, 3.0]",
+    "playground_run": "result = run_sample_stats(Solution, nonzero_counts)\nresult",
+    "playground_assert": "assert_sample_stats(result, expected)"
+}

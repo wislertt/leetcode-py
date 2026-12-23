@@ -8,16 +8,14 @@
 
 ## Problem Description
 
-A sequence <code>x1, x2, ..., xn</code> is <em>Fibonacci-like</em> if:</p>
+A sequence `x1, x2, ..., xn` is _Fibonacci-like_ if:
 
-<ul>
-	<li><code>n &gt;= 3</code></li>
-	<li><code>xi + xi+1 == xi+2</code> for all <code>i + 2 &lt;= n</code></li>
-</ul>
+- `n >= 3`
+- `xi + xi+1 == xi+2` for all `i + 2 <= n`
 
-<p>Given a <strong>strictly increasing</strong> array <code>arr</code> of positive integers forming a sequence, return <em>the length of the longest Fibonacci-like subsequence of</em> <code>arr</code>. If one does not exist, return <code>0</code>.</p>
+Given a **strictly increasing** array `arr` of positive integers forming a sequence, return _the length of the longest Fibonacci-like subsequence of_ `arr`. If one does not exist, return `0`.
 
-<p>A <em>subsequence</em> is derived from another sequence <code>arr</code> by deleting any number of elements (including none) from <code>arr</code>, without changing the order of the remaining elements. For example, <code>[3, 5, 8]</code> is a subsequence of <code>[3, 4, 5, 6, 7, 8]</code>.
+A _subsequence_ is derived from another sequence `arr` by deleting any number of elements (including none) from `arr`, without changing the order of the remaining elements. For example, `[3, 5, 8]` is a subsequence of `[3, 4, 5, 6, 7, 8]`.
 
 ## Examples
 

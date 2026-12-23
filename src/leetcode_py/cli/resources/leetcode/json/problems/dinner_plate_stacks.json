@@ -1,0 +1,108 @@
+{
+    "problem_name": "dinner_plate_stacks",
+    "solution_class_name": "DinnerPlates",
+    "problem_number": "1172",
+    "problem_title": "Dinner Plate Stacks",
+    "difficulty": "Hard",
+    "topics": "Hash Table, Stack, Design, Heap (Priority Queue)",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You have an infinite number of stacks arranged in a row and numbered (left to right) from `0`, each of the stacks has the same maximum capacity.\n\nImplement the `DinnerPlates` class:\n\n- `DinnerPlates(int capacity)` Initializes the object with the maximum capacity of the stacks `capacity`.\n- `void push(int val)` Pushes the given integer `val` into the leftmost stack with a size less than `capacity`.\n- `int pop()` Returns the value at the top of the rightmost non-empty stack and removes it from that stack, and returns `-1` if all the stacks are empty.\n- `int popAtStack(int index)` Returns the value at the top of the stack with the given index `index` and removes it from that stack or returns `-1` if the stack with that given index is empty.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput\n[\"DinnerPlates\", \"push\", \"push\", \"push\", \"push\", \"push\", \"popAtStack\", \"push\", \"push\", \"popAtStack\", \"popAtStack\", \"pop\", \"pop\", \"pop\", \"pop\", \"pop\"]\n[[2], [1], [2], [3], [4], [5], [0], [20], [21], [0], [2], [], [], [], [], []]\nOutput\n[null, null, null, null, null, null, 2, null, null, 20, 21, 5, 4, 3, 1, -1]\nExplanation:\nDinnerPlates D = DinnerPlates(2);  // Initialize with capacity = 2\nD.push(1);\nD.push(2);\nD.push(3);\nD.push(4);\nD.push(5);         // The stacks are now:  2  4\n                                           1  3  5\n                                           ﹈ ﹈ ﹈\nD.popAtStack(0);   // Returns 2.  The stacks are now:     4\n                                                       1  3  5\n                                                       ﹈ ﹈ ﹈\nD.push(20);        // The stacks are now: 20  4\n                                           1  3  5\n                                           ﹈ ﹈ ﹈\nD.push(21);        // The stacks are now: 20  4 21\n                                           1  3  5\n                                           ﹈ ﹈ ﹈\nD.popAtStack(0);   // Returns 20.  The stacks are now:     4 21\n                                                        1  3  5\n                                                        ﹈ ﹈ ﹈\nD.popAtStack(2);   // Returns 21.  The stacks are now:     4\n                                                        1  3  5\n                                                        ﹈ ﹈ ﹈\nD.pop()            // Returns 5.  The stacks are now:      4\n                                                        1  3\n                                                        ﹈ ﹈\nD.pop()            // Returns 4.  The stacks are now:   1  3\n                                                        ﹈ ﹈\nD.pop()            // Returns 3.  The stacks are now:   1\n                                                        ﹈\nD.pop()            // Returns 1.  There are no stacks.\nD.pop()            // Returns -1.  There are still no stacks.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= capacity <= 2 * 10^4`\n- `1 <= val <= 2 * 10^4`\n- `0 <= index <= 10^5`\n- At most `2 * 10^5` calls will be made to `push`, `pop`, and `popAtStack`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "dinner_plate_stacks",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[int]])",
+    "helpers_run_body": "    plates = None\n    results: list[int | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'DinnerPlates':\n            plates = solution_class(*args)\n            results.append(None)\n        elif op == 'push' and plates is not None:\n            plates.push(*args)\n            results.append(None)\n        elif op == 'pop' and plates is not None:\n            results.append(plates.pop())\n        elif op == 'popAtStack' and plates is not None:\n            results.append(plates.pop_at_stack(*args))\n    return results, plates",
+    "helpers_assert_name": "dinner_plate_stacks",
+    "helpers_assert_signature": "(result: list[int | None], expected: list[int | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_dinner_plate_stacks, run_dinner_plate_stacks\nfrom .solution import DinnerPlates",
+    "test_content": "",
+    "test_class_name": "DinnerPlateStacks",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, capacity: int) -> None",
+                "body": "        # TODO: Initialize\n        pass"
+            },
+            {
+                "name": "push",
+                "signature": "(self, val: int) -> None",
+                "body": "        # TODO: Implement push\n        pass"
+            },
+            {
+                "name": "pop",
+                "signature": "(self) -> int",
+                "body": "        # TODO: Implement pop\n        return -1"
+            },
+            {
+                "name": "pop_at_stack",
+                "signature": "(self, index: int) -> int",
+                "body": "        # TODO: Implement pop_at_stack\n        return -1"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_dinner_plate_stacks",
+                "signature": "(self, operations: list[str], inputs: list[list[int]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['DinnerPlates', 'push', 'push', 'push', 'push', 'push', 'popAtStack', 'push', 'push', 'popAtStack', 'popAtStack', 'pop', 'pop', 'pop', 'pop', 'pop'], [[2], [1], [2], [3], [4], [5], [0], [20], [21], [0], [2], [], [], [], [], []], [None, None, None, None, None, None, 2, None, None, 20, 21, 5, 4, 3, 1, -1])",
+                        "(['DinnerPlates', 'pop'], [[1], []], [None, -1])",
+                        "(['DinnerPlates', 'popAtStack', 'popAtStack'], [[1], [0], [100000]], [None, -1, -1])",
+                        "(['DinnerPlates', 'push', 'pop', 'pop', 'push', 'popAtStack', 'popAtStack'], [[1], [1], [], [], [2], [0], [0]], [None, None, 1, -1, None, 2, -1])",
+                        "(['DinnerPlates', 'push', 'push', 'push', 'popAtStack', 'push', 'pop', 'pop', 'pop', 'pop'], [[1], [1], [2], [3], [1], [4], [], [], [], []], [None, None, None, None, 2, None, 3, 4, 1, -1])",
+                        "(['DinnerPlates', 'push', 'push', 'push', 'popAtStack', 'popAtStack', 'pop', 'pop', 'pop'], [[20000], [20000], [1], [1], [1], [0], [], [], []], [None, None, None, None, -1, 1, 1, 20000, -1])",
+                        "(['DinnerPlates', 'push', 'push', 'push', 'push', 'push', 'push', 'popAtStack', 'popAtStack', 'pop', 'push', 'push', 'pop', 'pop'], [[2], [1], [2], [3], [4], [5], [6], [2], [2], [], [7], [8], [], []], [None, None, None, None, None, None, None, 6, 5, 4, None, None, 8, 7])",
+                        "(['DinnerPlates', 'push', 'push', 'push', 'push', 'push', 'push', 'popAtStack', 'popAtStack', 'pop', 'pop', 'pop', 'push', 'push', 'push', 'popAtStack', 'pop'], [[2], [1], [2], [3], [4], [5], [6], [1], [1], [], [], [], [7], [8], [9], [1], []], [None, None, None, None, None, None, None, 4, 3, 6, 5, 2, None, None, None, 9, 8])",
+                        "(['DinnerPlates', 'push', 'push', 'push', 'push', 'push', 'push', 'push', 'popAtStack', 'popAtStack', 'popAtStack', 'push', 'push', 'push', 'push', 'pop', 'popAtStack', 'pop'], [[3], [5], [5], [5], [5], [5], [5], [5], [0], [1], [0], [6], [7], [8], [9], [], [2], []], [None, None, None, None, None, None, None, None, 5, 5, 5, None, None, None, None, 9, 5, 8])",
+                        "(['DinnerPlates', 'push', 'push', 'push', 'push', 'popAtStack', 'popAtStack', 'popAtStack', 'push', 'push', 'pop', 'pop', 'pop', 'pop'], [[1], [1], [2], [3], [4], [3], [2], [1], [5], [6], [], [], [], []], [None, None, None, None, None, 4, 3, 2, None, None, 6, 5, 1, -1])",
+                        "(['DinnerPlates', 'push', 'push', 'push', 'push', 'popAtStack', 'popAtStack', 'popAtStack', 'pop', 'push', 'push', 'popAtStack', 'popAtStack', 'pop'], [[1], [1], [2], [3], [4], [0], [1], [2], [], [9], [8], [1], [0], []], [None, None, None, None, None, 1, 2, 3, 4, None, None, 8, 9, -1])",
+                        "(['DinnerPlates', 'push', 'push', 'push', 'push', 'popAtStack', 'push', 'popAtStack', 'pop', 'push', 'popAtStack', 'push', 'pop', 'pop', 'push', 'push', 'pop', 'pop', 'popAtStack', 'push', 'popAtStack'], [[1], [71], [69], [6], [6], [1], [90], [3], [], [9], [1], [11], [], [], [50], [12], [], [], [1], [13], [1]], [None, None, None, None, None, 69, None, 6, 6, None, 90, None, 9, 11, None, None, 12, 50, -1, None, 13])",
+                        "(['DinnerPlates', 'push', 'popAtStack', 'pop', 'popAtStack', 'push', 'push', 'pop', 'push', 'push', 'push', 'push', 'push', 'popAtStack', 'popAtStack', 'popAtStack', 'push', 'popAtStack', 'push', 'push', 'push', 'push', 'push', 'pop', 'pop', 'push'], [[2], [27], [2], [], [0], [60], [87], [], [95], [20], [96], [58], [22], [0], [0], [1], [64], [4], [42], [51], [67], [47], [29], [], [], [11]], [None, None, -1, 27, -1, None, None, 87, None, None, None, None, None, 95, 60, 96, None, -1, None, None, None, None, None, 29, 47, None])",
+                        "(['DinnerPlates', 'popAtStack', 'push', 'push', 'pop', 'push', 'push', 'push', 'popAtStack', 'pop', 'push', 'push', 'push', 'popAtStack', 'popAtStack', 'pop', 'pop', 'push', 'popAtStack', 'push', 'push', 'push', 'push', 'push', 'push', 'push', 'push', 'popAtStack', 'push', 'popAtStack', 'popAtStack'], [[3], [0], [33], [7], [], [19], [53], [49], [0], [], [40], [9], [11], [2], [2], [], [], [6], [1], [4], [88], [43], [96], [69], [87], [7], [73], [0], [4], [3], [0]], [None, -1, None, None, 7, None, None, None, 53, 49, None, None, None, -1, -1, 11, 9, None, 6, None, None, None, None, None, None, None, None, 40, None, 73, 4])"
+                    ]
+                },
+                "body": "        result, _ = run_dinner_plate_stacks(DinnerPlates, operations, inputs)\n        assert_dinner_plate_stacks(result, expected)"
+            },
+            {
+                "name": "test_dinner_plate_stacks_near_limits",
+                "test_decorator": "",
+                "signature": "(self, operations: list[str], inputs: list[list[int]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['DinnerPlates'] + ['push'] * 50000 + ['popAtStack'] * 49999 + ['pop'] * 2 + ['push', 'pop'] * 25000, [[1]] + [[7]] * 50000 + [[i] for i in range(49999)] + [[]] * 2 + [[9], []] * 25000, [None] * 50001 + [7] * 50000 + [-1] + [None, 9] * 25000)",
+                        "(['DinnerPlates'] + ['push'] * 100000 + ['pop'] * 100000, [[20000]] + [[val] for val in range(1, 20001)] * 5 + [[]] * 100000, [None] * 100001 + list(range(20000, 0, -1)) * 5)"
+                    ]
+                },
+                "body": "        result, _ = run_dinner_plate_stacks(DinnerPlates, operations, inputs)\n        assert_dinner_plate_stacks(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_dinner_plate_stacks, assert_dinner_plate_stacks\nfrom solution import DinnerPlates",
+    "playground_setup": "# Example test case\noperations = ['DinnerPlates', 'push', 'push', 'push', 'push', 'push', 'popAtStack', 'push', 'push', 'popAtStack', 'popAtStack', 'pop', 'pop', 'pop', 'pop', 'pop']\ninputs: list[list[int]] = [[2], [1], [2], [3], [4], [5], [0], [20], [21], [0], [2], [], [], [], [], []]\nexpected = [None, None, None, None, None, None, 2, None, None, 20, 21, 5, 4, 3, 1, -1]",
+    "playground_run": "result, plates = run_dinner_plate_stacks(DinnerPlates, operations, inputs)\nprint(result)\nplates",
+    "playground_assert": "assert_dinner_plate_stacks(result, expected)"
+}

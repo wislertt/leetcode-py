@@ -220,11 +220,28 @@ UNSCRAPABLE_HANDLED = [
     (758, "bold-words-in-string"),
     (776, "split-bst"),
     (800, "similar-rgb-color"),
+    (1062, "longest-repeating-substring"),
+    (1063, "number-of-valid-subarrays"),
+    (1064, "fixed-point"),
+    (1065, "index-pairs-of-a-string"),
+    (1066, "campus-bikes-ii"),
+    (1067, "digit-count-in-range"),
+    (1085, "sum-of-digits-in-the-minimum-number"),
+    (1118, "number-of-days-in-a-month"),
+    (1119, "remove-vowels-from-a-string"),
+    (1151, "minimum-swaps-to-group-all-1s-together"),
+    (1153, "string-transforms-into-another-string"),
+    (1176, "diet-plan-performance"),
+    (1181, "before-and-after-puzzle"),
+    (1182, "shortest-distance-to-target-color"),
+    (1188, "design-bounded-blocking-queue"),
+    (1199, "minimum-time-to-build-blocks"),
+    (1213, "intersection-of-three-sorted-arrays"),
 ]
 
 # Todo queue in discovery order. Move a tuple into UNSCRAPABLE_HANDLED once the
 # problem is created; append new discoveries at the bottom.
-UNSCRAPABLE_QUEUE = []
+UNSCRAPABLE_QUEUE: list[tuple[int, str]] = []
 
 # Problems that cannot be implemented in Python (SQL, shell, etc.).
 # Never created; kept separate from the unscrapable lists so the todo queue
@@ -286,6 +303,39 @@ NON_PYTHON_PROBLEMS = [
     (620, "not-boring-movies"),
     (626, "exchange-seats"),
     (627, "swap-salary"),
+    (1045, "customers-who-bought-all-products"),
+    (1050, "actors-and-directors-who-cooperated-at-least-three-times"),
+    (1068, "product-sales-analysis-i"),
+    (1070, "product-sales-analysis-iii"),
+    (1075, "project-employees-i"),
+    (1069, "product-sales-analysis-ii"),
+    (1076, "project-employees-ii"),
+    (1077, "project-employees-iii"),
+    (1084, "sales-analysis-iii"),
+    (1082, "sales-analysis-i"),
+    (1083, "sales-analysis-ii"),
+    (1097, "game-play-analysis-v"),
+    (1098, "unpopular-books"),
+    (1107, "new-users-daily-count"),
+    (1112, "highest-grade-for-each-student"),
+    (1113, "reported-posts"),
+    (1126, "active-businesses"),
+    (1127, "user-purchase-platform"),
+    (1132, "reported-posts-ii"),
+    (1148, "article-views-i"),
+    (1149, "article-views-ii"),
+    (1158, "market-analysis-i"),
+    (1159, "market-analysis-ii"),
+    (1164, "product-price-at-a-given-date"),
+    (1173, "immediate-food-delivery-i"),
+    (1174, "immediate-food-delivery-ii"),
+    (1179, "reformat-department-table"),
+    (1193, "monthly-transactions-i"),
+    (1194, "tournament-winners"),
+    (1204, "last-person-to-fit-in-the-bus"),
+    (1205, "monthly-transactions-ii"),
+    (1211, "queries-quality-and-percentage"),
+    (1212, "team-scores-in-football-tournament"),
 ]
 
 

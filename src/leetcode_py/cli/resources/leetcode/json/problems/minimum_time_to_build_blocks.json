@@ -1,0 +1,98 @@
+{
+    "problem_name": "minimum_time_to_build_blocks",
+    "solution_class_name": "Solution",
+    "problem_number": "1199",
+    "problem_title": "Minimum Time to Build Blocks",
+    "difficulty": "Hard",
+    "topics": "Array, Math, Greedy, Heap (Priority Queue)",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a list of blocks, where `blocks[i] = t` means that the `i`-th block needs `t` units of time to be built. A block can only be built by exactly one worker.\n\nA worker can either split into two workers (number of workers increases by one) or build a block then go home. Both decisions cost some time.\n\nThe time cost of spliting one worker into two workers is given as an integer `split`. Note that if two workers split at the same time, they split in parallel so the cost would be `split`.\n\nOutput the minimum time needed to build all blocks.\n\nInitially, there is only **one** worker.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: blocks = [1], split = 1\nOutput: 1\nExplanation: We use 1 worker to build 1 block in 1 time unit.\n```"
+            },
+            {
+                "content": "```\nInput: blocks = [1,2], split = 5\nOutput: 7\nExplanation: We split the worker into 2 workers in 5 time units then assign each of them to a block so the cost is 5 + max(1, 2) = 7.\n```"
+            },
+            {
+                "content": "```\nInput: blocks = [1,2,3], split = 1\nOutput: 4\nExplanation: Split 1 worker into 2, then assign the first worker to the last block and split the second worker into 2.\nThen, use the two unassigned workers to build the first two blocks.\nThe cost is 1 + max(3, 1 + max(1, 2)) = 4.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= blocks.length <= 1000`\n- `1 <= blocks[i] <= 10^5`\n- `1 <= split <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_build_time",
+    "helpers_run_signature": "(solution_class: type, blocks: list[int], split: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_build_time(blocks, split)",
+    "helpers_assert_name": "min_build_time",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_build_time, run_min_build_time\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumTimeToBuildBlocks",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_build_time",
+                "signature": "(self, blocks: list[int], split: int) -> int",
+                "body": "        # TODO: Implement min_build_time\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_build_time",
+                "signature": "(self, blocks: list[int], split: int, expected: int)",
+                "parametrize": "blocks, split, expected",
+                "test_cases": {
+                    "list": [
+                        "([1], 1, 1)",
+                        "([1, 2], 5, 7)",
+                        "([1, 2, 3], 1, 4)",
+                        "([100000], 100, 100000)",
+                        "([7, 7], 1, 8)",
+                        "([5, 5, 5, 5], 3, 11)",
+                        "([1, 1, 1, 1, 1], 100, 301)",
+                        "([1, 2, 3, 4, 5, 6, 7, 8], 1, 9)",
+                        "([8, 7, 6, 5, 4, 3, 2, 1], 4, 19)",
+                        "([1, 1, 1, 100000], 100, 100100)",
+                        "([1, 2, 4, 8, 16, 32, 64], 2, 66)",
+                        "([10, 20, 30, 40, 50], 10, 60)",
+                        "([2, 9, 4, 7, 2, 7], 3, 15)",
+                        "([10, 8, 28, 4, 19, 24, 1, 24, 24], 7, 45)",
+                        "([93, 87, 15, 18, 74, 68, 82, 88, 15, 85, 96, 39], 15, 141)",
+                        "([90204, 87739, 88345, 67593, 37683, 22129, 76638, 88123, 58334, 47524, 18318, 52883, 38243, 95007, 54980], 100, 95107)",
+                        "([1] * 1000, 1, 11)",
+                        "([100000] * 1000, 100, 101000)",
+                        "(list(range(1, 100001, 100)), 100, 100001)",
+                        "(list(range(1000, 0, -1)), 1, 1001)"
+                    ]
+                },
+                "body": "        result = run_min_build_time(Solution, blocks, split)\n        assert_min_build_time(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_build_time, assert_min_build_time\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nblocks = [1, 2, 3]\nsplit = 1\nexpected = 4",
+    "playground_run": "result = run_min_build_time(Solution, blocks, split)\nresult",
+    "playground_assert": "assert_min_build_time(result, expected)"
+}

@@ -8,11 +8,11 @@
 
 ## Problem Description
 
-An array is <strong>monotonic</strong> if it is either monotone increasing or monotone decreasing.</p>
+An array is **monotonic** if it is either monotone increasing or monotone decreasing.
 
-<p>An array <code>nums</code> is monotone increasing if for all <code>i &lt;= j</code>, <code>nums[i] &lt;= nums[j]</code>. An array <code>nums</code> is monotone decreasing if for all <code>i &lt;= j</code>, <code>nums[i] &gt;= nums[j]</code>.</p>
+An array `nums` is monotone increasing if for all `i <= j`, `nums[i] <= nums[j]`. An array `nums` is monotone decreasing if for all `i <= j`, `nums[i] >= nums[j]`.
 
-<p>Given an integer array <code>nums</code>, return <code>true</code> <em>if the given array is monotonic, or</em> <code>false</code> <em>otherwise</em>.</p>
+Given an integer array `nums`, return `true` _if the given array is monotonic, or_ `false` _otherwise_.
 
 ## Examples
 

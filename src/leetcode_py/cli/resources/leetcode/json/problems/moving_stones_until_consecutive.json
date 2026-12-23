@@ -1,0 +1,96 @@
+{
+    "problem_name": "moving_stones_until_consecutive",
+    "solution_class_name": "Solution",
+    "problem_number": "1033",
+    "problem_title": "Moving Stones Until Consecutive",
+    "difficulty": "Medium",
+    "topics": "Math, Brainteaser",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There are three stones in different positions on the X-axis. You are given three integers `a`, `b`, and `c`, the positions of the stones.\n\nIn one move, you pick up a stone at an endpoint (i.e., either the lowest or highest position stone), and move it to an unoccupied position between those endpoints. Formally, let's say the stones are currently at positions `x`, `y`, and `z` with `x < y < z`. You pick up the stone at either position `x` or position `z`, and move that stone to an integer position `k`, with `x < k < z` and `k != y`.\n\nThe game ends when you cannot make any more moves (i.e., the stones are in three consecutive positions).\n\nReturn *an integer array* `answer` *of length* `2` *where*:\n\n- `answer[0]` *is the minimum number of moves you can play, and*\n- `answer[1]` *is the maximum number of moves you can play*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: a = 1, b = 2, c = 5\nOutput: [1,2]\nExplanation: Move the stone from 5 to 3, or move the stone from 5 to 4 to 3.\n```"
+            },
+            {
+                "content": "```\nInput: a = 4, b = 3, c = 2\nOutput: [0,0]\nExplanation: We cannot make any moves.\n```"
+            },
+            {
+                "content": "```\nInput: a = 3, b = 5, c = 1\nOutput: [1,2]\nExplanation: Move the stone from 1 to 4; or move the stone from 1 to 2 to 4.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= a, b, c <= 100`\n- `a`, `b`, and `c` have different values.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "num_moves_stones",
+    "helpers_run_signature": "(solution_class: type, a: int, b: int, c: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.num_moves_stones(a, b, c)",
+    "helpers_assert_name": "num_moves_stones",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_num_moves_stones, run_num_moves_stones\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MovingStonesUntilConsecutive",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "num_moves_stones",
+                "signature": "(self, a: int, b: int, c: int) -> list[int]",
+                "body": "        # TODO: Implement num_moves_stones\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_num_moves_stones",
+                "signature": "(self, a: int, b: int, c: int, expected: list[int])",
+                "parametrize": "a, b, c, expected",
+                "test_cases": {
+                    "list": [
+                        "(1, 2, 5, [1, 2])",
+                        "(4, 3, 2, [0, 0])",
+                        "(3, 5, 1, [1, 2])",
+                        "(1, 2, 3, [0, 0])",
+                        "(98, 100, 99, [0, 0])",
+                        "(1, 2, 4, [1, 1])",
+                        "(1, 3, 4, [1, 1])",
+                        "(1, 3, 5, [1, 2])",
+                        "(1, 4, 7, [2, 4])",
+                        "(7, 1, 4, [2, 4])",
+                        "(1, 3, 100, [1, 97])",
+                        "(100, 98, 1, [1, 97])",
+                        "(1, 2, 100, [1, 97])",
+                        "(99, 1, 100, [1, 97])",
+                        "(1, 50, 100, [2, 97])",
+                        "(100, 1, 4, [2, 97])",
+                        "(10, 30, 20, [2, 18])",
+                        "(42, 17, 63, [2, 44])"
+                    ]
+                },
+                "body": "        result = run_num_moves_stones(Solution, a, b, c)\n        assert_num_moves_stones(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_num_moves_stones, assert_num_moves_stones\nfrom solution import Solution",
+    "playground_setup": "# Example test case\na = 1\nb = 2\nc = 5\nexpected = [1, 2]",
+    "playground_run": "result = run_num_moves_stones(Solution, a, b, c)\nresult",
+    "playground_assert": "assert_num_moves_stones(result, expected)"
+}

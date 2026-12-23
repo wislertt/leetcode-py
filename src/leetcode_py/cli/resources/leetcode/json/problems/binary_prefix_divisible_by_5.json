@@ -1,0 +1,93 @@
+{
+    "problem_name": "binary_prefix_divisible_by_5",
+    "solution_class_name": "Solution",
+    "problem_number": "1018",
+    "problem_title": "Binary Prefix Divisible By 5",
+    "difficulty": "Easy",
+    "topics": "Array, Bit Manipulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a binary array `nums` (**0-indexed**).\n\nWe define <code>x<sub>i</sub></code> as the number whose binary representation is the subarray `nums[0..i]` (from most-significant-bit to least-significant-bit).\n\n- For example, if `nums = [1,0,1]`, then <code>x<sub>0</sub> = 1</code>, <code>x<sub>1</sub> = 2</code>, and <code>x<sub>2</sub> = 5</code>.\n\nReturn *an array of booleans* `answer` *where* `answer[i]` *is* `true` *if* <code>x<sub>i</sub></code> *is divisible by* `5`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [0,1,1]\nOutput: [true,false,false]\nExplanation: The input numbers in binary are 0, 01, 011; which are 0, 1, and 3 in base-10.\nOnly the first number is divisible by 5, so answer[0] is true.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,1,1]\nOutput: [false,false,false]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= nums.length <= 10^5`\n- `nums[i]` is either `0` or `1`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "prefixes_div_by5",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.prefixes_div_by5(nums)",
+    "helpers_assert_name": "prefixes_div_by5",
+    "helpers_assert_signature": "(result: list[bool], expected: list[bool]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_prefixes_div_by5, run_prefixes_div_by5\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "BinaryPrefixDivisibleBy5",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "prefixes_div_by5",
+                "signature": "(self, nums: list[int]) -> list[bool]",
+                "body": "        # TODO: Implement prefixes_div_by5\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_prefixes_div_by5",
+                "signature": "(self, nums: list[int], expected: list[bool])",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([0, 1, 1], [True, False, False])",
+                        "([1, 1, 1], [False, False, False])",
+                        "([0], [True])",
+                        "([1], [False])",
+                        "([0, 0], [True, True])",
+                        "([1, 0], [False, False])",
+                        "([1, 0, 1], [False, False, True])",
+                        "([1, 0, 1, 0], [False, False, True, True])",
+                        "([1, 1, 1, 1], [False, False, False, True])",
+                        "([0, 0, 0, 0, 0], [True, True, True, True, True])",
+                        "([1, 0, 1, 0, 1], [False, False, True, True, False])",
+                        "([1, 1, 0, 0, 1], [False, False, False, False, True])",
+                        "([1, 0, 1, 1, 0, 1], [False, False, True, False, False, True])",
+                        "([0, 1, 0, 1, 0, 0], [True, False, False, True, True, True])",
+                        "([1, 1, 1, 1, 0, 0, 0], [False, False, False, True, True, True, True])",
+                        "([1, 1, 1, 0, 1, 1, 1], [False, False, False, False, False, False, False])",
+                        "([0, 1, 1, 0, 0, 1, 0], [True, False, False, False, False, True, True])",
+                        "([1, 0, 0, 0, 1, 1, 0], [False, False, False, False, False, True, True])"
+                    ]
+                },
+                "body": "        result = run_prefixes_div_by5(Solution, nums)\n        assert_prefixes_div_by5(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_prefixes_div_by5, assert_prefixes_div_by5\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [0, 1, 1]\nexpected = [True, False, False]",
+    "playground_run": "result = run_prefixes_div_by5(Solution, nums)\nresult",
+    "playground_assert": "assert_prefixes_div_by5(result, expected)"
+}

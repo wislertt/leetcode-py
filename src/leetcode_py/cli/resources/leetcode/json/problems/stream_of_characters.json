@@ -1,0 +1,90 @@
+{
+    "problem_name": "stream_of_characters",
+    "solution_class_name": "StreamChecker",
+    "problem_number": "1032",
+    "problem_title": "Stream of Characters",
+    "difficulty": "Hard",
+    "topics": "Array, String, Design, Trie, Data Stream, Aho–Corasick Algorithm",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Design an algorithm that accepts a stream of characters and checks if a suffix of these characters is a string of a given array of strings `words`.\n\nFor example, if `words = [\"abc\", \"xyz\"]` and the stream added the four characters (one by one) `'a'`, `'x'`, `'y'`, and `'z'`, your algorithm should detect that the suffix `\"xyz\"` of the characters `\"axyz\"` matches `\"xyz\"` from `words`.\n\nImplement the `StreamChecker` class:\n\n- `StreamChecker(String[] words)` Initializes the object with the strings array `words`.\n- `boolean query(char letter)` Accepts a new character from the stream and returns `true` if any non-empty suffix from the stream forms a word that is in `words`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput\n[\"StreamChecker\", \"query\", \"query\", \"query\", \"query\", \"query\", \"query\", \"query\", \"query\", \"query\", \"query\", \"query\", \"query\"]\n[[[\"cd\", \"f\", \"kl\"]], [\"a\"], [\"b\"], [\"c\"], [\"d\"], [\"e\"], [\"f\"], [\"g\"], [\"h\"], [\"i\"], [\"j\"], [\"k\"], [\"l\"]]\nOutput\n[null, false, false, false, true, false, true, false, false, false, false, false, true]\nExplanation\nStreamChecker streamChecker = new StreamChecker([\"cd\", \"f\", \"kl\"]);\nstreamChecker.query(\"a\"); // return False\nstreamChecker.query(\"b\"); // return False\nstreamChecker.query(\"c\"); // return False\nstreamChecker.query(\"d\"); // return True, because 'cd' is in the wordlist\nstreamChecker.query(\"e\"); // return False\nstreamChecker.query(\"f\"); // return True, because 'f' is in the wordlist\nstreamChecker.query(\"g\"); // return False\nstreamChecker.query(\"h\"); // return False\nstreamChecker.query(\"i\"); // return False\nstreamChecker.query(\"j\"); // return False\nstreamChecker.query(\"k\"); // return False\nstreamChecker.query(\"l\"); // return True, because 'kl' is in the wordlist\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= words.length <= 2000`\n- `1 <= words[i].length <= 200`\n- `words[i]` consists of lowercase English letters.\n- `letter` is a lowercase English letter.\n- At most <code>4 * 10<sup>4</sup></code> calls will be made to query.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "stream_checker",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[str] | list[list[str]]])",
+    "helpers_run_body": "    checker = None\n    results: list[bool | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'StreamChecker':\n            checker = solution_class(args[0])\n            results.append(None)\n        elif op == 'query' and checker is not None:\n            results.append(checker.query(args[0]))\n    return results, checker",
+    "helpers_assert_name": "stream_checker",
+    "helpers_assert_signature": "(result: list[bool | None], expected: list[bool | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_stream_checker, run_stream_checker\nfrom .solution import StreamChecker",
+    "test_content": "",
+    "test_class_name": "StreamOfCharacters",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, words: list[str]) -> None",
+                "body": "        # TODO: Initialize\n        pass"
+            },
+            {
+                "name": "query",
+                "signature": "(self, letter: str) -> bool",
+                "body": "        # TODO: Implement query\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_stream_checker",
+                "signature": "(self, operations: list[str], inputs: list[list[str] | list[list[str]]], expected: list[bool | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['StreamChecker', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query'], [[['cd', 'f', 'kl']], ['a'], ['b'], ['c'], ['d'], ['e'], ['f'], ['g'], ['h'], ['i'], ['j'], ['k'], ['l']], [None, False, False, False, True, False, True, False, False, False, False, False, True])",
+                        "(['StreamChecker', 'query', 'query', 'query', 'query'], [[['abc', 'xyz']], ['a'], ['x'], ['y'], ['z']], [None, False, False, False, True])",
+                        "(['StreamChecker', 'query'], [[['a']], ['a']], [None, True])",
+                        "(['StreamChecker', 'query'], [[['a']], ['b']], [None, False])",
+                        "(['StreamChecker', 'query', 'query', 'query', 'query'], [[['z']], ['z'], ['z'], ['a'], ['z']], [None, True, True, False, True])",
+                        "(['StreamChecker', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query'], [[['ab', 'ba', 'aaab', 'abab', 'baa']], ['a'], ['a'], ['a'], ['a'], ['a'], ['b'], ['a'], ['b'], ['b'], ['b'], ['a'], ['b'], ['a'], ['b']], [None, False, False, False, False, False, True, True, True, False, False, True, True, True, True])",
+                        "(['StreamChecker', 'query', 'query', 'query', 'query', 'query', 'query', 'query'], [[['abcd', 'bc']], ['a'], ['b'], ['c'], ['a'], ['b'], ['c'], ['d']], [None, False, False, True, False, False, True, True])",
+                        "(['StreamChecker', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query'], [[['abcde', 'cdf']], ['a'], ['b'], ['c'], ['d'], ['f'], ['a'], ['b'], ['c'], ['d'], ['e']], [None, False, False, False, False, True, False, False, False, False, True])",
+                        "(['StreamChecker', 'query', 'query', 'query', 'query'], [[['ab', 'ab', 'b']], ['a'], ['b'], ['b'], ['a']], [None, False, True, True, False])",
+                        "(['StreamChecker', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query'], [[['aaa']], ['a'], ['a'], ['a'], ['a'], ['a'], ['b'], ['a'], ['a'], ['a']], [None, False, False, True, True, True, False, False, False, True])",
+                        "(['StreamChecker', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query'], [[['he', 'she', 'his', 'hers']], ['u'], ['s'], ['h'], ['e'], ['r'], ['s'], ['h'], ['i'], ['s']], [None, False, False, False, True, False, True, False, False, True])",
+                        "(['StreamChecker', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query'], [[['abcdefghij']], ['a'], ['b'], ['c'], ['d'], ['e'], ['f'], ['g'], ['h'], ['i']], [None, False, False, False, False, False, False, False, False, False])",
+                        "(['StreamChecker', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query'], [[['aabaaab', 'aab']], ['a'], ['a'], ['b'], ['a'], ['a'], ['b'], ['a'], ['a'], ['a'], ['b']], [None, False, False, True, False, False, True, False, False, False, True])",
+                        "(['StreamChecker', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query'], [[['aaaaaaaaaaaaaaaaaaaa', 'b']], ['a'], ['a'], ['a'], ['a'], ['a'], ['a'], ['a'], ['a'], ['a'], ['a'], ['a'], ['a'], ['a'], ['a'], ['a'], ['a'], ['a'], ['a'], ['a'], ['a'], ['a'], ['b'], ['a']], [None, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, True, True, True, False])",
+                        "(['StreamChecker', 'query', 'query', 'query', 'query', 'query', 'query', 'query'], [[['abc']], ['c'], ['b'], ['a'], ['a'], ['b'], ['b'], ['c']], [None, False, False, False, False, False, False, False])",
+                        "(['StreamChecker', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query'], [[['abcx', 'bcy', 'cz', 'd']], ['a'], ['b'], ['c'], ['z'], ['a'], ['b'], ['c'], ['y'], ['a'], ['b'], ['c'], ['x'], ['a'], ['b'], ['c'], ['d']], [None, False, False, False, True, False, False, False, True, False, False, False, True, False, False, False, True])",
+                        "(['StreamChecker', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query'], [[['baaa', 'baaa', 'abab']], ['b'], ['a'], ['b'], ['a'], ['b'], ['a'], ['a'], ['b'], ['a'], ['a'], ['b'], ['b'], ['a'], ['a'], ['a'], ['b'], ['a'], ['a']], [None, False, False, False, False, True, False, False, False, False, False, False, False, False, False, True, False, False, False])",
+                        "(['StreamChecker', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query'], [[['abab', 'bbba', 'bcca', 'abb', 'bbcb']], ['a'], ['c'], ['b'], ['c'], ['c'], ['a'], ['a'], ['b'], ['b'], ['b'], ['a'], ['a'], ['b'], ['c'], ['b'], ['a'], ['c'], ['c'], ['c'], ['c']], [None, False, False, False, False, False, True, False, False, True, False, True, False, False, False, False, False, False, False, False, False])",
+                        "(['StreamChecker', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query', 'query'], [[['bba', 'baba', 'bbaba', 'bbcaa', 'bcc', 'cbb']], ['c'], ['b'], ['b'], ['b'], ['c'], ['b'], ['b'], ['a'], ['a'], ['a'], ['c'], ['b'], ['b'], ['c'], ['c'], ['a'], ['b'], ['b'], ['a'], ['a'], ['b'], ['b'], ['b'], ['a']], [None, False, False, True, False, False, False, True, True, False, False, False, False, True, False, True, False, False, False, True, False, False, False, False, True])"
+                    ]
+                },
+                "body": "        result, _ = run_stream_checker(StreamChecker, operations, inputs)\n        assert_stream_checker(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_stream_checker, assert_stream_checker\nfrom solution import StreamChecker",
+    "playground_setup": "# Example test case\noperations = ['StreamChecker', 'query', 'query', 'query', 'query']\ninputs: list[list[str] | list[list[str]]] = [[['abc', 'xyz']], ['a'], ['x'], ['y'], ['z']]\nexpected: list[bool | None] = [None, False, False, False, True]",
+    "playground_run": "result, checker = run_stream_checker(StreamChecker, operations, inputs)\nprint(result)\nchecker",
+    "playground_assert": "assert_stream_checker(result, expected)"
+}

@@ -8,11 +8,11 @@
 
 ## Problem Description
 
-<p>You are given an integer array <code>nums</code>. In one move, you can pick an index <code>i</code> where <code>0 &lt;= i &lt; nums.length</code> and increment <code>nums[i]</code> by <code>1</code>.</p>
+You are given an integer array `nums`. In one move, you can pick an index `i` where `0 <= i < nums.length` and increment `nums[i]` by `1`.
 
-<p>Return <em>the minimum number of moves to make every value in </em><code>nums</code><em> <strong>unique</strong></em>.</p>
+Return _the minimum number of moves to make every value in_ `nums` _**unique**_.
 
-<p>The test cases are generated so that the answer fits in a 32-bit integer.</p>
+The test cases are generated so that the answer fits in a 32-bit integer.
 
 ## Examples
 

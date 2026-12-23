@@ -1,0 +1,114 @@
+{
+    "problem_name": "maximum_subarray_sum_with_one_deletion",
+    "solution_class_name": "Solution",
+    "problem_number": "1186",
+    "problem_title": "Maximum Subarray Sum with One Deletion",
+    "difficulty": "Medium",
+    "topics": "Array, Dynamic Programming",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an array of integers, return the maximum sum for a **non-empty** subarray (contiguous elements) with at most one element deletion. In other words, you want to choose a subarray and optionally delete one element from it so that there is still at least one element left and the sum of the remaining elements is maximum possible.\n\nNote that the subarray needs to be **non-empty** after deleting one element.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: arr = [1,-2,0,3]\nOutput: 4\nExplanation: Because we can choose [1, -2, 0, 3] and drop -2, thus the subarray [1, 0, 3] becomes the maximum value.\n```"
+            },
+            {
+                "content": "```\nInput: arr = [1,-2,-2,3]\nOutput: 3\nExplanation: We just choose [3] and it's the maximum sum.\n```"
+            },
+            {
+                "content": "```\nInput: arr = [-1,-1,-1,-1]\nOutput: -1\nExplanation: The final subarray needs to be non-empty. You can't choose [-1] and delete -1 from it, then get an empty subarray to make the sum equals to 0.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= arr.length <= 10^5`\n- `-10^4 <= arr[i] <= 10^4`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "maximum_sum",
+    "helpers_run_signature": "(solution_class: type, arr: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.maximum_sum(arr)",
+    "helpers_assert_name": "maximum_sum",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_maximum_sum, run_maximum_sum\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumSubarraySumWithOneDeletion",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "maximum_sum",
+                "signature": "(self, arr: list[int]) -> int",
+                "body": "        # TODO: Implement maximum_sum\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_maximum_sum",
+                "signature": "(self, arr: list[int], expected: int)",
+                "parametrize": "arr, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, -2, 0, 3], 4)",
+                        "([1, -2, -2, 3], 3)",
+                        "([-1, -1, -1, -1], -1)",
+                        "([5], 5)",
+                        "([-5], -5)",
+                        "([0], 0)",
+                        "([-3, 4], 4)",
+                        "([4, -3], 4)",
+                        "([-10000, 10000], 10000)",
+                        "([-2, -1], -1)",
+                        "([1, 2, 3, 4, 5], 15)",
+                        "([5, -1, 5, -1, 5], 14)",
+                        "([8, -1, 6, -7, -4, 5, -4, 7, -6], 17)",
+                        "([2, 1, -2, -5, -2], 3)",
+                        "([-7, 6, 1, 2, 1, 4, -1], 14)",
+                        "([10, -20, 10, -5, 10], 25)",
+                        "([0, -1, 0, -1, 0], 0)",
+                        "([3, -100, 4, -100, 5], 9)",
+                        "([-4, -15, -11, -6, -2, -13, 10, -3], 10)",
+                        "([-12, 10, -6, -13, -15, -3, 14, 9, -10, 3, 1], 27)",
+                        "([8, 5, -14, -1, 0, 5, 14, -2, 4, -9, 8, 5, -11, -5], 37)"
+                    ]
+                },
+                "body": "        result = run_maximum_sum(Solution, arr)\n        assert_maximum_sum(result, expected)"
+            },
+            {
+                "name": "test_maximum_sum_near_limits",
+                "test_decorator": "",
+                "signature": "(self, arr: list[int], expected: int)",
+                "parametrize": "arr, expected",
+                "test_cases": {
+                    "list": [
+                        "([10000] * 100000, 1000000000)",
+                        "([-10000] * 100000, -10000)",
+                        "([10000] * 50000 + [-10000] + [10000] * 49999, 999990000)",
+                        "([3, -2] * 50000, 50004)"
+                    ]
+                },
+                "body": "        result = run_maximum_sum(Solution, arr)\n        assert_maximum_sum(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_maximum_sum, assert_maximum_sum\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narr = [1, -2, 0, 3]\nexpected = 4",
+    "playground_run": "result = run_maximum_sum(Solution, arr)\nresult",
+    "playground_assert": "assert_maximum_sum(result, expected)"
+}

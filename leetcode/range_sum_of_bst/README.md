@@ -8,7 +8,7 @@
 
 ## Problem Description
 
-<p>Given the <code>root</code> node of a binary search tree and two integers <code>low</code> and <code>high</code>, return <em>the sum of values of all nodes with a value in the <strong>inclusive</strong> range </em><code>[low, high]</code>.</p>
+Given the `root` node of a binary search tree and two integers `low` and `high`, return _the sum of values of all nodes with a value in the **inclusive** range_ `[low, high]`.
 
 ## Examples
 
@@ -34,9 +34,7 @@ Explanation: Nodes 6, 7, and 10 are in the range [6, 10]. 6 + 7 + 10 = 23.
 
 ## Constraints
 
-<ul>
-	<li>The number of nodes in the tree is in the range <code>[1, 2 * 10^4]</code>.</li>
-	<li><code>1 &lt;= Node.val &lt;= 10^5</code></li>
-	<li><code>1 &lt;= low &lt;= high &lt;= 10^5</code></li>
-	<li>All <code>Node.val</code> are <strong>unique</strong>.</li>
-</ul>
+- The number of nodes in the tree is in the range `[1, 2 * 10^4]`.
+- `1 <= Node.val <= 10^5`
+- `1 <= low <= high <= 10^5`
+- All `Node.val` are **unique**.

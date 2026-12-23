@@ -1,0 +1,93 @@
+{
+    "problem_name": "maximum_difference_between_node_and_ancestor",
+    "solution_class_name": "Solution",
+    "problem_number": "1026",
+    "problem_title": "Maximum Difference Between Node and Ancestor",
+    "difficulty": "Medium",
+    "topics": "Tree, Depth-First Search, Binary Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given the `root` of a binary tree, find the maximum value `v` for which there exist **different** nodes `a` and `b` where `v = |a.val - b.val|` and `a` is an ancestor of `b`.\n\nA node `a` is an ancestor of `b` if either: any child of `a` is equal to `b` or any child of `a` is an ancestor of `b`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2020/11/09/tmp-tree.jpg)\n\n```\nInput: root = [8,3,10,1,6,null,14,null,null,4,7,13]\nOutput: 7\nExplanation: We have various ancestor-node differences, some of which are given below :\n|8 - 3| = 5\n|3 - 7| = 4\n|8 - 1| = 7\n|10 - 13| = 3\nAmong all possible differences, the maximum value of 7 is obtained by |8 - 1| = 7.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2020/11/09/tmp-tree-1.jpg)\n\n```\nInput: root = [1,null,2,null,0,3]\nOutput: 3\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The number of nodes in the tree is in the range `[2, 5000]`.\n- <code>0 <= Node.val <= 10<sup>5</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "from leetcode_py import TreeNode",
+    "helpers_content": "",
+    "helpers_run_name": "max_ancestor_diff",
+    "helpers_run_signature": "(solution_class: type, root_list: list[int | None])",
+    "helpers_run_body": "    root = TreeNode[int].from_list(root_list)\n    implementation = solution_class()\n    return implementation.max_ancestor_diff(root)",
+    "helpers_assert_name": "max_ancestor_diff",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "from leetcode_py import TreeNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_ancestor_diff, run_max_ancestor_diff\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumDifferenceBetweenNodeAndAncestor",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_ancestor_diff",
+                "signature": "(self, root: TreeNode[int] | None) -> int",
+                "body": "        # TODO: Implement max_ancestor_diff\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_ancestor_diff",
+                "signature": "(self, root_list: list[int | None], expected: int)",
+                "parametrize": "root_list, expected",
+                "test_cases": {
+                    "list": [
+                        "([8, 3, 10, 1, 6, None, 14, None, None, 4, 7, 13], 7)",
+                        "([1, None, 2, None, 0, 3], 3)",
+                        "([1, 2], 1)",
+                        "([2, None, 1], 1)",
+                        "([5, 5], 0)",
+                        "([0, 100000], 100000)",
+                        "([100000, None, 0], 100000)",
+                        "([7, 7, 7, 7, 7, 7, 7], 0)",
+                        "([50, 0, 100], 50)",
+                        "([5, 1, 9, 0, 2, 8, 10], 5)",
+                        "([50, 40, 60, 0, None, None, 100, 90], 90)",
+                        "([1, 2, None, 3, None, 4, None, 5], 4)",
+                        "([5, None, 4, None, 3, None, 2, None, 1], 4)",
+                        "([10, 20, None, 0, None, 30, None, 5], 30)",
+                        "([0, 3, 8, None, None, None, 7, None, 17, 8], 17)",
+                        "([46, 42, 0, 24, 9, 25, 38, None, None, 31, None, None, None, None, 17], 46)",
+                        "([190, 674, 365, 160, 586, 24, 403, None, 613, 584, None, 952, None, 733, None, None, None, None, None, None, None, None, 233], 928)",
+                        "([97055, 33685, 92674, 43660, 64334, 34860, 48100, None, 53626, 37650, 4116, None, 64366, None, None, None, None, None, None, None, None, 23510, 74844, 37828, 69816], 92939)"
+                    ]
+                },
+                "body": "        result = run_max_ancestor_diff(Solution, root_list)\n        assert_max_ancestor_diff(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_ancestor_diff, assert_max_ancestor_diff\nfrom solution import Solution\nfrom leetcode_py import TreeNode",
+    "playground_setup": "# Example test case\nroot_list: list[int | None] = [8, 3, 10, 1, 6, None, 14, None, None, 4, 7, 13]\nexpected = 7",
+    "playground_run": "result = run_max_ancestor_diff(Solution, root_list)\nresult",
+    "playground_assert": "assert_max_ancestor_diff(result, expected)"
+}

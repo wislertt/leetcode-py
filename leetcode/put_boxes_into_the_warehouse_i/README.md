@@ -17,7 +17,7 @@ Boxes are put into the warehouse by the following rules:
 - Boxes can only be pushed into the warehouse from left to right only.
 - If the height of some room in the warehouse is less than the height of a box, then that box and all other boxes behind it will be stopped before that room.
 
-Return <em>the maximum number of boxes you can put into the warehouse.</em>
+Return _the maximum number of boxes you can put into the warehouse._
 
 ## Examples
 

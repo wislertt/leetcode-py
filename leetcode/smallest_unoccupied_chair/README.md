@@ -14,7 +14,7 @@ For example, if chairs `0`, `1`, and `5` are occupied when a friend comes, they 
 
 When a friend leaves the party, their chair becomes unoccupied at the moment they leave. If another friend arrives at that same moment, they can sit in that chair.
 
-You are given a 0-indexed 2D integer array `times` where `times[i] = [arrival<sub>i</sub>, leaving<sub>i</sub>]`, indicating the arrival and leaving times of the i<sup>th</sup> friend respectively, and an integer `targetFriend`. All arrival times are distinct.
+You are given a 0-indexed 2D integer array `times` where <code>times[i] = [arrival<sub>i</sub>, leaving<sub>i</sub>]</code>, indicating the arrival and leaving times of the i<sup>th</sup> friend respectively, and an integer `targetFriend`. All arrival times are distinct.
 
 Return the chair number that the friend numbered `targetFriend` will sit on.
 

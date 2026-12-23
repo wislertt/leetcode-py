@@ -1,0 +1,105 @@
+{
+    "problem_name": "minimum_moves_to_reach_target_with_rotations",
+    "solution_class_name": "Solution",
+    "problem_number": "1210",
+    "problem_title": "Minimum Moves to Reach Target with Rotations",
+    "difficulty": "Hard",
+    "topics": "Array, Breadth-First Search, Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "In an `n*n` grid, there is a snake that spans 2 cells and starts moving from the top left corner at `(0, 0)` and `(0, 1)`. The grid has empty cells represented by zeros and blocked cells represented by ones. The snake wants to reach the lower right corner at `(n-1, n-2)` and `(n-1, n-1)`.\n\nIn one move the snake can:\n\n- Move one cell to the right if there are no blocked cells there. This move keeps the horizontal/vertical position of the snake as it is.\n- Move down one cell if there are no blocked cells there. This move keeps the horizontal/vertical position of the snake as it is.\n- Rotate clockwise if it's in a horizontal position and the two cells under it are both empty. In that case the snake moves from `(r, c)` and `(r, c+1)` to `(r, c)` and `(r+1, c)`.\n\n  ![Rotate clockwise](https://assets.leetcode.com/uploads/2019/09/24/image-2.png)\n\n- Rotate counterclockwise if it's in a vertical position and the two cells to its right are both empty. In that case the snake moves from `(r, c)` and `(r+1, c)` to `(r, c)` and `(r, c+1)`.\n\n  ![Rotate counterclockwise](https://assets.leetcode.com/uploads/2019/09/24/image-1.png)\n\nReturn the minimum number of moves to reach the target.\n\nIf there is no way to reach the target, return `-1`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2019/09/24/image.png)\n\n```\nInput: grid = [[0,0,0,0,0,1],\n               [1,1,0,0,1,0],\n               [0,0,0,0,1,1],\n               [0,0,1,0,1,0],\n               [0,1,1,0,0,0],\n               [0,1,1,0,0,0]]\nOutput: 11\nExplanation: One possible solution is [right, right, rotate clockwise, right, down, down, down, down, rotate counterclockwise, right, down].\n```"
+            },
+            {
+                "content": "```\nInput: grid = [[0,0,1,1,1,1],\n               [0,0,0,0,1,1],\n               [1,1,0,0,0,1],\n               [1,1,1,0,0,1],\n               [1,1,1,0,0,1],\n               [1,1,1,0,0,0]]\nOutput: 9\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= n <= 100`\n- `0 <= grid[i][j] <= 1`\n- It is guaranteed that the snake starts at empty cells.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_moves",
+    "helpers_run_signature": "(solution_class: type, grid: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_moves(grid)",
+    "helpers_assert_name": "minimum_moves",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_moves, run_minimum_moves\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumMovesToReachTargetWithRotations",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_moves",
+                "signature": "(self, grid: list[list[int]]) -> int",
+                "body": "        # TODO: Implement minimum_moves\n        return -1"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_moves",
+                "signature": "(self, grid: list[list[int]], expected: int)",
+                "parametrize": "grid, expected",
+                "test_cases": {
+                    "list": [
+                        "([[0, 0, 0, 0, 0, 1], [1, 1, 0, 0, 1, 0], [0, 0, 0, 0, 1, 1], [0, 0, 1, 0, 1, 0], [0, 1, 1, 0, 0, 0], [0, 1, 1, 0, 0, 0]], 11)",
+                        "([[0, 0, 1, 1, 1, 1], [0, 0, 0, 0, 1, 1], [1, 1, 0, 0, 0, 1], [1, 1, 1, 0, 0, 1], [1, 1, 1, 0, 0, 1], [1, 1, 1, 0, 0, 0]], 9)",
+                        "([[0, 0], [0, 0]], 1)",
+                        "([[0, 0], [1, 0]], -1)",
+                        "([[0, 0], [0, 1]], -1)",
+                        "([[0, 0, 0], [0, 0, 0], [0, 0, 0]], 3)",
+                        "([[0, 0, 1], [0, 0, 1], [0, 0, 0]], 3)",
+                        "([[0, 0, 0], [1, 1, 0], [1, 1, 0]], -1)",
+                        "([[0, 0, 1], [0, 0, 1], [0, 1, 0]], -1)",
+                        "([[0, 0, 0, 1], [1, 0, 0, 1], [1, 0, 1, 1], [1, 0, 0, 0]], -1)",
+                        "([[0, 0, 1, 1, 1], [0, 0, 1, 1, 1], [0, 1, 1, 1, 1], [0, 0, 1, 1, 1], [0, 0, 0, 0, 0]], 9)",
+                        "([[0, 0, 0, 0], [0, 0, 0, 1], [0, 1, 0, 0], [0, 0, 0, 0]], 7)",
+                        "([[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [1, 0, 1, 0, 1], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], 9)",
+                        "([[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 1, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0]], 11)",
+                        "([[0, 0, 0, 0, 0, 1, 1], [0, 1, 0, 0, 0, 0, 0], [1, 0, 0, 1, 0, 0, 0], [1, 1, 0, 1, 1, 0, 1], [0, 0, 0, 0, 1, 0, 0], [1, 0, 0, 0, 0, 0, 0], [1, 0, 0, 1, 0, 0, 0]], 13)",
+                        "([[0, 0, 0, 0, 1, 0, 1, 0], [0, 0, 0, 1, 0, 0, 1, 0], [1, 0, 1, 1, 0, 1, 1, 1], [1, 0, 0, 1, 1, 1, 1, 0], [0, 0, 1, 1, 0, 0, 1, 1], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 1, 0, 0, 1], [1, 0, 0, 0, 0, 0, 0, 0]], 15)"
+                    ]
+                },
+                "body": "        result = run_minimum_moves(Solution, grid)\n        assert_minimum_moves(result, expected)"
+            },
+            {
+                "name": "test_minimum_moves_near_limits",
+                "test_decorator": "",
+                "signature": "(self, grid: list[list[int]], expected: int)",
+                "parametrize": "grid, expected",
+                "test_cases": {
+                    "list": [
+                        "([[0] * 100 for _ in range(100)], 197)",
+                        "([[0] * 100 for _ in range(99)] + [[0] * 99 + [1]], -1)",
+                        "([[int(r - c // 3 * 3 not in ((0, 1, 2, 3, 4), (0, 1, 3, 4), (3,))[c % 3]) for c in range(98)] for r in range(98)], 257)"
+                    ]
+                },
+                "body": "        result = run_minimum_moves(Solution, grid)\n        assert_minimum_moves(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_moves, assert_minimum_moves\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ngrid = [[0, 0, 0, 0, 0, 1], [1, 1, 0, 0, 1, 0], [0, 0, 0, 0, 1, 1], [0, 0, 1, 0, 1, 0], [0, 1, 1, 0, 0, 0], [0, 1, 1, 0, 0, 0]]\nexpected = 11",
+    "playground_run": "result = run_minimum_moves(Solution, grid)\nresult",
+    "playground_assert": "assert_minimum_moves(result, expected)"
+}

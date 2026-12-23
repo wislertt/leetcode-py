@@ -8,17 +8,15 @@
 
 ## Problem Description
 
-<p>Given an integer array <code>nums</code>, partition it into two (contiguous) subarrays <code>left</code> and <code>right</code> so that:</p>
+Given an integer array `nums`, partition it into two (contiguous) subarrays `left` and `right` so that:
 
-<ul>
-	<li>Every element in <code>left</code> is less than or equal to every element in <code>right</code>.</li>
-	<li><code>left</code> and <code>right</code> are non-empty.</li>
-	<li><code>left</code> has the smallest possible size.</li>
-</ul>
+- Every element in `left` is less than or equal to every element in `right`.
+- `left` and `right` are non-empty.
+- `left` has the smallest possible size.
 
-<p>Return <em>the length of </em><code>left</code><em> after such a partitioning</em>.</p>
+Return _the length of_ `left` _after such a partitioning_.
 
-<p>Test cases are generated such that partitioning exists.</p>
+Test cases are generated such that partitioning exists.
 
 ## Examples
 

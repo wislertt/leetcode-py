@@ -8,7 +8,7 @@
 
 ## Problem Description
 
-Given an <code>m x n</code> binary matrix <code>mat</code>, return <em>the length of the longest line of consecutive one in the matrix</em>.
+Given an `m x n` binary matrix `mat`, return _the length of the longest line of consecutive one in the matrix_.
 
 The line could be horizontal, vertical, diagonal, or anti-diagonal.
 

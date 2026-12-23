@@ -8,9 +8,9 @@
 
 ## Problem Description
 
-<p>Given a binary array <code>nums</code> and an integer <code>goal</code>, return <em>the number of non-empty <strong>subarrays</strong> with a sum</em> <code>goal</code>.</p>
+Given a binary array `nums` and an integer `goal`, return _the number of non-empty **subarrays** with a sum_ `goal`.
 
-<p>A <strong>subarray</b> is a contiguous part of the array.</p>
+A **subarray** is a contiguous part of the array.
 
 ## Examples
 

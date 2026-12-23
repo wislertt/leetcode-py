@@ -8,7 +8,7 @@
 
 ## Problem Description
 
-You are given an integer array `nums` where the `i<sup>th</sup>` bag contains `nums[i]` balls. You are also given an integer `maxOperations`.
+You are given an integer array `nums` where the <code>i<sup>th</sup></code> bag contains `nums[i]` balls. You are also given an integer `maxOperations`.
 
 You can perform the following operation at most `maxOperations` times:
 

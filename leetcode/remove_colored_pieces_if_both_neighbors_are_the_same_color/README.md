@@ -26,7 +26,7 @@ Assuming Alice and Bob play optimally, return true if Alice wins, or return fals
 ```
 Input: colors = "AAABABB"
 Output: true
-Explanation: AA<u>A</u>BABB -> AABABB
+Explanation: AAABABB -> AABABB
 Alice moves first.
 She removes the second 'A' from the left since that is the only 'A' whose neighbors are both 'A'.
 
@@ -50,11 +50,11 @@ Thus, Bob wins, so return false.
 ```
 Input: colors = "ABBBBBBBAAA"
 Output: false
-Explanation: ABBBBBBBA<u>A</u>A -> ABBBBBBBAA
+Explanation: ABBBBBBBAAA -> ABBBBBBBAA
 Alice moves first.
 Her only option is to remove the second to last 'A' from the right.
 
-ABBBB<u>B</u>BBAA -> ABBBBBBAA
+ABBBBBBBAA -> ABBBBBBAA
 Next is Bob's turn.
 He has many options for which 'B' piece to remove. He can pick any.
 

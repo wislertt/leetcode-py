@@ -8,11 +8,11 @@
 
 ## Problem Description
 
-You are given the <code>head</code> of a linked list.
+You are given the `head` of a linked list.
 
-Remove every node which has a node with a <strong>greater</strong> value anywhere to the <strong>right</strong> side of it.
+Remove every node which has a node with a **greater** value anywhere to the **right** side of it.
 
-Return <em>the head of the modified linked list</em>.
+Return _the head of the modified linked list_.
 
 ## Examples
 

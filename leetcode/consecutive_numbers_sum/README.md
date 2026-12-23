@@ -8,7 +8,7 @@
 
 ## Problem Description
 
-Given an integer <code>n</code>, return <em>the number of ways you can write </em><code>n</code><em> as the sum of consecutive positive integers.</em>
+Given an integer `n`, return _the number of ways you can write_ `n` _as the sum of consecutive positive integers._
 
 ## Examples
 

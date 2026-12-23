@@ -8,7 +8,7 @@
 
 ## Problem Description
 
-<p>Given the <code>root</code> of a binary search tree and an integer <code>k</code>, return <code>true</code> <em>if there exist two elements in the BST such that their sum is equal to</em> <code>k</code>, <em>or</em> <code>false</code> <em>otherwise</em>.</p>
+Given the `root` of a binary search tree and an integer `k`, return `true` _if there exist two elements in the BST such that their sum is equal to_ `k`, _or_ `false` _otherwise_.
 
 ## Examples
 
@@ -32,9 +32,7 @@ Output: false
 
 ## Constraints
 
-<ul>
-	<li>The number of nodes in the tree is in the range <code>[1, 10^4]</code>.</li>
-	<li><code>-10^4 &lt;= Node.val &lt;= 10^4</code></li>
-	<li><code>root</code> is guaranteed to be a <strong>valid</strong> binary search tree.</li>
-	<li><code>-10^5 &lt;= k &lt;= 10^5</code></li>
-</ul>
+- The number of nodes in the tree is in the range `[1, 10^4]`.
+- `-10^4 <= Node.val <= 10^4`
+- `root` is guaranteed to be a **valid** binary search tree.
+- `-10^5 <= k <= 10^5`

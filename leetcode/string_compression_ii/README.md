@@ -8,13 +8,13 @@
 
 ## Problem Description
 
-<a href="http://en.wikipedia.org/wiki/Run-length_encoding">Run-length encoding</a> is a string compression method that works by replacing consecutive identical characters (repeated 2 or more times) with the concatenation of the character and the number marking the count of the characters (length of the run). For example, to compress the string <code>"aabccc"</code> we replace <code>"aa"</code> by <code>"a2"</code> and replace <code>"ccc"</code> by <code>"c3"</code>. Thus the compressed string becomes <code>"a2bc3"</code>.
+[Run-length encoding](http://en.wikipedia.org/wiki/Run-length_encoding) is a string compression method that works by replacing consecutive identical characters (repeated 2 or more times) with the concatenation of the character and the number marking the count of the characters (length of the run). For example, to compress the string `"aabccc"` we replace `"aa"` by `"a2"` and replace `"ccc"` by `"c3"`. Thus the compressed string becomes `"a2bc3"`.
 
-Notice that in this problem, we are not adding <code>'1'</code> after single characters.
+Notice that in this problem, we are not adding `'1'` after single characters.
 
-Given a string <code>s</code> and an integer <code>k</code>. You need to delete <strong>at most</strong> <code>k</code> characters from <code>s</code> such that the run-length encoded version of <code>s</code> has minimum length.
+Given a string `s` and an integer `k`. You need to delete **at most** `k` characters from `s` such that the run-length encoded version of `s` has minimum length.
 
-Find the <em>minimum length of the run-length encoded version of </em><code>s</code><em> after deleting at most </em><code>k</code><em> characters</em>.
+Find the _minimum length of the run-length encoded version of_ `s` _after deleting at most_ `k` _characters_.
 
 ## Examples
 

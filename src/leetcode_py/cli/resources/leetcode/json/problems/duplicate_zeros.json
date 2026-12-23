@@ -1,0 +1,92 @@
+{
+    "problem_name": "duplicate_zeros",
+    "solution_class_name": "Solution",
+    "problem_number": "1089",
+    "problem_title": "Duplicate Zeros",
+    "difficulty": "Easy",
+    "topics": "Array, Two Pointers",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a fixed-length integer array `arr`, duplicate each occurrence of zero, shifting the remaining elements to the right.\n\n**Note** that elements beyond the length of the original array are not written. Do the above modifications to the input array in place and do not return anything.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: arr = [1,0,2,3,0,4,5,0]\nOutput: [1,0,0,2,3,0,0,4]\nExplanation: After calling your function, the input array is modified to: [1,0,0,2,3,0,0,4]\n```"
+            },
+            {
+                "content": "```\nInput: arr = [1,2,3]\nOutput: [1,2,3]\nExplanation: After calling your function, the input array is modified to: [1,2,3]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= arr.length <= 10^4`\n- `0 <= arr[i] <= 9`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "duplicate_zeros",
+    "helpers_run_signature": "(solution_class: type, arr: list[int])",
+    "helpers_run_body": "    arr_copy = arr.copy()\n    implementation = solution_class()\n    implementation.duplicate_zeros(arr_copy)\n    return arr_copy",
+    "helpers_assert_name": "duplicate_zeros",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_duplicate_zeros, run_duplicate_zeros\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DuplicateZeros",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "duplicate_zeros",
+                "signature": "(self, arr: list[int]) -> None",
+                "body": "        # TODO: Implement duplicate_zeros\n        pass"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_duplicate_zeros",
+                "signature": "(self, arr: list[int], expected: list[int])",
+                "parametrize": "arr, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 0, 2, 3, 0, 4, 5, 0], [1, 0, 0, 2, 3, 0, 0, 4])",
+                        "([1, 2, 3], [1, 2, 3])",
+                        "([0], [0])",
+                        "([9], [9])",
+                        "([0, 1], [0, 0])",
+                        "([1, 0], [1, 0])",
+                        "([0, 0, 0], [0, 0, 0])",
+                        "([1, 2, 0], [1, 2, 0])",
+                        "([1, 0, 2], [1, 0, 0])",
+                        "([0, 1, 2, 3], [0, 0, 1, 2])",
+                        "([0, 0, 1, 2], [0, 0, 0, 0])",
+                        "([8, 4, 5, 0, 0, 0, 0, 7], [8, 4, 5, 0, 0, 0, 0, 0])",
+                        "([1, 5, 2, 0, 6, 8, 0, 6, 0], [1, 5, 2, 0, 0, 6, 8, 0, 0])",
+                        "([4, 6, 7, 8, 5, 6], [4, 6, 7, 8, 5, 6])",
+                        "([4, 1, 0, 0, 0, 0, 0, 0, 7, 0], [4, 1, 0, 0, 0, 0, 0, 0, 0, 0])",
+                        "([7, 1, 9, 7, 0, 0, 0, 0, 2, 9, 5, 9, 0, 9, 0], [7, 1, 9, 7, 0, 0, 0, 0, 0, 0, 0, 0, 2, 9, 5])",
+                        "([2, 6, 0, 0, 0, 1, 2, 5, 7, 7, 0, 0, 9, 8, 7, 7, 0, 0, 0, 4, 9, 1, 4, 0], [2, 6, 0, 0, 0, 0, 0, 0, 1, 2, 5, 7, 7, 0, 0, 0, 0, 9, 8, 7, 7, 0, 0, 0])"
+                    ]
+                },
+                "body": "        result = run_duplicate_zeros(Solution, arr)\n        assert_duplicate_zeros(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_duplicate_zeros, assert_duplicate_zeros\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narr = [1, 0, 2, 3, 0, 4, 5, 0]\nexpected = [1, 0, 0, 2, 3, 0, 0, 4]",
+    "playground_run": "result = run_duplicate_zeros(Solution, arr)\nresult",
+    "playground_assert": "assert_duplicate_zeros(result, expected)"
+}

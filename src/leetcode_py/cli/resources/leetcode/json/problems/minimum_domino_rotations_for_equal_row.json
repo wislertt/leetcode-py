@@ -1,0 +1,93 @@
+{
+    "problem_name": "minimum_domino_rotations_for_equal_row",
+    "solution_class_name": "Solution",
+    "problem_number": "1007",
+    "problem_title": "Minimum Domino Rotations For Equal Row",
+    "difficulty": "Medium",
+    "topics": "Array, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "In a row of dominoes, `tops[i]` and `bottoms[i]` represent the top and bottom halves of the <code>i<sup>th</sup></code> domino. (A domino is a tile with two numbers from 1 to 6 - one on each half of the tile.)\n\nWe may rotate the <code>i<sup>th</sup></code> domino, so that `tops[i]` and `bottoms[i]` swap values.\n\nReturn the minimum number of rotations so that all the values in `tops` are the same, or all the values in `bottoms` are the same.\n\nIf it cannot be done, return `-1`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/05/14/domino.png)\n\n```\nInput: tops = [2,1,2,4,2,2], bottoms = [5,2,6,2,3,2]\nOutput: 2\nExplanation: The first figure represents the dominoes as given by tops and bottoms: before we do any rotations.\nIf we rotate the second and fourth dominoes, we can make every value in the top row equal to 2, as indicated by the second figure.\n```"
+            },
+            {
+                "content": "```\nInput: tops = [3,5,1,2,3], bottoms = [3,6,3,3,4]\nOutput: -1\nExplanation: In this case, it is not possible to rotate the dominoes to make one row of values equal.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= tops.length <= 2 * 10^4`\n- `bottoms.length == tops.length`\n- `1 <= tops[i], bottoms[i] <= 6`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_domino_rotations",
+    "helpers_run_signature": "(solution_class: type, tops: list[int], bottoms: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_domino_rotations(tops, bottoms)",
+    "helpers_assert_name": "min_domino_rotations",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_domino_rotations, run_min_domino_rotations\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumDominoRotationsForEqualRow",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_domino_rotations",
+                "signature": "(self, tops: list[int], bottoms: list[int]) -> int",
+                "body": "        # TODO: Implement min_domino_rotations\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_domino_rotations",
+                "signature": "(self, tops: list[int], bottoms: list[int], expected: int)",
+                "parametrize": "tops, bottoms, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 1, 2, 4, 2, 2], [5, 2, 6, 2, 3, 2], 2)",
+                        "([3, 5, 1, 2, 3], [3, 6, 3, 3, 4], -1)",
+                        "([1, 1], [1, 1], 0)",
+                        "([1, 2], [2, 1], 1)",
+                        "([1, 2], [3, 4], -1)",
+                        "([6, 6, 6], [1, 2, 3], 0)",
+                        "([2, 3, 4], [6, 6, 6], 0)",
+                        "([1, 2, 3], [2, 3, 1], -1)",
+                        "([1, 2, 1, 2], [2, 1, 2, 1], 2)",
+                        "([1, 2, 2, 2], [2, 1, 1, 1], 1)",
+                        "([5, 1, 1, 1], [1, 2, 3, 4], 1)",
+                        "([1, 2, 3, 4, 6], [6, 6, 6, 6, 5], 1)",
+                        "([1, 1, 1, 1, 2], [2, 2, 2, 2, 3], 1)",
+                        "([1, 4, 4, 3, 4, 4], [4, 2, 5, 4, 6, 2], 2)",
+                        "([4, 2, 4, 1, 4, 6, 4, 4], [3, 4, 6, 4, 3, 4, 2, 6], 3)",
+                        "([4, 4, 4, 4, 3, 4, 2, 4, 4], [5, 4, 4, 4, 4, 4, 4, 1, 2], 2)",
+                        "([4, 4, 1, 4, 3, 1, 2, 4, 3, 4], [6, 2, 4, 1, 4, 4, 4, 4, 4, 3], 4)",
+                        "([4, 4, 4, 4, 4, 4, 6, 4, 2, 1], [1, 6, 2, 3, 1, 4, 4, 4, 4, 5], -1)"
+                    ]
+                },
+                "body": "        result = run_min_domino_rotations(Solution, tops, bottoms)\n        assert_min_domino_rotations(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_domino_rotations, assert_min_domino_rotations\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntops = [2, 1, 2, 4, 2, 2]\nbottoms = [5, 2, 6, 2, 3, 2]\nexpected = 2",
+    "playground_run": "result = run_min_domino_rotations(Solution, tops, bottoms)\nresult",
+    "playground_assert": "assert_min_domino_rotations(result, expected)"
+}

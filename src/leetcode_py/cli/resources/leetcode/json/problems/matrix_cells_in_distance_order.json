@@ -1,0 +1,97 @@
+{
+    "problem_name": "matrix_cells_in_distance_order",
+    "solution_class_name": "Solution",
+    "problem_number": "1030",
+    "problem_title": "Matrix Cells in Distance Order",
+    "difficulty": "Easy",
+    "topics": "Array, Math, Geometry, Sorting, Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given four integers `row`, `cols`, `rCenter`, and `cCenter`. There is a `rows x cols` matrix and you are on the cell with the coordinates `(rCenter, cCenter)`.\n\nReturn *the coordinates of all cells in the matrix, sorted by their **distance** from* `(rCenter, cCenter)` *from the smallest distance to the largest distance*. You may return the answer in **any order** that satisfies this condition.\n\nThe **distance** between two cells <code>(r<sub>1</sub>, c<sub>1</sub>)</code> and <code>(r<sub>2</sub>, c<sub>2</sub>)</code> is <code>|r<sub>1</sub> - r<sub>2</sub>| + |c<sub>1</sub> - c<sub>2</sub>|</code>.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: rows = 1, cols = 2, rCenter = 0, cCenter = 0\nOutput: [[0,0],[0,1]]\nExplanation: The distances from (0, 0) to other cells are: [0,1]\n```"
+            },
+            {
+                "content": "```\nInput: rows = 2, cols = 2, rCenter = 0, cCenter = 1\nOutput: [[0,1],[0,0],[1,1],[1,0]]\nExplanation: The distances from (0, 1) to other cells are: [0,1,1,2]\nThe answer [[0,1],[1,1],[0,0],[1,0]] would also be accepted as correct.\n```"
+            },
+            {
+                "content": "```\nInput: rows = 2, cols = 3, rCenter = 1, cCenter = 2\nOutput: [[1,2],[0,2],[1,1],[0,1],[1,0],[0,0]]\nExplanation: The distances from (1, 2) to other cells are: [0,1,1,2,2,3]\nThere are other answers that would also be accepted as correct, such as [[1,2],[1,1],[0,2],[1,0],[0,1],[0,0]].\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= rows, cols <= 100`\n- `0 <= rCenter < rows`\n- `0 <= cCenter < cols`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "all_cells_dist_order",
+    "helpers_run_signature": "(solution_class: type, rows: int, cols: int, r_center: int, c_center: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.all_cells_dist_order(rows, cols, r_center, c_center)",
+    "helpers_assert_name": "all_cells_dist_order",
+    "helpers_assert_signature": "(result: list[list[int]], expected: list[list[int]], r_center: int, c_center: int) -> bool",
+    "helpers_assert_body": "    # Cells at the same distance may come in any order\n    distances = [abs(r - r_center) + abs(c - c_center) for r, c in result]\n    assert distances == sorted(distances)\n    assert sorted(result) == sorted(expected)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_all_cells_dist_order, run_all_cells_dist_order\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MatrixCellsInDistanceOrder",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "all_cells_dist_order",
+                "signature": "(self, rows: int, cols: int, r_center: int, c_center: int) -> list[list[int]]",
+                "body": "        # TODO: Implement all_cells_dist_order\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_all_cells_dist_order",
+                "signature": "(self, rows: int, cols: int, r_center: int, c_center: int, expected: list[list[int]])",
+                "parametrize": "rows, cols, r_center, c_center, expected",
+                "test_cases": {
+                    "list": [
+                        "(1, 2, 0, 0, [[0, 0], [0, 1]])",
+                        "(2, 2, 0, 1, [[0, 1], [0, 0], [1, 1], [1, 0]])",
+                        "(2, 3, 1, 2, [[1, 2], [0, 2], [1, 1], [0, 1], [1, 0], [0, 0]])",
+                        "(1, 1, 0, 0, [[0, 0]])",
+                        "(2, 1, 1, 0, [[1, 0], [0, 0]])",
+                        "(1, 5, 0, 2, [[0, 2], [0, 1], [0, 3], [0, 0], [0, 4]])",
+                        "(5, 1, 4, 0, [[4, 0], [3, 0], [2, 0], [1, 0], [0, 0]])",
+                        "(3, 3, 1, 1, [[1, 1], [0, 1], [1, 0], [1, 2], [2, 1], [0, 0], [0, 2], [2, 0], [2, 2]])",
+                        "(3, 3, 0, 0, [[0, 0], [0, 1], [1, 0], [0, 2], [1, 1], [2, 0], [1, 2], [2, 1], [2, 2]])",
+                        "(3, 3, 2, 2, [[2, 2], [1, 2], [2, 1], [0, 2], [1, 1], [2, 0], [0, 1], [1, 0], [0, 0]])",
+                        "(3, 4, 0, 3, [[0, 3], [0, 2], [1, 3], [0, 1], [1, 2], [2, 3], [0, 0], [1, 1], [2, 2], [1, 0], [2, 1], [2, 0]])",
+                        "(4, 3, 3, 0, [[3, 0], [2, 0], [3, 1], [1, 0], [2, 1], [3, 2], [0, 0], [1, 1], [2, 2], [0, 1], [1, 2], [0, 2]])",
+                        "(4, 4, 1, 2, [[1, 2], [0, 2], [1, 1], [1, 3], [2, 2], [0, 1], [0, 3], [1, 0], [2, 1], [2, 3], [3, 2], [0, 0], [2, 0], [3, 1], [3, 3], [3, 0]])",
+                        "(2, 6, 1, 3, [[1, 3], [0, 3], [1, 2], [1, 4], [0, 2], [0, 4], [1, 1], [1, 5], [0, 1], [0, 5], [1, 0], [0, 0]])",
+                        "(1, 20, 0, 19, [[0, 19], [0, 18], [0, 17], [0, 16], [0, 15], [0, 14], [0, 13], [0, 12], [0, 11], [0, 10], [0, 9], [0, 8], [0, 7], [0, 6], [0, 5], [0, 4], [0, 3], [0, 2], [0, 1], [0, 0]])",
+                        "(100, 1, 50, 0, [[50, 0], [49, 0], [51, 0], [48, 0], [52, 0], [47, 0], [53, 0], [46, 0], [54, 0], [45, 0], [55, 0], [44, 0], [56, 0], [43, 0], [57, 0], [42, 0], [58, 0], [41, 0], [59, 0], [40, 0], [60, 0], [39, 0], [61, 0], [38, 0], [62, 0], [37, 0], [63, 0], [36, 0], [64, 0], [35, 0], [65, 0], [34, 0], [66, 0], [33, 0], [67, 0], [32, 0], [68, 0], [31, 0], [69, 0], [30, 0], [70, 0], [29, 0], [71, 0], [28, 0], [72, 0], [27, 0], [73, 0], [26, 0], [74, 0], [25, 0], [75, 0], [24, 0], [76, 0], [23, 0], [77, 0], [22, 0], [78, 0], [21, 0], [79, 0], [20, 0], [80, 0], [19, 0], [81, 0], [18, 0], [82, 0], [17, 0], [83, 0], [16, 0], [84, 0], [15, 0], [85, 0], [14, 0], [86, 0], [13, 0], [87, 0], [12, 0], [88, 0], [11, 0], [89, 0], [10, 0], [90, 0], [9, 0], [91, 0], [8, 0], [92, 0], [7, 0], [93, 0], [6, 0], [94, 0], [5, 0], [95, 0], [4, 0], [96, 0], [3, 0], [97, 0], [2, 0], [98, 0], [1, 0], [99, 0], [0, 0]])",
+                        "(2, 5, 0, 1, [[0, 1], [0, 0], [0, 2], [1, 1], [0, 3], [1, 0], [1, 2], [0, 4], [1, 3], [1, 4]])",
+                        "(5, 5, 0, 3, [[0, 3], [0, 2], [0, 4], [1, 3], [0, 1], [1, 2], [1, 4], [2, 3], [0, 0], [1, 1], [2, 2], [2, 4], [3, 3], [1, 0], [2, 1], [3, 2], [3, 4], [4, 3], [2, 0], [3, 1], [4, 2], [4, 4], [3, 0], [4, 1], [4, 0]])",
+                        "(3, 3, 0, 2, [[0, 2], [0, 1], [1, 2], [0, 0], [1, 1], [2, 2], [1, 0], [2, 1], [2, 0]])"
+                    ]
+                },
+                "body": "        result = run_all_cells_dist_order(Solution, rows, cols, r_center, c_center)\n        assert_all_cells_dist_order(result, expected, r_center, c_center)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_all_cells_dist_order, assert_all_cells_dist_order\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nrows = 2\ncols = 3\nr_center = 1\nc_center = 2\nexpected = [[1, 2], [0, 2], [1, 1], [0, 1], [1, 0], [0, 0]]",
+    "playground_run": "result = run_all_cells_dist_order(Solution, rows, cols, r_center, c_center)\nresult",
+    "playground_assert": "assert_all_cells_dist_order(result, expected, r_center, c_center)"
+}

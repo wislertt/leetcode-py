@@ -8,15 +8,13 @@
 
 ## Problem Description
 
-You are given two integer arrays <code>x</code> and <code>y</code>, each of length <code>n</code>. You must choose three <strong>distinct</strong> indices <code>i</code>, <code>j</code>, and <code>k</code> such that:
+You are given two integer arrays `x` and `y`, each of length `n`. You must choose three **distinct** indices `i`, `j`, and `k` such that:
 
-<ul>
-	<li><code>x[i] != x[j]</code></li>
-	<li><code>x[j] != x[k]</code></li>
-	<li><code>x[k] != x[i]</code></li>
-</ul>
+- `x[i] != x[j]`
+- `x[j] != x[k]`
+- `x[k] != x[i]`
 
-Your goal is to <strong>maximize</strong> the value of <code>y[i] + y[j] + y[k]</code> under these conditions. Return the <strong>maximum</strong> possible sum that can be obtained by choosing such a triplet of indices.
+Your goal is to **maximize** the value of `y[i] + y[j] + y[k]` under these conditions. Return the **maximum** possible sum that can be obtained by choosing such a triplet of indices.
 
 If no such triplet exists, return -1.
 

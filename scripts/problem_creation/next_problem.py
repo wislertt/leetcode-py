@@ -161,9 +161,9 @@ def _next_pick(queue, missing_by_list, fallback):
         num, name = queue.pop(0)
         return "unscrapable", num, name
 
-    best_tag = min(missing_by_list, key=lambda t: len(missing_by_list[t]), default=None)
-    if best_tag and missing_by_list.get(best_tag):
-        return "list", missing_by_list[best_tag].pop(0), None
+    unfinished = [missing for missing in missing_by_list.values() if missing]
+    if unfinished:
+        return "list", min(unfinished, key=len).pop(0), None
 
     if fallback:
         return "new", fallback.pop(0), None

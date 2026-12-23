@@ -1,0 +1,115 @@
+{
+    "problem_name": "make_array_strictly_increasing",
+    "solution_class_name": "Solution",
+    "problem_number": "1187",
+    "problem_title": "Make Array Strictly Increasing",
+    "difficulty": "Hard",
+    "topics": "Array, Binary Search, Dynamic Programming, Sorting, Longest Increasing Subsequence",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given two integer arrays `arr1` and `arr2`, return the minimum number of operations (possibly zero) needed to make `arr1` strictly increasing.\n\nIn one operation, you can choose two indices `0 <= i < arr1.length` and `0 <= j < arr2.length` and do the assignment `arr1[i] = arr2[j]`.\n\nIf there is no way to make `arr1` strictly increasing, return `-1`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: arr1 = [1,5,3,6,7], arr2 = [1,3,2,4]\nOutput: 1\nExplanation: Replace 5 with 2, then arr1 = [1, 2, 3, 6, 7].\n```"
+            },
+            {
+                "content": "```\nInput: arr1 = [1,5,3,6,7], arr2 = [4,3,1]\nOutput: 2\nExplanation: Replace 5 with 3 and then replace 3 with 4. arr1 = [1, 3, 4, 6, 7].\n```"
+            },
+            {
+                "content": "```\nInput: arr1 = [1,5,3,6,7], arr2 = [1,6,3,3]\nOutput: -1\nExplanation: You can't make arr1 strictly increasing.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= arr1.length, arr2.length <= 2000`\n- `0 <= arr1[i], arr2[i] <= 10^9`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "make_array_increasing",
+    "helpers_run_signature": "(solution_class: type, arr1: list[int], arr2: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.make_array_increasing(arr1, arr2)",
+    "helpers_assert_name": "make_array_increasing",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_make_array_increasing, run_make_array_increasing\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MakeArrayStrictlyIncreasing",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "make_array_increasing",
+                "signature": "(self, arr1: list[int], arr2: list[int]) -> int",
+                "body": "        # TODO: Implement make_array_increasing\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_make_array_increasing",
+                "signature": "(self, arr1: list[int], arr2: list[int], expected: int)",
+                "parametrize": "arr1, arr2, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 5, 3, 6, 7], [1, 3, 2, 4], 1)",
+                        "([1, 5, 3, 6, 7], [4, 3, 1], 2)",
+                        "([1, 5, 3, 6, 7], [1, 6, 3, 3], -1)",
+                        "([5], [1], 0)",
+                        "([0, 0], [0], -1)",
+                        "([0, 0], [1], 1)",
+                        "([2, 1], [0], 1)",
+                        "([1, 2, 3, 4], [9], 0)",
+                        "([3, 3, 3], [3, 3, 3], -1)",
+                        "([7, 7, 7, 7], [5, 6, 8, 9], 3)",
+                        "([5, 4, 3, 2, 1], [1, 2, 3, 4, 5], 4)",
+                        "([10**9, 10**9], [0, 10**9], 1)",
+                        "([10**9, 0], [10**9], -1)",
+                        "([0, 11, 6, 1, 4, 3], [5, 4, 11, 10, 1, 0], 5)",
+                        "([1, 10, 2, 11, 3, 12], [4, 5, 6, 7], 4)",
+                        "([8, 1, 9, 2, 10, 3], [0, 4, 5, 9, 11, 12], 4)",
+                        "([10, 0, 12, 11, 9, 1, 11], [15, 14, 10, 12, 19, 17, 2, 10, 13, 4, 6], 6)",
+                        "([18, 8, 16, 6, 19, 6, 7], [10, 1, 11, 17, 10, 6, 12, 14, 15, 3], 6)",
+                        "([20, 4, 0, 1, 2, 14, 3], [6, 9, 11, 4, 4, 14, 2, 2], -1)",
+                        "([12, 0, 2, 16, 6, 3, 18], [5, 3, 7, 16, 2, 16, 2, 15, 10, 6, 12], 6)"
+                    ]
+                },
+                "body": "        result = run_make_array_increasing(Solution, arr1, arr2)\n        assert_make_array_increasing(result, expected)"
+            },
+            {
+                "name": "test_make_array_increasing_near_limits",
+                "test_decorator": "",
+                "signature": "(self, arr1: list[int], arr2: list[int], expected: int)",
+                "parametrize": "arr1, arr2, expected",
+                "test_cases": {
+                    "list": [
+                        "(list(range(2000)), [0] * 2000, 0)",
+                        "(list(range(2000, 0, -1)), list(range(2000)), 1999)",
+                        "([10**9] * 2000, list(range(1999, -1, -1)), 1999)",
+                        "([10**9] * 2000, list(range(1998)), -1)",
+                        "([i ^ 1 for i in range(2000)], list(range(0, 4000, 2)), 1000)",
+                        "([i * 7919 % 2003 for i in range(2000)], [i * 499979 for i in range(2000)], 1998)"
+                    ]
+                },
+                "body": "        result = run_make_array_increasing(Solution, arr1, arr2)\n        assert_make_array_increasing(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_make_array_increasing, assert_make_array_increasing\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narr1 = [1, 5, 3, 6, 7]\narr2 = [1, 3, 2, 4]\nexpected = 1",
+    "playground_run": "result = run_make_array_increasing(Solution, arr1, arr2)\nresult",
+    "playground_assert": "assert_make_array_increasing(result, expected)"
+}

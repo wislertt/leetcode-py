@@ -1,3 +1,0 @@
-- **Stale steering**: wrong verdict: the recipe in `.agents/skills/verify-leetcode-py/features/package-tests.md` failed on a working wheel. It ran `tests/e2e`, which needs `pyproject.toml`, and `test_a_script_prints_to_cp1252_output`, which needs `scripts/sort_tags.py`, in a folder that has neither. The recipe now leaves both out.
-- **Stale steering**: `.agents/skills/verify-leetcode-py/SKILL.md` said the repo has no end-to-end tests, and its Gates left out the `test-cross-platform` and `live-scrape` jobs of `ci.yml`. Both are fixed.
-- **Read**: `CONTRIBUTING.md`, `CODING_STANDARDS.md`, `docs/agents/debrief.md`, `docs/agents/steering.md`

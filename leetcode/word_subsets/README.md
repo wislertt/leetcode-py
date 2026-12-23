@@ -8,17 +8,15 @@
 
 ## Problem Description
 
-You are given two string arrays <code>words1</code> and <code>words2</code>.</p>
+You are given two string arrays `words1` and `words2`.
 
-<p>A string <code>b</code> is a <strong>subset</strong> of string <code>a</code> if every letter in <code>b</code> occurs in <code>a</code> including multiplicity.</p>
+A string `b` is a **subset** of string `a` if every letter in `b` occurs in `a` including multiplicity.
 
-<ul>
-	<li>For example, <code>"wrr"</code> is a subset of <code>"warrior"</code> but is not a subset of <code>"world"</code>.</li>
-</ul>
+- For example, `"wrr"` is a subset of `"warrior"` but is not a subset of `"world"`.
 
-<p>A string <code>a</code> from <code>words1</code> is <strong>universal</strong> if for every string <code>b</code> in <code>words2</code>, <code>b</code> is a subset of <code>a</code>.</p>
+A string `a` from `words1` is **universal** if for every string `b` in `words2`, `b` is a subset of `a`.
 
-<p>Return an array of all the <strong>universal</strong> strings in <code>words1</code>. You may return the answer in <strong>any order</strong>.</p>
+Return an array of all the **universal** strings in `words1`. You may return the answer in **any order**.
 
 ## Examples
 
