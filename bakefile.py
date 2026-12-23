@@ -69,7 +69,7 @@ test cases](#add-one-problem-with-your-agent).
     - `test-cross-platform` runs the unit tests on macOS and Windows, and the end-to-end test on \
 Linux, macOS and Windows, all on Python 3.11. The end-to-end test builds the wheel, installs it in \
 a clean environment and solves a generated problem with it. It also runs the `bash` blocks of \
-`README.md` and the user docs against that wheel, on Linux and macOS: see \
+`README.md` and the user docs against that wheel, on Linux and macOS. See \
 `tests/e2e/test_documented_commands.py`. Run it with `bake test-e2e`.
     - `live-scrape` runs `lcpy scrape` against LeetCode. It fails only on `our code broke`, which \
 needs a fix. `LeetCode blocked us` and `LeetCode could not be reached` are warnings on a passing \

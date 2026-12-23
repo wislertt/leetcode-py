@@ -1,2 +1,0 @@
-- **Automated checks**: under `uv run`, `shutil.which("uv")` can sit in `.venv/bin`, so a test with a clean PATH, such as `tests/e2e/test_documented_commands.py`, must link `uv` alone or the repo's own `lcpy` and `pytest` leak in.
-- **Automated checks**: the documented-commands check in `bake test-e2e` needs PyPI and, for `uv venv --python 3.12`, a Python download, so a connect timeout fails it with no defect in the docs.

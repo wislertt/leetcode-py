@@ -2,6 +2,7 @@
 
 One page is one terminal session in an empty folder. A block that starts with `mkdir` starts a new
 session, and it must install what it uses. Other sessions get the wheel and pytest preinstalled.
+Only fenced `bash` blocks are checked, not inline commands.
 """
 
 import os
@@ -19,15 +20,19 @@ REPO = Path(__file__).resolve().parents[2]
 USER_PAGES = ["getting-started", "cli", "practice"]
 SHELL = {"bash", "sh", "shell", "zsh", "console"}
 FENCE = re.compile(r"^([ \t]*)```([^\n]*)\n(.*?)^\1```[ \t]*$", re.MULTILINE | re.DOTALL)
-PACKAGE = re.compile(r"(?<![\w-])leetcode-py-sdk(?![\w=-])")
+FENCE_LINE = re.compile(r"(?:[ \t>]|[-*+] |\d+\. )*(?:```|~~~)")
+PLAIN_FENCE = re.compile(r"[ \t]*```[a-z]*[ \t]*")
+PACKAGE = re.compile(r"(?<![\w-])leetcode[-_]py[-_]sdk(?![\w-])")
+PINNED = re.compile(PACKAGE.pattern + r"(\[[^\]]*\])?([<>=!~@]|\s+[<>=!~]=)")
+# pytest also exits 1 when the generated files are broken, not only when a test fails
+BROKEN = re.compile(r"No module named|ImportError|NameError|SyntaxError|fixture '.*' not found")
 SEPARATE_EXAMPLES = "Each line below is a separate example"
 LIVE_SCRAPE = "calls leetcode.com; the live-scrape job covers it"
 SKIPPED = {
     "lcpy scrape -n 198": LIVE_SCRAPE,
     "lcpy scrape -s house-robber > house_robber.json": LIVE_SCRAPE,
 }
-# what a page takes for granted from an earlier page
-SETUP = {"docs/site/practice/testing.mdx": "lcpy gen -n 1"}
+EARLIER_PAGE_SETUP = {"docs/site/practice/testing.mdx": "lcpy gen -n 1"}
 
 
 @dataclass
@@ -80,29 +85,46 @@ def _sessions() -> list[Session]:
 @dataclass(frozen=True)
 class Machine:
     environment: dict[str, str]
-    installed: Path
+    venv_bin: Path
 
 
 @pytest.fixture(scope="module")
-def machine(tmp_path_factory: pytest.TempPathFactory, wheel: Path) -> Machine:
-    def uv(*args: str | Path) -> str:
+def machine(tmp_path_factory: pytest.TempPathFactory, wheel: Path, oldest_python: str) -> Machine:
+    def uv(*args: str | Path, env: dict[str, str] | None = None) -> str:
         command = ["uv", *args]
-        return subprocess.run(command, check=True, capture_output=True, text=True).stdout.strip()
+        environment = os.environ | (env or {})
+        return subprocess.run(
+            command, env=environment, check=True, capture_output=True, text=True
+        ).stdout.strip()
 
     root = tmp_path_factory.mktemp("machine")
     (root / "home").mkdir()
-    oldest = "3.11"
-    uv("python", "install", oldest)
-    python = Path(uv("python", "find", "--no-project", "--system", "--managed-python", oldest))
+    # nothing is written outside the temp folder, the uv cache excepted
+    installs = {"UV_PYTHON_INSTALL_DIR": str(root / "python"), "UV_PYTHON_INSTALL_BIN": "0"}
+
+    def managed_python(version: str) -> Path:
+        find = ["python", "find", "--no-project", "--system", "--managed-python"]
+        find += ["--no-python-downloads", version]
+        if subprocess.run(["uv", *find], capture_output=True).returncode == 0:
+            return Path(uv(*find))
+        uv("python", "install", version, env=installs)
+        return Path(uv(*find, env=installs))
+
+    python = managed_python(oldest_python)
+    documented = managed_python("3.12")  # the docs run `uv venv --python 3.12`
     # uv alone: its folder can be the repo's .venv/bin, whose lcpy and pytest would hide a break
     (root / "bin").mkdir()
     (root / "bin" / "uv").symlink_to(shutil.which("uv") or "uv")
     environment = {
-        "PATH": os.pathsep.join([str(python.parent), str(root / "bin"), "/usr/bin", "/bin"]),
+        "PATH": os.pathsep.join(
+            [str(python.parent), str(documented.parent), str(root / "bin"), "/usr/bin", "/bin"]
+        ),
         "HOME": str(root / "home"),
         "PIP_CACHE_DIR": str(root / "pip-cache"),
         "UV_CACHE_DIR": uv("cache", "dir"),
-        "UV_PYTHON_INSTALL_DIR": uv("python", "dir"),
+        "PIP_DEFAULT_TIMEOUT": "120",
+        "UV_HTTP_TIMEOUT": "120",
+        **installs,
     }
     uv("venv", "--python", python, root / "venv")
     uv("pip", "install", "--python", root / "venv", wheel, "pytest")
@@ -111,13 +133,16 @@ def machine(tmp_path_factory: pytest.TempPathFactory, wheel: Path) -> Machine:
 
 def _script(session: Session, wheel: Path) -> str:
     script = ["set -ex -o pipefail", "expect_red() { [ $? -eq 1 ]; }"]
-    if not session.installs_itself and session.page in SETUP:
-        script.append(SETUP[session.page])
+    if not session.installs_itself and session.page in EARLIER_PAGE_SETUP:
+        script.append(EARLIER_PAGE_SETUP[session.page])
     for line in session.lines:
+        assert not PINNED.search(line), f"a pinned version installs from PyPI: {line}"
         line = PACKAGE.sub(lambda _: f"'{wheel}'", line)
         # a generated problem is unsolved, so its tests fail: exit 1 and no other
         if re.match(r"(python -m )?pytest\b", _command(line)):
             line = f"{_command(line)} || expect_red"
+        elif "&&" in _command(line):
+            line = f"{_command(line)} || exit"  # set -e ignores a failed left side of &&
         script.append(line)
     return "\n".join(script)
 
@@ -129,7 +154,7 @@ def test_documented_commands_run(
 ) -> None:
     environment = dict(machine.environment)
     if not session.installs_itself:
-        environment["PATH"] = f"{machine.installed}{os.pathsep}{environment['PATH']}"
+        environment["PATH"] = f"{machine.venv_bin}{os.pathsep}{environment['PATH']}"
 
     result = subprocess.run(
         ["bash", "--noprofile", "--norc", "-c", _script(session, wheel)],
@@ -141,14 +166,25 @@ def test_documented_commands_run(
         timeout=300,
     )
 
-    output = f"{result.stdout[-4000:]}\n{result.stderr[-4000:]}"
-    assert result.returncode == 0, f"{session.name} exited {result.returncode}\n{output}"
-    assert "No module named" not in output, output
+    tail = f"{result.stdout[-4000:]}\n{result.stderr[-4000:]}"
+    assert result.returncode == 0, f"{session.name} exited {result.returncode}\n{tail}"
+    output = f"{result.stdout}\n{result.stderr}"
+    assert not BROKEN.search(output), output
 
 
 def test_every_skipped_command_is_still_documented() -> None:
     documented = {_command(line) for text in _pages().values() for line in text.splitlines()}
     assert set(SKIPPED) - documented == set()
+
+
+def test_every_code_fence_is_plain() -> None:
+    unreadable = [
+        f"{page}: {line}"
+        for page, text in _pages().items()
+        for line in text.splitlines()
+        if FENCE_LINE.match(line) and not PLAIN_FENCE.fullmatch(line)
+    ]
+    assert unreadable == [], "the check would skip this block: write the fence as ```language"
 
 
 def test_every_code_block_names_its_language() -> None:

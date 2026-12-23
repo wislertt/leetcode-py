@@ -2,7 +2,6 @@ import os
 import shutil
 import subprocess
 import sys
-import tomllib
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
@@ -12,11 +11,6 @@ import pytest
 REPO = Path(__file__).resolve().parents[2]
 PROBLEM = "two_sum"
 ASSERTION_FAILURES = ("AssertionError", "assert ")
-
-
-def _oldest_supported_python() -> str:
-    pyproject = tomllib.loads((REPO / "pyproject.toml").read_text(encoding="utf-8"))
-    return pyproject["project"]["requires-python"].removeprefix(">=")
 
 
 def _user_environment() -> dict[str, str]:
@@ -71,12 +65,14 @@ class CleanEnvironment:
 
 
 @pytest.fixture(scope="module")
-def clean_environment(tmp_path_factory: pytest.TempPathFactory, wheel: Path) -> CleanEnvironment:
+def clean_environment(
+    tmp_path_factory: pytest.TempPathFactory, wheel: Path, oldest_python: str
+) -> CleanEnvironment:
     root = tmp_path_factory.mktemp("wheel")
     folder = root / "practice"
     folder.mkdir()
     venv = root / "venv"
-    _run_ok(["uv", "venv", "--python", _oldest_supported_python(), venv], root)
+    _run_ok(["uv", "venv", "--python", oldest_python, venv], root)
     bin_folder = venv / ("Scripts" if sys.platform == "win32" else "bin")
     _run_ok(["uv", "pip", "install", "--python", venv, wheel, "pytest"], root)
     return CleanEnvironment(bin=bin_folder, folder=folder)
