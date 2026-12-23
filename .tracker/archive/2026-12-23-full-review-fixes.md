@@ -1,3 +1,0 @@
-- **Automated checks**: `tests/cli/test_encoding.py` runs `scripts/sort_tags.py` with cp1252 output and no script in `scripts/problem_creation/`, so `batch.py start` and `batch.py facts` crashed on `≤` with every check green. `tests/repo/test_batch.py` now runs both commands that way.
-- **Coding standards**: eight one-line comments about our own code in `scripts/problem_creation/batch.py` and `tests/repo/test_batch.py` passed `bake lint` and broke "Comments" in `CODING_STANDARDS.md`. Only the full review found them.
-- **Read**: `CODING_STANDARDS.md`, `docs/agents/debrief.md`, `docs/agents/pstack/comment-sicko.md`
