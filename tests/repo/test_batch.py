@@ -152,6 +152,12 @@ def test_a_late_worker_leaves_the_backup_of_the_newer_attempt(run: Run) -> None:
     assert backup.exists()
 
 
+def test_a_number_given_twice_starts_one_attempt(run: Run) -> None:
+    _start(run, 2)
+
+    assert run("spawn", 7, 7, 8).count("attempt=") == 2
+
+
 def test_a_lost_worker_is_no_failure(run: Run) -> None:
     _start(run)
     run("finish", _spawn(run, 7), "LOST")

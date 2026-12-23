@@ -291,6 +291,7 @@ def manifest(count: int | None) -> None:
 
 
 def spawn(numbers: list[int]) -> None:
+    numbers = list(dict.fromkeys(numbers))
     problems, _ = _read_manifest()
     attempts = _read_attempts()
     for number in numbers:
