@@ -31,8 +31,7 @@ bake p-test -p {problem_name}
 # step, so tests MUST pass here. A failure = real defect: wrong expected values in
 # the JSON test_cases (most common, see "Verified expected values" in problem-creation/SKILL.md) or a
 # wrong solution. Debug it; do not dismiss it as "incomplete solution".
-# A run over 1 minute is an infinite loop in the solution or a helper: the cases are
-# tiny. Kill the pytest process, run the cases one by one to find the one that spins,
+# A run over 1 minute is usually an infinite loop in the solution or a helper. Kill the pytest process, run the cases one by one to find the one that spins,
 # and fix the cause. Output that stops after the first test is no pass, whatever its
 # exit code.
 ```
@@ -48,7 +47,7 @@ bake nb-to-py
 git status --short leetcode/{problem_name}
 ```
 
-Done when it lists `README.md` alone, or with a `playground.py` whose only change is `jupytext_version`: restore that one with `git restore`. Any other file no longer matched the JSON. Put back a hand edit by "README-only variant" in `.agents/skills/consistency-fix/SKILL.md`. For any other difference, run the 3 steps. The commit hooks rebuild the docs page.
+Done when it lists `README.md` alone, or with a `playground.py` whose only change is `jupytext_version`: restore that one with `git restore`. Any other file no longer matched the JSON. Put a hand edit worth keeping in the JSON, then run the 3 steps. The commit hooks rebuild the docs page.
 
 ### 3. What NOT to Do
 

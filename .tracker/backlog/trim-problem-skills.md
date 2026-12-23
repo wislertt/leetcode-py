@@ -1,10 +1,9 @@
-# Measure the trimmed problem skills, then trim consistency-fix
+# Measure the trimmed problem skills
 
 Status: needs-triage
 
 Every batch subagent reads `problem-creation/SKILL.md` and `test-quality-assurance/SKILL.md` in full. On 2026-12-23 they went from 39,029 and about 12,000 bytes to 19,489 and 5,265, with the special types, premium problems and tags in pages beside the first. Batches after that date measure the trimmed skills.
 
-- Left to trim: `consistency-fix/SKILL.md` (12,249 bytes), which carries stories of past failures and rules said more than once. Keep each rule that still holds, without its story.
 - Hypothesis: a subagent uses fewer tokens, with no more retries.
 - Success: fewer tokens per subagent than the baseline below, and the same share of first-try PASS, over one batch of 50 or more.
 - Metric: tokens per subagent and first-try PASS share.
@@ -15,3 +14,4 @@ Every batch subagent reads `problem-creation/SKILL.md` and `test-quality-assuran
 - 2026-12-23: batch of 20, 8 subagents, with the trimmed skills. First-try PASS: 20 of 20. Tokens per subagent: about 45,800 over all 20, and about 43,200 over the 12 whose folder was not wrongly reported as existing.
 - 2026-12-23: batch of 35, 8 subagents, with the trimmed skills. First-try PASS: 35 of 35. Tokens per subagent: about 43,900.
 - 2026-12-23: batch of 60, 8 subagents, with the trimmed skills. First-try PASS: 60 of 60, leaving out 1 lost attempt. Tokens per subagent: not recorded.
+- 2026-12-23, retro: no verdict. The three batches with the trimmed skills passed 115 of 115 on the first try, and tokens per subagent fell from about 52,000 to about 43,900. The one batch of 50 or more recorded no tokens, so the next one has to.

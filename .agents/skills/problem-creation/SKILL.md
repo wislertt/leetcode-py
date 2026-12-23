@@ -57,9 +57,11 @@ Required fields for `src/leetcode_py/cli/resources/leetcode/json/problems/{probl
 - It has `None` where LeetCode has `null`, as in `([1, None, 2], 3, 1)`. `null` fails the lint with F821.
 - Cases cover the edges (empty input, one element, the constraints' limits), duplicates and sorted input, and mixed inputs of growing complexity.
 
-**Every `test_cases` entry is one complete Python tuple literal.** The generator parses it with `ast.literal_eval`, and splits an entry without its own parentheses (`'(H)', 'H'`) into loose values. pytest then stops with `the number of names (2) must be equal to the number of values (3)`.
+**Every `test_cases` entry is one complete Python tuple in its own parentheses.** The generator copies the entries into the `parametrize` list as they are. Without the parentheses (`'(H)', 'H'`) one entry becomes two cases, and pytest stops with `the number of names (2) must be equal to the number of values (3)`.
 
-**Every string with spaces in a case is at most 75 characters.** Assert that in the script that writes the JSON. The case itself can be longer, because `ruff format` wraps it between its elements, but it never splits a string, and a generated line over 100 characters with a space in the overflow fails the lint (E501). Keep every official example whole: write a longer string as adjacent literals, `('One Billion Two Hundred ' 'Thirty Four Million', 1)`. For your own cases, choose a shorter one that covers the same thing: `(1000000001, 'One Billion One')` covers the billions.
+**A case near the limits is an expression in a method of its own**: `([1, None] * 5000, 5000, [1, None] * 5000)`. Put these cases in a second entry of `_test_methods`, `test_<name>_near_limits`, with `"test_decorator": ""`, because `@logged_test` prints every argument in full. Give a case with a long string an id, `pytest.param('z' * 400000, 'z' * 400000, id="all-z")`, because pytest prints the string as the id otherwise. See `critical_connections_in_a_network.json`.
+
+**Every string literal with spaces is at most 75 characters, or 70 in a list of lists.** Assert that in the script that writes the JSON. `ruff format` wraps a case between its elements but never splits a string, and a generated line over 100 characters fails the lint (E501). Keep every official example whole: write a longer string as adjacent literals, `('One Billion Two Hundred ' 'Thirty Four Million', 1)`.
 
 **The list has at least 12 cases.** The generator does not warn about fewer, so assert `len(test_cases) >= 12` in the script. To reach 12, generate small random inputs and run the reference over them.
 
@@ -284,7 +286,7 @@ In `solution.py`:
 - A constant list on the class is a tuple or a `typing.ClassVar` (RUF012): `BELOW_20: tuple[str, ...] = (...)`.
 - `mod = 1_000_000_007` in lowercase inside a method (N806).
 - One condition in place of nested `if`s (SIM102).
-- Comments in plain ASCII (`alpha`, not the Greek letter, RUF003) and under 100 characters (E501). Shorten a complexity comment that lists every method.
+- Comments in plain ASCII (`alpha`, not the Greek letter, RUF003) and under 100 characters (E501). A complexity comment has a term for every input and every step, sorting and building the output included, because no check reads it.
 - Annotate a local list with the full return element type, `list[TreeNode[int] | None]`, because ty rejects `list[TreeNode[int]]` in its place.
 - In a DP that returns `int`, use an int sentinel such as `-1`. `float('-inf')` turns every value derived from it into a `float`.
 - Start a nested `dfs(node: TreeNode[int] | None)` with `if node is None: return`, because ty reports each `node.val`, `node.left` and `node.right` without it.

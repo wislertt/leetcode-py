@@ -90,12 +90,11 @@ Insert the tags:
 ```bash
 uv run python scripts/problem_creation/batch.py status --list | while read -r N TAG _ STATE NAME; do
   [ "$STATE" = done ] && [ "$TAG" != none ] || continue
-  case "$TAG" in *-*) TAG="\"$TAG\"" ;; esac   # tags.json5 quotes a key with a hyphen
   uv run python scripts/problem_creation/insert_tag.py "$TAG" "$NAME" < /dev/null || echo "NOT INSERTED $N: $NAME"
 done
 ```
 
-The block is safe to run again. For each `NOT INSERTED` line, do what the message above it says in `src/leetcode_py/cli/resources/leetcode/json/tags.json5`, then run the block again until none prints.
+The block is safe to run again. `NOT INSERTED` means that `src/leetcode_py/cli/resources/leetcode/json/tags.json5` has no block for that tag: correct the cause, then run the block again until none prints.
 
 Set the default `problem: str = "..."` in `bakefile.py` to the name in the last `done` line of `batch.py status --list`, and move each created `unscrapable` entry from `UNSCRAPABLE_QUEUE` to `UNSCRAPABLE_HANDLED`.
 
@@ -146,7 +145,7 @@ This regenerates every problem and takes minutes, so fix all the drift in one pa
 grep -rl "TODO: Implement" docs/site/problems/ leetcode/*/solution.py | wc -l   # must be 0
 ```
 
-`git status` cannot show this damage. Fix it by "Class 3" in the consistency-fix skill, solutions before docs.
+`git status` cannot show this damage. Fix it by "Stub content" in the consistency-fix skill.
 
 ## 4. Summarize
 

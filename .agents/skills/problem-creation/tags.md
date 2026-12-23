@@ -11,8 +11,4 @@ uv run python scripts/problem_creation/update_tags.py   # again, until no Missin
 ```
 
 - Insert with the script, not by hand, because many tag blocks hold the same neighbouring entries.
-- Give a tag with a hyphen its quotes, as in the file: `'"neetcode-150"'`.
-- The script refuses a tag block it cannot find, and a name that sorts after every entry. Append that name by hand.
-- The order is by full string: `partition_list` before `pascals_triangle`, `plus_one` before `populating_next...`. `bake lint` fails on an unsorted block and does not fix it.
-- After each insert, check with `git diff` that the name is in the right tag block.
 - For a `Missing` or `Removed` line, follow `.agents/skills/update-tags/SKILL.md`.
