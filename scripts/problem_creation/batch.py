@@ -182,8 +182,14 @@ def _names_by_number() -> dict[int, set[str]]:
     return names
 
 
+def _is_no_folder(path: Path) -> bool:
+    return path.is_symlink() or path.is_file()
+
+
 def _has_files(folder: Path) -> bool:
     """Return False for a folder that a branch switch left with nothing but its __pycache__."""
+    if _is_no_folder(folder):
+        return True
     return folder.exists() and any(path.name != "__pycache__" for path in folder.iterdir())
 
 
@@ -315,14 +321,16 @@ def _scrape(number: int) -> tuple[str, str]:
     """Save the statement of a usable problem. Return its status and its name or the error."""
     scraper = LeetCodeScraper()
     slug = ""
+    topics: set[str] = set()
     try:
         problem = scraper.get_problem_by_number(number)
         if not problem:
             return "NOT_FOUND", "LeetCode has no problem with this number"
         slug = problem["titleSlug"]
+        topics = {tag["name"] for tag in problem["topicTags"]}
         statement = scraper.format_problem_info(problem)
     except PremiumProblemError:
-        return "PREMIUM", slug
+        return "NON_PYTHON" if topics & {"Database", "Shell"} else "PREMIUM", slug
     except Exception as error:
         return "FAILED", " ".join(str(error).split())[:200]
     if not statement["python_code"]:
@@ -383,6 +391,9 @@ def spawn(numbers: list[int]) -> None:
         )
         if state != "waiting":
             sys.exit(f"#{number} is {state}, so nothing was spawned")
+        folder = FOLDERS / problems[number].name.replace("-", "_")
+        if _is_no_folder(folder):
+            sys.exit(f"{folder.as_posix()} is not a folder, so nothing was spawned: move it away")
     for folder in (ATTEMPTS, PROMPTS, REPORTS):
         folder.mkdir(exist_ok=True)
     by_number = _names_by_number()
@@ -576,6 +587,14 @@ def _build(name: str, output: Path) -> None:
             f"{statement.as_posix()} generates Python that does not parse, so nothing was "
             f"changed:\n{parsed.stdout}"
         )
+    for path in (output / name).glob("*.py"):
+        try:
+            compile(path.read_bytes(), path.name, "exec")
+        except SyntaxError as error:
+            sys.exit(
+                f"{statement.as_posix()} generates Python that does not compile, so nothing was "
+                f"changed:\n{error}"
+            )
 
 
 def _uncommitted(built: Path, folder: Path) -> list[str]:
@@ -683,13 +702,16 @@ def stage() -> None:
         if defect := _defect(name):
             sys.exit(f"{defect}, so nothing was staged")
         paths += [FOLDERS / name, PROBLEMS / f"{name}.json", _page_of(name)]
+    solved = len(paths) // 3
+    # a topic that gets its own catalog page is linked on the older problems' pages too
+    paths += map(Path, _git("ls-files", "--modified", "--", PAGES.as_posix()).splitlines())
     found = "\n".join(path.as_posix() for path in paths if path.exists())
     if found:
         _git("add", "--pathspec-from-file=-", stdin=found)
     for file in COUNT_FILES:
         if Path(file).exists():
             _stage_count(file)
-    print(f"staged {len(paths) // 3} problems, the catalog and the problem counts")
+    print(f"staged {solved} problems, the catalog and the problem counts")
 
 
 def status(full: bool) -> None:

@@ -14,6 +14,8 @@ import batch
 import pytest
 from ruff.__main__ import find_ruff_bin
 
+from leetcode_py.tools.scraper import LeetCodeScraper
+
 PROBLEMS = Path("src/leetcode_py/cli/resources/leetcode/json/problems")
 PAGES = Path("docs/site/problems")
 STUB = "class Solution:\n    # TODO: Implement run\n    pass\n"
@@ -21,10 +23,10 @@ Run = Callable[..., str]
 
 
 class FakeScraper:
-    def get_problem_by_number(self, number: int) -> dict[str, str]:
-        return {"titleSlug": f"problem-{number}"}
+    def get_problem_by_number(self, number: int) -> dict[str, Any]:
+        return {"titleSlug": f"problem-{number}", "topicTags": []}
 
-    def format_problem_info(self, problem: dict[str, str]) -> dict[str, str]:
+    def format_problem_info(self, problem: dict[str, Any]) -> dict[str, str]:
         return {"slug": problem["titleSlug"], "python_code": "class Solution:"}
 
 
@@ -337,7 +339,9 @@ def test_a_pass_records_the_folder_name_when_it_differs_from_the_slug(
     run: Run, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(
-        FakeScraper, "get_problem_by_number", lambda _self, _number: {"titleSlug": "7-sum"}
+        FakeScraper,
+        "get_problem_by_number",
+        lambda _self, _number: {"titleSlug": "7-sum", "topicTags": []},
     )
     _start(run)
     token = _spawn(run, 7)
@@ -346,6 +350,45 @@ def test_a_pass_records_the_folder_name_when_it_differs_from_the_slug(
     _finish(run, token, "PASS")
 
     assert run("status", "--list").split() == ["7", "none", "new", "done", "problem_7"]
+
+
+@pytest.mark.parametrize("kind", ["file", "link"])
+def test_a_spawn_refuses_a_problem_path_that_is_no_folder(run: Run, kind: str) -> None:
+    _start(run, 2)
+    path = Path("leetcode/problem_8")
+    if kind == "file":
+        path.write_text("mine", encoding="utf-8")
+    else:
+        Path("empty").mkdir()
+        try:
+            path.symlink_to(Path("empty").resolve(), target_is_directory=True)
+        except OSError:
+            pytest.skip("this system makes no symlink")
+
+    with pytest.raises(SystemExit, match="leetcode/problem_8 is not a folder"):
+        run("spawn", 7, 8)
+
+    assert _states(run) == {7: "waiting", 8: "waiting"}
+    assert _files() == {"problem_8"}
+
+
+@pytest.mark.parametrize(
+    ("topic", "kind"), [("Database", "NON_PYTHON"), ("Shell", "NON_PYTHON"), ("Math", "PREMIUM")]
+)
+def test_a_manifest_tells_a_premium_sql_problem_from_a_python_one(
+    run: Run, monkeypatch: pytest.MonkeyPatch, topic: str, kind: str
+) -> None:
+    premium = {
+        "questionFrontendId": "7",
+        "titleSlug": "problem-7",
+        "isPaidOnly": True,
+        "topicTags": [{"name": topic}],
+    }
+    monkeypatch.setattr(batch, "LeetCodeScraper", LeetCodeScraper)
+    monkeypatch.setattr(LeetCodeScraper, "get_problem_by_number", lambda _self, _number: premium)
+    run("claim")
+
+    assert f"{kind} 7 problem-7" in run("manifest", 1).splitlines()
 
 
 def _track(*paths: Path) -> None:
@@ -519,6 +562,21 @@ def test_a_stage_leaves_the_edits_of_a_contributor_alone(run: Run) -> None:
     }
     staged = subprocess.run(["git", "show", ":README.md"], check=True, stdout=subprocess.PIPE)
     assert staged.stdout.decode() == count.format(2)
+
+
+def test_a_stage_takes_the_older_pages_that_the_batch_changed(run: Run) -> None:
+    older = _write_page(1)
+    _commit_all()
+    _start(run)
+    token = _spawn(run, 7)
+    _write(7)
+    _write_page(7)
+    _finish(run, token, "PASS")
+    older.write_text("a link to the new topic page", encoding="utf-8")
+
+    run("stage")
+
+    assert older.as_posix() in _staged()
 
 
 def test_a_stage_needs_every_problem_finished_and_solved(run: Run) -> None:
@@ -985,6 +1043,21 @@ def test_a_regenerate_runs_again_after_each_edit_of_the_statement(run: Run, two_
 
     assert "Renamed" in (two_sum / "README.md").read_text(encoding="utf-8")
     assert _kept_copies() == [{"README.md": first}]
+
+
+def test_a_regenerate_refuses_python_that_fails_only_when_compiled(run: Run, two_sum: Path) -> None:
+    before = _contents(two_sum)
+    statement = PROBLEMS / "two_sum.json"
+    data = json.loads(statement.read_text(encoding="utf-8"))
+    data["helpers_run_signature"] = "(solution_class: type, nums: list[int], nums: int)"
+    statement.write_text(json.dumps(data), encoding="utf-8")
+
+    with pytest.raises(
+        SystemExit, match=r"(?s)nothing was changed.*duplicate (argument|parameter)"
+    ):
+        run("regenerate", "two_sum")
+
+    assert _contents(two_sum) == before
 
 
 @pytest.mark.parametrize("file", ["test_solution.py", "playground.ipynb"])
