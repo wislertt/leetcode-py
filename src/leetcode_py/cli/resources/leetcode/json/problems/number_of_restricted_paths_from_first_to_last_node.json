@@ -1,0 +1,106 @@
+{
+    "problem_name": "number_of_restricted_paths_from_first_to_last_node",
+    "solution_class_name": "Solution",
+    "problem_number": "1786",
+    "problem_title": "Number of Restricted Paths From First to Last Node",
+    "difficulty": "Medium",
+    "topics": "Dynamic Programming, Graph Theory, Topological Sort, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is an undirected weighted connected graph. You are given a positive integer `n` which denotes that the graph has `n` nodes labeled from `1` to `n`, and an array `edges` where each <code>edges[i] = [u<sub>i</sub>, v<sub>i</sub>, weight<sub>i</sub>]</code> denotes that there is an edge between nodes <code>u<sub>i</sub></code> and <code>v<sub>i</sub></code> with weight equal to <code>weight<sub>i</sub></code>.\n\nA path from node `start` to node `end` is a sequence of nodes <code>[z<sub>0</sub>, z<sub>1</sub>, z<sub>2</sub>, ..., z<sub>k</sub>]</code> such that <code>z<sub>0</sub> = start</code> and <code>z<sub>k</sub> = end</code> and there is an edge between <code>z<sub>i</sub></code> and <code>z<sub>i+1</sub></code> where `0 <= i <= k-1`.\n\nThe distance of a path is the sum of the weights on the edges of the path. Let `distanceToLastNode(x)` denote the shortest distance of a path between node `n` and node `x`. A **restricted path** is a path that also satisfies that <code>distanceToLastNode(z<sub>i</sub>) > distanceToLastNode(z<sub>i+1</sub>)</code> where `0 <= i <= k-1`.\n\nReturn *the number of restricted paths from node* `1` *to node* `n`. Since that number may be too large, return it **modulo** <code>10<sup>9</sup> + 7</code>.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/02/17/restricted_paths_ex1.png)\n\n```\nInput: n = 5, edges = [[1,2,3],[1,3,3],[2,3,1],[1,4,2],[5,2,2],[3,5,1],[5,4,10]]\nOutput: 3\nExplanation: Each circle contains the node number in black and its distanceToLastNode value in blue. The three restricted paths are:\n1) 1 --> 2 --> 5\n2) 1 --> 2 --> 3 --> 5\n3) 1 --> 3 --> 5\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/02/17/restricted_paths_ex22.png)\n\n```\nInput: n = 7, edges = [[1,3,1],[4,1,2],[7,3,4],[2,5,3],[5,6,1],[6,7,2],[7,5,3],[2,6,4]]\nOutput: 1\nExplanation: Each circle contains the node number in black and its distanceToLastNode value in blue. The only restricted path is 1 --> 3 --> 7.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= n <= 2 * 10<sup>4</sup></code>\n- <code>n - 1 <= edges.length <= 4 * 10<sup>4</sup></code>\n- `edges[i].length == 3`\n- <code>1 <= u<sub>i</sub>, v<sub>i</sub> <= n</code>\n- <code>u<sub>i</sub> != v<sub>i</sub></code>\n- <code>1 <= weight<sub>i</sub> <= 10<sup>5</sup></code>\n- There is at most one edge between any two nodes.\n- There is at least one path between any two nodes.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_restricted_paths",
+    "helpers_run_signature": "(solution_class: type, n: int, edges: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_restricted_paths(n, edges)",
+    "helpers_assert_name": "count_restricted_paths",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_restricted_paths, run_count_restricted_paths\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfRestrictedPathsFromFirstToLastNode",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_restricted_paths",
+                "signature": "(self, n: int, edges: list[list[int]]) -> int",
+                "body": "        # TODO: Implement count_restricted_paths\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_restricted_paths",
+                "signature": "(self, n: int, edges: list[list[int]], expected: int)",
+                "parametrize": "n, edges, expected",
+                "test_cases": {
+                    "list": [
+                        "(5, [[1, 2, 3], [1, 3, 3], [2, 3, 1], [1, 4, 2], [5, 2, 2], [3, 5, 1], [5, 4, 10]], 3)",
+                        "(7, [[1, 3, 1], [4, 1, 2], [7, 3, 4], [2, 5, 3], [5, 6, 1], [6, 7, 2], [7, 5, 3], [2, 6, 4]], 1)",
+                        "(1, [], 1)",
+                        "(2, [[1, 2, 1]], 1)",
+                        "(2, [[2, 1, 100000]], 1)",
+                        "(3, [[1, 2, 1], [2, 3, 1]], 1)",
+                        "(3, [[1, 2, 1], [2, 3, 1], [1, 3, 2]], 2)",
+                        "(3, [[1, 2, 1], [1, 3, 1], [2, 3, 1]], 1)",
+                        "(3, [[1, 3, 1], [3, 2, 5]], 1)",
+                        "(4, [[1, 2, 1], [1, 3, 1], [2, 4, 1], [3, 4, 1]], 2)",
+                        "(4, [[1, 2, 1], [2, 3, 1], [3, 4, 1], [1, 3, 2], [2, 4, 2], [1, 4, 3]], 4)",
+                        "(4, [[1, 2, 1], [2, 3, 3], [2, 4, 2], [1, 3, 3], [1, 4, 4]], 2)",
+                        "(5, [[1, 2, 2], [2, 3, 1], [1, 4, 3], [3, 5, 1], [1, 3, 2], [1, 5, 1], [2, 4, 3], [2, 5, 4], [3, 4, 2]], 1)",
+                        "(6, [[1, 2, 2], [2, 3, 1], [2, 4, 3], [1, 5, 2], [5, 6, 2], [1, 3, 3], [1, 6, 1], [2, 5, 3], [2, 6, 3], [3, 5, 3]], 1)",
+                        "(7, [[1, 2, 1], [1, 3, 3], [1, 4, 2], [1, 5, 2], [1, 6, 2], [2, 7, 3], [1, 7, 2], [2, 3, 1], [2, 4, 1], [2, 6, 3], [3, 6, 3], [4, 5, 4], [4, 6, 3], [4, 7, 4], [5, 6, 3], [6, 7, 2]], 1)",
+                        "(8, [[1, 2, 3], [1, 3, 3], [3, 4, 2], [3, 5, 1], [2, 6, 1], [4, 7, 2], [5, 8, 4], [1, 5, 4], [1, 6, 2], [1, 8, 3], [2, 8, 2], [3, 6, 3], [3, 8, 1], [4, 5, 2], [4, 6, 3], [5, 6, 4], [5, 7, 1], [6, 7, 1], [6, 8, 1], [7, 8, 3]], 8)",
+                        "(9, [[1, 2, 3], [1, 3, 1], [1, 4, 3], [2, 5, 3], [2, 6, 4], [6, 7, 2], [3, 8, 4], [2, 9, 4], [1, 6, 3], [1, 8, 3], [1, 9, 2], [2, 3, 1], [2, 7, 1], [2, 8, 2], [3, 4, 3], [4, 8, 3], [4, 9, 3], [5, 7, 3], [5, 9, 2], [7, 8, 3]], 1)"
+                    ]
+                },
+                "body": "        result = run_count_restricted_paths(Solution, n, edges)\n        assert_count_restricted_paths(result, expected)"
+            },
+            {
+                "name": "test_count_restricted_paths_near_limits",
+                "signature": "(self, n: int, edges: list[list[int]], expected: int)",
+                "parametrize": "n, edges, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(20000, [[i, i + 1, 100000] for i in range(1, 20000)], 1, id='long-chain')",
+                        "pytest.param(20000, [[i, i + 1, 1] for i in range(1, 20000)] + [[i, i + 2, 2] for i in range(1, 19999)], 988094463, id='many-paths-modulo')",
+                        "pytest.param(20000, [[i, 20000, 7] for i in range(1, 20000)], 1, id='star-at-last-node')"
+                    ]
+                },
+                "body": "        result = run_count_restricted_paths(Solution, n, edges)\n        assert_count_restricted_paths(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_restricted_paths, assert_count_restricted_paths\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 5\nedges = [[1, 2, 3], [1, 3, 3], [2, 3, 1], [1, 4, 2], [5, 2, 2], [3, 5, 1], [5, 4, 10]]\nexpected = 3",
+    "playground_run": "result = run_count_restricted_paths(Solution, n, edges)\nresult",
+    "playground_assert": "assert_count_restricted_paths(result, expected)"
+}

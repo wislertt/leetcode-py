@@ -266,6 +266,14 @@ UNSCRAPABLE_HANDLED = [
     (1708, "largest-subarray-length-k"),
     (1714, "sum-of-special-evenly-spaced-elements-in-array"),
     (1724, "checking-existence-of-edge-length-limited-paths-ii"),
+    (1740, "find-distance-in-a-binary-tree"),
+    (1746, "maximum-subarray-sum-after-one-operation"),
+    (1756, "design-most-recently-used-queue"),
+    (1772, "sort-features-by-popularity"),
+    (1778, "shortest-path-in-a-hidden-grid"),
+    (1788, "maximize-the-beauty-of-the-garden"),
+    (1794, "count-pairs-of-equal-substrings-with-minimum-difference"),
+    (1804, "implement-trie-ii-prefix-tree"),
 ]
 
 # Todo queue in discovery order. Move a tuple into UNSCRAPABLE_HANDLED once the
@@ -426,6 +434,14 @@ NON_PYTHON_PROBLEMS = [
     (1715, "count-apples-and-oranges"),
     (1729, "find-followers-count"),
     (1731, "the-number-of-employees-which-report-to-each-employee"),
+    (1741, "find-total-time-spent-by-each-employee"),
+    (1747, "leetflex-banned-accounts"),
+    (1757, "recyclable-and-low-fat-products"),
+    (1767, "find-the-subtasks-that-did-not-execute"),
+    (1777, "products-price-for-each-store"),
+    (1783, "grand-slam-titles"),
+    (1789, "primary-department-for-each-employee"),
+    (1795, "rearrange-products-table"),
 ]
 
 

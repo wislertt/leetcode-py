@@ -1,0 +1,108 @@
+{
+    "problem_name": "check_if_binary_string_has_at_most_one_segment_of_ones",
+    "solution_class_name": "Solution",
+    "problem_number": "1784",
+    "problem_title": "Check if Binary String Has at Most One Segment of Ones",
+    "difficulty": "Easy",
+    "topics": "String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a binary string `s` **without leading zeros**, return `true` *if* `s` *contains **at most one contiguous segment of ones***. Otherwise, return `false`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"1001\"\nOutput: false\nExplanation: The string has two segments of size 1.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"110\"\nOutput: true\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 100`\n- `s[i]` is either `'0'` or `'1'`.\n- `s[0]` is `'1'`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "check_ones_segment",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.check_ones_segment(s)",
+    "helpers_assert_name": "check_ones_segment",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_check_ones_segment, run_check_ones_segment\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CheckIfBinaryStringHasAtMostOneSegmentOfOnes",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "check_ones_segment",
+                "signature": "(self, s: str) -> bool",
+                "body": "        # TODO: Implement check_ones_segment\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_check_ones_segment",
+                "signature": "(self, s: str, expected: bool)",
+                "parametrize": "s, expected",
+                "body": "        result = run_check_ones_segment(Solution, s)\n        assert_check_ones_segment(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "('1001', False)",
+                        "('110', True)",
+                        "('1', True)",
+                        "('10', True)",
+                        "('11', True)",
+                        "('101', False)",
+                        "('100', True)",
+                        "('111111', True)",
+                        "('100000', True)",
+                        "('1101', False)",
+                        "('101010', False)",
+                        "('1000001', False)",
+                        "('1110111', False)",
+                        "('1111100000', True)",
+                        "('1100110011', False)",
+                        "('10000000001', False)"
+                    ]
+                }
+            },
+            {
+                "name": "test_check_ones_segment_near_limits",
+                "test_decorator": "",
+                "signature": "(self, s: str, expected: bool)",
+                "parametrize": "s, expected",
+                "body": "        result = run_check_ones_segment(Solution, s)\n        assert_check_ones_segment(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('1' * 100, True, id='all-ones')",
+                        "pytest.param('1' + '0' * 99, True, id='single-leading-one')",
+                        "pytest.param('1' * 50 + '0' * 50, True, id='half-and-half')",
+                        "pytest.param('1' + '0' * 98 + '1', False, id='ones-at-both-ends')",
+                        "pytest.param('10' * 50, False, id='alternating')",
+                        "pytest.param('1' * 98 + '01', False, id='late-second-segment')"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_check_ones_segment, assert_check_ones_segment\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = '1001'\nexpected = False",
+    "playground_run": "result = run_check_ones_segment(Solution, s)\nresult",
+    "playground_assert": "assert_check_ones_segment(result, expected)"
+}

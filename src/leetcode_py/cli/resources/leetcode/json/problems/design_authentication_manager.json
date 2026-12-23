@@ -1,0 +1,110 @@
+{
+    "problem_name": "design_authentication_manager",
+    "solution_class_name": "AuthenticationManager",
+    "problem_number": "1797",
+    "problem_title": "Design Authentication Manager",
+    "difficulty": "Medium",
+    "topics": "Hash Table, Linked List, Design, Doubly-Linked List",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is an authentication system that works with authentication tokens. For each session, the user will receive a new authentication token that will expire `timeToLive` seconds after the `currentTime`. If the token is renewed, the expiry time will be **extended** to expire `timeToLive` seconds after the (potentially different) `currentTime`.\n\nImplement the `AuthenticationManager` class:\n\n- `AuthenticationManager(int timeToLive)` constructs the `AuthenticationManager` and sets the `timeToLive`.\n- `generate(string tokenId, int currentTime)` generates a new token with the given `tokenId` at the given `currentTime` in seconds.\n- `renew(string tokenId, int currentTime)` renews the **unexpired** token with the given `tokenId` at the given `currentTime` in seconds. If there are no unexpired tokens with the given `tokenId`, the request is ignored, and nothing happens.\n- `countUnexpiredTokens(int currentTime)` returns the number of **unexpired** tokens at the given currentTime.\n\nNote that if a token expires at time `t`, and another action happens on time `t` (`renew` or `countUnexpiredTokens`), the expiration takes place **before** the other actions.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/02/25/copy-of-pc68_q2.png)\n\n```\nInput\n[\"AuthenticationManager\", \"renew\", \"generate\", \"countUnexpiredTokens\", \"generate\", \"renew\", \"renew\", \"countUnexpiredTokens\"]\n[[5], [\"aaa\", 1], [\"aaa\", 2], [6], [\"bbb\", 7], [\"aaa\", 8], [\"bbb\", 10], [15]]\nOutput\n[null, null, null, 1, null, null, null, 0]\n\nExplanation\nAuthenticationManager authenticationManager = new AuthenticationManager(5); // Constructs the AuthenticationManager with timeToLive = 5 seconds.\nauthenticationManager.renew(\"aaa\", 1); // No token exists with tokenId \"aaa\" at time 1, so nothing happens.\nauthenticationManager.generate(\"aaa\", 2); // Generates a new token with tokenId \"aaa\" at time 2.\nauthenticationManager.countUnexpiredTokens(6); // The token with tokenId \"aaa\" is the only unexpired one at time 6, so return 1.\nauthenticationManager.generate(\"bbb\", 7); // Generates a new token with tokenId \"bbb\" at time 7.\nauthenticationManager.renew(\"aaa\", 8); // The token with tokenId \"aaa\" expired at time 7, and 8 >= 7, so at time 8 the renew request is ignored, and nothing happens.\nauthenticationManager.renew(\"bbb\", 10); // The token with tokenId \"bbb\" is unexpired at time 10, so the renew request is fulfilled and now the token will expire at time 15.\nauthenticationManager.countUnexpiredTokens(15); // The token with tokenId \"bbb\" expires at time 15, and the token with tokenId \"aaa\" expired at time 7, so currently no token is unexpired, so return 0.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= timeToLive <= 10^8`\n- `1 <= currentTime <= 10^8`\n- `1 <= tokenId.length <= 5`\n- `tokenId` consists only of lowercase letters.\n- All calls to `generate` will contain unique values of `tokenId`.\n- The values of `currentTime` across all the function calls will be **strictly increasing**.\n- At most `2000` calls will be made to all functions combined.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "authentication_manager",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[str | int]])",
+    "helpers_run_body": "    manager = None\n    results: list[int | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'AuthenticationManager':\n            manager = solution_class(int(args[0]))\n            results.append(None)\n        elif op == 'generate' and manager is not None:\n            manager.generate(str(args[0]), int(args[1]))\n            results.append(None)\n        elif op == 'renew' and manager is not None:\n            manager.renew(str(args[0]), int(args[1]))\n            results.append(None)\n        elif op == 'countUnexpiredTokens' and manager is not None:\n            results.append(manager.count_unexpired_tokens(int(args[0])))\n    return results, manager",
+    "helpers_assert_name": "authentication_manager",
+    "helpers_assert_signature": "(result: list[int | None], expected: list[int | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_authentication_manager, run_authentication_manager\nfrom .solution import AuthenticationManager",
+    "test_content": "",
+    "test_class_name": "DesignAuthenticationManager",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, time_to_live: int) -> None",
+                "body": "        # TODO: Implement __init__\n        pass"
+            },
+            {
+                "name": "generate",
+                "signature": "(self, token_id: str, current_time: int) -> None",
+                "body": "        # TODO: Implement generate\n        pass"
+            },
+            {
+                "name": "renew",
+                "signature": "(self, token_id: str, current_time: int) -> None",
+                "body": "        # TODO: Implement renew\n        pass"
+            },
+            {
+                "name": "count_unexpired_tokens",
+                "signature": "(self, current_time: int) -> int",
+                "body": "        # TODO: Implement count_unexpired_tokens\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_authentication_manager",
+                "signature": "(self, operations: list[str], inputs: list[list[str | int]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['AuthenticationManager', 'renew', 'generate', 'countUnexpiredTokens', 'generate', 'renew', 'renew', 'countUnexpiredTokens'], [[5], ['aaa', 1], ['aaa', 2], [6], ['bbb', 7], ['aaa', 8], ['bbb', 10], [15]], [None, None, None, 1, None, None, None, 0])",
+                        "(['AuthenticationManager', 'countUnexpiredTokens'], [[1], [1]], [None, 0])",
+                        "(['AuthenticationManager', 'generate', 'countUnexpiredTokens'], [[1], ['a', 1], [2]], [None, None, 0])",
+                        "(['AuthenticationManager', 'generate', 'countUnexpiredTokens', 'countUnexpiredTokens'], [[2], ['a', 1], [2], [3]], [None, None, 1, 0])",
+                        "(['AuthenticationManager', 'generate', 'renew', 'countUnexpiredTokens'], [[5], ['a', 1], ['a', 6], [7]], [None, None, None, 0])",
+                        "(['AuthenticationManager', 'generate', 'renew', 'countUnexpiredTokens', 'countUnexpiredTokens'], [[5], ['a', 1], ['a', 5], [9], [10]], [None, None, None, 1, 0])",
+                        "(['AuthenticationManager', 'generate', 'generate', 'renew', 'countUnexpiredTokens', 'countUnexpiredTokens'], [[10], ['a', 1], ['b', 2], ['a', 3], [12], [13]], [None, None, None, None, 1, 0])",
+                        "(['AuthenticationManager', 'renew', 'countUnexpiredTokens'], [[3], ['zzzzz', 1], [2]], [None, None, 0])",
+                        "(['AuthenticationManager', 'generate', 'renew', 'renew', 'renew', 'countUnexpiredTokens', 'countUnexpiredTokens'], [[4], ['a', 1], ['a', 4], ['a', 7], ['a', 10], [13], [14]], [None, None, None, None, None, 1, 0])",
+                        "(['AuthenticationManager', 'generate', 'countUnexpiredTokens'], [[100000000], ['abcde', 1], [100000000]], [None, None, 1])",
+                        "(['AuthenticationManager', 'generate', 'countUnexpiredTokens'], [[1], ['a', 99999999], [100000000]], [None, None, 0])",
+                        "(['AuthenticationManager', 'generate', 'generate', 'generate', 'countUnexpiredTokens', 'countUnexpiredTokens', 'countUnexpiredTokens'], [[3], ['a', 1], ['b', 2], ['c', 3], [4], [5], [6]], [None, None, None, None, 2, 1, 0])",
+                        "(['AuthenticationManager', 'generate', 'generate', 'generate', 'renew', 'generate', 'generate', 'renew', 'generate', 'renew', 'generate', 'renew', 'generate', 'countUnexpiredTokens', 'generate', 'countUnexpiredTokens'], [[3], ['ta', 2], ['tb', 4], ['tc', 5], ['tc', 8], ['td', 11], ['te', 12], ['td', 14], ['tf', 15], ['td', 17], ['tg', 19], ['tc', 20], ['th', 22], [24], ['ti', 26], [27]], [None, None, None, None, None, None, None, None, None, None, None, None, None, 1, None, 1])",
+                        "(['AuthenticationManager', 'generate', 'generate', 'generate', 'countUnexpiredTokens', 'countUnexpiredTokens', 'generate', 'generate', 'countUnexpiredTokens', 'renew', 'renew', 'generate', 'renew', 'generate', 'countUnexpiredTokens', 'countUnexpiredTokens'], [[5], ['ta', 2], ['tb', 3], ['tc', 6], [8], [9], ['td', 12], ['te', 14], [15], ['tb', 17], ['tb', 19], ['tf', 20], ['td', 21], ['tg', 22], [23], [24]], [None, None, None, None, 1, 1, None, None, 2, None, None, None, None, None, 2, 2])",
+                        "(['AuthenticationManager', 'generate', 'renew', 'generate', 'countUnexpiredTokens', 'generate', 'countUnexpiredTokens', 'renew', 'generate', 'renew', 'renew', 'countUnexpiredTokens', 'generate', 'renew', 'renew', 'countUnexpiredTokens'], [[5], ['ta', 1], ['ta', 3], ['tb', 6], [7], ['tc', 10], [13], ['tb', 14], ['td', 16], ['ta', 19], ['tc', 22], [25], ['te', 28], ['tc', 31], ['tc', 32], [33]], [None, None, None, None, 2, None, 1, None, None, None, None, 0, None, None, None, 0])"
+                    ]
+                },
+                "body": "        result, _ = run_authentication_manager(AuthenticationManager, operations, inputs)\n        assert_authentication_manager(result, expected)"
+            },
+            {
+                "name": "test_authentication_manager_near_limits",
+                "test_decorator": "",
+                "signature": "(self, operations: list[str], inputs: list[list[str | int]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['AuthenticationManager'] + ['generate'] * 1998 + ['countUnexpiredTokens'], [[100000000]] + [[chr(97 + t // 676) + chr(97 + t // 26 % 26) + chr(97 + t % 26), t] for t in range(1, 1999)] + [[5000]], [None] * 1999 + [1998])",
+                        "(['AuthenticationManager'] + ['generate'] * 1998 + ['countUnexpiredTokens'], [[1000]] + [[chr(97 + t // 676) + chr(97 + t // 26 % 26) + chr(97 + t % 26), t] for t in range(1, 1999)] + [[5000]], [None] * 1999 + [0])",
+                        "(['AuthenticationManager', 'generate'] + ['renew'] * 1997 + ['countUnexpiredTokens'], [[2], ['a', 1]] + [['a', t] for t in range(2, 1999)] + [[1999]], [None] * 1999 + [1])"
+                    ]
+                },
+                "body": "        result, _ = run_authentication_manager(AuthenticationManager, operations, inputs)\n        assert_authentication_manager(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_authentication_manager, assert_authentication_manager\nfrom solution import AuthenticationManager",
+    "playground_setup": "# Example test case\noperations = ['AuthenticationManager', 'renew', 'generate', 'countUnexpiredTokens', 'generate', 'renew', 'renew', 'countUnexpiredTokens']\ninputs = [[5], ['aaa', 1], ['aaa', 2], [6], ['bbb', 7], ['aaa', 8], ['bbb', 10], [15]]\nexpected = [None, None, None, 1, None, None, None, 0]",
+    "playground_run": "result, manager = run_authentication_manager(AuthenticationManager, operations, inputs)\nprint(result)\nmanager",
+    "playground_assert": "assert_authentication_manager(result, expected)"
+}

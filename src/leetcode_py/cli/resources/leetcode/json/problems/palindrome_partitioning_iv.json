@@ -1,0 +1,112 @@
+{
+    "problem_name": "palindrome_partitioning_iv",
+    "solution_class_name": "Solution",
+    "problem_number": "1745",
+    "problem_title": "Palindrome Partitioning IV",
+    "difficulty": "Hard",
+    "topics": "String, Dynamic Programming",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a string `s`, return `true` *if it is possible to split the string* `s` *into three **non-empty** palindromic substrings. Otherwise, return* `false`.\n\nA string is said to be palindrome if it the same string when reversed.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"abcbdd\"\nOutput: true\nExplanation: \"abcbdd\" = \"a\" + \"bcb\" + \"dd\", and all three substrings are palindromes.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"bcbddxy\"\nOutput: false\nExplanation: s cannot be split into 3 palindromes.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `3 <= s.length <= 2000`\n- `s` consists only of lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "check_partitioning",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.check_partitioning(s)",
+    "helpers_assert_name": "check_partitioning",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_check_partitioning, run_check_partitioning\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "PalindromePartitioningIV",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "check_partitioning",
+                "signature": "(self, s: str) -> bool",
+                "body": "        # TODO: Implement check_partitioning\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_check_partitioning",
+                "signature": "(self, s: str, expected: bool)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('abcbdd', True)",
+                        "('bcbddxy', False)",
+                        "('aaa', True)",
+                        "('abc', True)",
+                        "('aab', True)",
+                        "('aba', True)",
+                        "('abaa', True)",
+                        "('abcd', False)",
+                        "('aaaa', True)",
+                        "('abbacdcxyzzy', False)",
+                        "('racecarabbalevel', True)",
+                        "('abacabaz', False)",
+                        "('zabacaba', False)",
+                        "('abcabc', False)",
+                        "('abababab', False)",
+                        "('qwertyuiop', False)",
+                        "('noonxmadam', True)",
+                        "('bbbabbb', True)",
+                        "('bbaabaaaba', True)",
+                        "('bbaababaaaaaa', True)"
+                    ]
+                },
+                "body": "        result = run_check_partitioning(Solution, s)\n        assert_check_partitioning(result, expected)"
+            },
+            {
+                "name": "test_check_partitioning_near_limits",
+                "test_decorator": "",
+                "signature": "(self, s: str, expected: bool)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 2000, True, id=\"all-a\")",
+                        "pytest.param('ab' * 1000, False, id=\"alternating\")",
+                        "pytest.param('a' * 999 + 'bc' + 'a' * 999, False, id=\"two-letters-in-middle\")",
+                        "pytest.param('a' * 1998 + 'bc', True, id=\"two-letters-at-end\")",
+                        "pytest.param('abc' * 666 + 'ab', False, id=\"period-three\")",
+                        "pytest.param('z' * 700 + 'xy' + 'y' * 600 + 'x' + 'w' * 697, True, id=\"three-blocks\")"
+                    ]
+                },
+                "body": "        result = run_check_partitioning(Solution, s)\n        assert_check_partitioning(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_check_partitioning, assert_check_partitioning\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'abcbdd'\nexpected = True",
+    "playground_run": "result = run_check_partitioning(Solution, s)\nresult",
+    "playground_assert": "assert_check_partitioning(result, expected)"
+}

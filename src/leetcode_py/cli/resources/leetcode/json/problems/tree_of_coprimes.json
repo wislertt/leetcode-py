@@ -1,0 +1,107 @@
+{
+    "problem_name": "tree_of_coprimes",
+    "solution_class_name": "Solution",
+    "problem_number": "1766",
+    "problem_title": "Tree of Coprimes",
+    "difficulty": "Hard",
+    "topics": "Array, Math, Tree, Depth-First Search, Number Theory",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is a tree (i.e., a connected, undirected graph that has no cycles) consisting of `n` nodes numbered from `0` to `n - 1` and exactly `n - 1` edges. Each node has a value associated with it, and the **root** of the tree is node `0`.\n\nTo represent this tree, you are given an integer array `nums` and a 2D array `edges`. Each `nums[i]` represents the i<sup>th</sup> node's value, and each <code>edges[j] = [u<sub>j</sub>, v<sub>j</sub>]</code> represents an edge between nodes u<sub>j</sub> and v<sub>j</sub> in the tree.\n\nTwo values `x` and `y` are **coprime** if `gcd(x, y) == 1` where `gcd(x, y)` is the **greatest common divisor** of `x` and `y`.\n\nAn ancestor of a node `i` is any other node on the shortest path from node `i` to the **root**. A node is **not** considered an ancestor of itself.\n\nReturn *an array* `ans` *of size* `n`, *where* `ans[i]` *is the closest ancestor to node* `i` *such that* `nums[i]` *and* `nums[ans[i]]` are **coprime**, or `-1` *if there is no such ancestor*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/01/06/untitled-diagram.png)\n\n```\nInput: nums = [2,3,3,2], edges = [[0,1],[1,2],[1,3]]\nOutput: [-1,0,0,1]\nExplanation: In the above figure, each node's value is in parentheses.\n- Node 0 has no coprime ancestors.\n- Node 1 has only one ancestor, node 0. Their values are coprime (gcd(2,3) == 1).\n- Node 2 has two ancestors, nodes 1 and 0. Node 1's value is not coprime (gcd(3,3) == 3), but node 0's\n  value is (gcd(2,3) == 1), so node 0 is the closest valid ancestor.\n- Node 3 has two ancestors, nodes 1 and 0. It is coprime with node 1 (gcd(3,2) == 1), so node 1 is its\n  closest valid ancestor.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/01/06/untitled-diagram1.png)\n\n```\nInput: nums = [5,6,10,2,3,6,15], edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]]\nOutput: [-1,0,-1,0,0,0,-1]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `nums.length == n`\n- `1 <= nums[i] <= 50`\n- <code>1 <= n <= 10<sup>5</sup></code>\n- `edges.length == n - 1`\n- `edges[j].length == 2`\n- <code>0 <= u<sub>j</sub>, v<sub>j</sub> < n</code>\n- <code>u<sub>j</sub> != v<sub>j</sub></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "get_coprimes",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], edges: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.get_coprimes(nums, edges)",
+    "helpers_assert_name": "get_coprimes",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import math\n\nimport pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_get_coprimes, run_get_coprimes\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "TreeOfCoprimes",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "get_coprimes",
+                "signature": "(self, nums: list[int], edges: list[list[int]]) -> list[int]",
+                "body": "        # TODO: Implement get_coprimes\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_get_coprimes",
+                "signature": "(self, nums: list[int], edges: list[list[int]], expected: list[int])",
+                "parametrize": "nums, edges, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 3, 3, 2], [[0, 1], [1, 2], [1, 3]], [-1, 0, 0, 1])",
+                        "([5, 6, 10, 2, 3, 6, 15], [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]], [-1, 0, -1, 0, 0, 0, -1])",
+                        "([7], [], [-1])",
+                        "([1, 1], [[0, 1]], [-1, 0])",
+                        "([2, 4], [[1, 0]], [-1, -1])",
+                        "([1, 1, 1, 1, 1], [[0, 1], [1, 2], [2, 3], [3, 4]], [-1, 0, 1, 2, 3])",
+                        "([6, 10, 15, 30, 6], [[0, 1], [1, 2], [2, 3], [3, 4]], [-1, -1, -1, -1, -1])",
+                        "([50, 49, 48, 47, 46], [[4, 3], [3, 2], [2, 1], [1, 0]], [-1, 0, 1, 2, 3])",
+                        "([3, 2, 4, 8, 16, 9], [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]], [-1, 0, 0, 0, 0, 4])",
+                        "([2, 3, 5, 7, 11, 13], [[5, 0], [0, 4], [4, 1], [1, 3], [3, 2]], [-1, 4, 3, 1, 0, 0])",
+                        "([4, 9, 25, 6, 35, 1], [[0, 3], [3, 1], [0, 4], [4, 2], [2, 5]], [-1, 0, 0, -1, 0, 2])",
+                        "([2, 3, 2, 4], [[0, 1], [0, 2], [2, 3]], [-1, 0, -1, -1])",
+                        "([6, 10, 49, 25, 10, 2, 3, 50], [[2, 0], [1, 0], [4, 5], [3, 1], [4, 6], [2, 4], [2, 7]], [-1, -1, 0, 0, 2, 2, 4, 2])",
+                        "([3, 25, 6, 3, 1, 49, 15, 15, 15, 50], [[2, 3], [5, 2], [1, 0], [8, 9], [8, 1], [2, 4], [5, 6], [7, 5], [2, 1]], [-1, 0, 1, 1, 2, 2, 5, 5, -1, 0])",
+                        "([3, 2, 49, 2, 2, 3, 1, 3, 3, 1, 15, 3], [[9, 7], [1, 0], [6, 3], [10, 4], [3, 0], [2, 0], [2, 11], [7, 6], [4, 0], [6, 8], [5, 0]], [-1, 0, 0, 0, 0, -1, 3, 6, 6, 7, 4, 2])"
+                    ]
+                },
+                "body": "        result = run_get_coprimes(Solution, nums, edges)\n        assert_get_coprimes(result, expected)"
+            },
+            {
+                "name": "test_get_coprimes_near_limits",
+                "signature": "(self, nums: list[int], edges: list[list[int]], expected: list[int])",
+                "parametrize": "nums, edges, expected",
+                "test_cases": {
+                    "list": [
+                        "([1] * 100000, [[i, i + 1] for i in range(99999)], [-1, *range(99999)])",
+                        "([2] * 100000, [[i, i + 1] for i in range(99999)], [-1] * 100000)",
+                        "([1] + [50] * 99999, [[i, i + 1] for i in range(99999)], [-1] + [0] * 99999)",
+                        "([2, 3] * 50000, [[i, i + 1] for i in range(99999)], [-1, *range(99999)])",
+                        "([7] * 100000, [[0, i] for i in range(1, 100000)], [-1] * 100000)",
+                        "([i % 50 + 1 for i in range(100000)], [[(i - 1) // 2, i] for i in range(1, 100000)], [next((a for a in [(i + 1 >> k) - 1 for k in range(1, (i + 1).bit_length())] if math.gcd(i % 50 + 1, a % 50 + 1) == 1), -1) for i in range(100000)])"
+                    ]
+                },
+                "body": "        result = run_get_coprimes(Solution, nums, edges)\n        assert_get_coprimes(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_get_coprimes, assert_get_coprimes\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [2, 3, 3, 2]\nedges = [[0, 1], [1, 2], [1, 3]]\nexpected = [-1, 0, 0, 1]",
+    "playground_run": "result = run_get_coprimes(Solution, nums, edges)\nresult",
+    "playground_assert": "assert_get_coprimes(result, expected)"
+}

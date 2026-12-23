@@ -1,0 +1,106 @@
+{
+    "problem_name": "maximum_score_from_performing_multiplication_operations",
+    "solution_class_name": "Solution",
+    "problem_number": "1770",
+    "problem_title": "Maximum Score from Performing Multiplication Operations",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given two **0-indexed** integer arrays `nums` and `multipliers` of size `n` and `m` respectively, where `n >= m`.\n\nYou begin with a score of `0`. You want to perform **exactly** `m` operations. On the i<sup>th</sup> operation (**0-indexed**) you will:\n\n- Choose one integer `x` from **either the start or the end** of the array `nums`.\n- Add `multipliers[i] * x` to your score.\n    - Note that `multipliers[0]` corresponds to the first operation, `multipliers[1]` to the second operation, and so on.\n- Remove `x` from `nums`.\n\nReturn *the **maximum** score after performing* `m` *operations.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [1,2,3], multipliers = [3,2,1]\nOutput: 14\nExplanation: An optimal solution is as follows:\n- Choose from the end, [1,2,3], adding 3 * 3 = 9 to the score.\n- Choose from the end, [1,2], adding 2 * 2 = 4 to the score.\n- Choose from the end, [1], adding 1 * 1 = 1 to the score.\nThe total score is 9 + 4 + 1 = 14.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [-5,-3,-3,-2,7,1], multipliers = [-10,-5,3,4,6]\nOutput: 102\nExplanation: An optimal solution is as follows:\n- Choose from the start, [-5,-3,-3,-2,7,1], adding -5 * -10 = 50 to the score.\n- Choose from the start, [-3,-3,-2,7,1], adding -3 * -5 = 15 to the score.\n- Choose from the start, [-3,-2,7,1], adding -3 * 3 = -9 to the score.\n- Choose from the end, [-2,7,1], adding 1 * 4 = 4 to the score.\n- Choose from the end, [-2,7], adding 7 * 6 = 42 to the score.\nThe total score is 50 + 15 - 9 + 4 + 42 = 102.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == nums.length`\n- `m == multipliers.length`\n- `1 <= m <= 300`\n- `m <= n <= 10^5`\n- `-1000 <= nums[i], multipliers[i] <= 1000`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "maximum_score",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], multipliers: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.maximum_score(nums, multipliers)",
+    "helpers_assert_name": "maximum_score",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_maximum_score, run_maximum_score\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumScoreFromPerformingMultiplicationOperations",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "maximum_score",
+                "signature": "(self, nums: list[int], multipliers: list[int]) -> int",
+                "body": "        # TODO: Implement maximum_score\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_maximum_score",
+                "signature": "(self, nums: list[int], multipliers: list[int], expected: int)",
+                "parametrize": "nums, multipliers, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3], [3, 2, 1], 14)",
+                        "([-5, -3, -3, -2, 7, 1], [-10, -5, 3, 4, 6], 102)",
+                        "([5], [3], 15)",
+                        "([-1000], [1000], -1000000)",
+                        "([1, 2], [1], 2)",
+                        "([1, 2], [-1], -1)",
+                        "([0, 0, 0], [0, 0], 0)",
+                        "([2, 2, 2, 2], [1, 1, 1], 6)",
+                        "([1, 2, 3, 4, 5], [1, 2, 3, 4, 5], 55)",
+                        "([1, 100, 1], [1, 10], 1001)",
+                        "([-1, -2, -3, -4], [4, 3, 2, 1], -20)",
+                        "([1000, -1000, 1000], [-1000, -1000, -1000], -1000000)",
+                        "([7, 17, 19, -10, 7, 15], [-7, 1, -20], 102)",
+                        "([2, 9, -8, 10, -12, 12, -10], [-4, 20, -9, 16, 2, 4], 588)",
+                        "([-9, 6, -7, 3, 3, 6, -17, 6], [13, 18], -9)",
+                        "([-10, -18, 5, -6, -16], [-16, -2, 4, -20, -7], 718)",
+                        "([-18, 20, 4, -18, -12], [9, -17, -17, 0], 504)"
+                    ]
+                },
+                "body": "        result = run_maximum_score(Solution, nums, multipliers)\n        assert_maximum_score(result, expected)"
+            },
+            {
+                "name": "test_maximum_score_near_limits",
+                "signature": "(self, nums: list[int], multipliers: list[int], expected: int)",
+                "parametrize": "nums, multipliers, expected",
+                "test_cases": {
+                    "list": [
+                        "([1000] * 100000, [1000] * 300, 300000000)",
+                        "([-1000] * 100000, [-1000] * 300, 300000000)",
+                        "([-1000] * 100000, [1000] * 300, -300000000)"
+                    ]
+                },
+                "body": "        result = run_maximum_score(Solution, nums, multipliers)\n        assert_maximum_score(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_maximum_score, assert_maximum_score\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [1, 2, 3]\nmultipliers = [3, 2, 1]\nexpected = 14",
+    "playground_run": "result = run_maximum_score(Solution, nums, multipliers)\nresult",
+    "playground_assert": "assert_maximum_score(result, expected)"
+}

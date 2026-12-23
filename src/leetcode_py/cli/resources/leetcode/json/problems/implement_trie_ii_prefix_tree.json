@@ -1,0 +1,113 @@
+{
+    "problem_name": "implement_trie_ii_prefix_tree",
+    "solution_class_name": "Trie(DictTree[str])",
+    "problem_number": "1804",
+    "problem_title": "Implement Trie II (Prefix Tree)",
+    "difficulty": "Medium",
+    "topics": "Hash Table, String, Design, Trie",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A [**trie**](https://en.wikipedia.org/wiki/Trie) (pronounced as \"try\") or **prefix tree** is a tree data structure used to efficiently store and retrieve keys in a dataset of strings. There are various applications of this data structure, such as autocomplete and spellchecker.\n\nImplement the Trie class:\n\n- `Trie()` Initializes the trie object.\n- `void insert(String word)` Inserts the string `word` into the trie.\n- `int countWordsEqualTo(String word)` Returns the number of instances of the string `word` in the trie.\n- `int countWordsStartingWith(String prefix)` Returns the number of strings in the trie that have the string `prefix` as a prefix.\n- `void erase(String word)` Erases the string `word` from the trie.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput\n[\"Trie\", \"insert\", \"insert\", \"countWordsEqualTo\", \"countWordsStartingWith\", \"erase\", \"countWordsEqualTo\", \"countWordsStartingWith\", \"erase\", \"countWordsStartingWith\"]\n[[], [\"apple\"], [\"apple\"], [\"apple\"], [\"app\"], [\"apple\"], [\"apple\"], [\"app\"], [\"apple\"], [\"app\"]]\nOutput\n[null, null, null, 2, 2, null, 1, 1, null, 0]\n\nExplanation\nTrie trie = new Trie();\ntrie.insert(\"apple\");               // Inserts \"apple\".\ntrie.insert(\"apple\");               // Inserts another \"apple\".\ntrie.countWordsEqualTo(\"apple\");    // There are two instances of \"apple\" so return 2.\ntrie.countWordsStartingWith(\"app\"); // \"app\" is a prefix of \"apple\" so return 2.\ntrie.erase(\"apple\");                // Erases one \"apple\".\ntrie.countWordsEqualTo(\"apple\");    // Now there is only one instance of \"apple\" so return 1.\ntrie.countWordsStartingWith(\"app\"); // return 1\ntrie.erase(\"apple\");                // Erases \"apple\". Now the trie is empty.\ntrie.countWordsStartingWith(\"app\"); // return 0\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= word.length, prefix.length <= 2000`\n- `word` and `prefix` consist only of lowercase English letters.\n- At most `3 * 10^4` calls **in total** will be made to `insert`, `countWordsEqualTo`, `countWordsStartingWith`, and `erase`.\n- It is guaranteed that for any function call to `erase`, the string `word` will exist in the trie.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "trie_operations",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[str]])",
+    "helpers_run_body": "    trie = None\n    results: list[int | None] = []\n    for i, op in enumerate(operations):\n        if op == 'Trie':\n            trie = solution_class()\n            results.append(None)\n        elif op == 'insert' and trie is not None:\n            trie.insert(inputs[i][0])\n            results.append(None)\n        elif op == 'count_words_equal_to' and trie is not None:\n            results.append(trie.count_words_equal_to(inputs[i][0]))\n        elif op == 'count_words_starting_with' and trie is not None:\n            results.append(trie.count_words_starting_with(inputs[i][0]))\n        elif op == 'erase' and trie is not None:\n            trie.erase(inputs[i][0])\n            results.append(None)\n    return results, trie",
+    "helpers_assert_name": "trie_operations",
+    "helpers_assert_signature": "(result: list[int | None], expected: list[int | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "from leetcode_py.data_structures import DictTree, RecursiveDict",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_trie_operations, run_trie_operations\nfrom .solution import Trie",
+    "test_content": "",
+    "test_class_name": "ImplementTrieIIPrefixTree",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self) -> None",
+                "body": "        super().__init__()\n        self.root: RecursiveDict[str] = {}"
+            },
+            {
+                "name": "insert",
+                "signature": "(self, word: str) -> None",
+                "body": "        # TODO: Implement insert\n        pass"
+            },
+            {
+                "name": "count_words_equal_to",
+                "signature": "(self, word: str) -> int",
+                "body": "        # TODO: Implement count_words_equal_to\n        return 0"
+            },
+            {
+                "name": "count_words_starting_with",
+                "signature": "(self, prefix: str) -> int",
+                "body": "        # TODO: Implement count_words_starting_with\n        return 0"
+            },
+            {
+                "name": "erase",
+                "signature": "(self, word: str) -> None",
+                "body": "        # TODO: Implement erase\n        pass"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_trie_operations",
+                "signature": "(self, operations: list[str], inputs: list[list[str]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['Trie', 'insert', 'insert', 'count_words_equal_to', 'count_words_starting_with', 'erase', 'count_words_equal_to', 'count_words_starting_with', 'erase', 'count_words_starting_with'], [[], ['apple'], ['apple'], ['apple'], ['app'], ['apple'], ['apple'], ['app'], ['apple'], ['app']], [None, None, None, 2, 2, None, 1, 1, None, 0])",
+                        "(['Trie', 'count_words_equal_to', 'count_words_starting_with'], [[], ['a'], ['a']], [None, 0, 0])",
+                        "(['Trie', 'insert', 'count_words_equal_to', 'count_words_starting_with', 'erase', 'count_words_equal_to', 'count_words_starting_with'], [[], ['a'], ['a'], ['a'], ['a'], ['a'], ['a']], [None, None, 1, 1, None, 0, 0])",
+                        "(['Trie', 'insert', 'insert', 'count_words_equal_to', 'count_words_equal_to', 'count_words_starting_with', 'count_words_starting_with', 'count_words_starting_with'], [[], ['app'], ['apple'], ['app'], ['apple'], ['app'], ['apple'], ['appl']], [None, None, None, 1, 1, 2, 1, 1])",
+                        "(['Trie', 'insert', 'count_words_equal_to', 'count_words_starting_with', 'count_words_equal_to', 'count_words_starting_with'], [[], ['apple'], ['app'], ['app'], ['apples'], ['apples']], [None, None, 0, 1, 0, 0])",
+                        "(['Trie', 'insert', 'insert', 'insert', 'insert', 'count_words_starting_with', 'count_words_starting_with', 'count_words_equal_to', 'erase', 'count_words_equal_to', 'count_words_starting_with', 'count_words_starting_with'], [[], ['car'], ['card'], ['care'], ['cat'], ['ca'], ['car'], ['car'], ['car'], ['car'], ['car'], ['ca']], [None, None, None, None, None, 4, 3, 1, None, 0, 2, 3])",
+                        "(['Trie', 'insert', 'erase', 'insert', 'count_words_equal_to', 'count_words_starting_with'], [[], ['abc'], ['abc'], ['abc'], ['abc'], ['ab']], [None, None, None, None, 1, 1])",
+                        "(['Trie', 'insert', 'insert', 'insert', 'count_words_starting_with', 'erase', 'count_words_starting_with', 'count_words_equal_to', 'count_words_equal_to', 'erase', 'count_words_starting_with'], [[], ['aa'], ['aaa'], ['aaaa'], ['a'], ['aaa'], ['aa'], ['aaa'], ['aaaa'], ['aaaa'], ['aaa']], [None, None, None, None, 3, None, 2, 0, 1, None, 0])",
+                        "(['Trie', 'insert', 'insert', 'insert', 'count_words_equal_to', 'count_words_starting_with', 'count_words_starting_with', 'count_words_starting_with', 'count_words_equal_to'], [[], ['dog'], ['cat'], ['bird'], ['dog'], ['c'], ['d'], ['z'], ['z']], [None, None, None, None, 1, 1, 1, 0, 0])",
+                        "(['Trie', 'insert', 'insert', 'insert', 'count_words_equal_to', 'erase', 'erase', 'count_words_equal_to', 'count_words_starting_with', 'erase', 'count_words_equal_to', 'count_words_starting_with'], [[], ['same'], ['same'], ['same'], ['same'], ['same'], ['same'], ['same'], ['s'], ['same'], ['same'], ['s']], [None, None, None, None, 3, None, None, 1, 1, None, 0, 0])",
+                        "(['Trie', 'insert', 'insert', 'erase', 'count_words_equal_to', 'count_words_starting_with', 'count_words_equal_to', 'erase', 'count_words_starting_with'], [[], ['ab'], ['abcd'], ['ab'], ['ab'], ['ab'], ['abcd'], ['abcd'], ['a']], [None, None, None, None, 0, 1, 1, None, 0])",
+                        "(['Trie', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert', 'insert', 'count_words_starting_with', 'insert', 'count_words_starting_with', 'erase', 'count_words_equal_to', 'insert'], [[], ['ba'], ['b'], ['aa'], ['bba'], ['b'], ['ba'], ['ab'], ['a'], ['b'], ['aab'], ['b'], ['b'], ['abb']], [None, None, None, None, None, None, None, None, 2, None, 0, None, 2, None])",
+                        "(['Trie', 'count_words_equal_to', 'insert', 'insert', 'erase', 'insert', 'insert', 'insert', 'insert', 'count_words_equal_to', 'count_words_equal_to', 'count_words_equal_to', 'count_words_starting_with', 'count_words_equal_to', 'insert'], [[], ['b'], ['bbb'], ['aa'], ['bbb'], ['b'], ['aa'], ['b'], ['bba'], ['bbb'], ['abb'], ['a'], ['b'], ['aab'], ['aa']], [None, 0, None, None, None, None, None, None, None, 0, 0, 0, 3, 0, None])",
+                        "(['Trie', 'insert', 'count_words_starting_with', 'insert', 'insert', 'erase', 'count_words_equal_to', 'insert', 'insert', 'insert', 'insert', 'erase', 'count_words_equal_to', 'insert', 'insert'], [[], ['bb'], ['bbb'], ['b'], ['b'], ['b'], ['bab'], ['a'], ['ab'], ['ab'], ['aab'], ['ab'], ['ab'], ['aa'], ['bba']], [None, None, 0, None, None, None, 0, None, None, None, None, None, 1, None, None])"
+                    ]
+                },
+                "body": "        result, _ = run_trie_operations(Trie, operations, inputs)\n        assert_trie_operations(result, expected)"
+            },
+            {
+                "name": "test_trie_operations_near_limits",
+                "test_decorator": "",
+                "signature": "(self, operations: list[str], inputs: list[list[str]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(*(['Trie', 'insert', 'count_words_equal_to', 'count_words_starting_with', 'erase', 'count_words_starting_with'], [[], ['a' * 2000], ['a' * 2000], ['a' * 1999], ['a' * 2000], ['a']], [None, None, 1, 1, None, 0]), id='long-word')",
+                        "pytest.param(*(['Trie'] + ['insert'] * 10000 + ['count_words_equal_to', 'count_words_starting_with'] * 5000 + ['erase'] * 10000, [[]] + [['abc']] * 10000 + [['abc'], ['ab']] * 5000 + [['abc']] * 10000, [None] * 10001 + [10000] * 10000 + [None] * 10000), id='max-calls')"
+                    ]
+                },
+                "body": "        result, _ = run_trie_operations(Trie, operations, inputs)\n        assert_trie_operations(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_trie_operations, assert_trie_operations\nfrom solution import Trie",
+    "playground_setup": "# Example test case\noperations = ['Trie', 'insert', 'insert', 'count_words_equal_to', 'count_words_starting_with', 'erase', 'count_words_equal_to', 'count_words_starting_with', 'erase', 'count_words_starting_with']\ninputs = [[], ['apple'], ['apple'], ['apple'], ['app'], ['apple'], ['apple'], ['app'], ['apple'], ['app']]\nexpected = [None, None, None, 2, 2, None, 1, 1, None, 0]",
+    "playground_run": "result, trie = run_trie_operations(Trie, operations, inputs)\nprint(result)\ntrie",
+    "playground_assert": "assert_trie_operations(result, expected)"
+}

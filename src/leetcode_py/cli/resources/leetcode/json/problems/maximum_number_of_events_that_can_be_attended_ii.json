@@ -1,0 +1,108 @@
+{
+    "problem_name": "maximum_number_of_events_that_can_be_attended_ii",
+    "solution_class_name": "Solution",
+    "problem_number": "1751",
+    "problem_title": "Maximum Number of Events That Can Be Attended II",
+    "difficulty": "Hard",
+    "topics": "Array, Binary Search, Dynamic Programming, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array of `events` where <code>events[i] = [startDay<sub>i</sub>, endDay<sub>i</sub>, value<sub>i</sub>]</code>. The `i`th event starts at <code>startDay<sub>i</sub></code> and ends at <code>endDay<sub>i</sub></code>, and if you attend this event, you will receive a value of <code>value<sub>i</sub></code>. You are also given an integer `k` which represents the maximum number of events you can attend.\n\nYou can only attend one event at a time. If you choose to attend an event, you must attend the **entire** event. Note that the end day is **inclusive**: that is, you cannot attend two events where one of them starts and the other ends on the same day.\n\nReturn *the **maximum sum** of values that you can receive by attending events.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/01/10/screenshot-2021-01-11-at-60048-pm.png)\n\n```\nInput: events = [[1,2,4],[3,4,3],[2,3,1]], k = 2\nOutput: 7\nExplanation: Choose the green events, 0 and 1 (0-indexed) for a total value of 4 + 3 = 7.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/01/10/screenshot-2021-01-11-at-60150-pm.png)\n\n```\nInput: events = [[1,2,4],[3,4,3],[2,3,10]], k = 2\nOutput: 10\nExplanation: Choose event 2 for a total value of 10.\nNotice that you cannot attend any other event as they overlap, and that you do not have to attend k events.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2021/01/10/screenshot-2021-01-11-at-60703-pm.png)\n\n```\nInput: events = [[1,1,1],[2,2,2],[3,3,3],[4,4,4]], k = 3\nOutput: 9\nExplanation: Although the events do not overlap, you can only attend 3 events. Pick the highest valued three.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= k <= events.length`\n- <code>1 <= k * events.length <= 10<sup>6</sup></code>\n- <code>1 <= startDay<sub>i</sub> <= endDay<sub>i</sub> <= 10<sup>9</sup></code>\n- <code>1 <= value<sub>i</sub> <= 10<sup>6</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_value",
+    "helpers_run_signature": "(solution_class: type, events: list[list[int]], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_value(events, k)",
+    "helpers_assert_name": "max_value",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_value, run_max_value\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumNumberOfEventsThatCanBeAttendedII",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_value",
+                "signature": "(self, events: list[list[int]], k: int) -> int",
+                "body": "        # TODO: Implement max_value\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_value",
+                "signature": "(self, events: list[list[int]], k: int, expected: int)",
+                "parametrize": "events, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 2, 4], [3, 4, 3], [2, 3, 1]], 2, 7)",
+                        "([[1, 2, 4], [3, 4, 3], [2, 3, 10]], 2, 10)",
+                        "([[1, 1, 1], [2, 2, 2], [3, 3, 3], [4, 4, 4]], 3, 9)",
+                        "([[1, 1, 1]], 1, 1)",
+                        "([[1, 1000000000, 1000000]], 1, 1000000)",
+                        "([[1, 3, 5], [3, 5, 5]], 2, 5)",
+                        "([[1, 3, 5], [4, 5, 5]], 2, 10)",
+                        "([[1, 5, 3], [1, 5, 3], [1, 5, 3]], 3, 3)",
+                        "([[1, 10, 10], [1, 2, 6], [3, 4, 6]], 2, 12)",
+                        "([[1, 10, 10], [1, 2, 6], [3, 4, 6]], 1, 10)",
+                        "([[5, 6, 2], [1, 2, 2], [3, 4, 2], [7, 8, 2]], 4, 8)",
+                        "([[1, 4, 7], [2, 3, 4], [4, 6, 4], [5, 8, 6], [7, 9, 3]], 2, 13)",
+                        "([[1, 3, 27], [7, 8, 13], [6, 8, 11], [6, 8, 20], [3, 6, 24]], 3, 47)",
+                        "([[20, 22, 3], [6, 9, 20], [2, 7, 9], [13, 16, 21], [13, 18, 8], [10, 11, 12], [16, 18, 8]], 4, 56)",
+                        "([[6, 8, 28], [17, 21, 16], [10, 13, 13], [19, 23, 30], [8, 8, 8], [15, 18, 9], [7, 8, 24], [12, 15, 20], [14, 15, 18]], 4, 89)",
+                        "([[12, 16, 20], [1, 3, 20], [5, 6, 28], [8, 13, 23], [8, 8, 21], [10, 15, 16], [18, 20, 9], [16, 17, 2], [8, 13, 12], [16, 16, 8]], 4, 89)"
+                    ]
+                },
+                "body": "        result = run_max_value(Solution, events, k)\n        assert_max_value(result, expected)"
+            },
+            {
+                "name": "test_max_value_near_limits",
+                "signature": "(self, events: list[list[int]], k: int, expected: int)",
+                "parametrize": "events, k, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(*([[i, i, 10**6] for i in range(1, 1001)], 1000, 10**9), id=\"all-disjoint-k-1000\")",
+                        "pytest.param(*([[1, 10**9, i] for i in range(1, 1001)], 1000, 1000), id=\"all-overlapping-k-1000\")",
+                        "pytest.param(*([[i, i, i] for i in range(1, 100001)], 10, 999955), id=\"many-events-k-10\")"
+                    ]
+                },
+                "body": "        result = run_max_value(Solution, events, k)\n        assert_max_value(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_value, assert_max_value\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nevents = [[1, 2, 4], [3, 4, 3], [2, 3, 1]]\nk = 2\nexpected = 7",
+    "playground_run": "result = run_max_value(Solution, events, k)\nresult",
+    "playground_assert": "assert_max_value(result, expected)"
+}

@@ -1,0 +1,114 @@
+{
+    "problem_name": "form_array_by_concatenating_subarrays_of_another_array",
+    "solution_class_name": "Solution",
+    "problem_number": "1764",
+    "problem_title": "Form Array by Concatenating Subarrays of Another Array",
+    "difficulty": "Medium",
+    "topics": "Array, Two Pointers, Greedy, String Matching, Knuth\u2013Morris\u2013Pratt Algorithm",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a 2D integer array `groups` of length `n`. You are also given an integer array `nums`.\n\nYou are asked if you can choose `n` **disjoint** subarrays from the array `nums` such that the i<sup>th</sup> subarray is equal to `groups[i]` (**0-indexed**), and if `i > 0`, the (i-1)<sup>th</sup> subarray appears **before** the i<sup>th</sup> subarray in `nums` (i.e. the subarrays must be in the same order as `groups`).\n\nReturn `true` *if you can do this task, and* `false` *otherwise*.\n\nNote that the subarrays are **disjoint** if and only if there is no index `k` such that `nums[k]` belongs to more than one subarray. A subarray is a contiguous sequence of elements within an array.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: groups = [[1,-1,-1],[3,-2,0]], nums = [1,-1,0,1,-1,-1,3,-2,0]\nOutput: true\nExplanation: You can choose the 0th subarray as [1,-1,0,1,-1,-1,3,-2,0] (from index 3)\nand the 1st one as [1,-1,0,1,-1,-1,3,-2,0] (from index 6).\nThese subarrays are disjoint as they share no common nums[k] element.\n```"
+            },
+            {
+                "content": "```\nInput: groups = [[10,-2],[1,2,3,4]], nums = [1,2,3,4,10,-2]\nOutput: false\nExplanation: Note that choosing the subarrays [1,2,3,4] (from index 0) and [10,-2]\n(from index 4) is incorrect because they are not in the same order as in groups.\n[10,-2] must come before [1,2,3,4].\n```"
+            },
+            {
+                "content": "```\nInput: groups = [[1,2,3],[3,4]], nums = [7,7,1,2,3,4,7,7]\nOutput: false\nExplanation: Note that choosing the subarrays [1,2,3] (from index 2) and [3,4]\n(from index 4) is invalid because they are not disjoint.\nThey share a common element nums[4] (0-indexed).\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `groups.length == n`\n- <code>1 <= n <= 10<sup>3</sup></code>\n- <code>1 <= groups[i].length, sum(groups[i].length) <= 10<sup>3</sup></code>\n- <code>1 <= nums.length <= 10<sup>3</sup></code>\n- <code>-10<sup>7</sup> <= groups[i][j], nums[k] <= 10<sup>7</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "can_choose",
+    "helpers_run_signature": "(solution_class: type, groups: list[list[int]], nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.can_choose(groups, nums)",
+    "helpers_assert_name": "can_choose",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_can_choose, run_can_choose\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FormArrayByConcatenatingSubarraysOfAnotherArray",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "can_choose",
+                "signature": "(self, groups: list[list[int]], nums: list[int]) -> bool",
+                "body": "        # TODO: Implement can_choose\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_can_choose",
+                "signature": "(self, groups: list[list[int]], nums: list[int], expected: bool)",
+                "parametrize": "groups, nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, -1, -1], [3, -2, 0]], [1, -1, 0, 1, -1, -1, 3, -2, 0], True)",
+                        "([[10, -2], [1, 2, 3, 4]], [1, 2, 3, 4, 10, -2], False)",
+                        "([[1, 2, 3], [3, 4]], [7, 7, 1, 2, 3, 4, 7, 7], False)",
+                        "([[1]], [1], True)",
+                        "([[1]], [2], False)",
+                        "([[1, 2]], [1], False)",
+                        "([[1], [1]], [1], False)",
+                        "([[1], [1]], [1, 1], True)",
+                        "([[1, 2], [3, 4]], [1, 2, 3, 4], True)",
+                        "([[1, 1, 2]], [1, 1, 1, 2], True)",
+                        "([[1, 2, 1, 2, 3]], [1, 2, 1, 2, 1, 2, 3], True)",
+                        "([[1, 2, 1], [2, 1]], [1, 2, 1, 2, 0], False)",
+                        "([[1, 2, 1], [2, 1]], [1, 2, 1, 2, 1, 0], True)",
+                        "([[-10000000, 10000000]], [0, -10000000, 10000000], True)",
+                        "([[5, 6], [7]], [7, 5, 6], False)",
+                        "([[1]], [1, 0, 0, 1, 0, 0, 0, 1, 1], True)",
+                        "([[1], [0, 1], [0, 1]], [0, 1, 0, 0, 0, 1, 1, 1], False)",
+                        "([[0, 1, 0]], [1, 0, 1, 1, 1, 0, 1, 1, 0, 1], False)",
+                        "([[0, 0], [1]], [0, 0, 1, 1, 1, 0, 0, 1], True)",
+                        "([[0, 1]], [1, 0, 1, 0, 0, 0, 1, 1, 0], True)"
+                    ]
+                },
+                "body": "        result = run_can_choose(Solution, groups, nums)\n        assert_can_choose(result, expected)"
+            },
+            {
+                "name": "test_can_choose_near_limits",
+                "signature": "(self, groups: list[list[int]], nums: list[int], expected: bool)",
+                "parametrize": "groups, nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1] * 1000], [1] * 1000, True)",
+                        "([[1] * 499 + [2]], [1] * 999 + [2], True)",
+                        "([[1] * 499 + [2]], [1] * 1000, False)",
+                        "([[i] for i in range(1000)], list(range(1000)), True)",
+                        "([[1]] * 1000, [1] * 999 + [2], False)"
+                    ]
+                },
+                "body": "        result = run_can_choose(Solution, groups, nums)\n        assert_can_choose(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_can_choose, assert_can_choose\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ngroups = [[1, -1, -1], [3, -2, 0]]\nnums = [1, -1, 0, 1, -1, -1, 3, -2, 0]\nexpected = True",
+    "playground_run": "result = run_can_choose(Solution, groups, nums)\nresult",
+    "playground_assert": "assert_can_choose(result, expected)"
+}

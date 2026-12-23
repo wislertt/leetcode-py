@@ -1,0 +1,105 @@
+{
+    "problem_name": "largest_merge_of_two_strings",
+    "solution_class_name": "Solution",
+    "problem_number": "1754",
+    "problem_title": "Largest Merge Of Two Strings",
+    "difficulty": "Medium",
+    "topics": "Two Pointers, String, Greedy",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given two strings `word1` and `word2`. You want to construct a string `merge` in the following way: while either `word1` or `word2` are non-empty, choose **one** of the following options:\n\n- If `word1` is non-empty, append the **first** character in `word1` to `merge` and delete it from `word1`.\n    - For example, if `word1 = \"abc\"` and `merge = \"dv\"`, then after choosing this operation, `word1 = \"bc\"` and `merge = \"dva\"`.\n- If `word2` is non-empty, append the **first** character in `word2` to `merge` and delete it from `word2`.\n    - For example, if `word2 = \"abc\"` and `merge = \"\"`, then after choosing this operation, `word2 = \"bc\"` and `merge = \"a\"`.\n\nReturn *the lexicographically **largest*** `merge` *you can construct*.\n\nA string `a` is lexicographically larger than a string `b` (of the same length) if in the first position where `a` and `b` differ, `a` has a character strictly larger than the corresponding character in `b`. For example, `\"abcd\"` is lexicographically larger than `\"abcc\"` because the first position they differ is at the fourth character, and `d` is greater than `c`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: word1 = \"cabaa\", word2 = \"bcaaa\"\nOutput: \"cbcabaaaaa\"\nExplanation: One way to get the lexicographically largest merge is:\n- Take from word1: merge = \"c\", word1 = \"abaa\", word2 = \"bcaaa\"\n- Take from word2: merge = \"cb\", word1 = \"abaa\", word2 = \"caaa\"\n- Take from word2: merge = \"cbc\", word1 = \"abaa\", word2 = \"aaa\"\n- Take from word1: merge = \"cbca\", word1 = \"baa\", word2 = \"aaa\"\n- Take from word1: merge = \"cbcab\", word1 = \"aa\", word2 = \"aaa\"\n- Append the remaining 5 a's from word1 and word2 at the end of merge.\n```"
+            },
+            {
+                "content": "```\nInput: word1 = \"abcabc\", word2 = \"abdcaba\"\nOutput: \"abdcabcabcaba\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= word1.length, word2.length <= 3000`\n- `word1` and `word2` consist only of lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "largest_merge",
+    "helpers_run_signature": "(solution_class: type, word1: str, word2: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.largest_merge(word1, word2)",
+    "helpers_assert_name": "largest_merge",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_largest_merge, run_largest_merge\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "LargestMergeOfTwoStrings",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "largest_merge",
+                "signature": "(self, word1: str, word2: str) -> str",
+                "body": "        # TODO: Implement largest_merge\n        return \"\""
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_largest_merge",
+                "signature": "(self, word1: str, word2: str, expected: str)",
+                "parametrize": "word1, word2, expected",
+                "test_cases": {
+                    "list": [
+                        "('cabaa', 'bcaaa', 'cbcabaaaaa')",
+                        "('abcabc', 'abdcaba', 'abdcabcabcaba')",
+                        "('a', 'a', 'aa')",
+                        "('a', 'b', 'ba')",
+                        "('z', 'a', 'za')",
+                        "('aaaa', 'aaa', 'aaaaaaa')",
+                        "('ab', 'aba', 'ababa')",
+                        "('aba', 'ab', 'ababa')",
+                        "('abcde', 'vwxyz', 'vwxyzabcde')",
+                        "('zzzz', 'aaaa', 'zzzzaaaa')",
+                        "('bbab', 'bbba', 'bbbbbaba')",
+                        "('guguuuuuuuuuuuuuguguuuuguug', 'gggggggguuuuuuuggguguugggu', 'guguuuuuuuuuuuuuguguuuuguugggggggguuuuuuuggguguugggug')",
+                        "('aabaa', 'bbbacbb', 'bbbacbbaabaa')",
+                        "('bbcccabbac', 'bbaccbbbba', 'bbcccbbaccbbbbabbaca')",
+                        "('ccabaabcacbbcacaccab', 'baacbabbbbccbaa', 'ccbabaacbabbbbccbaabcacbbcacaccabaa')",
+                        "('accbaccbbbabababccbabaacccaaac', 'aaccbacaaabbabaacaaacbcbcaaccb', 'accbaccbbbabababccbabaacccaaccbacaaacaaabbabaacaaacbcbcaaccb')"
+                    ]
+                },
+                "body": "        result = run_largest_merge(Solution, word1, word2)\n        assert_largest_merge(result, expected)"
+            },
+            {
+                "name": "test_largest_merge_near_limits",
+                "signature": "(self, word1: str, word2: str, expected: str)",
+                "parametrize": "word1, word2, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 3000, 'a' * 3000, 'a' * 6000, id=\"all-a\")",
+                        "pytest.param('z' * 3000, 'a' * 3000, 'z' * 3000 + 'a' * 3000, id=\"z-then-a\")",
+                        "pytest.param('ab' * 1500, 'b' * 3000, 'b' * 3000 + 'ab' * 1500, id=\"b-first\")"
+                    ]
+                },
+                "body": "        result = run_largest_merge(Solution, word1, word2)\n        assert_largest_merge(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_largest_merge, assert_largest_merge\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nword1 = 'cabaa'\nword2 = 'bcaaa'\nexpected = 'cbcabaaaaa'",
+    "playground_run": "result = run_largest_merge(Solution, word1, word2)\nresult",
+    "playground_assert": "assert_largest_merge(result, expected)"
+}

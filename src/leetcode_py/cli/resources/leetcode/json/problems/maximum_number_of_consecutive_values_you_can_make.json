@@ -1,0 +1,110 @@
+{
+    "problem_name": "maximum_number_of_consecutive_values_you_can_make",
+    "solution_class_name": "Solution",
+    "problem_number": "1798",
+    "problem_title": "Maximum Number of Consecutive Values You Can Make",
+    "difficulty": "Medium",
+    "topics": "Array, Greedy, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer array `coins` of length `n` which represents the `n` coins that you own. The value of the i<sup>th</sup> coin is `coins[i]`. You can **make** some value `x` if you can choose some of your `n` coins such that their values sum up to `x`.\n\nReturn the *maximum number of consecutive integer values that you **can** **make** with your coins **starting** from and **including*** `0`.\n\nNote that you may have multiple coins of the same value.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: coins = [1,3]\nOutput: 2\nExplanation: You can make the following values:\n- 0: take []\n- 1: take [1]\nYou can make 2 consecutive integer values starting from 0.\n```"
+            },
+            {
+                "content": "```\nInput: coins = [1,1,1,4]\nOutput: 8\nExplanation: You can make the following values:\n- 0: take []\n- 1: take [1]\n- 2: take [1,1]\n- 3: take [1,1,1]\n- 4: take [4]\n- 5: take [4,1]\n- 6: take [4,1,1]\n- 7: take [4,1,1,1]\nYou can make 8 consecutive integer values starting from 0.\n```"
+            },
+            {
+                "content": "```\nInput: coins = [1,4,10,3,1]\nOutput: 20\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `coins.length == n`\n- `1 <= n <= 4 * 10^4`\n- `1 <= coins[i] <= 4 * 10^4`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "get_maximum_consecutive",
+    "helpers_run_signature": "(solution_class: type, coins: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.get_maximum_consecutive(coins)",
+    "helpers_assert_name": "get_maximum_consecutive",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_get_maximum_consecutive, run_get_maximum_consecutive\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumNumberOfConsecutiveValuesYouCanMake",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "get_maximum_consecutive",
+                "signature": "(self, coins: list[int]) -> int",
+                "body": "        # TODO: Implement get_maximum_consecutive\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_get_maximum_consecutive",
+                "signature": "(self, coins: list[int], expected: int)",
+                "parametrize": "coins, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 3], 2)",
+                        "([1, 1, 1, 4], 8)",
+                        "([1, 4, 10, 3, 1], 20)",
+                        "([1], 2)",
+                        "([2], 1)",
+                        "([40000], 1)",
+                        "([1, 1, 1, 1, 1], 6)",
+                        "([1, 2, 4, 8, 16], 32)",
+                        "([1, 2, 5], 4)",
+                        "([3, 1, 2], 7)",
+                        "([5, 4, 3], 1)",
+                        "([1, 1, 3, 6, 13], 12)",
+                        "([1, 1, 4, 100], 3)",
+                        "([10, 11, 1, 2, 3, 5, 2], 35)",
+                        "([8, 3, 11, 9, 8, 10, 7, 9, 7], 1)",
+                        "([8, 1, 9, 2, 5, 2, 9, 3, 12, 9], 61)",
+                        "([12, 11, 8, 6, 10], 1)",
+                        "([9, 5, 10, 8, 11, 4], 1)"
+                    ]
+                },
+                "body": "        result = run_get_maximum_consecutive(Solution, coins)\n        assert_get_maximum_consecutive(result, expected)"
+            },
+            {
+                "name": "test_get_maximum_consecutive_near_limits",
+                "signature": "(self, coins: list[int], expected: int)",
+                "parametrize": "coins, expected",
+                "test_cases": {
+                    "list": [
+                        "([1] * 40000, 40001)",
+                        "([40000] * 40000, 1)",
+                        "(list(range(40000, 0, -1)), 800020001)"
+                    ]
+                },
+                "body": "        result = run_get_maximum_consecutive(Solution, coins)\n        assert_get_maximum_consecutive(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_get_maximum_consecutive, assert_get_maximum_consecutive\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ncoins = [1, 3]\nexpected = 2",
+    "playground_run": "result = run_get_maximum_consecutive(Solution, coins)\nresult",
+    "playground_assert": "assert_get_maximum_consecutive(result, expected)"
+}

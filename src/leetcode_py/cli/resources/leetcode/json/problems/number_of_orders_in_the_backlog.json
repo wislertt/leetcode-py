@@ -1,0 +1,106 @@
+{
+    "problem_name": "number_of_orders_in_the_backlog",
+    "solution_class_name": "Solution",
+    "problem_number": "1801",
+    "problem_title": "Number of Orders in the Backlog",
+    "difficulty": "Medium",
+    "topics": "Array, Heap (Priority Queue), Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a 2D integer array `orders`, where each <code>orders[i] = [price<sub>i</sub>, amount<sub>i</sub>, orderType<sub>i</sub>]</code> denotes that <code>amount<sub>i</sub></code> orders have been placed of type <code>orderType<sub>i</sub></code> at the price <code>price<sub>i</sub></code>. The <code>orderType<sub>i</sub></code> is:\n\n- `0` if it is a batch of `buy` orders, or\n- `1` if it is a batch of `sell` orders.\n\nNote that `orders[i]` represents a batch of <code>amount<sub>i</sub></code> independent orders with the same price and order type. All orders represented by `orders[i]` will be placed before all orders represented by `orders[i+1]` for all valid `i`.\n\nThere is a **backlog** that consists of orders that have not been executed. The backlog is initially empty. When an order is placed, the following happens:\n\n- If the order is a `buy` order, you look at the `sell` order with the **smallest** price in the backlog. If that `sell` order's price is **smaller than or equal to** the current `buy` order's price, they will match and be executed, and that `sell` order will be removed from the backlog. Else, the `buy` order is added to the backlog.\n- Vice versa, if the order is a `sell` order, you look at the `buy` order with the **largest** price in the backlog. If that `buy` order's price is **larger than or equal to** the current `sell` order's price, they will match and be executed, and that `buy` order will be removed from the backlog. Else, the `sell` order is added to the backlog.\n\nReturn *the total **amount** of orders in the backlog after placing all the orders from the input*. Since this number can be large, return it **modulo** <code>10<sup>9</sup> + 7</code>.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/03/11/ex1.png)\n\n```\nInput: orders = [[10,5,0],[15,2,1],[25,1,1],[30,4,0]]\nOutput: 6\nExplanation: Here is what happens with the orders:\n- 5 orders of type buy with price 10 are placed. There are no sell orders, so the 5 orders are added to the backlog.\n- 2 orders of type sell with price 15 are placed. There are no buy orders with prices larger than or equal to 15, so the 2 orders are added to the backlog.\n- 1 order of type sell with price 25 is placed. There are no buy orders with prices larger than or equal to 25 in the backlog, so this order is added to the backlog.\n- 4 orders of type buy with price 30 are placed. The first 2 orders are matched with the 2 sell orders of the least price, which is 15 and these 2 sell orders are removed from the backlog. The 3rd order is matched with the sell order of the least price, which is 25 and this sell order is removed from the backlog. Then, there are no more sell orders in the backlog, so the 4th order is added to the backlog.\nFinally, the backlog has 5 buy orders with price 10, and 1 buy order with price 30. So the total number of orders in the backlog is 6.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/03/11/ex2.png)\n\n```\nInput: orders = [[7,1000000000,1],[15,3,0],[5,999999995,0],[5,1,1]]\nOutput: 999999984\nExplanation: Here is what happens with the orders:\n- 10^9 orders of type sell with price 7 are placed. There are no buy orders, so the 10^9 orders are added to the backlog.\n- 3 orders of type buy with price 15 are placed. They are matched with the 3 sell orders with the least price which is 7, and those 3 sell orders are removed from the backlog.\n- 999999995 orders of type buy with price 5 are placed. The least price of a sell order is 7, so the 999999995 orders are added to the backlog.\n- 1 order of type sell with price 5 is placed. It is matched with the buy order of the highest price, which is 5, and that buy order is removed from the backlog.\nFinally, the backlog has (1000000000-3) sell orders with price 7, and (999999995-1) buy orders with price 5. So the total number of orders = 1999999991, which is equal to 999999984 % (10^9 + 7).\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= orders.length <= 10<sup>5</sup></code>\n- `orders[i].length == 3`\n- <code>1 <= price<sub>i</sub>, amount<sub>i</sub> <= 10<sup>9</sup></code>\n- <code>orderType<sub>i</sub></code> is either `0` or `1`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "get_number_of_backlog_orders",
+    "helpers_run_signature": "(solution_class: type, orders: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.get_number_of_backlog_orders(orders)",
+    "helpers_assert_name": "get_number_of_backlog_orders",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_get_number_of_backlog_orders, run_get_number_of_backlog_orders\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfOrdersInTheBacklog",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "get_number_of_backlog_orders",
+                "signature": "(self, orders: list[list[int]]) -> int",
+                "body": "        # TODO: Implement get_number_of_backlog_orders\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_get_number_of_backlog_orders",
+                "signature": "(self, orders: list[list[int]], expected: int)",
+                "parametrize": "orders, expected",
+                "test_cases": {
+                    "list": [
+                        "([[10, 5, 0], [15, 2, 1], [25, 1, 1], [30, 4, 0]], 6)",
+                        "([[7, 1000000000, 1], [15, 3, 0], [5, 999999995, 0], [5, 1, 1]], 999999984)",
+                        "([[1, 1, 0]], 1)",
+                        "([[1000000000, 1000000000, 1]], 1000000000)",
+                        "([[5, 3, 0], [5, 3, 1]], 0)",
+                        "([[5, 3, 1], [5, 3, 0]], 0)",
+                        "([[5, 3, 0], [6, 3, 1]], 6)",
+                        "([[6, 3, 1], [5, 3, 0]], 6)",
+                        "([[1, 2, 1], [2, 2, 1], [3, 2, 1], [2, 5, 0]], 3)",
+                        "([[3, 2, 0], [2, 2, 0], [1, 2, 0], [2, 5, 1]], 3)",
+                        "([[4, 10, 0], [4, 3, 1], [4, 3, 1], [4, 6, 1]], 2)",
+                        "([[1, 1000000000, 0], [2, 1000000000, 0]], 999999993)",
+                        "([[2, 5, 0], [5, 7, 0], [6, 4, 1], [3, 1, 0]], 17)",
+                        "([[4, 5, 1], [8, 1, 0], [2, 6, 0], [8, 1, 0], [1, 4, 0], [1, 9, 1]], 4)",
+                        "([[5, 9, 0], [7, 2, 0], [7, 3, 1], [4, 1, 0], [1, 9, 0], [7, 4, 1], [1, 4, 0], [3, 3, 1]], 25)",
+                        "([[5, 5, 1], [2, 7, 1], [6, 9, 0], [1, 1, 1], [8, 6, 0], [8, 3, 0], [1, 8, 0], [3, 9, 0], [2, 5, 0], [6, 6, 0], [5, 7, 1], [3, 3, 0]], 29)"
+                    ]
+                },
+                "body": "        result = run_get_number_of_backlog_orders(Solution, orders)\n        assert_get_number_of_backlog_orders(result, expected)"
+            },
+            {
+                "name": "test_get_number_of_backlog_orders_near_limits",
+                "signature": "(self, orders: list[list[int]], expected: int)",
+                "parametrize": "orders, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 10**9, 1]] * 100000, 999300007)",
+                        "([[i, 10**9, 0] for i in range(1, 100001)], 999300007)",
+                        "([[5, 10**9, 0], [5, 10**9, 1]] * 50000, 0)",
+                        "([[i, 1, 1] for i in range(1, 100000)] + [[10**9, 10**9, 0]], 999900001)"
+                    ]
+                },
+                "body": "        result = run_get_number_of_backlog_orders(Solution, orders)\n        assert_get_number_of_backlog_orders(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_get_number_of_backlog_orders, assert_get_number_of_backlog_orders\nfrom solution import Solution",
+    "playground_setup": "# Example test case\norders = [[10, 5, 0], [15, 2, 1], [25, 1, 1], [30, 4, 0]]\nexpected = 6",
+    "playground_run": "result = run_get_number_of_backlog_orders(Solution, orders)\nresult",
+    "playground_assert": "assert_get_number_of_backlog_orders(result, expected)"
+}

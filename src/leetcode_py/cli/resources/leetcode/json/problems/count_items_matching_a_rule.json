@@ -1,0 +1,103 @@
+{
+    "problem_name": "count_items_matching_a_rule",
+    "solution_class_name": "Solution",
+    "problem_number": "1773",
+    "problem_title": "Count Items Matching a Rule",
+    "difficulty": "Easy",
+    "topics": "Array, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array `items`, where each <code>items[i] = [type<sub>i</sub>, color<sub>i</sub>, name<sub>i</sub>]</code> describes the type, color, and name of the `i`th item. You are also given a rule represented by two strings, `ruleKey` and `ruleValue`.\n\nThe `i`th item is said to match the rule if **one** of the following is true:\n\n- `ruleKey == \"type\"` and <code>ruleValue == type<sub>i</sub></code>.\n- `ruleKey == \"color\"` and <code>ruleValue == color<sub>i</sub></code>.\n- `ruleKey == \"name\"` and <code>ruleValue == name<sub>i</sub></code>.\n\nReturn *the number of items that match the given rule*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: items = [[\"phone\",\"blue\",\"pixel\"],[\"computer\",\"silver\",\"lenovo\"],[\"phone\",\"gold\",\"iphone\"]], ruleKey = \"color\", ruleValue = \"silver\"\nOutput: 1\nExplanation: There is only one item matching the given rule, which is [\"computer\",\"silver\",\"lenovo\"].\n```"
+            },
+            {
+                "content": "```\nInput: items = [[\"phone\",\"blue\",\"pixel\"],[\"computer\",\"silver\",\"phone\"],[\"phone\",\"gold\",\"iphone\"]], ruleKey = \"type\", ruleValue = \"phone\"\nOutput: 2\nExplanation: There are only two items matching the given rule, which are [\"phone\",\"blue\",\"pixel\"] and [\"phone\",\"gold\",\"iphone\"]. Note that the item [\"computer\",\"silver\",\"phone\"] does not match.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= items.length <= 10<sup>4</sup></code>\n- <code>1 <= type<sub>i</sub>.length, color<sub>i</sub>.length, name<sub>i</sub>.length, ruleValue.length <= 10</code>\n- `ruleKey` is equal to either `\"type\"`, `\"color\"`, or `\"name\"`.\n- All strings consist only of lowercase letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_matches",
+    "helpers_run_signature": "(solution_class: type, items: list[list[str]], rule_key: str, rule_value: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_matches(items, rule_key, rule_value)",
+    "helpers_assert_name": "count_matches",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_matches, run_count_matches\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CountItemsMatchingARule",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_matches",
+                "signature": "(self, items: list[list[str]], rule_key: str, rule_value: str) -> int",
+                "body": "        # TODO: Implement count_matches\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_matches",
+                "signature": "(self, items: list[list[str]], rule_key: str, rule_value: str, expected: int)",
+                "parametrize": "items, rule_key, rule_value, expected",
+                "test_cases": {
+                    "list": [
+                        "([['phone', 'blue', 'pixel'], ['computer', 'silver', 'lenovo'], ['phone', 'gold', 'iphone']], 'color', 'silver', 1)",
+                        "([['phone', 'blue', 'pixel'], ['computer', 'silver', 'phone'], ['phone', 'gold', 'iphone']], 'type', 'phone', 2)",
+                        "([['a', 'b', 'c']], 'type', 'a', 1)",
+                        "([['a', 'b', 'c']], 'color', 'b', 1)",
+                        "([['a', 'b', 'c']], 'name', 'c', 1)",
+                        "([['a', 'b', 'c']], 'name', 'a', 0)",
+                        "([['x', 'x', 'x'], ['x', 'x', 'x'], ['x', 'x', 'x']], 'color', 'x', 3)",
+                        "([['tv', 'black', 'sony'], ['tv', 'white', 'lg']], 'name', 'apple', 0)",
+                        "([['red', 'green', 'blue'], ['green', 'blue', 'red'], ['blue', 'red', 'green']], 'type', 'red', 1)",
+                        "([['red', 'green', 'blue'], ['green', 'blue', 'red'], ['blue', 'red', 'green']], 'color', 'red', 1)",
+                        "([['phone', 'blue', 'pixel'], ['phones', 'blue', 'pixel']], 'type', 'phone', 1)",
+                        "([['abcdefghij', 'abcdefghij', 'abcdefghij']], 'name', 'abcdefghij', 1)",
+                        "([['car', 'red', 'audi'], ['bike', 'red', 'bmx'], ['car', 'blue', 'bmw']], 'color', 'red', 2)",
+                        "([['car', 'red', 'audi'], ['car', 'red', 'audi'], ['car', 'blue', 'audi']], 'name', 'audi', 3)"
+                    ]
+                },
+                "body": "        result = run_count_matches(Solution, items, rule_key, rule_value)\n        assert_count_matches(result, expected)"
+            },
+            {
+                "name": "test_count_matches_near_limits",
+                "signature": "(self, items: list[list[str]], rule_key: str, rule_value: str, expected: int)",
+                "parametrize": "items, rule_key, rule_value, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([['phone', 'blue', 'pixel']] * 10000, 'type', 'phone', 10000)",
+                        "([['phone', 'blue', 'pixel']] * 10000, 'name', 'iphone', 0)",
+                        "([['tv', 'red', 'lg'], ['tv', 'blue', 'lg']] * 5000, 'color', 'blue', 5000)"
+                    ]
+                },
+                "body": "        result = run_count_matches(Solution, items, rule_key, rule_value)\n        assert_count_matches(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_matches, assert_count_matches\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nitems = [['phone', 'blue', 'pixel'], ['computer', 'silver', 'lenovo'], ['phone', 'gold', 'iphone']]\nrule_key = 'color'\nrule_value = 'silver'\nexpected = 1",
+    "playground_run": "result = run_count_matches(Solution, items, rule_key, rule_value)\nresult",
+    "playground_assert": "assert_count_matches(result, expected)"
+}

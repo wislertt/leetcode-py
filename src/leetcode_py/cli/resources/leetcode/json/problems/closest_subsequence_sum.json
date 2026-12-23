@@ -1,0 +1,112 @@
+{
+    "problem_name": "closest_subsequence_sum",
+    "solution_class_name": "Solution",
+    "problem_number": "1755",
+    "problem_title": "Closest Subsequence Sum",
+    "difficulty": "Hard",
+    "topics": "Array, Two Pointers, Dynamic Programming, Bit Manipulation, Meet in the Middle, Sorting, Bitmask",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer array `nums` and an integer `goal`.\n\nYou want to choose a subsequence of `nums` such that the sum of its elements is the closest possible to `goal`. That is, if the sum of the subsequence's elements is `sum`, then you want to **minimize the absolute difference** `abs(sum - goal)`.\n\nReturn *the **minimum** possible value of* `abs(sum - goal)`.\n\nNote that a subsequence of an array is an array formed by removing some elements **(possibly all or none)** of the original array.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [5,-7,3,5], goal = 6\nOutput: 0\nExplanation: Choose the whole array as a subsequence, with a sum of 6.\nThis is equal to the goal, so the absolute difference is 0.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [7,-9,15,-2], goal = -5\nOutput: 1\nExplanation: Choose the subsequence [7,-9,-2], with a sum of -4.\nThe absolute difference is abs(-4 - (-5)) = abs(1) = 1, which is the minimum.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,2,3], goal = -7\nOutput: 7\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= nums.length <= 40`\n- <code>-10<sup>7</sup> <= nums[i] <= 10<sup>7</sup></code>\n- <code>-10<sup>9</sup> <= goal <= 10<sup>9</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_abs_difference",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], goal: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_abs_difference(nums, goal)",
+    "helpers_assert_name": "min_abs_difference",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_abs_difference, run_min_abs_difference\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ClosestSubsequenceSum",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_abs_difference",
+                "signature": "(self, nums: list[int], goal: int) -> int",
+                "body": "        # TODO: Implement min_abs_difference\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_abs_difference",
+                "signature": "(self, nums: list[int], goal: int, expected: int)",
+                "parametrize": "nums, goal, expected",
+                "test_cases": {
+                    "list": [
+                        "([5, -7, 3, 5], 6, 0)",
+                        "([7, -9, 15, -2], -5, 1)",
+                        "([1, 2, 3], -7, 7)",
+                        "([1], 0, 0)",
+                        "([1], 1, 0)",
+                        "([-5], -9, 4)",
+                        "([10000000], -1000000000, 1000000000)",
+                        "([-10000000], 1000000000, 1000000000)",
+                        "([0, 0, 0], 5, 5)",
+                        "([3, 3, 3, 3], 8, 1)",
+                        "([1, 2, 4, 8, 16], 23, 0)",
+                        "([-8, -4, -2, -1], -11, 0)",
+                        "([10, 20, 30, 40, 50], 74, 4)",
+                        "([100, -100, 57, -23, 8], 41, 1)",
+                        "([544, -257, 919, -44, -49, 958], -2365, 2015)",
+                        "([-573, -576, -249, -524, -842, -104, 757, -858, -535], -2400, 3)",
+                        "([671, -808, 338, 680, 804, -512, 380, -611, -769, 517, 310, -114], 213, 0)",
+                        "([-705, 465, 289, -725, -115, -590, -568, -179, 576, 509, 434, -871, 740, -173, 898], 1493, 0)"
+                    ]
+                },
+                "body": "        result = run_min_abs_difference(Solution, nums, goal)\n        assert_min_abs_difference(result, expected)"
+            },
+            {
+                "name": "test_min_abs_difference_near_limits",
+                "signature": "(self, nums: list[int], goal: int, expected: int)",
+                "parametrize": "nums, goal, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([10**7] * 40, 10**9, 600000000, id='all-max')",
+                        "pytest.param([-(10**7)] * 40, -(10**9), 600000000, id='all-min')",
+                        "pytest.param([10**7, -(10**7)] * 20, 5 * 10**6, 5000000, id='alternating-extremes')",
+                        "pytest.param([2**i for i in range(24)] + [-(2**i) for i in range(16)], 12_345_678, 0, id='powers-of-two')",
+                        "pytest.param([(i * i * 15838 + i * 209458) % 19_999_998 - 9_999_999 for i in range(40)], 123_456_789, 72677397, id='scattered')"
+                    ]
+                },
+                "body": "        result = run_min_abs_difference(Solution, nums, goal)\n        assert_min_abs_difference(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_abs_difference, assert_min_abs_difference\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [5, -7, 3, 5]\ngoal = 6\nexpected = 0",
+    "playground_run": "result = run_min_abs_difference(Solution, nums, goal)\nresult",
+    "playground_assert": "assert_min_abs_difference(result, expected)"
+}

@@ -1,0 +1,105 @@
+{
+    "problem_name": "count_pairs_with_xor_in_a_range",
+    "solution_class_name": "Solution",
+    "problem_number": "1803",
+    "problem_title": "Count Pairs With XOR in a Range",
+    "difficulty": "Hard",
+    "topics": "Array, Bit Manipulation, Trie",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a **(0-indexed)** integer array `nums` and two integers `low` and `high`, return *the number of **nice pairs***.\n\nA **nice pair** is a pair `(i, j)` where `0 <= i < j < nums.length` and `low <= (nums[i] XOR nums[j]) <= high`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [1,4,2,7], low = 2, high = 6\nOutput: 6\nExplanation: All nice pairs (i, j) are as follows:\n    - (0, 1): nums[0] XOR nums[1] = 5\n    - (0, 2): nums[0] XOR nums[2] = 3\n    - (0, 3): nums[0] XOR nums[3] = 6\n    - (1, 2): nums[1] XOR nums[2] = 6\n    - (1, 3): nums[1] XOR nums[3] = 3\n    - (2, 3): nums[2] XOR nums[3] = 5\n```"
+            },
+            {
+                "content": "```\nInput: nums = [9,8,4,2,1], low = 5, high = 14\nOutput: 8\nExplanation: All nice pairs (i, j) are as follows:\n    - (0, 2): nums[0] XOR nums[2] = 13\n    - (0, 3): nums[0] XOR nums[3] = 11\n    - (0, 4): nums[0] XOR nums[4] = 8\n    - (1, 2): nums[1] XOR nums[2] = 12\n    - (1, 3): nums[1] XOR nums[3] = 10\n    - (1, 4): nums[1] XOR nums[4] = 9\n    - (2, 3): nums[2] XOR nums[3] = 6\n    - (2, 4): nums[2] XOR nums[4] = 5\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= nums.length <= 2 * 10^4`\n- `1 <= nums[i] <= 2 * 10^4`\n- `1 <= low <= high <= 2 * 10^4`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "count_pairs",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], low: int, high: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.count_pairs(nums, low, high)",
+    "helpers_assert_name": "count_pairs",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_count_pairs, run_count_pairs\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CountPairsWithXorInARange",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "count_pairs",
+                "signature": "(self, nums: list[int], low: int, high: int) -> int",
+                "body": "        # TODO: Implement count_pairs\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_count_pairs",
+                "signature": "(self, nums: list[int], low: int, high: int, expected: int)",
+                "parametrize": "nums, low, high, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 4, 2, 7], 2, 6, 6)",
+                        "([9, 8, 4, 2, 1], 5, 14, 8)",
+                        "([1], 1, 1, 0)",
+                        "([1, 1], 1, 20000, 0)",
+                        "([1, 2], 3, 3, 1)",
+                        "([1, 2], 1, 2, 0)",
+                        "([1, 2], 4, 9, 0)",
+                        "([5, 5, 5, 10, 10], 15, 15, 6)",
+                        "([1, 2, 3, 4, 5, 6, 7, 8], 1, 20000, 28)",
+                        "([20000, 1], 20000, 20000, 0)",
+                        "([20000, 19999, 16384, 16383], 1, 20000, 3)",
+                        "([9, 5, 9, 10, 10, 7], 2, 3, 5)",
+                        "([1, 26, 15, 1, 29, 5, 8, 28, 4, 8], 5, 19, 22)",
+                        "([81, 117, 11, 2, 75, 112, 18, 137, 74, 148, 126, 200, 79, 18, 122], 194, 200, 5)",
+                        "([17285, 5288, 7549, 3742, 18320, 14449, 3028, 19291, 19462, 9029, 4925, 18503, 2166, 13276, 17238, 4572, 2036, 17829, 8810, 518, 5398, 4558, 7719, 9878, 6793, 11678, 12753, 17478, 8171, 19104], 1918, 2239, 6)"
+                    ]
+                },
+                "body": "        result = run_count_pairs(Solution, nums, low, high)\n        assert_count_pairs(result, expected)"
+            },
+            {
+                "name": "test_count_pairs_near_limits",
+                "signature": "(self, nums: list[int], low: int, high: int, expected: int)",
+                "parametrize": "nums, low, high, expected",
+                "test_cases": {
+                    "list": [
+                        "([1] * 20000, 1, 20000, 0)",
+                        "([1, 2] * 10000, 3, 3, 100000000)",
+                        "(list(range(1, 20001)), 1, 20000, 153811761)",
+                        "(list(range(20000, 0, -1)), 5000, 15000, 81918191)"
+                    ]
+                },
+                "body": "        result = run_count_pairs(Solution, nums, low, high)\n        assert_count_pairs(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_count_pairs, assert_count_pairs\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [1, 4, 2, 7]\nlow = 2\nhigh = 6\nexpected = 6",
+    "playground_run": "result = run_count_pairs(Solution, nums, low, high)\nresult",
+    "playground_assert": "assert_count_pairs(result, expected)"
+}

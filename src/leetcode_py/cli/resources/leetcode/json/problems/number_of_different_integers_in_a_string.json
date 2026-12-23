@@ -1,0 +1,112 @@
+{
+    "problem_name": "number_of_different_integers_in_a_string",
+    "solution_class_name": "Solution",
+    "problem_number": "1805",
+    "problem_title": "Number of Different Integers in a String",
+    "difficulty": "Easy",
+    "topics": "Hash Table, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a string `word` that consists of digits and lowercase English letters.\n\nYou will replace every non-digit character with a space. For example, `\"a123bc34d8ef34\"` will become `\" 123  34 8  34\"`. Notice that you are left with some integers that are separated by at least one space: `\"123\"`, `\"34\"`, `\"8\"`, and `\"34\"`.\n\nReturn *the number of **different** integers after performing the replacement operations on* `word`.\n\nTwo integers are considered different if their decimal representations **without any leading zeros** are different.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: word = \"a123bc34d8ef34\"\nOutput: 3\nExplanation: The three different integers are \"123\", \"34\", and \"8\". Notice that \"34\" is only counted once.\n```"
+            },
+            {
+                "content": "```\nInput: word = \"leet1234code234\"\nOutput: 2\n```"
+            },
+            {
+                "content": "```\nInput: word = \"a1b01c001\"\nOutput: 1\nExplanation: The three integers \"1\", \"01\", and \"001\" all represent the same integer because\nthe leading zeros are ignored when comparing their decimal values.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= word.length <= 1000`\n- `word` consists of digits and lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "num_different_integers",
+    "helpers_run_signature": "(solution_class: type, word: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.num_different_integers(word)",
+    "helpers_assert_name": "num_different_integers",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_num_different_integers, run_num_different_integers\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "NumberOfDifferentIntegersInAString",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "num_different_integers",
+                "signature": "(self, word: str) -> int",
+                "body": "        # TODO: Implement num_different_integers\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_num_different_integers",
+                "signature": "(self, word: str, expected: int)",
+                "parametrize": "word, expected",
+                "test_cases": {
+                    "list": [
+                        "('a123bc34d8ef34', 3)",
+                        "('leet1234code234', 2)",
+                        "('a1b01c001', 1)",
+                        "('a', 0)",
+                        "('abc', 0)",
+                        "('0', 1)",
+                        "('7', 1)",
+                        "('0a00b000', 1)",
+                        "('1a2b3c', 3)",
+                        "('10a100a010', 2)",
+                        "('123456', 1)",
+                        "('xyz000123xyz123', 1)",
+                        "('ab0a2b2abab00', 2)",
+                        "('0b011a000b00121b1', 4)",
+                        "('ab21b01010', 2)",
+                        "('00a0100b10', 3)",
+                        "('0a220aa00a0', 2)",
+                        "('2a212a012120ba0b0a0b', 4)"
+                    ]
+                },
+                "body": "        result = run_num_different_integers(Solution, word)\n        assert_num_different_integers(result, expected)"
+            },
+            {
+                "name": "test_num_different_integers_near_limits",
+                "signature": "(self, word: str, expected: int)",
+                "parametrize": "word, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 1000, 0, id=\"all-letters\")",
+                        "pytest.param('9' * 1000, 1, id=\"one-long-integer\")",
+                        "pytest.param('0' * 1000, 1, id=\"all-zeros\")",
+                        "pytest.param('1a' * 500, 1, id=\"repeated-integer\")",
+                        "pytest.param(''.join(f'{i}a' for i in range(100, 350)), 250, id=\"many-distinct\")"
+                    ]
+                },
+                "body": "        result = run_num_different_integers(Solution, word)\n        assert_num_different_integers(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_num_different_integers, assert_num_different_integers\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nword = 'a123bc34d8ef34'\nexpected = 3",
+    "playground_run": "result = run_num_different_integers(Solution, word)\nresult",
+    "playground_assert": "assert_num_different_integers(result, expected)"
+}

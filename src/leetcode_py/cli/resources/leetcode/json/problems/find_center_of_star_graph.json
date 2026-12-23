@@ -1,0 +1,102 @@
+{
+    "problem_name": "find_center_of_star_graph",
+    "solution_class_name": "Solution",
+    "problem_number": "1791",
+    "problem_title": "Find Center of Star Graph",
+    "difficulty": "Easy",
+    "topics": "Graph Theory",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There is an undirected **star** graph consisting of `n` nodes labeled from `1` to `n`. A star graph is a graph where there is one **center** node and **exactly** `n - 1` edges that connect the center node with every other node.\n\nYou are given a 2D integer array `edges` where each <code>edges[i] = [u<sub>i</sub>, v<sub>i</sub>]</code> indicates that there is an edge between the nodes <code>u<sub>i</sub></code> and <code>v<sub>i</sub></code>. Return the center of the given star graph.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/02/24/star_graph.png)\n\n```\nInput: edges = [[1,2],[2,3],[4,2]]\nOutput: 2\nExplanation: As shown in the figure above, node 2 is connected to every other node, so 2 is the center.\n```"
+            },
+            {
+                "content": "```\nInput: edges = [[1,2],[5,1],[1,3],[1,4]]\nOutput: 1\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>3 <= n <= 10<sup>5</sup></code>\n- `edges.length == n - 1`\n- `edges[i].length == 2`\n- <code>1 <= u<sub>i</sub>, v<sub>i</sub> <= n</code>\n- <code>u<sub>i</sub> != v<sub>i</sub></code>\n- The given `edges` represent a valid star graph.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "find_center",
+    "helpers_run_signature": "(solution_class: type, edges: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.find_center(edges)",
+    "helpers_assert_name": "find_center",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_find_center, run_find_center\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindCenterOfStarGraph",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "find_center",
+                "signature": "(self, edges: list[list[int]]) -> int",
+                "body": "        # TODO: Implement find_center\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_find_center",
+                "signature": "(self, edges: list[list[int]], expected: int)",
+                "parametrize": "edges, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 2], [2, 3], [4, 2]], 2)",
+                        "([[1, 2], [5, 1], [1, 3], [1, 4]], 1)",
+                        "([[1, 2], [1, 3]], 1)",
+                        "([[2, 1], [3, 1]], 1)",
+                        "([[1, 2], [3, 2]], 2)",
+                        "([[3, 1], [2, 3]], 3)",
+                        "([[3, 1], [3, 2]], 3)",
+                        "([[4, 1], [4, 2], [4, 3]], 4)",
+                        "([[1, 4], [2, 4], [3, 4]], 4)",
+                        "([[3, 5], [3, 2], [3, 1], [4, 3]], 3)",
+                        "([[5, 6], [4, 6], [6, 3], [6, 1], [2, 6]], 6)",
+                        "([[8, 4], [4, 2], [6, 4], [4, 1], [7, 4], [4, 3], [4, 5]], 4)",
+                        "([[4, 3], [3, 5], [9, 3], [2, 3], [3, 1], [3, 6], [7, 3], [8, 3], [3, 10]], 3)",
+                        "([[12, 1], [2, 12], [10, 12], [5, 12], [12, 6], [7, 12], [12, 8], [3, 12], [11, 12], [4, 12], [9, 12]], 12)"
+                    ]
+                },
+                "body": "        result = run_find_center(Solution, edges)\n        assert_find_center(result, expected)"
+            },
+            {
+                "name": "test_find_center_near_limits",
+                "signature": "(self, edges: list[list[int]], expected: int)",
+                "parametrize": "edges, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([[1, i] for i in range(2, 100001)], 1, id=\"first-center\")",
+                        "pytest.param([[i, 100000] for i in range(1, 100000)], 100000, id=\"last-center\")"
+                    ]
+                },
+                "body": "        result = run_find_center(Solution, edges)\n        assert_find_center(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_find_center, assert_find_center\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nedges = [[1, 2], [2, 3], [4, 2]]\nexpected = 2",
+    "playground_run": "result = run_find_center(Solution, edges)\nresult",
+    "playground_assert": "assert_find_center(result, expected)"
+}
