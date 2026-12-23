@@ -1,2 +1,0 @@
-- **Automated checks**: nothing runs the README and quickstart commands against the package, so colliding commands and a failing uv install path went unnoticed (README.md, docs/site/).
-- **Tool economy**: `scripts/problem_creation/batch.py regenerate` leaves an untracked `playground.ipynb` in the problem folder and an unformatted `README.md` until `bake lint` runs.

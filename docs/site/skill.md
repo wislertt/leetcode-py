@@ -49,7 +49,7 @@ Each problem lands as `<problem_name>/` in the output directory, with six files:
 
 - `README.md` - the problem statement
 - `solution.py` - implementation with a TODO stub
-- `test_solution.py` - parametrized pytest suite, 10+ cases
+- `test_solution.py` - parametrized pytest suite, 11+ cases
 - `helpers.py` - `run_*` / `assert_*` functions
 - `playground.ipynb` - scratchpad notebook
 - `__init__.py` - empty package file

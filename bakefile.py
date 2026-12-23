@@ -153,6 +153,7 @@ class MyBakebook(
     ci: bool = False
     problem: str = "maximum_split_of_positive_even_integers"
 
+    # Staged template changed: restore the file and bake.lock, `bake mc sync`, then edit blocks
     def _get_managed_files(self) -> dict[str, ManagedFile]:
         # TODO: give bakelib's template a block above "Read first" and a setup section a repo can
         # leave out, then drop this copy

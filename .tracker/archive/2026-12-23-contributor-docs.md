@@ -1,3 +1,0 @@
-- **Navigation**: after a change to a staged template in `bakefile.py`, restore the managed file and `bake.lock`, run `bake mc sync`, then edit the blocks. With the blocks edited first, `bake lint` fails on `managed-content-drift`.
-- **Coding standards**: `ManagedFile.insert` puts its text above the hook marker, so a pattern in `bakefile.py` that cuts a template section up to the next hook also cuts inserted sections such as "Workflow". `bake lint` passed with the section gone.
-- **Read**: CONTRIBUTING.md, CODING_STANDARDS.md, docs/agents/steering.md, docs/agents/debrief.md

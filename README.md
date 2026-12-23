@@ -19,7 +19,7 @@
 
 # leetcode-py
 
-A Python package to generate professional LeetCode practice environments: a problem README, a typed solution stub, a parametrized pytest suite with 10+ cases, helpers, and a playground notebook, all from JSON templates. Full documentation lives at [leetcode-py.wisl.dev](https://leetcode-py.wisl.dev).
+A Python package to generate professional LeetCode practice environments: a problem README, a typed solution stub, a parametrized pytest suite with 11+ cases, helpers, and a playground notebook, all from JSON templates. Full documentation lives at [leetcode-py.wisl.dev](https://leetcode-py.wisl.dev).
 
 ## 🚀 Quick Start
 

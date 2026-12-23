@@ -124,7 +124,7 @@ Pass: `No changes found in any of the specified tags.` For a `Missing` line, fol
 bake check-test-cases
 ```
 
-CI runs the same command, and it fails a problem with 10 cases or fewer. Add checked cases to the JSON, then rebuild the other files by "Problem folders" in `CODING_STANDARDS.md`. Run 3.2 again after any regeneration, because it formats the new files.
+CI runs the same command, and it fails a problem with fewer cases than the [`problem-creation` skill](../problem-creation/SKILL.md) requires. Add checked cases to the JSON, then rebuild the other files by "Problem folders" in `CODING_STANDARDS.md`. Run 3.2 again after any regeneration, because it formats the new files.
 
 ### 3.5 Consistency
 

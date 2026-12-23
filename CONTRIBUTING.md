@@ -50,7 +50,7 @@ Keep `--fast`: without it, `bake setup-dev` on macOS also upgrades every Homebre
 
     Without `GH_TOKEN`, `bake lint --all-tiers` can warn about a GitHub rate limit and still pass.
 
-4. Commit everything that `git status` lists. One problem changes about 30 files:
+4. Commit everything that `git status` lists. One problem changes 30 to 40 files:
 
     - `src/leetcode_py/cli/resources/leetcode/json/problems/<problem_name>.json`, and `json/tags.json5` if you added a tag.
     - `leetcode/<problem_name>/`, with `playground.py` and no `playground.ipynb`.
@@ -66,7 +66,7 @@ Keep `--fast`: without it, `bake setup-dev` on macOS also upgrades every Homebre
 
 5. Before you open the pull request, check that:
 
-    - The commit holds no `bakefile.py` change and no `.tracker/` file. Undo `bakefile.py` with `git restore --source=origin/main bakefile.py`, then commit.
+    - The commit holds no `bakefile.py` change and no `.tracker/` file. Undo a `bakefile.py` change with `git fetch upstream && git restore --source="$(git merge-base HEAD upstream/main)" bakefile.py && git commit -am "chore: keep bakefile.py unchanged"`.
     - The statement and examples in `leetcode/<problem_name>/README.md` match LeetCode, and its images load.
     - `solution.py` states the real time and space complexity.
     - The title is a [Conventional Commit](https://www.conventionalcommits.org/), such as `feat: add climbing stairs`.

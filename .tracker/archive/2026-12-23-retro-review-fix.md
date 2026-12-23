@@ -1,2 +1,0 @@
-- **Navigation**: `batch.py regenerate <name>` leaves `docs/site/problems/<name>.mdx` stale until `scripts/gen_problems.py` runs (`bake lint` runs it), and "Problem folders" in `CODING_STANDARDS.md` does not say so.
-- **Read**: `CODING_STANDARDS.md`, `docs/agents/debrief.md`

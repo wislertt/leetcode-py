@@ -37,8 +37,8 @@ Check each printed line before you spawn it:
 
     When the lookup fails twice, use the page's list, and search the other problems' JSON files for each name. Report a name that none of them has.
 
-- An example's explanation in a web copy can be wrong (4 of 75 premium problems): check each against the reference and correct it.
-- Before you replace a mirror's image URL (`fastly.jsdelivr.net/gh/doocs`) with another, `curl` it, and keep it when it answers 200.
+- An example's explanation in a web copy can be wrong: check each against the reference and correct it.
+- Before you replace a mirror's image URL (`fastly.jsdelivr.net/gh/doocs`) with another, `curl` it, and keep it when it answers 200. Otherwise use the `assets.leetcode.com` link.
 - The page has only 2 or 3 examples, so you invent most cases. Check them all with a reference implementation (`TreeNode[int].from_list` for trees).
 - Design problem (its class is not `Solution`): model the JSON on `design_hit_counter.json`.
 - Output that grows exponentially: model the JSON on `n_queens.json`, which compares full sorted lists for small inputs and only the count for large ones.
