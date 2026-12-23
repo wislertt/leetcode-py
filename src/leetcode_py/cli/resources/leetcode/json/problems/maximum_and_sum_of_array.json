@@ -1,0 +1,94 @@
+{
+    "problem_name": "maximum_and_sum_of_array",
+    "solution_class_name": "Solution",
+    "problem_number": "2172",
+    "problem_title": "Maximum AND Sum of Array",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming, Bit Manipulation, Bitmask",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an integer array `nums` of length `n` and an integer `numSlots` such that `2 * numSlots >= n`. There are `numSlots` slots numbered from `1` to `numSlots`.\n\nYou have to place all `n` integers into the slots such that each slot contains at **most** two numbers. The **AND sum** of a given placement is the sum of the **bitwise** `AND` of every number with its respective slot number.\n\n- For example, the **AND sum** of placing the numbers `[1, 3]` into slot <u>`1`</u> and `[4, 6]` into slot <u>`2`</u> is equal to <code>(1 AND <u>1</u>) + (3 AND <u>1</u>) + (4 AND <u>2</u>) + (6 AND <u>2</u>) = 1 + 1 + 0 + 2 = 4</code>.\n\nReturn *the maximum possible **AND sum** of* `nums` *given* `numSlots` *slots.*",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [1,2,3,4,5,6], numSlots = 3\nOutput: 9\nExplanation: One possible placement is [1, 4] into slot 1, [2, 6] into slot 2, and [3, 5] into slot 3.\nThis gives the maximum AND sum of (1 AND 1) + (4 AND 1) + (2 AND 2) + (6 AND 2) + (3 AND 3) + (5 AND 3) = 1 + 0 + 2 + 2 + 3 + 1 = 9.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,3,10,4,7,1], numSlots = 9\nOutput: 24\nExplanation: One possible placement is [1, 1] into slot 1, [3] into slot 3, [4] into slot 4, [7] into slot 7, and [10] into slot 9.\nThis gives the maximum AND sum of (1 AND 1) + (1 AND 1) + (3 AND 3) + (4 AND 4) + (7 AND 7) + (10 AND 9) = 1 + 1 + 3 + 4 + 7 + 8 = 24.\nNote that slots 2, 5, 6, and 8 are empty which is permitted.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == nums.length`\n- `1 <= numSlots <= 9`\n- `1 <= n <= 2 * numSlots`\n- `1 <= nums[i] <= 15`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "maximum_and_sum",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], num_slots: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.maximum_and_sum(nums, num_slots)",
+    "helpers_assert_name": "maximum_and_sum",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_maximum_and_sum, run_maximum_and_sum\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumAndSumOfArray",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "maximum_and_sum",
+                "signature": "(self, nums: list[int], num_slots: int) -> int",
+                "body": "        # TODO: Implement maximum_and_sum\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_maximum_and_sum",
+                "signature": "(self, nums: list[int], num_slots: int, expected: int)",
+                "parametrize": "nums, num_slots, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3, 4, 5, 6], 3, 9)",
+                        "([1, 3, 10, 4, 7, 1], 9, 24)",
+                        "([1], 1, 1)",
+                        "([2], 1, 0)",
+                        "([15, 15], 1, 2)",
+                        "([15], 9, 9)",
+                        "([8], 9, 8)",
+                        "([5, 5, 5, 5], 2, 2)",
+                        "([1, 2, 3, 4], 2, 5)",
+                        "([4, 3, 2, 1], 2, 5)",
+                        "([8, 8, 8, 8, 8, 8], 8, 16)",
+                        "([14, 7, 9, 8, 15, 3, 2, 1], 4, 18)",
+                        "([15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15], 9, 90)",
+                        "([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 9, 10)",
+                        "([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 1, 2, 3], 9, 90)",
+                        "([15, 5, 1, 7], 3, 8)",
+                        "([1, 5, 8, 6, 11, 8, 1, 11], 5, 17)",
+                        "([5, 6, 7, 8, 12, 7, 7], 7, 35)",
+                        "([3, 15, 13, 12, 12, 15, 11, 4, 15, 15], 9, 67)"
+                    ]
+                },
+                "body": "        result = run_maximum_and_sum(Solution, nums, num_slots)\n        assert_maximum_and_sum(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_maximum_and_sum, assert_maximum_and_sum\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [1, 2, 3, 4, 5, 6]\nnum_slots = 3\nexpected = 9",
+    "playground_run": "result = run_maximum_and_sum(Solution, nums, num_slots)\nresult",
+    "playground_assert": "assert_maximum_and_sum(result, expected)"
+}

@@ -1,0 +1,106 @@
+{
+    "problem_name": "earliest_possible_day_of_full_bloom",
+    "solution_class_name": "Solution",
+    "problem_number": "2136",
+    "problem_title": "Earliest Possible Day of Full Bloom",
+    "difficulty": "Hard",
+    "topics": "Array, Greedy, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You have `n` flower seeds. Every seed must be planted first before it can begin to grow, then bloom. Planting a seed takes time and so does the growth of a seed. You are given two **0-indexed** integer arrays `plantTime` and `growTime`, of length `n` each:\n\n- `plantTime[i]` is the number of **full days** it takes you to **plant** the i<sup>th</sup> seed. Every day, you can work on planting exactly one seed. You **do not** have to work on planting the same seed on consecutive days, but the planting of a seed is not complete **until** you have worked `plantTime[i]` days on planting it in total.\n- `growTime[i]` is the number of **full days** it takes the i<sup>th</sup> seed to grow after being completely planted. **After** the last day of its growth, the flower **blooms** and stays bloomed forever.\n\nFrom the beginning of day `0`, you can plant the seeds in **any** order.\n\nReturn *the **earliest** possible day where **all** seeds are blooming*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/12/21/1.png)\n\n```\nInput: plantTime = [1,4,3], growTime = [2,3,1]\nOutput: 9\nExplanation: The grayed out pots represent planting days, colored pots represent growing days, and the flower represents the day it blooms.\nOne optimal way is:\nOn day 0, plant the 0th seed. The seed grows for 2 full days and blooms on day 3.\nOn days 1, 2, 3, and 4, plant the 1st seed. The seed grows for 3 full days and blooms on day 8.\nOn days 5, 6, and 7, plant the 2nd seed. The seed grows for 1 full day and blooms on day 9.\nThus, on day 9, all the seeds are blooming.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/12/21/2.png)\n\n```\nInput: plantTime = [1,2,3,2], growTime = [2,1,2,1]\nOutput: 9\nExplanation: The grayed out pots represent planting days, colored pots represent growing days, and the flower represents the day it blooms.\nOne optimal way is:\nOn day 1, plant the 0th seed. The seed grows for 2 full days and blooms on day 4.\nOn days 0 and 3, plant the 1st seed. The seed grows for 1 full day and blooms on day 5.\nOn days 2, 4, and 5, plant the 2nd seed. The seed grows for 2 full days and blooms on day 8.\nOn days 6 and 7, plant the 3rd seed. The seed grows for 1 full day and blooms on day 9.\nThus, on day 9, all the seeds are blooming.\n```"
+            },
+            {
+                "content": "```\nInput: plantTime = [1], growTime = [1]\nOutput: 2\nExplanation: On day 0, plant the 0th seed. The seed grows for 1 full day and blooms on day 2.\nThus, on day 2, all the seeds are blooming.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == plantTime.length == growTime.length`\n- `1 <= n <= 10^5`\n- `1 <= plantTime[i], growTime[i] <= 10^4`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "earliest_full_bloom",
+    "helpers_run_signature": "(solution_class: type, plant_time: list[int], grow_time: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.earliest_full_bloom(plant_time, grow_time)",
+    "helpers_assert_name": "earliest_full_bloom",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_earliest_full_bloom, run_earliest_full_bloom\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "EarliestPossibleDayOfFullBloom",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "earliest_full_bloom",
+                "signature": "(self, plant_time: list[int], grow_time: list[int]) -> int",
+                "body": "        # TODO: Implement earliest_full_bloom\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_earliest_full_bloom",
+                "signature": "(self, plant_time: list[int], grow_time: list[int], expected: int)",
+                "parametrize": "plant_time, grow_time, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 4, 3], [2, 3, 1], 9)",
+                        "([1, 2, 3, 2], [2, 1, 2, 1], 9)",
+                        "([1], [1], 2)",
+                        "([10000], [10000], 20000)",
+                        "([1, 1], [1, 1], 3)",
+                        "([10000, 1], [1, 10000], 10002)",
+                        "([2, 2, 2], [3, 3, 3], 9)",
+                        "([1, 2, 3, 4, 5], [1, 2, 3, 4, 5], 16)",
+                        "([5, 4, 3, 2, 1], [1, 2, 3, 4, 5], 16)",
+                        "([3, 1, 4, 1, 5, 2], [2, 7, 1, 8, 2, 8], 17)",
+                        "([3, 1], [9, 8], 12)",
+                        "([4, 4, 1, 5], [2, 5, 8, 4], 16)",
+                        "([7, 8, 9, 7, 4], [8, 1, 8, 7, 3], 36)",
+                        "([3, 8, 8, 8, 7, 3], [2, 4, 2, 2, 2, 2], 39)",
+                        "([7, 3, 3, 4, 3, 8, 5], [3, 9, 7, 4, 1, 8, 3], 34)"
+                    ]
+                },
+                "body": "        result = run_earliest_full_bloom(Solution, plant_time, grow_time)\n        assert_earliest_full_bloom(result, expected)"
+            },
+            {
+                "name": "test_earliest_full_bloom_near_limits",
+                "signature": "(self, plant_time: list[int], grow_time: list[int], expected: int)",
+                "parametrize": "plant_time, grow_time, expected",
+                "test_cases": {
+                    "list": [
+                        "([10000] * 100000, [10000] * 100000, 1000010000)",
+                        "([1] * 100000, [1] * 100000, 100001)"
+                    ]
+                },
+                "body": "        result = run_earliest_full_bloom(Solution, plant_time, grow_time)\n        assert_earliest_full_bloom(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_earliest_full_bloom, assert_earliest_full_bloom\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nplant_time = [1, 4, 3]\ngrow_time = [2, 3, 1]\nexpected = 9",
+    "playground_run": "result = run_earliest_full_bloom(Solution, plant_time, grow_time)\nresult",
+    "playground_assert": "assert_earliest_full_bloom(result, expected)"
+}

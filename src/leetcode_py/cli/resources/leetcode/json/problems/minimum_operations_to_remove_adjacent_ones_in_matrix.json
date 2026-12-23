@@ -1,0 +1,111 @@
+{
+    "problem_name": "minimum_operations_to_remove_adjacent_ones_in_matrix",
+    "solution_class_name": "Solution",
+    "problem_number": "2123",
+    "problem_title": "Minimum Operations to Remove Adjacent Ones in Matrix",
+    "difficulty": "Hard",
+    "topics": "Array, Depth-First Search, Graph Theory, Matrix, Edmonds–Karp Algorithm, MPM Algorithm, Push-Relabel Algorithm, Flow Network, Dinic's Algorithm",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** binary matrix `grid`. In one operation, you can flip any `1` in `grid` to be `0`.\n\nA binary matrix is **well-isolated** if there is no `1` in the matrix that is **4-directionally connected** (i.e., horizontal and vertical) to another `1`.\n\nReturn *the minimum number of operations to make* `grid` ***well-isolated***.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/2100-2199/2123.Minimum%20Operations%20to%20Remove%20Adjacent%20Ones%20in%20Matrix/images/image-20211223181501-1.png)\n\n```\nInput: grid = [[1,1,0],[0,1,1],[1,1,1]]\nOutput: 3\nExplanation: Use 3 operations to change grid[0][1], grid[1][2], and grid[2][1] to 0.\nAfter, no more 1's are 4-directionally connected and grid is well-isolated.\n```"
+            },
+            {
+                "content": "![Example 2](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/2100-2199/2123.Minimum%20Operations%20to%20Remove%20Adjacent%20Ones%20in%20Matrix/images/image-20211223181518-2.png)\n\n```\nInput: grid = [[0,0,0],[0,0,0],[0,0,0]]\nOutput: 0\nExplanation: There are no 1's in grid and it is well-isolated.\nNo operations were done so return 0.\n```"
+            },
+            {
+                "content": "![Example 3](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/2100-2199/2123.Minimum%20Operations%20to%20Remove%20Adjacent%20Ones%20in%20Matrix/images/image-20211223181817-3.png)\n\n```\nInput: grid = [[0,1],[1,0]]\nOutput: 0\nExplanation: None of the 1's are 4-directionally connected and grid is well-isolated.\nNo operations were done so return 0.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `m == grid.length`\n- `n == grid[i].length`\n- `1 <= m, n <= 300`\n- `grid[i][j]` is either `0` or `1`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_operations",
+    "helpers_run_signature": "(solution_class: type, grid: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_operations(grid)",
+    "helpers_assert_name": "minimum_operations",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_operations, run_minimum_operations\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumOperationsToRemoveAdjacentOnesInMatrix",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_operations",
+                "signature": "(self, grid: list[list[int]]) -> int",
+                "body": "        # TODO: Implement minimum_operations\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_operations",
+                "signature": "(self, grid: list[list[int]], expected: int)",
+                "parametrize": "grid, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 1, 0], [0, 1, 1], [1, 1, 1]], 3)",
+                        "([[0, 0, 0], [0, 0, 0], [0, 0, 0]], 0)",
+                        "([[0, 1], [1, 0]], 0)",
+                        "([[0]], 0)",
+                        "([[1]], 0)",
+                        "([[1, 1]], 1)",
+                        "([[1], [1], [1]], 1)",
+                        "([[1, 1, 1, 1, 1]], 2)",
+                        "([[1, 1], [1, 1]], 2)",
+                        "([[1, 1, 1], [1, 1, 1], [1, 1, 1]], 4)",
+                        "([[0, 1, 0], [1, 1, 1], [0, 1, 0]], 1)",
+                        "([[1, 1, 1], [1, 0, 1], [1, 1, 1]], 4)",
+                        "([[1, 0, 1], [1, 1, 1], [1, 0, 1]], 2)",
+                        "([[0, 1, 0, 1, 1], [0, 1, 1, 0, 1]], 2)",
+                        "([[1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 1, 1]], 3)",
+                        "([[1, 1, 1, 1], [0, 0, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]], 7)",
+                        "([[1, 1, 1, 1, 1], [1, 0, 0, 0, 1], [0, 1, 1, 1, 1], [1, 0, 0, 0, 0]], 5)",
+                        "([[1, 1, 1], [1, 1, 0], [1, 1, 1], [0, 1, 1], [1, 0, 1]], 4)"
+                    ]
+                },
+                "body": "        result = run_minimum_operations(Solution, grid)\n        assert_minimum_operations(result, expected)"
+            },
+            {
+                "name": "test_minimum_operations_near_limits",
+                "signature": "(self, grid: list[list[int]], expected: int)",
+                "parametrize": "grid, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([[1] * 300 for _ in range(300)], 45000, id='all-ones')",
+                        "pytest.param([[(r + c) % 2 for c in range(300)] for r in range(300)], 0, id='checkerboard')",
+                        "pytest.param([[1] * 300], 150, id='single-row')",
+                        "pytest.param([[int(r % 2 == 0 or c == (299 if r % 4 == 1 else 0)) for c in range(300)] for r in range(299)], 22574, id='serpentine')"
+                    ]
+                },
+                "body": "        result = run_minimum_operations(Solution, grid)\n        assert_minimum_operations(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_operations, assert_minimum_operations\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ngrid = [[1, 1, 0], [0, 1, 1], [1, 1, 1]]\nexpected = 3",
+    "playground_run": "result = run_minimum_operations(Solution, grid)\nresult",
+    "playground_assert": "assert_minimum_operations(result, expected)"
+}

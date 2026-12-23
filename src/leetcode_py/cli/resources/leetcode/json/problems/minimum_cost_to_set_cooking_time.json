@@ -1,0 +1,93 @@
+{
+    "problem_name": "minimum_cost_to_set_cooking_time",
+    "solution_class_name": "Solution",
+    "problem_number": "2162",
+    "problem_title": "Minimum Cost to Set Cooking Time",
+    "difficulty": "Medium",
+    "topics": "Math, Enumeration",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A generic microwave supports cooking times for:\n\n- at least `1` second.\n- at most `99` minutes and `99` seconds.\n\nTo set the cooking time, you push **at most four digits**. The microwave normalizes what you push as four digits by **prepending zeroes**. It interprets the **first** two digits as the minutes and the **last** two digits as the seconds. It then **adds** them up as the cooking time. For example,\n\n- You push `9` `5` `4` (three digits). It is normalized as `0954` and interpreted as `9` minutes and `54` seconds.\n- You push `0` `0` `0` `8` (four digits). It is interpreted as `0` minutes and `8` seconds.\n- You push `8` `0` `9` `0`. It is interpreted as `80` minutes and `90` seconds.\n- You push `8` `1` `3` `0`. It is interpreted as `81` minutes and `30` seconds.\n\nYou are given integers `startAt`, `moveCost`, `pushCost`, and `targetSeconds`. **Initially**, your finger is on the digit `startAt`. Moving the finger above **any specific digit** costs `moveCost` units of fatigue. Pushing the digit below the finger **once** costs `pushCost` units of fatigue.\n\nThere can be multiple ways to set the microwave to cook for `targetSeconds` seconds but you are interested in the way with the minimum cost.\n\nReturn *the **minimum cost** to set* `targetSeconds` *seconds of cooking time*.\n\nRemember that one minute consists of `60` seconds.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/12/30/1.png)\n\n```\nInput: startAt = 1, moveCost = 2, pushCost = 1, targetSeconds = 600\nOutput: 6\nExplanation: The following are the possible ways to set the cooking time.\n- 1 0 0 0, interpreted as 10 minutes and 0 seconds.\n  The finger is already on digit 1, pushes 1 (with cost 1), moves to 0 (with cost 2), pushes 0 (with cost 1), pushes 0 (with cost 1), and pushes 0 (with cost 1).\n  The cost is: 1 + 2 + 1 + 1 + 1 = 6. This is the minimum cost.\n- 0 9 6 0, interpreted as 9 minutes and 60 seconds. That is also 600 seconds.\n  The finger moves to 0 (with cost 2), pushes 0 (with cost 1), moves to 9 (with cost 2), pushes 9 (with cost 1), moves to 6 (with cost 2), pushes 6 (with cost 1), moves to 0 (with cost 2), and pushes 0 (with cost 1).\n  The cost is: 2 + 1 + 2 + 1 + 2 + 1 + 2 + 1 = 12.\n- 9 6 0, normalized as 0960 and interpreted as 9 minutes and 60 seconds.\n  The finger moves to 9 (with cost 2), pushes 9 (with cost 1), moves to 6 (with cost 2), pushes 6 (with cost 1), moves to 0 (with cost 2), and pushes 0 (with cost 1).\n  The cost is: 2 + 1 + 2 + 1 + 2 + 1 = 9.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/12/30/2.png)\n\n```\nInput: startAt = 0, moveCost = 1, pushCost = 2, targetSeconds = 76\nOutput: 6\nExplanation: The optimal way is to push two digits: 7 6, interpreted as 76 seconds.\nThe finger moves to 7 (with cost 1), pushes 7 (with cost 2), moves to 6 (with cost 1), and pushes 6 (with cost 2). The total cost is: 1 + 2 + 1 + 2 = 6\nNote other possible ways are 0076, 076, 0116, and 116, but none of them produces the minimum cost.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `0 <= startAt <= 9`\n- `1 <= moveCost, pushCost <= 10^5`\n- `1 <= targetSeconds <= 6039`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_cost_set_time",
+    "helpers_run_signature": "(solution_class: type, start_at: int, move_cost: int, push_cost: int, target_seconds: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_cost_set_time(start_at, move_cost, push_cost, target_seconds)",
+    "helpers_assert_name": "min_cost_set_time",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_cost_set_time, run_min_cost_set_time\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumCostToSetCookingTime",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_cost_set_time",
+                "signature": "(self, start_at: int, move_cost: int, push_cost: int, target_seconds: int) -> int",
+                "body": "        # TODO\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_cost_set_time",
+                "signature": "(self, start_at: int, move_cost: int, push_cost: int, target_seconds: int, expected: int)",
+                "parametrize": "start_at, move_cost, push_cost, target_seconds, expected",
+                "test_cases": {
+                    "list": [
+                        "(1, 2, 1, 600, 6)",
+                        "(0, 1, 2, 76, 6)",
+                        "(0, 1, 1, 1, 2)",
+                        "(9, 100000, 100000, 6039, 400000)",
+                        "(5, 1, 1, 60, 4)",
+                        "(6, 5, 1, 60, 7)",
+                        "(0, 1, 1, 99, 3)",
+                        "(1, 1, 1, 100, 5)",
+                        "(9, 3, 7, 6000, 34)",
+                        "(7, 100000, 1, 5999, 300004)",
+                        "(2, 1, 100000, 6000, 400003)",
+                        "(8, 1, 1, 8, 1)",
+                        "(8, 77459, 56127, 3149, 456885)",
+                        "(4, 25090, 53978, 2721, 266092)",
+                        "(2, 26029, 96060, 4858, 488356)",
+                        "(5, 60870, 89618, 2558, 601952)",
+                        "(3, 96899, 74591, 1256, 685960)",
+                        "(4, 71315, 22013, 5272, 373312)"
+                    ]
+                },
+                "body": "        result = run_min_cost_set_time(Solution, start_at, move_cost, push_cost, target_seconds)\n        assert_min_cost_set_time(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_cost_set_time, assert_min_cost_set_time\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nstart_at = 1\nmove_cost = 2\npush_cost = 1\ntarget_seconds = 600\nexpected = 6",
+    "playground_run": "result = run_min_cost_set_time(Solution, start_at, move_cost, push_cost, target_seconds)\nresult",
+    "playground_assert": "assert_min_cost_set_time(result, expected)"
+}

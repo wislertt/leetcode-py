@@ -307,6 +307,15 @@ UNSCRAPABLE_HANDLED = [
     (2093, "minimum-cost-to-reach-city-with-discounts"),
     (2098, "subsequence-of-size-k-with-the-largest-even-sum"),
     (2107, "number-of-unique-flavors-after-sharing-k-candies"),
+    (2113, "elements-in-array-after-removing-and-replacing-elements"),
+    (2123, "minimum-operations-to-remove-adjacent-ones-in-matrix"),
+    (2128, "remove-all-ones-with-row-and-column-flips"),
+    (2137, "pour-water-between-buckets-to-make-water-levels-equal"),
+    (2143, "choose-numbers-from-two-arrays-in-range"),
+    (2152, "minimum-number-of-lines-to-cover-points"),
+    (2158, "amount-of-new-area-painted-each-day"),
+    (2168, "unique-substrings-with-equal-digit-frequency"),
+    (2174, "remove-all-ones-with-row-and-column-flips-ii"),
 ]
 
 # Todo queue in discovery order. Move a tuple into UNSCRAPABLE_HANDLED once the
@@ -509,6 +518,13 @@ NON_PYTHON_PROBLEMS = [
     (2072, "the-winner-university"),
     (2082, "the-number-of-rich-customers"),
     (2084, "drop-type-1-orders-for-customers-with-type-0-orders"),
+    (2112, "the-airport-with-the-most-traffic"),
+    (2118, "build-the-equation"),
+    (2142, "the-number-of-passengers-in-each-bus-i"),
+    (2153, "the-number-of-passengers-in-each-bus-ii"),
+    (2159, "order-two-columns-independently"),
+    (2173, "longest-winning-streak"),
+    (2175, "the-change-in-global-rankings"),
 ]
 
 

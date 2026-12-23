@@ -1,0 +1,105 @@
+{
+    "problem_name": "maximum_number_of_words_found_in_sentences",
+    "solution_class_name": "Solution",
+    "problem_number": "2114",
+    "problem_title": "Maximum Number of Words Found in Sentences",
+    "difficulty": "Easy",
+    "topics": "Array, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A **sentence** is a list of **words** that are separated by a single space with no leading or trailing spaces.\n\nYou are given an array of strings `sentences`, where each `sentences[i]` represents a single **sentence**.\n\nReturn *the **maximum number of words** that appear in a single sentence*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: sentences = [\"alice and bob love leetcode\", \"i think so too\", \"this is great thanks very much\"]\nOutput: 6\nExplanation:\n- The first sentence, \"alice and bob love leetcode\", has 5 words in total.\n- The second sentence, \"i think so too\", has 4 words in total.\n- The third sentence, \"this is great thanks very much\", has 6 words in total.\nThus, the maximum number of words in a single sentence comes from the third sentence, which has 6 words.\n```"
+            },
+            {
+                "content": "```\nInput: sentences = [\"please wait\", \"continue to fight\", \"continue to win\"]\nOutput: 3\nExplanation: It is possible that multiple sentences contain the same number of words.\nIn this example, the second and third sentences (underlined) have the same number of words.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= sentences.length <= 100`\n- `1 <= sentences[i].length <= 100`\n- `sentences[i]` consists only of lowercase English letters and `' '` only.\n- `sentences[i]` does not have leading or trailing spaces.\n- All the words in `sentences[i]` are separated by a single space.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "most_words_found",
+    "helpers_run_signature": "(solution_class: type, sentences: list[str])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.most_words_found(sentences)",
+    "helpers_assert_name": "most_words_found",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_most_words_found, run_most_words_found\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumNumberOfWordsFoundInSentences",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "most_words_found",
+                "signature": "(self, sentences: list[str]) -> int",
+                "body": "        # TODO: Implement most_words_found\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_most_words_found",
+                "signature": "(self, sentences: list[str], expected: int)",
+                "parametrize": "sentences, expected",
+                "test_cases": {
+                    "list": [
+                        "(['alice and bob love leetcode', 'i think so too', 'this is great thanks very much'], 6)",
+                        "(['please wait', 'continue to fight', 'continue to win'], 3)",
+                        "(['a'], 1)",
+                        "(['hello'], 1)",
+                        "(['a b c d e'], 5)",
+                        "(['one', 'two', 'three'], 1)",
+                        "(['same words here', 'same words here'], 3)",
+                        "(['a b c d', 'a b c', 'a b', 'a'], 4)",
+                        "(['a', 'a b', 'a b c', 'a b c d'], 4)",
+                        "(['short', 'a much longer sentence sits in the middle', 'tiny one'], 8)",
+                        "(['supercalifragilisticexpialidocious', 'a b'], 2)",
+                        "(['z z z z z z z z', 'abcdefghij klmnopqrst'], 8)",
+                        "(['byxc b', 'acb bz'], 2)",
+                        "(['c bzba y', 'aa b za byy zax'], 5)",
+                        "(['xb z y c c', 'cxxz yzb yb ayba cb bc', 'zzyz za bax xxyy zay cb', 'zbyx a yzz cz bx'], 6)",
+                        "(['yc xccz cccc ca', 'aa b ybx aycx', 'xb ycaa aczy xcaa', 'ax aa'], 4)"
+                    ]
+                },
+                "body": "        result = run_most_words_found(Solution, sentences)\n        assert_most_words_found(result, expected)"
+            },
+            {
+                "name": "test_most_words_found_near_limits",
+                "signature": "(self, sentences: list[str], expected: int)",
+                "parametrize": "sentences, expected",
+                "test_cases": {
+                    "list": [
+                        "([' '.join(['a'] * 50)] * 100, 50)",
+                        "(['a' * 100] * 100, 1)",
+                        "(['a'] * 99 + [' '.join(['b'] * 50)], 50)"
+                    ]
+                },
+                "body": "        result = run_most_words_found(Solution, sentences)\n        assert_most_words_found(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_most_words_found, assert_most_words_found\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nsentences = ['please wait', 'continue to fight', 'continue to win']\nexpected = 3",
+    "playground_run": "result = run_most_words_found(Solution, sentences)\nresult",
+    "playground_assert": "assert_most_words_found(result, expected)"
+}

@@ -1,0 +1,102 @@
+{
+    "problem_name": "elements_in_array_after_removing_and_replacing_elements",
+    "solution_class_name": "Solution",
+    "problem_number": "2113",
+    "problem_title": "Elements in Array After Removing and Replacing Elements",
+    "difficulty": "Medium",
+    "topics": "Array",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** integer array `nums`. Initially on minute `0`, the array is unchanged. Every minute, the **leftmost** element in `nums` is removed until no elements remain. Then, every minute, one element is appended to the **end** of `nums`, in the order they were removed in, until the original array is restored. This process repeats indefinitely.\n\n- For example, the array `[0,1,2]` would change as follows: `[0,1,2] → [1,2] → [2] → [] → [0] → [0,1] → [0,1,2] → [1,2] → [2] → [] → [0] → [0,1] → [0,1,2] → ...`\n\nYou are also given a 2D integer array `queries` of size `n` where <code>queries[j] = [time<sub>j</sub>, index<sub>j</sub>]</code>. The answer to the <code>j<sup>th</sup></code> query is:\n\n- <code>nums[index<sub>j</sub>]</code> if <code>index<sub>j</sub> < nums.length</code> at minute <code>time<sub>j</sub></code>\n- `-1` if <code>index<sub>j</sub> >= nums.length</code> at minute <code>time<sub>j</sub></code>\n\nReturn *an integer array* `ans` *of size* `n` *where* `ans[j]` *is the answer to the* <code>j<sup>th</sup></code> *query*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [0,1,2], queries = [[0,2],[2,0],[3,2],[5,0]]\nOutput: [2,2,-1,0]\nExplanation:\nMinute 0: [0,1,2] - All elements are in the nums.\nMinute 1: [1,2]   - The leftmost element, 0, is removed.\nMinute 2: [2]     - The leftmost element, 1, is removed.\nMinute 3: []      - The leftmost element, 2, is removed.\nMinute 4: [0]     - 0 is added to the end of nums.\nMinute 5: [0,1]   - 1 is added to the end of nums.\n\nAt minute 0, nums[2] is 2.\nAt minute 2, nums[0] is 2.\nAt minute 3, nums[2] does not exist.\nAt minute 5, nums[0] is 0.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [2], queries = [[0,0],[1,0],[2,0],[3,0]]\nOutput: [2,-1,2,-1]\nExplanation:\nMinute 0: [2] - All elements are in the nums.\nMinute 1: []  - The leftmost element, 2, is removed.\nMinute 2: [2] - 2 is added to the end of nums.\nMinute 3: []  - The leftmost element, 2, is removed.\n\nAt minute 0, nums[0] is 2.\nAt minute 1, nums[0] does not exist.\nAt minute 2, nums[0] is 2.\nAt minute 3, nums[0] does not exist.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= nums.length <= 100`\n- `0 <= nums[i] <= 100`\n- `n == queries.length`\n- <code>1 <= n <= 10<sup>5</sup></code>\n- `queries[j].length == 2`\n- <code>0 <= time<sub>j</sub> <= 10<sup>5</sup></code>\n- <code>0 <= index<sub>j</sub> < nums.length</code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "element_in_nums",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], queries: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.element_in_nums(nums, queries)",
+    "helpers_assert_name": "element_in_nums",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_element_in_nums, run_element_in_nums\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ElementsInArrayAfterRemovingAndReplacingElements",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "element_in_nums",
+                "signature": "(self, nums: list[int], queries: list[list[int]]) -> list[int]",
+                "body": "        # TODO: Implement element_in_nums\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_element_in_nums",
+                "signature": "(self, nums: list[int], queries: list[list[int]], expected: list[int])",
+                "parametrize": "nums, queries, expected",
+                "body": "        result = run_element_in_nums(Solution, nums, queries)\n        assert_element_in_nums(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([0, 1, 2], [[0, 2], [2, 0], [3, 2], [5, 0]], [2, 2, -1, 0])",
+                        "([2], [[0, 0], [1, 0], [2, 0], [3, 0]], [2, -1, 2, -1])",
+                        "([0], [[100000, 0]], [0])",
+                        "([100], [[99999, 0]], [-1])",
+                        "([1, 2], [[0, 1], [1, 0], [1, 1], [2, 0], [3, 0], [3, 1], [4, 1]], [2, 2, -1, -1, 1, -1, 2])",
+                        "([5, 5, 5], [[1, 1], [1, 2], [4, 0], [4, 1]], [5, -1, 5, -1])",
+                        "([1, 2, 3, 4, 5], [[0, 4], [4, 0], [5, 0], [6, 0], [6, 1], [9, 3], [9, 4], [10, 4]], [5, 5, -1, 1, -1, 4, -1, 5])",
+                        "([9, 8, 7, 6], [[4, 0], [8, 3], [7, 2], [7, 3], [12, 0]], [-1, 6, 7, -1, -1])",
+                        "([10, 20, 30, 40, 50, 60], [[100000, 5], [99999, 0], [13, 1], [11, 4], [11, 5]], [-1, 40, 30, 50, -1])",
+                        "([1, 32, 33], [[17, 2], [5, 1], [17, 2], [17, 0], [9, 0], [17, 2]], [-1, 32, -1, 1, -1, -1])",
+                        "([47, 16, 14, 54], [[17, 0], [15, 2], [14, 2], [16, 3], [12, 2], [9, 0]], [16, 14, -1, 54, -1, 16])",
+                        "([67, 3, 88, 65, 26, 55, 8], [[32, 5], [35, 1], [34, 5], [20, 5], [30, 5], [28, 4]], [-1, -1, -1, -1, -1, 26])",
+                        "([74, 79, 9, 7, 6, 11, 100, 39, 10, 34], [[50, 1], [45, 6], [5, 4], [12, 2], [4, 8], [58, 5]], [-1, -1, 34, -1, -1, 11])"
+                    ]
+                }
+            },
+            {
+                "name": "test_element_in_nums_near_limits",
+                "signature": "(self, nums: list[int], queries: list[list[int]], expected: list[int])",
+                "parametrize": "nums, queries, expected",
+                "body": "        result = run_element_in_nums(Solution, nums, queries)\n        assert_element_in_nums(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([*range(100)], [[100000, 99]] * 100000, [99] * 100000)",
+                        "([100] * 100, [[99999, 0]] * 100000, [100] * 100000)",
+                        "([7], [[t, 0] for t in range(100000)], [7, -1] * 50000)"
+                    ]
+                },
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_element_in_nums, assert_element_in_nums\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [0, 1, 2]\nqueries = [[0, 2], [2, 0], [3, 2], [5, 0]]\nexpected = [2, 2, -1, 0]",
+    "playground_run": "result = run_element_in_nums(Solution, nums, queries)\nresult",
+    "playground_assert": "assert_element_in_nums(result, expected)"
+}

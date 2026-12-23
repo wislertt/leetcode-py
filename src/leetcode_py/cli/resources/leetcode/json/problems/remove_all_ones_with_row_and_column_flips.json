@@ -1,0 +1,109 @@
+{
+    "problem_name": "remove_all_ones_with_row_and_column_flips",
+    "solution_class_name": "Solution",
+    "problem_number": "2128",
+    "problem_title": "Remove All Ones With Row and Column Flips",
+    "difficulty": "Medium",
+    "topics": "Array, Math, Bit Manipulation, Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an `m x n` binary matrix `grid`.\n\nIn one operation, you can choose **any** row or column and flip each value in that row or column (i.e., changing all `0`'s to `1`'s, and all `1`'s to `0`'s).\n\nReturn `true` *if it is possible to remove all* `1`*'s from* `grid` using **any** number of operations or `false` otherwise.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2022/01/03/image-20220103191300-1.png)\n\n```\nInput: grid = [[0,1,0],[1,0,1],[0,1,0]]\nOutput: true\nExplanation: One possible way to remove all 1's from grid is to:\n- Flip the middle row\n- Flip the middle column\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2022/01/03/image-20220103181204-7.png)\n\n```\nInput: grid = [[1,1,0],[0,0,0],[0,0,0]]\nOutput: false\nExplanation: It is impossible to remove all 1's from grid.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2022/01/03/image-20220103181224-8.png)\n\n```\nInput: grid = [[0]]\nOutput: true\nExplanation: There are no 1's in grid.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `m == grid.length`\n- `n == grid[i].length`\n- `1 <= m, n <= 300`\n- `grid[i][j]` is either `0` or `1`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "remove_ones",
+    "helpers_run_signature": "(solution_class: type, grid: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.remove_ones(grid)",
+    "helpers_assert_name": "remove_ones",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_remove_ones, run_remove_ones\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "RemoveAllOnesWithRowAndColumnFlips",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "remove_ones",
+                "signature": "(self, grid: list[list[int]]) -> bool",
+                "body": "        # TODO: Implement remove_ones\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_remove_ones",
+                "signature": "(self, grid: list[list[int]], expected: bool)",
+                "parametrize": "grid, expected",
+                "test_cases": {
+                    "list": [
+                        "([[0, 1, 0], [1, 0, 1], [0, 1, 0]], True)",
+                        "([[1, 1, 0], [0, 0, 0], [0, 0, 0]], False)",
+                        "([[0]], True)",
+                        "([[1]], True)",
+                        "([[0, 1, 1, 0, 1]], True)",
+                        "([[1], [0], [1], [1]], True)",
+                        "([[1, 1], [1, 1]], True)",
+                        "([[1, 0], [0, 0]], False)",
+                        "([[1, 0, 1], [1, 0, 1], [0, 1, 0], [1, 0, 1]], True)",
+                        "([[0, 0, 0], [0, 0, 0], [0, 0, 1]], False)",
+                        "([[1, 0, 0], [0, 1, 0], [0, 0, 1]], False)",
+                        "([[0, 0, 1, 1], [1, 1, 0, 0], [0, 0, 1, 1]], True)",
+                        "([[1, 0, 1], [1, 0, 1], [0, 1, 0]], True)",
+                        "([[0, 0, 0], [1, 1, 1], [0, 0, 0], [0, 1, 1], [1, 1, 1]], False)",
+                        "([[0, 1, 1], [0, 1, 1], [1, 0, 0], [1, 0, 0], [0, 1, 1]], True)",
+                        "([[0, 0, 0, 0], [0, 0, 0, 0], [1, 1, 1, 0]], False)"
+                    ]
+                },
+                "body": "        result = run_remove_ones(Solution, grid)\n        assert_remove_ones(result, expected)"
+            },
+            {
+                "name": "test_remove_ones_near_limits",
+                "signature": "(self, grid: list[list[int]], expected: bool)",
+                "parametrize": "grid, expected",
+                "test_cases": {
+                    "list": [
+                        "([[0] * 300 for _ in range(300)], True)",
+                        "([[(i + j) % 2 for j in range(300)] for i in range(300)], True)",
+                        "([[int(i == 299 and j == 299) for j in range(300)] for i in range(300)], False)",
+                        "([[int(i == j) for j in range(300)] for i in range(300)], False)"
+                    ]
+                },
+                "body": "        result = run_remove_ones(Solution, grid)\n        assert_remove_ones(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_remove_ones, assert_remove_ones\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ngrid = [[0, 1, 0], [1, 0, 1], [0, 1, 0]]\nexpected = True",
+    "playground_run": "result = run_remove_ones(Solution, grid)\nresult",
+    "playground_assert": "assert_remove_ones(result, expected)"
+}

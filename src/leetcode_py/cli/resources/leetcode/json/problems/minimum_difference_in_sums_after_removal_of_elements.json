@@ -1,0 +1,104 @@
+{
+    "problem_name": "minimum_difference_in_sums_after_removal_of_elements",
+    "solution_class_name": "Solution",
+    "problem_number": "2163",
+    "problem_title": "Minimum Difference in Sums After Removal of Elements",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming, Heap (Priority Queue)",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** integer array `nums` consisting of `3 * n` elements.\n\nYou are allowed to remove any **subsequence** of elements of size **exactly** `n` from `nums`. The remaining `2 * n` elements will be divided into two **equal** parts:\n\n- The first `n` elements belonging to the first part and their sum is <code>sum<sub>first</sub></code>.\n- The next `n` elements belonging to the second part and their sum is <code>sum<sub>second</sub></code>.\n\nThe **difference in sums** of the two parts is denoted as <code>sum<sub>first</sub> - sum<sub>second</sub></code>.\n\n- For example, if <code>sum<sub>first</sub> = 3</code> and <code>sum<sub>second</sub> = 2</code>, their difference is `1`.\n- Similarly, if <code>sum<sub>first</sub> = 2</code> and <code>sum<sub>second</sub> = 3</code>, their difference is `-1`.\n\nReturn *the **minimum difference** possible between the sums of the two parts after the removal of* `n` *elements*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [3,1,2]\nOutput: -1\nExplanation: Here, nums has 3 elements, so n = 1.\nThus we have to remove 1 element from nums and divide the array into two equal parts.\n- If we remove nums[0] = 3, the array will be [1,2]. The difference in sums of the two parts will be 1 - 2 = -1.\n- If we remove nums[1] = 1, the array will be [3,2]. The difference in sums of the two parts will be 3 - 2 = 1.\n- If we remove nums[2] = 2, the array will be [3,1]. The difference in sums of the two parts will be 3 - 1 = 2.\nThe minimum difference between sums of the two parts is min(-1,1,2) = -1.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [7,9,5,8,1,3]\nOutput: 1\nExplanation: Here n = 2. So we must remove 2 elements and divide the remaining array into two parts containing two elements each.\nIf we remove nums[2] = 5 and nums[3] = 8, the resultant array will be [7,9,1,3]. The difference in sums will be (7+9) - (1+3) = 12.\nTo obtain the minimum difference, we should remove nums[1] = 9 and nums[4] = 1. The resultant array becomes [7,5,8,3]. The difference in sums of the two parts is (7+5) - (8+3) = 1.\nIt can be shown that it is not possible to obtain a difference smaller than 1.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `nums.length == 3 * n`\n- `1 <= n <= 10^5`\n- `1 <= nums[i] <= 10^5`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_difference",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_difference(nums)",
+    "helpers_assert_name": "minimum_difference",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_difference, run_minimum_difference\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumDifferenceInSumsAfterRemovalOfElements",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_difference",
+                "signature": "(self, nums: list[int]) -> int",
+                "body": "        # TODO: Implement minimum_difference\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_difference",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "body": "        result = run_minimum_difference(Solution, nums)\n        assert_minimum_difference(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([3, 1, 2], -1)",
+                        "([7, 9, 5, 8, 1, 3], 1)",
+                        "([1, 1, 1], 0)",
+                        "([1, 2, 3], -2)",
+                        "([100000, 1, 1], 0)",
+                        "([1, 1, 100000], -99999)",
+                        "([1, 100000, 1], -99999)",
+                        "([1, 2, 3, 4, 5, 6], -8)",
+                        "([6, 5, 4, 3, 2, 1], 4)",
+                        "([5, 5, 5, 5, 5, 5, 5, 5, 5], 0)",
+                        "([16, 46, 43, 41, 42, 14, 36, 49, 50, 28, 38, 25, 17, 5, 18, 11, 14, 21, 23, 39, 23], -14)",
+                        "([17, 15, 10, 14, 6, 7], 4)",
+                        "([14, 12, 13, 7, 12, 10, 8, 4, 18], -8)",
+                        "([14, 5, 5, 15, 4, 10, 19, 14, 10, 8, 10, 10], -29)",
+                        "([17, 19, 5, 4, 17, 8, 9, 8, 2, 8, 16, 12, 17, 18, 2], -44)"
+                    ]
+                }
+            },
+            {
+                "name": "test_minimum_difference_near_limits",
+                "test_decorator": "",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "body": "        result = run_minimum_difference(Solution, nums)\n        assert_minimum_difference(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([100000] * 300000, 0)",
+                        "([1] * 100000 + [50] * 100000 + [100000] * 100000, -9999900000)",
+                        "([100000] * 100000 + [50] * 100000 + [1] * 100000, 4900000)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_difference, assert_minimum_difference\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [7, 9, 5, 8, 1, 3]\nexpected = 1",
+    "playground_run": "result = run_minimum_difference(Solution, nums)\nresult",
+    "playground_assert": "assert_minimum_difference(result, expected)"
+}

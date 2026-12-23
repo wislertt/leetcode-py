@@ -123,7 +123,7 @@ class MyBakebook(
     ci_build = "always"
     bake_manage_content = True
     ci: bool = False
-    problem: str = "number_of_smooth_descent_periods_of_a_stock"
+    problem: str = "maximum_split_of_positive_even_integers"
 
     def _get_managed_files(self) -> dict[str, ManagedFile]:
         # TODO: give bakelib's template a block above "Read first", then drop this copy

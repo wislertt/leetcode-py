@@ -1,0 +1,110 @@
+{
+    "problem_name": "all_divisions_with_the_highest_score_of_a_binary_array",
+    "solution_class_name": "Solution",
+    "problem_number": "2155",
+    "problem_title": "All Divisions With the Highest Score of a Binary Array",
+    "difficulty": "Medium",
+    "topics": "Array",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** binary array `nums` of length `n`. `nums` can be divided at index `i` (where `0 <= i <= n`) into two arrays (possibly empty) <code>nums<sub>left</sub></code> and <code>nums<sub>right</sub></code>:\n\n- <code>nums<sub>left</sub></code> has all the elements of `nums` between index `0` and `i - 1` **(inclusive)**, while <code>nums<sub>right</sub></code> has all the elements of nums between index `i` and `n - 1` **(inclusive)**.\n- If `i == 0`, <code>nums<sub>left</sub></code> is **empty**, while <code>nums<sub>right</sub></code> has all the elements of `nums`.\n- If `i == n`, <code>nums<sub>left</sub></code> has all the elements of nums, while <code>nums<sub>right</sub></code> is **empty**.\n\nThe **division score** of an index `i` is the **sum** of the number of `0`'s in <code>nums<sub>left</sub></code> and the number of `1`'s in <code>nums<sub>right</sub></code>.\n\nReturn ***all distinct indices** that have the **highest** possible **division score***. You may return the answer in **any order**.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [0,0,1,0]\nOutput: [2,4]\nExplanation: Division at index\n- 0: numsleft is []. numsright is [0,0,1,0]. The score is 0 + 1 = 1.\n- 1: numsleft is [0]. numsright is [0,1,0]. The score is 1 + 1 = 2.\n- 2: numsleft is [0,0]. numsright is [1,0]. The score is 2 + 1 = 3.\n- 3: numsleft is [0,0,1]. numsright is [0]. The score is 2 + 0 = 2.\n- 4: numsleft is [0,0,1,0]. numsright is []. The score is 3 + 0 = 3.\nIndices 2 and 4 both have the highest possible division score 3.\nNote the answer [4,2] would also be accepted.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [0,0,0]\nOutput: [3]\nExplanation: Division at index\n- 0: numsleft is []. numsright is [0,0,0]. The score is 0 + 0 = 0.\n- 1: numsleft is [0]. numsright is [0,0]. The score is 1 + 0 = 1.\n- 2: numsleft is [0,0]. numsright is [0]. The score is 2 + 0 = 2.\n- 3: numsleft is [0,0,0]. numsright is []. The score is 3 + 0 = 3.\nOnly index 3 has the highest possible division score 3.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,1]\nOutput: [0]\nExplanation: Division at index\n- 0: numsleft is []. numsright is [1,1]. The score is 0 + 2 = 2.\n- 1: numsleft is [1]. numsright is [1]. The score is 0 + 1 = 1.\n- 2: numsleft is [1,1]. numsright is []. The score is 0 + 0 = 0.\nOnly index 0 has the highest possible division score 2.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `n == nums.length`\n- <code>1 <= n <= 10<sup>5</sup></code>\n- `nums[i]` is either `0` or `1`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_score_indices",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_score_indices(nums)",
+    "helpers_assert_name": "max_score_indices",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert sorted(result) == sorted(expected)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_score_indices, run_max_score_indices\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "AllDivisionsWithTheHighestScoreOfABinaryArray",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_score_indices",
+                "signature": "(self, nums: list[int]) -> list[int]",
+                "body": "        # TODO: Implement max_score_indices\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_score_indices",
+                "signature": "(self, nums: list[int], expected: list[int])",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([0, 0, 1, 0], [2, 4])",
+                        "([0, 0, 0], [3])",
+                        "([1, 1], [0])",
+                        "([0], [1])",
+                        "([1], [0])",
+                        "([0, 1], [1])",
+                        "([1, 0], [0, 2])",
+                        "([0, 0, 1, 1], [2])",
+                        "([1, 1, 0, 0], [0, 4])",
+                        "([0, 1, 0, 1], [1, 3])",
+                        "([1, 0, 1, 0], [0, 2, 4])",
+                        "([0, 0, 1, 0, 1], [2, 4])",
+                        "([0, 0, 0, 1, 1, 1, 1], [3])",
+                        "([0, 1, 0, 0, 0, 0, 0, 1, 1], [7])",
+                        "([1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0], [0, 8, 10, 12])",
+                        "([1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0], [0, 2])"
+                    ]
+                },
+                "body": "        result = run_max_score_indices(Solution, nums)\n        assert_max_score_indices(result, expected)"
+            },
+            {
+                "name": "test_max_score_indices_near_limits",
+                "test_decorator": "",
+                "signature": "(self, nums: list[int], expected: list[int])",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([0] * 100000, [100000])",
+                        "([1] * 100000, [0])",
+                        "([0] * 50000 + [1] * 50000, [50000])",
+                        "([1] * 50000 + [0] * 50000, [0, 100000])",
+                        "([0, 1] * 50000, list(range(1, 100000, 2)))"
+                    ]
+                },
+                "body": "        result = run_max_score_indices(Solution, nums)\n        assert_max_score_indices(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_score_indices, assert_max_score_indices\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [0, 0, 1, 0]\nexpected = [2, 4]",
+    "playground_run": "result = run_max_score_indices(Solution, nums)\nresult",
+    "playground_assert": "assert_max_score_indices(result, expected)"
+}

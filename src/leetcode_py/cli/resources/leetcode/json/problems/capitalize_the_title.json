@@ -1,0 +1,109 @@
+{
+    "problem_name": "capitalize_the_title",
+    "solution_class_name": "Solution",
+    "problem_number": "2129",
+    "problem_title": "Capitalize the Title",
+    "difficulty": "Easy",
+    "topics": "String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a string `title` consisting of one or more words separated by a single space, where each word consists of English letters. **Capitalize** the string by changing the capitalization of each word such that:\n\n- If the length of the word is `1` or `2` letters, change all letters to lowercase.\n- Otherwise, change the first letter to uppercase and the remaining letters to lowercase.\n\nReturn *the **capitalized*** `title`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: title = \"capiTalIze tHe titLe\"\nOutput: \"Capitalize The Title\"\nExplanation: Since all the words have a length of at least 3, the first letter of each word is uppercase, and the remaining letters are lowercase.\n```"
+            },
+            {
+                "content": "```\nInput: title = \"First leTTeR of EACH Word\"\nOutput: \"First Letter of Each Word\"\nExplanation: The word \"of\" has length 2, so it is all lowercase.\nThe remaining words have a length of at least 3, so the first letter of each remaining word is uppercase, and the remaining letters are lowercase.\n```"
+            },
+            {
+                "content": "```\nInput: title = \"i lOve leetcode\"\nOutput: \"i Love Leetcode\"\nExplanation: The word \"i\" has length 1, so it is lowercase.\nThe remaining words have a length of at least 3, so the first letter of each remaining word is uppercase, and the remaining letters are lowercase.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= title.length <= 100`\n- `title` consists of words separated by a single space without any leading or trailing spaces.\n- Each word consists of uppercase and lowercase English letters and is **non-empty**.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "capitalize_title",
+    "helpers_run_signature": "(solution_class: type, title: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.capitalize_title(title)",
+    "helpers_assert_name": "capitalize_title",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_capitalize_title, run_capitalize_title\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CapitalizeTheTitle",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "capitalize_title",
+                "signature": "(self, title: str) -> str",
+                "body": "        # TODO: Implement capitalize_title\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_capitalize_title",
+                "signature": "(self, title: str, expected: str)",
+                "parametrize": "title, expected",
+                "test_cases": {
+                    "list": [
+                        "('capiTalIze tHe titLe', 'Capitalize The Title')",
+                        "('First leTTeR of EACH Word', 'First Letter of Each Word')",
+                        "('i lOve leetcode', 'i Love Leetcode')",
+                        "('a', 'a')",
+                        "('A', 'a')",
+                        "('OF', 'of')",
+                        "('tHE', 'The')",
+                        "('WORD', 'Word')",
+                        "('a B c D', 'a b c d')",
+                        "('AB cd Ef gH', 'ab cd ef gh')",
+                        "('Hello World', 'Hello World')",
+                        "('tO bE oR nOt To Be', 'to be or Not to be')",
+                        "('aaa AAA aAa AaA', 'Aaa Aaa Aaa Aaa')",
+                        "('The Quick Brown Fox', 'The Quick Brown Fox')",
+                        "('bYXZ Za YbZba Y', 'Byxz za Ybzba y')",
+                        "('YZ bca XYY', 'yz Bca Xyy')",
+                        "('aZ cY a XZ XYc X', 'az cy a xz Xyc x')"
+                    ]
+                },
+                "body": "        result = run_capitalize_title(Solution, title)\n        assert_capitalize_title(result, expected)"
+            },
+            {
+                "name": "test_capitalize_title_near_limits",
+                "signature": "(self, title: str, expected: str)",
+                "parametrize": "title, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('Z' * 100, 'Z' + 'z' * 99, id=\"one-long-word\")",
+                        "pytest.param(' '.join(['A'] * 50), ' '.join(['a'] * 50), id=\"fifty-short-words\")",
+                        "pytest.param(' '.join(['aBc'] * 25), ' '.join(['Abc'] * 25), id=\"many-long-words\")"
+                    ]
+                },
+                "body": "        result = run_capitalize_title(Solution, title)\n        assert_capitalize_title(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_capitalize_title, assert_capitalize_title\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntitle = 'capiTalIze tHe titLe'\nexpected = 'Capitalize The Title'",
+    "playground_run": "result = run_capitalize_title(Solution, title)\nresult",
+    "playground_assert": "assert_capitalize_title(result, expected)"
+}

@@ -1,0 +1,103 @@
+{
+    "problem_name": "divide_a_string_into_groups_of_size_k",
+    "solution_class_name": "Solution",
+    "problem_number": "2138",
+    "problem_title": "Divide a String Into Groups of Size k",
+    "difficulty": "Easy",
+    "topics": "String, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A string `s` can be partitioned into groups of size `k` using the following procedure:\n\n- The first group consists of the first `k` characters of the string, the second group consists of the next `k` characters of the string, and so on. Each element can be a part of **exactly one** group.\n- For the last group, if the string **does not** have `k` characters remaining, a character `fill` is used to complete the group.\n\nNote that the partition is done so that after removing the `fill` character from the last group (if it exists) and concatenating all the groups in order, the resultant string should be `s`.\n\nGiven the string `s`, the size of each group `k` and the character `fill`, return *a string array denoting the **composition of every group*** `s` *has been divided into, using the above procedure*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"abcdefghi\", k = 3, fill = \"x\"\nOutput: [\"abc\",\"def\",\"ghi\"]\nExplanation:\nThe first 3 characters \"abc\" form the first group.\nThe next 3 characters \"def\" form the second group.\nThe last 3 characters \"ghi\" form the third group.\nSince all groups can be completely filled by characters from the string, we do not need to use fill.\nThus, the groups formed are \"abc\", \"def\", and \"ghi\".\n```"
+            },
+            {
+                "content": "```\nInput: s = \"abcdefghij\", k = 3, fill = \"x\"\nOutput: [\"abc\",\"def\",\"ghi\",\"jxx\"]\nExplanation:\nSimilar to the previous example, we are forming the first three groups \"abc\", \"def\", and \"ghi\".\nFor the last group, we can only use the character 'j' from the string. To complete this group, we add 'x' twice.\nThus, the 4 groups formed are \"abc\", \"def\", \"ghi\", and \"jxx\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 100`\n- `s` consists of lowercase English letters only.\n- `1 <= k <= 100`\n- `fill` is a lowercase English letter.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "divide_string",
+    "helpers_run_signature": "(solution_class: type, s: str, k: int, fill: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.divide_string(s, k, fill)",
+    "helpers_assert_name": "divide_string",
+    "helpers_assert_signature": "(result: list[str], expected: list[str]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_divide_string, run_divide_string\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DivideAStringIntoGroupsOfSizeK",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "divide_string",
+                "signature": "(self, s: str, k: int, fill: str) -> list[str]",
+                "body": "        # TODO: Implement divide_string\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_divide_string",
+                "signature": "(self, s: str, k: int, fill: str, expected: list[str])",
+                "parametrize": "s, k, fill, expected",
+                "test_cases": {
+                    "list": [
+                        "('abcdefghi', 3, 'x', ['abc', 'def', 'ghi'])",
+                        "('abcdefghij', 3, 'x', ['abc', 'def', 'ghi', 'jxx'])",
+                        "('a', 1, 'z', ['a'])",
+                        "('abc', 1, 'x', ['a', 'b', 'c'])",
+                        "('abc', 3, 'x', ['abc'])",
+                        "('abc', 4, 'x', ['abcx'])",
+                        "('abcd', 3, 'a', ['abc', 'daa'])",
+                        "('aaaaaa', 4, 'a', ['aaaa', 'aaaa'])",
+                        "('zzzz', 2, 'q', ['zz', 'zz'])",
+                        "('hello', 2, 'o', ['he', 'll', 'oo'])",
+                        "('leetcode', 5, 'y', ['leetc', 'odeyy'])",
+                        "('programming', 4, 'k', ['prog', 'ramm', 'ingk'])",
+                        "('abcdefghijklmnopqrstuvwxyz', 7, 'z', ['abcdefg', 'hijklmn', 'opqrstu', 'vwxyzzz'])"
+                    ]
+                },
+                "body": "        result = run_divide_string(Solution, s, k, fill)\n        assert_divide_string(result, expected)"
+            },
+            {
+                "name": "test_divide_string_near_limits",
+                "signature": "(self, s: str, k: int, fill: str, expected: list[str])",
+                "parametrize": "s, k, fill, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "('a' * 100, 100, 'b', ['a' * 100])",
+                        "('a' * 100, 1, 'b', ['a'] * 100)",
+                        "('a' * 100, 99, 'b', ['a' * 99, 'a' + 'b' * 98])",
+                        "('a', 100, 'b', ['a' + 'b' * 99])"
+                    ]
+                },
+                "body": "        result = run_divide_string(Solution, s, k, fill)\n        assert_divide_string(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_divide_string, assert_divide_string\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'abcdefghij'\nk = 3\nfill = 'x'\nexpected = ['abc', 'def', 'ghi', 'jxx']",
+    "playground_run": "result = run_divide_string(Solution, s, k, fill)\nresult",
+    "playground_assert": "assert_divide_string(result, expected)"
+}

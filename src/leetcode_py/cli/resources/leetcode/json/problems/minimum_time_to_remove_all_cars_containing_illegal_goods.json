@@ -1,0 +1,112 @@
+{
+    "problem_name": "minimum_time_to_remove_all_cars_containing_illegal_goods",
+    "solution_class_name": "Solution",
+    "problem_number": "2167",
+    "problem_title": "Minimum Time to Remove All Cars Containing Illegal Goods",
+    "difficulty": "Hard",
+    "topics": "String, Dynamic Programming",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a **0-indexed** binary string `s` which represents a sequence of train cars. `s[i] = '0'` denotes that the <code>i<sup>th</sup></code> car does **not** contain illegal goods and `s[i] = '1'` denotes that the <code>i<sup>th</sup></code> car does contain illegal goods.\n\nAs the train conductor, you would like to get rid of all the cars containing illegal goods. You can do any of the following three operations **any** number of times:\n\n1. Remove a train car from the **left** end (i.e., remove `s[0]`) which takes 1 unit of time.\n2. Remove a train car from the **right** end (i.e., remove `s[s.length - 1]`) which takes 1 unit of time.\n3. Remove a train car from **anywhere** in the sequence which takes 2 units of time.\n\nReturn *the **minimum** time to remove all the cars containing illegal goods*.\n\nNote that an empty sequence of cars is considered to have no cars containing illegal goods.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"1100101\"\nOutput: 5\nExplanation:\nOne way to remove all the cars containing illegal goods from the sequence is to\n- remove a car from the left end 2 times. Time taken is 2 * 1 = 2.\n- remove a car from the right end. Time taken is 1.\n- remove the car containing illegal goods found in the middle. Time taken is 2.\nThis obtains a total time of 2 + 1 + 2 = 5.\n\nAn alternative way is to\n- remove a car from the left end 2 times. Time taken is 2 * 1 = 2.\n- remove a car from the right end 3 times. Time taken is 3 * 1 = 3.\nThis also obtains a total time of 2 + 3 = 5.\n\n5 is the minimum time taken to remove all the cars containing illegal goods.\nThere are no other ways to remove them with less time.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"0010\"\nOutput: 2\nExplanation:\nOne way to remove all the cars containing illegal goods from the sequence is to\n- remove a car from the left end 3 times. Time taken is 3 * 1 = 3.\nThis obtains a total time of 3.\n\nAnother way to remove all the cars containing illegal goods from the sequence is to\n- remove the car containing illegal goods found in the middle. Time taken is 2.\nThis obtains a total time of 2.\n\nAnother way to remove all the cars containing illegal goods from the sequence is to\n- remove a car from the right end 2 times. Time taken is 2 * 1 = 2.\nThis obtains a total time of 2.\n\n2 is the minimum time taken to remove all the cars containing illegal goods.\nThere are no other ways to remove them with less time.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= s.length <= 2 * 10<sup>5</sup></code>\n- `s[i]` is either `'0'` or `'1'`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "minimum_time",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.minimum_time(s)",
+    "helpers_assert_name": "minimum_time",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_minimum_time, run_minimum_time\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumTimeToRemoveAllCarsContainingIllegalGoods",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "minimum_time",
+                "signature": "(self, s: str) -> int",
+                "body": "        # TODO: Implement minimum_time\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_minimum_time",
+                "signature": "(self, s: str, expected: int)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('1100101', 5)",
+                        "('0010', 2)",
+                        "('0', 0)",
+                        "('1', 1)",
+                        "('00', 0)",
+                        "('11', 2)",
+                        "('0000000', 0)",
+                        "('1111111', 7)",
+                        "('010', 2)",
+                        "('00100', 2)",
+                        "('1000001', 2)",
+                        "('0001000', 2)",
+                        "('101010101', 8)",
+                        "('0000011111', 5)",
+                        "('1111100000', 5)",
+                        "('11001111111101', 12)",
+                        "('010010101101', 10)",
+                        "('00100001011101101001', 15)",
+                        "('110001010101010011111111001111', 26)",
+                        "('0000010001100010100000000', 10)",
+                        "('0000000000000000110100010000100001101001', 17)"
+                    ]
+                },
+                "body": "        result = run_minimum_time(Solution, s)\n        assert_minimum_time(result, expected)"
+            },
+            {
+                "name": "test_minimum_time_near_limits",
+                "test_decorator": "",
+                "signature": "(self, s: str, expected: int)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('1' * 200000, 200000, id=\"all-ones\")",
+                        "pytest.param('0' * 200000, 0, id=\"all-zeros\")",
+                        "pytest.param('0' * 99999 + '1' + '0' * 100000, 2, id=\"single-middle\")",
+                        "pytest.param('10' * 100000, 199999, id=\"alternating\")",
+                        "pytest.param('1' + '0' * 199998 + '1', 2, id=\"both-ends\")"
+                    ]
+                },
+                "body": "        result = run_minimum_time(Solution, s)\n        assert_minimum_time(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_minimum_time, assert_minimum_time\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = '1100101'\nexpected = 5",
+    "playground_run": "result = run_minimum_time(Solution, s)\nresult",
+    "playground_assert": "assert_minimum_time(result, expected)"
+}
