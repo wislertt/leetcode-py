@@ -22,7 +22,7 @@ Each `leetcode/<problem_name>/` folder has:
 - `playground.py`: the interactive notebook. `bake p-gen` writes it as `playground.ipynb`, and the `nb-to-py` git hook converts it before the commit.
 - `__init__.py`: an empty package file
 
-To rebuild a solved problem after a JSON edit, run `uv run python scripts/problem_creation/batch.py regenerate <name>`: `bake p-gen --force` overwrites `solution.py` with a stub.
+To rebuild a solved problem after a JSON edit, run `uv run python scripts/problem_creation/batch.py regenerate <name>`: `bake p-gen --force` overwrites `solution.py` with a stub. Outside a batch, follow it with `bake nb-to-py`, then `pre-commit run --files leetcode/<name>/*` until it passes.
 
 A review of new problems compares each solution with its own brute force on small random and boundary inputs, the Hard ones first, because one author wrote both the solution and its tests.
 

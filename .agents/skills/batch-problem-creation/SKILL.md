@@ -28,12 +28,11 @@ On `BATCH EXISTS`, find out what that batch is before you change anything, and a
 - Interrupted, to resume: do "Stop every subagent" in step 2, then run `batch.py claim --resume`. It logs every running attempt as `LOST`, and the next attempt would share a folder with a worker still alive. Run each `finish` command it prints. Those attempts wrote a complete report and stopped before they logged it. With no problem done or failed yet, run `batch.py manifest` with no count, which fills the manifest to the count the batch saved. When it has none, ask the user for the count. Otherwise go to "Spawn".
 - Abandoned: do "Stop every subagent" in step 2, run `batch.py abandon`, check its list, then `batch.py abandon --yes` and claim again. It keeps the problems that passed and edits to tracked files, such as numbers filed in `unscrapable.py`. `claim` refuses any uncommitted change, so the user first commits or removes these and whatever else it lists.
 
-Then run `batch.py manifest {count}`, or `batch.py manifest --unscrapable` for that keyword. It scrapes each pick and prints one line for it. Only a `QUEUE` line gets built. File each `NON_PYTHON` and `PREMIUM` number in `unscrapable.py` as `(number, "kebab-name")`, with the name from its line:
+Then run `batch.py manifest {count}`, or `batch.py manifest --unscrapable` for that keyword. It scrapes each pick, prints one line for it and files each `NON_PYTHON` and `PREMIUM` number in `unscrapable.py`. Only a `QUEUE` line gets built.
 
-- `NON_PYTHON`: a SQL, shell or JavaScript problem. Add it to `NON_PYTHON_PROBLEMS`.
-- `PREMIUM`: LeetCode does not give its statement. Add it at the bottom of `UNSCRAPABLE_QUEUE`, which is in discovery order. The next `manifest` run returns it as a `QUEUE` line.
-- `FAILED`: the lookup failed, which says nothing about the problem. File nothing and retry once. When every number is `FAILED`, the network or LeetCode is blocking you, so stop and tell the user.
-- `NOT_FOUND`: LeetCode has no problem with that number. File nothing and tell the user. Another number takes its place.
+- `PREMIUM`: LeetCode does not give its statement. The next `manifest` run returns it as a `QUEUE` line.
+- `FAILED`: the lookup failed, which says nothing about the problem. Retry once. When every number is `FAILED`, the network or LeetCode is blocking you, so stop and tell the user.
+- `NOT_FOUND`: LeetCode has no problem with that number. Tell the user. Another number takes its place.
 
 Run `batch.py manifest` again, with no count, until the manifest holds the count, or the run prints only its total and `FAILED` numbers you already retried. In the second case, go on with a smaller batch and tell the user where each lost number went. Finish the manifest before the first spawn, because each created problem changes what the picker returns.
 

@@ -1,1 +1,0 @@
-- **Automated checks**: `pyproject.toml` ignores `ARG002` for `leetcode/*/solution.py`, so an unused method parameter without `del` passes `bake lint`; `leetcode/find_all_good_strings/solution.py` reached SonarCloud as S1172. An AST scan of the 150 `solution.py` files added since `e9885835` found that 1 case.

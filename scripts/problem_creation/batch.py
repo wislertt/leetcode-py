@@ -53,6 +53,7 @@ CATALOG = Path("docs/site/catalog")
 COUNT_FILES = ("README.md", "docs/site/index.mdx", "docs/site/getting-started/why-leetcode-py.mdx")
 COUNT = re.compile(r"(?<=problem-count:start).*?(?=problem-count:end)", re.DOTALL)
 STUB = "# TODO: Implement"
+SPELLED_CLASS = re.compile(r"\[\^?(?:0-9|(?:a-z|A-Z|0-9|_){4})\]")
 STATUS_LINE = re.compile(r"^\W*status\W+(PASS|FAIL)\b", re.MULTILINE)
 FACTS = re.compile(r"^\W*facts\b\W*?:[ *]*(.*)", re.MULTILINE | re.DOTALL)
 EXAMPLES = re.compile(r"^\W*examples\b\W*?:[ *]*(.*)", re.MULTILINE)
@@ -269,13 +270,28 @@ def _sonar_defect(solution: Path) -> str | None:
         check=False,
     )
     if not found.returncode:
-        return None
+        return _regex_defect(solution)
     return (
         f"{found.stdout}{found.stderr}{solution.as_posix()} needs a `del` for each unused "
         "parameter and one `extend` for consecutive `append` calls. When an `append` reads what "
         "the one before it added, do not merge them: compute its value into a name between the "
         "two calls"
     )
+
+
+def _regex_defect(solution: Path) -> str | None:
+    """Refuse a spelled-out digit or word class in a `re` pattern (SonarCloud S6353)."""
+    for node in ast.walk(ast.parse(solution.read_bytes())):
+        match node:
+            case ast.Call(
+                func=ast.Attribute(value=ast.Name(id="re")),
+                args=[ast.Constant(value=str(pattern)), *_],
+            ) if SPELLED_CLASS.search(pattern):
+                return (
+                    f"{solution.as_posix()}:{node.lineno}: write `\\d` for `[0-9]` and `\\w` "
+                    "for `[A-Za-z0-9_]` (`\\D` and `\\W` for the negated ones)"
+                )
+    return None
 
 
 def _refuse_running(problems: list[Problem], attempts: dict[int, list[Attempt]]) -> None:
@@ -391,6 +407,21 @@ def _target(count: int | None, unscrapable: bool) -> int | None:
     return count
 
 
+def _file_unusable(number: int, name: str, kind: str) -> None:
+    """Add the problem to its list in unscrapable.py, unless a list already has its number."""
+    data = UNSCRAPABLE.read_bytes()
+    lists = _lists(data)
+    filed = ("UNSCRAPABLE_HANDLED", "UNSCRAPABLE_QUEUE", "NON_PYTHON_PROBLEMS")
+    if missing := set(filed) - lists.keys():
+        sys.exit(f"{UNSCRAPABLE} has no list {', '.join(sorted(missing))}: #{number} was not filed")
+    if any(ast.literal_eval(entry)[0] == number for key in filed for entry in lists[key].elts):
+        return
+    target = lists["NON_PYTHON_PROBLEMS" if kind == "NON_PYTHON" else "UNSCRAPABLE_QUEUE"]
+    entry = f"({number}, {json.dumps(name)})".encode()
+    start, end, new = _append(data, target, [entry])
+    UNSCRAPABLE.write_bytes(data[:start] + new + data[end:])
+
+
 def manifest(count: int | None, unscrapable: bool) -> None:
     """Fill the manifest up to the target."""
     count = _target(count, unscrapable)
@@ -408,6 +439,8 @@ def manifest(count: int | None, unscrapable: bool) -> None:
         if number in problems or number in not_found:
             continue
         kind, name = ("QUEUE", pick["problem_name"]) if source == "unscrapable" else _scrape(number)
+        if kind in ("NON_PYTHON", "PREMIUM"):
+            _file_unusable(number, name, kind)
         if kind == "QUEUE":
             _record(f"QUEUE {number} {tag} {source} {name}")
         elif kind == "NOT_FOUND":
@@ -753,18 +786,42 @@ def register() -> None:
     print(f"moved {moved} entries to UNSCRAPABLE_HANDLED")
 
 
-def _move_to_handled(text: str, numbers: set[int]) -> tuple[str, int]:
-    """Return the file with these entries moved to UNSCRAPABLE_HANDLED, and how many moved."""
-    # bytes, because ast counts columns in them
-    data = text.encode()
-    starts = [0, *(newline.end() for newline in re.finditer(b"\n", data))]
-    lists = {
+def _line_starts(data: bytes) -> list[int]:
+    return [0, *(newline.end() for newline in re.finditer(b"\n", data))]
+
+
+def _lists(data: bytes) -> dict[str, ast.List]:
+    return {
         target.id: node.value
         for node in ast.parse(data).body
         if isinstance(node, ast.Assign | ast.AnnAssign) and isinstance(node.value, ast.List)
         for target in (node.targets if isinstance(node, ast.Assign) else [node.target])
         if isinstance(target, ast.Name)
     }
+
+
+def _append(data: bytes, node: ast.List, entries: list[bytes]) -> tuple[int, int, bytes]:
+    """Return the edit that adds these entries at the end of the list: start, end and new text."""
+    starts = _line_starts(data)
+    close = starts[(node.end_lineno or 0) - 1] + (node.end_col_offset or 0) - 1
+    if node.elts:
+        last = node.elts[-1]
+        after = starts[(last.end_lineno or 0) - 1] + (last.end_col_offset or 0)
+    else:
+        after = starts[node.lineno - 1] + node.col_offset + 1
+    tail = data[after:close].rstrip()
+    if node.elts and not tail.startswith(b","):
+        tail = b"," + tail
+    added = b"".join(b"\n    " + entry + b"," for entry in entries)
+    return after, close, tail + added + b"\n"
+
+
+def _move_to_handled(text: str, numbers: set[int]) -> tuple[str, int]:
+    """Return the file with these entries moved to UNSCRAPABLE_HANDLED, and how many moved."""
+    # bytes, because ast counts columns in them
+    data = text.encode()
+    starts = _line_starts(data)
+    lists = _lists(data)
     if missing := {"UNSCRAPABLE_HANDLED", "UNSCRAPABLE_QUEUE"} - lists.keys():
         sys.exit(f"{UNSCRAPABLE} has no list {', '.join(sorted(missing))}: nothing was registered")
     handled, queue = lists["UNSCRAPABLE_HANDLED"], lists["UNSCRAPABLE_QUEUE"]
@@ -793,17 +850,7 @@ def _move_to_handled(text: str, numbers: set[int]) -> tuple[str, int]:
             "in the queue and run register again"
         )
     if moved:
-        close = starts[(handled.end_lineno or 0) - 1] + (handled.end_col_offset or 0) - 1
-        if handled.elts:
-            last = handled.elts[-1]
-            after = starts[(last.end_lineno or 0) - 1] + (last.end_col_offset or 0)
-        else:
-            after = starts[handled.lineno - 1] + handled.col_offset + 1
-        tail = data[after:close].rstrip()
-        if handled.elts and not tail.startswith(b","):
-            tail = b"," + tail
-        added = b"".join(b"\n    " + entry + b"," for entry in moved)
-        edits.append((after, close, tail + added + b"\n"))
+        edits.append(_append(data, handled, moved))
     for start, end, new in sorted(edits, reverse=True):
         data = data[:start] + new + data[end:]
     return data.decode(), len(moved)
@@ -897,6 +944,11 @@ def summary(tsv: bool) -> None:
     speed = f"{states['done'] / hours:.1f}" if judged and hours > 0 else "n/a"
     note = " (resumed, not comparable: idle time counts)" if RESUMED.exists() else ""
     print(f"problems per hour: {speed}{note}")
+    seconds = [(row.end or 0) - row.spawned for row in judged]
+    mean = f"{sum(seconds) / len(seconds):.0f}" if seconds else "n/a"
+    print(f"mean subagent seconds: {mean}")
+    in_flight = f"{sum(seconds) / (hours * 3600):.1f}" if judged and hours > 0 else "n/a"
+    print(f"mean attempts in flight: {in_flight}{note}")
     first = {row.number: row.result for row in reversed(judged)}
     passed = list(first.values()).count("PASS")
     rate = f"{passed / len(first):.0%} ({passed} of {len(first)})" if first else "n/a"

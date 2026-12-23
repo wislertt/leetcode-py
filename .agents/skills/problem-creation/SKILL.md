@@ -68,7 +68,7 @@ Required fields for `src/leetcode_py/cli/resources/leetcode/json/problems/{probl
 **Examples and constraints have one format:**
 
 - An explanation goes inside the code block of its example, on the line after `Output:`, as plain `Explanation: ...`.
-- Code in a constraint has backticks, as on LeetCode: ``- `1 <= s.length <= 5 * 10^4` ``.
+- Code in a constraint has backticks, as on LeetCode: ``- `1 <= s.length <= 5 * 10^4` ``. Code that holds `<sup>` or `<sub>` goes in `<code>` instead: `<code>-10<sup>5</sup> <= x</code>`. Take the superscript from `raw_content`, because the scraped `constraints` list drops it (`-105`).
 
 The template below is JSON5 only so that it can hold comments. Write the real file as plain JSON, with no comments, quoted property names and the extension `.json`.
 
@@ -262,7 +262,7 @@ for inputs, expected in cases:
     assert ref(*inputs) == expected, ("BAD", inputs, expected)
 ```
 
-- Bound the reference: memoize exponential recursion, and iterate over the positions that matter, never over the size of a value (a wall 10^9 wide).
+- Bound the reference: memoize exponential recursion, and iterate over the positions that matter, never over the size of a value (a wall 10^9 wide). Run a brute force only on inputs it can finish.
 - In that script, assert that each hand-made input meets the constraints: value ranges, and structure such as a square grid or strictly increasing rows. Drop or reshape an input that does not, even when its expected value looks right: it crashes the solution and looks like a solution bug.
 - When the answer turns on a boundary (a point on a circle, three points in a line), decide it in exact numbers (`int`, `math.isqrt`, `Fraction`), in the reference and in the solution, and add cases just inside and just outside: a float tolerance passes random inputs and fails near-tangent ones.
 - When the statement promises one unique answer, assert that the input has only one. For "the k closest values" (272), the k-th and the next candidate must differ in distance.
@@ -283,6 +283,8 @@ L=$(bake lint 2>&1); echo "$L" | grep -cE "❌|failed"; echo "$L" | grep -cE "^F
 
 In `solution.py`:
 
+- Replace the stub's `# Time: O(?)` and `# Space: O(?)` above the method: they are your complexity comments.
+- In a `re` pattern, `\d` and `\w` in place of `[0-9]` and `[A-Za-z0-9_]`: SonarCloud flags the classes, and `batch.py finish` refuses them.
 - `zip(..., strict=True)` (B905), `itertools.pairwise(xs)` for successive pairs in place of `zip(xs, xs[1:])` (RUF007), and no variable named `l`, `I` or `O` (E741).
 - A constant list on the class is a tuple or a `typing.ClassVar` (RUF012): `BELOW_20: tuple[str, ...] = (...)`.
 - `del` a parameter the solution does not read, and one `extend` for consecutive `append` calls: SonarCloud flags both, and `batch.py finish` refuses them.
@@ -295,7 +297,7 @@ In `solution.py`:
 
 In the helper code of the JSON (`helpers_content`, `helpers_assert_body`):
 
-- Unpack in place of adding lists: `[node.val, *left, *right]` (RUF005).
+- Unpack in place of adding lists, here and in `test_cases`: `[node.val, *left, *right]`, `[0, *[1] * 5]` (RUF005).
 - A `def` with a return type in place of a lambda with a name (E731).
 - Filter `None` into a new list, `roots = [t for t in result if t is not None]`, and assert equal length. ty does not narrow the elements from `assert all(x is not None ...)`.
 - Copy an element to a local before the check, `v = vals[i]; assert v is not None`, because ty does not narrow `vals[i]`.
