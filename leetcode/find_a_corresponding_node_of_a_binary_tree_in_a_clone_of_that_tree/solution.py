@@ -3,7 +3,7 @@ from leetcode_py import TreeNode
 
 class Solution:
     # Time: O(n)
-    # Space: O(n)
+    # Space: O(h) where h = tree height
     def get_target_copy(
         self, original: TreeNode[int], cloned: TreeNode[int], target: TreeNode[int]
     ) -> TreeNode[int] | None:

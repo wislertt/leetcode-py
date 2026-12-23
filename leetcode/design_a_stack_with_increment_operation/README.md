@@ -35,7 +35,7 @@ stk.push(2);                          // stack becomes [1, 2]
 stk.pop();                            // return 2 --> Return top of the stack 2, stack becomes [1]
 stk.push(2);                          // stack becomes [1, 2]
 stk.push(3);                          // stack becomes [1, 2, 3]
-stk.push(4);                          // stack still [1, 2, 3], Do not add another elements as size is 4
+stk.push(4);                          // stack still [1, 2, 3], Do not add another elements as maxSize is 3
 stk.increment(5, 100);                // stack becomes [101, 102, 103]
 stk.increment(2, 100);                // stack becomes [201, 202, 103]
 stk.pop();                            // return 103 --> Return top of the stack 103, stack becomes [201, 202]

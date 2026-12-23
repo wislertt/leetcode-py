@@ -3,7 +3,7 @@ from leetcode_py import TreeNode
 
 class Solution:
     # Time: O(n)
-    # Space: O(n)
+    # Space: O(h) where h = tree height
     def max_sum_bst(self, root: TreeNode[int] | None) -> int:
         best = 0
         # (min key, max key, key sum) of each finished BST subtree; None marks a non-BST

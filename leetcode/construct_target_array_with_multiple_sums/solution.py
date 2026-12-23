@@ -15,8 +15,6 @@ class Solution:
                 return False
             # undo every step on this index at once
             previous = largest % rest or rest
-            if previous == largest:
-                return False
             total = rest + previous
             heapq.heapreplace(heap, -previous)
         return True

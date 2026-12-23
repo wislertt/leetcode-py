@@ -12,8 +12,7 @@ class Solution:
             for r, c in floor
         }
 
-        # Tarjan: two neighbors of a box stay connected without its cell
-        # exactly when both edges to them are in one biconnected component.
+        # Tarjan: two neighbors of a box connect without it iff both edges share a biconnected block
         order: dict[tuple[int, int], int] = {}
         low: dict[tuple[int, int], int] = {}
         block: dict[tuple[tuple[int, int], tuple[int, int]], int] = {}

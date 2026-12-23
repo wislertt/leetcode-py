@@ -1,6 +1,6 @@
 class Solution:
     # Time: O(n^2)
-    # Space: O(n^2)
+    # Space: O(n)
     def distinct_echo_substrings(self, text: str) -> int:
         n = len(text)
         mod = (1 << 61) - 1
