@@ -48,15 +48,15 @@ Read the diff. Three drift classes need different fixes. They can **coexist** on
 
 **Cause:** README Tags line is built by **reverse-lookup of `tags.json5` arrays**, NOT the `_tags` field in the problem JSON. Adding/removing a problem from a `tags.json5` array makes the committed README stale.
 
-**Fix:** regenerate — tag comes from tags.json5 at gen time. It overwrites `solution.py` with a stub, so copy that back.
+**Fix:** regenerate, because the tag comes from tags.json5 at gen time. That overwrites `solution.py` with a stub, so save it first and move it back after. Git ignores `.scratch/`.
 
 ```bash
-cp leetcode/{problem}/solution.py /tmp/solution_backup_{problem}.py
+S=.scratch/consistency-fix/{problem}.py
+mkdir -p .scratch/consistency-fix
+[ -e "$S" ] || cp leetcode/{problem}/solution.py "$S"   # a saved copy means solution.py may be a stub
 bake p-gen -p {problem} -f
-mv /tmp/solution_backup_{problem}.py leetcode/{problem}/solution.py
+mv "$S" leetcode/{problem}/solution.py
 ```
-
-On a rerun, skip the first `cp` when the backup exists: `solution.py` may already be the stub. The same holds for the regen route in Class 2.
 
 Tag drift is the ONLY class that regen alone fixes. After regen, re-check — formatting drift may still remain (see Class 2).
 
@@ -77,9 +77,11 @@ oxfmt "leetcode/{problem}/README.md"
 **GOTCHA: oxfmt changes nothing inside code fences.** If the drift lives inside a ``` block (e.g. the generated example pads/aligns inline comments: `mapSum.sum("ap");           // ...` vs committed unpadded, as in map_sum_pairs), oxfmt reports "unchanged" and cannot fix it. The sign is that drift lines look byte-identical in the Drift box (the difference is fence-internal whitespace/alignment). Fall through to the regen route:
 
 ```bash
-cp leetcode/{problem}/solution.py /tmp/solution_backup_{problem}.py
+S=.scratch/consistency-fix/{problem}.py
+mkdir -p .scratch/consistency-fix
+[ -e "$S" ] || cp leetcode/{problem}/solution.py "$S"   # a saved copy means solution.py may be a stub
 bake p-gen -p {problem} -f            # emits the fence content as generated
-mv /tmp/solution_backup_{problem}.py leetcode/{problem}/solution.py
+mv "$S" leetcode/{problem}/solution.py
 oxfmt "leetcode/{problem}/README.md"   # normalize the non-fence markdown
 rm -f leetcode/{problem}/playground.ipynb  # legacy trees: see Post-Regen Cleanup
 ```
@@ -89,16 +91,17 @@ Committed must equal generated-after-lint; when the drift source is fence conten
 **Multi-problem variant:** when the JSON example content itself changed by hand (e.g. fence-balancing after a scraper bug), regenerating READMEs for several problems at once, do NOT restore only `solution.py` after `p-gen -f` — hand-tuned `test_solution.py` / `helpers.py` would be clobbered too. Back up the whole problem dir, regen, restore everything except `README.md`:
 
 ```bash
-rm -rf /tmp/lcpy_bak_{problem}
-cp -r leetcode/{problem} /tmp/lcpy_bak_{problem}
+mkdir -p .scratch/consistency-fix
+rm -rf .scratch/consistency-fix/{problem}
+cp -r leetcode/{problem} .scratch/consistency-fix/{problem}
 bake p-gen -p {problem} -f
-for f in /tmp/lcpy_bak_{problem}/*; do
+for f in .scratch/consistency-fix/{problem}/*; do
   base=$(basename "$f")
   [ "$base" != "README.md" ] && cp "$f" "leetcode/{problem}/$base"
 done
 for f in leetcode/{problem}/*; do
   base=$(basename "$f")
-  if [ ! -e "/tmp/lcpy_bak_{problem}/$base" ] && [ "$base" != "README.md" ]; then rm "$f"; fi
+  if [ ! -e ".scratch/consistency-fix/{problem}/$base" ] && [ "$base" != "README.md" ]; then rm "$f"; fi
 done
 oxfmt "leetcode/{problem}/README.md"
 ```
