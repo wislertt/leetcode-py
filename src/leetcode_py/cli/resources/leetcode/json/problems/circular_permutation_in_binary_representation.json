@@ -1,0 +1,102 @@
+{
+    "problem_name": "circular_permutation_in_binary_representation",
+    "solution_class_name": "Solution",
+    "problem_number": "1238",
+    "problem_title": "Circular Permutation in Binary Representation",
+    "difficulty": "Medium",
+    "topics": "Math, Backtracking, Bit Manipulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given 2 integers `n` and `start`. Your task is return **any** permutation `p` of `(0,1,2.....,2^n -1)` such that:\n\n- `p[0] = start`\n- `p[i]` and `p[i+1]` differ by only one bit in their binary representation.\n- `p[0]` and `p[2^n -1]` must also differ by only one bit in their binary representation.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: n = 2, start = 3\nOutput: [3,2,0,1]\nExplanation: The binary representation of the permutation is (11,10,00,01).\nAll the adjacent element differ by one bit. Another valid permutation is [3,1,0,2]\n```"
+            },
+            {
+                "content": "```\nInput: n = 3, start = 2\nOutput: [2,6,7,5,4,0,1,3]\nExplanation: The binary representation of the permutation is (010,110,111,101,100,000,001,011).\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n <= 16`\n- `0 <= start < 2^n`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "circular_permutation",
+    "helpers_run_signature": "(solution_class: type, n: int, start: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.circular_permutation(n, start)",
+    "helpers_assert_name": "circular_permutation",
+    "helpers_assert_signature": "(result: list[int], n: int, start: int) -> bool",
+    "helpers_assert_body": "    # Any valid permutation is accepted, so check its properties\n    assert len(result) == 1 << n\n    assert result[0] == start\n    assert sorted(result) == list(range(1 << n))\n    following = [*result[1:], result[0]]\n    assert all((a ^ b).bit_count() == 1 for a, b in zip(result, following, strict=True))\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_circular_permutation, run_circular_permutation\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CircularPermutationInBinaryRepresentation",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "circular_permutation",
+                "signature": "(self, n: int, start: int) -> list[int]",
+                "body": "        # TODO: Implement circular_permutation\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_circular_permutation",
+                "signature": "(self, n: int, start: int)",
+                "parametrize": "n, start",
+                "test_cases": {
+                    "list": [
+                        "(2, 3)",
+                        "(3, 2)",
+                        "(1, 0)",
+                        "(1, 1)",
+                        "(2, 0)",
+                        "(2, 1)",
+                        "(2, 2)",
+                        "(3, 0)",
+                        "(3, 7)",
+                        "(3, 5)",
+                        "(4, 0)",
+                        "(4, 15)",
+                        "(4, 6)",
+                        "(5, 19)",
+                        "(6, 42)",
+                        "(8, 128)",
+                        "(10, 1023)"
+                    ]
+                },
+                "body": "        result = run_circular_permutation(Solution, n, start)\n        assert_circular_permutation(result, n, start)"
+            },
+            {
+                "name": "test_circular_permutation_near_limits",
+                "test_decorator": "",
+                "signature": "(self, n: int, start: int)",
+                "parametrize": "n, start",
+                "test_cases": {
+                    "list": ["(16, 0)", "(16, 65535)", "(16, 32768)"]
+                },
+                "body": "        result = run_circular_permutation(Solution, n, start)\n        assert_circular_permutation(result, n, start)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_circular_permutation, assert_circular_permutation\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 2\nstart = 3",
+    "playground_run": "result = run_circular_permutation(Solution, n, start)\nresult",
+    "playground_assert": "assert_circular_permutation(result, n, start)"
+}

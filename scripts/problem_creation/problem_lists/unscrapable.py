@@ -237,6 +237,10 @@ UNSCRAPABLE_HANDLED = [
     (1188, "design-bounded-blocking-queue"),
     (1199, "minimum-time-to-build-blocks"),
     (1213, "intersection-of-three-sorted-arrays"),
+    (1242, "web-crawler-multithreaded"),
+    (1256, "encode-number"),
+    (1257, "smallest-common-region"),
+    (1271, "hexspeak"),
 ]
 
 # Todo queue in discovery order. Move a tuple into UNSCRAPABLE_HANDLED once the
@@ -336,6 +340,12 @@ NON_PYTHON_PROBLEMS = [
     (1205, "monthly-transactions-ii"),
     (1211, "queries-quality-and-percentage"),
     (1212, "team-scores-in-football-tournament"),
+    (1225, "report-contiguous-dates"),
+    (1241, "number-of-comments-per-post"),
+    (1285, "find-the-start-and-end-number-of-continuous-ranges"),
+    (1294, "weather-type-in-each-country"),
+    (1303, "find-the-team-size"),
+    (1308, "running-total-for-different-genders"),
 ]
 
 

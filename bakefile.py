@@ -123,7 +123,7 @@ class MyBakebook(
     ci_build = "always"
     bake_manage_content = True
     ci: bool = False
-    problem: str = "maximum_equal_frequency"
+    problem: str = "convert_integer_to_the_sum_of_two_no_zero_integers"
 
     def _get_managed_files(self) -> dict[str, ManagedFile]:
         # TODO: give bakelib's template a block above "Read first", then drop this copy

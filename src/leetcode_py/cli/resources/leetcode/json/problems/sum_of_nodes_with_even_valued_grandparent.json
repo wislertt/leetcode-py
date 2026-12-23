@@ -1,0 +1,104 @@
+{
+    "problem_name": "sum_of_nodes_with_even_valued_grandparent",
+    "solution_class_name": "Solution",
+    "problem_number": "1315",
+    "problem_title": "Sum of Nodes with Even-Valued Grandparent",
+    "difficulty": "Medium",
+    "topics": "Tree, Depth-First Search, Breadth-First Search, Binary Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given the `root` of a binary tree, return *the sum of values of nodes with an **even-valued grandparent***. If there are no nodes with an **even-valued grandparent**, return `0`.\n\nA **grandparent** of a node is the parent of its parent if it exists.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/08/10/even1-tree.jpg)\n\n```\nInput: root = [6,7,8,2,7,1,3,9,null,1,4,null,null,null,5]\nOutput: 18\nExplanation: The red nodes are the nodes with even-value grandparent while the blue nodes are the even-value grandparents.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/08/10/even2-tree.jpg)\n\n```\nInput: root = [1]\nOutput: 0\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- The number of nodes in the tree is in the range <code>[1, 10<sup>4</sup>]</code>.\n- `1 <= Node.val <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "from leetcode_py import TreeNode",
+    "helpers_content": "",
+    "helpers_run_name": "sum_even_grandparent",
+    "helpers_run_signature": "(solution_class: type, root_list: list[int | None])",
+    "helpers_run_body": "    root = TreeNode[int].from_list(root_list)\n    implementation = solution_class()\n    return implementation.sum_even_grandparent(root)",
+    "helpers_assert_name": "sum_even_grandparent",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "from leetcode_py import TreeNode",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_sum_even_grandparent, run_sum_even_grandparent\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SumOfNodesWithEvenValuedGrandparent",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "sum_even_grandparent",
+                "signature": "(self, root: TreeNode[int] | None) -> int",
+                "body": "        # TODO: Implement sum_even_grandparent\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_sum_even_grandparent",
+                "signature": "(self, root_list: list[int | None], expected: int)",
+                "parametrize": "root_list, expected",
+                "test_cases": {
+                    "list": [
+                        "([6, 7, 8, 2, 7, 1, 3, 9, None, 1, 4, None, None, None, 5], 18)",
+                        "([1], 0)",
+                        "([2], 0)",
+                        "([2, 3, 4], 0)",
+                        "([2, 1, 1, 5], 5)",
+                        "([1, 2, 2, 3, 3], 0)",
+                        "([2, 1, 3, 4, 5, 6, 7], 22)",
+                        "([1, 2, 4, 3, 5, 7, 9, 11], 11)",
+                        "([4, None, 3, None, 100], 100)",
+                        "([8, 8, None, 8, None, 8], 16)",
+                        "([1, 3, 5, 7, 9, 11, 13], 0)",
+                        "([50, 96, 35, 2, 63, 21, None, 65], 151)",
+                        "([57, None, 42, None, 40, 87, 59, 61, 14, 67, 70, 80, 31, 72], 358)",
+                        "([63, 6, 69, 56, 84, 87, 90, None, 67, 92, 37, None, 69, None, 79, 71, 98, 43, 33, 23, 14, 34, 32], 478)"
+                    ]
+                },
+                "body": "        result = run_sum_even_grandparent(Solution, root_list)\n        assert_sum_even_grandparent(result, expected)"
+            },
+            {
+                "name": "test_sum_even_grandparent_near_limits",
+                "signature": "(self, root_list: list[int | None], expected: int)",
+                "parametrize": "root_list, expected",
+                "test_decorator": "",
+                "test_cases": {
+                    "list": [
+                        "([2] + [2, None] * 9999, 19996)",
+                        "([2] * 10000, 19994)",
+                        "([100] * 10000, 999700)",
+                        "([1] * 10000, 0)"
+                    ]
+                },
+                "body": "        result = run_sum_even_grandparent(Solution, root_list)\n        assert_sum_even_grandparent(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_sum_even_grandparent, assert_sum_even_grandparent\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nroot_list: list[int | None] = [6, 7, 8, 2, 7, 1, 3, 9, None, 1, 4, None, None, None, 5]\nexpected = 18",
+    "playground_run": "result = run_sum_even_grandparent(Solution, root_list)\nresult",
+    "playground_assert": "assert_sum_even_grandparent(result, expected)"
+}

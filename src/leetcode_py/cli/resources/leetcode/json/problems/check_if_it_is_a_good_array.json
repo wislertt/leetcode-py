@@ -1,0 +1,113 @@
+{
+    "problem_name": "check_if_it_is_a_good_array",
+    "solution_class_name": "Solution",
+    "problem_number": "1250",
+    "problem_title": "Check If It Is a Good Array",
+    "difficulty": "Hard",
+    "topics": "Array, Math, Number Theory, Bézout's Lemma, Euclidean Algorithm, Greatest Common Divisor, Extended Euclidean Algorithm",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an array `nums` of positive integers. Your task is to select some subset of `nums`, multiply each element by an integer and add all these numbers. The array is said to be **good** if you can obtain a sum of `1` from the array by any possible subset and multiplicand.\n\nReturn `True` if the array is **good** otherwise return `False`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [12,5,7,23]\nOutput: true\nExplanation: Pick numbers 5 and 7.\n5*3 + 7*(-2) = 1\n```"
+            },
+            {
+                "content": "```\nInput: nums = [29,6,10]\nOutput: true\nExplanation: Pick numbers 29, 6 and 10.\n29*1 + 6*(-3) + 10*(-1) = 1\n```"
+            },
+            {
+                "content": "```\nInput: nums = [3,6]\nOutput: false\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= nums.length <= 10^5`\n- `1 <= nums[i] <= 10^9`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "is_good_array",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.is_good_array(nums)",
+    "helpers_assert_name": "is_good_array",
+    "helpers_assert_signature": "(result: bool, expected: bool) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_is_good_array, run_is_good_array\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "CheckIfItIsAGoodArray",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "is_good_array",
+                "signature": "(self, nums: list[int]) -> bool",
+                "body": "        # TODO: Implement is_good_array\n        return False"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_is_good_array",
+                "signature": "(self, nums: list[int], expected: bool)",
+                "parametrize": "nums, expected",
+                "body": "        result = run_is_good_array(Solution, nums)\n        assert_is_good_array(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([12, 5, 7, 23], True)",
+                        "([29, 6, 10], True)",
+                        "([3, 6], False)",
+                        "([1], True)",
+                        "([2], False)",
+                        "([1000000000], False)",
+                        "([7, 7, 7], False)",
+                        "([2, 3], True)",
+                        "([6, 10, 15], True)",
+                        "([2, 4, 6, 8, 10], False)",
+                        "([5, 10, 15, 21], True)",
+                        "([999999937, 1000000000], True)",
+                        "([999999999, 999999996], False)",
+                        "([30, 42, 70, 105], True)",
+                        "([4, 6, 9], True)",
+                        "([1000000000, 1000000000, 1], True)",
+                        "([20, 52, 82, 22, 36, 42], False)",
+                        "([40, 102, 116, 98, 102, 34], False)",
+                        "([82, 62, 106, 4, 116, 70], False)",
+                        "([18, 12, 80, 4, 108, 60], False)"
+                    ]
+                }
+            },
+            {
+                "name": "test_is_good_array_near_limits",
+                "test_decorator": "",
+                "signature": "(self, nums: list[int], expected: bool)",
+                "parametrize": "nums, expected",
+                "body": "        result = run_is_good_array(Solution, nums)\n        assert_is_good_array(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([2] * 100000, False)",
+                        "([10**9] * 99999 + [1], True)",
+                        "([2 * i for i in range(1, 100001)], False)",
+                        "([6, 10] * 49999 + [15], True)"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_is_good_array, assert_is_good_array\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [12, 5, 7, 23]\nexpected = True",
+    "playground_run": "result = run_is_good_array(Solution, nums)\nresult",
+    "playground_assert": "assert_is_good_array(result, expected)"
+}

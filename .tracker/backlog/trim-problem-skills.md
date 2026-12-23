@@ -15,3 +15,4 @@ Every batch subagent reads `problem-creation/SKILL.md` and `test-quality-assuran
 - 2026-12-23: batch of 35, 8 subagents, with the trimmed skills. First-try PASS: 35 of 35. Tokens per subagent: about 43,900.
 - 2026-12-23: batch of 60, 8 subagents, with the trimmed skills. First-try PASS: 60 of 60, leaving out 1 lost attempt. Tokens per subagent: not recorded.
 - 2026-12-23, retro: no verdict. The three batches with the trimmed skills passed 115 of 115 on the first try, and tokens per subagent fell from about 52,000 to about 43,900. The one batch of 50 or more recorded no tokens, so the next one has to.
+- 2026-12-23: batch of 50, 8 subagents, with the trimmed skills. First-try PASS: 50 of 50. Tokens per subagent: about 42,200 over all 50. 496 problems per hour.

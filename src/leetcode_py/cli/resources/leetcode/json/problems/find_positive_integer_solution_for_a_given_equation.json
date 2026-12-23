@@ -1,0 +1,103 @@
+{
+    "problem_name": "find_positive_integer_solution_for_a_given_equation",
+    "solution_class_name": "Solution",
+    "problem_number": "1237",
+    "problem_title": "Find Positive Integer Solution for a Given Equation",
+    "difficulty": "Medium",
+    "topics": "Math, Two Pointers, Binary Search, Interactive",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "(This problem is an **interactive problem**.)\n\nGiven a callable function `f(x, y)` **with a hidden formula** and a value `z`, reverse engineer the formula and return *all positive integer pairs* `x` *and* `y` *where* `f(x,y) == z`. You may return the pairs in any order.\n\nWhile the exact formula is hidden, the function is monotonically increasing, i.e.:\n\n- `f(x, y) < f(x + 1, y)`\n- `f(x, y) < f(x, y + 1)`\n\nThe function interface is defined like this:\n\n```\ninterface CustomFunction {\npublic:\n  // Returns some positive integer f(x, y) for two positive integers x and y based on a formula.\n  int f(int x, int y);\n};\n```\n\nWe will judge your solution as follows:\n\n- The judge has a list of `9` hidden implementations of `CustomFunction`, along with a way to generate an **answer key** of all valid pairs for a specific `z`.\n- The judge will receive two inputs: a `function_id` (to determine which implementation to test your code with), and the target `z`.\n- The judge will call your `findSolution` and compare your results with the **answer key**.\n- If your results match the **answer key**, your solution will be `Accepted`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: function_id = 1, z = 5\nOutput: [[1,4],[2,3],[3,2],[4,1]]\nExplanation: The hidden formula for function_id = 1 is f(x, y) = x + y.\nThe following positive integer values of x and y make f(x, y) equal to 5:\nx=1, y=4 -> f(1, 4) = 1 + 4 = 5.\nx=2, y=3 -> f(2, 3) = 2 + 3 = 5.\nx=3, y=2 -> f(3, 2) = 3 + 2 = 5.\nx=4, y=1 -> f(4, 1) = 4 + 1 = 5.\n```"
+            },
+            {
+                "content": "```\nInput: function_id = 2, z = 5\nOutput: [[1,5],[5,1]]\nExplanation: The hidden formula for function_id = 2 is f(x, y) = x * y.\nThe following positive integer values of x and y make f(x, y) equal to 5:\nx=1, y=5 -> f(1, 5) = 1 * 5 = 5.\nx=5, y=1 -> f(5, 1) = 5 * 1 = 5.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= function_id <= 9`\n- `1 <= z <= 100`\n- It is guaranteed that the solutions of `f(x, y) == z` will be in the range `1 <= x, y <= 1000`.\n- It is also guaranteed that `f(x, y)` will fit in 32 bit signed integer if `1 <= x, y <= 1000`.",
+    "readme_additional": "",
+    "helpers_imports": "from .solution import CustomFunction",
+    "helpers_content": "# Only ids 1 and 2 are given by the statement, the rest are stand-ins\nclass _HiddenFunction(CustomFunction):\n    def __init__(self, function_id: int) -> None:\n        self._function_id = function_id\n\n    def f(self, x: int, y: int) -> int:\n        match self._function_id:\n            case 1:\n                return x + y\n            case 2:\n                return x * y\n            case 3:\n                return x * x + y\n            case 4:\n                return x + y * y\n            case 5:\n                return x * x + y * y\n            case 6:\n                return (x + y) * (x + y)\n            case 7:\n                return x**3 + y**3\n            case 8:\n                return x * y + x + y\n            case 9:\n                return 2 * x + 3 * y\n            case _:\n                raise ValueError(f\"unknown function_id: {self._function_id}\")",
+    "helpers_run_name": "find_solution",
+    "helpers_run_signature": "(solution_class: type, function_id: int, z: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.find_solution(_HiddenFunction(function_id), z)",
+    "helpers_assert_name": "find_solution",
+    "helpers_assert_signature": "(result: list[list[int]], expected: list[list[int]]) -> bool",
+    "helpers_assert_body": "    assert sorted(result) == sorted(expected)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "class CustomFunction:\n    def f(self, x: int, y: int) -> int:\n        raise NotImplementedError",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_find_solution, run_find_solution\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindPositiveIntegerSolutionForAGivenEquation",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "find_solution",
+                "signature": "(self, customfunction: CustomFunction, z: int) -> list[list[int]]",
+                "body": "        # TODO: Implement find_solution\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_find_solution",
+                "signature": "(self, function_id: int, z: int, expected: list[list[int]])",
+                "parametrize": "function_id, z, expected",
+                "test_cases": {
+                    "list": [
+                        "(1, 5, [[1, 4], [2, 3], [3, 2], [4, 1]])",
+                        "(2, 5, [[1, 5], [5, 1]])",
+                        "(1, 1, [])",
+                        "(1, 2, [[1, 1]])",
+                        "(2, 1, [[1, 1]])",
+                        "(2, 12, [[1, 12], [2, 6], [3, 4], [4, 3], [6, 2], [12, 1]])",
+                        "(2, 97, [[1, 97], [97, 1]])",
+                        "(3, 11, [[1, 10], [2, 7], [3, 2]])",
+                        "(4, 11, [[2, 3], [7, 2], [10, 1]])",
+                        "(5, 50, [[1, 7], [5, 5], [7, 1]])",
+                        "(5, 3, [])",
+                        "(6, 36, [[1, 5], [2, 4], [3, 3], [4, 2], [5, 1]])",
+                        "(6, 35, [])",
+                        "(7, 9, [[1, 2], [2, 1]])",
+                        "(7, 91, [[3, 4], [4, 3]])",
+                        "(8, 11, [[1, 5], [2, 3], [3, 2], [5, 1]])",
+                        "(9, 25, [[2, 7], [5, 5], [8, 3], [11, 1]])",
+                        "(2, 100, [[1, 100], [2, 50], [4, 25], [5, 20], [10, 10], [20, 5], [25, 4], [50, 2], [100, 1]])"
+                    ]
+                },
+                "body": "        result = run_find_solution(Solution, function_id, z)\n        assert_find_solution(result, expected)"
+            },
+            {
+                "name": "test_find_solution_near_limits",
+                "test_decorator": "",
+                "signature": "(self, function_id: int, z: int, expected: list[list[int]])",
+                "parametrize": "function_id, z, expected",
+                "test_cases": {
+                    "list": ["(1, 100, [[x, 100 - x] for x in range(1, 100)])"]
+                },
+                "body": "        result = run_find_solution(Solution, function_id, z)\n        assert_find_solution(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_find_solution, assert_find_solution\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nfunction_id = 1\nz = 5\nexpected = [[1, 4], [2, 3], [3, 2], [4, 1]]",
+    "playground_run": "result = run_find_solution(Solution, function_id, z)\nresult",
+    "playground_assert": "assert_find_solution(result, expected)"
+}

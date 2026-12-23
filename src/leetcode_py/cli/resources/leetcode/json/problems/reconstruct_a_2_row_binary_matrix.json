@@ -1,0 +1,112 @@
+{
+    "problem_name": "reconstruct_a_2_row_binary_matrix",
+    "solution_class_name": "Solution",
+    "problem_number": "1253",
+    "problem_title": "Reconstruct a 2-Row Binary Matrix",
+    "difficulty": "Medium",
+    "topics": "Array, Greedy, Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given the following details of a matrix with `n` columns and `2` rows:\n\n- The matrix is a binary matrix, which means each element in the matrix can be `0` or `1`.\n- The sum of elements of the 0-th (upper) row is given as `upper`.\n- The sum of elements of the 1-st (lower) row is given as `lower`.\n- The sum of elements in the i-th column (0-indexed) is `colsum[i]`, where `colsum` is given as an integer array with length `n`.\n\nYour task is to reconstruct the matrix with `upper`, `lower` and `colsum`.\n\nReturn it as a 2-D integer array.\n\nIf there are more than one valid solution, any of them will be accepted.\n\nIf no valid solution exists, return an empty 2-D array.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: upper = 2, lower = 1, colsum = [1,1,1]\nOutput: [[1,1,0],[0,0,1]]\nExplanation: [[1,0,1],[0,1,0]], and [[0,1,1],[1,0,0]] are also correct answers.\n```"
+            },
+            {
+                "content": "```\nInput: upper = 2, lower = 3, colsum = [2,2,1,1]\nOutput: []\n```"
+            },
+            {
+                "content": "```\nInput: upper = 5, lower = 5, colsum = [2,1,2,0,1,0,1,2,0,1]\nOutput: [[1,1,1,0,1,0,0,1,0,0],[1,0,1,0,0,0,1,1,0,1]]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= colsum.length <= 10^5`\n- `0 <= upper, lower <= colsum.length`\n- `0 <= colsum[i] <= 2`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "reconstruct_matrix",
+    "helpers_run_signature": "(solution_class: type, upper: int, lower: int, colsum: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.reconstruct_matrix(upper, lower, colsum)",
+    "helpers_assert_name": "reconstruct_matrix",
+    "helpers_assert_signature": "(result: list[list[int]], expected: list[list[int]], upper: int, lower: int, colsum: list[int]) -> bool",
+    "helpers_assert_body": "    # Any valid matrix is accepted, so check the properties, not equality\n    if not expected:\n        assert result == []\n        return True\n    assert len(result) == 2\n    top, bottom = result\n    assert all(value in (0, 1) for value in [*top, *bottom])\n    assert sum(top) == upper\n    assert sum(bottom) == lower\n    assert [a + b for a, b in zip(top, bottom, strict=True)] == colsum\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_reconstruct_matrix, run_reconstruct_matrix\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ReconstructA2RowBinaryMatrix",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "reconstruct_matrix",
+                "signature": "(self, upper: int, lower: int, colsum: list[int]) -> list[list[int]]",
+                "body": "        # TODO: Implement reconstruct_matrix\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_reconstruct_matrix",
+                "signature": "(self, upper: int, lower: int, colsum: list[int], expected: list[list[int]])",
+                "parametrize": "upper, lower, colsum, expected",
+                "test_cases": {
+                    "list": [
+                        "(2, 1, [1, 1, 1], [[1, 1, 0], [0, 0, 1]])",
+                        "(2, 3, [2, 2, 1, 1], [])",
+                        "(5, 5, [2, 1, 2, 0, 1, 0, 1, 2, 0, 1], [[1, 1, 1, 0, 1, 0, 0, 1, 0, 0], [1, 0, 1, 0, 0, 0, 1, 1, 0, 1]])",
+                        "(0, 0, [0], [[0], [0]])",
+                        "(1, 0, [1], [[1], [0]])",
+                        "(0, 1, [1], [[0], [1]])",
+                        "(1, 1, [2], [[1], [1]])",
+                        "(0, 0, [1], [])",
+                        "(1, 0, [0], [])",
+                        "(1, 1, [0, 2], [[0, 1], [0, 1]])",
+                        "(3, 2, [2, 2, 2], [])",
+                        "(0, 3, [1, 1, 1], [[0, 0, 0], [1, 1, 1]])",
+                        "(3, 0, [1, 1, 1], [[1, 1, 1], [0, 0, 0]])",
+                        "(2, 2, [1, 1, 1, 1], [[1, 1, 0, 0], [0, 0, 1, 1]])",
+                        "(4, 4, [2, 2, 2, 2], [[1, 1, 1, 1], [1, 1, 1, 1]])",
+                        "(1, 3, [2, 0, 1, 1], [[1, 0, 0, 0], [1, 0, 1, 1]])",
+                        "(3, 3, [2, 0, 1, 1], [])",
+                        "(3, 0, [2, 1, 0], [])"
+                    ]
+                },
+                "body": "        result = run_reconstruct_matrix(Solution, upper, lower, colsum)\n        assert_reconstruct_matrix(result, expected, upper, lower, colsum)"
+            },
+            {
+                "name": "test_reconstruct_matrix_near_limits",
+                "signature": "(self, upper: int, lower: int, colsum: list[int], expected: list[list[int]])",
+                "parametrize": "upper, lower, colsum, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param(100000, 100000, [2] * 100000, [[1] * 100000, [1] * 100000], id=\"all-twos\")",
+                        "pytest.param(50000, 50000, [1] * 100000, [[1] * 50000 + [0] * 50000, [0] * 50000 + [1] * 50000], id=\"all-ones\")",
+                        "pytest.param(0, 0, [0] * 100000, [[0] * 100000, [0] * 100000], id=\"all-zeros\")",
+                        "pytest.param(0, 0, [0] * 99999 + [1], [], id=\"infeasible-sum\")",
+                        "pytest.param(100000, 0, [2] * 50000 + [0] * 50000, [], id=\"infeasible-twos\")"
+                    ]
+                },
+                "body": "        result = run_reconstruct_matrix(Solution, upper, lower, colsum)\n        assert_reconstruct_matrix(result, expected, upper, lower, colsum)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_reconstruct_matrix, assert_reconstruct_matrix\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nupper = 2\nlower = 1\ncolsum = [1, 1, 1]\nexpected = [[1, 1, 0], [0, 0, 1]]",
+    "playground_run": "result = run_reconstruct_matrix(Solution, upper, lower, colsum)\nresult",
+    "playground_assert": "assert_reconstruct_matrix(result, expected, upper, lower, colsum)"
+}

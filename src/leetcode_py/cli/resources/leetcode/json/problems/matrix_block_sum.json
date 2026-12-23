@@ -1,0 +1,104 @@
+{
+    "problem_name": "matrix_block_sum",
+    "solution_class_name": "Solution",
+    "problem_number": "1314",
+    "problem_title": "Matrix Block Sum",
+    "difficulty": "Medium",
+    "topics": "Array, Matrix, Prefix Sum",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a `m x n` matrix `mat` and an integer `k`, return *a matrix* `answer` *where each* `answer[i][j]` *is the sum of all elements* `mat[r][c]` *for*:\n\n- `i - k <= r <= i + k,`\n- `j - k <= c <= j + k`, and\n- `(r, c)` is a valid position in the matrix.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: mat = [[1,2,3],[4,5,6],[7,8,9]], k = 1\nOutput: [[12,21,16],[27,45,33],[24,39,28]]\n```"
+            },
+            {
+                "content": "```\nInput: mat = [[1,2,3],[4,5,6],[7,8,9]], k = 2\nOutput: [[45,45,45],[45,45,45],[45,45,45]]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `m == mat.length`\n- `n == mat[i].length`\n- `1 <= m, n, k <= 100`\n- `1 <= mat[i][j] <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "matrix_block_sum",
+    "helpers_run_signature": "(solution_class: type, mat: list[list[int]], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.matrix_block_sum(mat, k)",
+    "helpers_assert_name": "matrix_block_sum",
+    "helpers_assert_signature": "(result: list[list[int]], expected: list[list[int]]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_matrix_block_sum, run_matrix_block_sum\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MatrixBlockSum",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "matrix_block_sum",
+                "signature": "(self, mat: list[list[int]], k: int) -> list[list[int]]",
+                "body": "        # TODO: Implement matrix_block_sum\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_matrix_block_sum",
+                "signature": "(self, mat: list[list[int]], k: int, expected: list[list[int]])",
+                "parametrize": "mat, k, expected",
+                "body": "        result = run_matrix_block_sum(Solution, mat, k)\n        assert_matrix_block_sum(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([[1, 2, 3], [4, 5, 6], [7, 8, 9]], 1, [[12, 21, 16], [27, 45, 33], [24, 39, 28]])",
+                        "([[1, 2, 3], [4, 5, 6], [7, 8, 9]], 2, [[45, 45, 45], [45, 45, 45], [45, 45, 45]])",
+                        "([[1]], 1, [[1]])",
+                        "([[100]], 100, [[100]])",
+                        "([[1, 2, 3, 4, 5]], 1, [[3, 6, 9, 12, 9]])",
+                        "([[1], [2], [3], [4], [5]], 2, [[6], [10], [15], [14], [12]])",
+                        "([[1, 2], [3, 4]], 1, [[10, 10], [10, 10]])",
+                        "([[5, 5, 5], [5, 5, 5], [5, 5, 5]], 1, [[20, 30, 20], [30, 45, 30], [20, 30, 20]])",
+                        "([[1, 2, 3, 4], [5, 6, 7, 8]], 1, [[14, 24, 30, 22], [14, 24, 30, 22]])",
+                        "([[9, 1], [8, 2], [7, 3], [6, 4]], 1, [[20, 20], [30, 30], [30, 30], [20, 20]])",
+                        "([[100, 1, 100], [1, 100, 1]], 100, [[303, 303, 303], [303, 303, 303]])",
+                        "([[51, 7, 54, 72], [92, 53, 25, 98], [11, 94, 30, 72]], 1, [[203, 282, 309, 249], [308, 417, 505, 351], [250, 305, 372, 225]])",
+                        "([[9, 88, 68], [59, 87, 84], [73, 4, 44], [44, 60, 97]], 2, [[516, 516, 516], [717, 717, 717], [717, 717, 717], [552, 552, 552]])",
+                        "([[13, 76, 13, 25, 65], [82, 77, 100, 51, 53], [55, 11, 9, 22, 73], [59, 2, 19, 58, 62], [86, 93, 71, 96, 16]], 2, [[436, 534, 725, 575, 411], [516, 672, 925, 716, 550], [766, 1018, 1287, 992, 733], [664, 891, 1095, 813, 630], [405, 581, 732, 532, 426]])",
+                        "([[48, 14, 6, 63], [96, 41, 17, 14], [67, 99, 1, 85], [51, 90, 55, 89], [25, 63, 12, 31], [24, 13, 90, 89]], 1, [[199, 222, 155, 100], [365, 389, 340, 186], [444, 517, 491, 261], [395, 463, 525, 273], [266, 423, 532, 366], [125, 227, 298, 222]])"
+                    ]
+                }
+            },
+            {
+                "name": "test_matrix_block_sum_near_limits",
+                "test_decorator": "",
+                "signature": "(self, mat: list[list[int]], k: int, expected: list[list[int]])",
+                "parametrize": "mat, k, expected",
+                "body": "        result = run_matrix_block_sum(Solution, mat, k)\n        assert_matrix_block_sum(result, expected)",
+                "test_cases": {
+                    "list": [
+                        "([[100] * 100 for _ in range(100)], 100, [[1000000] * 100 for _ in range(100)])",
+                        "([[1] * 100], 100, [[100] * 100])",
+                        "([[1] for _ in range(100)], 1, [[2]] + [[3] for _ in range(98)] + [[2]])"
+                    ]
+                }
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_matrix_block_sum, assert_matrix_block_sum\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nmat = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nk = 1\nexpected = [[12, 21, 16], [27, 45, 33], [24, 39, 28]]",
+    "playground_run": "result = run_matrix_block_sum(Solution, mat, k)\nresult",
+    "playground_assert": "assert_matrix_block_sum(result, expected)"
+}

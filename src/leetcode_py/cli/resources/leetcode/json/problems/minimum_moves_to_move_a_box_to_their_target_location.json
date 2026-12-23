@@ -1,0 +1,110 @@
+{
+    "problem_name": "minimum_moves_to_move_a_box_to_their_target_location",
+    "solution_class_name": "Solution",
+    "problem_number": "1263",
+    "problem_title": "Minimum Moves to Move a Box to Their Target Location",
+    "difficulty": "Hard",
+    "topics": "Array, Breadth-First Search, Heap (Priority Queue), Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A storekeeper is a game in which the player pushes boxes around in a warehouse trying to get them to target locations.\n\nThe game is represented by an `m x n` grid of characters `grid` where each element is a wall, floor, or box.\n\nYour task is to move the box `'B'` to the target position `'T'` under the following rules:\n\n- The character `'S'` represents the player. The player can move up, down, left, right in `grid` if it is a floor (empty cell).\n- The character `'.'` represents the floor which means a free cell to walk.\n- The character `'#'` represents the wall which means an obstacle (impossible to walk there).\n- There is only one box `'B'` and one target cell `'T'` in the `grid`.\n- The box can be moved to an adjacent free cell by standing next to the box and then moving in the direction of the box. This is a **push**.\n- The player cannot walk through the box.\n\nReturn *the minimum number of **pushes** to move the box to the target*. If there is no way to reach the target, return `-1`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2019/11/06/sample_1_1620.png)\n\n```\nInput: grid = [[\"#\",\"#\",\"#\",\"#\",\"#\",\"#\"],\n        [\"#\",\"T\",\"#\",\"#\",\"#\",\"#\"],\n        [\"#\",\".\",\".\",\"B\",\".\",\"#\"],\n        [\"#\",\".\",\"#\",\"#\",\".\",\"#\"],\n        [\"#\",\".\",\".\",\".\",\"S\",\"#\"],\n        [\"#\",\"#\",\"#\",\"#\",\"#\",\"#\"]]\nOutput: 3\nExplanation: We return only the number of times the box is pushed.\n```"
+            },
+            {
+                "content": "```\nInput: grid = [[\"#\",\"#\",\"#\",\"#\",\"#\",\"#\"],\n        [\"#\",\"T\",\"#\",\"#\",\"#\",\"#\"],\n        [\"#\",\".\",\".\",\"B\",\".\",\"#\"],\n        [\"#\",\"#\",\"#\",\"#\",\".\",\"#\"],\n        [\"#\",\".\",\".\",\".\",\"S\",\"#\"],\n        [\"#\",\"#\",\"#\",\"#\",\"#\",\"#\"]]\nOutput: -1\n```"
+            },
+            {
+                "content": "```\nInput: grid = [[\"#\",\"#\",\"#\",\"#\",\"#\",\"#\"],\n        [\"#\",\"T\",\".\",\".\",\"#\",\"#\"],\n        [\"#\",\".\",\"#\",\"B\",\".\",\"#\"],\n        [\"#\",\".\",\".\",\".\",\".\",\"#\"],\n        [\"#\",\".\",\".\",\".\",\"S\",\"#\"],\n        [\"#\",\"#\",\"#\",\"#\",\"#\",\"#\"]]\nOutput: 5\nExplanation: push the box down, left, left, up and up.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `m == grid.length`\n- `n == grid[i].length`\n- `1 <= m, n <= 20`\n- `grid` contains only characters `'.'`, `'#'`, `'S'`, `'T'`, or `'B'`.\n- There is only one character `'S'`, `'B'`, and `'T'` in the `grid`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_push_box",
+    "helpers_run_signature": "(solution_class: type, grid: list[list[str]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_push_box(grid)",
+    "helpers_assert_name": "min_push_box",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_push_box, run_min_push_box\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumMovesToMoveABoxToTheirTargetLocation",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_push_box",
+                "signature": "(self, grid: list[list[str]]) -> int",
+                "body": "        # TODO: Implement min_push_box\n        return -1"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_push_box",
+                "signature": "(self, grid: list[list[str]], expected: int)",
+                "parametrize": "grid, expected",
+                "test_cases": {
+                    "list": [
+                        "([['#', '#', '#', '#', '#', '#'], ['#', 'T', '#', '#', '#', '#'], ['#', '.', '.', 'B', '.', '#'], ['#', '.', '#', '#', '.', '#'], ['#', '.', '.', '.', 'S', '#'], ['#', '#', '#', '#', '#', '#']], 3)",
+                        "([['#', '#', '#', '#', '#', '#'], ['#', 'T', '#', '#', '#', '#'], ['#', '.', '.', 'B', '.', '#'], ['#', '#', '#', '#', '.', '#'], ['#', '.', '.', '.', 'S', '#'], ['#', '#', '#', '#', '#', '#']], -1)",
+                        "([['#', '#', '#', '#', '#', '#'], ['#', 'T', '.', '.', '#', '#'], ['#', '.', '#', 'B', '.', '#'], ['#', '.', '.', '.', '.', '#'], ['#', '.', '.', '.', 'S', '#'], ['#', '#', '#', '#', '#', '#']], 5)",
+                        "([['S', 'B', 'T']], 1)",
+                        "([['B', 'S', 'T']], -1)",
+                        "([['S', '#', 'B', 'T']], -1)",
+                        "([['S'], ['B'], ['.'], ['T']], 2)",
+                        "([['S', '.', '.'], ['.', 'B', '.'], ['.', '.', 'T']], 2)",
+                        "([['T', '.', '.'], ['.', 'B', '.'], ['.', '.', 'S']], 2)",
+                        "([['.', '.', '.', '.'], ['.', 'S', 'B', '.'], ['.', '.', '.', 'T']], 2)",
+                        "([['T', '.', 'B', '.', 'S']], 2)",
+                        "([['.', '.', '.', '.', '.'], ['.', '.', '.', '#', '.'], ['T', '.', 'B', '.', 'S']], 2)",
+                        "([['.', '.', '.'], ['.', '.', 'B'], ['.', '.', 'S'], ['.', '.', 'T']], 2)",
+                        "([['S', '#', '.', '.'], ['.', '.', 'B', '.'], ['T', '.', '.', '.'], ['#', '.', '#', '#']], 3)",
+                        "([['S', '.', 'T', '.'], ['.', 'B', '.', '.'], ['.', '.', '.', '#'], ['.', '.', '.', '.']], 2)",
+                        "([['.', '.', '.', '.', '.'], ['T', '.', 'B', '.', 'S'], ['.', '.', '.', '.', '.'], ['.', '.', '.', '.', '#']], 2)",
+                        "([['.', '.', '.', '.', '#'], ['S', 'B', '.', '.', '.'], ['.', '.', 'T', '.', '#']], 2)"
+                    ]
+                },
+                "body": "        result = run_min_push_box(Solution, grid)\n        assert_min_push_box(result, expected)"
+            },
+            {
+                "name": "test_min_push_box_near_limits",
+                "signature": "(self, grid: list[list[str]], expected: int)",
+                "parametrize": "grid, expected",
+                "test_cases": {
+                    "list": [
+                        "([['S'] + ['.'] * 19, ['.', 'B'] + ['.'] * 18, *[['.'] * 20 for _ in range(17)], ['.'] * 19 + ['T']], 36)",
+                        "([['S', 'B'] + ['.'] * 17 + ['T'], *[['#'] * 20 for _ in range(19)]], 18)",
+                        "([['S', 'B'] + ['.'] * 18, *[['#'] * 20 for _ in range(18)], ['.'] * 19 + ['T']], -1)",
+                        "([['S', 'T'] + ['.'] * 18, *[['.'] * 20 for _ in range(17)], ['.'] * 19 + ['#'], ['.'] * 18 + ['#', 'B']], -1)"
+                    ]
+                },
+                "body": "        result = run_min_push_box(Solution, grid)\n        assert_min_push_box(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_push_box, assert_min_push_box\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ngrid = [['#', '#', '#', '#', '#', '#'], ['#', 'T', '#', '#', '#', '#'], ['#', '.', '.', 'B', '.', '#'], ['#', '.', '#', '#', '.', '#'], ['#', '.', '.', '.', 'S', '#'], ['#', '#', '#', '#', '#', '#']]\nexpected = 3",
+    "playground_run": "result = run_min_push_box(Solution, grid)\nresult",
+    "playground_assert": "assert_min_push_box(result, expected)"
+}

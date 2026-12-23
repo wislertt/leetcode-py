@@ -1,0 +1,83 @@
+{
+    "problem_name": "the_dining_philosophers",
+    "solution_class_name": "DiningPhilosophers",
+    "problem_number": "1226",
+    "problem_title": "The Dining Philosophers",
+    "difficulty": "Medium",
+    "topics": "Concurrency",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Five silent philosophers sit at a round table with bowls of spaghetti. Forks are placed between each pair of adjacent philosophers.\n\nEach philosopher must alternately think and eat. However, a philosopher can only eat spaghetti when they have both left and right forks. Each fork can be held by only one philosopher and so a philosopher can use the fork only if it is not being used by another philosopher. After an individual philosopher finishes eating, they need to put down both forks so that the forks become available to others. A philosopher can take the fork on their right or the one on their left as they become available, but cannot start eating before getting both forks.\n\nEating is not limited by the remaining amounts of spaghetti or stomach space; an infinite supply and an infinite demand are assumed.\n\nDesign a discipline of behaviour (a concurrent algorithm) such that no philosopher will starve; *i.e.*, each can forever continue to alternate between eating and thinking, assuming that no philosopher can know when others may want to eat or think.\n\n![The dining philosophers](https://assets.leetcode.com/uploads/2019/09/24/an_illustration_of_the_dining_philosophers_problem.png)\n\n*The problem statement and the image above are taken from [wikipedia.org](https://en.wikipedia.org/wiki/Dining_philosophers_problem)*\n\nThe philosophers' ids are numbered from **0** to **4** in a **clockwise** order. Implement the function `wants_to_eat(philosopher, pick_left_fork, pick_right_fork, eat, put_left_fork, put_right_fork)` where:\n\n- `philosopher` is the id of the philosopher who wants to eat.\n- `pick_left_fork` and `pick_right_fork` are functions you can call to pick the corresponding forks of that philosopher.\n- `eat` is a function you can call to let the philosopher eat once he has picked both forks.\n- `put_left_fork` and `put_right_fork` are functions you can call to put down the corresponding forks of that philosopher.\n- The philosophers are assumed to be thinking as long as they are not asking to eat (the function is not being called with their number).\n\nFive threads, each representing a philosopher, will simultaneously use one object of your class to simulate the process. The function may be called for the same philosopher more than once, even before the last call ends.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: n = 1\nOutput: [[3,2,1],[3,1,1],[3,0,3],[3,1,2],[3,2,2],[4,2,1],[4,1,1],[2,2,1],[2,1,1],[1,2,1],[2,0,3],[2,1,2],[2,2,2],[4,0,3],[4,1,2],[4,2,2],[1,1,1],[1,0,3],[1,1,2],[1,2,2],[0,1,1],[0,2,1],[0,0,3],[0,1,2],[0,2,2]]\nExplanation:\nn is the number of times each philosopher will call the function.\nThe output array describes the calls you made to the functions controlling the forks and the eat function, its format is:\noutput[i] = [a, b, c] (three integers)\n- a is the id of a philosopher.\n- b specifies the fork: {1 : left, 2 : right}.\n- c specifies the operation: {1 : pick, 2 : put, 3 : eat}.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n <= 60`",
+    "readme_additional": "",
+    "helpers_imports": "from functools import partial\nfrom threading import Thread\nfrom time import monotonic, sleep",
+    "helpers_content": "",
+    "helpers_run_name": "dining_philosophers",
+    "helpers_run_signature": "(solution_class: type, n: int)",
+    "helpers_run_body": "    table = solution_class()\n    trace: list[list[int]] = []\n\n    def act(philosopher: int, fork: int, operation: int) -> None:\n        sleep(0)\n        trace.append([philosopher, fork, operation])\n\n    threads: list[Thread] = []\n    for _ in range(n):\n        for p in range(5):\n            args = (\n                p,\n                partial(act, p, 1, 1),\n                partial(act, p, 2, 1),\n                partial(act, p, 0, 3),\n                partial(act, p, 1, 2),\n                partial(act, p, 2, 2),\n            )\n            threads.append(Thread(target=table.wants_to_eat, args=args, daemon=True))\n    for thread in threads:\n        thread.start()\n    deadline = monotonic() + 10\n    for thread in threads:\n        thread.join(max(0.0, deadline - monotonic()))\n    assert not any(thread.is_alive() for thread in threads), 'Deadlock: some threads never finished'\n    return trace",
+    "helpers_assert_name": "dining_philosophers",
+    "helpers_assert_signature": "(result: list[list[int]], expected: int) -> bool",
+    "helpers_assert_body": "    assert len(result) == expected\n    holder: list[int | None] = [None] * 5\n    ate = [False] * 5\n    meals = [0] * 5\n    for p, side, operation in result:\n        forks = ((p + 1) % 5, p)  # left, right\n        if operation == 3:\n            assert not ate[p], f'Philosopher {p} ate twice with one pick'\n            assert all(holder[f] == p for f in forks), f'Philosopher {p} ate without both forks'\n            ate[p] = True\n            meals[p] += 1\n            continue\n        fork = forks[side - 1]\n        if operation == 1:\n            assert holder[fork] is None, f'Philosopher {p} picked a fork in use'\n            holder[fork] = p\n        else:\n            assert holder[fork] == p, f'Philosopher {p} put a fork they do not hold'\n            assert ate[p], f'Philosopher {p} put a fork before eating'\n            holder[fork] = None\n            if all(holder[f] != p for f in forks):\n                ate[p] = False\n    assert holder == [None] * 5\n    assert meals == [expected // 25] * 5\n    return True",
+    "solution_imports": "from collections.abc import Callable",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_dining_philosophers, run_dining_philosophers\nfrom .solution import DiningPhilosophers",
+    "test_content": "",
+    "test_class_name": "TheDiningPhilosophers",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self) -> None",
+                "body": "        # TODO: Initialize\n        pass"
+            },
+            {
+                "name": "wants_to_eat",
+                "signature": "(self, philosopher: int, pick_left_fork: Callable[[], None], pick_right_fork: Callable[[], None], eat: Callable[[], None], put_left_fork: Callable[[], None], put_right_fork: Callable[[], None]) -> None",
+                "body": "        # TODO: Implement wants_to_eat\n        eat()"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_wants_to_eat",
+                "signature": "(self, n: int, expected: int)",
+                "parametrize": "n, expected",
+                "test_cases": {
+                    "list": [
+                        "(1, 25)",
+                        "(2, 50)",
+                        "(3, 75)",
+                        "(4, 100)",
+                        "(5, 125)",
+                        "(7, 175)",
+                        "(10, 250)",
+                        "(15, 375)",
+                        "(20, 500)",
+                        "(30, 750)",
+                        "(45, 1125)",
+                        "(60, 1500)"
+                    ]
+                },
+                "body": "        result = run_dining_philosophers(DiningPhilosophers, n)\n        assert_dining_philosophers(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_dining_philosophers, assert_dining_philosophers\nfrom solution import DiningPhilosophers",
+    "playground_setup": "# Example test case\nn = 1\nexpected = 25",
+    "playground_run": "result = run_dining_philosophers(DiningPhilosophers, n)\nresult",
+    "playground_assert": "assert_dining_philosophers(result, expected)"
+}

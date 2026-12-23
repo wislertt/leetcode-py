@@ -1,0 +1,114 @@
+{
+    "problem_name": "palindrome_partitioning_iii",
+    "solution_class_name": "Solution",
+    "problem_number": "1278",
+    "problem_title": "Palindrome Partitioning III",
+    "difficulty": "Hard",
+    "topics": "String, Dynamic Programming",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a string `s` containing lowercase letters and an integer `k`. You need to:\n\n- First, change some characters of `s` to other lowercase English letters.\n- Then divide `s` into `k` non-empty disjoint substrings such that each substring is a palindrome.\n\nReturn *the minimal number of characters that you need to change to divide the string*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"abc\", k = 2\nOutput: 1\nExplanation: You can split the string into \"ab\" and \"c\", and change 1 character in \"ab\" to make it palindrome.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"aabbc\", k = 3\nOutput: 0\nExplanation: You can split the string into \"aa\", \"bb\" and \"c\", all of them are palindrome.\n```"
+            },
+            {
+                "content": "```\nInput: s = \"leetcode\", k = 8\nOutput: 0\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= k <= s.length <= 100`.\n- `s` only contains lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "palindrome_partition",
+    "helpers_run_signature": "(solution_class: type, s: str, k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.palindrome_partition(s, k)",
+    "helpers_assert_name": "palindrome_partition",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_palindrome_partition, run_palindrome_partition\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "PalindromePartitioningIII",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "palindrome_partition",
+                "signature": "(self, s: str, k: int) -> int",
+                "body": "        # TODO: Implement palindrome_partition\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_palindrome_partition",
+                "signature": "(self, s: str, k: int, expected: int)",
+                "parametrize": "s, k, expected",
+                "test_cases": {
+                    "list": [
+                        "('abc', 2, 1)",
+                        "('aabbc', 3, 0)",
+                        "('leetcode', 8, 0)",
+                        "('a', 1, 0)",
+                        "('ab', 1, 1)",
+                        "('ab', 2, 0)",
+                        "('aaaa', 1, 0)",
+                        "('abcd', 1, 2)",
+                        "('abcba', 1, 0)",
+                        "('abcdef', 3, 2)",
+                        "('leetcode', 1, 4)",
+                        "('leetcode', 3, 2)",
+                        "('abacaba', 2, 2)",
+                        "('zzzzzzzz', 4, 0)",
+                        "('aabbccddee', 5, 0)",
+                        "('acaacbc', 3, 0)",
+                        "('cacacbbbcb', 5, 0)",
+                        "('cbcabcccbcca', 6, 0)",
+                        "('cabbbaccbacaca', 2, 2)"
+                    ]
+                },
+                "body": "        result = run_palindrome_partition(Solution, s, k)\n        assert_palindrome_partition(result, expected)"
+            },
+            {
+                "name": "test_palindrome_partition_near_limits",
+                "signature": "(self, s: str, k: int, expected: int)",
+                "parametrize": "s, k, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 100, 1, 0, id='all-a-one-part')",
+                        "pytest.param('ab' * 50, 1, 50, id='alternating-one-part')",
+                        "pytest.param('ab' * 50, 2, 0, id='alternating-two-parts')",
+                        "pytest.param(('abcdefghijklmnopqrstuvwxyz' * 4)[:100], 1, 50, id='alphabet-one-part')",
+                        "pytest.param(('abcdefghijklmnopqrstuvwxyz' * 4)[:100], 10, 42, id='alphabet-ten-parts')",
+                        "pytest.param(('abcdefghijklmnopqrstuvwxyz' * 4)[:100], 100, 0, id='every-letter-alone')"
+                    ]
+                },
+                "body": "        result = run_palindrome_partition(Solution, s, k)\n        assert_palindrome_partition(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_palindrome_partition, assert_palindrome_partition\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'abc'\nk = 2\nexpected = 1",
+    "playground_run": "result = run_palindrome_partition(Solution, s, k)\nresult",
+    "playground_assert": "assert_palindrome_partition(result, expected)"
+}

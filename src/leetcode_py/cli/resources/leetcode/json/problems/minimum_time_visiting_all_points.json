@@ -1,0 +1,100 @@
+{
+    "problem_name": "minimum_time_visiting_all_points",
+    "solution_class_name": "Solution",
+    "problem_number": "1266",
+    "problem_title": "Minimum Time Visiting All Points",
+    "difficulty": "Easy",
+    "topics": "Array, Math, Geometry",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "On a 2D plane, there are `n` points with integer coordinates <code>points[i] = [x<sub>i</sub>, y<sub>i</sub>]</code>. Return *the **minimum time** in seconds to visit all the points in the order given by* `points`.\n\nYou can move according to these rules:\n\n- In `1` second, you can either:\n    - move vertically by one unit,\n    - move horizontally by one unit, or\n    - move diagonally `sqrt(2)` units (in other words, move one unit vertically then one unit horizontally in `1` second).\n- You have to visit the points in the same order as they appear in the array.\n- You are allowed to pass through points that appear later in the order, but these do not count as visits.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2019/11/14/1626_example_1.PNG)\n\n```\nInput: points = [[1,1],[3,4],[-1,0]]\nOutput: 7\nExplanation: One optimal path is [1,1] -> [2,2] -> [3,3] -> [3,4] -> [2,3] -> [1,2] -> [0,1] -> [-1,0]\nTime from [1,1] to [3,4] = 3 seconds\nTime from [3,4] to [-1,0] = 4 seconds\nTotal time = 7 seconds\n```"
+            },
+            {
+                "content": "```\nInput: points = [[3,2],[-2,2]]\nOutput: 5\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `points.length == n`\n- `1 <= n <= 100`\n- `points[i].length == 2`\n- `-1000 <= points[i][0], points[i][1] <= 1000`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "min_time_to_visit_all_points",
+    "helpers_run_signature": "(solution_class: type, points: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.min_time_to_visit_all_points(points)",
+    "helpers_assert_name": "min_time_to_visit_all_points",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_min_time_to_visit_all_points, run_min_time_to_visit_all_points\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumTimeVisitingAllPoints",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "min_time_to_visit_all_points",
+                "signature": "(self, points: list[list[int]]) -> int",
+                "body": "        # TODO: Implement min_time_to_visit_all_points\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_min_time_to_visit_all_points",
+                "signature": "(self, points: list[list[int]], expected: int)",
+                "parametrize": "points, expected",
+                "test_cases": {
+                    "list": [
+                        "([[1, 1], [3, 4], [-1, 0]], 7)",
+                        "([[3, 2], [-2, 2]], 5)",
+                        "([[0, 0]], 0)",
+                        "([[-1000, -1000]], 0)",
+                        "([[0, 0], [0, 0]], 0)",
+                        "([[0, 0], [0, 7]], 7)",
+                        "([[0, 0], [5, 5]], 5)",
+                        "([[-1000, -1000], [1000, 1000]], 2000)",
+                        "([[-1000, 1000], [1000, -1000], [-1000, 1000]], 4000)",
+                        "([[0, 0], [1, 1], [2, 2], [3, 3]], 3)",
+                        "([[2, 3], [2, 3], [-4, 1], [-4, 1]], 6)",
+                        "([[5, -5], [-5, 5], [5, 5], [-5, -5]], 30)",
+                        "([[-7, -1], [-9, -5], [-15, 9], [18, 5], [17, -15]], 71)",
+                        "([[-11, -6], [-16, -17], [6, 14], [9, 10], [15, -3], [16, 11], [20, 16], [12, -9]], 103)",
+                        "([[15, 16], [4, 3], [18, -2], [3, -2], [-14, -10], [12, -5], [0, -8], [-4, 16], [-16, 2], [14, -17], [-20, 20], [-4, 1]], 221)"
+                    ]
+                },
+                "body": "        result = run_min_time_to_visit_all_points(Solution, points)\n        assert_min_time_to_visit_all_points(result, expected)"
+            },
+            {
+                "name": "test_min_time_to_visit_all_points_near_limits",
+                "signature": "(self, points: list[list[int]], expected: int)",
+                "parametrize": "points, expected",
+                "test_cases": {
+                    "list": ["([[-1000, -1000], [1000, 1000]] * 50, 198000)", "([[7, -7]] * 100, 0)"]
+                },
+                "body": "        result = run_min_time_to_visit_all_points(Solution, points)\n        assert_min_time_to_visit_all_points(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_min_time_to_visit_all_points, assert_min_time_to_visit_all_points\nfrom solution import Solution",
+    "playground_setup": "# Example test case\npoints = [[1, 1], [3, 4], [-1, 0]]\nexpected = 7",
+    "playground_run": "result = run_min_time_to_visit_all_points(Solution, points)\nresult",
+    "playground_assert": "assert_min_time_to_visit_all_points(result, expected)"
+}

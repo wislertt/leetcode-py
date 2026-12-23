@@ -1,0 +1,108 @@
+{
+    "problem_name": "shortest_path_in_a_grid_with_obstacles_elimination",
+    "solution_class_name": "Solution",
+    "problem_number": "1293",
+    "problem_title": "Shortest Path in a Grid with Obstacles Elimination",
+    "difficulty": "Hard",
+    "topics": "Array, Breadth-First Search, Matrix",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an `m x n` integer matrix `grid` where each cell is either `0` (empty) or `1` (obstacle). You can move up, down, left, or right from and to an empty cell in **one step**.\n\nReturn *the minimum number of **steps** to walk from the upper left corner* `(0, 0)` *to the lower right corner* `(m - 1, n - 1)` *given that you can eliminate **at most*** `k` *obstacles*. If it is not possible to find such walk return `-1`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/09/30/short1-grid.jpg)\n\n```\nInput: grid = [[0,0,0],[1,1,0],[0,0,0],[0,1,1],[0,0,0]], k = 1\nOutput: 6\nExplanation:\nThe shortest path without eliminating any obstacle is 10.\nThe shortest path with one obstacle elimination at position (3,2) is 6. Such path is (0,0) -> (0,1) -> (0,2) -> (1,2) -> (2,2) -> (3,2) -> (4,2).\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/09/30/short2-grid.jpg)\n\n```\nInput: grid = [[0,1,1],[1,1,1],[1,0,0]], k = 1\nOutput: -1\nExplanation: We need to eliminate at least two obstacles to find such a walk.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `m == grid.length`\n- `n == grid[i].length`\n- `1 <= m, n <= 40`\n- `1 <= k <= m * n`\n- `grid[i][j]` is either `0` **or** `1`.\n- `grid[0][0] == grid[m - 1][n - 1] == 0`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "shortest_path",
+    "helpers_run_signature": "(solution_class: type, grid: list[list[int]], k: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.shortest_path(grid, k)",
+    "helpers_assert_name": "shortest_path",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_shortest_path, run_shortest_path\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ShortestPathInAGridWithObstaclesElimination",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "shortest_path",
+                "signature": "(self, grid: list[list[int]], k: int) -> int",
+                "body": "        # TODO: Implement shortest_path\n        return -1"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_shortest_path",
+                "signature": "(self, grid: list[list[int]], k: int, expected: int)",
+                "parametrize": "grid, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([[0, 0, 0], [1, 1, 0], [0, 0, 0], [0, 1, 1], [0, 0, 0]], 1, 6)",
+                        "([[0, 1, 1], [1, 1, 1], [1, 0, 0]], 1, -1)",
+                        "([[0]], 1, 0)",
+                        "([[0, 0]], 1, 1)",
+                        "([[0, 1, 0]], 1, 2)",
+                        "([[0, 1, 1, 0]], 1, -1)",
+                        "([[0], [1], [1], [0]], 2, 3)",
+                        "([[0, 1], [1, 0]], 1, 2)",
+                        "([[0, 1, 1], [1, 1, 1], [1, 0, 0]], 3, 4)",
+                        "([[0, 0, 0], [1, 1, 0], [0, 0, 0], [0, 1, 1], [0, 0, 0]], 2, 6)",
+                        "([[0, 0, 0, 0, 0], [1, 1, 1, 1, 0], [0, 0, 0, 0, 0], [0, 1, 1, 1, 1], [0, 0, 0, 0, 0]], 1, 8)",
+                        "([[0, 1, 0, 0, 0], [0, 1, 0, 1, 0], [0, 0, 0, 1, 0]], 1, 6)",
+                        "([[0, 1, 0, 0], [0, 0, 0, 1], [1, 1, 0, 1], [1, 0, 1, 0]], 1, 6)",
+                        "([[0, 0, 1, 1, 1, 1], [0, 0, 0, 1, 0, 1], [0, 0, 0, 1, 1, 0], [0, 1, 1, 1, 0, 1], [1, 0, 0, 0, 0, 0]], 2, 9)",
+                        "([[0, 1, 1, 0, 0], [0, 1, 1, 0, 0], [1, 0, 0, 1, 0], [1, 0, 0, 0, 1], [1, 0, 1, 0, 0], [1, 1, 1, 0, 0]], 3, 9)"
+                    ]
+                },
+                "body": "        result = run_shortest_path(Solution, grid, k)\n        assert_shortest_path(result, expected)"
+            },
+            {
+                "name": "test_shortest_path_near_limits",
+                "signature": "(self, grid: list[list[int]], k: int, expected: int)",
+                "parametrize": "grid, k, expected",
+                "test_cases": {
+                    "list": [
+                        "([[0] * 40 for _ in range(40)], 1, 78)",
+                        "([[0] * 40 for _ in range(40)], 1600, 78)",
+                        "([[int(0 < r + c < 78) for c in range(40)] for r in range(40)], 76, -1)",
+                        "([[int(0 < r + c < 78) for c in range(40)] for r in range(40)], 77, 78)",
+                        "([[int(r % 2 == 1 and c != (39 if r % 4 == 1 else 0)) for c in range(40)] for r in range(39)], 1, 701)",
+                        "([[int(r % 2 == 1 and c != (39 if r % 4 == 1 else 0)) for c in range(40)] for r in range(39)], 18, 77)",
+                        "([[int(r % 2 == 1 and c != (39 if r % 4 == 1 else 0)) for c in range(40)] for r in range(39)], 19, 77)"
+                    ]
+                },
+                "body": "        result = run_shortest_path(Solution, grid, k)\n        assert_shortest_path(result, expected)",
+                "test_decorator": ""
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_shortest_path, assert_shortest_path\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ngrid = [[0, 0, 0], [1, 1, 0], [0, 0, 0], [0, 1, 1], [0, 0, 0]]\nk = 1\nexpected = 6",
+    "playground_run": "result = run_shortest_path(Solution, grid, k)\nresult",
+    "playground_assert": "assert_shortest_path(result, expected)"
+}

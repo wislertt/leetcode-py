@@ -1,0 +1,108 @@
+{
+    "problem_name": "distinct_echo_substrings",
+    "solution_class_name": "Solution",
+    "problem_number": "1316",
+    "problem_title": "Distinct Echo Substrings",
+    "difficulty": "Hard",
+    "topics": "String, Trie, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Return the number of **distinct** non-empty substrings of `text` that can be written as the concatenation of some string with itself (i.e. it can be written as `a + a` where `a` is some string).",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: text = \"abcabcabc\"\nOutput: 3\nExplanation: The 3 substrings are \"abcabc\", \"bcabca\" and \"cabcab\".\n```"
+            },
+            {
+                "content": "```\nInput: text = \"leetcodeleetcode\"\nOutput: 2\nExplanation: The 2 substrings are \"ee\" and \"leetcodeleetcode\".\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= text.length <= 2000`\n- `text` has only lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "distinct_echo_substrings",
+    "helpers_run_signature": "(solution_class: type, text: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.distinct_echo_substrings(text)",
+    "helpers_assert_name": "distinct_echo_substrings",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_distinct_echo_substrings, run_distinct_echo_substrings\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DistinctEchoSubstrings",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "distinct_echo_substrings",
+                "signature": "(self, text: str) -> int",
+                "body": "        # TODO: Implement distinct_echo_substrings\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_distinct_echo_substrings",
+                "signature": "(self, text: str, expected: int)",
+                "parametrize": "text, expected",
+                "test_cases": {
+                    "list": [
+                        "('abcabcabc', 3)",
+                        "('leetcodeleetcode', 2)",
+                        "('a', 0)",
+                        "('aa', 1)",
+                        "('ab', 0)",
+                        "('aaaa', 2)",
+                        "('abab', 1)",
+                        "('aabb', 2)",
+                        "('abcd', 0)",
+                        "('abaaba', 2)",
+                        "('mississippi', 4)",
+                        "('zzzzzzz', 3)",
+                        "('aaaaabababaa', 4)",
+                        "('aabaaabbbbbbabbbbbaa', 5)",
+                        "('aaaaaacbcbccccbcccbaababbcbaab', 11)",
+                        "('aaabbbbbabbbbbabbabababbbabbabaabbaaabbaaabbaaabaa', 17)",
+                        "('yyyyyxzxzzyxxyxxyyxxzyyzyxxzyxyzyxxyzxyyyyxyxxzxzzxxxyxxyxxx', 9)"
+                    ]
+                },
+                "body": "        result = run_distinct_echo_substrings(Solution, text)\n        assert_distinct_echo_substrings(result, expected)"
+            },
+            {
+                "name": "test_distinct_echo_substrings_near_limits",
+                "test_decorator": "",
+                "signature": "(self, text: str, expected: int)",
+                "parametrize": "text, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('a' * 2000, 1000, id='all-a')",
+                        "pytest.param('ab' * 1000, 999, id='alternating-ab')",
+                        "pytest.param(('abcdefghijklmnopqrstuvwxyz' * 77)[:2000], 987, id='cycled-alphabet')",
+                        "pytest.param(''.join('ab'[bin(i).count('1') % 2] for i in range(2000)), 33, id='thue-morse')",
+                        "pytest.param('a' * 999 + 'b' + 'a' * 1000, 500, id='one-b-in-the-middle')"
+                    ]
+                },
+                "body": "        result = run_distinct_echo_substrings(Solution, text)\n        assert_distinct_echo_substrings(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_distinct_echo_substrings, assert_distinct_echo_substrings\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntext = 'abcabcabc'\nexpected = 3",
+    "playground_run": "result = run_distinct_echo_substrings(Solution, text)\nresult",
+    "playground_assert": "assert_distinct_echo_substrings(result, expected)"
+}

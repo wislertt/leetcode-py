@@ -1,0 +1,92 @@
+{
+    "problem_name": "convert_integer_to_the_sum_of_two_no_zero_integers",
+    "solution_class_name": "Solution",
+    "problem_number": "1317",
+    "problem_title": "Convert Integer to the Sum of Two No-Zero Integers",
+    "difficulty": "Easy",
+    "topics": "Math",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "**No-Zero integer** is a positive integer that **does not contain any `0`** in its decimal representation.\n\nGiven an integer `n`, return *a list of two integers* `[a, b]` *where*:\n\n- `a` and `b` are **No-Zero integers**.\n- `a + b = n`\n\nThe test cases are generated so that there is at least one valid solution. If there are many valid solutions, you can return any of them.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: n = 2\nOutput: [1,1]\nExplanation: Let a = 1 and b = 1.\nBoth a and b are no-zero integers, and a + b = 2 = n.\n```"
+            },
+            {
+                "content": "```\nInput: n = 11\nOutput: [2,9]\nExplanation: Let a = 2 and b = 9.\nBoth a and b are no-zero integers, and a + b = 11 = n.\nNote that there are other valid answers as [8, 3] that can be accepted.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= n <= 10^4`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "get_no_zero_integers",
+    "helpers_run_signature": "(solution_class: type, n: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.get_no_zero_integers(n)",
+    "helpers_assert_name": "get_no_zero_integers",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    # Any valid pair is accepted; expected only fixes the target sum\n    assert len(result) == 2\n    assert sum(result) == sum(expected)\n    assert all(value > 0 and \"0\" not in str(value) for value in result)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_get_no_zero_integers, run_get_no_zero_integers\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ConvertIntegerToTheSumOfTwoNoZeroIntegers",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "get_no_zero_integers",
+                "signature": "(self, n: int) -> list[int]",
+                "body": "        # TODO: Implement get_no_zero_integers\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_get_no_zero_integers",
+                "signature": "(self, n: int, expected: list[int])",
+                "parametrize": "n, expected",
+                "test_cases": {
+                    "list": [
+                        "(2, [1, 1])",
+                        "(11, [2, 9])",
+                        "(3, [1, 2])",
+                        "(9, [1, 8])",
+                        "(10, [1, 9])",
+                        "(19, [1, 18])",
+                        "(20, [1, 19])",
+                        "(100, [1, 99])",
+                        "(101, [2, 99])",
+                        "(111, [12, 99])",
+                        "(1000, [1, 999])",
+                        "(1001, [2, 999])",
+                        "(1010, [11, 999])",
+                        "(4102, [111, 3991])",
+                        "(5000, [1, 4999])",
+                        "(9999, [1, 9998])",
+                        "(10000, [1, 9999])"
+                    ]
+                },
+                "body": "        result = run_get_no_zero_integers(Solution, n)\n        assert_get_no_zero_integers(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_get_no_zero_integers, assert_get_no_zero_integers\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 11\nexpected = [2, 9]",
+    "playground_run": "result = run_get_no_zero_integers(Solution, n)\nresult",
+    "playground_assert": "assert_get_no_zero_integers(result, expected)"
+}

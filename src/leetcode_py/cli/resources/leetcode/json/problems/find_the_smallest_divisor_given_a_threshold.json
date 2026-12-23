@@ -1,0 +1,107 @@
+{
+    "problem_name": "find_the_smallest_divisor_given_a_threshold",
+    "solution_class_name": "Solution",
+    "problem_number": "1283",
+    "problem_title": "Find the Smallest Divisor Given a Threshold",
+    "difficulty": "Medium",
+    "topics": "Array, Binary Search",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an array of integers `nums` and an integer `threshold`, we will choose a positive integer `divisor`, divide all the array by it, and sum the division's result. Find the **smallest** `divisor` such that the result mentioned above is less than or equal to `threshold`.\n\nEach result of the division is rounded to the nearest integer greater than or equal to that element. (For example: `7/3 = 3` and `10/2 = 5`).\n\nThe test cases are generated so that there will be an answer.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [1,2,5,9], threshold = 6\nOutput: 5\nExplanation: We can get a sum to 17 (1+2+5+9) if the divisor is 1.\nIf the divisor is 4 we can get a sum of 7 (1+1+2+3) and if the divisor is 5 the sum will be 5 (1+1+1+2).\n```"
+            },
+            {
+                "content": "```\nInput: nums = [44,22,33,11,1], threshold = 5\nOutput: 44\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= nums.length <= 5 * 10<sup>4</sup></code>\n- <code>1 <= nums[i] <= 10<sup>6</sup></code>\n- <code>nums.length <= threshold <= 10<sup>6</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "smallest_divisor",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], threshold: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.smallest_divisor(nums, threshold)",
+    "helpers_assert_name": "smallest_divisor",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_smallest_divisor, run_smallest_divisor\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "FindTheSmallestDivisorGivenAThreshold",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "smallest_divisor",
+                "signature": "(self, nums: list[int], threshold: int) -> int",
+                "body": "        # TODO: Implement smallest_divisor\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_smallest_divisor",
+                "signature": "(self, nums: list[int], threshold: int, expected: int)",
+                "parametrize": "nums, threshold, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 5, 9], 6, 5)",
+                        "([44, 22, 33, 11, 1], 5, 44)",
+                        "([1], 1, 1)",
+                        "([7], 1, 7)",
+                        "([10], 3, 4)",
+                        "([2, 3, 5, 7, 11], 11, 3)",
+                        "([19], 5, 4)",
+                        "([5, 5, 5, 5], 8, 3)",
+                        "([1, 2, 3, 4, 5], 15, 1)",
+                        "([1, 2, 3, 4, 5], 14, 2)",
+                        "([100, 200, 300], 3, 300)",
+                        "([962551, 933661, 905225], 10, 311221)",
+                        "([961, 10, 390, 761, 228], 19, 138)",
+                        "([53, 792, 704], 11, 159)",
+                        "([643, 681, 658, 36, 984, 41], 15, 246)",
+                        "([153, 497, 602, 300, 630, 775, 109, 955], 24, 194)"
+                    ]
+                },
+                "body": "        result = run_smallest_divisor(Solution, nums, threshold)\n        assert_smallest_divisor(result, expected)"
+            },
+            {
+                "name": "test_smallest_divisor_near_limits",
+                "test_decorator": "",
+                "signature": "(self, nums: list[int], threshold: int, expected: int)",
+                "parametrize": "nums, threshold, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param([10**6] * 50000, 50000, 1000000, id='max-values-tight')",
+                        "pytest.param([10**6] * 50000, 1000000, 50000, id='max-values-loose')",
+                        "pytest.param([1] * 50000, 50000, 1, id='all-ones')",
+                        "pytest.param(list(range(1, 50001)), 1000000, 1283, id='range')",
+                        "pytest.param([10**6] + [1] * 49999, 50000, 1000000, id='one-large')"
+                    ]
+                },
+                "body": "        result = run_smallest_divisor(Solution, nums, threshold)\n        assert_smallest_divisor(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_smallest_divisor, assert_smallest_divisor\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [1, 2, 5, 9]\nthreshold = 6\nexpected = 5",
+    "playground_run": "result = run_smallest_divisor(Solution, nums, threshold)\nresult",
+    "playground_assert": "assert_smallest_divisor(result, expected)"
+}
