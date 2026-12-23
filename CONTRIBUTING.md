@@ -31,13 +31,16 @@ You can skip the sections before them. They are a reference for the maintainer a
 - CI runs these checks on a pull request: `test`, `lint`.
 - CI gives each pull request a version with zerv.
 - A push to `main` runs CD: semantic-release cuts the next `vX.Y.Z` tag and a GitHub release when one is due.
-- On a pull request, CI also runs `test-reproducibility` on Linux, macOS and Windows. It regenerates `leetcode/` from the JSON templates, compares the result with the committed files, and checks that each problem has [enough test cases](#1-add-new-problems).
-- On a pull request, CI also runs the unit tests on macOS and Windows, and the end-to-end test on Linux, macOS and Windows, all on Python 3.11. The end-to-end test builds the wheel, installs it in a clean environment and solves a generated problem with it. Run it with `bake test-e2e`.
-- On a pull request, CI also runs `live-scrape`, which runs `lcpy scrape` against LeetCode. When it fails, read its message. `LeetCode blocked us` and `LeetCode could not be reached` are not your fault, and the maintainer may merge despite them. `our code broke` needs a fix. A unit test that connects to another host fails, so run it against a saved response.
-- GitHub does not block a merge on any check. The maintainer waits for every check to finish, and merges only when all of them pass, apart from a `live-scrape` failure that is not your fault.
+- CI also runs `repo-checks`, on every pull request:
+    - `test-reproducibility`, on Linux, macOS and Windows, regenerates `leetcode/` from the JSON templates, compares the result with the committed files, and checks that each problem has [enough test cases](#1-add-new-problems).
+    - `test-cross-platform` runs the unit tests on macOS and Windows, and the end-to-end test on Linux, macOS and Windows, all on Python 3.11. The end-to-end test builds the wheel, installs it in a clean environment and solves a generated problem with it. Run it with `bake test-e2e`.
+    - `live-scrape` runs `lcpy scrape` against LeetCode. It fails only on `our code broke`, which needs a fix. `LeetCode blocked us` and `LeetCode could not be reached` are warnings on a passing check. A unit test that connects to another host fails, so run it against a saved response.
+- CD runs the same checks on `main` after a merge: `test`, `lint` and `repo-checks`, on the same systems and Python versions. The release does not wait for them. Add a check to `.github/workflows/repo-checks.yml`, so both run it.
+- GitHub does not block a merge on any check. The maintainer waits for every check to finish, and merges only when all of them pass.
 - `semantic-pull-request` checks that the pull request title is a [Conventional Commit](https://www.conventionalcommits.org/), such as `feat: add two sum`.
 - `regressed-in` checks the `Regressed-in: vX.Y.Z` lines of the pull request body. Only a fix for a released defect that users saw needs one.
 - A pull request from a branch of this repository also gets Trivy and gitleaks scans, a coverage upload and a SonarQube scan. One from a fork gets none of these.
+- CI builds the package on every pull request, forks included, and CD builds it for a release. A pull request publishes nothing without the `pre-release` label.
 - The maintainer adds the `pre-release` label to publish a pull request to TestPyPI, which works only for a branch of this repository.
 
 ## Tickets
