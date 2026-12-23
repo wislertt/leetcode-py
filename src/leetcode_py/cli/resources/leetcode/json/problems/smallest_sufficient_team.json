@@ -1,0 +1,93 @@
+{
+    "problem_name": "smallest_sufficient_team",
+    "solution_class_name": "Solution",
+    "problem_number": "1125",
+    "problem_title": "Smallest Sufficient Team",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming, Bit Manipulation, Bitmask",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "In a project, you have a list of required skills `req_skills`, and a list of people. The <code>i<sup>th</sup></code> person `people[i]` contains a list of skills that the person has.\n\nConsider a sufficient team: a set of people such that for every required skill in `req_skills`, there is at least one person in the team who has that skill. We can represent these teams by the index of each person.\n\n- For example, `team = [0, 1, 3]` represents the people with skills `people[0]`, `people[1]`, and `people[3]`.\n\nReturn *any sufficient team of the smallest possible size, represented by the index of each person*. You may return the answer in **any order**.\n\nIt is **guaranteed** an answer exists.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: req_skills = [\"java\",\"nodejs\",\"reactjs\"], people = [[\"java\"],[\"nodejs\"],[\"nodejs\",\"reactjs\"]]\nOutput: [0,2]\n```"
+            },
+            {
+                "content": "```\nInput: req_skills = [\"algorithms\",\"math\",\"java\",\"reactjs\",\"csharp\",\"aws\"], people = [[\"algorithms\",\"math\",\"java\"],[\"algorithms\",\"math\",\"reactjs\"],[\"java\",\"csharp\",\"aws\"],[\"reactjs\",\"csharp\"],[\"csharp\",\"math\"],[\"aws\",\"java\"]]\nOutput: [1,2]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= req_skills.length <= 16`\n- `1 <= req_skills[i].length <= 16`\n- `req_skills[i]` consists of lowercase English letters.\n- All the strings of `req_skills` are **unique**.\n- `1 <= people.length <= 60`\n- `0 <= people[i].length <= 16`\n- `1 <= people[i][j].length <= 16`\n- `people[i][j]` consists of lowercase English letters.\n- All the strings of `people[i]` are **unique**.\n- Every skill in `people[i]` is a skill in `req_skills`.\n- It is guaranteed a sufficient team exists.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "smallest_sufficient_team",
+    "helpers_run_signature": "(solution_class: type, req_skills: list[str], people: list[list[str]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.smallest_sufficient_team(req_skills, people)",
+    "helpers_assert_name": "smallest_sufficient_team",
+    "helpers_assert_signature": "(result: list[int], expected: list[int], req_skills: list[str], people: list[list[str]]) -> bool",
+    "helpers_assert_body": "    # Any smallest team is accepted, so check its size and coverage, not equality\n    assert len(result) == len(expected)\n    assert len(set(result)) == len(result)\n    assert all(0 <= i < len(people) for i in result)\n    assert {skill for i in result for skill in people[i]} == set(req_skills)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_smallest_sufficient_team, run_smallest_sufficient_team\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SmallestSufficientTeam",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "smallest_sufficient_team",
+                "signature": "(self, req_skills: list[str], people: list[list[str]]) -> list[int]",
+                "body": "        # TODO: Implement smallest_sufficient_team\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_smallest_sufficient_team",
+                "signature": "(self, req_skills: list[str], people: list[list[str]], expected: list[int])",
+                "parametrize": "req_skills, people, expected",
+                "test_cases": {
+                    "list": [
+                        "(['java', 'nodejs', 'reactjs'], [['java'], ['nodejs'], ['nodejs', 'reactjs']], [0, 2])",
+                        "(['algorithms', 'math', 'java', 'reactjs', 'csharp', 'aws'], [['algorithms', 'math', 'java'], ['algorithms', 'math', 'reactjs'], ['java', 'csharp', 'aws'], ['reactjs', 'csharp'], ['csharp', 'math'], ['aws', 'java']], [1, 2])",
+                        "(['java'], [['java']], [0])",
+                        "(['go'], [[], [], ['go']], [2])",
+                        "(['go'], [['go'], ['go'], ['go']], [0])",
+                        "(['a', 'b'], [['a'], ['b'], ['a', 'b']], [2])",
+                        "(['a', 'b', 'c'], [['a'], ['b'], ['c']], [0, 1, 2])",
+                        "(['b', 'a', 'c'], [['c', 'a'], [], ['a', 'b'], ['c']], [0, 2])",
+                        "(['a', 'b', 'c', 'd', 'e', 'f'], [['a', 'b', 'd', 'e'], ['a', 'b', 'c'], ['d', 'e', 'f']], [1, 2])",
+                        "(['abcdefghijklmnop', 'ponmlkjihgfedcba'], [['ponmlkjihgfedcba'], ['abcdefghijklmnop']], [0, 1])",
+                        "(['a', 'b', 'c', 'd', 'e'], [['a', 'e'], ['a', 'e'], ['b', 'e'], ['c', 'e'], ['a'], ['d'], ['d', 'e']], [0, 2, 3, 5])",
+                        "(['a', 'b', 'c', 'd', 'e', 'f', 'g'], [['e', 'g'], ['d', 'g'], ['b'], ['a', 'f', 'g'], ['d', 'e', 'f'], ['b', 'c', 'd'], ['b', 'd', 'g'], ['a', 'b'], ['b', 'c', 'e']], [0, 3, 5])",
+                        "(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'], [['b', 'd', 'g'], [], ['b', 'e', 'f'], ['c'], ['a'], ['a'], ['c', 'e'], ['d', 'g'], [], ['a', 'h'], ['b', 'd'], ['c', 'g', 'h']], [0, 2, 3, 9])",
+                        "(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'], [['b', 'd', 'h', 'i'], ['a', 'e', 'f', 'h'], ['a'], ['f'], ['a', 'e', 'h', 'i'], ['a', 'e'], ['g'], ['a', 'c', 'g', 'h'], ['c', 'e', 'g', 'h'], ['e', 'h', 'i'], ['b'], ['c', 'e', 'g'], ['b', 'f', 'g'], ['c', 'd', 'f', 'i'], ['a', 'e', 'g', 'j']], [0, 13, 14])",
+                        "(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p'], [['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p']], [0])",
+                        "(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p'], [['p'], ['o'], ['n'], ['m'], ['l'], ['k'], ['j'], ['i'], ['h'], ['g'], ['f'], ['e'], ['d'], ['c'], ['b'], ['a']], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15])",
+                        "(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p'], [['a'], ['b'], ['c'], ['d'], ['e'], ['f'], ['g'], ['h'], ['i'], ['j'], ['k'], ['l'], ['m'], ['n'], ['o'], ['p'], ['a'], ['b'], ['c'], ['d'], ['e'], ['f'], ['g'], ['h'], ['i'], ['j'], ['k'], ['l'], ['m'], ['n'], ['o'], ['p'], ['a'], ['b'], ['c'], ['d'], ['e'], ['f'], ['g'], ['h'], ['i'], ['j'], ['k'], ['l'], ['m'], ['n'], ['o'], ['p'], ['a'], ['b'], ['c'], ['d'], ['e'], ['f'], ['g'], ['h'], ['i'], ['j'], ['k'], ['l']], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15])",
+                        "(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p'], [['j'], ['a', 'c', 'j'], ['h'], ['n', 'o'], ['e', 'h'], ['c', 'd'], ['d', 'n'], ['b', 'f', 'g', 'm', 'n'], ['b', 'c', 'g', 'i', 'o'], ['c', 'd', 'e', 'k'], ['a', 'c', 'k'], ['g', 'h'], ['g'], ['b', 'g', 'h', 'o'], ['f', 'h', 'j'], ['h'], ['h'], ['d'], ['i', 'o'], ['c', 'd', 'i', 'j'], ['b', 'd', 'i', 'o'], ['i', 'l', 'o', 'p'], ['a', 'b', 'e', 'h', 'k'], ['i'], ['a', 'd', 'e', 'h', 'o'], ['f', 'k'], ['c'], ['j', 'p'], ['e', 'g', 'l', 'm', 'n'], ['c', 'k', 'm'], ['f', 'g', 'l', 'p'], ['c', 'h', 'i', 'o'], ['h', 'k'], ['o'], ['h', 'p'], ['f', 'o'], ['h'], ['j', 'o'], ['j'], ['a', 'c', 'o'], ['e'], ['a', 'e', 'f', 'g', 'n'], ['a', 'e', 'g', 'l', 'o'], ['c', 'i', 'k', 'l'], ['d'], ['e', 'n'], ['c', 'n'], ['g'], ['e', 'h', 'l'], ['o'], ['i', 'j'], ['c', 'j', 'o'], ['m', 'p'], ['g', 'l', 'o'], ['f', 'k'], ['b', 'c', 'd', 'm', 'p'], ['a', 'f', 'k'], ['e', 'j', 'p'], ['h', 'm', 'n', 'p'], ['e', 'h', 'i']], [7, 19, 21, 22])"
+                    ]
+                },
+                "body": "        result = run_smallest_sufficient_team(Solution, req_skills, people)\n        assert_smallest_sufficient_team(result, expected, req_skills, people)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_smallest_sufficient_team, assert_smallest_sufficient_team\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nreq_skills = ['java', 'nodejs', 'reactjs']\npeople = [['java'], ['nodejs'], ['nodejs', 'reactjs']]\nexpected = [0, 2]",
+    "playground_run": "result = run_smallest_sufficient_team(Solution, req_skills, people)\nresult",
+    "playground_assert": "assert_smallest_sufficient_team(result, expected, req_skills, people)"
+}

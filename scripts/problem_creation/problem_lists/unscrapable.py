@@ -227,6 +227,16 @@ UNSCRAPABLE_HANDLED = [
     (1066, "campus-bikes-ii"),
     (1067, "digit-count-in-range"),
     (1085, "sum-of-digits-in-the-minimum-number"),
+    (1118, "number-of-days-in-a-month"),
+    (1119, "remove-vowels-from-a-string"),
+    (1151, "minimum-swaps-to-group-all-1s-together"),
+    (1153, "string-transforms-into-another-string"),
+    (1176, "diet-plan-performance"),
+    (1181, "before-and-after-puzzle"),
+    (1182, "shortest-distance-to-target-color"),
+    (1188, "design-bounded-blocking-queue"),
+    (1199, "minimum-time-to-build-blocks"),
+    (1213, "intersection-of-three-sorted-arrays"),
 ]
 
 # Todo queue in discovery order. Move a tuple into UNSCRAPABLE_HANDLED once the
@@ -307,6 +317,25 @@ NON_PYTHON_PROBLEMS = [
     (1097, "game-play-analysis-v"),
     (1098, "unpopular-books"),
     (1107, "new-users-daily-count"),
+    (1112, "highest-grade-for-each-student"),
+    (1113, "reported-posts"),
+    (1126, "active-businesses"),
+    (1127, "user-purchase-platform"),
+    (1132, "reported-posts-ii"),
+    (1148, "article-views-i"),
+    (1149, "article-views-ii"),
+    (1158, "market-analysis-i"),
+    (1159, "market-analysis-ii"),
+    (1164, "product-price-at-a-given-date"),
+    (1173, "immediate-food-delivery-i"),
+    (1174, "immediate-food-delivery-ii"),
+    (1179, "reformat-department-table"),
+    (1193, "monthly-transactions-i"),
+    (1194, "tournament-winners"),
+    (1204, "last-person-to-fit-in-the-bus"),
+    (1205, "monthly-transactions-ii"),
+    (1211, "queries-quality-and-percentage"),
+    (1212, "team-scores-in-football-tournament"),
 ]
 
 

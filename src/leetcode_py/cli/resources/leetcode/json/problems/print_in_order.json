@@ -1,0 +1,102 @@
+{
+    "problem_name": "print_in_order",
+    "solution_class_name": "Foo",
+    "problem_number": "1114",
+    "problem_title": "Print in Order",
+    "difficulty": "Easy",
+    "topics": "Concurrency",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Suppose we have a class:\n\n```java\npublic class Foo {\n  public void first() { print(\"first\"); }\n  public void second() { print(\"second\"); }\n  public void third() { print(\"third\"); }\n}\n```\n\nThe same instance of `Foo` will be passed to three different threads. Thread A will call `first()`, thread B will call `second()`, and thread C will call `third()`. Design a mechanism and modify the program to ensure that `second()` is executed after `first()`, and `third()` is executed after `second()`.\n\n**Note:**\n\nWe do not know how the threads will be scheduled in the operating system, even though the numbers in the input seem to imply the ordering. The input format you see is mainly to ensure our tests' comprehensiveness.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [1,2,3]\nOutput: \"firstsecondthird\"\nExplanation: There are three threads being fired asynchronously. The input [1,2,3] means thread A calls first(), thread B calls second(), and thread C calls third(). \"firstsecondthird\" is the correct output.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,3,2]\nOutput: \"firstsecondthird\"\nExplanation: The input [1,3,2] means thread A calls first(), thread B calls third(), and thread C calls second(). \"firstsecondthird\" is the correct output.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `nums` is a permutation of `[1, 2, 3]`.",
+    "readme_additional": "",
+    "helpers_imports": "import threading\nimport time\nfrom collections.abc import Callable\nfrom typing import Any",
+    "helpers_content": "",
+    "helpers_run_name": "print_in_order",
+    "helpers_run_signature": "(solution_class: type, nums: list[int], start_gap: float, print_delay: float)",
+    "helpers_run_body": "    foo: Any = solution_class()\n    printed: list[str] = []\n\n    def print_word(word: str) -> None:\n        time.sleep(print_delay)\n        printed.append(word)\n\n    calls: dict[int, Callable[[], None]] = {\n        1: lambda: foo.first(lambda: print_word('first')),\n        2: lambda: foo.second(lambda: print_word('second')),\n        3: lambda: foo.third(lambda: print_word('third')),\n    }\n    threads = [threading.Thread(target=calls[num], daemon=True) for num in nums]\n    for thread in threads:\n        thread.start()\n        time.sleep(start_gap)\n    deadline = time.monotonic() + 5\n    for thread in threads:\n        thread.join(timeout=max(0.0, deadline - time.monotonic()))\n    assert not any(thread.is_alive() for thread in threads), 'a thread is still blocked'\n    return ''.join(printed)",
+    "helpers_assert_name": "print_in_order",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "from collections.abc import Callable",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_print_in_order, run_print_in_order\nfrom .solution import Foo",
+    "test_content": "",
+    "test_class_name": "PrintInOrder",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self) -> None",
+                "body": "        # TODO: Initialize\n        pass"
+            },
+            {
+                "name": "first",
+                "signature": "(self, print_first: Callable[[], None]) -> None",
+                "body": "        # TODO: Implement first\n        print_first()"
+            },
+            {
+                "name": "second",
+                "signature": "(self, print_second: Callable[[], None]) -> None",
+                "body": "        # TODO: Implement second\n        print_second()"
+            },
+            {
+                "name": "third",
+                "signature": "(self, print_third: Callable[[], None]) -> None",
+                "body": "        # TODO: Implement third\n        print_third()"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_print_in_order",
+                "signature": "(self, nums: list[int], start_gap: float, print_delay: float, expected: str)",
+                "parametrize": "nums, start_gap, print_delay, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3], 0.0, 0.0, 'firstsecondthird')",
+                        "([1, 3, 2], 0.0, 0.0, 'firstsecondthird')",
+                        "([2, 1, 3], 0.0, 0.0, 'firstsecondthird')",
+                        "([2, 3, 1], 0.0, 0.0, 'firstsecondthird')",
+                        "([3, 1, 2], 0.0, 0.0, 'firstsecondthird')",
+                        "([3, 2, 1], 0.0, 0.0, 'firstsecondthird')",
+                        "([1, 2, 3], 0.02, 0.0, 'firstsecondthird')",
+                        "([1, 3, 2], 0.02, 0.0, 'firstsecondthird')",
+                        "([2, 1, 3], 0.02, 0.0, 'firstsecondthird')",
+                        "([2, 3, 1], 0.02, 0.0, 'firstsecondthird')",
+                        "([3, 1, 2], 0.02, 0.0, 'firstsecondthird')",
+                        "([3, 2, 1], 0.02, 0.0, 'firstsecondthird')",
+                        "([1, 2, 3], 0.0, 0.02, 'firstsecondthird')",
+                        "([1, 3, 2], 0.0, 0.02, 'firstsecondthird')",
+                        "([2, 1, 3], 0.0, 0.02, 'firstsecondthird')",
+                        "([2, 3, 1], 0.0, 0.02, 'firstsecondthird')",
+                        "([3, 1, 2], 0.0, 0.02, 'firstsecondthird')",
+                        "([3, 2, 1], 0.0, 0.02, 'firstsecondthird')"
+                    ]
+                },
+                "body": "        result = run_print_in_order(Foo, nums, start_gap, print_delay)\n        assert_print_in_order(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_print_in_order, assert_print_in_order\nfrom solution import Foo",
+    "playground_setup": "# Example test case\nnums = [1, 3, 2]\nstart_gap = 0.02\nprint_delay = 0.0\nexpected = 'firstsecondthird'",
+    "playground_run": "result = run_print_in_order(Foo, nums, start_gap, print_delay)\nresult",
+    "playground_assert": "assert_print_in_order(result, expected)"
+}

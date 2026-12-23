@@ -1,0 +1,107 @@
+{
+    "problem_name": "distance_between_bus_stops",
+    "solution_class_name": "Solution",
+    "problem_number": "1184",
+    "problem_title": "Distance Between Bus Stops",
+    "difficulty": "Easy",
+    "topics": "Array",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A bus has `n` stops numbered from `0` to `n - 1` that form a circle. We know the distance between all pairs of neighboring stops where `distance[i]` is the distance between the stops number `i` and `(i + 1) % n`.\n\nThe bus goes along both directions i.e. clockwise and counterclockwise.\n\nReturn the shortest distance between the given `start` and `destination` stops.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2019/09/03/untitled-diagram-1.jpg)\n\n```\nInput: distance = [1,2,3,4], start = 0, destination = 1\nOutput: 1\nExplanation: Distance between 0 and 1 is 1 or 9, minimum is 1.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2019/09/03/untitled-diagram-1-1.jpg)\n\n```\nInput: distance = [1,2,3,4], start = 0, destination = 2\nOutput: 3\nExplanation: Distance between 0 and 2 is 3 or 7, minimum is 3.\n```"
+            },
+            {
+                "content": "![Example 3](https://assets.leetcode.com/uploads/2019/09/03/untitled-diagram-1-2.jpg)\n\n```\nInput: distance = [1,2,3,4], start = 0, destination = 3\nOutput: 4\nExplanation: Distance between 0 and 3 is 6 or 4, minimum is 4.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n <= 10^4`\n- `distance.length == n`\n- `0 <= start, destination < n`\n- `0 <= distance[i] <= 10^4`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "distance_between_bus_stops",
+    "helpers_run_signature": "(solution_class: type, distance: list[int], start: int, destination: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.distance_between_bus_stops(distance, start, destination)",
+    "helpers_assert_name": "distance_between_bus_stops",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_distance_between_bus_stops, run_distance_between_bus_stops\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DistanceBetweenBusStops",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "distance_between_bus_stops",
+                "signature": "(self, distance: list[int], start: int, destination: int) -> int",
+                "body": "        # TODO: Implement distance_between_bus_stops\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_distance_between_bus_stops",
+                "signature": "(self, distance: list[int], start: int, destination: int, expected: int)",
+                "parametrize": "distance, start, destination, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3, 4], 0, 1, 1)",
+                        "([1, 2, 3, 4], 0, 2, 3)",
+                        "([1, 2, 3, 4], 0, 3, 4)",
+                        "([5], 0, 0, 0)",
+                        "([3, 8], 0, 1, 3)",
+                        "([3, 8], 1, 0, 3)",
+                        "([1, 2, 3, 4], 3, 0, 4)",
+                        "([1, 2, 3, 4], 2, 2, 0)",
+                        "([0, 0, 0], 0, 2, 0)",
+                        "([5, 5, 5, 5], 3, 1, 10)",
+                        "([7, 10, 1, 12, 11, 14, 5, 0], 7, 2, 17)",
+                        "([10000, 0, 10000, 1], 2, 0, 10000)",
+                        "([32, 10, 16, 2, 2, 17], 3, 4, 2)",
+                        "([5, 16, 47, 47, 46, 28, 0, 16, 14], 6, 6, 0)",
+                        "([45, 28, 4, 30, 10, 27, 42, 37, 43, 38, 50, 37], 4, 10, 194)"
+                    ]
+                },
+                "body": "        result = run_distance_between_bus_stops(Solution, distance, start, destination)\n        assert_distance_between_bus_stops(result, expected)"
+            },
+            {
+                "name": "test_distance_between_bus_stops_near_limits",
+                "test_decorator": "",
+                "signature": "(self, distance: list[int], start: int, destination: int, expected: int)",
+                "parametrize": "distance, start, destination, expected",
+                "test_cases": {
+                    "list": [
+                        "([10000] * 10000, 0, 5000, 50000000)",
+                        "([10000] * 10000, 9999, 0, 10000)",
+                        "(list(range(10000)), 9999, 5000, 12507499)"
+                    ]
+                },
+                "body": "        result = run_distance_between_bus_stops(Solution, distance, start, destination)\n        assert_distance_between_bus_stops(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_distance_between_bus_stops, assert_distance_between_bus_stops\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ndistance = [1, 2, 3, 4]\nstart = 0\ndestination = 1\nexpected = 1",
+    "playground_run": "result = run_distance_between_bus_stops(Solution, distance, start, destination)\nresult",
+    "playground_assert": "assert_distance_between_bus_stops(result, expected)"
+}

@@ -1,0 +1,97 @@
+{
+    "problem_name": "dice_roll_simulation",
+    "solution_class_name": "Solution",
+    "problem_number": "1223",
+    "problem_title": "Dice Roll Simulation",
+    "difficulty": "Hard",
+    "topics": "Array, Dynamic Programming",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A die simulator generates a random number from `1` to `6` for each roll. You introduced a constraint to the generator such that it cannot roll the number `i` more than `rollMax[i]` (**1-indexed**) consecutive times.\n\nGiven an array of integers `rollMax` and an integer `n`, return *the number of distinct sequences that can be obtained with exact* `n` *rolls*. Since the answer may be too large, return it **modulo** <code>10<sup>9</sup> + 7</code>.\n\nTwo sequences are considered different if at least one element differs from each other.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: n = 2, rollMax = [1,1,2,2,2,3]\nOutput: 34\nExplanation: There will be 2 rolls of die, if there are no constraints on the die, there are 6 * 6 = 36 possible combinations. In this case, looking at rollMax array, the numbers 1 and 2 appear at most once consecutively, therefore sequences (1,1) and (2,2) cannot occur, so the final answer is 36-2 = 34.\n```"
+            },
+            {
+                "content": "```\nInput: n = 2, rollMax = [1,1,1,1,1,1]\nOutput: 30\n```"
+            },
+            {
+                "content": "```\nInput: n = 3, rollMax = [1,1,1,2,2,3]\nOutput: 181\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n <= 5000`\n- `rollMax.length == 6`\n- `1 <= rollMax[i] <= 15`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "die_simulator",
+    "helpers_run_signature": "(solution_class: type, n: int, roll_max: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.die_simulator(n, roll_max)",
+    "helpers_assert_name": "die_simulator",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_die_simulator, run_die_simulator\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DiceRollSimulation",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "die_simulator",
+                "signature": "(self, n: int, roll_max: list[int]) -> int",
+                "body": "        # TODO: Implement die_simulator\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_die_simulator",
+                "signature": "(self, n: int, roll_max: list[int], expected: int)",
+                "parametrize": "n, roll_max, expected",
+                "test_cases": {
+                    "list": [
+                        "(2, [1, 1, 2, 2, 2, 3], 34)",
+                        "(2, [1, 1, 1, 1, 1, 1], 30)",
+                        "(3, [1, 1, 1, 2, 2, 3], 181)",
+                        "(1, [1, 1, 1, 1, 1, 1], 6)",
+                        "(1, [15, 15, 15, 15, 15, 15], 6)",
+                        "(2, [2, 2, 2, 2, 2, 2], 36)",
+                        "(3, [2, 2, 2, 2, 2, 2], 210)",
+                        "(4, [1, 2, 3, 4, 5, 6], 1188)",
+                        "(4, [6, 5, 4, 3, 2, 1], 1188)",
+                        "(5, [1, 1, 1, 1, 1, 15], 4341)",
+                        "(6, [3, 1, 2, 1, 3, 2], 34388)",
+                        "(15, [15, 15, 15, 15, 15, 15], 184981286)",
+                        "(16, [15, 15, 15, 15, 15, 15], 109887703)",
+                        "(20, [8, 5, 10, 8, 7, 2], 822005673)",
+                        "(100, [4, 9, 1, 15, 2, 7], 874126530)",
+                        "(1000, [1, 15, 1, 15, 1, 15], 280523945)",
+                        "(5000, [1, 1, 1, 1, 1, 1], 82766332)",
+                        "(5000, [1, 2, 3, 5, 8, 13], 35866021)",
+                        "(5000, [15, 15, 15, 15, 15, 15], 549903798)"
+                    ]
+                },
+                "body": "        result = run_die_simulator(Solution, n, roll_max)\n        assert_die_simulator(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_die_simulator, assert_die_simulator\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nn = 2\nroll_max = [1, 1, 2, 2, 2, 3]\nexpected = 34",
+    "playground_run": "result = run_die_simulator(Solution, n, roll_max)\nresult",
+    "playground_assert": "assert_die_simulator(result, expected)"
+}

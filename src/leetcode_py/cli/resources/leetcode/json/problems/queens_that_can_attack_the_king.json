@@ -1,0 +1,92 @@
+{
+    "problem_name": "queens_that_can_attack_the_king",
+    "solution_class_name": "Solution",
+    "problem_number": "1222",
+    "problem_title": "Queens That Can Attack the King",
+    "difficulty": "Medium",
+    "topics": "Array, Matrix, Simulation",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "On a **0-indexed** `8 x 8` chessboard, there can be multiple black queens and one white king.\n\nYou are given a 2D integer array `queens` where <code>queens[i] = [xQueen<sub>i</sub>, yQueen<sub>i</sub>]</code> represents the position of the <code>i<sup>th</sup></code> black queen on the chessboard. You are also given an integer array `king` of length `2` where `king = [xKing, yKing]` represents the position of the white king.\n\nReturn *the coordinates of the black queens that can directly attack the king*. You may return the answer in **any order**.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2022/12/21/chess1.jpg)\n\n```\nInput: queens = [[0,1],[1,0],[4,0],[0,4],[3,3],[2,4]], king = [0,0]\nOutput: [[0,1],[1,0],[3,3]]\nExplanation: The diagram above shows the three queens that can directly attack the king and the three queens that cannot attack the king (i.e., marked with red dashes).\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2022/12/21/chess2.jpg)\n\n```\nInput: queens = [[0,0],[1,1],[2,2],[3,4],[3,5],[4,4],[4,5]], king = [3,3]\nOutput: [[2,2],[3,4],[4,4]]\nExplanation: The diagram above shows the three queens that can directly attack the king and the three queens that cannot attack the king (i.e., marked with red dashes).\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= queens.length < 64`\n- `queens[i].length == king.length == 2`\n- <code>0 <= xQueen<sub>i</sub>, yQueen<sub>i</sub>, xKing, yKing < 8</code>\n- All the given positions are **unique**.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "queens_attack_the_king",
+    "helpers_run_signature": "(solution_class: type, queens: list[list[int]], king: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.queens_attack_the_king(queens, king)",
+    "helpers_assert_name": "queens_attack_the_king",
+    "helpers_assert_signature": "(result: list[list[int]], expected: list[list[int]]) -> bool",
+    "helpers_assert_body": "    assert sorted(result) == sorted(expected)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_queens_attack_the_king, run_queens_attack_the_king\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "QueensThatCanAttackTheKing",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "queens_attack_the_king",
+                "signature": "(self, queens: list[list[int]], king: list[int]) -> list[list[int]]",
+                "body": "        # TODO: Implement queens_attack_the_king\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_queens_attack_the_king",
+                "signature": "(self, queens: list[list[int]], king: list[int], expected: list[list[int]])",
+                "parametrize": "queens, king, expected",
+                "test_cases": {
+                    "list": [
+                        "([[0, 1], [1, 0], [4, 0], [0, 4], [3, 3], [2, 4]], [0, 0], [[0, 1], [1, 0], [3, 3]])",
+                        "([[0, 0], [1, 1], [2, 2], [3, 4], [3, 5], [4, 4], [4, 5]], [3, 3], [[2, 2], [3, 4], [4, 4]])",
+                        "([[0, 0]], [7, 7], [[0, 0]])",
+                        "([[1, 2]], [0, 0], [])",
+                        "([[7, 0]], [0, 7], [[7, 0]])",
+                        "([[3, 7], [3, 6], [3, 5]], [3, 0], [[3, 5]])",
+                        "([[0, 4], [7, 4], [4, 0], [4, 7]], [4, 4], [[0, 4], [4, 0], [4, 7], [7, 4]])",
+                        "([[1, 1], [1, 7], [7, 1], [7, 7]], [4, 4], [[1, 1], [1, 7], [7, 1], [7, 7]])",
+                        "([[2, 3], [3, 2], [5, 6], [6, 5], [2, 5], [5, 2]], [4, 4], [])",
+                        "([[r, c] for r in range(8) for c in range(8) if [r, c] != [3, 3]], [3, 3], [[2, 2], [2, 3], [2, 4], [3, 2], [3, 4], [4, 2], [4, 3], [4, 4]])",
+                        "([[r, c] for r in range(8) for c in range(8) if [r, c] != [0, 0]], [0, 0], [[0, 1], [1, 0], [1, 1]])",
+                        "([[r, c] for r in range(8) for c in range(8) if [r, c] != [7, 3]], [7, 3], [[6, 2], [6, 3], [6, 4], [7, 2], [7, 4]])",
+                        "([[r, c] for r in range(8) for c in (0, 7)], [4, 3], [[0, 7], [1, 0], [4, 0], [4, 7], [7, 0]])",
+                        "([[7, 6], [3, 2], [5, 1], [4, 5], [5, 5]], [0, 0], [[5, 5]])",
+                        "([[5, 0], [6, 1], [4, 4], [3, 7], [4, 3], [2, 2], [4, 2], [1, 7]], [3, 1], [[2, 2], [3, 7], [4, 2], [6, 1]])",
+                        "([[6, 1], [1, 7], [7, 2], [1, 4], [7, 1], [0, 7], [6, 0], [4, 3], [0, 2], [2, 0]], [2, 4], [[0, 2], [1, 4], [2, 0], [6, 0]])",
+                        "([[0, 2], [7, 0], [6, 1], [0, 4], [7, 6], [2, 1], [3, 5], [2, 0], [6, 5], [1, 4], [6, 2], [2, 3]], [4, 0], [[0, 4], [2, 0], [6, 2], [7, 0]])"
+                    ]
+                },
+                "body": "        result = run_queens_attack_the_king(Solution, queens, king)\n        assert_queens_attack_the_king(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_queens_attack_the_king, assert_queens_attack_the_king\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nqueens = [[0, 1], [1, 0], [4, 0], [0, 4], [3, 3], [2, 4]]\nking = [0, 0]\nexpected = [[0, 1], [1, 0], [3, 3]]",
+    "playground_run": "result = run_queens_attack_the_king(Solution, queens, king)\nresult",
+    "playground_assert": "assert_queens_attack_the_king(result, expected)"
+}

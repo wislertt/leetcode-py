@@ -1,0 +1,113 @@
+{
+    "problem_name": "longest_arithmetic_subsequence_of_given_difference",
+    "solution_class_name": "Solution",
+    "problem_number": "1218",
+    "problem_title": "Longest Arithmetic Subsequence of Given Difference",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, Dynamic Programming",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an integer array `arr` and an integer `difference`, return the length of the longest subsequence in `arr` which is an arithmetic sequence such that the difference between adjacent elements in the subsequence equals `difference`.\n\nA **subsequence** is a sequence that can be derived from `arr` by deleting some or no elements without changing the order of the remaining elements.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: arr = [1,2,3,4], difference = 1\nOutput: 4\nExplanation: The longest arithmetic subsequence is [1,2,3,4].\n```"
+            },
+            {
+                "content": "```\nInput: arr = [1,3,5,7], difference = 1\nOutput: 1\nExplanation: The longest arithmetic subsequence is any single element.\n```"
+            },
+            {
+                "content": "```\nInput: arr = [1,5,7,8,5,3,4,2,1], difference = -2\nOutput: 4\nExplanation: The longest arithmetic subsequence is [7,5,3,1].\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- <code>1 <= arr.length <= 10<sup>5</sup></code>\n- <code>-10<sup>4</sup> <= arr[i], difference <= 10<sup>4</sup></code>",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "longest_subsequence",
+    "helpers_run_signature": "(solution_class: type, arr: list[int], difference: int)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.longest_subsequence(arr, difference)",
+    "helpers_assert_name": "longest_subsequence",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_longest_subsequence, run_longest_subsequence\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "LongestArithmeticSubsequenceOfGivenDifference",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "longest_subsequence",
+                "signature": "(self, arr: list[int], difference: int) -> int",
+                "body": "        # TODO: Implement longest_subsequence\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_longest_subsequence",
+                "signature": "(self, arr: list[int], difference: int, expected: int)",
+                "parametrize": "arr, difference, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 2, 3, 4], 1, 4)",
+                        "([1, 3, 5, 7], 1, 1)",
+                        "([1, 5, 7, 8, 5, 3, 4, 2, 1], -2, 4)",
+                        "([5], 0, 1)",
+                        "([5], 3, 1)",
+                        "([4, 4, 4, 4], 0, 4)",
+                        "([4, 4, 4, 4], 1, 1)",
+                        "([4, 3, 2, 1], 1, 1)",
+                        "([4, 3, 2, 1], -1, 4)",
+                        "([1, 2, 1, 2, 3, 1, 2], 1, 3)",
+                        "([3, 1, 3, 2, 3, 1], 0, 3)",
+                        "([-3, 0, -1, 3, 1, 6], 3, 4)",
+                        "([-10000, 10000, 0], 10000, 2)",
+                        "([10000, 0, -10000], -10000, 3)",
+                        "([2, 1, 2, 3, 0, 4, 3, 5], 1, 5)",
+                        "([2, -4, -5, 2, -6, -1, -5, 2, 4, -6, -3, -4], 2, 2)",
+                        "([0, 1, 0, 3, -4, -6, -6, 3, 6, 3, 0, 4], -1, 2)",
+                        "([-6, -2, 1, 0, -4, -3, 4, 3, 4, 3, 1, 1], 0, 3)",
+                        "([2, 5, 0, 2, 1, 6, -4, 3, -4, -3, 4, -3], -3, 2)"
+                    ]
+                },
+                "body": "        result = run_longest_subsequence(Solution, arr, difference)\n        assert_longest_subsequence(result, expected)"
+            },
+            {
+                "name": "test_longest_subsequence_near_limits",
+                "test_decorator": "",
+                "signature": "(self, arr: list[int], difference: int, expected: int)",
+                "parametrize": "arr, difference, expected",
+                "test_cases": {
+                    "list": [
+                        "([7] * 100000, 0, 100000)",
+                        "(list(range(-10000, 10000)) * 5, 1, 20000)",
+                        "(list(range(10000, -10000, -1)) * 5, -1, 20000)",
+                        "(list(range(10000, -10000, -1)) * 5, 1, 5)",
+                        "([-10000, 10000] * 50000, 10000, 1)"
+                    ]
+                },
+                "body": "        result = run_longest_subsequence(Solution, arr, difference)\n        assert_longest_subsequence(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_longest_subsequence, assert_longest_subsequence\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narr = [1, 5, 7, 8, 5, 3, 4, 2, 1]\ndifference = -2\nexpected = 4",
+    "playground_run": "result = run_longest_subsequence(Solution, arr, difference)\nresult",
+    "playground_assert": "assert_longest_subsequence(result, expected)"
+}

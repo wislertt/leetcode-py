@@ -1,0 +1,99 @@
+{
+    "problem_name": "print_zero_even_odd",
+    "solution_class_name": "ZeroEvenOdd",
+    "problem_number": "1116",
+    "problem_title": "Print Zero Even Odd",
+    "difficulty": "Medium",
+    "topics": "Concurrency",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You have a function `printNumber` that can be called with an integer parameter and prints it to the console.\n\n- For example, calling `printNumber(7)` prints `7` to the console.\n\nYou are given an instance of the class `ZeroEvenOdd` that has three functions: `zero`, `even`, and `odd`. The same instance of `ZeroEvenOdd` will be passed to three different threads:\n\n- **Thread A:** calls `zero()` that should only output `0`'s.\n- **Thread B:** calls `even()` that should only output even numbers.\n- **Thread C:** calls `odd()` that should only output odd numbers.\n\nModify the given class to output the series `\"010203040506...\"` where the length of the series must be `2n`.\n\nImplement the `ZeroEvenOdd` class:\n\n- `ZeroEvenOdd(int n)` Initializes the object with the number `n` that represents the numbers that should be printed.\n- `void zero(printNumber)` Calls `printNumber` to output one zero.\n- `void even(printNumber)` Calls `printNumber` to output one even number.\n- `void odd(printNumber)` Calls `printNumber` to output one odd number.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: n = 2\nOutput: \"0102\"\nExplanation: There are three threads being fired asynchronously.\nOne of them calls zero(), the other calls even(), and the last one calls odd().\n\"0102\" is the correct output.\n```"
+            },
+            {
+                "content": "```\nInput: n = 5\nOutput: \"0102030405\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n <= 1000`",
+    "readme_additional": "",
+    "helpers_imports": "from threading import Thread\nfrom time import monotonic",
+    "helpers_content": "",
+    "helpers_run_name": "print_zero_even_odd",
+    "helpers_run_signature": "(solution_class: type, n: int, start_order: list[str]) -> list[tuple[str, int]]",
+    "helpers_run_body": "    printer = solution_class(n)\n    events: list[tuple[str, int]] = []\n\n    def call(name: str) -> None:\n        getattr(printer, name)(lambda number: events.append((name, number)))\n\n    # Daemon threads, so a deadlocked solution fails the test and does not hang it\n    threads = [Thread(target=call, args=(name,), daemon=True) for name in start_order]\n    for thread in threads:\n        thread.start()\n    deadline = monotonic() + 10\n    for thread in threads:\n        thread.join(max(0.0, deadline - monotonic()))\n    assert not any(thread.is_alive() for thread in threads), 'a thread never finished'\n    return events",
+    "helpers_assert_name": "print_zero_even_odd",
+    "helpers_assert_signature": "(result: list[tuple[str, int]], expected: str) -> bool",
+    "helpers_assert_body": "    assert ''.join(str(number) for _, number in result) == expected\n    for name, number in result:\n        owner = 'zero' if number == 0 else 'odd' if number % 2 else 'even'\n        assert name == owner, f'{name}() printed {number}'\n    return True",
+    "solution_imports": "from collections.abc import Callable",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_print_zero_even_odd, run_print_zero_even_odd\nfrom .solution import ZeroEvenOdd",
+    "test_content": "",
+    "test_class_name": "PrintZeroEvenOdd",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, n: int) -> None",
+                "body": "        # TODO: Initialize\n        self.n = n"
+            },
+            {
+                "name": "zero",
+                "signature": "(self, print_number: Callable[[int], None]) -> None",
+                "body": "        # TODO: Implement zero\n        pass"
+            },
+            {
+                "name": "even",
+                "signature": "(self, print_number: Callable[[int], None]) -> None",
+                "body": "        # TODO: Implement even\n        pass"
+            },
+            {
+                "name": "odd",
+                "signature": "(self, print_number: Callable[[int], None]) -> None",
+                "body": "        # TODO: Implement odd\n        pass"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_print_zero_even_odd",
+                "signature": "(self, n: int, start_order: list[str], expected: str)",
+                "parametrize": "n, start_order, expected",
+                "test_cases": {
+                    "list": [
+                        "(2, ['zero', 'even', 'odd'], '0102')",
+                        "(5, ['zero', 'even', 'odd'], '0102030405')",
+                        "(1, ['zero', 'even', 'odd'], '01')",
+                        "(1, ['odd', 'even', 'zero'], '01')",
+                        "(2, ['even', 'odd', 'zero'], '0102')",
+                        "(3, ['odd', 'zero', 'even'], '010203')",
+                        "(4, ['even', 'zero', 'odd'], '01020304')",
+                        "(5, ['odd', 'even', 'zero'], '0102030405')",
+                        "(6, ['zero', 'odd', 'even'], '010203040506')",
+                        "(9, ['even', 'odd', 'zero'], '010203040506070809')",
+                        "(10, ['odd', 'even', 'zero'], '010203040506070809010')",
+                        "(11, ['zero', 'odd', 'even'], '010203040506070809010011')",
+                        "(25, ['even', 'zero', 'odd'], '010203040506070809010011012013014015016017018019020021022023024025')",
+                        "(100, ['odd', 'zero', 'even'], ('010203040506070809010011012013014015016017018019020021022023024025026027028' '029030031032033034035036037038039040041042043044045046047048049050051052053' '054055056057058059060061062063064065066067068069070071072073074075076077078' '0790800810820830840850860870880890900910920930940950960970980990100'))",
+                        "(1000, ['even', 'odd', 'zero'], ('010203040506070809010011012013014015016017018019020021022023024025026027028' '029030031032033034035036037038039040041042043044045046047048049050051052053' '054055056057058059060061062063064065066067068069070071072073074075076077078' '079080081082083084085086087088089090091092093094095096097098099010001010102' '010301040105010601070108010901100111011201130114011501160117011801190120012' '101220123012401250126012701280129013001310132013301340135013601370138013901' '400141014201430144014501460147014801490150015101520153015401550156015701580' '159016001610162016301640165016601670168016901700171017201730174017501760177' '017801790180018101820183018401850186018701880189019001910192019301940195019' '601970198019902000201020202030204020502060207020802090210021102120213021402' '150216021702180219022002210222022302240225022602270228022902300231023202330' '234023502360237023802390240024102420243024402450246024702480249025002510252' '025302540255025602570258025902600261026202630264026502660267026802690270027' '102720273027402750276027702780279028002810282028302840285028602870288028902' '900291029202930294029502960297029802990300030103020303030403050306030703080' '309031003110312031303140315031603170318031903200321032203230324032503260327' '032803290330033103320333033403350336033703380339034003410342034303440345034' '603470348034903500351035203530354035503560357035803590360036103620363036403' '650366036703680369037003710372037303740375037603770378037903800381038203830' '384038503860387038803890390039103920393039403950396039703980399040004010402' '040304040405040604070408040904100411041204130414041504160417041804190420042' '104220423042404250426042704280429043004310432043304340435043604370438043904' '400441044204430444044504460447044804490450045104520453045404550456045704580' '459046004610462046304640465046604670468046904700471047204730474047504760477' '047804790480048104820483048404850486048704880489049004910492049304940495049' '604970498049905000501050205030504050505060507050805090510051105120513051405' '150516051705180519052005210522052305240525052605270528052905300531053205330' '534053505360537053805390540054105420543054405450546054705480549055005510552' '055305540555055605570558055905600561056205630564056505660567056805690570057' '105720573057405750576057705780579058005810582058305840585058605870588058905' '900591059205930594059505960597059805990600060106020603060406050606060706080' '609061006110612061306140615061606170618061906200621062206230624062506260627' '062806290630063106320633063406350636063706380639064006410642064306440645064' '606470648064906500651065206530654065506560657065806590660066106620663066406' '650666066706680669067006710672067306740675067606770678067906800681068206830' '684068506860687068806890690069106920693069406950696069706980699070007010702' '070307040705070607070708070907100711071207130714071507160717071807190720072' '107220723072407250726072707280729073007310732073307340735073607370738073907' '400741074207430744074507460747074807490750075107520753075407550756075707580' '759076007610762076307640765076607670768076907700771077207730774077507760777' '077807790780078107820783078407850786078707880789079007910792079307940795079' '607970798079908000801080208030804080508060807080808090810081108120813081408' '150816081708180819082008210822082308240825082608270828082908300831083208330' '834083508360837083808390840084108420843084408450846084708480849085008510852' '085308540855085608570858085908600861086208630864086508660867086808690870087' '108720873087408750876087708780879088008810882088308840885088608870888088908' '900891089208930894089508960897089808990900090109020903090409050906090709080' '909091009110912091309140915091609170918091909200921092209230924092509260927' '092809290930093109320933093409350936093709380939094009410942094309440945094' '609470948094909500951095209530954095509560957095809590960096109620963096409' '650966096709680969097009710972097309740975097609770978097909800981098209830' '98409850986098709880989099009910992099309940995099609970998099901000'))"
+                    ]
+                },
+                "body": "        result = run_print_zero_even_odd(ZeroEvenOdd, n, start_order)\n        assert_print_zero_even_odd(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import assert_print_zero_even_odd, run_print_zero_even_odd\nfrom solution import ZeroEvenOdd",
+    "playground_setup": "# Example test case\nn = 5\nstart_order = ['zero', 'even', 'odd']\nexpected = '0102030405'",
+    "playground_run": "result = run_print_zero_even_odd(ZeroEvenOdd, n, start_order)\nresult",
+    "playground_assert": "assert_print_zero_even_odd(result, expected)"
+}

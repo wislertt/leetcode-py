@@ -1,0 +1,113 @@
+{
+    "problem_name": "invalid_transactions",
+    "solution_class_name": "Solution",
+    "problem_number": "1169",
+    "problem_title": "Invalid Transactions",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, String, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A transaction is possibly invalid if:\n\n- the amount exceeds `$1000`, or;\n- if it occurs within (and including) `60` minutes of another transaction with the **same name** in a **different city**.\n\nYou are given an array of strings `transaction` where `transactions[i]` consists of comma-separated values representing the name, time (in minutes), amount, and city of the transaction.\n\nReturn a list of `transactions` that are possibly invalid. You may return the answer in **any order**.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: transactions = [\"alice,20,800,mtv\",\"alice,50,100,beijing\"]\nOutput: [\"alice,20,800,mtv\",\"alice,50,100,beijing\"]\nExplanation: The first transaction is invalid because the second transaction occurs within a difference of 60 minutes, have the same name and is in a different city. Similarly the second one is invalid too.\n```"
+            },
+            {
+                "content": "```\nInput: transactions = [\"alice,20,800,mtv\",\"alice,50,1200,mtv\"]\nOutput: [\"alice,50,1200,mtv\"]\n```"
+            },
+            {
+                "content": "```\nInput: transactions = [\"alice,20,800,mtv\",\"bob,50,1200,mtv\"]\nOutput: [\"bob,50,1200,mtv\"]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `transactions.length <= 1000`\n- Each `transactions[i]` takes the form `\"{name},{time},{amount},{city}\"`\n- Each `{name}` and `{city}` consist of lowercase English letters, and have lengths between `1` and `10`.\n- Each `{time}` consist of digits, and represent an integer between `0` and `1000`.\n- Each `{amount}` consist of digits, and represent an integer between `0` and `2000`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "invalid_transactions",
+    "helpers_run_signature": "(solution_class: type, transactions: list[str])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.invalid_transactions(transactions)",
+    "helpers_assert_name": "invalid_transactions",
+    "helpers_assert_signature": "(result: list[str], expected: list[str]) -> bool",
+    "helpers_assert_body": "    assert sorted(result) == sorted(expected)\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_invalid_transactions, run_invalid_transactions\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "InvalidTransactions",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "invalid_transactions",
+                "signature": "(self, transactions: list[str]) -> list[str]",
+                "body": "        # TODO: Implement invalid_transactions\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_invalid_transactions",
+                "signature": "(self, transactions: list[str], expected: list[str])",
+                "parametrize": "transactions, expected",
+                "test_cases": {
+                    "list": [
+                        "(['alice,20,800,mtv', 'alice,50,100,beijing'], ['alice,20,800,mtv', 'alice,50,100,beijing'])",
+                        "(['alice,20,800,mtv', 'alice,50,1200,mtv'], ['alice,50,1200,mtv'])",
+                        "(['alice,20,800,mtv', 'bob,50,1200,mtv'], ['bob,50,1200,mtv'])",
+                        "([], [])",
+                        "(['alice,0,1000,mtv'], [])",
+                        "(['alice,0,1001,mtv'], ['alice,0,1001,mtv'])",
+                        "(['alice,1000,2000,mtv'], ['alice,1000,2000,mtv'])",
+                        "(['alice,0,0,mtv', 'alice,60,0,beijing'], ['alice,0,0,mtv', 'alice,60,0,beijing'])",
+                        "(['alice,0,0,mtv', 'alice,61,0,beijing'], [])",
+                        "(['alice,9,100,mtv', 'alice,100,100,beijing'], [])",
+                        "(['alice,20,800,mtv', 'bob,20,800,beijing'], [])",
+                        "(['alice,20,800,mtv', 'alice,20,800,mtv'], [])",
+                        "(['alice,20,800,mtv', 'alice,20,800,mtv', 'alice,80,800,rome'], ['alice,20,800,mtv', 'alice,20,800,mtv', 'alice,80,800,rome'])",
+                        "(['alice,20,1200,mtv', 'alice,20,1200,mtv'], ['alice,20,1200,mtv', 'alice,20,1200,mtv'])",
+                        "(['alice,20,1500,mtv', 'alice,70,100,rome'], ['alice,20,1500,mtv', 'alice,70,100,rome'])",
+                        "(['bob,300,10,rome', 'bob,200,10,mtv', 'bob,250,10,mtv', 'bob,100,10,rome'], ['bob,300,10,rome', 'bob,250,10,mtv'])",
+                        "(['alice,10,5,mtv', 'alice,70,5,rome', 'alice,130,5,mtv', 'alice,191,5,rome'], ['alice,10,5,mtv', 'alice,70,5,rome', 'alice,130,5,mtv'])",
+                        "(['mtv,20,800,alice', 'alice,20,800,mtv', 'mtv,30,800,mtv'], ['mtv,20,800,alice', 'mtv,30,800,mtv'])",
+                        "(['alice,262,221,rome', 'alice,276,707,rome', 'alice,50,584,rome', 'alice,243,564,rome', 'alice,282,96,rome', 'bob,42,266,mtv'], [])",
+                        "(['alice,275,367,mtv', 'bob,361,812,mtv', 'alice,312,89,rome', 'alice,289,785,mtv', 'alice,49,1157,rome', 'alice,251,1019,mtv', 'bob,321,781,rome', 'alice,234,926,rome'], ['alice,275,367,mtv', 'bob,361,812,mtv', 'alice,312,89,rome', 'alice,289,785,mtv', 'alice,49,1157,rome', 'alice,251,1019,mtv', 'bob,321,781,rome', 'alice,234,926,rome'])",
+                        "(['bob,166,350,rome', 'bob,325,692,mtv', 'alice,103,433,rome', 'bob,306,697,mtv', 'alice,96,1108,rome', 'bob,60,607,mtv', 'alice,209,550,mtv', 'alice,268,571,rome', 'alice,125,71,rome', 'alice,13,80,mtv'], ['alice,96,1108,rome', 'alice,209,550,mtv', 'alice,268,571,rome'])"
+                    ]
+                },
+                "body": "        result = run_invalid_transactions(Solution, transactions)\n        assert_invalid_transactions(result, expected)"
+            },
+            {
+                "name": "test_invalid_transactions_near_limits",
+                "test_decorator": "",
+                "signature": "(self, transactions: list[str], expected: list[str])",
+                "parametrize": "transactions, expected",
+                "test_cases": {
+                    "list": [
+                        "(['alice,500,1000,mtv'] * 1000, [])",
+                        "(['alice,500,1000,mtv'] * 999 + ['alice,560,0,rome'], ['alice,500,1000,mtv'] * 999 + ['alice,560,0,rome'])",
+                        "([f'alice,{i},1000,mtv' for i in range(500)] + [f'alice,{i},1000,rome' for i in range(500, 1000)], [f'alice,{i},1000,mtv' for i in range(440, 500)] + [f'alice,{i},1000,rome' for i in range(500, 560)])"
+                    ]
+                },
+                "body": "        result = run_invalid_transactions(Solution, transactions)\n        assert_invalid_transactions(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_invalid_transactions, assert_invalid_transactions\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ntransactions = ['alice,20,800,mtv', 'alice,50,100,beijing']\nexpected = ['alice,20,800,mtv', 'alice,50,100,beijing']",
+    "playground_run": "result = run_invalid_transactions(Solution, transactions)\nresult",
+    "playground_assert": "assert_invalid_transactions(result, expected)"
+}

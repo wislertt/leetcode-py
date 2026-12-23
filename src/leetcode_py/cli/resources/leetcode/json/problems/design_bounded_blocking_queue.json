@@ -1,0 +1,102 @@
+{
+    "problem_name": "design_bounded_blocking_queue",
+    "solution_class_name": "BoundedBlockingQueue",
+    "problem_number": "1188",
+    "problem_title": "Design Bounded Blocking Queue",
+    "difficulty": "Medium",
+    "topics": "Concurrency",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Implement a thread-safe bounded blocking queue that has the following methods:\n\n- `BoundedBlockingQueue(int capacity)` The constructor initializes the queue with a maximum `capacity`.\n- `void enqueue(int element)` Adds an `element` to the front of the queue. If the queue is full, the calling thread is blocked until the queue is no longer full.\n- `int dequeue()` Returns the element at the rear of the queue and removes it. If the queue is empty, the calling thread is blocked until the queue is no longer empty.\n- `int size()` Returns the number of elements currently in the queue.\n\nYour implementation will be tested using multiple threads at the same time. Each thread will either be a producer thread that only makes calls to the `enqueue` method or a consumer thread that only makes calls to the `dequeue` method. The `size` method will be called after every test case.\n\nPlease do not use built-in implementations of bounded blocking queue as this will not be accepted in an interview.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput:\n1\n1\n[\"BoundedBlockingQueue\",\"enqueue\",\"dequeue\",\"dequeue\",\"enqueue\",\"enqueue\",\"enqueue\",\"enqueue\",\"dequeue\"]\n[[2],[1],[],[],[0],[2],[3],[4],[]]\nOutput:\n[1,0,2,2]\nExplanation:\nNumber of producer threads = 1\nNumber of consumer threads = 1\n\nBoundedBlockingQueue queue = new BoundedBlockingQueue(2);   // initialize the queue with capacity = 2.\n\nqueue.enqueue(1);   // The producer thread enqueues 1 to the queue.\nqueue.dequeue();    // The consumer thread calls dequeue and returns 1 from the queue.\nqueue.dequeue();    // Since the queue is empty, the consumer thread is blocked.\nqueue.enqueue(0);   // The producer thread enqueues 0 to the queue. The consumer thread is unblocked and returns 0 from the queue.\nqueue.enqueue(2);   // The producer thread enqueues 2 to the queue.\nqueue.enqueue(3);   // The producer thread enqueues 3 to the queue.\nqueue.enqueue(4);   // The producer thread is blocked because the queue's capacity (2) is reached.\nqueue.dequeue();    // The consumer thread returns 2 from the queue. The producer thread is unblocked and enqueues 4 to the queue.\nqueue.size();       // 2 elements remaining in the queue. size() is always called at the end of each test case.\n```"
+            },
+            {
+                "content": "```\nInput:\n3\n4\n[\"BoundedBlockingQueue\",\"enqueue\",\"enqueue\",\"enqueue\",\"dequeue\",\"dequeue\",\"dequeue\",\"enqueue\"]\n[[3],[1],[0],[2],[],[],[],[3]]\nOutput:\n[1,0,2,1]\nExplanation:\nNumber of producer threads = 3\nNumber of consumer threads = 4\n\nBoundedBlockingQueue queue = new BoundedBlockingQueue(3);   // initialize the queue with capacity = 3.\n\nqueue.enqueue(1);   // Producer thread P1 enqueues 1 to the queue.\nqueue.enqueue(0);   // Producer thread P2 enqueues 0 to the queue.\nqueue.enqueue(2);   // Producer thread P3 enqueues 2 to the queue.\nqueue.dequeue();    // Consumer thread C1 calls dequeue.\nqueue.dequeue();    // Consumer thread C2 calls dequeue.\nqueue.dequeue();    // Consumer thread C3 calls dequeue.\nqueue.enqueue(3);   // One of the producer threads enqueues 3 to the queue.\nqueue.size();       // 1 element remaining in the queue.\n\nSince the number of threads for producer/consumer is greater than 1, we do not know how the threads will be scheduled in the operating system, even though the input seems to imply the ordering. Therefore, any of the output [1,0,2] or [1,2,0] or [0,1,2] or [0,2,1] or [2,0,1] or [2,1,0] will be accepted.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= Number of Producers <= 8`\n- `1 <= Number of Consumers <= 8`\n- `1 <= size <= 30`\n- `0 <= element <= 20`\n- The number of calls to `enqueue` is **greater than or equal to** the number of calls to `dequeue`.\n- At most `40` calls will be made to `enqueue`, `dequeue`, and `size`.",
+    "readme_additional": "",
+    "helpers_imports": "from functools import partial\nfrom queue import SimpleQueue\nfrom threading import Condition, Thread",
+    "helpers_content": "def has_finished(enqueued: list[int], dequeued: list[int], counts: tuple[int, int]) -> bool:\n    return (len(enqueued), len(dequeued)) == counts",
+    "helpers_run_name": "bounded_blocking_queue",
+    "helpers_run_signature": "(solution_class: type, producers: int, consumers: int, operations: list[str], inputs: list[list[int]]) -> list[int]",
+    "helpers_run_body": "    capacity = inputs[0][0]\n    queue = solution_class(capacity)\n    enqueued: list[int] = []\n    dequeued: list[int] = []\n    changed = Condition()\n\n    def produce(tasks: SimpleQueue[list[int] | None]) -> None:\n        while (args := tasks.get()) is not None:\n            queue.enqueue(args[0])\n            with changed:\n                enqueued.append(args[0])\n                changed.notify_all()\n\n    def consume(tasks: SimpleQueue[list[int] | None]) -> None:\n        while tasks.get() is not None:\n            element = queue.dequeue()\n            with changed:\n                dequeued.append(element)\n                changed.notify_all()\n\n    producer_tasks: list[SimpleQueue[list[int] | None]] = [SimpleQueue() for _ in range(producers)]\n    consumer_tasks: list[SimpleQueue[list[int] | None]] = [SimpleQueue() for _ in range(consumers)]\n    # Daemon threads, so a deadlocked solution fails the test and does not hang it\n    for tasks in producer_tasks:\n        Thread(target=produce, args=(tasks,), daemon=True).start()\n    for tasks in consumer_tasks:\n        Thread(target=consume, args=(tasks,), daemon=True).start()\n\n    puts = gets = 0\n    finished = (0, 0)\n    for operation, args in zip(operations[1:], inputs[1:], strict=True):\n        if operation == 'enqueue':\n            producer_tasks[puts % producers].put(args)\n            puts += 1\n        else:\n            consumer_tasks[gets % consumers].put(args)\n            gets += 1\n        before = finished\n        finished = (min(puts, gets + capacity), min(puts, gets))\n        with changed:\n            assert changed.wait_for(partial(has_finished, enqueued, dequeued, finished), 5), (\n                f'{operation}: finished {(len(enqueued), len(dequeued))} calls, not {finished}'\n            )\n            if finished == before:\n                changed.wait(0.02)\n                assert has_finished(enqueued, dequeued, finished), f'{operation} did not block'\n    for tasks in [*producer_tasks, *consumer_tasks]:\n        tasks.put(None)\n    return [*dequeued, queue.size()]",
+    "helpers_assert_name": "bounded_blocking_queue",
+    "helpers_assert_signature": "(result: list[int], expected: list[int], producers: int, consumers: int) -> bool",
+    "helpers_assert_body": "    if producers == consumers == 1:\n        assert result == expected\n    else:\n        assert sorted(result[:-1]) == sorted(expected[:-1])\n        assert result[-1] == expected[-1]\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_bounded_blocking_queue, run_bounded_blocking_queue\nfrom .solution import BoundedBlockingQueue",
+    "test_content": "",
+    "test_class_name": "DesignBoundedBlockingQueue",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, capacity: int) -> None",
+                "body": "        # TODO: Initialize\n        pass"
+            },
+            {
+                "name": "enqueue",
+                "signature": "(self, element: int) -> None",
+                "body": "        # TODO: Implement enqueue\n        pass"
+            },
+            {
+                "name": "dequeue",
+                "signature": "(self) -> int",
+                "body": "        # TODO: Implement dequeue\n        return 0"
+            },
+            {
+                "name": "size",
+                "signature": "(self) -> int",
+                "body": "        # TODO: Implement size\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_bounded_blocking_queue",
+                "signature": "(self, producers: int, consumers: int, operations: list[str], inputs: list[list[int]], expected: list[int])",
+                "parametrize": "producers, consumers, operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(1, 1, ['BoundedBlockingQueue', 'enqueue', 'dequeue', 'dequeue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'dequeue'], [[2], [1], [], [], [0], [2], [3], [4], []], [1, 0, 2, 2])",
+                        "(3, 4, ['BoundedBlockingQueue', 'enqueue', 'enqueue', 'enqueue', 'dequeue', 'dequeue', 'dequeue', 'enqueue'], [[3], [1], [0], [2], [], [], [], [3]], [1, 0, 2, 1])",
+                        "(1, 1, ['BoundedBlockingQueue', 'enqueue'], [[1], [5]], [1])",
+                        "(1, 1, ['BoundedBlockingQueue', 'enqueue', 'dequeue'], [[1], [0], []], [0, 0])",
+                        "(1, 1, ['BoundedBlockingQueue', 'dequeue', 'enqueue'], [[1], [], [20]], [20, 0])",
+                        "(1, 1, ['BoundedBlockingQueue', 'enqueue', 'enqueue', 'enqueue', 'dequeue', 'dequeue'], [[1], [1], [2], [3], [], []], [1, 2, 1])",
+                        "(1, 1, ['BoundedBlockingQueue', 'dequeue', 'dequeue', 'dequeue', 'enqueue', 'enqueue', 'enqueue'], [[3], [], [], [], [7], [8], [9]], [7, 8, 9, 0])",
+                        "(1, 1, ['BoundedBlockingQueue', 'enqueue', 'enqueue', 'enqueue', 'dequeue', 'enqueue', 'dequeue', 'dequeue'], [[2], [4], [4], [4], [], [4], [], []], [4, 4, 4, 1])",
+                        "(1, 1, ['BoundedBlockingQueue', 'enqueue', 'enqueue', 'enqueue', 'dequeue', 'enqueue', 'dequeue', 'enqueue', 'dequeue', 'dequeue', 'dequeue'], [[3], [1], [2], [3], [], [4], [], [5], [], [], []], [1, 2, 3, 4, 5, 0])",
+                        "(1, 8, ['BoundedBlockingQueue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue'], [[2], [], [], [], [], [], [], [], [], [0], [7], [14], [0], [7], [14], [0], [7]], [0, 7, 14, 0, 7, 14, 0, 7, 0])",
+                        "(8, 1, ['BoundedBlockingQueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue'], [[1], [0], [7], [14], [0], [7], [14], [0], [7], [], [], [], [], [], [], [], []], [0, 7, 14, 0, 7, 14, 0, 7, 0])",
+                        "(2, 2, ['BoundedBlockingQueue', 'enqueue', 'enqueue', 'dequeue', 'enqueue', 'dequeue', 'enqueue', 'dequeue'], [[1], [6], [9], [], [6], [], [3], []], [6, 9, 6, 1])",
+                        "(1, 1, ['BoundedBlockingQueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue'], [[30], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [], [], [], [], []], [0, 7, 14, 0, 7, 29])",
+                        "(8, 8, ['BoundedBlockingQueue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue'], [[1], [], [], [], [], [], [], [], [], [], [], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [], [], [], [], [], [], [], [], []], [0, 7, 14, 0, 7, 14, 0, 7, 14, 0, 7, 14, 0, 7, 14, 0, 7, 14, 0, 0])",
+                        "(8, 8, ['BoundedBlockingQueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'dequeue'], [[30], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [7], [14], [0], [], [], [], [], [], [], [], []], [0, 7, 14, 0, 7, 14, 0, 7, 23])",
+                        "(1, 6, ['BoundedBlockingQueue', 'enqueue', 'dequeue', 'enqueue', 'dequeue', 'dequeue', 'enqueue', 'dequeue', 'dequeue', 'enqueue', 'enqueue', 'dequeue', 'enqueue', 'enqueue', 'dequeue', 'enqueue', 'enqueue'], [[3], [20], [], [17], [], [], [12], [], [], [19], [11], [], [11], [13], [], [15], [6]], [20, 17, 12, 19, 11, 11, 13, 2])",
+                        "(1, 3, ['BoundedBlockingQueue', 'enqueue', 'dequeue', 'dequeue', 'dequeue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'dequeue', 'dequeue', 'dequeue', 'dequeue', 'enqueue', 'dequeue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'dequeue', 'enqueue'], [[2], [7], [], [], [], [20], [12], [9], [13], [], [], [], [], [11], [], [4], [3], [17], [5], [], [19]], [7, 20, 12, 9, 13, 11, 4, 3, 17, 2])",
+                        "(5, 3, ['BoundedBlockingQueue', 'enqueue', 'enqueue', 'dequeue', 'enqueue', 'enqueue', 'dequeue', 'dequeue', 'enqueue', 'enqueue', 'dequeue', 'enqueue', 'dequeue', 'dequeue', 'dequeue'], [[2], [12], [12], [], [4], [2], [], [], [7], [4], [], [19], [], [], []], [12, 12, 4, 2, 7, 4, 19, 0])"
+                    ]
+                },
+                "body": "        result = run_bounded_blocking_queue(BoundedBlockingQueue, producers, consumers, operations, inputs)\n        assert_bounded_blocking_queue(result, expected, producers, consumers)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import assert_bounded_blocking_queue, run_bounded_blocking_queue\nfrom solution import BoundedBlockingQueue",
+    "playground_setup": "# Example test case\nproducers = 1\nconsumers = 1\noperations = ['BoundedBlockingQueue', 'enqueue', 'dequeue', 'dequeue', 'enqueue', 'enqueue', 'enqueue', 'enqueue', 'dequeue']\ninputs = [[2], [1], [], [], [0], [2], [3], [4], []]\nexpected = [1, 0, 2, 2]",
+    "playground_run": "result = run_bounded_blocking_queue(BoundedBlockingQueue, producers, consumers, operations, inputs)\nresult",
+    "playground_assert": "assert_bounded_blocking_queue(result, expected, producers, consumers)"
+}

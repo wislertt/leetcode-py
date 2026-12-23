@@ -1,0 +1,114 @@
+{
+    "problem_name": "smallest_string_with_swaps",
+    "solution_class_name": "Solution",
+    "problem_number": "1202",
+    "problem_title": "Smallest String With Swaps",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, String, Depth-First Search, Breadth-First Search, Union-Find, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given a string `s`, and an array of pairs of indices in the string `pairs` where `pairs[i] = [a, b]` indicates 2 indices(0-indexed) of the string.\n\nYou can swap the characters at any pair of indices in the given `pairs` **any number of times**.\n\nReturn the lexicographically smallest string that `s` can be changed to after using the swaps.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"dcab\", pairs = [[0,3],[1,2]]\nOutput: \"bacd\"\nExplanation:\nSwap s[0] and s[3], s = \"bcad\"\nSwap s[1] and s[2], s = \"bacd\"\n```"
+            },
+            {
+                "content": "```\nInput: s = \"dcab\", pairs = [[0,3],[1,2],[0,2]]\nOutput: \"abcd\"\nExplanation:\nSwap s[0] and s[3], s = \"bcad\"\nSwap s[0] and s[2], s = \"acbd\"\nSwap s[1] and s[2], s = \"abcd\"\n```"
+            },
+            {
+                "content": "```\nInput: s = \"cba\", pairs = [[0,1],[1,2]]\nOutput: \"abc\"\nExplanation:\nSwap s[0] and s[1], s = \"bca\"\nSwap s[1] and s[2], s = \"bac\"\nSwap s[0] and s[1], s = \"abc\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 10^5`\n- `0 <= pairs.length <= 10^5`\n- `0 <= pairs[i][0], pairs[i][1] < s.length`\n- `s` only contains lower case English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "smallest_string_with_swaps",
+    "helpers_run_signature": "(solution_class: type, s: str, pairs: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.smallest_string_with_swaps(s, pairs)",
+    "helpers_assert_name": "smallest_string_with_swaps",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_smallest_string_with_swaps, run_smallest_string_with_swaps\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "SmallestStringWithSwaps",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "smallest_string_with_swaps",
+                "signature": "(self, s: str, pairs: list[list[int]]) -> str",
+                "body": "        # TODO: Implement smallest_string_with_swaps\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_smallest_string_with_swaps",
+                "signature": "(self, s: str, pairs: list[list[int]], expected: str)",
+                "parametrize": "s, pairs, expected",
+                "test_cases": {
+                    "list": [
+                        "('dcab', [[0, 3], [1, 2]], 'bacd')",
+                        "('dcab', [[0, 3], [1, 2], [0, 2]], 'abcd')",
+                        "('cba', [[0, 1], [1, 2]], 'abc')",
+                        "('a', [], 'a')",
+                        "('z', [[0, 0]], 'z')",
+                        "('ba', [], 'ba')",
+                        "('ba', [[1, 0]], 'ab')",
+                        "('ab', [[0, 1]], 'ab')",
+                        "('cba', [[1, 1], [0, 2]], 'abc')",
+                        "('dcba', [[0, 1], [0, 1], [1, 0], [2, 3]], 'cdab')",
+                        "('aaaa', [[0, 1], [2, 3], [1, 2]], 'aaaa')",
+                        "('abcdef', [[0, 5], [1, 4], [2, 3]], 'abcdef')",
+                        "('fedcba', [[0, 2], [2, 4], [1, 3], [3, 5]], 'badcfe')",
+                        "('zyxwvu', [[5, 4], [4, 3], [3, 2], [2, 1], [1, 0]], 'uvwxyz')",
+                        "('hgfedcba', [[0, 1], [2, 3], [4, 5], [6, 7], [1, 6]], 'abefcdgh')",
+                        "('bbaabbaa', [[0, 7], [3, 4], [7, 3]], 'abaabbab')",
+                        "('wzyday', [[2, 2], [2, 0], [5, 4]], 'wzyday')",
+                        "('czzzczc', [[0, 2], [2, 0], [1, 1], [5, 5]], 'czzzczc')",
+                        "('ddabbycc', [[6, 2], [7, 5], [6, 2], [4, 1]], 'dbabdccy')",
+                        "('xaawxxcy', [[0, 2], [2, 4], [5, 2], [0, 1], [6, 2]], 'aacwxxxy')"
+                    ]
+                },
+                "body": "        result = run_smallest_string_with_swaps(Solution, s, pairs)\n        assert_smallest_string_with_swaps(result, expected)"
+            },
+            {
+                "name": "test_smallest_string_with_swaps_near_limits",
+                "test_decorator": "",
+                "signature": "(self, s: str, pairs: list[list[int]], expected: str)",
+                "parametrize": "s, pairs, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('z' * 50000 + 'a' * 50000, [[i, i + 1] for i in range(99999)], 'a' * 50000 + 'z' * 50000, id=\"chain\")",
+                        "pytest.param('z' * 50000 + 'a' * 50000, [[i + 1, i] for i in range(99998, -1, -1)], 'a' * 50000 + 'z' * 50000, id=\"reversed-chain\")",
+                        "pytest.param('dcba' * 25000, [[i, i + 2] for i in range(99998)], 'ba' * 25000 + 'dc' * 25000, id=\"two-interleaved-chains\")",
+                        "pytest.param('b' * 99999 + 'a', [[0, i] for i in range(1, 100000)], 'a' + 'b' * 99999, id=\"star\")",
+                        "pytest.param('ba' * 50000, [], 'ba' * 50000, id=\"no-pairs\")"
+                    ]
+                },
+                "body": "        result = run_smallest_string_with_swaps(Solution, s, pairs)\n        assert_smallest_string_with_swaps(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_smallest_string_with_swaps, assert_smallest_string_with_swaps\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'dcab'\npairs = [[0, 3], [1, 2]]\nexpected = 'bacd'",
+    "playground_run": "result = run_smallest_string_with_swaps(Solution, s, pairs)\nresult",
+    "playground_assert": "assert_smallest_string_with_swaps(result, expected)"
+}

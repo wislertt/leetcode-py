@@ -1,0 +1,112 @@
+{
+    "problem_name": "maximum_equal_frequency",
+    "solution_class_name": "Solution",
+    "problem_number": "1224",
+    "problem_title": "Maximum Equal Frequency",
+    "difficulty": "Hard",
+    "topics": "Array, Hash Table",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an array `nums` of positive integers, return the longest possible length of an array prefix of `nums`, such that it is possible to remove **exactly one** element from this prefix so that every number that has appeared in it will have the same number of occurrences.\n\nIf after removing one element there are no remaining elements, it's still considered that every appeared number has the same number of ocurrences (0).",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: nums = [2,2,1,1,5,3,3,5]\nOutput: 7\nExplanation: For the subarray [2,2,1,1,5,3,3] of length 7, if we remove nums[4] = 5, we will get [2,2,1,1,3,3], so that each number will appear exactly twice.\n```"
+            },
+            {
+                "content": "```\nInput: nums = [1,1,1,2,2,2,3,3,3,4,4,4,5]\nOutput: 13\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= nums.length <= 10^5`\n- `1 <= nums[i] <= 10^5`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_equal_freq",
+    "helpers_run_signature": "(solution_class: type, nums: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_equal_freq(nums)",
+    "helpers_assert_name": "max_equal_freq",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_equal_freq, run_max_equal_freq\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumEqualFrequency",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_equal_freq",
+                "signature": "(self, nums: list[int]) -> int",
+                "body": "        # TODO: Implement max_equal_freq\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_equal_freq",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([2, 2, 1, 1, 5, 3, 3, 5], 7)",
+                        "([1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5], 13)",
+                        "([1, 1], 2)",
+                        "([1, 2], 2)",
+                        "([100000, 1], 2)",
+                        "([1, 1, 2], 3)",
+                        "([1, 2, 2], 3)",
+                        "([1, 1, 2, 2], 3)",
+                        "([1, 2, 3, 4, 5], 5)",
+                        "([7, 7, 7, 7, 7], 5)",
+                        "([1, 1, 1, 2, 2, 2], 5)",
+                        "([1, 1, 1, 1, 2, 2, 2, 3, 3, 3], 10)",
+                        "([1, 2, 2, 3, 3, 4, 4], 7)",
+                        "([1, 1, 1, 2, 2, 3, 3, 3, 3], 7)",
+                        "([10, 2, 8, 9, 3, 8, 1, 5, 2, 3, 7, 6], 8)",
+                        "([1, 2, 3, 1, 2, 3, 4, 4, 4, 4, 1, 2, 3], 13)",
+                        "([4, 3, 3, 3, 1, 3, 2, 3, 2, 3, 2, 3, 1], 4)",
+                        "([3, 3, 4, 3, 1, 1, 1, 4, 1, 3, 3, 2, 2, 3, 2, 3, 3], 7)",
+                        "([4, 4, 2, 1, 3, 3, 1, 3, 2, 1, 4, 4, 4, 2], 9)",
+                        "([1, 4, 4, 4, 4, 2, 3, 2, 1, 4, 4, 3], 5)"
+                    ]
+                },
+                "body": "        result = run_max_equal_freq(Solution, nums)\n        assert_max_equal_freq(result, expected)"
+            },
+            {
+                "name": "test_max_equal_freq_near_limits",
+                "test_decorator": "",
+                "signature": "(self, nums: list[int], expected: int)",
+                "parametrize": "nums, expected",
+                "test_cases": {
+                    "list": [
+                        "([7] * 100000, 100000)",
+                        "(list(range(1, 100001)), 100000)",
+                        "(list(range(1, 50001)) * 2, 99999)",
+                        "([1] * 50000 + [2] * 50000, 99999)",
+                        "(list(range(1, 50000)) * 2 + [100000], 99999)",
+                        "([1] * 3 + [2] * 3 + [3] * 99994, 10)"
+                    ]
+                },
+                "body": "        result = run_max_equal_freq(Solution, nums)\n        assert_max_equal_freq(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_equal_freq, assert_max_equal_freq\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nnums = [2, 2, 1, 1, 5, 3, 3, 5]\nexpected = 7",
+    "playground_run": "result = run_max_equal_freq(Solution, nums)\nresult",
+    "playground_assert": "assert_max_equal_freq(result, expected)"
+}

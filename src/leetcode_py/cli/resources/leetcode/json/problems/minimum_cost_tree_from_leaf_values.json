@@ -1,0 +1,96 @@
+{
+    "problem_name": "minimum_cost_tree_from_leaf_values",
+    "solution_class_name": "Solution",
+    "problem_number": "1130",
+    "problem_title": "Minimum Cost Tree From Leaf Values",
+    "difficulty": "Medium",
+    "topics": "Array, Dynamic Programming, Stack, Greedy, Monotonic Stack, Cartesian Tree",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given an array `arr` of positive integers, consider all binary trees such that:\n\n- Each node has either `0` or `2` children;\n- The values of `arr` correspond to the values of each **leaf** in an in-order traversal of the tree.\n- The value of each non-leaf node is equal to the product of the largest leaf value in its left and right subtree, respectively.\n\nAmong all possible binary trees considered, return *the smallest possible sum of the values of each non-leaf node*. It is guaranteed this sum fits into a **32-bit** integer.\n\nA node is a **leaf** if and only if it has zero children.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "![Example 1](https://assets.leetcode.com/uploads/2021/08/10/tree1.jpg)\n\n```\nInput: arr = [6,2,4]\nOutput: 32\nExplanation: There are two possible trees shown.\nThe first has a non-leaf node sum 36, and the second has non-leaf node sum 32.\n```"
+            },
+            {
+                "content": "![Example 2](https://assets.leetcode.com/uploads/2021/08/10/tree2.jpg)\n\n```\nInput: arr = [4,11]\nOutput: 44\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `2 <= arr.length <= 40`\n- `1 <= arr[i] <= 15`\n- It is guaranteed that the answer fits into a **32-bit** signed integer (i.e., it is less than 2<sup>31</sup>).",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "mct_from_leaf_values",
+    "helpers_run_signature": "(solution_class: type, arr: list[int])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.mct_from_leaf_values(arr)",
+    "helpers_assert_name": "mct_from_leaf_values",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_mct_from_leaf_values, run_mct_from_leaf_values\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MinimumCostTreeFromLeafValues",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "mct_from_leaf_values",
+                "signature": "(self, arr: list[int]) -> int",
+                "body": "        # TODO: Implement mct_from_leaf_values\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_mct_from_leaf_values",
+                "signature": "(self, arr: list[int], expected: int)",
+                "parametrize": "arr, expected",
+                "test_cases": {
+                    "list": [
+                        "([6, 2, 4], 32)",
+                        "([4, 11], 44)",
+                        "([1, 1], 1)",
+                        "([15, 15], 225)",
+                        "([1, 15], 15)",
+                        "([1, 2, 3, 4, 5], 40)",
+                        "([5, 4, 3, 2, 1], 40)",
+                        "([3, 3, 3, 3], 27)",
+                        "([15, 1, 15], 240)",
+                        "([1, 15, 1], 30)",
+                        "([7, 12, 8, 10], 284)",
+                        "([6, 15, 5, 5, 2], 200)",
+                        "([2, 1, 2, 1, 2, 1], 14)",
+                        "([9, 6, 12, 10, 8, 5, 5, 7, 14, 7], 744)",
+                        "([6, 1, 6, 12, 13, 7, 13, 3, 4, 3, 14, 4, 12, 11, 14, 9, 2, 4, 4, 7], 1573)",
+                        "([3, 2, 4, 15, 14, 14, 3, 12, 14, 1, 15, 3, 10, 15, 12, 7, 4, 4, 9, 3, 9, 2, 14, 11, 2, 14, 4, 1, 9, 8, 1, 5, 10, 7, 2, 10, 14, 15, 3, 9], 3773)",
+                        "([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], 1120)",
+                        "([15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15], 8775)",
+                        "([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 39)",
+                        "([1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 7, 7, 7, 8, 8, 9, 9, 9, 9, 10, 11, 11, 11, 12, 12, 12, 13, 13, 14, 14, 14, 15, 15, 15], 3200)",
+                        "([15, 14, 14, 13, 13, 12, 12, 12, 11, 11, 11, 10, 10, 10, 9, 9, 9, 9, 7, 7, 6, 6, 6, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 3, 3, 3, 2, 1, 1, 1], 2699)"
+                    ]
+                },
+                "body": "        result = run_mct_from_leaf_values(Solution, arr)\n        assert_mct_from_leaf_values(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_mct_from_leaf_values, assert_mct_from_leaf_values\nfrom solution import Solution",
+    "playground_setup": "# Example test case\narr = [6, 2, 4]\nexpected = 32",
+    "playground_run": "result = run_mct_from_leaf_values(Solution, arr)\nresult",
+    "playground_assert": "assert_mct_from_leaf_values(result, expected)"
+}

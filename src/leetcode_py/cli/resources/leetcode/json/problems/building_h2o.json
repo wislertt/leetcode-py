@@ -1,0 +1,95 @@
+{
+    "problem_name": "building_h2o",
+    "solution_class_name": "H2O",
+    "problem_number": "1117",
+    "problem_title": "Building H2O",
+    "difficulty": "Medium",
+    "topics": "Concurrency",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "There are two kinds of threads: `oxygen` and `hydrogen`. Your goal is to group these threads to form water molecules.\n\nThere is a barrier where each thread has to wait until a complete molecule can be formed. Hydrogen and oxygen threads will be given `release_hydrogen` and `release_oxygen` methods respectively, which will allow them to pass the barrier. These threads should pass the barrier in groups of three, and they must immediately bond with each other to form a water molecule. You must guarantee that all the threads from one molecule bond before any other threads from the next molecule do.\n\nIn other words:\n\n- If an oxygen thread arrives at the barrier when no hydrogen threads are present, it must wait for two hydrogen threads.\n- If a hydrogen thread arrives at the barrier when no other threads are present, it must wait for an oxygen thread and another hydrogen thread.\n\nWe do not have to worry about matching the threads up explicitly; the threads do not necessarily know which other threads they are paired up with. The key is that threads pass the barriers in complete sets; thus, if we examine the sequence of threads that bind and divide them into groups of three, each group should contain one oxygen and two hydrogen threads.\n\nWrite synchronization code for oxygen and hydrogen molecules that enforces these constraints.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: water = \"HOH\"\nOutput: \"HHO\"\nExplanation: \"HOH\" and \"OHH\" are also valid answers.\n```"
+            },
+            {
+                "content": "```\nInput: water = \"OOHHHH\"\nOutput: \"HHOHHO\"\nExplanation: \"HOHHHO\", \"OHHHHO\", \"HHOHOH\", \"HOHHOH\", \"OHHHOH\", \"HHOOHH\", \"HOHOHH\" and \"OHHOHH\" are also valid answers.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `3 * n == water.length`\n- `1 <= n <= 20`\n- `water[i]` is either `'H'` or `'O'`.\n- There will be exactly `2 * n` `'H'` in `water`.\n- There will be exactly `n` `'O'` in `water`.",
+    "readme_additional": "",
+    "helpers_imports": "from functools import partial\nfrom threading import Thread\nfrom time import monotonic, sleep",
+    "helpers_content": "",
+    "helpers_run_name": "h2o",
+    "helpers_run_signature": "(solution_class: type, water: str)",
+    "helpers_run_body": "    h2o = solution_class()\n    bonded: list[str] = []\n\n    def bond(atom: str, delay: float) -> None:\n        sleep(delay)\n        bonded.append(atom)\n\n    threads: list[Thread] = []\n    for i, atom in enumerate(water):\n        method = h2o.hydrogen if atom == 'H' else h2o.oxygen\n        release = partial(bond, atom, i % 3 * 0.001)\n        threads.append(Thread(target=method, args=(release,), daemon=True))\n    for thread in threads:\n        thread.start()\n    deadline = monotonic() + 5\n    for thread in threads:\n        thread.join(max(0.0, deadline - monotonic()))\n    assert not any(thread.is_alive() for thread in threads), 'Deadlock: some threads never finished'\n    return ''.join(bonded)",
+    "helpers_assert_name": "h2o",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert len(result) == len(expected)\n    for i in range(0, len(expected), 3):\n        assert sorted(result[i : i + 3]) == sorted(expected[i : i + 3])\n    return True",
+    "solution_imports": "from collections.abc import Callable",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_h2o, run_h2o\nfrom .solution import H2O",
+    "test_content": "",
+    "test_class_name": "BuildingH2O",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self) -> None",
+                "body": "        # TODO: Initialize\n        pass"
+            },
+            {
+                "name": "hydrogen",
+                "signature": "(self, release_hydrogen: Callable[[], None]) -> None",
+                "body": "        # TODO: Implement hydrogen\n        release_hydrogen()"
+            },
+            {
+                "name": "oxygen",
+                "signature": "(self, release_oxygen: Callable[[], None]) -> None",
+                "body": "        # TODO: Implement oxygen\n        release_oxygen()"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_h2o",
+                "signature": "(self, water: str, expected: str)",
+                "parametrize": "water, expected",
+                "test_cases": {
+                    "list": [
+                        "('HOH', 'HHO')",
+                        "('OOHHHH', 'HHOHHO')",
+                        "('HHO', 'HHO')",
+                        "('OHH', 'HHO')",
+                        "('HHHHOO', 'HHOHHO')",
+                        "('HOHOHH', 'HHOHHO')",
+                        "('OHHHHO', 'HHOHHO')",
+                        "('OOOHHHHHH', 'HHOHHOHHO')",
+                        "('HHHHHHOOO', 'HHOHHOHHO')",
+                        "('HOHHOHHOH', 'HHOHHOHHO')",
+                        "('HHHHOHOOHHOH', 'HHOHHOHHOHHO')",
+                        "('HHHHHHOHHOHHOHOOHOHOH', 'HHOHHOHHOHHOHHOHHOHHO')",
+                        "('HOOHHOHHHOHHHHHHHOHOOHHOHHHOHOHHOOHH', 'HHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHO')",
+                        "('OOOOOOOOOOOOOOOOOOOOHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH', 'HHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHO')",
+                        "('HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHOOOOOOOOOOOOOOOOOOOO', 'HHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHO')",
+                        "('OHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHH', 'HHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHOHHO')"
+                    ]
+                },
+                "body": "        result = run_h2o(H2O, water)\n        assert_h2o(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_h2o, assert_h2o\nfrom solution import H2O",
+    "playground_setup": "# Example test case\nwater = 'OOHHHH'\nexpected = 'HHOHHO'",
+    "playground_run": "result = run_h2o(H2O, water)\nresult",
+    "playground_assert": "assert_h2o(result, expected)"
+}

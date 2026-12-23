@@ -117,7 +117,7 @@ class MyBakebook(
     zerv_flow = ZERV_FLOW_PYTHON_LIB
     bake_manage_content = True
     ci: bool = False
-    problem: str = "defanging_an_ip_address"
+    problem: str = "maximum_equal_frequency"
 
     def _get_managed_files(self) -> dict[str, ManagedFile]:
         # TODO: give bakelib's template a block above "Read first", then drop this copy

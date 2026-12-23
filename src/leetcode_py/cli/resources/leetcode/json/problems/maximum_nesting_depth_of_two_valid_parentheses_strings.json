@@ -1,0 +1,99 @@
+{
+    "problem_name": "maximum_nesting_depth_of_two_valid_parentheses_strings",
+    "solution_class_name": "Solution",
+    "problem_number": "1111",
+    "problem_title": "Maximum Nesting Depth of Two Valid Parentheses Strings",
+    "difficulty": "Medium",
+    "topics": "String, Stack, Bracket Sequences",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "A string is a *valid parentheses string* (denoted VPS) if and only if it consists of `\"(\"` and `\")\"` characters only, and:\n\n- It is the empty string, or\n- It can be written as `AB` (`A` concatenated with `B`), where `A` and `B` are VPS's, or\n- It can be written as `(A)`, where `A` is a VPS.\n\nWe can similarly define the *nesting depth* `depth(S)` of any VPS `S` as follows:\n\n- `depth(\"\") = 0`\n- `depth(A + B) = max(depth(A), depth(B))`, where `A` and `B` are VPS's\n- `depth(\"(\" + A + \")\") = 1 + depth(A)`, where `A` is a VPS.\n\nFor example, `\"\"`, `\"()()\"`, and `\"()(()())\"` are VPS's (with nesting depths 0, 1, and 2), and `\")(\"` and `\"(()\"` are not VPS's.\n\nGiven a VPS `seq`, split it into two disjoint subsequences `A` and `B`, such that `A` and `B` are VPS's (and `A.length + B.length = seq.length`). The subsequences may not necessarily be contiguous.\n\nFor example, for the sequence `123456789`, one possible split is:\n\n- `A = {1, 3, 5, 7, 9}`,\n- `B = {2, 4, 6, 8}`.\n\nThis corresponds to the output `[0, 1, 0, 1, 0, 1, 0, 1, 0]` where 0 indicates membership in `A` and 1 indicates membership in `B`.\n\nNow choose **any** such `A` and `B` such that `max(depth(A), depth(B))` is the minimum possible value.\n\nReturn an `answer` array (of length `seq.length`) that encodes such a choice of `A` and `B`: `answer[i] = 0` if `seq[i]` is part of `A`, else `answer[i] = 1`. Note that even though multiple answers may exist, you may return any of them.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: seq = \"(()())\"\nOutput: [0,1,1,1,1,0]\n```"
+            },
+            {
+                "content": "```\nInput: seq = \"()(())()\"\nOutput: [0,0,0,1,1,0,1,1]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= seq.size <= 10000`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "max_depth_after_split",
+    "helpers_run_signature": "(solution_class: type, seq: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.max_depth_after_split(seq)",
+    "helpers_assert_name": "max_depth_after_split",
+    "helpers_assert_signature": "(result: list[int], seq: str, expected_depth: int) -> bool",
+    "helpers_assert_body": "    assert len(result) == len(seq)\n    open_counts = [0, 0]\n    max_depth = 0\n    for char, group in zip(seq, result, strict=True):\n        assert group in (0, 1)\n        open_counts[group] += 1 if char == '(' else -1\n        assert open_counts[group] >= 0\n        max_depth = max(max_depth, open_counts[group])\n    assert open_counts == [0, 0]\n    assert max_depth == expected_depth\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_max_depth_after_split, run_max_depth_after_split\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "MaximumNestingDepthOfTwoValidParenthesesStrings",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "max_depth_after_split",
+                "signature": "(self, seq: str) -> list[int]",
+                "body": "        # TODO: Implement max_depth_after_split\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_max_depth_after_split",
+                "signature": "(self, seq: str, expected_depth: int)",
+                "parametrize": "seq, expected_depth",
+                "test_cases": {
+                    "list": [
+                        "('(()())', 1)",
+                        "('()(())()', 1)",
+                        "('()', 1)",
+                        "('()()', 1)",
+                        "('(())', 1)",
+                        "('((()))', 2)",
+                        "('(((())))', 2)",
+                        "('((((()))))', 3)",
+                        "('()()()()()', 1)",
+                        "('()(()())', 1)",
+                        "('(()(()))', 2)",
+                        "('((())())', 2)",
+                        "('()((()))(())', 2)",
+                        "('(((()))((())))', 2)",
+                        "('((((((((()))))))))', 5)",
+                        "('((()(((()())))))', 3)",
+                        "('()(())(((((((()())))))))', 4)",
+                        "('()()((((())((((()))())((()))))))', 4)",
+                        "('()((((((())()))()()))((()((()()(((((()))))))))))', 6)",
+                        "('(()((((((((((((((((())()()(()((())(()))(()(())))))))))))))))))))', 10)",
+                        "('()' * 5000, 1)",
+                        "('(' * 5000 + ')' * 5000, 2500)",
+                        "('(' * 4999 + ')' * 4999, 2500)",
+                        "('((()))' * 1666, 2)"
+                    ]
+                },
+                "body": "        result = run_max_depth_after_split(Solution, seq)\n        assert_max_depth_after_split(result, seq, expected_depth)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_max_depth_after_split, assert_max_depth_after_split\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nseq = '(()())'\nexpected_depth = 1",
+    "playground_run": "result = run_max_depth_after_split(Solution, seq)\nresult",
+    "playground_assert": "assert_max_depth_after_split(result, seq, expected_depth)"
+}

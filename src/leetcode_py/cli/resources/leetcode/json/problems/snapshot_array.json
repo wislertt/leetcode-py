@@ -1,0 +1,98 @@
+{
+    "problem_name": "snapshot_array",
+    "solution_class_name": "SnapshotArray",
+    "problem_number": "1146",
+    "problem_title": "Snapshot Array",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, Binary Search, Design, Persistent Data Structure",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Implement a SnapshotArray that supports the following interface:\n\n- `SnapshotArray(int length)` initializes an array-like data structure with the given length. **Initially, each element equals 0**.\n- `void set(index, val)` sets the element at the given `index` to be equal to `val`.\n- `int snap()` takes a snapshot of the array and returns the `snap_id`: the total number of times we called `snap()` minus `1`.\n- `int get(index, snap_id)` returns the value at the given `index`, at the time we took the snapshot with the given `snap_id`",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: [\"SnapshotArray\",\"set\",\"snap\",\"set\",\"get\"]\n[[3],[0,5],[],[0,6],[0,0]]\nOutput: [null,null,0,null,5]\nExplanation:\nSnapshotArray snapshotArr = new SnapshotArray(3); // set the length to be 3\nsnapshotArr.set(0,5);  // Set array[0] = 5\nsnapshotArr.snap();  // Take a snapshot, return snap_id = 0\nsnapshotArr.set(0,6);\nsnapshotArr.get(0,0);  // Get the value of array[0] with snap_id = 0, return 5\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= length <= 5 * 10^4`\n- `0 <= index < length`\n- `0 <= val <= 10^9`\n- `0 <= snap_id <` (the total number of times we call `snap()`)\n- At most `5 * 10^4` calls will be made to `set`, `snap`, and `get`.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "snapshot_array",
+    "helpers_run_signature": "(solution_class: type, operations: list[str], inputs: list[list[int]])",
+    "helpers_run_body": "    snapshot_arr = None\n    results: list[int | None] = []\n    for op, args in zip(operations, inputs, strict=True):\n        if op == 'SnapshotArray':\n            snapshot_arr = solution_class(*args)\n            results.append(None)\n        else:\n            results.append(getattr(snapshot_arr, op)(*args))\n    return results, snapshot_arr",
+    "helpers_assert_name": "snapshot_array",
+    "helpers_assert_signature": "(result: list[int | None], expected: list[int | None]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_snapshot_array, run_snapshot_array\nfrom .solution import SnapshotArray",
+    "test_content": "",
+    "test_class_name": "SnapshotArray",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, length: int) -> None",
+                "body": "        # TODO: Initialize\n        pass"
+            },
+            {
+                "name": "set",
+                "signature": "(self, index: int, val: int) -> None",
+                "body": "        # TODO: Implement set\n        pass"
+            },
+            {
+                "name": "snap",
+                "signature": "(self) -> int",
+                "body": "        # TODO: Implement snap\n        return 0"
+            },
+            {
+                "name": "get",
+                "signature": "(self, index: int, snap_id: int) -> int",
+                "body": "        # TODO: Implement get\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_snapshot_array",
+                "signature": "(self, operations: list[str], inputs: list[list[int]], expected: list[int | None])",
+                "parametrize": "operations, inputs, expected",
+                "test_cases": {
+                    "list": [
+                        "(['SnapshotArray', 'set', 'snap', 'set', 'get'], [[3], [0, 5], [], [0, 6], [0, 0]], [None, None, 0, None, 5])",
+                        "(['SnapshotArray', 'snap', 'get'], [[1], [], [0, 0]], [None, 0, 0])",
+                        "(['SnapshotArray', 'snap', 'snap', 'snap'], [[1], [], [], []], [None, 0, 1, 2])",
+                        "(['SnapshotArray', 'set', 'set'], [[2], [0, 1], [1, 2]], [None, None, None])",
+                        "(['SnapshotArray', 'set', 'set', 'set', 'snap', 'get'], [[1], [0, 4], [0, 7], [0, 9], [], [0, 0]], [None, None, None, None, 0, 9])",
+                        "(['SnapshotArray', 'snap', 'snap', 'set', 'snap', 'snap', 'get', 'get', 'get', 'get', 'get'], [[2], [], [], [1, 8], [], [], [1, 0], [1, 1], [1, 2], [1, 3], [0, 3]], [None, 0, 1, None, 2, 3, 0, 0, 8, 8, 0])",
+                        "(['SnapshotArray', 'set', 'snap', 'set', 'set', 'get', 'get'], [[2], [0, 3], [], [0, 10], [1, 11], [0, 0], [1, 0]], [None, None, 0, None, None, 3, 0])",
+                        "(['SnapshotArray', 'set', 'snap', 'set', 'snap', 'set', 'snap', 'get', 'get', 'get'], [[1], [0, 5], [], [0, 0], [], [0, 5], [], [0, 0], [0, 1], [0, 2]], [None, None, 0, None, 1, None, 2, 5, 0, 5])",
+                        "(['SnapshotArray', 'set', 'set', 'snap', 'set', 'snap', 'get', 'get', 'get', 'get'], [[50000], [0, 1000000000], [49999, 1000000000], [], [49999, 0], [], [49999, 0], [49999, 1], [0, 1], [25000, 1]], [None, None, None, 0, None, 1, 1000000000, 0, 1000000000, 0])",
+                        "(['SnapshotArray', 'set', 'snap', 'set', 'snap', 'set', 'snap', 'set', 'snap', 'set', 'snap', 'set', 'snap', 'set', 'snap', 'set', 'snap', 'get', 'get', 'get', 'get', 'get', 'get', 'get', 'get'], [[1], [0, 10], [], [0, 20], [], [0, 30], [], [0, 40], [], [0, 50], [], [0, 60], [], [0, 70], [], [0, 80], [], [0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7]], [None, None, 0, None, 1, None, 2, None, 3, None, 4, None, 5, None, 6, None, 7, 10, 20, 30, 40, 50, 60, 70, 80])",
+                        "(['SnapshotArray', 'set', 'snap', 'snap', 'snap', 'set', 'snap', 'snap', 'snap', 'set', 'snap', 'get', 'get', 'get', 'get', 'get', 'get', 'get'], [[1], [0, 1], [], [], [], [0, 2], [], [], [], [0, 3], [], [0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6]], [None, None, 0, 1, 2, None, 3, 4, 5, None, 6, 1, 1, 1, 2, 2, 2, 3])",
+                        "(['SnapshotArray', 'set', 'set', 'set', 'set', 'set', 'set', 'snap', 'set', 'set', 'get', 'set', 'get'], [[2], [0, 4], [1, 7], [1, 3], [1, 0], [1, 9], [1, 4], [], [0, 5], [0, 0], [0, 0], [1, 0], [0, 0]], [None, None, None, None, None, None, None, 0, None, None, 4, None, 4])",
+                        "(['SnapshotArray', 'set', 'set', 'set', 'snap', 'set', 'get', 'get', 'get', 'set', 'snap', 'get', 'get', 'set', 'snap', 'set', 'get'], [[3], [0, 1], [0, 4], [2, 3], [], [2, 2], [2, 0], [1, 0], [1, 0], [1, 7], [], [1, 0], [0, 0], [0, 2], [], [0, 8], [1, 2]], [None, None, None, None, 0, None, 3, 0, 0, None, 1, 0, 4, None, 2, None, 7])",
+                        "(['SnapshotArray', 'set', 'set', 'set', 'set', 'set', 'set', 'set', 'set', 'set', 'set', 'snap', 'set', 'set', 'get', 'set', 'get', 'get', 'set', 'set', 'set'], [[3], [2, 69], [1, 77], [2, 74], [2, 1], [1, 70], [0, 91], [2, 70], [1, 81], [0, 81], [2, 49], [], [2, 99], [0, 97], [0, 0], [1, 60], [2, 0], [1, 0], [1, 12], [0, 63], [1, 86]], [None, None, None, None, None, None, None, None, None, None, None, 0, None, None, 81, None, 49, 81, None, None, None])",
+                        "(['SnapshotArray', 'set', 'snap', 'get', 'set', 'get', 'set', 'set', 'set', 'snap', 'snap', 'set', 'snap', 'snap', 'set', 'get', 'set', 'set', 'snap', 'get', 'set', 'get', 'get', 'snap', 'snap'], [[4], [2, 13], [], [3, 0], [0, 2], [2, 0], [2, 35], [0, 33], [0, 82], [], [], [1, 39], [], [], [2, 85], [1, 1], [3, 35], [2, 0], [], [2, 4], [3, 54], [2, 3], [1, 1], [], []], [None, None, 0, 0, None, 13, None, None, None, 1, 2, None, 3, 4, None, 0, None, None, 5, 35, None, 35, 0, 6, 7])",
+                        "(['SnapshotArray', 'snap', 'snap', 'snap', 'get', 'set', 'set', 'get', 'get', 'set', 'set', 'set', 'set', 'get', 'set', 'set', 'set', 'set', 'set', 'set', 'set', 'set', 'set', 'set', 'get', 'get', 'snap', 'snap', 'snap', 'get', 'get'], [[5], [], [], [], [0, 1], [0, 967334542], [0, 399210079], [1, 1], [0, 2], [0, 785102536], [3, 300091911], [3, 171373719], [1, 663493191], [3, 0], [0, 935663722], [1, 830639914], [1, 936740704], [2, 336780590], [4, 940725539], [1, 741571141], [3, 320822140], [2, 445502692], [1, 283265919], [2, 323581868], [4, 0], [2, 0], [], [], [], [2, 1], [3, 5]], [None, 0, 1, 2, 0, None, None, 0, 0, None, None, None, None, 0, None, None, None, None, None, None, None, None, None, None, 0, 0, 3, 4, 5, 0, 320822140])",
+                        "(['SnapshotArray', 'snap', 'set', 'set', 'get', 'snap', 'set', 'set', 'get', 'get', 'get', 'snap', 'get', 'set', 'snap', 'set', 'set', 'set', 'snap', 'set', 'snap'], [[1], [], [0, 2], [0, 1], [0, 0], [], [0, 3], [0, 4], [0, 0], [0, 0], [0, 0], [], [0, 1], [0, 5], [], [0, 4], [0, 3], [0, 5], [], [0, 2], []], [None, 0, None, None, 0, 1, None, None, 0, 0, 0, 2, 1, None, 3, None, None, None, 4, None, 5])"
+                    ]
+                },
+                "body": "        result, _ = run_snapshot_array(SnapshotArray, operations, inputs)\n        assert_snapshot_array(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import assert_snapshot_array, run_snapshot_array\nfrom solution import SnapshotArray",
+    "playground_setup": "# Example test case\noperations = ['SnapshotArray', 'set', 'snap', 'set', 'get']\ninputs = [[3], [0, 5], [], [0, 6], [0, 0]]\nexpected = [None, None, 0, None, 5]",
+    "playground_run": "result, snapshot_arr = run_snapshot_array(SnapshotArray, operations, inputs)\nprint(result)\nsnapshot_arr",
+    "playground_assert": "assert_snapshot_array(result, expected)"
+}

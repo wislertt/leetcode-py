@@ -1,0 +1,95 @@
+{
+    "problem_name": "day_of_the_year",
+    "solution_class_name": "Solution",
+    "problem_number": "1154",
+    "problem_title": "Day of the Year",
+    "difficulty": "Easy",
+    "topics": "Math, String",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a string `date` representing a [Gregorian calendar](https://en.wikipedia.org/wiki/Gregorian_calendar) date formatted as `YYYY-MM-DD`, return *the day number of the year*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: date = \"2019-01-09\"\nOutput: 9\nExplanation: Given date is the 9th day of the year in 2019.\n```"
+            },
+            {
+                "content": "```\nInput: date = \"2019-02-10\"\nOutput: 41\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `date.length == 10`\n- `date[4] == date[7] == '-'`, and all other `date[i]`'s are digits\n- `date` represents a calendar date between Jan 1<sup>st</sup>, 1900 and Dec 31<sup>st</sup>, 2019.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "day_of_year",
+    "helpers_run_signature": "(solution_class: type, date: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.day_of_year(date)",
+    "helpers_assert_name": "day_of_year",
+    "helpers_assert_signature": "(result: int, expected: int) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_day_of_year, run_day_of_year\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "DayOfTheYear",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "day_of_year",
+                "signature": "(self, date: str) -> int",
+                "body": "        # TODO: Implement day_of_year\n        return 0"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_day_of_year",
+                "signature": "(self, date: str, expected: int)",
+                "parametrize": "date, expected",
+                "test_cases": {
+                    "list": [
+                        "('2019-01-09', 9)",
+                        "('2019-02-10', 41)",
+                        "('1900-01-01', 1)",
+                        "('2019-12-31', 365)",
+                        "('1900-02-28', 59)",
+                        "('1900-03-01', 60)",
+                        "('1900-12-31', 365)",
+                        "('2000-02-29', 60)",
+                        "('2000-03-01', 61)",
+                        "('2000-12-31', 366)",
+                        "('2004-02-29', 60)",
+                        "('2016-12-31', 366)",
+                        "('2019-03-01', 60)",
+                        "('2012-01-31', 31)",
+                        "('2012-02-01', 32)",
+                        "('2008-10-10', 284)",
+                        "('1999-09-09', 252)",
+                        "('1904-07-04', 186)",
+                        "('2018-11-30', 334)",
+                        "('1950-06-15', 166)"
+                    ]
+                },
+                "body": "        result = run_day_of_year(Solution, date)\n        assert_day_of_year(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_day_of_year, assert_day_of_year\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ndate = '2019-01-09'\nexpected = 9",
+    "playground_run": "result = run_day_of_year(Solution, date)\nresult",
+    "playground_assert": "assert_day_of_year(result, expected)"
+}

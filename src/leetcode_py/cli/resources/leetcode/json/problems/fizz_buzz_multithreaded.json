@@ -1,0 +1,106 @@
+{
+    "problem_name": "fizz_buzz_multithreaded",
+    "solution_class_name": "FizzBuzz",
+    "problem_number": "1195",
+    "problem_title": "Fizz Buzz Multithreaded",
+    "difficulty": "Medium",
+    "topics": "Concurrency",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You have the four functions:\n\n- `printFizz` that prints the word `\"fizz\"` to the console,\n- `printBuzz` that prints the word `\"buzz\"` to the console,\n- `printFizzBuzz` that prints the word `\"fizzbuzz\"` to the console, and\n- `printNumber` that prints a given integer to the console.\n\nYou are given an instance of the class `FizzBuzz` that has four functions: `fizz`, `buzz`, `fizzbuzz` and `number`. The same instance of `FizzBuzz` will be passed to four different threads:\n\n- **Thread A:** calls `fizz()` that should output the word `\"fizz\"`.\n- **Thread B:** calls `buzz()` that should output the word `\"buzz\"`.\n- **Thread C:** calls `fizzbuzz()` that should output the word `\"fizzbuzz\"`.\n- **Thread D:** calls `number()` that should only output the integers.\n\nModify the given class to output the series `[1, 2, \"fizz\", 4, \"buzz\", ...]` where the <code>i<sup>th</sup></code> token (**1-indexed**) of the series is:\n\n- `\"fizzbuzz\"` if `i` is divisible by `3` and `5`,\n- `\"fizz\"` if `i` is divisible by `3` and not `5`,\n- `\"buzz\"` if `i` is divisible by `5` and not `3`, or\n- `i` if `i` is not divisible by `3` or `5`.\n\nImplement the `FizzBuzz` class:\n\n- `FizzBuzz(int n)` Initializes the object with the number `n` that represents the length of the sequence that should be printed.\n- `void fizz(printFizz)` Calls `printFizz` to output `\"fizz\"`.\n- `void buzz(printBuzz)` Calls `printBuzz` to output `\"buzz\"`.\n- `void fizzbuzz(printFizzBuzz)` Calls `printFizzBuzz` to output `\"fizzbuzz\"`.\n- `void number(printNumber)` Calls `printNumber` to output the numbers.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: n = 15\nOutput: [1,2,\"fizz\",4,\"buzz\",\"fizz\",7,8,\"fizz\",\"buzz\",11,\"fizz\",13,14,\"fizzbuzz\"]\n```"
+            },
+            {
+                "content": "```\nInput: n = 5\nOutput: [1,2,\"fizz\",4,\"buzz\"]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= n <= 50`",
+    "readme_additional": "",
+    "helpers_imports": "from threading import Thread\nfrom time import monotonic",
+    "helpers_content": "",
+    "helpers_run_name": "fizz_buzz_multithreaded",
+    "helpers_run_signature": "(solution_class: type, n: int, start_order: list[str]) -> list[int | str]",
+    "helpers_run_body": "    printer = solution_class(n)\n    tokens: list[int | str] = []\n\n    def call(name: str) -> None:\n        if name == 'number':\n            printer.number(tokens.append)\n        else:\n            getattr(printer, name)(lambda: tokens.append(name))\n\n    # Daemon threads, so a deadlocked solution fails the test and does not hang it\n    threads = [Thread(target=call, args=(name,), daemon=True) for name in start_order]\n    for thread in threads:\n        thread.start()\n    deadline = monotonic() + 10\n    for thread in threads:\n        thread.join(max(0.0, deadline - monotonic()))\n    assert not any(thread.is_alive() for thread in threads), 'a thread never finished'\n    return tokens",
+    "helpers_assert_name": "fizz_buzz_multithreaded",
+    "helpers_assert_signature": "(result: list[int | str], expected: list[int | str]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "from collections.abc import Callable",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_fizz_buzz_multithreaded, run_fizz_buzz_multithreaded\nfrom .solution import FizzBuzz",
+    "test_content": "",
+    "test_class_name": "FizzBuzzMultithreaded",
+    "test_class_content": "",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "__init__",
+                "signature": "(self, n: int) -> None",
+                "body": "        # TODO: Initialize\n        self.n = n"
+            },
+            {
+                "name": "fizz",
+                "signature": "(self, print_fizz: Callable[[], None]) -> None",
+                "body": "        # TODO: Implement fizz\n        pass"
+            },
+            {
+                "name": "buzz",
+                "signature": "(self, print_buzz: Callable[[], None]) -> None",
+                "body": "        # TODO: Implement buzz\n        pass"
+            },
+            {
+                "name": "fizzbuzz",
+                "signature": "(self, print_fizz_buzz: Callable[[], None]) -> None",
+                "body": "        # TODO: Implement fizzbuzz\n        pass"
+            },
+            {
+                "name": "number",
+                "signature": "(self, print_number: Callable[[int], None]) -> None",
+                "body": "        # TODO: Implement number\n        pass"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": []
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_fizz_buzz_multithreaded",
+                "signature": "(self, n: int, start_order: list[str], expected: list[int | str])",
+                "parametrize": "n, start_order, expected",
+                "test_cases": {
+                    "list": [
+                        "(15, ['fizz', 'buzz', 'fizzbuzz', 'number'], [1, 2, 'fizz', 4, 'buzz', 'fizz', 7, 8, 'fizz', 'buzz', 11, 'fizz', 13, 14, 'fizzbuzz'])",
+                        "(5, ['fizz', 'buzz', 'fizzbuzz', 'number'], [1, 2, 'fizz', 4, 'buzz'])",
+                        "(1, ['fizz', 'buzz', 'fizzbuzz', 'number'], [1])",
+                        "(1, ['number', 'fizzbuzz', 'buzz', 'fizz'], [1])",
+                        "(2, ['number', 'fizz', 'buzz', 'fizzbuzz'], [1, 2])",
+                        "(3, ['buzz', 'number', 'fizz', 'fizzbuzz'], [1, 2, 'fizz'])",
+                        "(4, ['fizzbuzz', 'number', 'buzz', 'fizz'], [1, 2, 'fizz', 4])",
+                        "(6, ['number', 'buzz', 'fizz', 'fizzbuzz'], [1, 2, 'fizz', 4, 'buzz', 'fizz'])",
+                        "(10, ['buzz', 'fizz', 'number', 'fizzbuzz'], [1, 2, 'fizz', 4, 'buzz', 'fizz', 7, 8, 'fizz', 'buzz'])",
+                        "(14, ['fizzbuzz', 'buzz', 'number', 'fizz'], [1, 2, 'fizz', 4, 'buzz', 'fizz', 7, 8, 'fizz', 'buzz', 11, 'fizz', 13, 14])",
+                        "(15, ['number', 'fizzbuzz', 'buzz', 'fizz'], [1, 2, 'fizz', 4, 'buzz', 'fizz', 7, 8, 'fizz', 'buzz', 11, 'fizz', 13, 14, 'fizzbuzz'])",
+                        "(16, ['fizzbuzz', 'fizz', 'number', 'buzz'], [1, 2, 'fizz', 4, 'buzz', 'fizz', 7, 8, 'fizz', 'buzz', 11, 'fizz', 13, 14, 'fizzbuzz', 16])",
+                        "(30, ['fizz', 'number', 'fizzbuzz', 'buzz'], [1, 2, 'fizz', 4, 'buzz', 'fizz', 7, 8, 'fizz', 'buzz', 11, 'fizz', 13, 14, 'fizzbuzz', 16, 17, 'fizz', 19, 'buzz', 'fizz', 22, 23, 'fizz', 'buzz', 26, 'fizz', 28, 29, 'fizzbuzz'])",
+                        "(31, ['buzz', 'fizzbuzz', 'fizz', 'number'], [1, 2, 'fizz', 4, 'buzz', 'fizz', 7, 8, 'fizz', 'buzz', 11, 'fizz', 13, 14, 'fizzbuzz', 16, 17, 'fizz', 19, 'buzz', 'fizz', 22, 23, 'fizz', 'buzz', 26, 'fizz', 28, 29, 'fizzbuzz', 31])",
+                        "(45, ['number', 'fizz', 'fizzbuzz', 'buzz'], [1, 2, 'fizz', 4, 'buzz', 'fizz', 7, 8, 'fizz', 'buzz', 11, 'fizz', 13, 14, 'fizzbuzz', 16, 17, 'fizz', 19, 'buzz', 'fizz', 22, 23, 'fizz', 'buzz', 26, 'fizz', 28, 29, 'fizzbuzz', 31, 32, 'fizz', 34, 'buzz', 'fizz', 37, 38, 'fizz', 'buzz', 41, 'fizz', 43, 44, 'fizzbuzz'])",
+                        "(50, ['fizzbuzz', 'buzz', 'fizz', 'number'], [1, 2, 'fizz', 4, 'buzz', 'fizz', 7, 8, 'fizz', 'buzz', 11, 'fizz', 13, 14, 'fizzbuzz', 16, 17, 'fizz', 19, 'buzz', 'fizz', 22, 23, 'fizz', 'buzz', 26, 'fizz', 28, 29, 'fizzbuzz', 31, 32, 'fizz', 34, 'buzz', 'fizz', 37, 38, 'fizz', 'buzz', 41, 'fizz', 43, 44, 'fizzbuzz', 46, 47, 'fizz', 49, 'buzz'])",
+                        "(50, ['number', 'buzz', 'fizzbuzz', 'fizz'], [1, 2, 'fizz', 4, 'buzz', 'fizz', 7, 8, 'fizz', 'buzz', 11, 'fizz', 13, 14, 'fizzbuzz', 16, 17, 'fizz', 19, 'buzz', 'fizz', 22, 23, 'fizz', 'buzz', 26, 'fizz', 28, 29, 'fizzbuzz', 31, 32, 'fizz', 34, 'buzz', 'fizz', 37, 38, 'fizz', 'buzz', 41, 'fizz', 43, 44, 'fizzbuzz', 46, 47, 'fizz', 49, 'buzz'])"
+                    ]
+                },
+                "body": "        result = run_fizz_buzz_multithreaded(FizzBuzz, n, start_order)\n        assert_fizz_buzz_multithreaded(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import assert_fizz_buzz_multithreaded, run_fizz_buzz_multithreaded\nfrom solution import FizzBuzz",
+    "playground_setup": "# Example test case\nn = 5\nstart_order = ['fizz', 'buzz', 'fizzbuzz', 'number']\nexpected: list[int | str] = [1, 2, 'fizz', 4, 'buzz']",
+    "playground_run": "result = run_fizz_buzz_multithreaded(FizzBuzz, n, start_order)\nresult",
+    "playground_assert": "assert_fizz_buzz_multithreaded(result, expected)"
+}

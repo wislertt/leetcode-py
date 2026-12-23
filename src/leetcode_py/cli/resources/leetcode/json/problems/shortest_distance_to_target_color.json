@@ -1,0 +1,104 @@
+{
+    "problem_name": "shortest_distance_to_target_color",
+    "solution_class_name": "Solution",
+    "problem_number": "1182",
+    "problem_title": "Shortest Distance to Target Color",
+    "difficulty": "Medium",
+    "topics": "Array, Binary Search, Dynamic Programming",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "You are given an array `colors`, in which there are three colors: `1`, `2` and `3`.\n\nYou are also given some queries. Each query consists of two integers `i` and `c`, return the shortest distance between the given index `i` and the target color `c`. If there is no solution return `-1`.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: colors = [1,1,2,1,3,2,2,3,3], queries = [[1,3],[2,2],[6,1]]\nOutput: [3,0,3]\nExplanation:\nThe nearest 3 from index 1 is at index 4 (3 steps away).\nThe nearest 2 from index 2 is at index 2 itself (0 steps away).\nThe nearest 1 from index 6 is at index 3 (3 steps away).\n```"
+            },
+            {
+                "content": "```\nInput: colors = [1,2], queries = [[0,3]]\nOutput: [-1]\nExplanation: There is no 3 in the array.\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= colors.length <= 5*10^4`\n- `1 <= colors[i] <= 3`\n- `1 <= queries.length <= 5*10^4`\n- `queries[i].length == 2`\n- `0 <= queries[i][0] < colors.length`\n- `1 <= queries[i][1] <= 3`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "shortest_distance_color",
+    "helpers_run_signature": "(solution_class: type, colors: list[int], queries: list[list[int]])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.shortest_distance_color(colors, queries)",
+    "helpers_assert_name": "shortest_distance_color",
+    "helpers_assert_signature": "(result: list[int], expected: list[int]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_shortest_distance_color, run_shortest_distance_color\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "ShortestDistanceToTargetColor",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "shortest_distance_color",
+                "signature": "(self, colors: list[int], queries: list[list[int]]) -> list[int]",
+                "body": "        # TODO: Implement shortest_distance_color\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_shortest_distance_color",
+                "signature": "(self, colors: list[int], queries: list[list[int]], expected: list[int])",
+                "parametrize": "colors, queries, expected",
+                "test_cases": {
+                    "list": [
+                        "([1, 1, 2, 1, 3, 2, 2, 3, 3], [[1, 3], [2, 2], [6, 1]], [3, 0, 3])",
+                        "([1, 2], [[0, 3]], [-1])",
+                        "([1], [[0, 1]], [0])",
+                        "([3], [[0, 1], [0, 2], [0, 3]], [-1, -1, 0])",
+                        "([2, 2, 2, 2], [[0, 2], [3, 2], [1, 1], [2, 3]], [0, 0, -1, -1])",
+                        "([1, 2, 3], [[0, 3], [2, 1], [1, 1], [1, 3]], [2, 2, 1, 1])",
+                        "([2, 1, 1, 1, 2], [[2, 2], [1, 2], [3, 2]], [2, 1, 1])",
+                        "([3, 1, 1, 1, 1, 2], [[1, 3], [4, 3], [1, 2], [4, 2]], [1, 4, 4, 1])",
+                        "([1, 1, 2, 2, 3, 3], [[0, 3], [5, 1], [0, 2], [5, 2]], [4, 4, 2, 2])",
+                        "([1, 2, 1, 2], [[0, 2], [0, 2], [3, 1], [3, 3]], [1, 1, 1, -1])",
+                        "([3, 1, 3, 1, 1, 2, 3], [[4, 3], [3, 2], [6, 3], [2, 1], [4, 1], [0, 3]], [2, 2, 0, 1, 0, 0])",
+                        "([2, 3, 1, 1, 3, 2, 2, 3, 1], [[3, 1], [7, 3], [0, 1], [4, 1], [7, 1], [4, 1]], [0, 0, 2, 1, 1, 1])",
+                        "([3, 2, 1, 1, 3, 1, 3, 2, 1, 2, 1, 2], [[10, 3], [8, 2], [4, 3], [4, 1], [4, 2], [7, 2]], [4, 1, 0, 1, 3, 0])",
+                        "([3, 3, 1, 1, 2, 3, 3, 2, 3, 3, 2, 3, 1, 1, 2], [[1, 3], [11, 3], [5, 1], [8, 3], [8, 1], [2, 1]], [0, 0, 2, 0, 4, 0])"
+                    ]
+                },
+                "body": "        result = run_shortest_distance_color(Solution, colors, queries)\n        assert_shortest_distance_color(result, expected)"
+            },
+            {
+                "name": "test_shortest_distance_color_near_limits",
+                "test_decorator": "",
+                "signature": "(self, colors: list[int], queries: list[list[int]], expected: list[int])",
+                "parametrize": "colors, queries, expected",
+                "test_cases": {
+                    "list": [
+                        "([1] * 49999 + [2], [[0, 2]] * 50000, [49999] * 50000)",
+                        "([3] + [1] * 49999, [[i, 3] for i in range(50000)], list(range(50000)))",
+                        "([1] * 50000, [[i, 2] for i in range(50000)], [-1] * 50000)",
+                        "([1, 2] * 25000, [[i, 1] for i in range(50000)], [0, 1] * 25000)"
+                    ]
+                },
+                "body": "        result = run_shortest_distance_color(Solution, colors, queries)\n        assert_shortest_distance_color(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_shortest_distance_color, assert_shortest_distance_color\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ncolors = [1, 1, 2, 1, 3, 2, 2, 3, 3]\nqueries = [[1, 3], [2, 2], [6, 1]]\nexpected = [3, 0, 3]",
+    "playground_run": "result = run_shortest_distance_color(Solution, colors, queries)\nresult",
+    "playground_assert": "assert_shortest_distance_color(result, expected)"
+}

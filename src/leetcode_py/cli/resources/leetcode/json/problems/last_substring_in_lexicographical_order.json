@@ -1,0 +1,113 @@
+{
+    "problem_name": "last_substring_in_lexicographical_order",
+    "solution_class_name": "Solution",
+    "problem_number": "1163",
+    "problem_title": "Last Substring in Lexicographical Order",
+    "difficulty": "Hard",
+    "topics": "Two Pointers, String, Lyndon Factorization",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a string `s`, return *the last substring of* `s` *in lexicographical order*.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: s = \"abab\"\nOutput: \"bab\"\nExplanation: The substrings are [\"a\", \"ab\", \"aba\", \"abab\", \"b\", \"ba\", \"bab\"]. The lexicographically maximum substring is \"bab\".\n```"
+            },
+            {
+                "content": "```\nInput: s = \"leetcode\"\nOutput: \"tcode\"\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= s.length <= 4 * 10^5`\n- `s` contains only lowercase English letters.",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "last_substring",
+    "helpers_run_signature": "(solution_class: type, s: str)",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.last_substring(s)",
+    "helpers_assert_name": "last_substring",
+    "helpers_assert_signature": "(result: str, expected: str) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_last_substring, run_last_substring\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "LastSubstringInLexicographicalOrder",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "last_substring",
+                "signature": "(self, s: str) -> str",
+                "body": "        # TODO: Implement last_substring\n        return ''"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_last_substring",
+                "signature": "(self, s: str, expected: str)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "('abab', 'bab')",
+                        "('leetcode', 'tcode')",
+                        "('a', 'a')",
+                        "('z', 'z')",
+                        "('aa', 'aa')",
+                        "('ab', 'b')",
+                        "('ba', 'ba')",
+                        "('zzzz', 'zzzz')",
+                        "('abcdef', 'f')",
+                        "('fedcba', 'fedcba')",
+                        "('cacacb', 'cb')",
+                        "('cbcacbcb', 'cbcb')",
+                        "('babab', 'babab')",
+                        "('zazbzazc', 'zc')",
+                        "('bbabbabbb', 'bbb')",
+                        "('abcabcabcab', 'cabcabcab')",
+                        "('xyzxyzxyzz', 'zz')",
+                        "('banana', 'nana')",
+                        "('zyzyzxzyzyzy', 'zyzyzy')",
+                        "('yzyyyzyyyzyzyyzzzzyzyyyyzyzzzz', 'zzzzyzyyyyzyzzzz')",
+                        "('abbbbcbccccbbbbbcbacbbcbaaabbaabcbacabbbbcccaaabca', 'ccccbbbbbcbacbbcbaaabbaabcbacabbbbcccaaabca')"
+                    ]
+                },
+                "body": "        result = run_last_substring(Solution, s)\n        assert_last_substring(result, expected)"
+            },
+            {
+                "name": "test_last_substring_near_limits",
+                "test_decorator": "",
+                "signature": "(self, s: str, expected: str)",
+                "parametrize": "s, expected",
+                "test_cases": {
+                    "list": [
+                        "pytest.param('z' * 400000, 'z' * 400000, id=\"all-z\")",
+                        "pytest.param('a' * 399999 + 'b', 'b', id=\"b-at-the-end\")",
+                        "pytest.param('ab' * 200000, 'b' + 'ab' * 199999, id=\"ab-repeated\")",
+                        "pytest.param('z' * 199999 + 'a' + 'z' * 200000, 'z' * 200000, id=\"a-near-the-middle\")",
+                        "pytest.param('z' * 200000 + 'a' + 'z' * 199999, 'z' * 200000 + 'a' + 'z' * 199999, id=\"a-in-the-middle\")",
+                        "pytest.param('abcdefghijklmnopqrstuvwxyz' * 15384, 'z' + 'abcdefghijklmnopqrstuvwxyz' * 15383, id=\"alphabet-repeated\")"
+                    ]
+                },
+                "body": "        result = run_last_substring(Solution, s)\n        assert_last_substring(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_last_substring, assert_last_substring\nfrom solution import Solution",
+    "playground_setup": "# Example test case\ns = 'abab'\nexpected = 'bab'",
+    "playground_run": "result = run_last_substring(Solution, s)\nresult",
+    "playground_assert": "assert_last_substring(result, expected)"
+}

@@ -1,0 +1,114 @@
+{
+    "problem_name": "before_and_after_puzzle",
+    "solution_class_name": "Solution",
+    "problem_number": "1181",
+    "problem_title": "Before and After Puzzle",
+    "difficulty": "Medium",
+    "topics": "Array, Hash Table, String, Sorting",
+    "_tags": {
+        "list": []
+    },
+    "readme_description": "Given a list of `phrases`, generate a list of Before and After puzzles.\n\nA *phrase* is a string that consists of lowercase English letters and spaces only. No space appears in the start or the end of a phrase. There are no consecutive spaces in a phrase.\n\n*Before and After puzzles* are phrases that are formed by merging two phrases where the **last word of the first phrase** is the same as the **first word of the second phrase**. Note that only the *last word of the first phrase* and the *first word of the second phrase* are merged in this process.\n\nReturn the Before and After puzzles that can be formed by every two phrases `phrases[i]` and `phrases[j]` where `i != j`. Note that the order of matching two phrases matters, we want to consider both orders.\n\nYou should return a list of **distinct** strings **sorted lexicographically**, after removing all *duplicate* phrases in the generated Before and After puzzles.",
+    "_readme_examples": {
+        "list": [
+            {
+                "content": "```\nInput: phrases = [\"writing code\",\"code rocks\"]\nOutput: [\"writing code rocks\"]\n```"
+            },
+            {
+                "content": "```\nInput: phrases = [\"mission statement\",\"a quick bite to eat\",\"a chip off the old block\",\"chocolate bar\",\"mission impossible\",\"a man on a mission\",\"block party\",\"eat my words\",\"bar of soap\"]\nOutput: [\"a chip off the old block party\",\"a man on a mission impossible\",\"a man on a mission statement\",\"a quick bite to eat my words\",\"chocolate bar of soap\"]\n```"
+            },
+            {
+                "content": "```\nInput: phrases = [\"a\",\"b\",\"a\"]\nOutput: [\"a\"]\n```"
+            },
+            {
+                "content": "```\nInput: phrases = [\"ab ba\",\"ba ab\",\"ab ba\"]\nOutput: [\"ab ba ab\",\"ba ab ba\"]\n```"
+            }
+        ]
+    },
+    "readme_constraints": "- `1 <= phrases.length <= 100`\n- `1 <= phrases[i].length <= 100`",
+    "readme_additional": "",
+    "helpers_imports": "",
+    "helpers_content": "",
+    "helpers_run_name": "before_and_after_puzzles",
+    "helpers_run_signature": "(solution_class: type, phrases: list[str])",
+    "helpers_run_body": "    implementation = solution_class()\n    return implementation.before_and_after_puzzles(phrases)",
+    "helpers_assert_name": "before_and_after_puzzles",
+    "helpers_assert_signature": "(result: list[str], expected: list[str]) -> bool",
+    "helpers_assert_body": "    assert result == expected\n    return True",
+    "solution_imports": "",
+    "solution_contents": "",
+    "solution_class_content": "",
+    "test_imports": "import pytest\nfrom leetcode_py import logged_test\nfrom .helpers import assert_before_and_after_puzzles, run_before_and_after_puzzles\nfrom .solution import Solution",
+    "test_content": "",
+    "test_class_name": "BeforeAndAfterPuzzle",
+    "test_class_content": "    def setup_method(self):\n        self.solution = Solution()",
+    "_solution_methods": {
+        "list": [
+            {
+                "name": "before_and_after_puzzles",
+                "signature": "(self, phrases: list[str]) -> list[str]",
+                "body": "        # TODO: Implement before_and_after_puzzles\n        return []"
+            }
+        ]
+    },
+    "_test_helper_methods": {
+        "list": [
+            {
+                "name": "setup_method",
+                "parameters": "",
+                "body": "self.solution = Solution()"
+            }
+        ]
+    },
+    "_test_methods": {
+        "list": [
+            {
+                "name": "test_before_and_after_puzzles",
+                "signature": "(self, phrases: list[str], expected: list[str])",
+                "parametrize": "phrases, expected",
+                "test_cases": {
+                    "list": [
+                        "(['writing code', 'code rocks'], ['writing code rocks'])",
+                        "(['mission statement', 'a quick bite to eat', 'a chip off the old block', 'chocolate bar', 'mission impossible', 'a man on a mission', 'block party', 'eat my words', 'bar of soap'], ['a chip off the old block party', 'a man on a mission impossible', 'a man on a mission statement', 'a quick bite to eat my words', 'chocolate bar of soap'])",
+                        "(['a', 'b', 'a'], ['a'])",
+                        "(['ab ba', 'ba ab', 'ab ba'], ['ab ba ab', 'ba ab ba'])",
+                        "(['a'], [])",
+                        "(['a b a'], [])",
+                        "(['a b a', 'a b a'], ['a b a b a'])",
+                        "(['a', 'a', 'a'], ['a'])",
+                        "(['a', 'a b', 'b'], ['a b'])",
+                        "(['cat dog', 'do g', 'og cat'], ['og cat dog'])",
+                        "(['code rocks', 'writing code'], ['writing code rocks'])",
+                        "(['ab a', 'a c', 'a', 'abc a'], ['a c', 'ab a', 'ab a c', 'abc a', 'abc a c'])",
+                        "(['sun set', 'moon rise', 'star light'], [])",
+                        "(['x y', 'y z', 'z x'], ['x y z', 'y z x', 'z x y'])",
+                        "(['a b', 'b', 'b c', 'a b c'], ['a b', 'a b c', 'b c'])",
+                        "(['a a', 'a a', 'a'], ['a a', 'a a a'])",
+                        "(['a ba', 'b a ab', 'ba a ab', 'ba ab'], ['a ba a ab', 'a ba ab'])",
+                        "(['a b ba', 'b', 'b ba b', 'b ba', 'a'], ['a b ba', 'b ba', 'b ba b', 'b ba b ba'])",
+                        "(['a a', 'ba a a', 'b b b', 'a ab ba', 'ab ab', 'a a'], ['a a a', 'a a ab ba', 'a ab ba a a', 'ba a a a', 'ba a a ab ba'])",
+                        "(['a' * 98 + ' b', 'b ' + 'c' * 98], ['a' * 98 + ' b ' + 'c' * 98])"
+                    ]
+                },
+                "body": "        result = run_before_and_after_puzzles(Solution, phrases)\n        assert_before_and_after_puzzles(result, expected)"
+            },
+            {
+                "name": "test_before_and_after_puzzles_near_limits",
+                "test_decorator": "",
+                "signature": "(self, phrases: list[str], expected: list[str])",
+                "parametrize": "phrases, expected",
+                "test_cases": {
+                    "list": [
+                        "(['a' * 100] * 100, ['a' * 100])",
+                        "([a * 49 + b * 49 + ' z' for a in 'abcde' for b in 'abcdefghij'] + ['z k' + a * 48 + b * 49 for a in 'abcde' for b in 'abcdefghij'], [a * 49 + b * 49 + ' z k' + c * 48 + d * 49 for a in 'abcde' for b in 'abcdefghij' for c in 'abcde' for d in 'abcdefghij'])"
+                    ]
+                },
+                "body": "        result = run_before_and_after_puzzles(Solution, phrases)\n        assert_before_and_after_puzzles(result, expected)"
+            }
+        ]
+    },
+    "playground_imports": "from helpers import run_before_and_after_puzzles, assert_before_and_after_puzzles\nfrom solution import Solution",
+    "playground_setup": "# Example test case\nphrases = ['writing code', 'code rocks']\nexpected = ['writing code rocks']",
+    "playground_run": "result = run_before_and_after_puzzles(Solution, phrases)\nresult",
+    "playground_assert": "assert_before_and_after_puzzles(result, expected)"
+}
