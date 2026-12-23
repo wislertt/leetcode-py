@@ -8,10 +8,22 @@ class Solution:
         if root is None:
             return None
 
-        remaining = limit - root.val
-        if root.left is None and root.right is None:
-            return root if remaining <= 0 else None
+        # Iterative post-order: depth can reach 5000, so avoid recursion limits.
+        anchor = TreeNode(0, root)
+        stack = [(root, anchor, limit, False)]
+        while stack:
+            node, parent, needed, processed = stack.pop()
+            is_leaf = node.left is None and node.right is None
+            if not is_leaf and not processed:
+                stack.append((node, parent, needed, True))
+                for child in (node.left, node.right):
+                    if child is not None:
+                        stack.append((child, node, needed - node.val, False))
+                continue
 
-        root.left = self.sufficient_subset(root.left, remaining)
-        root.right = self.sufficient_subset(root.right, remaining)
-        return root if root.left or root.right else None
+            insufficient = is_leaf if processed else node.val < needed
+            if insufficient and parent.left is node:
+                parent.left = None
+            elif insufficient:
+                parent.right = None
+        return anchor.left

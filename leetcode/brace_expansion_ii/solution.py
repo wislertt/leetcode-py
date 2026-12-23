@@ -1,6 +1,6 @@
 class Solution:
-    # Time: O(n * w * n + w log w * n) where w is the most words any subexpression yields
-    # Space: O(n * w * n)
+    # Time: O(n^2 * w^2) where w is the most words any subexpression yields
+    # Space: O(n^2 * w)
     def brace_expansion_ii(self, expression: str) -> list[str]:
         stack: list[tuple[set[str], set[str]]] = []
         union: set[str] = set()

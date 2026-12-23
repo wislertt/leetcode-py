@@ -28,7 +28,7 @@
     "helpers_content": "",
     "helpers_run_name": "sufficient_subset",
     "helpers_run_signature": "(solution_class: type, root_list: list[int | None], limit: int)",
-    "helpers_run_body": "    root = TreeNode[int].from_list(root_list)\n    implementation = solution_class()\n    return implementation.sufficient_subset(root, limit)",
+    "helpers_run_body": "    root = TreeNode[int].from_list(root_list)\n    implementation = solution_class()\n    try:\n        return implementation.sufficient_subset(root, limit)\n    except RecursionError:\n        # pytest compares the trees of all the recursive frames, which takes minutes\n        raise AssertionError(\"recursion is too deep for this tree\") from None",
     "helpers_assert_name": "sufficient_subset",
     "helpers_assert_signature": "(result: TreeNode[int] | None, expected_list: list[int | None]) -> bool",
     "helpers_assert_body": "    expected = TreeNode[int].from_list(expected_list)\n    assert result == expected\n    return True",
@@ -88,7 +88,8 @@
                         "([-3, 8, None, 6, -7, 5, 1, 7], 9, [-3, 8, None, 6, None, 5, 1])",
                         "([9, -1, 6, 5, -7, None, 8, 8, 2, None, None, 8], 15, [9, -1, 6, 5, None, None, 8, 8, 2, 8])",
                         "([-1, -6, -3, 3, -1, 6, -1, 6, -1, 4, 11, None, 6], 6, [-1, None, -3, 6, None, None, 6])",
-                        "([-3, 12, -6, -4, 6, -7, None, None, -3, -9], 5, [-3, 12, None, None, 6, -9])"
+                        "([-3, 12, -6, -4, 6, -7, None, None, -3, -9], 5, [-3, 12, None, None, 6, -9])",
+                        "([1, None] * 5000, 5000, [1, None] * 5000)"
                     ]
                 },
                 "body": "        result = run_sufficient_subset(Solution, root_list, limit)\n        assert_sufficient_subset(result, expected_list)"

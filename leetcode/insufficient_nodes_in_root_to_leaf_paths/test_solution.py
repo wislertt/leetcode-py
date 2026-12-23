@@ -58,6 +58,7 @@ class TestInsufficientNodesInRootToLeafPaths:
                 [-1, None, -3, 6, None, None, 6],
             ),
             ([-3, 12, -6, -4, 6, -7, None, None, -3, -9], 5, [-3, 12, None, None, 6, -9]),
+            ([1, None] * 5000, 5000, [1, None] * 5000),
         ],
     )
     def test_sufficient_subset(
