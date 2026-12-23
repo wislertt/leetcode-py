@@ -45,11 +45,14 @@ CONTRIBUTING_INTRO = """\
 Welcome a newcomer, and say which sections are for them.
 {% endeditable %}
 """
+CONTRIBUTING_SETUP = re.compile(
+    r"^## Setup and checks\n.*?(?=^## |^\{% hook workflow %\})", re.MULTILINE | re.DOTALL
+)
 CONTRIBUTING_CHECKS = """
 - CI also runs `repo-checks`, on every pull request:
     - `test-reproducibility`, on Linux, macOS and Windows, regenerates `leetcode/` from the JSON \
 templates, compares the result with the committed files, and checks that each problem has [enough \
-test cases](#1-add-new-problems).
+test cases](#add-one-problem-with-your-agent).
     - `test-cross-platform` runs the unit tests on macOS and Windows, and the end-to-end test on \
 Linux, macOS and Windows, all on Python 3.11. The end-to-end test builds the wheel, installs it in \
 a clean environment and solves a generated problem with it. Run it with `bake test-e2e`.
@@ -106,6 +109,16 @@ def add_contributing_intro(template: ManagedFile) -> ManagedFile:
     return ManagedFile.from_text(f"{title}\n\n{CONTRIBUTING_INTRO}{body}")
 
 
+def drop_contributing_setup(template: ManagedFile) -> ManagedFile:
+    source, found = CONTRIBUTING_SETUP.subn("", template.read_template())
+    if not found:
+        raise ManagedContentError(
+            f"template {template.key}: found no 'Setup and checks' section; "
+            "update drop_contributing_setup in bakefile.py"
+        )
+    return ManagedFile.from_text(source)
+
+
 class MyBakebook(
     ZervFlowFactory,
     ZervFlowGitHubSettingsSpace,
@@ -126,9 +139,11 @@ class MyBakebook(
     problem: str = "maximum_split_of_positive_even_integers"
 
     def _get_managed_files(self) -> dict[str, ManagedFile]:
-        # TODO: give bakelib's template a block above "Read first", then drop this copy
+        # TODO: give bakelib's template a block above "Read first" and a setup section a repo can
+        # leave out, then drop this copy
         managed_files = super()._get_managed_files()
-        contributing = add_contributing_intro(managed_files["CONTRIBUTING.md"])
+        contributing = drop_contributing_setup(managed_files["CONTRIBUTING.md"])
+        contributing = add_contributing_intro(contributing)
         return managed_files | {"CONTRIBUTING.md": contributing.take_over_hand_file(into="repo")}
 
     def _get_github_labels(self) -> list[GitHubLabel]:

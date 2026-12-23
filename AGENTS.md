@@ -2,7 +2,7 @@
 
 # AGENTS.md
 
-leetcode-py is a public LeetCode practice environment: a Python package (`leetcode-py-sdk` on PyPI, with the `lcpy` CLI) that generates problem folders, plus a collection of solved problems. Every file in `leetcode/<problem>/` except the solution must match its JSON template in `src/leetcode_py/cli/resources/leetcode/json/problems/`, so fix drift in the JSON, not in the generated file.
+leetcode-py is a public LeetCode practice environment: a Python package (`leetcode-py-sdk` on PyPI, with the `lcpy` CLI) that generates problem folders, plus solved problems. Every file in `leetcode/<problem>/` except the solution must match its JSON template in `src/leetcode_py/cli/resources/leetcode/json/problems/`, so fix drift in the JSON, not in the generated file.
 
 ## Commands
 
@@ -19,7 +19,7 @@ leetcode-py is a public LeetCode practice environment: a Python package (`leetco
 ## Rules
 
 - Enter discussion mode when a message starts with `D:`, and leave it only on `XD:`. In discussion mode, analyse and suggest, and change no code.
-- Test one problem with `bake p-test -p <problem_name>`, and everything with `bake test`.
+- A problem PR follows `CONTRIBUTING.md`: no `bake test`, and no `.tracker/` file from a fork.
 
 ## Agent skills
 

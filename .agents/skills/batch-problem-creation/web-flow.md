@@ -11,7 +11,8 @@ uv run python scripts/problem_creation/batch.py status --list | while read -r N 
   [ "$SOURCE" = unscrapable ] && [ "$STATE" = waiting ] || continue
   D=$(printf '%04d-%04d' $((N / 100 * 100)) $((N / 100 * 100 + 99)))
   L=".scratch/batch/doocs_$D.txt"
-  [ -s "$L" ] || gh api "repos/doocs/leetcode/contents/solution/$D" --jq '.[].name' > "$L" < /dev/null
+  [ -s "$L" ] || curl -sf "https://api.github.com/repos/doocs/leetcode/contents/solution/$D" < /dev/null |
+    sed -n 's/^ *"name": "\(.*\)",$/\1/p' > "$L"
   FOLDER=$(grep "^0*$N\." "$L")
   F=".scratch/batch/scrape_$N.md"
   curl -sf "https://raw.githubusercontent.com/doocs/leetcode/main/solution/$D/${FOLDER// /%20}/README_EN.md" -o "$F" < /dev/null

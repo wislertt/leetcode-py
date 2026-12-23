@@ -72,14 +72,7 @@ For Windows or `uv`, see [Installation](https://leetcode-py.wisl.dev/getting-sta
 
 For contributors. To practise, the [Quick Start](#-quick-start) is all you need.
 
-```bash
-git clone https://github.com/wislertt/leetcode-py.git
-cd leetcode-py
-uv sync
-bake test
-```
-
-Problems in `leetcode/` are generated from JSON templates. To add one, use the [LLM-assisted workflow](https://leetcode-py.wisl.dev/contributing/problem-creation); for repo tasks see the [bakefile guide](https://leetcode-py.wisl.dev/contributing/bakefile).
+To add a problem with your coding agent, follow [Add one problem with your agent](https://github.com/wislertt/leetcode-py/blob/main/CONTRIBUTING.md#add-one-problem-with-your-agent): it goes from a fork to a pull request. Problems in `leetcode/` are generated from JSON templates. For repo tasks see the [bakefile guide](https://leetcode-py.wisl.dev/contributing/bakefile).
 
 - 🤖 **[LLM-Assisted Workflow](https://leetcode-py.wisl.dev/contributing/problem-creation)**: Generate new problems instantly with AI assistance
 - 📊 **Quality Assurance**: 95%+ test coverage, security scanning, automated linting

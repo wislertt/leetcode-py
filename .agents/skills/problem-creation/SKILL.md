@@ -14,11 +14,11 @@ When user requests a problem by **number** or **name/slug**, the assistant will:
 3. **Include images**: keep each image URL in `raw_content` (`https://assets.leetcode.com/uploads/...`) and check that it loads. An example's image goes in `_readme_examples`, as `![Example N](image_url)\n\n` before the example's code block. An image the description refers to ("shown above") goes at that place in `readme_description`
 4. **Create** JSON file in `src/leetcode_py/cli/resources/leetcode/json/problems/{problem_name}.json` (note the `src/` prefix — the non-`src` path silently fails `bake p-gen` with `Warning: JSON file not found`)
 5. **Update tags.json5** - If user specifies tags, insert the problem name by [`tags.md`](tags.md)
-6. **Generate** problem structure using `bake p-gen`
-7. **Update @bakefile.py** - Set `problem = "{problem_name}"` on the `MyBakebook` class to the new problem, the one that `bake p-test` and `bake p-gen` take without `-p`
-8. **Verify** with `bake lint` - fix template issues in JSON if possible, or manually fix generated files if template limitations
-9. **Iterate** if JSON fixes: re-run `bake p-gen -p {problem_name} -f` and `bake lint` until passes to ensure reproducibility
-10. **Solve** - Write one optimal solution in the generated class in `leetcode/{problem_name}/solution.py`, then run `bake p-test -p {problem_name}` and `bake lint` until both pass. When an expected value is wrong, fix the JSON, rebuild the files by "Problem folders" in `CODING_STANDARDS.md`, and rerun both checks
+6. **Generate** problem structure using `bake p-gen -p {problem_name}`
+7. **Verify** with `bake lint` - fix template issues in JSON if possible, or manually fix generated files if template limitations
+8. **Iterate** if JSON fixes: re-run `bake p-gen -p {problem_name} -f` and `bake lint` until passes to ensure reproducibility
+9. **Solve** - Write one optimal solution in the generated class in `leetcode/{problem_name}/solution.py`, then run `bake p-test -p {problem_name}` and `bake lint` until both pass. When an expected value is wrong, fix the JSON, rebuild the files by "Problem folders" in `CODING_STANDARDS.md`, and rerun both checks
+10. **Hand over** - Run the checks and list the files to commit, both by "Add one problem with your agent" in `CONTRIBUTING.md`. Commit, push or open a pull request only when the user asks
 
 **If the user gives no problem number or name**, run:
 
@@ -63,7 +63,7 @@ Required fields for `src/leetcode_py/cli/resources/leetcode/json/problems/{probl
 
 **Every string literal with spaces is at most 75 characters, or 70 in a list of lists.** Assert that in the script that writes the JSON. `ruff format` wraps a case between its elements but never splits a string, and a generated line over 100 characters fails the lint (E501). Keep every official example whole: write a longer string as adjacent literals, `('One Billion Two Hundred ' 'Thirty Four Million', 1)`.
 
-**The list has at least 12 cases.** The generator does not warn about fewer, so assert `len(test_cases) >= 12` in the script. To reach 12, generate small random inputs and run the reference over them.
+**A problem has at least 11 cases**, over all its test methods. `bake check-test-cases` fails fewer and the generator does not warn, so assert `len(test_cases) >= 11` in the script. To reach 11, generate small random inputs and run the reference over them.
 
 **Examples and constraints have one format:**
 
@@ -270,7 +270,7 @@ for inputs, expected in cases:
 
 ## Reading `bake lint` output
 
-`bake lint` is repo-wide (~2min), not problem-scoped. Run it once and read the saved output twice:
+`bake lint` is repo-wide, not problem-scoped. Run it once and read the saved output twice:
 
 ```bash
 L=$(bake lint 2>&1); echo "$L" | grep -cE "❌|failed"; echo "$L" | grep -cE "^Found [0-9]+ error"

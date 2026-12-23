@@ -4,9 +4,76 @@
 
 Thank you for your interest in contributing! This repository welcomes contributions from the community.
 
-New here? Go to [Ways to Contribute](#ways-to-contribute), then [Development Setup](#development-setup) and [Development Workflow](#development-workflow). They take you from a clone to a pull request.
+Adding a LeetCode problem? Do [Development Setup](#development-setup), then [Add one problem with your agent](#add-one-problem-with-your-agent). Anything else: [Other contributions](#other-contributions).
 
-You can skip the sections before them. They are a reference for the maintainer and for the coding agents used on this repository, so they name files a contribution does not need. The [Workflow](#workflow) section lists the checks your pull request gets, and [CODING_STANDARDS.md](CODING_STANDARDS.md) says how code and tests are written here.
+## Development Setup
+
+### Prerequisites
+
+- Git.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/), which also downloads the Python version this repository uses.
+- [mise](https://mise.jdx.dev/getting-started.html), activated in your shell. It installs the other tools in `.mise.toml`, the `bake` task runner ([bakefile](https://bakefile.wisl.dev/)) and Graphviz included.
+- On a minimal Linux, such as a container image: `libatomic1` (`apt-get install libatomic1`), which Node.js needs.
+- For a sandboxed coding agent: network access, and write access to the uv cache (`uv cache dir`) and `~/.cookiecutter_replay`.
+- For Claude Code on Windows: Developer Mode on, and a clone made with `git clone -c core.symlinks=true <URL>`. The folders in `.claude/skills/` are symbolic links to `.agents/skills/`. Without [symbolic link support](https://gitforwindows.org/symbolic-links.html), git checks them out as small text files and Claude Code does not find the skills.
+
+### Fork and set up
+
+Fork the repository on GitHub, then:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/leetcode-py.git
+cd leetcode-py
+git remote add upstream https://github.com/wislertt/leetcode-py.git
+
+mise trust               # let mise read this repository's .mise.toml
+mise install             # the tools, bake included
+bake setup-dev --fast    # the Python packages and the git hooks
+bake p-test -p two_sum   # verify the setup
+```
+
+Keep `--fast`: without it, `bake setup-dev` on macOS also upgrades every Homebrew package on your machine.
+
+## Add one problem with your agent
+
+1. Create a branch: `git checkout -b add-<problem_name>`.
+2. Ask your agent for the problem, such as `Add problem 70. Climbing Stairs`. The [`problem-creation` skill](.agents/skills/problem-creation/SKILL.md) holds the steps. Claude Code finds it through `.claude/skills/`. Tell any other agent: `Read .agents/skills/problem-creation/SKILL.md and add problem 70`. For several problems at once, name the [`batch-problem-creation` skill](.agents/skills/batch-problem-creation/SKILL.md): it gives you the commit command, then continue at step 5.
+3. Run the checks. They are enough for a new problem, because CI runs the whole test suite.
+
+    ```bash
+    bake p-test -p <problem_name>
+    bake nb-to-py            # turns playground.ipynb into playground.py
+    bake lint --all-tiers    # also writes the docs pages
+    bake check-test-cases    # every problem needs at least 11 test cases
+    bake check-consistency   # leetcode/ matches the JSON; rebuilds every problem, so it takes minutes
+    ```
+
+    Without `GH_TOKEN`, `bake lint --all-tiers` can warn about a GitHub rate limit and still pass.
+
+4. Commit everything that `git status` lists. One problem changes about 30 files:
+
+    - `src/leetcode_py/cli/resources/leetcode/json/problems/<problem_name>.json`, and `json/tags.json5` if you added a tag.
+    - `leetcode/<problem_name>/`, with `playground.py` and no `playground.ipynb`.
+    - The generated `docs/site/problems/` and `docs/site/catalog/` pages.
+    - The problem count in `README.md`, `docs/site/index.mdx` and `docs/site/getting-started/why-leetcode-py.mdx`.
+
+    ```bash
+    git add -A
+    git commit -m "feat: add <problem title>"
+    ```
+
+    The git hooks run `bake lint` and `bake nb-to-py`. When a hook changes a file, the commit stops: run `git add -A` and commit again.
+
+5. Before you open the pull request, check that:
+
+    - The commit holds no `bakefile.py` change and no `.tracker/` file. Undo `bakefile.py` with `git restore --source=origin/main bakefile.py`, then commit.
+    - The statement and examples in `leetcode/<problem_name>/README.md` match LeetCode, and its images load.
+    - `solution.py` states the real time and space complexity.
+    - The title is a [Conventional Commit](https://www.conventionalcommits.org/), such as `feat: add climbing stairs`.
+
+6. Run `git push origin add-<problem_name>`, then open a pull request on GitHub from your fork to `main` of `wislertt/leetcode-py`.
+
+The sections from "Read first" to "Tickets" are reference for the maintainer and for coding agents. [Workflow](#workflow) lists the checks your pull request gets, and [CODING_STANDARDS.md](CODING_STANDARDS.md) says how code and tests are written here.
 
 ## Read first
 
@@ -16,15 +83,6 @@ You can skip the sections before them. They are a reference for the maintainer a
 - Read `GLOSSARY-MAP.md` and the glossaries it lists before naming something new.
 - Read `docs/adr/` before changing a decision already made.
 
-## Setup and checks
-
-- Install the `bake` CLI once, globally: `uv tool install "bakefile[locked]"` or `mise use -g 'pipx:bakefile[extras=locked]'`.
-- Set up the repo: `bake setup-dev`.
-- Quick automated checks (before you commit): `bake lint`.
-- Automated checks (before you open a pull request): `bake lint --all-tiers`, then `bake test`.
-- Update tools and dependencies: `bake update`.
-- Every other command: `bake --help`.
-
 ## Workflow
 
 - Releases are cut from the `main` branch.
@@ -32,7 +90,7 @@ You can skip the sections before them. They are a reference for the maintainer a
 - CI gives each pull request a version with zerv.
 - A push to `main` runs CD: semantic-release cuts the next `vX.Y.Z` tag and a GitHub release when one is due.
 - CI also runs `repo-checks`, on every pull request:
-    - `test-reproducibility`, on Linux, macOS and Windows, regenerates `leetcode/` from the JSON templates, compares the result with the committed files, and checks that each problem has [enough test cases](#1-add-new-problems).
+    - `test-reproducibility`, on Linux, macOS and Windows, regenerates `leetcode/` from the JSON templates, compares the result with the committed files, and checks that each problem has [enough test cases](#add-one-problem-with-your-agent).
     - `test-cross-platform` runs the unit tests on macOS and Windows, and the end-to-end test on Linux, macOS and Windows, all on Python 3.11. The end-to-end test builds the wheel, installs it in a clean environment and solves a generated problem with it. Run it with `bake test-e2e`.
     - `live-scrape` runs `lcpy scrape` against LeetCode. It fails only on `our code broke`, which needs a fix. `LeetCode blocked us` and `LeetCode could not be reached` are warnings on a passing check. A unit test that connects to another host fails, so run it against a saved response.
 - CD runs the same checks on `main` after a merge: `test`, `lint` and `repo-checks`, on the same systems and Python versions. The release does not wait for them. Add a check to `.github/workflows/repo-checks.yml`, so both run it.
@@ -52,26 +110,10 @@ The maintainer's own work is tracked as markdown files under `.tracker/`, commit
 ## More to read
 
 - Documentation site: [leetcode-py.wisl.dev](https://leetcode-py.wisl.dev/).
-- The `bake` commands of this repo: [Contributor Reference](https://leetcode-py.wisl.dev/contributing/bakefile/).
+- How problem creation works: [Problem creation](https://leetcode-py.wisl.dev/contributing/problem-creation/).
+- The `bake` commands of this repo: [Contributor Reference](https://leetcode-py.wisl.dev/contributing/bakefile/), or `bake --help`.
 
-## Ways to Contribute
-
-### 1. Add New Problems
-
-For adding new LeetCode problems, please refer to the comprehensive guide:
-
-📖 **[LLM-Assisted Problem Creation Guide](https://leetcode-py.wisl.dev/contributing/problem-creation/)**
-
-This document provides detailed instructions for using LLM assistants to generate new problems with proper templates, test cases, and documentation.
-
-**Acceptance Criteria:**
-
-- Every check your pull request gets passes ([Workflow](#workflow) lists them)
-- At least 11 test cases per problem
-- Proper type hints and code formatting
-- Complete the solution (documentation is auto-generated)
-
-### 2. Other Contributions
+## Other contributions
 
 All other contributions are welcome! This includes:
 
@@ -86,80 +128,9 @@ All other contributions are welcome! This includes:
 
 **For larger changes:** Please open an issue for discussion first.
 
+Fork and branch as above. Before you commit, run `bake lint`. Before you open the pull request, run `bake lint --all-tiers` and `bake test`.
+
 I'm also open to feedback and suggestions for improving the project!
-
-## Development Setup
-
-### Prerequisites
-
-- Git.
-- [uv](https://docs.astral.sh/uv/getting-started/installation/), which also downloads the Python version this repository uses.
-- [mise](https://mise.jdx.dev/getting-started.html), activated in your shell. It installs the other tools in `.mise.toml`, Graphviz included.
-- [Bake](https://bakefile.wisl.dev/), the task runner: `uv tool install "bakefile[locked]"`.
-- For a sandboxed coding agent: network access, and write access to the uv cache (`uv cache dir`) and `~/.cookiecutter_replay`.
-- For Claude Code on Windows: Developer Mode on, and a clone made with `git clone -c core.symlinks=true <URL>`. The folders in `.claude/skills/` are symbolic links to `.agents/skills/`. Without [symbolic link support](https://gitforwindows.org/symbolic-links.html), git checks them out as small text files and Claude Code does not find the skills.
-
-## Development Workflow
-
-### 1. Fork and Setup
-
-```bash
-# Fork the repository on GitHub, then clone your fork
-git clone https://github.com/YOUR_USERNAME/leetcode-py.git
-cd leetcode-py
-
-# Add upstream remote
-git remote add upstream https://github.com/wislertt/leetcode-py.git
-
-# Let mise read this repository's .mise.toml
-mise trust
-
-# Install the tools, the Python packages and the git hooks
-bake setup-dev --fast
-
-# Verify setup
-bake test
-```
-
-On macOS, `bake setup-dev` without `--fast` also upgrades every Homebrew package on your machine.
-
-### 2. Create Feature Branch
-
-```bash
-git checkout -b your-feature-name
-```
-
-### 3. Make Changes and Test
-
-```bash
-# Generate/regenerate a problem (if needed)
-bake p-gen -p problem_name
-
-# Test specific problem
-bake p-test -p problem_name
-
-# Lint your changes
-bake lint
-```
-
-### 4. Submit Pull Request
-
-```bash
-# Run the full checks
-bake lint --all-tiers
-bake test
-
-# Commit and push to your fork
-git add .
-git commit -m "feat: your descriptive commit message"
-git push origin your-feature-name
-
-# Then create a pull request on GitHub from your fork to the main repository
-```
-
-The git hooks run `bake lint` on each commit and convert `.ipynb` notebooks to `.py`. When a hook changes a file, the commit stops: run `git add .` and commit again.
-
-**Ensure every check passes before requesting review.**
 
 ## Questions?
 
