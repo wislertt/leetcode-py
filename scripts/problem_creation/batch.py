@@ -7,6 +7,7 @@ file there, so workers that finish at the same moment never write to the same on
 """
 
 import argparse
+import io
 import json
 import os
 import re
@@ -539,6 +540,9 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> None:
     args = _parse_args(argv)
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        # Git Bash on Windows would read the \r of a CRLF as part of the last field
+        sys.stdout.reconfigure(newline="\n")
     os.chdir(_git("rev-parse", "--show-toplevel").strip())
     if args.command != "claim" and not BATCH.is_dir():
         sys.exit("no batch in this worktree: run `claim` first")

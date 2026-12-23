@@ -1,3 +1,4 @@
+import io
 import json
 import multiprocessing
 import os
@@ -146,6 +147,21 @@ def test_a_manifest_with_no_saved_count_asks_for_one(run: Run) -> None:
         run("manifest")
 
     assert _states(run) == {}
+
+
+def test_a_list_has_no_carriage_return_on_windows(
+    run: Run, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _start(run)
+    printed = io.BytesIO()
+    windows_stdout = io.TextIOWrapper(printed, encoding="utf-8", newline="\r\n")
+
+    with monkeypatch.context() as patch:
+        patch.setattr("sys.stdout", windows_stdout)
+        batch.main(["status", "--list"])
+        windows_stdout.flush()
+
+    assert printed.getvalue() == b"7 none new waiting problem-7\n"
 
 
 def test_a_passed_problem_leaves_the_queue(run: Run) -> None:
