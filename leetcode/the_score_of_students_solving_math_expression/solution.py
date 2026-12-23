@@ -1,8 +1,7 @@
 class Solution:
-    # Interval DP over the digits. Sums and products above 1000 are clamped to 1001, not
-    # dropped, because a later multiplication by 0 can still bring them back into range.
+    # Interval DP; values above 1000 clamp to 1001 (not dropped: a later *0 can bring them back).
     # Time: O(m^3 * v^2 + m + n), m digits, v = 1001 distinct values, n answers
-    # Space: O(m^2 * v + n)
+    # Space: O(m^2 * v)
     def score_of_students(self, s: str, answers: list[int]) -> int:
         cap = 1001
         digits = [int(c) for c in s[::2]]

@@ -4,7 +4,7 @@ from collections import Counter
 class Solution:
     # n = len(nums), L = max len(nums[i]), m = len(target)
     # Time: O(n * L + m^2)
-    # Space: O(n * L + m)
+    # Space: O(n + m)
     def num_of_pairs(self, nums: list[str], target: str) -> int:
         counts = Counter(nums)
         pairs = 0

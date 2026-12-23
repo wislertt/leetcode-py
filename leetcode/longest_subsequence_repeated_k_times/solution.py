@@ -3,7 +3,7 @@ from collections import Counter, deque
 
 class Solution:
     # h = n // k < 8 caps the answer length and the number of usable letters
-    # Time: O(n * h * h!)
+    # Time: O(n * (1 + h * h!))
     # Space: O(n + h * h!)
     def longest_subsequence_repeated_k(self, s: str, k: int) -> str:
         hot = "".join(c * (count // k) for c, count in sorted(Counter(s).items()))
