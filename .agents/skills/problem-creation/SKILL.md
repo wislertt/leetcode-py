@@ -23,7 +23,7 @@ When user requests a problem by **number** or **name/slug**, the assistant will:
 7. **Update @bakefile.py** - Set `problem = "{problem_name}"` on the `MyBakebook` class to the newly created problem name for easier `bake` command usage
 8. **Verify** with `bake lint` - fix template issues in JSON if possible, or manually fix generated files if template limitations
 9. **Iterate** if JSON fixes: re-run `bake p-gen -p {problem_name} -f` and `bake lint` until passes to ensure reproducibility
-10. **Solve** - Write one optimal solution in the generated class in `leetcode/{problem_name}/solution.py`, then run `bake p-test -p {problem_name}` and `bake lint` until both pass. When an expected value is wrong, fix the JSON and copy `solution.py` out of the folder before `bake p-gen -p {problem_name} -f`, which overwrites it with a stub, then copy it back and rerun both checks
+10. **Solve** - Write one optimal solution in the generated class in `leetcode/{problem_name}/solution.py`, then run `bake p-test -p {problem_name}` and `bake lint` until both pass. When an expected value is wrong, fix the JSON, run `uv run python scripts/problem_creation/batch.py regenerate {problem_name}`, which keeps `solution.py` where `bake p-gen -f` overwrites it with a stub, and rerun both checks
 
 **If the user gives no problem number or name**, run:
 
@@ -311,8 +311,10 @@ for inputs, expected in cases:
 # Generate problem
 bake p-gen -p {problem_name}
 
-# Force regenerate (if files exist)
+# Regenerate before the solution is written (-f replaces solution.py with a stub)
 bake p-gen -p {problem_name} -f
+# Regenerate after it is written (keeps solution.py)
+uv run python scripts/problem_creation/batch.py regenerate {problem_name}
 
 # Test specific problem (uses MyBakebook.problem field from bakefile.py by default)
 bake p-test

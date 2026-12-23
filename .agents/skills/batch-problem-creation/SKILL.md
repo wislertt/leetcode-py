@@ -129,7 +129,7 @@ CI runs the same command, and it fails a problem with 10 cases or fewer. Add che
 uv run python scripts/problem_creation/batch.py regenerate <name>
 ```
 
-It never writes `solution.py`, so when it stops halfway, run it again. Run 3.2 again after any regeneration, because it formats the new files.
+It never writes `solution.py`, and it puts the other files back when it fails. Run 3.2 again after any regeneration, because it formats the new files.
 
 ### 3.5 Consistency
 

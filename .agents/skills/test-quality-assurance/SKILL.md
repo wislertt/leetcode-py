@@ -14,22 +14,17 @@ description: Test quality assurance workflow for LeetCode problems - verifies re
 
 ### 2. Test Reproducibility Verification Process
 
-**MANDATORY 6-Step Process - Execute in Order:**
+**MANDATORY 3-Step Process - Execute in Order:**
 
 ```bash
-# Step 1: Backup original files
-cp -r leetcode/{problem_name} leetcode/{problem_name}_backup
+# Step 1: Regenerate from the JSON template. It never writes solution.py, and puts the
+# other files back if it fails, so make no backup. Leave a {problem_name}_backup folder you find
+uv run python scripts/problem_creation/batch.py regenerate {problem_name}
 
-# Step 2: Regenerate from JSON template (use bake, NOT uv run)
-bake p-gen -p {problem_name} -f
-
-# Step 3: Restore original solution ONLY
-cp leetcode/{problem_name}_backup/solution.py leetcode/{problem_name}/solution.py
-
-# Step 4: Verify linting pass (CRITICAL for CI)
+# Step 2: Verify linting pass (CRITICAL for CI)
 bake lint
 
-# Step 5: Verify tests pass (expected to fail if solution is incomplete)
+# Step 3: Verify tests pass (expected to fail if solution is incomplete)
 bake p-test -p {problem_name}
 # NOTE: in the batch-problem-creation flow the solution is implemented BEFORE this
 # step, so tests MUST pass here. A failure = real defect: wrong expected values in
@@ -43,15 +38,25 @@ bake p-test -p {problem_name}
 # observed on a run that ended early after logging only the first test is NOT
 # a pass (hit with 1265 — a spinning pytest burned ~34 min and an early-truncated
 # "exit 0" output masqueraded as green).
-
-# Step 6: Cleanup
-rm -rf leetcode/{problem_name}_backup
 ```
+
+#### When only the README changes
+
+After a JSON edit that only the README shows (description, examples, constraints, tags), run this in place of the 3 steps:
+
+```bash
+uv run python scripts/problem_creation/batch.py regenerate {problem_name}
+oxfmt leetcode/{problem_name}/README.md
+bake nb-to-py
+git status --short leetcode/{problem_name}
+```
+
+Done when it lists `README.md` alone, or with a `playground.py` whose only change is `jupytext_version`: restore that one with `git restore`. Any other file means the JSON changed more than the README, so run the 3 steps. The commit hooks rebuild the docs page.
 
 ### 3. What NOT to Do
 
 - **NEVER edit cookiecutter templates** (`{{cookiecutter.problem_name}}/` files)
-- **NEVER use `uv run python -m leetcode_py.cli.main gen`** - use `bake p-gen` instead
+- **NEVER run `bake p-gen -f` or `lcpy gen --force` on a solved problem** - they overwrite `solution.py` with a stub; use `batch.py regenerate`
 - **NEVER modify helpers.py manually** - let regeneration handle it
 - **NEVER skip ty verification** - this is the main CI issue
 - **NEVER assume tests will pass** - they may fail if solution is incomplete
@@ -59,9 +64,8 @@ rm -rf leetcode/{problem_name}_backup
 
 ### 4. What to Do
 
-- **ALWAYS use `bake p-gen -p {problem_name} -f`** for regeneration
+- **ALWAYS use `batch.py regenerate {problem_name}`** (Step 1) for regeneration
 - **ALWAYS verify ty passes** before considering task complete
-- **ALWAYS restore original solution** after regeneration
 - **ALWAYS check JSON template** if ty fails (look for `assert_assert_` bugs)
 - **ALWAYS use `None` not `null` in JSON templates** for Python None values
 
@@ -88,8 +92,8 @@ rm -rf leetcode/{problem_name}_backup
 ### CLI Commands (Recommended)
 
 ```bash
-# Generate enhanced problem
-uv run lcpy gen -s {problem_name} -o leetcode --force
+# Regenerate an existing problem, and keep its solution
+uv run python scripts/problem_creation/batch.py regenerate {problem_name}
 
 # Test specific problem
 bake p-test -p {problem_name}
@@ -109,9 +113,6 @@ uv run python -m leetcode_py.tools.check_test_cases --threshold=10 --max=none
 
 # Check with custom threshold
 uv run python -m leetcode_py.tools.check_test_cases --threshold=12
-
-# Generate from JSON template (uses uv run lcpy internally)
-bake p-gen -p {problem_name} -f
 ```
 
 ## Common Issues & Solutions
@@ -124,14 +125,14 @@ bake p-gen -p {problem_name} -f
 ### Issue: ty Import Errors
 
 **Cause**: Regenerated helpers.py doesn't match test imports
-**Solution**: Use \`bake p-gen\` (not uv run) and verify JSON template is correct
+**Solution**: Run Step 1 and verify JSON template is correct
 
 ### Issue: Tests Fail After Regeneration
 
 **Expected**: Tests may fail if solution is incomplete (returns 0 or placeholder)
 **Action**: This is normal - focus on ty passing, not test results
 **Exception**: if the solution is already implemented (batch flow), failures are real
-defects — fix the JSON test cases or the solution, then run Step 6 and re-run the 6 steps
+defects — fix the JSON test cases or the solution, then re-run the 3 steps
 
 ### Issue: pre-commit flags solution.py (B905 / E741 / RUF012 / N806 / ty list invariance)
 
@@ -152,7 +153,7 @@ defects — fix the JSON test cases or the solution, then run Step 6 and re-run 
 
 - Change: \`"([1, null, 2], 3, 1)"\` → \`"([1, None, 2], 3, 1)"\`
 - This applies to \`test_cases\` list and \`playground_setup\` fields
-- After fixing JSON, regenerate with \`bake p-gen -p {problem_name} -f\`
+- After fixing JSON, regenerate with Step 1
 - Generated code will now pass linting without manual edits
 
 ### Issue: hand-invented inputs pass value-range checks but violate STRUCTURAL constraints

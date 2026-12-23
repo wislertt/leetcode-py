@@ -8,9 +8,11 @@ import subprocess
 from collections.abc import Callable
 from multiprocessing.synchronize import Barrier
 from pathlib import Path
+from typing import Any
 
 import batch
 import pytest
+from ruff.__main__ import find_ruff_bin
 
 PROBLEMS = Path("src/leetcode_py/cli/resources/leetcode/json/problems")
 PAGES = Path("docs/site/problems")
@@ -871,30 +873,63 @@ def _write_two_sum() -> Path:
     return folder
 
 
-def test_a_regenerate_rewrites_every_file_but_the_solution(run: Run) -> None:
-    _start(run)
-    folder = _write_two_sum()
+@pytest.fixture(params=["in a batch", "with no batch"])
+def two_sum(request: pytest.FixtureRequest, run: Run) -> Path:
+    if request.param == "in a batch":
+        _start(run)
+    return _write_two_sum()
+
+
+def _contents(folder: Path) -> dict[str, str]:
+    return {path.name: path.read_text(encoding="utf-8") for path in folder.iterdir()}
+
+
+def test_a_regenerate_rewrites_every_file_but_the_solution(run: Run, two_sum: Path) -> None:
+    had_batch = Path(".scratch/batch").exists()
 
     run("regenerate", "two_sum")
 
-    assert (folder / "solution.py").read_text(encoding="utf-8") == "solved"
-    assert "class TestTwoSum" in (folder / "test_solution.py").read_text(encoding="utf-8")
-    assert (folder / "helpers.py").exists()
+    assert (two_sum / "solution.py").read_text(encoding="utf-8") == "solved"
+    assert "class TestTwoSum" in (two_sum / "test_solution.py").read_text(encoding="utf-8")
+    assert (two_sum / "helpers.py").exists()
+    assert Path(".scratch/batch").exists() == had_batch
+
+
+def test_a_regenerate_leaves_files_that_pass_the_formatter(run: Run, two_sum: Path) -> None:
+    run("regenerate", "two_sum")
+
+    generated = [str(path) for path in two_sum.iterdir() if path.suffix in (".py", ".ipynb")]
+    generated.remove(str(two_sum / "solution.py"))
+    subprocess.run([find_ruff_bin(), "format", "--check", *generated], check=True)
+
+
+def test_a_regenerate_leaves_an_older_backup_alone(run: Run, two_sum: Path) -> None:
+    backup = Path("leetcode/two_sum_backup")
+    backup.mkdir()
+    (backup / "solution.py").write_text("older", encoding="utf-8")
+
+    run("regenerate", "two_sum")
+
+    assert _contents(backup) == {"solution.py": "older"}
+    assert (two_sum / "solution.py").read_text(encoding="utf-8") == "solved"
 
 
 @pytest.mark.parametrize("failing", ["generate_problem", "copytree"])
-def test_a_regenerate_that_stops_keeps_the_solution(
-    run: Run, monkeypatch: pytest.MonkeyPatch, failing: str
+def test_a_regenerate_that_stops_puts_every_file_back(
+    run: Run,
+    two_sum: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    failing: str,
 ) -> None:
-    _start(run)
-    folder = _write_two_sum()
+    before = _contents(two_sum)
     owner = batch if failing == "generate_problem" else shutil
     real = getattr(owner, failing)
 
     def interrupted(*args: object, **kwargs: object) -> None:
         real(*args, **kwargs)
         # the generator copies its template with copytree too
-        if failing == "generate_problem" or args[1] == folder:
+        if failing == "generate_problem" or args[1] == two_sum:
             raise KeyboardInterrupt
 
     with monkeypatch.context() as patch:
@@ -902,23 +937,59 @@ def test_a_regenerate_that_stops_keeps_the_solution(
         with pytest.raises(KeyboardInterrupt):
             run("regenerate", "two_sum")
 
-    assert (folder / "solution.py").read_text(encoding="utf-8") == "solved"
+    assert _contents(two_sum) == before
+    assert "two_sum was not regenerated: its files are as before" in capsys.readouterr().err
 
 
-def test_a_regenerate_with_a_broken_statement_changes_nothing(run: Run) -> None:
-    _start(run)
-    folder = _write_two_sum()
+def test_a_regenerate_that_cannot_put_a_file_back_says_where_the_copies_are(
+    run: Run, two_sum: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    real = shutil.copytree
+
+    def fails(*args: Any, **kwargs: Any) -> None:
+        real(*args, **kwargs)
+        if args[1] == two_sum:
+            monkeypatch.setattr(Path, "replace", locked)
+            raise OSError("disk error")
+
+    def locked(_self: Path, target: Path) -> None:
+        raise PermissionError(target)
+
+    monkeypatch.setattr(shutil, "copytree", fails)
+    with pytest.raises(SystemExit, match="are half regenerated") as stopped:
+        run("regenerate", "two_sum")
+
+    saved = Path(str(stopped.value).split()[-1])
+    assert _contents(saved) == {"test_solution.py": "old tests"}
+    assert (two_sum / "solution.py").read_text(encoding="utf-8") == "solved"
+    assert "as before" not in capsys.readouterr().err
+
+
+def test_a_regenerate_of_a_statement_with_another_name_changes_nothing(
+    run: Run, two_sum: Path
+) -> None:
+    before = _contents(two_sum)
+    statement = PROBLEMS / "two_sum.json"
+    data = json.loads(statement.read_text(encoding="utf-8")) | {"problem_name": "other"}
+    statement.write_text(json.dumps(data), encoding="utf-8")
+
+    with pytest.raises(SystemExit, match="nothing was changed"):
+        run("regenerate", "two_sum")
+
+    assert _contents(two_sum) == before
+
+
+def test_a_regenerate_with_a_broken_statement_changes_nothing(run: Run, two_sum: Path) -> None:
     (PROBLEMS / "two_sum.json").write_text("{", encoding="utf-8")
 
     with pytest.raises(SystemExit, match="nothing was changed"):
         run("regenerate", "two_sum")
 
-    assert (folder / "test_solution.py").read_text(encoding="utf-8") == "old tests"
+    assert (two_sum / "test_solution.py").read_text(encoding="utf-8") == "old tests"
 
 
-def test_a_regenerate_without_a_solution_creates_nothing(run: Run) -> None:
-    _start(run)
-    (_write_two_sum() / "solution.py").unlink()
+def test_a_regenerate_without_a_solution_creates_nothing(run: Run, two_sum: Path) -> None:
+    (two_sum / "solution.py").unlink()
     before = _files()
 
     with pytest.raises(SystemExit, match=r"solution\.py is missing, so nothing was generated"):

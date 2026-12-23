@@ -27,7 +27,7 @@ import typer
 from next_problem import FALLBACK_MAX_PROBLEM, get_next_problems
 
 from leetcode_py.cli.utils.resources import get_template_path
-from leetcode_py.tools.generator import generate_problem
+from leetcode_py.tools.generator import batch_format_and_check, generate_problem
 from leetcode_py.tools.scraper import LeetCodeScraper, PremiumProblemError
 
 BATCH = Path(".scratch/batch")
@@ -539,6 +539,49 @@ def abandon(confirmed: bool) -> None:
     _remove([BATCH])
 
 
+def _build(name: str, output: Path) -> None:
+    statement = PROBLEMS / f"{name}.json"
+    try:
+        generate_problem(statement, get_template_path(), output)
+    except typer.Exit:
+        sys.exit(f"{name} was not generated, so nothing was changed")
+    if not (output / name).is_dir():
+        sys.exit(f"{statement.as_posix()} has another problem_name, so nothing was changed")
+    batch_format_and_check([output / name], run_ty=False)
+
+
+def _install(built: Path, folder: Path, saved: Path) -> None:
+    """Copy the built files over the folder's, all or none, and never its solution."""
+    names = [path.name for path in built.iterdir() if path.name != "solution.py"]
+    saved.mkdir()
+    for name in names:
+        if (folder / name).exists():
+            shutil.copy2(folder / name, saved / name)
+    try:
+        shutil.copytree(
+            built, folder, ignore=shutil.ignore_patterns("solution.py"), dirs_exist_ok=True
+        )
+    except BaseException:
+        try:
+            _put_back(names, folder, saved)
+        except OSError as error:
+            kept = shutil.move(saved, BATCH.parent / f"{folder.name}-{time.time_ns()}")
+            sys.exit(
+                f"{error}, so the files of {folder.as_posix()} are half regenerated. Its "
+                f"solution.py was not touched. Copy the others back from {Path(kept).as_posix()}"
+            )
+        raise
+
+
+def _put_back(names: list[str], folder: Path, saved: Path) -> None:
+    for name in names:
+        if (saved / name).exists():
+            # a move needs no space, so it works on a full disk
+            (saved / name).replace(folder / name)
+        else:
+            (folder / name).unlink(missing_ok=True)
+
+
 def regenerate(name: str) -> None:
     """Build the files beside the solution first, so no moment leaves a stub in its place."""
     solution = FOLDERS / name / "solution.py"
@@ -547,17 +590,17 @@ def regenerate(name: str) -> None:
             f"{solution.as_posix()} is missing, so nothing was generated: check the name, or "
             "restore the solution first"
         )
-    with tempfile.TemporaryDirectory(dir=BATCH) as built:
+    BATCH.parent.mkdir(exist_ok=True)
+    scratch = BATCH if BATCH.is_dir() else BATCH.parent
+    with tempfile.TemporaryDirectory(prefix="regenerate-", dir=scratch) as temp:
+        built, saved = Path(temp, "built"), Path(temp, "saved")
         try:
-            generate_problem(PROBLEMS / f"{name}.json", get_template_path(), Path(built))
-        except typer.Exit:
-            sys.exit(f"{name} was not generated, so nothing was changed")
-        shutil.copytree(
-            Path(built, name),
-            FOLDERS / name,
-            ignore=shutil.ignore_patterns("solution.py"),
-            dirs_exist_ok=True,
-        )
+            _build(name, built)
+            _install(built / name, FOLDERS / name, saved)
+        except BaseException as error:
+            if not isinstance(error, SystemExit):
+                print(f"{name} was not regenerated: its files are as before", file=sys.stderr)
+            raise
     print(f"regenerated {(FOLDERS / name).as_posix()} and kept its solution.py")
 
 
@@ -692,7 +735,10 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     sub.add_argument(
         "--yes", action="store_true", help="remove the unfinished problems' files and the state"
     )
-    sub = command("regenerate", "Rebuild a problem's files from its JSON and keep its solution.py.")
+    sub = command(
+        "regenerate",
+        "Rebuild a problem's files from its JSON and keep its solution.py. It needs no batch.",
+    )
     sub.add_argument("name", help="the problem_name in the JSON")
     command("stage", "Stage the batch's problems, their pages, the catalog and the counts.")
     sub = command("summary", "Show the speed and the results of the batch.")
@@ -707,7 +753,7 @@ def main(argv: list[str] | None = None) -> None:
         # Git Bash on Windows would read the \r of a CRLF as part of the last field
         sys.stdout.reconfigure(newline="\n")
     os.chdir(_git("rev-parse", "--show-toplevel").strip())
-    if args.command != "claim" and not BATCH.is_dir():
+    if args.command not in ("claim", "regenerate") and not BATCH.is_dir():
         sys.exit("no batch in this worktree: run `claim` first")
     match args.command:
         case "claim":

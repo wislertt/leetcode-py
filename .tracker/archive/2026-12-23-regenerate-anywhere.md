@@ -1,0 +1,4 @@
+- **Repeated work**: four skills each had their own backup, `bake p-gen -f` and restore steps. They now run `scripts/problem_creation/batch.py regenerate <name>`, which works with no batch.
+- **Stale steering**: `generate_problem` writes unformatted notebooks, and only `lcpy gen` ran ruff after it, so `batch.py regenerate` left files that fail `ruff format --check`. It now formats them.
+- **Tool economy**: `bake nb-to-py` writes its own `jupytext_version` into `playground.py`, so an unchanged problem shows a one-line diff after a regeneration. `bake check-consistency` ignores that line.
+- **Read**: `CODING_STANDARDS.md`, `docs/agents/debrief.md`
