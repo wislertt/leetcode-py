@@ -7,6 +7,7 @@ file there, so workers that finish at the same moment never write to the same on
 """
 
 import argparse
+import filecmp
 import io
 import json
 import os
@@ -25,6 +26,7 @@ from string import Template
 
 import typer
 from next_problem import FALLBACK_MAX_PROBLEM, get_next_problems
+from ruff.__main__ import find_ruff_bin
 
 from leetcode_py.cli.utils.resources import get_template_path
 from leetcode_py.tools.generator import batch_format_and_check, generate_problem
@@ -548,13 +550,44 @@ def _build(name: str, output: Path) -> None:
     if not (output / name).is_dir():
         sys.exit(f"{statement.as_posix()} has another problem_name, so nothing was changed")
     batch_format_and_check([output / name], run_ty=False)
+    parsed = subprocess.run(
+        [find_ruff_bin(), "format", "--check", "--quiet", output / name],
+        stdout=subprocess.PIPE,
+        encoding="utf-8",
+        check=False,
+    )
+    # 1 means that a file needs formatting, which leaves it valid
+    if parsed.returncode not in (0, 1):
+        sys.exit(
+            f"{statement.as_posix()} generates Python that does not parse, so nothing was "
+            f"changed:\n{parsed.stdout}"
+        )
 
 
-def _install(built: Path, folder: Path, saved: Path) -> None:
+def _uncommitted(built: Path, folder: Path) -> list[str]:
+    """Return the files whose uncommitted changes the built ones would replace."""
+    replaced = [
+        path.name
+        for path in built.iterdir()
+        if path.name != "solution.py"
+        and (folder / path.name).exists()
+        and not filecmp.cmp(path, folder / path.name, shallow=False)
+    ]
+    # `bake nb-to-py` writes the built notebook over this one
+    if (folder / "playground.py").exists() and "playground.py" not in replaced:
+        replaced.append("playground.py")
+    status = ("--icase-pathspecs", "status", "--porcelain", "--ignored", "--")
+    return sorted(name for name in replaced if _git(*status, (folder / name).as_posix()))
+
+
+def _install(built: Path, folder: Path) -> None:
     """Copy the built files over the folder's, all or none, and never its solution."""
     names = [path.name for path in built.iterdir() if path.name != "solution.py"]
+    uncommitted = _uncommitted(built, folder)
+    # outside BATCH, which `abandon` removes
+    saved = BATCH.parent / f"{folder.name}-{time.time_ns()}"
     saved.mkdir()
-    for name in names:
+    for name in {*names, *uncommitted}:
         if (folder / name).exists():
             shutil.copy2(folder / name, saved / name)
     try:
@@ -565,12 +598,19 @@ def _install(built: Path, folder: Path, saved: Path) -> None:
         try:
             _put_back(names, folder, saved)
         except OSError as error:
-            kept = shutil.move(saved, BATCH.parent / f"{folder.name}-{time.time_ns()}")
             sys.exit(
                 f"{error}, so the files of {folder.as_posix()} are half regenerated. Its "
-                f"solution.py was not touched. Copy the others back from {Path(kept).as_posix()}"
+                f"solution.py was not touched. Copy the others back from {saved.as_posix()}"
             )
+        shutil.rmtree(saved)
         raise
+    if not uncommitted:
+        shutil.rmtree(saved)
+        return
+    for path in saved.iterdir():
+        if path.name not in uncommitted:
+            path.unlink()
+    print(f"{', '.join(uncommitted)} had uncommitted changes: a copy is in {saved.as_posix()}")
 
 
 def _put_back(names: list[str], folder: Path, saved: Path) -> None:
@@ -593,10 +633,10 @@ def regenerate(name: str) -> None:
     BATCH.parent.mkdir(exist_ok=True)
     scratch = BATCH if BATCH.is_dir() else BATCH.parent
     with tempfile.TemporaryDirectory(prefix="regenerate-", dir=scratch) as temp:
-        built, saved = Path(temp, "built"), Path(temp, "saved")
+        built = Path(temp)
         try:
             _build(name, built)
-            _install(built / name, FOLDERS / name, saved)
+            _install(built / name, FOLDERS / name)
         except BaseException as error:
             if not isinstance(error, SystemExit):
                 print(f"{name} was not regenerated: its files are as before", file=sys.stderr)

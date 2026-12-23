@@ -18,7 +18,8 @@ description: Test quality assurance workflow for LeetCode problems - verifies re
 
 ```bash
 # Step 1: Regenerate from the JSON template. It never writes solution.py, and puts the
-# other files back if it fails, so make no backup. Leave a {problem_name}_backup folder you find
+# other files back if it fails, so make no backup. When it replaces uncommitted changes, it
+# prints the folder that holds a copy. Leave a {problem_name}_backup folder you find
 uv run python scripts/problem_creation/batch.py regenerate {problem_name}
 
 # Step 2: Verify linting pass (CRITICAL for CI)
@@ -47,7 +48,7 @@ bake nb-to-py
 git status --short leetcode/{problem_name}
 ```
 
-Done when it lists `README.md` alone, or with a `playground.py` whose only change is `jupytext_version`: restore that one with `git restore`. Any other file no longer matched the JSON, so run the 3 steps. The commit hooks rebuild the docs page.
+Done when it lists `README.md` alone, or with a `playground.py` whose only change is `jupytext_version`: restore that one with `git restore`. Any other file no longer matched the JSON. Put back a hand edit by "README-only variant" in `.agents/skills/consistency-fix/SKILL.md`. For any other difference, run the 3 steps. The commit hooks rebuild the docs page.
 
 ### 3. What NOT to Do
 
