@@ -21,6 +21,11 @@ Rules for the problem types that need more than a plain function. Read the secti
 
 A `Node` class in `solution_contents` whose `__init__` annotations name the class itself fails `bake p-gen` with F821. Set `solution_imports` to `from __future__ import annotations`.
 
+In a circular or doubly-linked list (708, 716), a pointer typed `Node | None` fails ty at each access, because ty does not narrow attributes. Type it `Node` and link a node to itself in place of `None`:
+
+- in `__init__`: `self.next: Node = next if next is not None else self`
+- to mark a removed node: `node.prev = node.next = node`, checked with `node.prev is not node`
+
 ## Design problems
 
 - Set `solution_class_name` to the custom class (`LRUCache`) and list every method, `__init__` included. Model the JSON on `lru_cache.json`.

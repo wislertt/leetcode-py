@@ -35,14 +35,10 @@ bake p-test -p {problem_name}
 # step, so tests MUST pass here. A failure = real defect: wrong expected values in
 # the JSON test_cases (most common, see "Verified expected values" in problem-creation/SKILL.md) or a
 # wrong solution. Debug it; do not dismiss it as "incomplete solution".
-# SPIN GUARD: 12-20 tiny cases finish in well under a minute. If a pytest run
-# exceeds ~1 min wall, it is an INFINITE LOOP in the solution or helper, not
-# slowness — kill it (check `ps aux` for a pytest process burning ~100% CPU),
-# run the parametrize cases one by one to find the spinner, fix the root cause.
-# Never trust a truncated/backgrounded output file as a pass: an exit code
-# observed on a run that ended early after logging only the first test is NOT
-# a pass (hit with 1265 — a spinning pytest burned ~34 min and an early-truncated
-# "exit 0" output masqueraded as green).
+# A run over 1 minute is an infinite loop in the solution or a helper: the cases are
+# tiny. Kill the pytest process, run the cases one by one to find the one that spins,
+# and fix the cause. Output that stops after the first test is no pass, whatever its
+# exit code.
 
 # Step 6: Cleanup
 rm -rf leetcode/{problem_name}_backup
@@ -53,35 +49,17 @@ rm -rf leetcode/{problem_name}_backup
 - **NEVER edit cookiecutter templates** (`{{cookiecutter.problem_name}}/` files)
 - **NEVER use `uv run python -m leetcode_py.cli.main gen`** - use `bake p-gen` instead
 - **NEVER modify helpers.py manually** - let regeneration handle it
-- **NEVER skip ty verification** - this is the main CI issue
 - **NEVER assume tests will pass** - they may fail if solution is incomplete
-- **NEVER use `null` in JSON templates** - use `None` for Python None values
 
 ### 4. What to Do
 
 - **ALWAYS use `bake p-gen -p {problem_name} -f`** for regeneration
 - **ALWAYS verify ty passes** before considering task complete
 - **ALWAYS restore original solution** after regeneration
-- **ALWAYS check JSON template** if ty fails (look for `assert_assert_` bugs)
-- **ALWAYS use `None` not `null` in JSON templates** for Python None values
 
 ## Test Case Standards
 
-### Coverage Requirements
-
-- **Count**: read "Test Cases Format" in `.agents/skills/problem-creation/SKILL.md` before you add or remove cases; it has the minimum
-- **Edge cases**: Empty inputs, single elements, boundary values
-- **Corner cases**: Maximum/minimum constraints, duplicates, sorted arrays
-- **Normal cases**: Mixed scenarios with varied complexity
-
-### JSON Format
-
-- **CRITICAL**: Use `None` NOT `null` for Python None values in test cases
-    - JSON templates use `None` directly: `"[1, None, 2]"` NOT `"[1, null, 2]"`
-    - This ensures generated Python code passes linting (ruff/ty check for undefined name `null`)
-- Use single quotes for Python strings: `'hello'` not `"hello"`
-- Follow existing parametrize format
-- Ensure valid Python list syntax in test_cases field
+Read "Test Cases Format" and "Verified expected values" in `.agents/skills/problem-creation/SKILL.md` before you add, change or remove cases. They have the minimum count, what the cases cover, their format and how to compute each expected value.
 
 ## Quick Commands
 
@@ -116,15 +94,15 @@ bake p-gen -p {problem_name} -f
 
 ## Common Issues & Solutions
 
-### Issue: \`assert_assert_missing_number\` Error
+### Issue: `assert_assert_missing_number` Error
 
 **Cause**: JSON template has `helpers_assert_name: "assert_missing_number"` but template adds `assert_` prefix
-**Solution**: Change JSON to \`helpers_assert_name: "missing_number"\` so template generates \`assert_missing_number\`
+**Solution**: Change JSON to `helpers_assert_name: "missing_number"` so template generates `assert_missing_number`
 
 ### Issue: ty Import Errors
 
 **Cause**: Regenerated helpers.py doesn't match test imports
-**Solution**: Use \`bake p-gen\` (not uv run) and verify JSON template is correct
+**Solution**: Use `bake p-gen` (not uv run) and verify JSON template is correct
 
 ### Issue: Tests Fail After Regeneration
 
@@ -138,36 +116,14 @@ defects — fix the JSON test cases or the solution, then run Step 6 and re-run 
 **Cause**: the pre-commit hook runs `bake lint`, so both report the same errors.
 
 - Fix: when a check reports one of these codes or a ty narrowing error, read "Solutions that pass the lint the first time" in `.agents/skills/problem-creation/SKILL.md`, which has the fix for each. Make it in `solution.py`, or in the JSON for a helper, never in another generated file
-- Solution-defined doubly-linked `Node` classes (custom linked-list/design problems, e.g. 708 circular list, 716 MaxStack DLL) whose pointer fields are `Node | None` fail ty with one `unresolved-attribute`/`invalid-assignment` error per pointer access: ty cannot narrow attribute fields, and the dead-node marker `node.prev = None` assignment also fails (`invalid-assignment`). Fix at the solution level with self-linking non-Optional fields: `self.next: Node = next if next is not None else self` in `__init__`, dead marker `node.prev = node.next = node` plus `node.prev is not node` liveness checks (hit with 708/716, 12 errors at once). Recurs on linked-list/design problems in the unscrapable queue (919, 428, 431, 510, 369)
-- Prevention (batch flow, where `bake lint` runs once at the end): every check that the batch prompt gives in place of `bake lint` is still required before you report PASS. They mirror what pre-commit's repo-wide run enforces, so a skipped one surfaces first at the batch's pre-commit and costs a fix and a full rerun (hit with 1849, whose agent skipped them and shipped a SIM110 `for`-loop-return). Run each through `uv run` from the repo root, because a bare `ruff check` does not use the repo's version
-
-### Issue: \`null\` vs \`None\` in JSON Templates
-
-**Cause**: JSON template uses \`null\` which causes linting errors in generated Python code
-
-- Error: \`F821 Undefined name 'null'\` from ruff/ty
-- Generated test files contain \`null\` which is not valid Python
-
-**Solution**: Update JSON template to use \`None\` instead of \`null\`
-
-- Change: \`"([1, null, 2], 3, 1)"\` → \`"([1, None, 2], 3, 1)"\`
-- This applies to \`test_cases\` list and \`playground_setup\` fields
-- After fixing JSON, regenerate with \`bake p-gen -p {problem_name} -f\`
-- Generated code will now pass linting without manual edits
-
-### Issue: hand-invented inputs pass value-range checks but violate STRUCTURAL constraints
-
-**Cause**: verifying each entry against value ranges (\`grid[i][j]\` is 0 or 1, \`nums[i] <= 10^4\`) is not enough — shape invariants stated in the constraints must be checked too. Hit with 827 Making A Large Island: the statement guarantees an \`n x n\` (square) grid, but a test case like \`[[1], [1]]\` is 2x1; it passes all value checks and then crashes matrix-indexing solutions with \`IndexError\`, which reads as a solution bug rather than a test-data bug
-
-- **Fix**: include shape invariants (\`grid.length == grid[i].length\`, row/col counts, ordering guarantees like "graph[i] is strictly increasing") in the reference-implementation verification script — assert the STRUCTURE of every input, not just element values
-- Drop or reshape any case that violates a structural constraint, even if the expected output "looks right"
+- For the ty errors of a `Node` class, read "Custom node classes" in `.agents/skills/problem-creation/special-types.md`
 
 ## Success Criteria
 
 - **ty passes** with no errors (CRITICAL for CI)
 - **Test structure matches JSON template** exactly
 - **Original solution preserved** (user's code intact)
-- **helpers.py generated correctly** (no `assert_assert_` bugs)
+- **helpers.py generated correctly**
 - **Reproducibility verified** (can regenerate consistently)
 
 ## When to Use This Workflow
