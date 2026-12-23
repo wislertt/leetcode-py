@@ -117,13 +117,13 @@ The template below uses JSON5 format with comments for documentation purposes on
     // Use _tags wrapper for cookiecutter lists
 
     // === README CONTENT ===
-    // IMPORTANT: Preserve rich HTML content from LeetCode including:
-    // - Code snippets with backticks: `code`
-    // - Bold text: **bold** or <strong>bold</strong>
-    // - Italic text: *italic* or <em>italic</em>
+    // Write LeetCode's text as Markdown. The README and the docs site show the same text:
+    // - Code: `nums[i] <= n`, with the characters themselves (`<`, not `&lt;`), because code shows an entity as written
+    // - Bold **bold**, italic *italic*, lists with `- ` or `1. `, links [text](url)
     // - Images: ![Example](https://assets.leetcode.com/uploads/...)
-    // - HTML formatting: <p>, <br>, <ul>, <li>, etc.
-    // - Mathematical expressions and special characters
+    // - The only HTML is what Markdown has no form for: 10<sup>4</sup>, a<sub>i</sub>, <u>underline</u>
+    // - Code that holds one of those: <code>0 <= a<sub>i</sub> < n</code>, because backticks show the tag as written
+    // Check one problem: uv run python scripts/check_descriptions.py {problem_name}
     readme_description: "Given two strings `s` and `t`, return `true` if `t` is an anagram of `s`, and `false` otherwise.",
 
     _readme_examples: {
