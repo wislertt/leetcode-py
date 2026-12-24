@@ -28,11 +28,9 @@ git remote add upstream https://github.com/wislertt/leetcode-py.git
 
 mise trust               # let mise read this repository's .mise.toml
 mise install             # the tools, bake included
-bake setup-dev --fast    # the Python packages and the git hooks
+bake setup-dev           # Python, its packages and the git hooks
 bake p-test -p two_sum   # verify the setup
 ```
-
-Keep `--fast`: without it, `bake setup-dev` on macOS also upgrades every Homebrew package on your machine.
 
 ## Add one problem with your agent
 
@@ -88,6 +86,7 @@ The sections from "Read first" to "Tickets" are reference for the maintainer and
 - Releases are cut from the `main` branch.
 - CI runs these checks on a pull request: `test`, `lint`.
 - CI gives each pull request a version with zerv.
+- On a pull request from a fork, CI skips the generated jobs that deploy or write, such as `tag-pre-release`. A skipped job there is not a failure.
 - A push to `main` runs CD: semantic-release cuts the next `vX.Y.Z` tag and a GitHub release when one is due.
 - CI also runs `repo-checks`, on every pull request:
     - `test-reproducibility`, on Linux, macOS and Windows, regenerates `leetcode/` from the JSON templates, compares the result with the committed files, and checks that each problem has [enough test cases](#add-one-problem-with-your-agent).

@@ -20,7 +20,7 @@ Pick a run folder outside the checkout and build into it, from the root of the c
 - It clones the checkout with its uncommitted changes into `$RUN/src` and builds there, since `bake build` writes the version into its own tree. Never build or run a `bake` problem command in the user's checkout.
 - The version is `99.0.0`, which PyPI does not have, so an install that falls back to PyPI fails.
 - It installs the wheel with `pip`, plus `pytest` and `jupyter`, into a new Python 3.13 environment in `$RUN/venv`.
-- It needs the tools of `bake setup-dev`: `uv`, `mise` and the Graphviz that `.mise.toml` pins.
+- It needs `mise`, plus the `uv` and Graphviz that `mise install` installs from `.mise.toml`.
 
 ## Launch
 

@@ -39,21 +39,19 @@ from leetcode_py.tools.generator import batch_format_and_check
 problem_option = Annotated[str | None, typer.Option("-p", "--problem")]
 force_option = Annotated[bool, typer.Option("-f", "--force")]
 DOCS_GEN_STEPS = ["gen-catalog", "gen-problems"]
-CONTRIBUTING_START = "# Contributing\n\n## Read first\n"
-CONTRIBUTING_INTRO = """\
-{% editable intro %}
-Welcome a newcomer, and say which sections are for them.
-{% endeditable %}
-"""
 CONTRIBUTING_SETUP_SECTION = re.compile(
     r"^## Setup and checks\n.*?(?=^## |^\{% hook workflow %\})", re.MULTILINE | re.DOTALL
 )
 CONTRIBUTING_SETUP = """\
 ## Setup and checks
 
-- Install the `bake` CLI once, globally: `uv tool install "bakefile[locked]"` or \
-`mise use -g 'pipx:bakefile[extras=locked]'`.
-- Set up the repo: `bake setup-dev`.
+- Install [mise](https://mise.jdx.dev/installing-mise.html), then the `bake` CLI: `mise trust` \
+and `mise install` when the repo's mise config lists bakefile, else \
+`mise use -g uv 'pipx:bakefile[extras=locked]'`. The alternative is \
+`uv tool install "bakefile[locked]"`. [Set up a fresh clone]\
+(https://bakefile.wisl.dev/getting-started/installation#set-up-a-fresh-clone) has the details.
+- Set up the repo: `bake setup-dev`, which needs only mise. `-s` also updates the machine's own \
+packages (macOS only for now), and `-f` runs only the project steps, once the tools are installed.
 - Quick automated checks (before you commit): `bake lint`.
 - Automated checks (before you open a pull request): `bake lint --all-tiers`, then `bake test`.
 {% hook pre_pr_commands %}
@@ -113,17 +111,6 @@ GITHUB_LABELS = [
 ]
 
 
-def add_contributing_intro(template: ManagedFile) -> ManagedFile:
-    source = template.read_template()
-    if not source.startswith(CONTRIBUTING_START):
-        raise ManagedContentError(
-            f"template {template.key}: expected it to start with {CONTRIBUTING_START!r}; "
-            "update add_contributing_intro in bakefile.py"
-        )
-    title, body = source.split("\n", 1)
-    return ManagedFile.from_text(f"{title}\n\n{CONTRIBUTING_INTRO}{body}")
-
-
 def drop_contributing_setup(template: ManagedFile) -> ManagedFile:
     source = template.read_template()
     found = CONTRIBUTING_SETUP_SECTION.search(source)
@@ -158,11 +145,9 @@ class MyBakebook(
 
     # Staged template changed: restore CONTRIBUTING.md and bake.lock, `bake mc sync`, edit blocks
     def _get_managed_files(self) -> dict[str, ManagedFile]:
-        # TODO: give bakelib's template a block above "Read first" and a setup section a repo can
-        # leave out, then drop this copy
+        # TODO: give bakelib's template a setup section a repo can leave out, then drop this copy
         managed_files = super()._get_managed_files()
         contributing = drop_contributing_setup(managed_files["CONTRIBUTING.md"])
-        contributing = add_contributing_intro(contributing)
         return managed_files | {"CONTRIBUTING.md": contributing.take_over_hand_file(into="repo")}
 
     def _get_github_labels(self) -> list[GitHubLabel]:

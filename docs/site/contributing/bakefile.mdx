@@ -60,12 +60,17 @@ The full pipeline is documented in
 ## Repo-wide tasks
 
 Inherited from bakefile's built-in library tasks: `bake test` (unit
-tests), `bake test-e2e`, `bake test-all`, `bake lint`, `bake clean`, `bake setup-dev`,
-`bake update` (upgrade dependencies), `bake build`, `bake deploy`, `bake bd`,
+tests), `bake test-e2e`, `bake test-all`, `bake lint`, `bake clean`,
+`bake setup-dev` (install the tools and dependencies), `bake update`
+(upgrade them), `bake build`, `bake deploy`, `bake bd`,
 `bake check-deploy`, `bake version`. Unit tests run in
 parallel, so keep them independent of each other. See
 the [bakefile docs](https://bakefile.wisl.dev/) for what the runner itself
 provides.
+
+`bake setup-dev` and `bake update` leave your Homebrew packages alone. On
+macOS, `-s` upgrades those too. `-f` runs only the project steps and
+skips the tools, so use it once the tools are installed.
 
 `bake test-e2e` builds the wheel, installs it in a clean environment and solves a
 generated problem. It also runs the `bash` blocks of the README and user docs. A
