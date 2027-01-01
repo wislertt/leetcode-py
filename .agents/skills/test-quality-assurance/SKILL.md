@@ -21,6 +21,7 @@ description: Test quality assurance workflow for LeetCode problems - verifies re
 # other files back if it fails, so make no backup. When it replaces uncommitted changes, it
 # prints the folder that holds a copy. Leave a {problem_name}_backup folder you find
 uv run python scripts/problem_creation/batch.py regenerate {problem_name}
+oxfmt leetcode/{problem_name}/README.md
 
 # Step 2: Verify linting pass (CRITICAL for CI)
 bake lint
@@ -71,6 +72,7 @@ Read "Test Cases Format" and "Verified expected values" in `.agents/skills/probl
 ```bash
 # Regenerate an existing problem, and keep its solution
 uv run python scripts/problem_creation/batch.py regenerate {problem_name}
+oxfmt leetcode/{problem_name}/README.md
 
 # Test specific problem
 bake p-test -p {problem_name}

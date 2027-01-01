@@ -231,6 +231,7 @@ class MyBakebook(
         self.ctx.run(
             f"uv run lcpy gen -s {problem} -o leetcode {'--force' if force else ''}".strip()
         )
+        self._format_readmes(problem)
 
     @command("p-del", help="Delete specific problem directory")
     def problem_delete(self, problem: problem_option = None):
@@ -327,9 +328,9 @@ class MyBakebook(
         self.ctx.run(f"uv run lcpy gen --all -o leetcode {force_flag}".strip())
         self._format_readmes()
 
-    def _format_readmes(self) -> None:
+    def _format_readmes(self, problem: str = "*") -> None:
         # `lcpy gen` formats only Python, and lint fails on a README it has to format
-        self.ctx.run('oxfmt "leetcode/*/README.md"')
+        self.ctx.run(f'oxfmt "leetcode/{problem}/README.md"')
 
     # leetcode/ is generated from JSON templates via `lcpy gen --all`:
     #   src/leetcode_py/cli/resources/leetcode/json/problems/*.json (source of truth)
