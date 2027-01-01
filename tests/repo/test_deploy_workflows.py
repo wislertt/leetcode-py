@@ -18,25 +18,27 @@ def _jobs(workflow: str) -> dict[str, Any]:
 
 class TestDeployJobPermissions:
     @pytest.mark.parametrize(
-        "workflow, job",
-        [("cd", "deploy-pypi"), ("cd", "deploy-test-pypi"), ("ci", "deploy-test-pypi")],
+        "workflow, registry", [("cd", "pypi"), ("cd", "test-pypi"), ("ci", "test-pypi")]
     )
-    def test_grants_only_trusted_publishing_and_deploy_events(
-        self, workflow: str, job: str
+    def test_splits_trusted_publishing_from_deploy_events(
+        self, workflow: str, registry: str
     ) -> None:
-        assert _jobs(workflow)[job]["permissions"] == {
+        jobs = _jobs(workflow)
+        upload = jobs[f"deploy-{registry}"]
+        assert upload["permissions"] == {"id-token": "write"}
+        assert upload["environment"] == registry
+        assert jobs[f"check-deploy-{registry}"]["permissions"] == {
             "contents": "write",
-            "id-token": "write",
             "pull-requests": "read",
         }
 
-    def test_a_pull_request_writes_the_repository_only_to_tag_or_deploy(self) -> None:
+    def test_a_pull_request_writes_the_repository_only_to_tag_or_record_a_deploy(self) -> None:
         writers = {
             name
             for name, job in _jobs("ci").items()
             if job.get("permissions", {}).get("contents") == "write"
         }
-        assert writers == {"tag-pre-release", "deploy-test-pypi"}
+        assert writers == {"tag-pre-release", "check-deploy-test-pypi"}
 
 
 def test_every_pull_request_builds_and_only_a_labelled_one_of_this_repo_deploys() -> None:
@@ -45,4 +47,6 @@ def test_every_pull_request_builds_and_only_a_labelled_one_of_this_repo_deploys(
     assert "if" not in jobs["build"]
     gate = jobs["deploy-test-pypi"]["if"]
     assert "needs.check-pre-release.outputs.has_label == 'true' &&" in gate
-    assert "github.event.pull_request.head.repo.full_name == github.repository" in gate
+    assert "needs.check-trust.outputs.trusted == 'true'" in gate
+    trust = jobs["check-trust"]["steps"][0]["env"]["TRUSTED"]
+    assert "github.event.pull_request.head.repo.full_name == github.repository" in trust

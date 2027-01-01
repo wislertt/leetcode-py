@@ -59,6 +59,6 @@ Pass: every block exits 0. In the first, `git status` prints nothing before the 
 ## Gotchas
 
 - The format step of the first block leaves out the docs generators of a full `bake lint`, since they would copy the `two_sum` stub into `docs/site/`. It leaves `docs/site/` unchanged: `ignorePatterns` in `oxfmt.config.ts` skips the generated pages there.
-- `p-gen` leaves `README.md` with other blank lines than the committed file. The formatters of `bake lint` remove the difference, as the commit hook does.
+- `p-gen` formats the `README.md` it generates with `oxfmt`, because `bake lint` fails when it has to format a file. `lcpy gen` alone leaves it unformatted.
 - The last block takes several minutes, since it generates and lints every problem.
 - Inside `$RUN/src`, `lcpy` runs from the checkout's code, not the wheel. `lcpy-gen.md` covers the wheel.

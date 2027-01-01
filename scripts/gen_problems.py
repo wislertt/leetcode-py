@@ -325,7 +325,7 @@ def main() -> None:
 
     PROBLEMS_DOCS_DIR.mkdir(parents=True, exist_ok=True)
     for path, content in sorted(pages.items()):
-        path.write_text(content, encoding="utf-8")
+        path.write_text(content, encoding="utf-8", newline="\n")
     print(f"✅ Generated {len(pages)} page(s) into docs/site/problems/")
 
 

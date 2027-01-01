@@ -12,10 +12,6 @@ on:
                 type: string
                 default: "3.15"
                 description: "Python version to use for coverage and SonarQube scans"
-            upload_coverage:
-                type: boolean
-                default: true
-                description: "Whether to upload coverage reports"
 
 permissions:
     contents: read
@@ -27,9 +23,6 @@ defaults:
 jobs:
     test:
         name: test
-        permissions:
-            contents: read
-            id-token: write # upload coverage to Codecov by OIDC; SonarQube Cloud secretless analysis
         strategy:
             fail-fast: false
             matrix:
@@ -43,6 +36,7 @@ jobs:
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   fetch-depth: 0
+                  persist-credentials: false
 
             - name: set-python-version
               env:
@@ -50,7 +44,7 @@ jobs:
               run: echo "$PYTHON_VERSION" > .python-version
 
             - name: setup-mise
-              uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+              uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
 
             - name: cache-deps
               env:
@@ -81,27 +75,14 @@ jobs:
                   fi
 
             - name: run-tests
-              run: bake test
+              run: bake test --tier unit
 
-            - name: upload-coverage-reports-to-codecov
-              if: ${{ inputs.upload_coverage && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
-              uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+            - name: upload-coverage
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
               with:
-                  fail_ci_if_error: true
-                  use_oidc: true
-                  verbose: true
-
-            - name: sonarqube-auth
-              id: sonarqube-auth
-              if: ${{ runner.os == 'Linux' && matrix.python-version == inputs.target_python_version && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
-              uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
-
-            - name: sonarqube-scan
-              if: ${{ runner.os == 'Linux' && matrix.python-version == inputs.target_python_version && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
-              uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
-              with:
-                  args: >-
-                      -Dsonar.organization=${{ steps.sonarqube-auth.outputs.organization }}
-                      -Dsonar.projectKey=${{ steps.sonarqube-auth.outputs.project-key }}
+                  name: coverage-${{ runner.os == 'Linux' && matrix.python-version == inputs.target_python_version && 'target' || strategy.job-index }}
+                  path: |
+                      coverage.xml
+                  if-no-files-found: error
 
     # additional jobs

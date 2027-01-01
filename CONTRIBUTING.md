@@ -41,12 +41,10 @@ bake p-test -p two_sum   # verify the setup
     ```bash
     bake p-test -p <problem_name>
     bake nb-to-py            # turns playground.ipynb into playground.py
-    bake lint --all-tiers    # also writes the docs pages
+    bake lint                # also writes the docs pages
     bake check-test-cases    # every problem needs at least 11 test cases
     bake check-consistency   # leetcode/ matches the JSON; rebuilds every problem, so it takes minutes
     ```
-
-    Without `GH_TOKEN`, `bake lint --all-tiers` can warn about a GitHub rate limit and still pass.
 
 4. Commit everything that `git status` lists. One problem changes 30 to 40 files:
 
@@ -84,7 +82,7 @@ The sections from "Read first" to "Tickets" are reference for the maintainer and
 ## Workflow
 
 - Releases are cut from the `main` branch.
-- CI runs these checks on a pull request: `test`, `lint`.
+- CI runs these checks on a pull request: `test`, `lint`, `report`.
 - CI gives each pull request a version with zerv.
 - On a pull request from a fork, CI skips the generated jobs that deploy or write, such as `tag-pre-release`. A skipped job there is not a failure.
 - A push to `main` runs CD: semantic-release cuts the next `vX.Y.Z` tag and a GitHub release when one is due.
@@ -92,7 +90,7 @@ The sections from "Read first" to "Tickets" are reference for the maintainer and
     - `test-reproducibility`, on Linux, macOS and Windows, regenerates `leetcode/` from the JSON templates, compares the result with the committed files, and checks that each problem has [enough test cases](#add-one-problem-with-your-agent).
     - `test-cross-platform` runs the unit tests on macOS and Windows, and the end-to-end test on Linux, macOS and Windows, all on Python 3.11. The end-to-end test builds the wheel, installs it in a clean environment and solves a generated problem with it. It also runs the `bash` blocks of `README.md` and the user docs against that wheel, on Linux and macOS. See `tests/e2e/test_documented_commands.py`. Run it with `bake test-e2e`.
     - `live-scrape` runs `lcpy scrape` against LeetCode. It fails only on `our code broke`, which needs a fix. `LeetCode blocked us` and `LeetCode could not be reached` are warnings on a passing check. A unit test that connects to another host fails, so run it against a saved response.
-- CD runs the same checks on `main` after a merge: `test`, `lint` and `repo-checks`, on the same systems and Python versions. The release does not wait for them. Add a check to `.github/workflows/repo-checks.yml`, so both run it.
+- CD runs the same checks on `main` after a merge: `test`, `lint`, `report` and `repo-checks`, on the same systems and Python versions. The release does not wait for them. Add a check to `.github/workflows/repo-checks.yml`, so both run it.
 - GitHub does not block a merge on any check. The maintainer waits for every check to finish, and merges only when all of them pass.
 - `semantic-pull-request` checks that the pull request title is a [Conventional Commit](https://www.conventionalcommits.org/), such as `feat: add two sum`.
 - `regressed-in` checks the `Regressed-in: vX.Y.Z` lines of the pull request body. Only a fix for a released defect that users saw needs one.
@@ -127,7 +125,7 @@ All other contributions are welcome! This includes:
 
 **For larger changes:** Please open an issue for discussion first.
 
-Fork and branch as above. Before you commit, run `bake lint`. Before you open the pull request, run `bake lint --all-tiers` and `bake test`.
+Fork and branch as above. Before you commit, run `bake lint`. Before you open the pull request, run `bake test`. CI runs `bake lint --all-tiers` on it.
 
 I'm also open to feedback and suggestions for improving the project!
 

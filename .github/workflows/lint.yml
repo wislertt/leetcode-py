@@ -19,9 +19,11 @@ jobs:
         steps:
             - name: checkout
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
 
             - name: setup-mise
-              uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+              uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
 
             - name: cache-deps
               env:
@@ -64,11 +66,9 @@ jobs:
                       ${{ env.CACHE_KEY_PREFIX }}-${{ env.CACHE_KEY_DEPS }}-
                       ${{ env.CACHE_KEY_PREFIX }}-
 
-            - name: run-pre-commit
-              run: SKIP=lint pre-commit run --all-files
-
             - name: run-lint
               env:
+                  # without it, arbitre's online checks can hit GitHub's rate limit and fail
                   GITHUB_TOKEN: ${{ github.token }}
               run: bake lint --all-tiers
 

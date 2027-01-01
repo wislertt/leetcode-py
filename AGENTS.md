@@ -7,7 +7,7 @@ leetcode-py is a public LeetCode practice environment: a Python package (`leetco
 ## Commands
 
 - Quick automated checks (before you commit): `bake lint`.
-- Automated checks (before you open a pull request): `bake lint --all-tiers`, then `bake test`.
+- Automated checks (before you open a pull request): `bake test`. Leave `bake lint --all-tiers` to the pull request's CI. Run it locally only to reproduce a CI failure or when CI does not run it.
 - Read `CONTRIBUTING.md` before running any other command.
 
 ## Read before

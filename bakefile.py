@@ -53,7 +53,8 @@ and `mise install` when the repo's mise config lists bakefile, else \
 - Set up the repo: `bake setup-dev`, which needs only mise. `-s` also updates the machine's own \
 packages (macOS only for now), and `-f` runs only the project steps, once the tools are installed.
 - Quick automated checks (before you commit): `bake lint`.
-- Automated checks (before you open a pull request): `bake lint --all-tiers`, then `bake test`.
+- Automated checks (before you open a pull request): `bake test`. Leave `bake lint --all-tiers` \
+to the pull request's CI. Run it locally only to reproduce a CI failure or when CI does not run it.
 {% hook pre_pr_commands %}
 - Update tools and dependencies: `bake update`.
 - Every other command: `bake --help`.
@@ -72,8 +73,8 @@ a clean environment and solves a generated problem with it. It also runs the `ba
     - `live-scrape` runs `lcpy scrape` against LeetCode. It fails only on `our code broke`, which \
 needs a fix. `LeetCode blocked us` and `LeetCode could not be reached` are warnings on a passing \
 check. A unit test that connects to another host fails, so run it against a saved response.
-- CD runs the same checks on `main` after a merge: `test`, `lint` and `repo-checks`, on the same \
-systems and Python versions. The release does not wait for them. Add a check to \
+- CD runs the same checks on `main` after a merge: `test`, `lint`, `report` and `repo-checks`, on \
+the same systems and Python versions. The release does not wait for them. Add a check to \
 `.github/workflows/repo-checks.yml`, so both run it.
 - GitHub does not block a merge on any check. The maintainer waits for every check to finish, and \
 merges only when all of them pass.
@@ -104,9 +105,6 @@ GITHUB_LABELS = [
     GitHubLabel("invalid", "e4e669", "This doesn't seem right"),
     GitHubLabel("problem-request", "c5def5", "Request for a new LeetCode problem"),
     GitHubLabel("question", "d876e3", "Further information is requested"),
-    GitHubLabel(
-        "semantic-release", "ededed", "Added by semantic-release to its failed release issue"
-    ),
     GitHubLabel("wontfix", "ffffff", "This will not be worked on"),
 ]
 
@@ -233,6 +231,7 @@ class MyBakebook(
         self.ctx.run(
             f"uv run lcpy gen -s {problem} -o leetcode {'--force' if force else ''}".strip()
         )
+        self._format_readmes(problem)
 
     @command("p-del", help="Delete specific problem directory")
     def problem_delete(self, problem: problem_option = None):
@@ -327,6 +326,11 @@ class MyBakebook(
         console.echo("Generating all problems...")
         force_flag = "--force" if force else ""
         self.ctx.run(f"uv run lcpy gen --all -o leetcode {force_flag}".strip())
+        self._format_readmes()
+
+    def _format_readmes(self, problem: str = "*") -> None:
+        # `lcpy gen` formats only Python, and lint fails on a README it has to format
+        self.ctx.run(f'oxfmt "leetcode/{problem}/README.md"')
 
     # leetcode/ is generated from JSON templates via `lcpy gen --all`:
     #   src/leetcode_py/cli/resources/leetcode/json/problems/*.json (source of truth)
@@ -384,10 +388,9 @@ class MyBakebook(
             console.echo("Converting notebooks to .py...")
             self._convert_notebooks_to_python(leetcode_path)
             console.echo("Formatting generated files...")
-            # lint() runs `ruff format --exit-non-zero-on-format`, so the fresh
-            # tree must already be ruff-clean before lint starts. ty is skipped
-            # here because lint's own ty pass covers it (was 2 passes before).
+            # lint's own ty pass covers the fresh tree
             batch_format_and_check([leetcode_path], run_ty=False)
+            self._format_readmes()
             console.echo("Linting generated files...")
             self.lint(exclude=DOCS_GEN_STEPS)
             self._run_consistency_check(leetcode_path, backup_path)

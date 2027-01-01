@@ -686,7 +686,7 @@ def main() -> None:
     CATALOG_DIR.mkdir(parents=True, exist_ok=True)
     (CATALOG_DIR / "topics").mkdir(exist_ok=True)
     for path, content in sorted(pages.items()):
-        path.write_text(content, encoding="utf-8")
+        path.write_text(content, encoding="utf-8", newline="\n")
     for path in stale:
         path.unlink()
         print(f"Removed stale page: {path.relative_to(REPO_ROOT)}")

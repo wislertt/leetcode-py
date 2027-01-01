@@ -56,6 +56,7 @@ Required fields for `src/leetcode_py/cli/resources/leetcode/json/problems/{probl
 - Python code in the JSON (`test_cases` and the `playground_*` fields) has single quotes around its strings, which need no escaping: `s = 'hello'`.
 - It has `None` where LeetCode has `null`, as in `([1, None, 2], 3, 1)`. `null` fails the lint with F821.
 - Cases cover the edges (empty input, one element, the constraints' limits), duplicates and sorted input, and mixed inputs of growing complexity.
+- A recursive solution gets a case at the maximum depth the constraints allow: a depth of 1080 passed every gate and hit Python's recursion limit.
 
 **Every `test_cases` entry is one complete Python tuple in its own parentheses.** The generator copies the entries into the `parametrize` list as they are. Without the parentheses (`'(H)', 'H'`) one entry becomes two cases, and pytest stops with `the number of names (2) must be equal to the number of values (3)`.
 

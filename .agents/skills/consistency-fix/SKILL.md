@@ -24,7 +24,7 @@ bake check-consistency 2>&1 | grep -A25 "Drift:"
 Read every hunk, because one file can hold several kinds of drift:
 
 - **The Tags line**: it comes from the arrays in `tags.json5`, not from `_tags` in the problem's JSON.
-- **Blank lines, indents, padding**: `oxfmt` formats each README in the lint. `bake p-gen` does not run it, so its "All checks passed" says nothing about this drift.
+- **Blank lines, indents, padding**: `oxfmt` formats each README. `batch.py regenerate` does not run it, so its "All checks passed" says nothing about this drift.
 - **Content**: the JSON changed, or a generated file was edited by hand. Correct the JSON first if it is the wrong side.
 
 The fix is the same for all of them:
