@@ -42,7 +42,7 @@ jobs:
             contents: write # push the release tag and the GitHub release
             issues: write # comment on the issues a release resolves
             pull-requests: write # comment on the pull requests a release includes
-        uses: wislertt/zerv/.github/workflows/shared-semantic-release.yml@5a3bd73705eb14c3509ecc65af167605afc5ec59 # v1.0.4
+        uses: wislertt/zerv/.github/workflows/shared-semantic-release.yml@774110f8337166058e7a917473d37eb64404ceee # v1.0.10
         with:
             allowed_workflow_dispatch_branches: '["main"]'
             fail_on_invalid_workflow_dispatch_ref: true
@@ -51,7 +51,7 @@ jobs:
         name: zerv-versioning
         needs: semantic-release
         if: ${{ needs.semantic-release.outputs.new_release_version != '' }}
-        uses: wislertt/zerv/.github/workflows/shared-zerv-versioning.yml@5a3bd73705eb14c3509ecc65af167605afc5ec59 # v1.0.4
+        uses: wislertt/zerv/.github/workflows/shared-zerv-versioning.yml@774110f8337166058e7a917473d37eb64404ceee # v1.0.10
 
     create-version-prefix-tags:
         name: create-version-prefix-tags
@@ -59,7 +59,7 @@ jobs:
         if: ${{ needs.semantic-release.outputs.new_release_published == 'true' && needs.check-trust.outputs.trusted == 'true' }}
         permissions:
             contents: write # push the version prefix tags
-        uses: wislertt/zerv/.github/workflows/shared-create-tags.yml@5a3bd73705eb14c3509ecc65af167605afc5ec59 # v1.0.4
+        uses: wislertt/zerv/.github/workflows/shared-create-tags.yml@774110f8337166058e7a917473d37eb64404ceee # v1.0.10
         with:
             tags: >-
                 [
@@ -178,7 +178,7 @@ jobs:
                   persist-credentials: true # git fetches old files on demand; a real deploy pushes its events
 
             - name: setup-mise
-              uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
+              uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
               with:
                   cache: false # no cache beside a token that may hold contents: write
 
