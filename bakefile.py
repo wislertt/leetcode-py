@@ -325,6 +325,11 @@ class MyBakebook(
         console.echo("Generating all problems...")
         force_flag = "--force" if force else ""
         self.ctx.run(f"uv run lcpy gen --all -o leetcode {force_flag}".strip())
+        self._format_readmes()
+
+    def _format_readmes(self) -> None:
+        # `lcpy gen` formats only Python, and lint fails on a README it has to format
+        self.ctx.run('oxfmt "leetcode/*/README.md"')
 
     # leetcode/ is generated from JSON templates via `lcpy gen --all`:
     #   src/leetcode_py/cli/resources/leetcode/json/problems/*.json (source of truth)
@@ -382,10 +387,9 @@ class MyBakebook(
             console.echo("Converting notebooks to .py...")
             self._convert_notebooks_to_python(leetcode_path)
             console.echo("Formatting generated files...")
-            # lint() runs `ruff format --exit-non-zero-on-format`, so the fresh
-            # tree must already be ruff-clean before lint starts. ty is skipped
-            # here because lint's own ty pass covers it (was 2 passes before).
+            # lint's own ty pass covers the fresh tree
             batch_format_and_check([leetcode_path], run_ty=False)
+            self._format_readmes()
             console.echo("Linting generated files...")
             self.lint(exclude=DOCS_GEN_STEPS)
             self._run_consistency_check(leetcode_path, backup_path)
