@@ -17,6 +17,21 @@ jobs:
     # ====================================================
     # Versioning
     # ====================================================
+    check-trust:
+        name: check-trust
+        runs-on: ubuntu-26.04
+        timeout-minutes: 5
+        permissions: {} # it reads only the event
+        outputs:
+            trusted: ${{ steps.check-trust.outputs.trusted }}
+        steps:
+            - name: check-trust
+              id: check-trust
+              env:
+                  TRUSTED: ${{ (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
+              shell: bash
+              run: echo "trusted=$TRUSTED" >> "$GITHUB_OUTPUT"
+
     check-pre-release:
         name: check-pre-release
         permissions:
@@ -42,8 +57,8 @@ jobs:
 
     tag-pre-release:
         name: tag-pre-release
-        needs: [zerv-versioning, check-pre-release]
-        if: ${{ github.event_name != 'workflow_dispatch' && needs.check-pre-release.outputs.is_valid == 'true' && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
+        needs: [check-trust, zerv-versioning, check-pre-release]
+        if: ${{ github.event_name != 'workflow_dispatch' && needs.check-pre-release.outputs.is_valid == 'true' && needs.check-trust.outputs.trusted == 'true' }}
         permissions:
             contents: write # push the pre-release tag
         uses: wislertt/zerv/.github/workflows/shared-create-tags.yml@5a3bd73705eb14c3509ecc65af167605afc5ec59 # v1.0.4
@@ -56,13 +71,18 @@ jobs:
     # Checks
     # ====================================================
     test:
-        permissions:
-            contents: read
-            id-token: write # upload coverage to Codecov by OIDC; SonarQube Cloud secretless analysis
         uses: $/.github/workflows/test.yml
 
     lint:
         uses: $/.github/workflows/lint.yml
+
+    report:
+        permissions:
+            contents: read
+            id-token: write # upload coverage to Codecov by OIDC; SonarQube Cloud secretless analysis
+        needs: [check-trust, test]
+        if: ${{ needs.check-trust.outputs.trusted == 'true' }}
+        uses: $/.github/workflows/report.yml
 
     # additional jobs
     repo-checks:
@@ -79,13 +99,67 @@ jobs:
 
     deploy-test-pypi:
         name: deploy-test-pypi
-        needs: [build, zerv-versioning, check-pre-release]
-        if: ${{ github.event_name != 'workflow_dispatch' && needs.check-pre-release.outputs.has_label == 'true' && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
+        needs: [check-trust, build, check-pre-release]
+        if: ${{ github.event_name != 'workflow_dispatch' && needs.check-pre-release.outputs.has_label == 'true' && needs.check-trust.outputs.trusted == 'true' }}
+        runs-on: ubuntu-26.04
+        timeout-minutes: 15
+        # it may upload, so it runs no project code: no checkout, no install, no cache
+        environment: test-pypi
+        permissions:
+            id-token: write # upload by trusted publishing
+        outputs:
+            uploaded: ${{ steps.set-uploaded.outputs.uploaded }}
+        defaults:
+            run:
+                shell: bash
+        steps:
+            - name: download-dist
+              uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  artifact-ids: ${{ needs.build.outputs.dist_artifact_ids }}
+                  path: ${{ runner.temp }}/dist/dist-default/
+
+            - name: check-dist
+              env:
+                  ARTIFACT_IDS: ${{ needs.build.outputs.dist_artifact_ids }}
+                  DOWNLOADED: ${{ runner.temp }}/dist
+              run: |
+                  # download-artifact only warns when one of several artifacts is missing
+                  shopt -s nullglob
+                  read -ra ids <<< "${ARTIFACT_IDS//,/ }"
+                  folders=("$DOWNLOADED"/dist-*/)
+                  if [ "${#ids[@]}" -ne 1 ] || [ "${#folders[@]}" -ne 1 ]; then
+                      echo "::error::legs: 1, artifact IDs: ${#ids[@]}, downloads: ${#folders[@]}"
+                      exit 1
+                  fi
+                  mkdir -p dist
+                  for folder in "${folders[@]}"; do
+                      cp -R "$folder." dist/
+                  done
+
+            - name: setup-uv
+              uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+              with:
+                  version: latest-known
+                  require-checksums: true
+                  enable-cache: false # a publishing job restores no cache
+
+            - name: publish
+              run: |
+                  uv publish --publish-url https://test.pypi.org/legacy/ --check-url https://test.pypi.org/simple/
+
+            - name: set-uploaded
+              id: set-uploaded
+              run: echo "uploaded=true" >> "$GITHUB_OUTPUT"
+
+    check-deploy-test-pypi:
+        name: check-deploy-test-pypi
+        needs: [check-trust, build, zerv-versioning, deploy-test-pypi]
+        if: ${{ !cancelled() && needs.deploy-test-pypi.outputs.uploaded == 'true' && needs.check-trust.outputs.trusted == 'true' }}
         runs-on: ubuntu-26.04
         timeout-minutes: 15
         permissions:
             contents: write # deploy and check-deploy push their deploy events to the storage branch
-            id-token: write # upload by trusted publishing
             pull-requests: read # deploy links each shipped commit to its pull request for lead time
         env:
             REGISTRY: test-pypi
@@ -99,11 +173,12 @@ jobs:
               with:
                   fetch-depth: 0
                   filter: blob:none
+                  persist-credentials: true # git fetches old files on demand; a real deploy pushes its events
 
             - name: setup-mise
               uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
               with:
-                  cache: false # a publishing job restores no cache
+                  cache: false # no cache beside a token that may hold contents: write
 
             - name: install-dependencies
               run: uv sync --all-extras --all-groups --frozen
@@ -114,14 +189,31 @@ jobs:
             - name: download-dist
               uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
               with:
-                  pattern: dist-*
-                  path: dist/
-                  merge-multiple: true
+                  artifact-ids: ${{ needs.build.outputs.dist_artifact_ids }}
+                  path: ${{ runner.temp }}/dist/dist-default/
 
-            - name: deploy
+            - name: check-dist
+              env:
+                  ARTIFACT_IDS: ${{ needs.build.outputs.dist_artifact_ids }}
+                  DOWNLOADED: ${{ runner.temp }}/dist
+              run: |
+                  # download-artifact only warns when one of several artifacts is missing
+                  shopt -s nullglob
+                  read -ra ids <<< "${ARTIFACT_IDS//,/ }"
+                  folders=("$DOWNLOADED"/dist-*/)
+                  if [ "${#ids[@]}" -ne 1 ] || [ "${#folders[@]}" -ne 1 ]; then
+                      echo "::error::legs: 1, artifact IDs: ${#ids[@]}, downloads: ${#folders[@]}"
+                      exit 1
+                  fi
+                  mkdir -p dist
+                  for folder in "${folders[@]}"; do
+                      cp -R "$folder." dist/
+                  done
+
+            - name: post-deploy
               env:
                   GH_TOKEN: ${{ github.token }}
-              run: bake deploy --registry "$REGISTRY" --version "$VERSION"
+              run: bake deploy --registry "$REGISTRY" --version "$VERSION" --tier post-deploy
 
             - name: check-deploy
               run: bake check-deploy --registry "$REGISTRY" --version "$VERSION"

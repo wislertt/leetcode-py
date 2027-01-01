@@ -53,7 +53,8 @@ and `mise install` when the repo's mise config lists bakefile, else \
 - Set up the repo: `bake setup-dev`, which needs only mise. `-s` also updates the machine's own \
 packages (macOS only for now), and `-f` runs only the project steps, once the tools are installed.
 - Quick automated checks (before you commit): `bake lint`.
-- Automated checks (before you open a pull request): `bake lint --all-tiers`, then `bake test`.
+- Automated checks (before you open a pull request): `bake test`. Leave `bake lint --all-tiers` \
+to the pull request's CI. Run it locally only to reproduce a CI failure or when CI does not run it.
 {% hook pre_pr_commands %}
 - Update tools and dependencies: `bake update`.
 - Every other command: `bake --help`.
@@ -72,8 +73,8 @@ a clean environment and solves a generated problem with it. It also runs the `ba
     - `live-scrape` runs `lcpy scrape` against LeetCode. It fails only on `our code broke`, which \
 needs a fix. `LeetCode blocked us` and `LeetCode could not be reached` are warnings on a passing \
 check. A unit test that connects to another host fails, so run it against a saved response.
-- CD runs the same checks on `main` after a merge: `test`, `lint` and `repo-checks`, on the same \
-systems and Python versions. The release does not wait for them. Add a check to \
+- CD runs the same checks on `main` after a merge: `test`, `lint`, `report` and `repo-checks`, on \
+the same systems and Python versions. The release does not wait for them. Add a check to \
 `.github/workflows/repo-checks.yml`, so both run it.
 - GitHub does not block a merge on any check. The maintainer waits for every check to finish, and \
 merges only when all of them pass.
@@ -104,9 +105,6 @@ GITHUB_LABELS = [
     GitHubLabel("invalid", "e4e669", "This doesn't seem right"),
     GitHubLabel("problem-request", "c5def5", "Request for a new LeetCode problem"),
     GitHubLabel("question", "d876e3", "Further information is requested"),
-    GitHubLabel(
-        "semantic-release", "ededed", "Added by semantic-release to its failed release issue"
-    ),
     GitHubLabel("wontfix", "ffffff", "This will not be worked on"),
 ]
 

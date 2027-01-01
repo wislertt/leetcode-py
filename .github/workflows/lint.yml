@@ -19,6 +19,8 @@ jobs:
         steps:
             - name: checkout
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
 
             - name: setup-mise
               uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
@@ -64,11 +66,9 @@ jobs:
                       ${{ env.CACHE_KEY_PREFIX }}-${{ env.CACHE_KEY_DEPS }}-
                       ${{ env.CACHE_KEY_PREFIX }}-
 
-            - name: run-pre-commit
-              run: SKIP=lint pre-commit run --all-files
-
             - name: run-lint
               env:
+                  # without it, arbitre's online checks can hit GitHub's rate limit and fail
                   GITHUB_TOKEN: ${{ github.token }}
               run: bake lint --all-tiers
 

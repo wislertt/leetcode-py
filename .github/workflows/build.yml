@@ -20,6 +20,10 @@ on:
                 required: false
                 type: string
                 description: "Python version; the repository's .python-version when empty"
+        outputs:
+            dist_artifact_ids:
+                value: ${{ jobs.build.outputs.dist_0 }}
+                description: "Comma-separated IDs of the dist artifacts, one per build leg"
 
 permissions:
     contents: read
@@ -37,9 +41,14 @@ jobs:
                 include: ${{ fromJSON(inputs.targets) }}
         runs-on: ${{ matrix.os }}
         timeout-minutes: 30
+        # the legs share these outputs and the last to set one wins, so each sets its own
+        outputs:
+            dist_0: ${{ strategy.job-index == 0 && steps.upload-dist.outputs.artifact-id || '' }}
         steps:
             - name: checkout
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
 
             - name: set-python-version
               if: ${{ inputs.python_version != '' }}
@@ -49,6 +58,8 @@ jobs:
 
             - name: setup-mise
               uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
+              with:
+                  cache: false # what it builds gets published, so it restores no cache
 
             - name: install-dependencies
               run: uv sync --all-extras --all-groups --frozen
@@ -66,7 +77,18 @@ jobs:
                   VERSION: ${{ inputs.version }}
               run: bake build --version "$VERSION"
 
+            - name: pre-deploy-pypi
+              env:
+                  VERSION: ${{ inputs.version }}
+              run: bake deploy --registry pypi --version "$VERSION" --tier pre-deploy
+
+            - name: pre-deploy-test-pypi
+              env:
+                  VERSION: ${{ inputs.version }}
+              run: bake deploy --registry test-pypi --version "$VERSION" --tier pre-deploy
+
             - name: upload-dist
+              id: upload-dist
               uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
               with:
                   name: dist-${{ matrix.target || 'default' }}

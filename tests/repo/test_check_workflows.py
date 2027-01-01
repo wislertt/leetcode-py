@@ -13,16 +13,13 @@ RELEASE_JOBS = {
     "create-version-prefix-tags",
     "build",
     "deploy-pypi",
+    "check-deploy-pypi",
     "deploy-test-pypi",
+    "check-deploy-test-pypi",
 }
 PULL_REQUEST_WORKFLOWS = {"ci", "regressed-in", "semantic-pull-request"}
-FORK_GATE = (
-    "(!github.event.pull_request"
-    " || github.event.pull_request.head.repo.full_name == github.repository)"
-)
 SAME_ON_EVERY_EVENT = re.compile(
-    re.escape(FORK_GATE)
-    + r"|-\$\{\{ github\.workflow \}\}-"
+    r"-\$\{\{ github\.workflow \}\}-"
     + r"|github[._](workspace|job|run_id|run_attempt|path|output|env|step_summary|token)\b"
     + r"|https://(?:[\w-]+\.)?github\.com\b"
     + r"|\.github/workflows/",
@@ -51,14 +48,16 @@ def _called_workflows(content: dict[Any, Any]) -> dict[str, dict[Any, Any]]:
 def test_a_merge_to_main_runs_the_checks_of_a_pull_request() -> None:
     checks = _checks("ci")
     assert _checks("cd") == checks
-    assert set(checks["jobs"]) == {"test", "lint", "repo-checks"}
-    for job in checks["jobs"].values():
-        assert job.keys() <= {"permissions", "uses"}
+    jobs = checks["jobs"]
+    assert set(jobs) == {"check-trust", "test", "lint", "report", "repo-checks"}
+    for name in ("test", "lint", "repo-checks"):
+        assert jobs[name].keys() <= {"permissions", "uses"}
+    assert jobs["report"]["if"] == "${{ needs.check-trust.outputs.trusted == 'true' }}"
 
 
 def test_no_check_depends_on_the_event_or_may_fail() -> None:
     called = _called_workflows(_checks("ci"))
-    assert set(called) == {"test", "lint", "repo-checks", "test-reproducibility"}
+    assert set(called) == {"test", "lint", "report", "repo-checks", "test-reproducibility"}
     for name, content in called.items():
         text = SAME_ON_EVERY_EVENT.sub("", json.dumps(content))
         assert "github" not in text.lower(), name

@@ -25,7 +25,7 @@ Wherever a skill says `.scratch/`, it means `.tracker/active/`: a skill's `.scra
 - An implement run appends its own line under its ticket's `## Comments`, even when its brief forbids other ticket edits
 - Commit spec and ticket files on the branch implementation starts from, so workers see them. For multi-ticket features, use an integration branch: workers branch from it and merge back, status changes ride along with each merge, and the integration branch lands on `main` as one squash merge.
 - A spec that must reach `main` before it finishes stays in `active/` on `main`
-- A spec is completed when every ticket in its `issues/` is `resolved` (every child ticket, for a `/wayfinder` map); a folder with no tickets yet stays active. The session that resolves a spec's last ticket moves its folder from `active/` to `archive/`, on the branch that resolves the ticket. A retro moves any completed spec still in `active/`.
+- A spec is completed when every ticket in its `issues/` is `resolved` or `wontfix` (every child ticket, for a `/wayfinder` map); a folder with no tickets yet stays active. The session that resolves a spec's last ticket moves its folder from `active/` to `archive/`, on the branch that resolves the ticket. A retro moves any completed spec still in `active/`.
 - Research for a spec goes in `.tracker/active/<slug>/research/`
 - When a ticket or the code departs from the spec, update the spec's Further Notes in the same run
 

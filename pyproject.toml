@@ -49,7 +49,8 @@ Repository = "https://github.com/wislertt/leetcode-py"
 
 [dependency-groups]
 dev = [
-  "bakefile[lib]>=0.0.141",
+  # TODO: back to `>=` with the first final release that has the split deploys
+  "bakefile[lib]==0.0.162b2.post25",
   "deptry>=0.24.0",
   "ipykernel>=7.0.0",
   "jupytext>=1.16.6",
@@ -137,6 +138,11 @@ exclude = [
   "scripts/branding",
   "src/leetcode_py/cli/resources"
 ]
+
+[tool.uv]
+exclude-newer = "1 day"
+# TODO: remove from 2027-01-02, bakefile 0.0.162b2.post25 is a day old then
+exclude-newer-package = { bakefile = "2027-01-01T14:40:00Z" }
 
 [tool.uv.build-backend]
 module-name = ["leetcode_py"]
